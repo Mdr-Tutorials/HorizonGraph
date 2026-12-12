@@ -1,0 +1,63 @@
+{
+  "id": "grpo",
+  "name": "Group Relative Policy Optimization",
+  "abbreviation": "GRPO",
+  "display_primary": "GRPO",
+  "display_secondary": "组相对策略优化",
+  "aliases": [
+    "组相对策略优化",
+    "群组相对策略优化",
+    "Group Relative Policy Optimization"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "open-source-ai-ecosystem",
+    "llm-agent-ecosystem"
+  ],
+  "domains": [
+    "reinforcement-learning",
+    "natural-language-processing",
+    "machine-learning"
+  ],
+  "abstraction_level": "theoretical",
+  "tags": [
+    "training"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "reinforcement-learning-concept"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "deepseek"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "reinforcement-learning"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "ppo",
+      "context": "去除与策略模型同规模的独立 Critic 价值网络，改用同一提示词下组内多次采样的相对奖励均值与标准差直接估计优势函数，大幅压缩显存与训练复杂度。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "kl-divergence",
+      "context": "在策略损失中直接施加与参考策略之间的非负 KL 散度近似惩罚项，防止在线强化学习更新过度偏移导致语言退化。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "ppo"
+    }
+  ],
+  "summary": "DeepSeek 提出的无 Critic 组内相对优势强化学习算法，推理大模型后训练核心。",
+  "description": "## 机制\n\n组相对策略优化（Group Relative Policy Optimization, GRPO）由 DeepSeek 团队在 2024 年 2 月的 DeepSeekMath 论文中首次提出，并在 DeepSeek-R1 的大规模推理强化学习训练中一举成为行业核心算法。传统大模型 RLHF 所采用的 PPO 必须同时维护一个与策略模型（Actor）体量相当的价值网络（Critic）来估计每个词元的基线回报，不仅显存和计算开销翻倍，而且在仅给出最终整句结果奖励（Outcome Reward）的稀疏场景下极难精确训练。\n\nGRPO 的关键创新是用**组采样统计基线**彻底替代 Critic 网络：对每个输入问题 $q$，从旧策略 $\\pi_{\\theta_{\\text{old}}}$ 中并行采样一组 $G$ 条候选回答 $\\{o_1, o_2, \\dots, o_G\\}$，分别获得标量奖励 $\\{r_1, \\dots, r_G\\}$，随后计算每条轨迹的组内归一化相对优势：\n\n$$A_i = \\frac{r_i - \\operatorname{mean}(\\{r_1, \\dots, r_G\\})}{\\operatorname{std}(\\{r_1, \\dots, r_G\\})}$$\n\n目标函数保留了 PPO 式的概率比率裁剪（Clipped Surrogate Objective），并将策略模型与参考模型之间的 KL 散度正则项直接写入损失函数而非叠加在逐词元奖励中，从而既稳定梯度又契合奖励模型的成对/相对比较本质。\n\n## 工程影响与后续演进\n\n- **算力与内存红利**：省去 Critic 模型权重、梯度与优化器状态后，同等集群规模可支撑更长的思维链上下文采样与更大的批量，显著拉低开源社区复现推理模型的门槛。\n- **算法变体与陷阱修复**：原版 GRPO 在实践中暴露出长度偏置（响应级归一化使长错答惩罚偏弱）与熵坍塌问题，后续衍生出 Dr. GRPO（去除长度与标准差除法偏置）、DAPO（Clip-Higher 非对称裁剪与动态过滤全对/全错组）以及面向混合专家模型的 GSPO 等改进版本。\n\n## 参考\n\n- [DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models](https://arxiv.org/abs/2402.03300)\n- [DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning](https://arxiv.org/abs/2501.12948)",
+  "status": "active",
+  "origin": "ai_draft",
+  "first_released": "2024-02-05",
+  "last_reviewed": "2026-12-12",
+  "importance": 5,
+  "popular": 74,
+  "official_site": "https://arxiv.org/abs/2402.03300"
+}

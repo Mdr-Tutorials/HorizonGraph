@@ -1,0 +1,57 @@
+{
+  "id": "nvidia-dlss",
+  "name": "NVIDIA DLSS",
+  "abbreviation": "DLSS",
+  "display_primary": "NVIDIA DLSS",
+  "display_secondary": "深度学习超级采样",
+  "aliases": [
+    "深度学习超级采样",
+    "DLSS",
+    "NVIDIA 深度学习超级采样",
+    "Deep Learning Super Sampling"
+  ],
+  "type": "concept",
+  "domains": [
+    "real-time-rendering",
+    "graphics",
+    "machine-learning"
+  ],
+  "ecosystems": [
+    "gpu-computing",
+    "graphics_gaming"
+  ],
+  "abstraction_level": "framework_library",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "real-time-rendering-concept"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "nvidia"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "aliasing",
+      "context": "利用运动矢量对齐多帧历史采样执行时域神经重建，同时实现低内部分辨率超分与优于传统 TAA 的抗锯齿质量。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "path-tracing",
+      "context": "光线重建（DLSS Ray Reconstruction）以统一神经网络替代多套手工降噪器，显著提升实时路径追踪的反射清晰度与时间稳定性。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cnn",
+      "context": "依托卷积自编码器及后续 Transformer 视觉模型在 GPU Tensor Core 上实时推理超分辨率像素与光流插帧。"
+    }
+  ],
+  "summary": "NVIDIA 基于深度学习的实时渲染超分辨率、帧生成与光线重建技术套件。",
+  "description": "## 机制与代际演进\n\nNVIDIA DLSS（Deep Learning Super Sampling，深度学习超级采样）是一套面向实时图形渲染的神经网络重建技术族，依托 NVIDIA GeForce RTX 显卡上的专用 **Tensor Core** 运行。其核心思想是以较低的内部渲染分辨率着色（减轻像素着色与光追开销），再结合引擎提供的深度缓冲、亚像素抖动（Jitter）与逐像素运动矢量，经深度学习模型重建出高分辨率、时间稳定的目标画面。\n\nDLSS 已从单一超分发展为多层神经网络渲染套件：\n- **超分辨率（Super Resolution，DLSS 2+）**：通用时域卷积/Transformer 重建模型，无需逐游戏单独训练，即可取代传统 TAA 并在同等视觉清晰度下成倍提升帧率；原分辨率运行则称为 **DLAA**（深度学习抗锯齿）。\n- **帧生成（Frame Generation / Multi Frame Generation，DLSS 3/4）**：结合光流场与游戏运动矢量由 AI 直接合成完整中间帧，突破 CPU 渲染线程瓶颈，并配合 NVIDIA Reflex 抵消插帧引入的额外输入延迟。\n- **光线重建（Ray Reconstruction，DLSS 3.5）**：以端到端训练的神经降噪模型取代光追管线中串联的手工降噪器，消除路径追踪中的鬼影与细节涂抹。\n\n## 生态约束与权衡\n\n相比纯着色器实现的跨平台方案，DLSS 凭借硬件 Tensor Core 加速与超算离线训练数据集在细节锐度与抗闪烁表现上长期处于行业领先，并在 DLSS 4 中引入 Transformer 模型进一步削弱运动拖影。但 DLSS 属于专有闭源生态，严格绑定 NVIDIA RTX 硬件代际（例如帧生成与多帧生成分属不同 RTX 架构支持范围），游戏开发者通常需借助 NVIDIA Streamline 抽象层与 AMD FSR、Intel XeSS 并行适配。\n\n## 参考\n\n- [NVIDIA DLSS 官方技术主页](https://www.nvidia.com/en-us/geforce/technologies/dlss/)\n- [NVIDIA Developer：DLSS SDK 与接入指南](https://developer.nvidia.com/rtx/dlss)\n- [NVIDIA Streamline 开源多厂商超分集成框架](https://github.com/NVIDIAGameWorks/Streamline)",
+  "official_site": "https://www.nvidia.com/en-us/geforce/technologies/dlss/",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 86
+}

@@ -1,0 +1,61 @@
+{
+  "id": "ucie",
+  "name": "UCIe",
+  "abbreviation": "UCIe",
+  "display_primary": "UCIe",
+  "display_secondary": "Universal Chiplet Interconnect Express",
+  "aliases": [
+    "通用芯粒互连高速规范",
+    "Universal Chiplet Interconnect Express",
+    "UCIe 芯粒互连标准"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "hardware_iot",
+    "x86-ecosystem",
+    "arm-ecosystem",
+    "gpu-computing"
+  ],
+  "domains": [
+    "computer-architecture",
+    "semiconductor-engineering",
+    "digital-design",
+    "high-performance-computing"
+  ],
+  "abstraction_level": "hardware",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "hardware-specification"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "chiplet",
+      "context": "定义封装内裸片到裸片（Die-to-Die）开放互连接口，打破各厂商私有桥接协议壁垒以构建开放芯粒市场。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "advanced-packaging",
+      "context": "同时定义面向标准有机封装基板与 2.5D/3D 硅中介层、嵌入式硅桥的凸点间距、带宽密度与电气指标。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "pcie",
+      "context": "在协议层原生映射 PCIe 6.0 Flit 传输，使操作系统与驱动栈无需修改即可发现和管理封装内芯粒。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cxl",
+      "context": "在协议层原生承载 CXL.io/CXL.cache/CXL.mem 协议，支持封装内异构芯粒的缓存一致性与内存共享。"
+    }
+  ],
+  "summary": "面向多厂商芯粒封装内互连的开放标准，支持 PCIe 与 CXL 协议复用。",
+  "description": "## 概述\n\nUCIe（Universal Chiplet Interconnect Express，通用芯粒互连高速规范）是由 Intel、AMD、Arm、TSMC、Samsung、Qualcomm、Google、Meta、Microsoft 与 ASE 等半导体及云基础设施巨头于 2022 年联合发起并由 UCIe 联盟维护的开放封装级裸片间（Die-to-Die, D2D）互连标准。面对先进制程光罩尺寸逼近物理极限与单片大芯片良率成本攀升，UCIe 旨在打造跨代工厂、跨架构与跨厂商的开放芯粒（Chiplet）生态。\n\n## 核心机制\n\n- **三层解耦互连栈**：UCIe 规范清晰划分为物理层（PHY，涵盖电气信号、时钟转发、链路训练与微凸点封装布局）、裸片间适配层（D2D Adapter，提供 CRC 检错、链路级重传机制与多协议仲裁，维持极低端到端延迟与极高能效）以及协议层（Protocol Layer）。\n- **原生复用成熟生态与自定义流式模式**：协议层优先映射已广为部署的 PCIe（6.0 Flit）与 CXL（2.0/3.0）协议，使异构计算芯粒、I/O 芯粒与内存扩展芯粒开箱兼容既有软件生态；同时预留 Streaming Protocol 模式，允许芯片架构师以最小封装开销传输私有缓存一致性协议或自定义数据流。\n- **覆盖 2D、2.5D 与 3D 封装演化**：规范同时支持成本较低的 Standard Package（传统有机基板，较长互连距离）与超高密度 Advanced Package（2.5D 硅中介层 CoWoS、EMIB 硅桥与扇出封装），并在 UCIe 2.0 中扩展了对 3D 垂直堆叠（混合键合）与封装级可测试性/系统管理架构（DFx）的标准化支持。\n\n## 边界与应用\n\nUCIe 致力于解决封装内毫米级超短距高密度互连（低至 <0.5 pJ/bit 能效与 TB/s 级边缘带宽），并不替代机箱或机架级远距互连（如 PCIe 线缆、CXL 交换机、NVLink 或超以太网）。虽然产业界共识度极高，跨厂商混拼不同制程与封装工艺芯粒仍面临热力学协同仿真、已知合格裸片（KGD）供应链测试责任划分与系统级安全信任根等复杂工程挑战。\n\n## 参考\n\n- [UCIe Consortium Official Website & Specifications](https://www.uciexpress.org/)\n- [UCIe 1.0/2.0 Specification Whitepaper](https://www.uciexpress.org/specifications)",
+  "status": "active",
+  "origin": "ai_draft",
+  "first_released": "2022-03-02",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 62,
+  "official_site": "https://www.uciexpress.org/"
+}

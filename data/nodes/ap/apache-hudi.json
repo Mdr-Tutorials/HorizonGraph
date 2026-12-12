@@ -1,0 +1,96 @@
+{
+  "id": "apache-hudi",
+  "name": "Apache Hudi",
+  "display_primary": "Apache Hudi",
+  "display_secondary": "流式增量数据湖框架",
+  "aliases": [
+    "Hudi",
+    "Hadoop Upserts Deletes and Incrementals"
+  ],
+  "type": "framework",
+  "domains": [
+    "data-engineering",
+    "databases",
+    "distributed-systems"
+  ],
+  "ecosystems": [
+    "big-data-ecosystem",
+    "database-ecosystem",
+    "jvm-ecosystem"
+  ],
+  "abstraction_level": "framework_library",
+  "tags": [
+    "open-source"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-and-cloud-framework"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "apache-software-foundation",
+      "context": "2020 年毕业成为 Apache 软件基金会顶级开源项目，由 Hudi PMC 与社区共同治理。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "lakehouse"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "acid"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "schema-evolution"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "parquet",
+      "context": "Copy-on-Write 与 Merge-on-Read 基线文件均以 Parquet 列式文件落盘于数据湖对象存储。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "avro",
+      "context": "Merge-on-Read 表的增量变更日志（Delta Log）采用 Avro 等格式追加低延迟行级更新。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cdc",
+      "context": "围绕数据库 CDC 变更流原生构建主键索引、Upsert 合并与下游增量消费（Incremental Pull）管线。"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "parquet",
+      "context": "在不可变 Parquet 数据湖文件层之上引入时间轴（Timeline）、记录级索引与事务提交能力以支持高效流式更新与删除。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "apache-iceberg",
+      "context": "同为三大主流开放湖仓表格式与管理体系，Hudi 侧重记录级索引与近实时流式 Upsert，Iceberg 侧重多引擎中立元数据规范与大规模分析快照。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "apache-paimon",
+      "context": "在流式入湖与主键实时更新场景中，对比基于时间轴加双表类型的 Hudi 与基于 LSM-Tree 文件结构的 Paimon。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "delta-lake",
+      "context": "在开源数据湖仓事务层选型中，对比 Hudi 的增量处理管线能力与 Delta Lake 的 Spark/Databricks 生态整合。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "apache-spark",
+      "context": "提供完整的 Spark DataSource 与 SQL 集成，支持大规模批量与结构化流式 Upsert 写入及增量读取。"
+    }
+  ],
+  "summary": "支持记录级更新、删除与增量流式消费的开源数据湖表格式与湖仓管理框架。",
+  "description": "## 机制\n\nApache Hudi（Hadoop Upserts Deletes and Incrementals）最初由 Uber 于 2016 年开源以解决海量出行数据在对象存储上的近实时更新与合规删除难题，2020 年毕业成为 Apache 顶级项目。它不仅定义了开放表格式，还内置了面向增量数据管线的完整平台服务：\n\n1. **时间轴（Timeline）与文件组布局**：所有提交（Commit）、压缩（Compaction）与聚类（Clustering）操作均按严格递增时间戳记录在时间轴上，支撑 ACID 事务提交、时间旅行（Time Travel）与下游增量拉取（Incremental Query）。\n2. **双存储表类型**：**Copy-on-Write（CoW）** 在写入时直接重写受影响的 Parquet 文件，读性能最优；**Merge-on-Read（MoR）** 将增量更新快速追加到行式/列块 Delta Log 中，查询时按需合并并由后台异步 Compaction 归并，大幅降低流式写入延迟。\n3. **记录级索引与表服务**：内置 Bloom Filter、Bucket 与多模态元数据索引（Record-Level Index）快速定位主键所在文件组，并原生托管数据清理、Z-Order/Hilbert 聚类与并发控制（OCC / Non-blocking Concurrency）。\n\n## 边界与应用\n\nHudi 特别适合高频率 CDC 同步入湖、合规删改（如 GDPR）与分层增量数仓（Medallion Architecture）；由于功能涵盖表服务与索引管理，其配置项与运维调优复杂度通常高于纯元数据规范路线的 Iceberg，且不同引擎间往往需借助 Apache XTable 实现跨表格式互操作。\n\n## 参考\n\n- [Apache Hudi Official Documentation](https://hudi.apache.org/docs/overview/)\n- [Apache Hudi Technical Architecture](https://hudi.apache.org/tech-specs/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 55,
+  "official_site": "https://hudi.apache.org"
+}

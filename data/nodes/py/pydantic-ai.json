@@ -1,0 +1,73 @@
+{
+  "id": "pydantic-ai",
+  "name": "PydanticAI",
+  "display_primary": "PydanticAI",
+  "display_secondary": "强类型 Python 智能体应用框架",
+  "aliases": [
+    "Pydantic AI",
+    "PydanticAI 智能体框架"
+  ],
+  "type": "framework",
+  "ecosystems": [
+    "llm-agent-ecosystem",
+    "python-ecosystem",
+    "open-source-ai-ecosystem"
+  ],
+  "domains": [
+    "agent-development",
+    "natural-language-processing",
+    "api-engineering"
+  ],
+  "abstraction_level": "framework_library",
+  "tags": [
+    "open-source",
+    "async"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-agent-framework"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "python"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "pydantic"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "ai-agent"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "structured-output",
+      "context": "以 Pydantic v2 模型约束智能体输出类型，自动校验结果并在校验失败时将结构化错误信息回传模型触发自修复重试。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "function-calling",
+      "context": "从 Python 函数类型注解与文档字符串自动派生工具 JSON Schema，并结合 RunContext 传递强类型运行时依赖。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "mcp",
+      "context": "内置 Model Context Protocol 客户端支持，可将外部 MCP 服务器暴露的工具安全挂载到智能体工具集中。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "opentelemetry",
+      "context": "遵循 OpenTelemetry GenAI 语义规范输出调用链与指标，无缝对接 Pydantic Logfire 或任意 OTLP 可观测性后端。"
+    }
+  ],
+  "summary": "Pydantic 团队打造的强类型 Python 智能体框架，主打结构化输出校验与依赖注入。",
+  "description": "## 机制与核心设计\n\nPydanticAI 是由 Python 核心数据校验库 Pydantic 的原班研发团队于 2024 年 12 月开源的生产级 AI 智能体框架，目标是将 FastAPI 在后端 Web 工程中确立的“标准 Python 类型注解驱动、低魔法抽象、高可测试性”体验引入生成式 AI 应用开发。\n\n与重度依赖隐式图状态字典或深层类继承体系的早期智能体框架不同，PydanticAI 通过泛型 `Agent[DepsType, OutputType]` 将工程契约完全显式化：\n\n- **强类型结构化输出与自动反思校验**：开发者声明期望的 Pydantic `BaseModel` 或联合类型作为 `output_type`，框架不仅在流式/非流式响应中实时执行 Pydantic 校验，还支持自定义 `@agent.output_validator` 业务规则检查；一旦失败，自动将精准校验错误反馈给模型进行受控重试。\n- **类型安全依赖注入（Dependency Injection）**：通过 `RunContext[DepsType]` 将数据库连接池、HTTP 客户端、当前用户鉴权凭据安全注入到动态系统提示词、工具函数与校验器中，使单元测试无需访问真实模型即可替换 Mock 依赖或使用 `TestModel` / `FunctionModel` 完整验证控制流。\n- **模型无关与标准协议原生集成**：统一支持 OpenAI、Anthropic、Gemini、DeepSeek、Bedrock、Vertex AI、Ollama 等主流模型提供商，原生支持 MCP 工具接入、基于图的确定性工作流（`pydantic-graph`）、人工审批延迟工具执行（Deferred Tools）以及符合 OpenTelemetry 规范的全链路追踪。\n\n## 工程定位\n\nPydanticAI 特别适合已有扎实 Python/FastAPI 后端规范、重视静态类型检查（mypy / pyright）、可测试性与低框架锁定成本的团队，用作生产服务内部可靠的结构化智能体执行层。\n\n## 参考\n\n- [PydanticAI 官方文档](https://ai.pydantic.dev/)\n- [PydanticAI GitHub 官方仓库](https://github.com/pydantic/pydantic-ai)",
+  "status": "active",
+  "origin": "ai_draft",
+  "first_released": "2024-12-02",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 62,
+  "official_site": "https://ai.pydantic.dev/"
+}

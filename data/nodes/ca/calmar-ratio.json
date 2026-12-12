@@ -1,0 +1,54 @@
+{
+  "id": "calmar-ratio",
+  "name": "Calmar Ratio",
+  "display_primary": "卡玛比率",
+  "display_secondary": "Calmar Ratio",
+  "aliases": [
+    "卡玛比率",
+    "卡尔玛比率",
+    "卡玛比",
+    "Calmar Ratio"
+  ],
+  "type": "metric",
+  "domains": [
+    "quantitative-finance",
+    "financial-risk-management"
+  ],
+  "ecosystems": [
+    "fintech-ecosystem",
+    "electronic-trading-ecosystem"
+  ],
+  "abstraction_level": "theoretical",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "quantitative-metric"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "maximum-drawdown",
+      "context": "以考察期内的最大回撤绝对值作为风险分母，衡量策略每承受一单位极端峰谷回撤所换取的年化复合回报。"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "sharpe-ratio",
+      "context": "针对波动率难以刻画连续亏损与极端路径回撤的不足，以最大回撤替代收益标准差来评价 CTA 与对冲基金绩效。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "information-ratio"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "sortino-ratio"
+    }
+  ],
+  "summary": "年化复合收益率与最大回撤绝对值之比，衡量策略承受极端回撤换取收益的效率。",
+  "description": "## 机制与定义\n\n卡玛比率（Calmar Ratio，名称源自 *California Managed Accounts Reports*）由基金经理 Terry W. Young 于 1991 年提出，最初用于评估商品交易顾问（CTA）与管理期货基金的风险收益表现，现已成为量化私募与多策略基金绩效归因的核心指标。其定义为考察区间内的年化复合收益率（CAGR，部分口径会扣除无风险利率）与同期最大回撤（MDD）绝对值之比：\n\n$$\\text{Calmar Ratio} = \\frac{\\text{CAGR}}{|\\text{MDD}|}$$\n\n按照 Young 最初的实务惯例，卡玛比率通常以**近 36 个月（3 年）**的滚动窗口计算，以便既捕捉跨市场周期的极端回撤，又及时反映策略近期状态；而在算法回测系统中，也常按完整回测区间计算（此口径与 Sterling Ratio / MAR Ratio 存在窗口与分母平滑差异，比较时须注明）。\n\n## 工程特性与边界局限\n\n- **直击实盘资金痛点**：相较基于收益标准差的夏普比率，卡玛比率直接面向投资者最敏感的“历史最深净值坑”，尤其适合评价高杠杆期货、趋势跟踪与可能遭遇尾部流动性枯竭的量化策略。\n- **对单次极值与观察窗口高度敏感**：最大回撤是一个顺序统计量极值，随着回测长度增加单调不减，且一次黑天鹅事件即可大幅压低整个周期的卡玛比率；反之，样本窗口过短或恰逢单边牛市则会虚高该比率。\n- **数据频率与恢复时长盲区**：按月频净值测算的最大回撤通常显著小于按日频或盘中逐笔净值测算的结果，从而人为抬高卡玛比率；此外该指标不体现回撤持续时间与净值修复速度，实务中需与回撤修复期、夏普比率及索提诺比率结合评估。\n\n## 参考\n\n- [Investopedia: Calmar Ratio Definition and Calculation](https://www.investopedia.com/terms/c/calmarratio.asp)\n- [CFA Institute: Portfolio Performance Evaluation & Drawdown Measures](https://www.cfainstitute.org/)\n",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 3,
+  "popular": 55,
+  "official_site": "https://www.investopedia.com/terms/c/calmarratio.asp"
+}

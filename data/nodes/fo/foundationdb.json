@@ -1,0 +1,80 @@
+{
+  "id": "foundationdb",
+  "name": "FoundationDB",
+  "display_primary": "FoundationDB",
+  "display_secondary": "Apple 分布式事务键值数据库",
+  "aliases": [
+    "FDB",
+    "FoundationDB 键值库"
+  ],
+  "type": "product",
+  "domains": [
+    "databases",
+    "distributed-systems",
+    "systems-programming"
+  ],
+  "ecosystems": [
+    "database-ecosystem",
+    "native-cpp-ecosystem",
+    "cloud_native"
+  ],
+  "abstraction_level": "framework_library",
+  "tags": [
+    "open-source",
+    "concurrency"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-product"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "apple"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "cpp",
+      "context": "核心分布式事务与仿真系统基于 C++ 与自研 Flow 异步 Actor 语言扩展构建。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "acid"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "mvcc"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "paxos"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "sharding"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "oltp",
+      "context": "对外提供跨任意多键的严格可串行化（Strict Serializability）分布式事务，充当大规模云服务的元数据与核心状态底座。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "wal",
+      "context": "将事务冲突检测（Resolver）、预写持久化日志（Transaction Log）与存储节点（Storage Server）解耦扩展。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "google-spanner",
+      "context": "同为支撑超大规模云服务的严格可串行化分布式存储底座，FoundationDB 聚焦纯有序键值内核加无状态数据模型层，Spanner 聚焦内置关系 SQL 与全局物理时钟。"
+    }
+  ],
+  "summary": "Apple 开源的强一致性分布式有序键值存储，以确定性仿真测试与分层架构著称。",
+  "description": "## 机制\n\nFoundationDB 创立于 2009 年，2015 年被 Apple 收购并用于支撑 iCloud / CloudKit 核心基础设施，2018 年正式开源（Apache-2.0）。其在分布式数据库工程史上具有两项深远影响力的标志性创新：\n\n1. **极简内核 + 无状态分层（Layers）架构**：内核刻意保持最小化，仅提供单一全局有序键值空间与严格的 **ACID 严格可串行化（Strict Serializability / SSI）** 跨键事务。其事务流水线将全局版本分配（Master/Sequencer）、冲突检测（Commit Proxy & Resolver）、持久化日志（Transaction Log，基于 Paxos 协调）与多副本存储节点（Storage Server，支持 SQLite/Redwood B-Tree/RocksDB 引擎）彻底解耦；文档模型、图模型、记录层（Record Layer）与元数据服务均作为无状态 Layer 构建在其上。\n2. **确定性仿真测试（Deterministic Simulation Testing，DST）**：研发团队编写了基于 C++ 的异步 Actor 扩展语言 **Flow**，将网络包传输、磁盘 I/O、时钟与随机故障全部抽象为可注入确定性伪随机种子的虚拟环境，能够在单台机器的单线程中以超现实速度模拟整个分布式集群的断网、机器宕机与磁盘比特翻转，并 100% 复现任意深层并发 Bug。\n\n## 边界与应用\n\nFoundationDB 广泛应用于 Apple CloudKit、Snowflake 元数据服务、Adobe 与众多分布式存储/湖仓元数据引擎；但其设计针对短小事务（默认硬限 5 秒事务存活期与 10 MB 单事务写入量），不支持长耗时分析扫描，且需要上层 Layer 自行实现 SQL、模式管理与二级索引。\n\n## 参考\n\n- [FoundationDB Official Documentation](https://apple.github.io/foundationdb/)\n- [SIGMOD 2021: FoundationDB: A Distributed Unbundled Transactional Key Value Store](https://www.foundationdb.org/files/fdb-paper.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 52,
+  "official_site": "https://www.foundationdb.org"
+}

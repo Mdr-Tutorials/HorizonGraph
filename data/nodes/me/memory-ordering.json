@@ -1,0 +1,68 @@
+{
+  "id": "memory-ordering",
+  "name": "Memory Ordering",
+  "display_primary": "内存序",
+  "display_secondary": "Memory Ordering",
+  "aliases": [
+    "内存序",
+    "内存顺序",
+    "Memory Order",
+    "内存访问重排"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot",
+    "languages_runtimes",
+    "native-cpp-ecosystem",
+    "rust-ecosystem",
+    "x86-ecosystem",
+    "arm-ecosystem"
+  ],
+  "domains": [
+    "computer-architecture",
+    "systems-programming",
+    "programming-languages",
+    "low-latency-systems"
+  ],
+  "abstraction_level": "hardware",
+  "tags": [
+    "concurrency",
+    "memory-model"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "concurrency-theory"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "memory-model"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cache-coherence",
+      "context": "在多核缓存一致性协议之上，写缓冲区与失效队列使不同核心对读写生效次序的观测出现硬件级重排。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "memory-barrier",
+      "context": "借助硬件内存屏障指令与编译器栅栏在关键同步点禁止跨边界的加载与存储重排。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "lock-free-programming"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "rcu"
+    }
+  ],
+  "summary": "规定处理器与编译器对并发读写操作可见顺序及重排约束的底层规则体系。",
+  "description": "## 概述\n\n内存序（Memory Ordering）描述现代多核处理器微架构与优化编译器对内存中读写操作执行及对外可见次序的约束规则。在单线程视角下，只要不改变程序可观测语义（as-if 规则），编译器指令重排以及 CPU 的乱序执行、存储缓冲区（Store Buffer）与失效队列（Invalidate Queue）可大幅提升指令级并行度；但在多线程共享内存并发场景下，这些优化会导致一个核心看到的读写顺序偏离源码书写顺序，必须通过明确的内存序契约建立跨线程同步。\n\n## 核心机制\n\n- **硬件强序与弱序谱系**：\n  - **顺序一致性（Sequential Consistency, SC）**：理论最直觉模型，所有核心观测到统一全局交错顺序，但硬件实现代价极高。\n  - **TSO（Total Store Order）**：以 x86-64 为代表，仅允许“写后读（Store-Load）”因写缓冲区发生重排，保留 Load-Load、Load-Store 与 Store-Store 顺序。\n  - **弱序模型（Weak / Relaxed Ordering）**：以 Arm64 与 RISC-V（RVWMO）为代表，几乎允许无依赖读写任意重排，需显式通过 `DMB`/`LDAR`/`STLR` 或 `FENCE` 指令约束顺序，从而换取更高能效与访存吞吐。\n- **编程语言原子内存序层次**：C11/C++11 与 Rust 抽象出跨架构的标准原子内存序：`Relaxed`（仅保单变量原子性与修改序，无跨变量同步）、`Acquire`/`Release`（建立跨线程 synchronizes-with 与 happens-before 偏序关系，足以支撑绝大多数互斥锁、无锁队列与指针发布）、`AcqRel`（读改写双向语义）以及 `SeqCst`（额外保证全程序所有 SeqCst 操作存在单一全局总序）。\n\n## 边界与应用\n\n内存序是编写无锁数据结构、高性能同步原语（futex/spinlock/RCU）及内核驱动必须掌握的底层前提。常见误区包括将 x86 TSO 上“碰巧通过测试”的缺省弱序代码误认为跨平台正确（迁移至 Arm64 立即出现隐蔽竞态），或误以为 `volatile` 具备线程同步内存序语义。在非极端热点路径中，优先使用高层同步原语或默认 `SeqCst`/`Acquire-Release` 远比盲目追求 `Relaxed` 更可靠。\n\n## 参考\n\n- [cppreference: std::memory_order](https://en.cppreference.com/w/cpp/atomic/memory_order)\n- [Rust Atomics and Locks: Chapter 3 Memory Ordering](https://marabos.nl/atomics/memory-ordering.html)\n- [Linux Kernel Memory Model (LKMM)](https://docs.kernel.org/core-api/wrappers/memory-barriers.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 5,
+  "popular": 66,
+  "official_site": "https://en.cppreference.com/w/cpp/atomic/memory_order"
+}

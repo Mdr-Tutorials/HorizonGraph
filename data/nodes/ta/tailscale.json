@@ -1,0 +1,74 @@
+{
+  "id": "tailscale",
+  "name": "Tailscale",
+  "display_primary": "Tailscale",
+  "display_secondary": "基于 WireGuard 的零配置网状 VPN",
+  "aliases": [
+    "Tailscale 组网",
+    "Tailscale VPN",
+    "Tailnet"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "zero-trust-ecosystem",
+    "networking_security"
+  ],
+  "domains": [
+    "networking",
+    "security",
+    "cloud-infrastructure",
+    "devops"
+  ],
+  "abstraction_level": "application_tool",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cloud-and-infra-service"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "wireguard"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "vpn"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "zero-trust"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "nat",
+      "context": "结合 STUN/ICE 打洞算法与 DERP 中继节点自动穿透家庭宽带、企业防火墙与运营商级 CGNAT 建立直连隧道。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "stun",
+      "context": "通过 STUN 探测客户端公网映射地址与端口分配规律，协调两端节点同步执行 UDP NAT 穿透。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "oidc",
+      "context": "控制平面委托 Google、GitHub、Okta、Entra ID 等外部身份提供商完成 OIDC/SSO 登录认证并签发节点身份。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "acl",
+      "context": "使用声明式 Tailnet 策略文件按用户身份、分组与设备标签下发细粒度零信任网络访问控制与 SSH 授权规则。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dns",
+      "context": "内置 MagicDNS 与 Split DNS，为私网内节点自动解析可读主机名并按域路由内网 DNS 查询。"
+    }
+  ],
+  "summary": "基于 WireGuard 协议的零配置点对点网状 VPN 与零信任访问服务。",
+  "description": "Tailscale 是一种基于 WireGuard 协议构建的现代点对点网状 VPN（Mesh VPN）与零信任网络访问（ZTNA）服务。传统中心辐射式 VPN 将所有流量汇聚至单一集中网关并依赖手工分发配置文件与静态密钥，而 Tailscale 将**控制平面**与**数据平面**解耦，使跨云、办公室与移动终端的设备能够在数分钟内组建全互联加密私网（Tailnet）。\n\n## 机制\n\n数据平面完全基于端到端加密的 **WireGuard** 隧道（客户端开源实现包含 `wireguard-go` 及各平台集成），每台设备本地生成公私钥对，控制服务器（Coordination Server）仅分发节点公钥、虚拟私网 IP（`100.64.0.0/10` CGNAT 地址段）、候选网络端点与策略规则，无法解密用户业务数据包。身份认证由现有外部身份提供商（OIDC/SAML SSO）承担，并结合声明式 **ACL/Grants 策略文件**精确控制谁能以何种端口或协议访问哪些设备。\n\n在复杂网络连通性层面，Tailscale 借助 STUN、端口映射探测与类似 ICE 的双端并发发包技术完成绝大多数对称与非对称 **NAT 穿透（NAT Traversal）**；当企业防火墙完全阻断 UDP 直连时，流量自动降级至基于 HTTPS/TLS 的全球 **DERP（Detoured Encrypted Routing Protocol）** 中继服务器转发，且中继节点同样只见 WireGuard 密文。围绕该网络底座，Tailscale 还延伸出 MagicDNS、子网路由器（Subnet Router）、出口节点（Exit Node）、基于身份的 Tailscale SSH 以及受控公网暴露（Funnel）。需注意的是，虽然 Tailscale 客户端主体开源且社区存在兼容的开源自建控制平面 Headscale，但官方托管控制平面本身为闭源商业服务，对完全离线自主控制有刚性要求的团队需评估自建方案。\n\n## 参考\n\n- [Tailscale 官方文档](https://tailscale.com/kb/)\n- [Tailscale 工作原理深度解析](https://tailscale.com/blog/how-tailscale-works)\n- [How NAT Traversal Works（Tailscale 工程博客）](https://tailscale.com/blog/how-nat-traversal-works)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 76,
+  "official_site": "https://tailscale.com"
+}

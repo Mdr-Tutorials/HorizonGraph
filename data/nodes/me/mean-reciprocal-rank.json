@@ -1,0 +1,50 @@
+{
+  "id": "mean-reciprocal-rank",
+  "name": "Mean Reciprocal Rank",
+  "display_primary": "平均倒数排名",
+  "display_secondary": "Mean Reciprocal Rank · MRR",
+  "abbreviation": "MRR",
+  "aliases": [
+    "平均倒数排名",
+    "平均排名倒数",
+    "MRR",
+    "Mean Reciprocal Rank"
+  ],
+  "type": "metric",
+  "domains": [
+    "recommender-systems",
+    "natural-language-processing",
+    "machine-learning"
+  ],
+  "ecosystems": [
+    "ai_data_science",
+    "llm-agent-ecosystem"
+  ],
+  "abstraction_level": "theoretical",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "recommender-metric"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "ndcg-metric"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "learning-to-rank"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "reranking"
+    }
+  ],
+  "summary": "多条查询首个相关结果排名倒数的平均值，用于评测搜索、问答与检索首位命中质量。",
+  "description": "## 机制与定义\n\n平均倒数排名（Mean Reciprocal Rank，简称 MRR）是信息检索、开放域问答（QA）、代码搜索与检索增强生成（RAG）召回重排评测中的核心排序指标。对于查询集合 $Q$ 中的每条查询 $q$，记排序结果列表中**第一个**相关文档（或正确答案）出现的位序为 $\\text{rank}_q$（从 1 开始计数），其倒数排名为 $1 / \\text{rank}_q$（若截断位序 $K$ 内无相关结果则记为 0）；整个测试集上的 MRR 定义为：\n\n$$\\text{MRR} = \\frac{1}{|Q|} \\sum_{q=1}^{|Q|} \\frac{1}{\\text{rank}_q}$$\n\n若截断到前 $K$ 位（如 MS MARCO 基准常用的 `MRR@10`），首位命中得分为 1，第二位为 0.5，第三位为 0.333，体现出对列表头部位置的强敏感性。\n\n## 适用场景与局限\n\n- **单答案与导航类任务优势**：在导航搜索（寻找特定官网）、事实型问答、实体链接以及 RAG 向量召回/重排（只要最相关文档进入前几位即可支撑生成）场景中，MRR 简洁且直观反映用户找到首个有效答案的浏览成本。\n- **忽略多相关项与分级相关性**：MRR 仅关注**首个**相关结果的位置，完全忽略排名其后的其余相关文档，也不支持多等级相关性标注（如 0–3 分相关度）。因此，当推荐信息流或综合搜索需要同时评估多个相关结果及不同相关等级时，通常改用或配合使用 NDCG 与 MAP（Mean Average Precision）。\n- **统计稳定性**：MRR 对第 1 名与第 2 名之间的差异赋予 0.5 的巨大分差，远高于第 5 名与第 10 名之间的 0.1 分差；且倒数刻度不满足区间尺度，解释均值提升时需结合置信区间与显著性检验。\n\n## 参考\n\n- [Voorhees, The TREC-8 Question Answering Track Report (NIST 1999)](https://trec.nist.gov/pubs/trec8/papers/qa_report.pdf)\n- [Craswell, Mean Reciprocal Rank, Encyclopedia of Database Systems](https://link.springer.com/referenceworkentry/10.1007/978-0-387-39940-9_488)\n",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 68,
+  "official_site": "https://trec.nist.gov/pubs/trec8/papers/qa_report.pdf"
+}

@@ -1,0 +1,55 @@
+{
+  "id": "click-through-rate",
+  "name": "Click-Through Rate",
+  "display_primary": "点击率",
+  "display_secondary": "Click-Through Rate · CTR",
+  "abbreviation": "CTR",
+  "aliases": [
+    "点击率",
+    "点击通过率",
+    "CTR",
+    "Click-Through Rate"
+  ],
+  "type": "metric",
+  "domains": [
+    "recommender-systems",
+    "machine-learning",
+    "statistics"
+  ],
+  "ecosystems": [
+    "ai_data_science",
+    "platform-commerce-ecosystem"
+  ],
+  "abstraction_level": "theoretical",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "recommender-metric"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "conditional-probability",
+      "context": "在点击率预估（pCTR）中将点击率建模为给定用户、候选物品与展示上下文下的点击条件概率 P(click=1 | u, i, c)。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "conversion-rate"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "funnel-analysis"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "ndcg-metric"
+    }
+  ],
+  "summary": "内容或广告被点击次数与总曝光次数之比，衡量推荐、搜索与投放吸引力的核心指标。",
+  "description": "## 机制与定义\n\n点击率（Click-Through Rate，简称 CTR）是信息流推荐、搜索引擎与计算广告系统中最基础的线上互动指标，定义为统计窗口内有效点击次数与有效曝光次数之比：\n\n$$\\text{CTR} = \\frac{\\text{Clicks}}{\\text{Impressions}}$$\n\n在工业级排序与竞价架构中，CTR 既是 A/B 测试的核心观测指标，也是核心预估目标（pCTR，即预测条件概率 $P(\\text{click}=1 \\mid u, i, c)$）。在按点击计费（CPC）广告竞价中，平台常依据 $\\text{eCPM} = 1000 \\times \\text{pCTR} \\times \\text{Bid}$ 对候选广告排序，因此 pCTR 的概率校准（Calibration，避免系统性高估或低估）与排序区分度（常用 ROC-AUC / GAUC 离线衡量）同等重要。\n\n## 统计口径与工程局限\n\n- **曝光口径差异**：不同系统对“有效曝光”的埋点定义（如服务端下发即计曝光，或客户端视口可见面积超过阈值且停留超过 1 秒才计有效曝光）以及去重粒度（PV 级 vs UV 级）会显著改变 CTR 绝对数值。\n- **位置偏差与选择偏差**：排在页面顶部的结果天然获得更高点击率（Position Bias），直接用观测 CTR 训练模型会强化马太效应；需在训练与评估中引入位置特征纠偏或反事实估计（IPS）。\n- **标题党与短期目标陷阱**：单纯最大化 CTR 极易诱导低质、猎奇或“标题党”内容胜出，损害用户长期留存与生态健康；现代推荐系统通常通过多目标排序联合优化 CTR、停留时长、完播率、转化率（CVR）及负反馈率。\n\n## 参考\n\n- [Google Machine Learning Crash Course: Recommendation Systems Overview](https://developers.google.com/machine-learning/recommendation/overview)\n- [McMahan et al., Ad Click Prediction: a View from the Trenches (KDD 2013)](https://research.google/pubs/ad-click-prediction-a-view-from-the-trenches/)\n",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 82,
+  "official_site": "https://developers.google.com/machine-learning/recommendation/overview"
+}

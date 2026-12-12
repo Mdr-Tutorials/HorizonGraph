@@ -1,0 +1,63 @@
+{
+  "id": "prefect",
+  "name": "Prefect",
+  "display_primary": "Prefect",
+  "display_secondary": "现代 Python 工作流编排框架",
+  "aliases": [
+    "Prefect 编排框架"
+  ],
+  "type": "framework",
+  "domains": [
+    "data-engineering",
+    "devops",
+    "mlops"
+  ],
+  "ecosystems": [
+    "python-ecosystem",
+    "big-data-ecosystem",
+    "devops_tooling"
+  ],
+  "abstraction_level": "framework_library",
+  "tags": [
+    "open-source"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-and-cloud-framework"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "python",
+      "context": "直接基于原生 Python 函数与异步协程，通过轻量装饰器将任意脚本升级为可观测容错工作流。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "etl",
+      "context": "编排带有动态分支、并发映射与细粒度重试的批处理及事件驱动 ETL 数据管线。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "elt",
+      "context": "调度数据入湖与云数仓 SQL 转换作业，结合自动化事件触发告警与恢复策略。"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "apache-airflow",
+      "context": "针对 Airflow 静态 DAG 约束、重型调度器耦合与动态循环任务表达受限等问题，转向以原生动态 Python 代码为核心的编排架构。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "ray-framework",
+      "context": "可通过官方 prefect-ray 任务执行器将并发任务分发至 Ray 集群进行分布式计算。"
+    }
+  ],
+  "summary": "以原生 Python 函数构建动态容错数据与机器学习管线的现代工作流编排框架。",
+  "description": "## 机制\n\nPrefect 由 Jeremiah Lowin（曾为 Apache Airflow PMC 成员）创立，核心理念聚焦于“负工程（Negative Engineering）”——即把数据工程师在生产环境中大量消耗在重试、超时、状态缓存、异常通知与并发调度上的防御性样板代码标准化为轻量编排原语：\n\n1. **动态无约束 Python 编排（No Static DAG）**：只需在普通 Python 函数上添加 `@flow` 与 `@task` 装饰器即可运行；支持任意 `if/else` 条件分支、动态循环、`async/await` 异步并发与运行时子流（Subflow）生成，无需提前静态序列化整个任务拓扑。\n2. **混合执行模型（Work Pools & Workers）**：控制面（自托管 Prefect Server 或 Prefect Cloud）仅负责状态编排、事件驱动自动化与可观测追踪，实际业务代码与敏感数据始终停留在用户自有的 Docker、Kubernetes、ECS 或本地进程 Worker 中执行。\n3. **弹性容错原语**：原生提供指数退避重试、基于输入哈希的结果持久化缓存（Caching）、并发速率限制（Concurrency Limits）以及面向 AI/ML 推理任务的事件触发自动化。\n\n## 边界与应用\n\nPrefect 上手门槛极低，适合快速将既有 Python 数据处理、爬虫、特征工程与 AI 工作流产品化；但在强声明式表级数据资产建模与开箱即用的跨工具列级血缘治理方面，深度不如以资产为核心设计的 Dagster。\n\n## 参考\n\n- [Prefect Official Documentation](https://docs.prefect.io/)\n- [Prefect GitHub Repository](https://github.com/PrefectHQ/prefect)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 55,
+  "official_site": "https://www.prefect.io"
+}

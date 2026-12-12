@@ -1,0 +1,57 @@
+{
+  "id": "ddr5",
+  "name": "DDR5 SDRAM",
+  "abbreviation": "DDR5",
+  "display_primary": "DDR5",
+  "display_secondary": "第五代双倍数据率同步动态随机存储器",
+  "aliases": [
+    "DDR5 内存标准",
+    "DDR5 SDRAM",
+    "第五代双倍数据率内存"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "hardware_iot",
+    "x86-ecosystem",
+    "arm-ecosystem"
+  ],
+  "domains": [
+    "computer-architecture",
+    "digital-design",
+    "semiconductor-engineering",
+    "high-performance-computing"
+  ],
+  "abstraction_level": "hardware",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "hardware-specification"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "dram"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "memory-hierarchy",
+      "context": "在服务器与个人计算平台的存储层次中承担大容量高带宽主存核心职责。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "hbm"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "gddr6x"
+    }
+  ],
+  "summary": "JEDEC 制定的第五代双倍数据率内存标准，引入双独立子通道与片上 ECC。",
+  "description": "## 概述\n\nDDR5 SDRAM（Double Data Rate 5 Synchronous Dynamic Random-Access Memory，规范编号 JESD79-5）是由 JEDEC 固态技术协会于 2020 年发布的第五代主流系统动态随机存取存储器标准。面对现代多核 CPU 核心数量持续暴涨带来的单核可用内存带宽摊薄瓶颈，DDR5 在保持低工作电压（1.1V）的同时，将起步速率拉升至 4800 MT/s 并沿规范演进至 6400–8800 MT/s 以上，同时通过子通道重构大幅提升并发访存效率。\n\n## 核心机制\n\n- **单 DIMM 双独立 32 位子通道架构**：与 DDR4 单根内存条提供一条 64 位数据通道不同，每根 DDR5 DIMM 将总线拆分为两条独立的 32 位数据通道（加 ECC 为 40 位），各配独立命令/地址总线，并将突发长度（Burst Length）倍增至 BL16，使单次访问精准匹配现代 CPU 64 字节缓存行，显著提升随机小粒度读写的通道并发利用率。\n- **片上 ECC（On-Die ECC）与 Bank 组扩容**：随着高密度 DRAM 工艺微缩带来单比特翻转率上升，DDR5 在颗粒内部强制集成片上纠错电路（SEC）以维持芯片良率与存储阵列可靠性；Bank 数量翻倍至 32 个（8 个 Bank Group），并引入同组刷新（Same-Bank Refresh）使其他 Bank 在局部刷新期间仍可响应读写。\n- **板载电源管理（PMIC）与信号均衡**：将核心电压调节从主板转移至内存模组上的 PMIC（Power Management IC）改善供电噪声与能效，并在高速数据接收端引入判决反馈均衡（DFE）抵御码间干扰；服务器生态亦同步衍生出 MRDIMM/MCR DIMM 与 CUDIMM（时钟驱动模组）进一步突破速率上限。\n\n## 边界与应用\n\n需要明确区分的是，DDR5 颗粒内置的 **On-Die ECC** 仅纠正 DRAM 存储单元内部错误，并不保护内存颗粒与 CPU 内存控制器之间高速总线上的传输误码；企业级服务器高可靠场景仍需配备带独立纠错颗粒的真 ECC DIMM（每子通道 40 位）。与 3D 堆叠、贴近计算裸片的 HBM 相比，DDR5 峰值带宽低一个数量级，但拥有极佳的成本容量比与模块化扩展能力。\n\n## 参考\n\n- [JEDEC JESD79-5: DDR5 SDRAM Standard](https://www.jedec.org/standards-documents/docs/jesd79-5)\n- [Micron Technical Brief: DDR5 Architecture & Key Innovations](https://www.micron.com/products/memory/dram-components/ddr5-sdram)",
+  "status": "active",
+  "origin": "ai_draft",
+  "first_released": "2020-07-14",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 84,
+  "official_site": "https://www.jedec.org/standards-documents/docs/jesd79-5"
+}

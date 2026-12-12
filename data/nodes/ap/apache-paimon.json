@@ -1,0 +1,81 @@
+{
+  "id": "apache-paimon",
+  "name": "Apache Paimon",
+  "display_primary": "Apache Paimon",
+  "display_secondary": "流式实时湖仓存储框架",
+  "aliases": [
+    "Paimon",
+    "Flink Table Store"
+  ],
+  "type": "framework",
+  "domains": [
+    "data-engineering",
+    "databases",
+    "distributed-systems"
+  ],
+  "ecosystems": [
+    "big-data-ecosystem",
+    "database-ecosystem",
+    "jvm-ecosystem"
+  ],
+  "abstraction_level": "framework_library",
+  "tags": [
+    "open-source"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-and-cloud-framework"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "apache-software-foundation",
+      "context": "前身为 Apache Flink Table Store，2024 年正式毕业成为 Apache 软件基金会顶级开源项目。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "lakehouse"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "lsm-tree"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "acid"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "parquet",
+      "context": "在对象存储上使用 Parquet 或 ORC 列式文件作为 LSM-Tree 各层有序数据文件（SSTable）。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cdc",
+      "context": "针对实时数仓场景提供整库 CDC 同步入湖、部分列更新（Partial Update）与标准 Changelog 生成。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "apache-flink",
+      "context": "与 Apache Flink 深度协同实现基于 Checkpoint 的精确一次（Exactly-Once）流式提交与低延迟增量流读。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "apache-spark",
+      "context": "提供完整的 Spark SQL 读写、时间旅行与批处理表维护集成。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "delta-lake",
+      "context": "在流批一体湖仓存储层选型中，对比以 LSM-Tree 主键合并与流式 Changelog 为核心的 Paimon 与以 Spark/批式事务日志为起点的 Delta Lake。"
+    }
+  ],
+  "summary": "融合 LSM-Tree 与列式数据湖文件的流批一体开源湖仓存储格式与框架。",
+  "description": "## 机制\n\nApache Paimon（原名 Flink Table Store）起源于阿里与 Apache Flink 社区针对实时流式湖仓的工程实践，于 2024 年 3 月正式晋升为 Apache 顶级项目。其核心创新在于将数据库领域的 **LSM-Tree（日志结构合并树）** 思想直接引入云端对象存储上的开放列式文件体系：\n\n1. **对象存储上的 LSM-Tree 主键表**：数据按分桶（Bucket）划分为有序的 Parquet/ORC 文件层级，流式写入直接生成 L0 文件并随 Flink Checkpoint 原子提交快照（Snapshot），后台异步执行分层 Compaction，彻底消除传统湖表高频小更新的写放大与读放大困境。\n2. **多模态 Merge Engine 与 Changelog Producer**：支持去重（Deduplicate）、部分列更新（Partial Update，适配宽表多流拼接）与预聚合（Aggregation）等多种合并引擎；配合 `full-compaction` 或 `lookup` 模式自动产出一手标准变更日志（Changelog），使数据湖本身能够充当“可查询的流式消息层”。\n3. **多引擎开放互通**：除一等支持 Flink 流批一体读写外，也广泛兼容 Apache Spark、Trino、StarRocks 与 Apache Doris 等主流分析引擎。\n\n## 边界与应用\n\nPaimon 尤其契合需要以分钟甚至秒级新鲜度承接海量 CDC 同步、多流宽表拼接并替代部分中间 Kafka 层的实时流式湖仓架构；在多云 SaaS 商业生态广度方面，目前仍处于追赶 Apache Iceberg 的快速扩张期。\n\n## 参考\n\n- [Apache Paimon Official Documentation](https://paimon.apache.org/docs/master/)\n- [Apache Paimon GitHub Repository](https://github.com/apache/paimon)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 3,
+  "popular": 44,
+  "official_site": "https://paimon.apache.org"
+}

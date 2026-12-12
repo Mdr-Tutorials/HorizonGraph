@@ -1,0 +1,62 @@
+{
+  "id": "passkeys",
+  "name": "Passkeys",
+  "display_primary": "通行密钥",
+  "display_secondary": "Passkeys",
+  "aliases": [
+    "通行密钥",
+    "无密码密钥",
+    "FIDO2 通行密钥",
+    "多设备 FIDO 凭证"
+  ],
+  "type": "concept",
+  "domains": [
+    "security",
+    "web-development",
+    "cryptography"
+  ],
+  "ecosystems": [
+    "iam-ecosystem",
+    "w3c-standards-ecosystem",
+    "cryptography-pki-ecosystem"
+  ],
+  "abstraction_level": "application_tool",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "authentication"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "webauthn",
+      "context": "基于 W3C WebAuthn 协议在客户端认证器与依赖方服务器间完成无密码挑战-响应认证。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "public-key-cryptography",
+      "context": "为每个站点生成独立非对称密钥对，服务端仅存公钥，避免数据库泄露导致密码撞库。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "digital-signature",
+      "context": "认证器在本地用户核验后用私钥对服务端随机挑战和来源域名执行签名，阻断凭证重放与钓鱼。"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "totp",
+      "context": "相比可被实时反向代理钓鱼截取的一次性动态口令，通行密钥将签名与浏览器来源域名强绑定并支持跨设备同步，大幅降低账户接管风险。"
+    }
+  ],
+  "summary": "基于 WebAuthn 与公钥密码的抗钓鱼无密码登录凭证，支持跨设备安全同步。",
+  "description": "## 机制与核心安全属性\n\n通行密钥（Passkeys）是由 FIDO 联盟与 Apple、Google、Microsoft 等平台厂商共同推动的消费级**多设备 FIDO 认证凭证**形态，建立在 W3C WebAuthn 与 CTAP2 标准之上。用户注册账户时，设备认证器为目标依赖方（Relying Party）生成唯一一对非对称密钥：公钥上传服务端保存，私钥留存于用户设备或端到端加密的平台钥匙串中。\n\n登录过程中，浏览器或操作系统向认证器传入服务端随机挑战（Challenge）与精确来源域名（Origin），用户在本地通过 Face ID、Touch ID、Windows Hello 或设备 PIN 完成用户验证（User Verification）后，认证器仅对匹配域名的请求输出数字签名。其安全优势在于：\n- **天然抗钓鱼**：即使攻击者搭建高度仿真的中间人反向代理网站，因浏览器校验的 Origin 不匹配，认证器拒绝签发有效签名。\n- **抗撞库与零共享秘密**：服务端不保存口令或哈希，即便服务端数据泄露也无法逆推用户私钥。\n- **单步多因素体验**：将“持有设备/凭证”与“生物特征或本地解锁”合二为一。\n\n## 同步模式与工程边界\n\n与早期绑定单一物理安全钥匙（Device-bound Credential）不同，主流通行密钥通过端到端加密云同步（iCloud 钥匙串、Google 密码管理器及第三方密码管理器）解决设备丢失后的恢复难题，并借助二维码与低功耗蓝牙近场校验（Hybrid Transport / caBLE）实现跨生态登录。\n\n需注意，云同步通行密钥在便利性与极高安全合规（如要求私钥永不离开 FIPS 硬件安全模块的政企场景）之间存在权衡；后者仍需在 WebAuthn 注册策略中要求硬件绑定凭证与认证器证明（Attestation）。\n\n## 参考\n\n- [FIDO Alliance：Passkeys 介绍与规范概览](https://fidoalliance.org/passkeys/)\n- [Passkeys.dev：W3C 与 FIDO 社区开发者指南](https://passkeys.dev/)\n- [W3C Web Authentication (WebAuthn) 规范](https://www.w3.org/TR/webauthn-2/)",
+  "official_site": "https://fidoalliance.org/passkeys/",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 78
+}

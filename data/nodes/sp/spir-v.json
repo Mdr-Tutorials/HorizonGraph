@@ -1,0 +1,61 @@
+{
+  "id": "spir-v",
+  "name": "SPIR-V",
+  "abbreviation": "SPIR-V",
+  "display_primary": "SPIR-V",
+  "display_secondary": "Standard Portable Intermediate Representation V",
+  "aliases": [
+    "SPIR-V 中间表示",
+    "标准可移植中间表示",
+    "SPIR-V 二进制格式"
+  ],
+  "type": "format",
+  "ecosystems": [
+    "graphics-api-ecosystem",
+    "gpu-computing"
+  ],
+  "domains": [
+    "graphics",
+    "compilers",
+    "real-time-rendering",
+    "high-performance-computing"
+  ],
+  "abstraction_level": "runtime_vm",
+  "tags": [
+    "compiler",
+    "open-source"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "graphics-asset-format"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "khronos-group",
+      "context": "由 Khronos Group 制定核心二进制规范与扩展注册表，并维护开源 SPIRV-Tools 验证与优化工具链。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "shader",
+      "context": "以 32 位定长字流与 SSA 形式编码图形渲染管线着色器及通用并行计算核函数逻辑。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "vulkan"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "webgpu"
+    }
+  ],
+  "summary": "Khronos 制定的二进制着色器与并行计算中间表示格式，服务 Vulkan 与 OpenCL。",
+  "description": "## 概述\n\nSPIR-V（Standard Portable Intermediate Representation V）是 Khronos Group 制定的开放标准二进制中间表示（IR）格式，用于统一表达 GPU 图形着色器（顶点、片元、几何、网格、光线追踪）与并行计算核函数。它彻底改变了传统 OpenGL 驱动必须在运行期各自内嵌复杂文本语言解析器的局面，把“高级着色语言前端编译”与“GPU 驱动后端机器码生成”干净解耦。\n\n## 核心机制\n\n- **紧凑 32 位字流与原生 SSA 结构**：SPIR-V 模块由一系列 32 位整数构成的指令流组成，显式保留结构化控制流（Structured Control Flow）、强类型系统、静态单赋值（SSA）值编号与丰富的装饰元数据（Decoration，如描述符绑定号、内存布局与精度修饰），大幅减轻 GPU 驱动的解析与验证负担。\n- **多前端语言与多后端生态枢纽**：上游可由 GLSL（`glslang`）、HLSL（DirectX Shader Compiler）、Rust（`rust-gpu`）、Slang、OpenCL C 与 SYCL 离线编译生成；下游除直接被 Vulkan、OpenCL 2.1+/3.0 与 OpenGL 4.6 驱动摄入外，还可通过 SPIRV-Cross、Naga 或 Tint 无损翻译为 Metal Shading Language（MSL）、HLSL 或 WebGPU 的 WGSL。\n- **模块化能力声明与离线验证**：每个模块头部必须声明所需 `Capability` 与扩展列表，配合开源工具链 `spirv-val`、`spirv-opt` 可在构建期完成静态合法性校验与跨平台 IR 优化，同时避免明文着色器源码随发行包直接暴露。\n\n## 边界与应用\n\nSPIR-V 虽跨厂商统一了 Vulkan 与 OpenCL 的核函数分发格式，但不同执行环境（Vulkan Shader 与 OpenCL Kernel）仍各自限定允许使用的执行模型、内存模型与寻址能力，模块并非无条件跨 API 通用。随着 DirectX 生态逐步探索对 SPIR-V 的更深层互操作（如 Shader Model 7 路线图讨论），SPIR-V 正进一步巩固其在跨平台 GPU 编译中枢中的地位。\n\n## 参考\n\n- [Khronos Group: SPIR-V Overview & Specification](https://www.khronos.org/spir/)\n- [SPIR-V Unified Specification](https://registry.khronos.org/SPIR-V/specs/unified1/SPIRV.html)\n- [Khronos SPIRV-Tools Repository](https://github.com/KhronosGroup/SPIRV-Tools)",
+  "status": "active",
+  "origin": "ai_draft",
+  "first_released": "2015-11-16",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 62,
+  "official_site": "https://www.khronos.org/spir/"
+}

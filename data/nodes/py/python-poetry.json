@@ -1,0 +1,57 @@
+{
+  "id": "python-poetry",
+  "name": "Poetry",
+  "display_primary": "Poetry",
+  "display_secondary": "Python 依赖管理与打包工具",
+  "aliases": [
+    "Python Poetry",
+    "Poetry 包管理器"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "python-ecosystem",
+    "devops_tooling"
+  ],
+  "domains": [
+    "programming-languages",
+    "language-tooling",
+    "devops",
+    "software-supply-chain"
+  ],
+  "abstraction_level": "application_tool",
+  "tags": [
+    "open-source"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-and-build-tool"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "python"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "toml",
+      "context": "以 pyproject.toml 声明项目元数据、依赖组与构建后端，并生成确定性锁文件 poetry.lock。"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "pip",
+      "context": "针对早期 pip、requirements.txt 与 setup.py 割裂且缺乏确定性锁文件的痛点，引入统一项目声明、依赖求解与发布工作流。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "uv-python"
+    }
+  ],
+  "summary": "基于 pyproject.toml 与锁文件的 Python 依赖管理与打包工具。",
+  "description": "Poetry 是 Python 生态中广泛采用的声明式依赖管理与打包发布工具。在 `setup.py`、`requirements.txt` 与 `virtualenv` 各自为政的时期，Poetry 率先以 `pyproject.toml` 为单一配置入口，将虚拟环境隔离、完整依赖树求解、锁文件复现以及 Wheel/sdist 构建发布整合进统一命令行体验。\n\n## 机制\n\nPoetry 内部实现了基于 PubGrub 风格的回溯依赖解析器，在 `poetry lock` 阶段综合评估所有传递依赖的版本区间、Python 约束与平台标记，将精确版本与文件校验摘要写入 `poetry.lock`。团队成员与 CI 通过 `poetry install` 即可依据锁文件重建一致的隔离虚拟环境；开发者还可将依赖按 `main`、`dev`、`docs` 等依赖组（Dependency Groups）分层管理，避免生产容器混入测试工具。\n\n打包环节依托独立的 `poetry-core` PEP 517 构建后端执行，减少打包时的运行时依赖。自 Poetry 2.0 起，其进一步向 PEP 621 标准 `[project]` 表对齐以增强与现代 Python 工具链的互操作性。工程权衡上，Poetry 自身运行于 Python 解释器之上，在复杂科学计算依赖图中的解析与安装速度明显慢于 Rust 实现的 `uv`，且不内置跨版本 Python 解释器下载管理，通常需配合 pyenv 或系统解释器使用。\n\n## 参考\n\n- [Poetry 官方文档](https://python-poetry.org/docs/)\n- [Poetry pyproject.toml 规范与依赖组说明](https://python-poetry.org/docs/pyproject/)\n- [Poetry 源码仓库](https://github.com/python-poetry/poetry)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 70,
+  "official_site": "https://python-poetry.org"
+}

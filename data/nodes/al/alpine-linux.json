@@ -1,0 +1,59 @@
+{
+  "id": "alpine-linux",
+  "name": "Alpine Linux",
+  "display_primary": "Alpine Linux",
+  "aliases": [
+    "Alpine",
+    "阿尔派 Linux"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "operating_systems",
+    "container-ecosystem",
+    "kubernetes-ecosystem"
+  ],
+  "domains": [
+    "operating-systems",
+    "containerization",
+    "security",
+    "systems-programming"
+  ],
+  "abstraction_level": "kernel_os",
+  "tags": [
+    "open-source"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "desktop-and-client-app"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "linux-kernel"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "busybox"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "docker"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "debian"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "ubuntu"
+    }
+  ],
+  "summary": "基于 musl 与 BusyBox 的极简安全 Linux 发行版，常作容器基础镜像。",
+  "description": "## 概述\n\nAlpine Linux 是一款面向安全、简洁与低资源占用的独立 Linux 发行版。与多数基于 GNU/glibc 与 systemd 的主流发行版不同，Alpine 选择轻量级 C 标准库 **musl libc**、整合式用户态工具集 **BusyBox** 以及 **OpenRC** 初始化系统，其最小化容器根文件系统仅约数 MB，因而在云原生与 Docker 容器生态中被广泛用作基础镜像。\n\n## 核心机制\n\n- **极简组件栈与 APK 包管理**：`apk-tools` 采用声明式世界文件（`/etc/apk/world`）与基于内容校验的快速索引，支持秒级依赖解析与无盘内存运行模式（Diskless Mode），便于嵌入式设备、路由器与不可变容器构建。\n- **默认安全编译强化**：所有用户态二进制默认以位置无关可执行文件（PIE）编译，并开启栈溢出保护（SSP）与只读重定位（RELRO），缩小攻击面并降低常见内存漏洞可利用性。\n- **musl 运行时语义**：musl 严格遵循 POSIX/ISO C 规范、代码体积极小且静态链接友好，尤其适合 Go、Rust 等编译为静态或近静态二进制的云原生服务。\n\n## 边界与应用\n\n由于采用 musl 而非 glibc，针对 glibc ABI 预编译的闭源二进制、部分 Python 原生扩展 wheel（在 `musllinux` 规范普及前）以及高度依赖 glibc DNS 解析或多线程内存分配器行为的工作负载，在迁移至 Alpine 时可能遭遇兼容性或性能差异（例如线程默认栈空间更小、多线程 malloc 竞争特征不同）。对重度依赖 glibc 生态的科学计算与商业软件，需与 Debian slim 或 distroless 镜像权衡选型。\n\n## 参考\n\n- [Alpine Linux Official Website](https://alpinelinux.org/)\n- [Alpine Linux Wiki](https://wiki.alpinelinux.org/)\n- [musl libc Functional Differences from glibc](https://wiki.musl-libc.org/functional-differences-from-glibc.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 79,
+  "official_site": "https://alpinelinux.org/"
+}

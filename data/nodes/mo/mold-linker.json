@@ -1,0 +1,56 @@
+{
+  "id": "mold-linker",
+  "name": "mold",
+  "display_primary": "mold",
+  "display_secondary": "现代高速链接器",
+  "aliases": [
+    "mold 链接器",
+    "Modern Linker"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "native-cpp-ecosystem",
+    "rust-ecosystem",
+    "linux-gnu-ecosystem"
+  ],
+  "domains": [
+    "compilers",
+    "systems-programming",
+    "language-tooling"
+  ],
+  "abstraction_level": "application_tool",
+  "tags": [
+    "compiler",
+    "concurrency",
+    "open-source"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-and-build-tool"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "lld",
+      "context": "由原 LLVM LLD 主要作者 Rui Ueyama 重新设计，采用彻底的数据并行架构与无锁/并发数据结构突破 LLD 的多核扩展瓶颈。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "elf",
+      "context": "专注 Unix/Linux ELF 目标文件格式的极致高速符号解析、重定位计算与可执行镜像写出。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cpp",
+      "context": "采用现代 C++ 编写核心并行引擎，并主要面向大型 C++ 与 Rust 工程加速增量编辑-编译-链接循环。"
+    }
+  ],
+  "summary": "充分并行化的超高速现代 Unix ELF 链接器，大幅缩短大型 C++/Rust 构建耗时。",
+  "description": "## 概述\n\nmold（Modern Linker）是由原 LLVM LLD 核心作者 Rui Ueyama 发起的开源超高速 Unix 链接器，专注于极致压缩大型 C、C++ 与 Rust 项目在“修改—编译—链接—测试”迭代循环中的链接等待时间。在多核工作站上链接包含数 GB 调试信息的超大型可执行文件（如 Chromium、Clang 或大型游戏引擎）时，mold 的耗时常常接近单纯执行 `cp` 文件拷贝的下限。\n\n## 核心机制\n\n- **全阶段细粒度数据并行**：传统链接器在符号解析、段垃圾回收（GC）与字符串去重阶段包含大量串行热点；mold 从零开始将几乎每个阶段重写为可随 CPU 核心数线性扩展的并行算法，广泛采用并发哈希表（Concurrent Hash Map）、并行基数排序与无锁原子操作，在 16 至 64 核机器上依然保持高 CPU 利用率。\n- **重定位计算与输出优化**：借助内存映射与多线程分片直接并行将输入段复制到目标文件，同时通过 `fork` 后台进程异步卸载大块内存页释放开销，使父进程在完成磁盘落盘后几乎瞬时退出。\n- **确定性输出与安全重复构建**：尽管内部高度并发，mold 通过确定性归约与排序保证相同输入始终生成逐字节一致的可复现二进制输出，并支持生成构建 ID 与兼容 GNU 链接器接口（`-fuse-ld=mold`）。\n\n## 边界与应用\n\nmold 开源版专注 Unix 家族的 ELF 平台（Linux、FreeBSD 等，支持 x86-64、Arm64、RISC-V 等十余种架构）；对于 macOS（Mach-O）与 Windows（PE/COFF），原作者另行开发了独立的 `sold` 商业版本而非纳入开源 mold。此外，对于深度依赖链接时优化（LTO）的发布构建，链接器本身会通过插件把主要耗时交还给编译器后端，此时 mold 的加速幅度不如非 LTO 的常规调试/开发构建明显。\n\n## 参考\n\n- [mold: A Modern Linker (GitHub Repository & Design Document)](https://github.com/rui314/mold)\n- [mold Design Notes: Why is mold so fast?](https://github.com/rui314/mold/blob/main/docs/design.md)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 3,
+  "popular": 64,
+  "official_site": "https://github.com/rui314/mold"
+}

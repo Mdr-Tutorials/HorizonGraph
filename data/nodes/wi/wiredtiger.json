@@ -1,0 +1,67 @@
+{
+  "id": "wiredtiger",
+  "name": "WiredTiger",
+  "display_primary": "WiredTiger",
+  "display_secondary": "MongoDB 默认存储引擎",
+  "aliases": [
+    "WiredTiger 存储引擎"
+  ],
+  "type": "library",
+  "domains": [
+    "databases",
+    "systems-programming"
+  ],
+  "ecosystems": [
+    "database-ecosystem",
+    "native-cpp-ecosystem"
+  ],
+  "abstraction_level": "framework_library",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "systems-and-networking-library"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "mongodb-database"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "mongodb"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "c",
+      "context": "WiredTiger 以纯 C 编写并可作为嵌入式存储引擎库集成于数据库服务端。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "acid"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "mvcc"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "wal"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "b-tree"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "lsm-tree",
+      "context": "除默认 B-Tree 存储结构外，WiredTiger 引擎原生亦支持配置 LSM-Tree 应对高吞吐随机写入场景。"
+    }
+  ],
+  "summary": "高性能无锁并发与文档级锁存储引擎，自 MongoDB 3.2 起成为默认存储引擎。",
+  "description": "## 机制\n\nWiredTiger 由前 Berkeley DB 核心架构师 Michael Cahill 与 Keith Bostic 创立，2014 年被 MongoDB 收购并自 MongoDB 3.2 起全面替代 MMAPv1 成为默认存储引擎。其设计充分面向多核现代服务器硬件与大内存缓存体系：\n\n1. **无锁并发与 Hazard Pointer**：WiredTiger 在内存中的 B-Tree 节点访问广泛运用乐观并发控制与风险指针（Hazard Pointer）替代传统的页级互斥锁（Latch），大幅降低了多核扩展时的锁竞争瓶颈。\n2. **MVCC 与写时快照**：更新操作通过内存中的跳表（Skip List）修改列表追加新版本而非原地覆盖页面，实现文档级并发控制（Document-level Concurrency）与基于时间戳（Timestamped Transactions）的跨文档 ACID 快照隔离。\n3. **持久化与压缩**：默认每 60 秒执行一次一致性检查点（Checkpoint），将脏页写时复制（Copy-on-Write）落盘；检查点之间依赖 Write-Ahead Journal（预写日志）保证崩溃不丢数据。支持 Snappy、Zstd、Zlib 块压缩以及索引前缀压缩，显著缩减磁盘占用。\n\n## 边界与应用\n\nWiredTiger 内部维护自有缓存池（默认占用系统可用内存的约 50%），并与操作系统文件页缓存协同工作；内存与磁盘采用分离格式（内存展开无压缩、磁盘块压缩），在高并发写入与缓存淘汰（Eviction）压力剧增时需关注脏页比例与检查点 I/O 尖峰。\n\n## 参考\n\n- [MongoDB Documentation: WiredTiger Storage Engine](https://www.mongodb.com/docs/manual/core/wiredtiger/)\n- [WiredTiger Architecture Guide (GitHub)](https://source.wiredtiger.com/develop/arch-index.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 52,
+  "official_site": "https://www.mongodb.com/docs/manual/core/wiredtiger/"
+}

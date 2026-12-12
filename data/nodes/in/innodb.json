@@ -1,0 +1,77 @@
+{
+  "id": "innodb",
+  "name": "InnoDB",
+  "display_primary": "InnoDB",
+  "display_secondary": "MySQL 默认事务存储引擎",
+  "aliases": [
+    "InnoDB 存储引擎"
+  ],
+  "type": "library",
+  "domains": [
+    "databases",
+    "systems-programming"
+  ],
+  "ecosystems": [
+    "database-ecosystem",
+    "native-cpp-ecosystem"
+  ],
+  "abstraction_level": "framework_library",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "systems-and-networking-library"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "mysql"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "oracle"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "cpp",
+      "context": "InnoDB 核心存储引擎使用 C++ 实现并作为内置引擎编译至 MySQL 服务进程中。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "acid"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "mvcc"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "wal"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "b-plus-tree"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "oltp",
+      "context": "围绕高并发短事务工作负载设计缓冲池、自适应哈希索引、Change Buffer 与行级锁体系。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "rocksdb",
+      "context": "在 MySQL 生态中，传统 B+ 树引擎 InnoDB 与基于 LSM-Tree 的 MyRocks（RocksDB）在随机写放大与空间压缩率上形成权衡对比。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "wiredtiger",
+      "context": "分别作为 MySQL 与 MongoDB 的主流事务存储引擎，在 B 树页面管理、MVCC 与并发控制上具有代表性对比价值。"
+    }
+  ],
+  "summary": "MySQL 默认的 ACID 事务存储引擎，基于聚簇 B+ 树与 MVCC 实现行级锁。",
+  "description": "## 机制\n\nInnoDB 最初由芬兰工程师 Heikki Tuuri 创建（Innobase Oy，2005 年被 Oracle 收购），自 MySQL 5.5 起取代 MyISAM 成为 MySQL 的默认通用事务存储引擎。其架构深度围绕高并发 OLTP 场景构建：\n\n1. **聚簇索引（Clustered Index）**：表数据本身按主键顺序直接存放在 B+ 树叶子节点中（默认 16 KB 数据页）；二级索引叶子节点仅保存主键值，查询非覆盖列时需通过主键回表。\n2. **日志与崩溃恢复**：采用物理逻辑结合的 Redo Log（预写日志 WAL）保障事务持久性，并引入 **Doublewrite Buffer** 防止操作系统 4 KB 写与 InnoDB 16 KB 页之间的半页写（Partial Page Write）损坏；Undo Log 则同时承担事务回滚与 MVCC 历史版本链重构。\n3. **并发控制与隔离级别**：默认隔离级别为可重复读（Repeatable Read），通过 ReadView 实现快照读非阻塞，通过记录锁（Record Lock）、间隙锁（Gap Lock）与临键锁（Next-Key Lock）在当前读下避免幻读。\n4. **内存管理**：核心为采用改进 LRU 算法（分年轻代/老年代子链表防止全表扫描污染缓存）的 Buffer Pool，并辅以 Change Buffer 延迟合并非唯一二级索引写盘。\n\n## 边界与应用\n\n由于采用聚簇索引结构，无序随机主键（如随机 UUIDv4）会导致频繁页分裂与空间碎片，工程上通常建议使用单调递增主键（或 UUIDv7）；同时在超大吞吐随机写与极高压缩比需求下，MyRocks（基于 RocksDB）等 LSM-Tree 引擎常作为补充选择。\n\n## 参考\n\n- [MySQL Reference Manual: The InnoDB Storage Engine](https://dev.mysql.com/doc/refman/en/innodb-storage-engine.html)\n- [MySQL Reference Manual: InnoDB Architecture](https://dev.mysql.com/doc/refman/en/innodb-architecture.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 5,
+  "popular": 76,
+  "official_site": "https://dev.mysql.com/doc/refman/en/innodb-storage-engine.html"
+}

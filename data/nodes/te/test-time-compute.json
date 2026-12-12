@@ -1,0 +1,55 @@
+{
+  "id": "test-time-compute",
+  "name": "Test-Time Compute",
+  "display_primary": "测试时计算",
+  "display_secondary": "Test-Time Compute",
+  "aliases": [
+    "测试时计算",
+    "推理时扩展",
+    "测试时缩放",
+    "Test-Time Scaling",
+    "Inference-Time Compute"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "llm-agent-ecosystem"
+  ],
+  "domains": [
+    "machine-learning",
+    "natural-language-processing",
+    "reinforcement-learning"
+  ],
+  "abstraction_level": "theoretical",
+  "tags": [
+    "inference"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "cot",
+      "context": "将静态提示诱导的思维链推进为可通过强化学习与搜索系统性扩展的推理阶段算力缩放定律（Test-Time Scaling Law）。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cot",
+      "context": "在串行深度思考路径中动态延长内部思维链词元预算，完成拆解、验算与自我修正。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "reward-model",
+      "context": "在 Best-of-N 并行采样或树搜索中利用过程奖励模型（PRM）或结果验证器对多条候选推理路径打分择优。"
+    }
+  ],
+  "summary": "在模型推理阶段动态投入更多思考步数或搜索算力以换取更强推理能力的范式。",
+  "description": "## 机制\n\n测试时计算（Test-Time Compute，又称推理时扩展 / Test-Time Scaling）是指在模型权重已固定的推理（测试）阶段，通过增加计算预算来持续提升复杂问题求解质量的新型算力缩放维度。继预训练数据与参数规模缩放定律逐渐逼近高质量语料与集群能耗上限后，以 OpenAI o1、DeepSeek-R1 及 Snell 等人研究为代表的工作证明：在数学、算法编程、科学推理与长程规划任务上，向单次查询分配更多推理计算量可带来与增大模型参数量相媲美甚至更高性价比的准确率跃升。\n\n## 两类核心扩展路径\n\n- **串行扩展（Sequential Scaling）**：借助 RLVR 等后训练手段让模型自主生成更长的内部思维链（Long CoT），按序完成假设提出、逐步推演、反例验证与错误回溯，前一步思考的结论直接作为后一步上下文条件。\n- **并行扩展与搜索（Parallel Scaling & Search）**：对同一问题并发采样多条推理轨迹（Best-of-N、Majority Voting / Self-Consistency），或结合束搜索（Beam Search）、蒙特卡洛树搜索（MCTS）与过程奖励模型（PRM）/执行沙箱验证器筛选最优解。\n\n## 工程权衡\n\n测试时计算将传统“一次前向生成固定成本”转变为**延迟、词元费用与准确率可动态调节的弹性预算模型**（如 `reasoning_effort` 档位控制）。但若缺乏难度感知路由，对简单事实查询盲目投入长思考反而会造成过度思考（Overthinking）、高 TTFT/端到端时延与显存 KV Cache 压力，因此自适应思考预算分配与高效推理引擎（如前缀缓存、投机解码）成为生产落地关键。\n\n## 参考\n\n- [Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters](https://arxiv.org/abs/2408.03314)\n- [OpenAI: Learning to Reason with LLMs](https://openai.com/index/learning-to-reason-with-llms/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 5,
+  "popular": 74,
+  "official_site": "https://arxiv.org/abs/2408.03314"
+}

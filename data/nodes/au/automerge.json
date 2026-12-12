@@ -1,0 +1,69 @@
+{
+  "id": "automerge",
+  "name": "Automerge",
+  "display_primary": "Automerge",
+  "display_secondary": "本地优先 JSON 文档 CRDT 同步库",
+  "aliases": [
+    "Automerge 协作库",
+    "本地优先 JSON 文档 CRDT 同步库",
+    "Automerge CRDT"
+  ],
+  "type": "library",
+  "domains": [
+    "distributed-systems",
+    "web-development",
+    "systems-programming"
+  ],
+  "ecosystems": [
+    "web_frontend",
+    "rust-ecosystem",
+    "webassembly-ecosystem",
+    "collaboration-ecosystem"
+  ],
+  "abstraction_level": "framework_library",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "web-and-ui-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "crdt"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "local-first-software"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "martin-kleppmann"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "yjs"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "rust",
+      "context": "2.0 核心引擎采用 Rust 实现列式压缩存储与高效 RGA 列表合并，为多语言绑定提供统一内核。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "wasm",
+      "context": "将 Rust 核心引擎编译为 WebAssembly 供浏览器与 Node.js JavaScript 应用原生调用。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "indexeddb",
+      "context": "通过 automerge-repo 的 IndexedDB 存储适配器在浏览器端本地持久化文档变更历史与二进制块。"
+    }
+  ],
+  "summary": "Martin Kleppmann 主导的本地优先 CRDT 库，支持完整版本历史与跨端自动合并。",
+  "description": "## 机制与数据模型\n\nAutomerge 是由分布式系统学者 Martin Kleppmann 与独立研究实验室 Ink & Switch 联合主导开发的开源 CRDT 库，专门面向**本地优先软件（Local-First Software）**打造。它将数据抽象为类似普通不可变 JSON 文档的结构（支持嵌套对象、数组、计数器、二进制字节与支持富文本标记的 Peritext 序列），开发者只需像修改本地对象一样提交变更，底层即自动完成多端离线分支的确定性合并。\n\n与侧重轻量化实时编辑的 Yjs 不同，Automerge 将**完整的 Git 式变更历史（DAG）**作为一等公民保留：文档可随时回溯任意历史时间点快照、比对差异、创建分支与合并；针对 Map 同键并发修改，Automerge 还会显式保留冲突集合供应用层按业务规则读取，而不只是静默丢弃。\n\n## Rust 内核与列式二进制存储\n\n早期纯 JavaScript 实现的 Automerge 曾因保存完整操作日志导致内存膨胀与加载缓慢。**Automerge 2.0** 彻底使用 **Rust** 重写核心算法（`automerge-rs`），引入受列式数据库启发的**压缩列式二进制格式**（结合游程编码 RLE、增量差分编码与变长整数压缩），使包含数十万次编辑历史的文档在磁盘上甚至比纯文本更紧凑，同时通过 WebAssembly、Swift、Python、C 与 Go 绑定覆盖全平台。\n\n围绕核心引擎，官方推出的 **`automerge-repo`** 提供了标准化的同步协议（基于 Bloom Filter 风格增量协商减少网络往返）、WebSocket/BroadcastChannel 网络适配器与 IndexedDB/文件系统存储适配器，大幅降低了本地优先应用的工程接入门槛。\n\n## 参考\n\n- [Automerge 官方网站与文档](https://automerge.org/)\n- [Automerge Rust 与多语言核心仓库（GitHub）](https://github.com/automerge/automerge)\n- [Kleppmann & Beresford：A Conflict-Free Replicated JSON Datatype (IEEE TPDS 2017)](https://arxiv.org/abs/1608.03960)",
+  "official_site": "https://automerge.org/",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 66
+}

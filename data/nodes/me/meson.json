@@ -1,0 +1,65 @@
+{
+  "id": "meson",
+  "name": "Meson",
+  "display_primary": "Meson",
+  "display_secondary": "现代高速原生构建系统",
+  "aliases": [
+    "Meson 构建系统",
+    "Meson Build"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "native-cpp-ecosystem",
+    "linux-gnu-ecosystem",
+    "devops_tooling"
+  ],
+  "domains": [
+    "systems-programming",
+    "compilers",
+    "devops",
+    "language-tooling"
+  ],
+  "abstraction_level": "application_tool",
+  "tags": [
+    "open-source",
+    "compiler"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-and-build-tool"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "python"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ninja-build",
+      "context": "默认将声明式 meson.build 描述编译为 build.ninja，交由 Ninja 高并发执行实际编译与链接步骤。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "c",
+      "context": "广泛服务于 GNOME、Mesa、systemd、GStreamer 等 C 语言开源基础设施与系统组件构建。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cpp",
+      "context": "原生支持 C++ 标准版本、预编译头文件、统一构建（Unity Build）与跨平台工具链定义。"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "cmake",
+      "context": "针对传统 Autotools 与早期 CMake 脚本晦涩且配置缓慢的痛点，设计可读性强、非图灵完备的构建 DSL 并默认对接 Ninja 后端。"
+    }
+  ],
+  "summary": "以 Python 编写、默认生成 Ninja 文件的高速原生构建系统。",
+  "description": "Meson 是一款以开发体验与构建速度为核心设计目标的开源元构建系统，广泛用于 Linux 桌面栈、图形驱动与系统基础设施项目（如 GNOME、Mesa、systemd、QEMU 等）。它通过简洁一致的 `meson.build` 描述语言生成底层构建文件，默认采用 Ninja 作为执行后端，同时也支持生成 Visual Studio 与 Xcode 工程。\n\n## 机制\n\nMeson 的配置语言刻意设计为**非图灵完备**且不支持用户定义任意函数，强制将复杂逻辑收拢至内置模块或外部脚本，从而保持构建定义清晰可静态分析并加速配置求值。它强制执行源码外构建（Out-of-source Build），原生集成 `pkg-config`、CMake 依赖回退探测以及名为 **WrapDB** 的子项目依赖拉取机制，使项目能在缺乏系统库时自动下载并内嵌构建依赖。\n\n在跨平台与多语言场景下，Meson 通过分离的跨编译文件（Cross File）与原生文件（Native File）清晰区分构建机（Build Machine）与宿主目标机（Host Machine）的编译器和工具链，并支持 C、C++、Rust、Fortran、Cython、Vala 等语言混编。相比 Bazel 等单仓库远程执行系统，Meson 更轻量且贴近传统发行版打包规范；但在超大规模分布式远程缓存方面并非其原生定位。\n\n## 参考\n\n- [Meson 官方文档](https://mesonbuild.com/)\n- [Meson 设计原理与理念](https://mesonbuild.com/Design-rationale.html)\n- [Meson Subprojects 与 Wrap 依赖系统](https://mesonbuild.com/Wrap-dependency-system-manual.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 3,
+  "popular": 55,
+  "official_site": "https://mesonbuild.com"
+}

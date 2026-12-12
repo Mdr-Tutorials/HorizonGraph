@@ -1,0 +1,64 @@
+{
+  "id": "wasm-component-model",
+  "name": "WebAssembly Component Model",
+  "display_primary": "WebAssembly 组件模型",
+  "display_secondary": "WebAssembly Component Model",
+  "aliases": [
+    "WebAssembly 组件模型",
+    "Wasm 组件模型",
+    "Component Model",
+    "WIT 组件模型"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "webassembly-ecosystem"
+  ],
+  "domains": [
+    "programming-languages",
+    "systems-programming",
+    "api-engineering"
+  ],
+  "abstraction_level": "runtime_vm",
+  "tags": [
+    "wasi",
+    "open-source"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "api-specification"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "wasm"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "bytecode-alliance",
+      "context": "由字节码联盟联合 W3C WebAssembly 社区组主导规范起草、WIT 语法演进与参考实现落地。"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "wasm",
+      "context": "在核心 WebAssembly 仅具备原始数值与线性内存的基础上，建立跨语言高级类型接口与无共享内存组合架构。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "abi",
+      "context": "通过规范 ABI（Canonical ABI）定义字符串、列表、记录与变体等高级类型跨语言边界的编解码规则。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "capability-based-security",
+      "context": "组件采用共享无状态隔离模型，仅通过显式声明的接口导入导出与资源句柄进行交互。"
+    }
+  ],
+  "summary": "定义跨语言 WebAssembly 模块组合、WIT 接口与规范 ABI 的标准。",
+  "description": "## 机制与核心设计\n\nWebAssembly Component Model（WebAssembly 组件模型）是建立在核心 WebAssembly 模块之上的高层架构规范，旨在解决不同编程语言编译出的 Wasm 模块无法直接互操作与安全组合的难题。核心 Wasm 规范仅提供 `i32`/`i64`/`f32`/`f64` 等底层数值类型与原始线性内存，语言间传递字符串、结构体或错误对象往往需要脆弱的手写胶水代码。\n\n组件模型通过三项核心设计补齐这一断层：\n\n- **WIT（Wasm Interface Type）**：声明式接口描述语言，用于定义 `interface`（函数、记录、变体、结果与资源句柄）及 `world`（组件运行环境的完整导入导出契约）。\n- **规范 ABI（Canonical ABI）**：标准化高层类型与底层核心 Wasm 数值/线性内存之间的升降级（lifting / lowering）规则，避免各语言自行约定内存布局。\n- **无共享内存虚拟化组合**：组件可以嵌套组合多个来自 Rust、C++、Python、Go 或 JavaScript 的子组件，各组件拥有独立线性内存与显式依赖注入能力，天然支持接口虚拟化与最小权限隔离。\n\n## 与 WASI 的演进关系\n\n自 WASI 0.2（Preview 2）起，WASI 的 HTTP、文件系统、时钟与套接字接口全部以 WIT 契约定义并依托组件模型交付，使 WebAssembly 具备类似“跨语言微内核插件与云原生可组合组件”的工程能力。\n\n## 参考\n\n- [WebAssembly Component Model 官方文档](https://component-model.bytecodealliance.org)\n- [Component Model 规范仓库（WebAssembly CG）](https://github.com/WebAssembly/component-model)\n- [WASI 0.2 发布说明](https://bytecodealliance.org/articles/WASI-0.2)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 50,
+  "official_site": "https://component-model.bytecodealliance.org"
+}

@@ -1,0 +1,53 @@
+{
+  "id": "x25519",
+  "name": "X25519",
+  "display_primary": "X25519",
+  "display_secondary": "Curve25519 椭圆曲线密钥协商",
+  "aliases": [
+    "Curve25519 椭圆曲线密钥协商",
+    "Curve25519 ECDH",
+    "RFC 7748 X25519"
+  ],
+  "type": "concept",
+  "domains": [
+    "cryptography",
+    "security"
+  ],
+  "ecosystems": [
+    "cryptography-pki-ecosystem"
+  ],
+  "abstraction_level": "theoretical",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cryptography-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "key-exchange"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "elliptic-curve-cryptography",
+      "context": "在蒙哥马利曲线 Curve25519 上利用仅 x 坐标的蒙哥马利梯执行恒定时间标量乘法。"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "ecc",
+      "context": "针对传统 NIST 素数曲线实现易受侧信道和无效曲线攻击的缺陷，设计出具备抗误用特性的 Curve25519 密钥协商函数。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "ietf",
+      "context": "IETF 通过 RFC 7748 将 X25519 标准化，并作为 TLS 1.3、SSH 与 Noise 协议族首选密钥交换曲线。"
+    }
+  ],
+  "summary": "基于蒙哥马利曲线 Curve25519 的恒定时间椭圆曲线密钥协商算法。",
+  "description": "## 机制与安全设计\n\nX25519 是基于 Daniel J. Bernstein 于 2006 年提出的蒙哥马利曲线 Curve25519（$y^2 = x^3 + 486662x^2 + x$，素数域 $\\mathbb{F}_{2^{255}-19}$）所定义的椭圆曲线 Diffie-Hellman（ECDH）密钥协商函数，由 IETF 在 RFC 7748 中正式规范。\n\nX25519 遵循“默认安全（SafeCurves）”设计理念：\n- **仅 x 坐标运算与蒙哥马利梯**：标量乘法全程仅需横坐标 $x$，无需计算或校验 $y$ 坐标，且每一步执行相同指令序列，天然抵御分支预测与缓存时序侧信道攻击。\n- **抗无效曲线攻击与密钥钳位（Clamping）**：Curve25519 与其二次扭曲线均具备大素数阶子群，任何 32 字节字符串均可作为输入公钥而无需显式曲线点校验；私钥通过清除最低 3 位与固定高位实现余因子 8 的安全对齐。\n- **高性能与极简接口**：公钥与共享秘密均为 32 字节，单次标量乘在现代处理器上仅需数十微秒。\n\n## 应用与演进\n\nX25519 是 TLS 1.3、WireGuard、Signal（X3DH/双棘轮）、OpenSSH 与 Age 加密工具的默认密钥协商原语。需要注意，X25519 输出的共享点坐标不宜直接作为对称密钥，须经由 HKDF 等密钥派生函数提取均匀随机密钥；同时在抵御小阶点贡献时应检查全零输出。在后量子过渡期，X25519 正广泛与 ML-KEM 组成混合密钥协商方案（如 `X25519MLKEM768`）。\n\n## 参考\n\n- [RFC 7748：Elliptic Curves for Security](https://www.rfc-editor.org/rfc/rfc7748)\n- [Curve25519 官方页面](https://cr.yp.to/ecdh.html)\n- [SafeCurves 椭圆曲线安全评测](https://safecurves.cr.yp.to/)",
+  "official_site": "https://www.rfc-editor.org/rfc/rfc7748",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 70
+}

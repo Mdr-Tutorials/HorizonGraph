@@ -1,0 +1,71 @@
+{
+  "id": "apple-mlx",
+  "name": "MLX",
+  "display_primary": "Apple MLX",
+  "display_secondary": "Apple Silicon 原生机器学习框架",
+  "aliases": [
+    "Apple MLX",
+    "MLX 框架"
+  ],
+  "type": "framework",
+  "ecosystems": [
+    "macos-darwin-ecosystem",
+    "arm-ecosystem",
+    "dl-framework-ecosystem",
+    "python-ecosystem",
+    "open-source-ai-ecosystem"
+  ],
+  "domains": [
+    "machine-learning",
+    "high-performance-computing",
+    "natural-language-processing"
+  ],
+  "abstraction_level": "framework_library",
+  "tags": [
+    "open-source",
+    "inference",
+    "training",
+    "zero-copy"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-agent-framework"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "apple"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "apple-silicon"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "macos"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "metal",
+      "context": "深度调用 Apple Metal 计算着色器执行矩阵乘法与量化推理核函数，并在统一内存上实现 CPU 与 GPU 零拷贝协同。"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "numpy",
+      "context": "采用贴近 NumPy 与 PyTorch 的数组接口设计，并融合 JAX 式的惰性求值与可组合函数变换（grad、vmap、compile）以发挥 Apple Silicon 架构优势。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "pytorch"
+    }
+  ],
+  "summary": "苹果开源的 Apple Silicon 原生机器学习框架，基于统一内存实现零拷贝加速。",
+  "description": "## 机制与核心架构\n\nMLX 是由苹果机器学习研究团队（Apple Machine Learning Research）于 2023 年 12 月开源的数组与深度学习框架，从零开始围绕 Apple Silicon 芯片的**统一内存架构（Unified Memory Architecture, UMA）**进行设计。传统深度学习框架普遍假设主机内存（RAM）与独立显存（VRAM）物理分离，必须通过显式 `.to(\"cuda\")` 拷贝同步张量；而 MLX 中的数组对象直接驻留在共享物理内存池中，CPU 与 GPU 核函数可对同一数组地址零拷贝交替运算，仅在调度层面指定执行设备流。\n\n在执行模型上，MLX 结合了多项现代数组框架的设计精华：\n\n- **惰性计算（Lazy Computation）**：算子调用仅动态构建计算图，直到显式触发 `mx.eval()` 或读取数值时才融合编译并下发至 Metal/CPU 执行，避免中间临时张量频繁落地。\n- **动态图与可组合变换**：无需因输入序列长度变化而反复重编译静态图，同时支持 `grad`、`value_and_grad`、`vmap` 与 `compile` 等高阶函数变换。\n- **多语言前端与分布式互联**：除主力 Python API 外，还提供原生 C++、C 与 Swift 绑定，并支持多台 Mac 设备通过 Thunderbolt/RDMA 与 MPI/JACCL 组建分布式本地推理集群。\n\n## 社区生态与应用场景\n\n围绕 MLX 衍生出的 `mlx-lm`、`mlx-vlm` 与 `mlx-whisper` 等工具库已成为 Mac 用户本地运行 4-bit/8-bit 量化大语言模型、视觉语言模型及开展 LoRA 本地微调的首选方案。在大内存 Mac Studio / MacBook Pro（64GB–512GB 统一内存）上，MLX 能够以消费级功耗承载单张消费级独立显卡难以装下的数百亿乃至千亿级量化模型。\n\n## 参考\n\n- [Apple MLX 官方文档](https://ml-explore.github.io/mlx/)\n- [Apple MLX GitHub 官方仓库](https://github.com/ml-explore/mlx)",
+  "status": "active",
+  "origin": "ai_draft",
+  "first_released": "2023-12-05",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 64,
+  "official_site": "https://ml-explore.github.io/mlx/"
+}

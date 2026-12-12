@@ -1,0 +1,55 @@
+{
+  "id": "ninja-build",
+  "name": "Ninja",
+  "display_primary": "Ninja",
+  "display_secondary": "极速底层构建执行器",
+  "aliases": [
+    "Ninja 构建系统",
+    "Ninja Build"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "native-cpp-ecosystem",
+    "devops_tooling"
+  ],
+  "domains": [
+    "systems-programming",
+    "compilers",
+    "devops",
+    "command-line-tools"
+  ],
+  "abstraction_level": "application_tool",
+  "tags": [
+    "open-source",
+    "compiler"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-and-build-tool"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "gnu-make",
+      "context": "源于 Chromium 工程实践，通过剥离条件分支、通配符展开等高层语法，解决 GNU Make 在超大型项目增量构建中的解析与空跑延迟瓶颈。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cpp",
+      "context": "核心调度器、词法解析与持久化依赖日志均以轻量 C++ 实现，无外部运行时依赖。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "component-dependency-graph",
+      "context": "直接加载扁平静态的有向无环构建图（build.ninja）并结合编译器产出的头文件依赖表执行毫秒级增量判定。"
+    }
+  ],
+  "summary": "专注极速增量构建的底层构建执行器，常由高层生成器生成。",
+  "description": "Ninja 是一个以**极限增量构建速度**为核心目标的微型底层构建系统，最初由 Evan Martin 在参与 Chromium 浏览器开发时创建。与定位人类手写的 GNU Make 不同，Ninja 明确将自己定位为“构建系统界的汇编语言”，其输入文件 `build.ninja` 通常由 CMake、Meson、GN 等高层元构建系统自动生成。\n\n## 机制\n\n为了消除构建器自身的调度与解析开销，Ninja 刻意去除了字符串函数、条件判断、通配符扫描等需要运行时求值的语言特性，仅保留 `rule`、`build`、`pool` 等极简声明原语。启动时，Ninja 以极低内存开销一次性加载静态依赖图，并将编译器生成的头文件依赖（GCC/Clang `-MMD` depfile 或 MSVC `/showIncludes`）持久化存储于紧凑的二进制 `.ninja_deps` 日志中，使包含数万源文件的代码库在无改动时的空跑检查（No-op Build）可控制在亚秒级。\n\n在执行层面，Ninja 默认按 CPU 核心数自动全核并行调度，并支持 `restat`（当输出文件内容与时间戳未变时剪枝下游重编）、`dyndep`（支持 C++20 Modules 或 Fortran 等编译期动态发现的依赖）以及资源池 `pool` 并发限流（如限制内存密集型链接器的并发度）。由于缺乏高层抽象，它不适合直接手工维护复杂跨平台规则，而是作为现代原生构建链条中高效稳定的执行底座。\n\n## 参考\n\n- [Ninja 官方手册](https://ninja-build.org/manual.html)\n- [Ninja 设计哲学（Evan Martin）](https://neugierig.org/software/chromium/notes/2011/02/ninja.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 66,
+  "official_site": "https://ninja-build.org"
+}

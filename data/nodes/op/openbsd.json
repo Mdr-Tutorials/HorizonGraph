@@ -1,0 +1,70 @@
+{
+  "id": "openbsd",
+  "name": "OpenBSD",
+  "display_primary": "OpenBSD",
+  "aliases": [
+    "OpenBSD 操作系统"
+  ],
+  "type": "architecture",
+  "ecosystems": [
+    "operating_systems",
+    "cybersecurity-ecosystem",
+    "x86-ecosystem",
+    "arm-ecosystem",
+    "risc-v-ecosystem"
+  ],
+  "domains": [
+    "operating-systems",
+    "security",
+    "networking",
+    "systems-programming"
+  ],
+  "abstraction_level": "kernel_os",
+  "tags": [
+    "open-source"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "operating-system-platform"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "operating-system"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "posix"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "unix",
+      "context": "1995 年由 Theo de Raadt 从 NetBSD 分叉创立，延续 4.4BSD 血统并将主动代码审计与默认安全作为首要设计目标。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ssh",
+      "context": "OpenBSD 项目发起并维护的 OpenSSH 是互联网基础设施中最广泛部署的 SSH 协议参考实现。"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "x86-64"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "arm"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "risc-v"
+    }
+  ],
+  "summary": "以主动代码审计、极简设计与默认纵深防御著称的 BSD 类 Unix 系统。",
+  "description": "## 概述\n\nOpenBSD 是由 Theo de Raadt 于 1995 年从 NetBSD 分叉发起的开源 BSD 家族操作系统。项目奉行“默认安全、代码正确性、主动安全审计与集成密码学”的工程原则，每六个月发布一次完整系统版本，并长期向更广泛的开源世界输出 OpenSSH、LibreSSL、PF（Packet Filter）、OpenBGPD 与 `tmux` 等关键基础设施组件。\n\n## 核心机制\n\n- **内存与控制流缓解**：OpenBSD 率先大规模默认启用 `W^X`（写与执行互斥）、强随机化 ASLR、内核地址随机重排（KARL，启动时重新链接内核）、`malloc` 保护页与延迟释放检测，以及 `pinsyscalls` 等系统调用入口约束，持续提高内存破坏漏洞利用门槛。\n- **最小权限沙箱原语**：原生提供 `pledge(2)` 与 `unveil(2)` 系统调用，使进程在初始化完成后主动声明自身后续允许调用的系统调用子集及可见文件系统路径，无需复杂外部策略语言即可实现细粒度权限收敛。\n- **默认安全的网络与权限分离**：大量核心守护进程采用特权分离（Privilege Separation）架构拆分认证、解析与特权操作；内置 PF 状态防火墙以清晰语法支持路由、NAT 与流量整形。\n\n## 边界与应用\n\nOpenBSD 为保证代码可审计性与正确性，在设计上通常不追求极端多核吞吐或最新商业硬件特性，例如不支持闭源二进制固件驱动且缺乏原生 ZFS 支持。它广泛部署于边界路由器、防火墙、堡垒机、DNS/BGP 核心基础设施与高安全需求工作站。\n\n## 参考\n\n- [OpenBSD Official Website](https://www.openbsd.org/)\n- [OpenBSD Security & Mitigations](https://www.openbsd.org/security.html)\n- [OpenBSD Innovations](https://www.openbsd.org/innovations.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 3,
+  "popular": 62,
+  "official_site": "https://www.openbsd.org/"
+}

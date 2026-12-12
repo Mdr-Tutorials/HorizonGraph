@@ -1,0 +1,60 @@
+{
+  "id": "indexeddb",
+  "name": "IndexedDB",
+  "abbreviation": "IDB",
+  "display_primary": "IndexedDB",
+  "display_secondary": "浏览器客户端事务型数据库规范",
+  "aliases": [
+    "浏览器客户端事务型数据库规范",
+    "Indexed Database API",
+    "IndexedDB 数据库"
+  ],
+  "type": "specification",
+  "domains": [
+    "web-development",
+    "databases"
+  ],
+  "ecosystems": [
+    "w3c-standards-ecosystem",
+    "browser-engine-ecosystem",
+    "web_frontend"
+  ],
+  "abstraction_level": "runtime_vm",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "api-specification"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "w3c",
+      "context": "W3C Web Applications 工作组制定并维护 Indexed Database API 推荐标准（1.0/2.0/3.0）。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "acid"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "same-origin-policy",
+      "context": "客户端数据库严格按源（Origin）进行沙箱隔离与磁盘配额管理，防止跨站读取敏感本地状态。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "opfs"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "local-first-software"
+    }
+  ],
+  "summary": "W3C 浏览器异步事务型 NoSQL 存储规范，支持海量结构化对象索引与离线缓存。",
+  "description": "## 机制与存储模型\n\nIndexedDB（Indexed Database API）是 W3C 标准化的浏览器原生异步事务型客户端对象数据库接口，用于克服 `localStorage` 仅支持同步字符串键值对、阻塞主线程且容量受限（通常 5 MB）的瓶颈，在浏览器端可靠持久化数百 MB 乃至数 GB 的结构化应用数据与二进制资产（`Blob`、`File`、`ArrayBuffer`）。\n\n其数据模型属于键值对象存储（Object Store）：\n- **结构化克隆序列化**：直接持久化复杂 JavaScript 对象图而无需手动 JSON 字符串化。\n- **二级索引与游标检索**：可在对象任意嵌套属性路径上建立单键、复合键或多值二级索引，并通过 `IDBKeyRange` 范围查询与异步游标扫描实现高效检索。\n- **ACID 事务与版本迁移**：全部读写必须在 `readonly`、`readwrite` 或 `versionchange` 事务内执行，确保崩溃原子性；表结构变更通过递增数据库整数版本号触发 `onupgradeneeded` 钩子串行完成。\n\n## 浏览器实现与工程边界\n\n不同浏览器内核采用各自持久化存储引擎落地 IndexedDB：Chromium 底层长期使用 LevelDB（并正演进至 SQLite 后端），Firefox 与 Safari/WebKit 则基于 SQLite。IndexedDB 原生支持在主线程、Web Worker 与 Service Worker 中安全并发访问，是离线 PWA 与本地优先 Web 应用（如 Yjs `y-indexeddb`、Dexie.js）的核心持久化层。\n\n由于原生接口诞生早于 Promise 普及，其事件回调风格较为繁琐且缺乏复杂联表与高性能随机字节块写入能力；需要全功能关系查询或极致连续 I/O 吞吐的场景，现代 Web 应用常结合 **OPFS（Origin Private File System）** 与 WebAssembly SQLite 替代或互补使用。\n\n## 参考\n\n- [W3C Indexed Database API 3.0 规范](https://www.w3.org/TR/IndexedDB/)\n- [MDN Web Docs：IndexedDB API 开发文档](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API)\n- [Dexie.js：主流 IndexedDB Promise 封装库](https://dexie.org/)",
+  "official_site": "https://www.w3.org/TR/IndexedDB/",
+  "first_released": "2015-01-08",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 80
+}

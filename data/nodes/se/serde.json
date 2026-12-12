@@ -1,0 +1,59 @@
+{
+  "id": "serde",
+  "name": "Serde",
+  "display_primary": "Serde",
+  "display_secondary": "Rust 序列化与反序列化框架",
+  "aliases": [
+    "Serde 序列化框架",
+    "Serde"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "rust-ecosystem"
+  ],
+  "domains": [
+    "systems-programming",
+    "programming-languages",
+    "data-engineering"
+  ],
+  "abstraction_level": "framework_library",
+  "tags": [
+    "metaprogramming",
+    "generics",
+    "zero-copy",
+    "open-source"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "testing-and-validation-library"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "rust"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "metaprogramming",
+      "context": "通过过程宏 #[derive(Serialize, Deserialize)] 在编译期生成静态特化编解码代码，消除运行时反射开销。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "json",
+      "context": "通过官方配套库 serde_json 提供高性能 JSON 文本序列化、反序列化与零拷贝借用解析。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "toml",
+      "context": "通过统一数据模型 trait 解耦数据结构与存储格式，广泛承载 TOML、YAML、CBOR 等配置与协议格式。"
+    }
+  ],
+  "summary": "Rust 生态事实标准的零反射泛型序列化与反序列化核心库。",
+  "description": "## 机制与设计架构\n\nSerde（名称源自 **Ser**ialization / **De**serialization）是 Rust 生态中事实标准的数据序列化与反序列化核心框架。它并未将自身绑定在任何单一数据格式上，而是通过一套抽象的 **Serde 数据模型（29 种核心类型）** 与两个核心特质——`Serialize` 与 `Deserialize`——将“数据结构定义”与“具体线缆/文件格式”彻底解耦。\n\n依托 Rust 的单态化（Monomorphization）泛型机制与 `serde_derive` 过程宏，开发者只需为结构体标注 `#[derive(Serialize, Deserialize)]`，编译器即可在编译期直接展开出针对特定格式的高度内联状态机代码，无需运行时反射（Reflection）或动态类型表查找。结合生命周期参数（如 `Deserialize<'de>`），Serde 还支持直接从输入缓冲区借用字符串与字节切片的**零拷贝反序列化**，显著降低堆分配开销。\n\n## 生态覆盖与工程边界\n\n借助统一的 `Serializer` / `Deserializer` 与 `Visitor` 接口，整个 Rust 生态围绕 Serde 构建了庞大的格式适配器矩阵，覆盖 JSON（`serde_json`）、TOML、YAML、MessagePack、CBOR、Bincode、Postcard 与 URL 查询参数等数十种格式，并支持 `no_std` 嵌入式环境。其主要权衡在于大量过程宏与泛型单态化会增加大型工程的编译时间，在对极速解析或零解析直接内存映射有特殊需求的场景，部分项目会评估 `rkyv` 等替代方案。\n\n## 参考\n\n- [Serde 官方网站与使用手册](https://serde.rs)\n- [Serde 数据模型规范](https://serde.rs/data-model.html)\n- [Serde GitHub 仓库](https://github.com/serde-rs/serde)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 5,
+  "popular": 62,
+  "official_site": "https://serde.rs"
+}

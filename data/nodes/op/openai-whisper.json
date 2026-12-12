@@ -1,0 +1,61 @@
+{
+  "id": "openai-whisper",
+  "name": "Whisper",
+  "display_primary": "Whisper",
+  "display_secondary": "OpenAI 开源语音识别模型族",
+  "aliases": [
+    "Whisper 语音识别模型",
+    "OpenAI Whisper",
+    "Whisper ASR"
+  ],
+  "type": "model_family",
+  "ecosystems": [
+    "open-source-ai-ecosystem",
+    "python-ecosystem"
+  ],
+  "domains": [
+    "audio-and-speech-processing",
+    "machine-learning"
+  ],
+  "abstraction_level": "runtime_vm",
+  "tags": [
+    "open-source",
+    "inference"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "model-family"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "openai"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "speech-recognition"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "transformer"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "pytorch"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "tokenization",
+      "context": "通过多任务特殊词元与 BPE 词表，将语种识别、语音转写、语音翻译与时间戳预测统一在单一自回归解码序列中。"
+    }
+  ],
+  "summary": "OpenAI 开源的多语言弱监督语音识别与语音翻译 Transformer 模型族。",
+  "description": "## 机制\n\nWhisper 是 OpenAI 于 2022 年发布的通用自动语音识别（ASR）与语音翻译模型族。其核心设计摒弃了传统语音系统复杂的声学模型、发音词典与外部语言模型拼接流程，采用标准的编码器-解码器（Encoder-Decoder）Transformer 架构，将 30 秒音频切分后转换为 80 通道（v3 起升级为 128 通道）对数梅尔频谱图输入编码器，再由解码器以自回归方式直接输出目标文本与时间戳词元。\n\n在训练范式上，Whisper 依托约 68 万小时大规模多语言、多任务弱监督网络音频-文本配对数据进行端到端预训练（Large-v3 进一步扩充至百万小时以上与伪标注数据）。借助特殊控制词元序列（如 `<|startoftranscript|>`、语种标识、`<|transcribe|>` / `<|translate|>` 及时间戳开关），单一权重模型即可在零样本条件下对近百种语言展现较强的口音、背景噪声与专业术语鲁棒性。\n\n## 模型规格与生态演进\n\nWhisper 家族提供从 `tiny`（39M）、`base`、`small`、`medium` 到 `large-v2`、`large-v3`（1.55B）及剪枝蒸馏版 `large-v3-turbo`（809M，仅 4 层解码器以大幅加速解码）的完整尺寸谱系。由于采用 MIT 许可开放权重，社区围绕其衍生出 C/C++ 端侧推理引擎 `whisper.cpp`、基于 CTranslate2 的 `faster-whisper` 以及结合说话人分离和字级对齐的 `WhisperX`，成为工业界和本地语音管线的事实基线。\n\n## 工程权衡与局限\n\n- **幻觉与静音重复**：在长段静音或强背景音乐下，自回归解码器易产生重复或虚构文本，生产环境通常前置语音活动检测（VAD）切段并启用压缩比/对数概率过滤。\n- **流式延迟**：原生 30 秒固定窗口设计更偏向离线批处理，低延迟实时字幕需借助滑动窗口局部一致性策略或专门的流式语音模型。\n\n## 参考\n\n- [Robust Speech Recognition via Large-Scale Weak Supervision（Whisper 论文）](https://arxiv.org/abs/2212.04356)\n- [OpenAI Whisper 官方代码仓库](https://github.com/openai/whisper)\n- [OpenAI Introducing Whisper 公告](https://openai.com/index/whisper/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "first_released": "2022-09-21",
+  "last_reviewed": "2026-12-12",
+  "importance": 5,
+  "popular": 82,
+  "official_site": "https://openai.com/index/whisper/"
+}

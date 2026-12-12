@@ -1,0 +1,73 @@
+{
+  "id": "il2cpp",
+  "name": "IL2CPP",
+  "abbreviation": "IL2CPP",
+  "display_primary": "IL2CPP",
+  "display_secondary": "Unity C# IL 转 C++ 预编译后端",
+  "aliases": [
+    "IL2CPP 脚本后端",
+    "IL2CPP 编译器",
+    "IL2CPP"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "unity-ecosystem",
+    "dotnet-ecosystem",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "compilers",
+    "game-development",
+    "systems-programming"
+  ],
+  "abstraction_level": "application_tool",
+  "tags": [
+    "compiler",
+    "gc"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-and-build-tool"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "unity"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "unity-technologies"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "aot"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "compiler"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "csharp",
+      "context": "以 C# 编译产生的 .NET 中间语言（CIL/IL）程序集作为输入，静态执行托管代码裁剪与类型元数据提取。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cpp",
+      "context": "将 .NET IL 字节码提前转译为标准 C++ 源码，再调用目标平台原生编译器生成机器码或 WebAssembly。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "garbage-collection",
+      "context": "配套轻量级 libil2cpp 运行时提供 Boehm 增量垃圾回收、线程调度与有限反射支持。"
+    }
+  ],
+  "summary": "将 C# 中间语言提前转译为 C++ 并编译为原生机器码的 Unity 脚本后端。",
+  "description": "## 机制与 AOT 转译管线\n\nIL2CPP（Intermediate Language To C++）是 Unity Technologies 自主研发的提前编译（AOT）脚本后端与运行时，旨在替代传统 Mono JIT 虚拟机以解决跨平台移植性、原生运行性能及受限平台（如禁止运行时动态代码生成的 iOS、主机与 WebGL/WebAssembly）的发布难题。\n\n其构建与执行链路分为两个核心部分：\n\n1. **AOT 编译器（`il2cpp.exe`）**：先由 C# 编译器将游戏脚本与类库编译为 .NET IL 程序集，经托管代码裁剪器（Managed Code Stripping）移除未引用类库后，IL2CPP 将剩余 IL 指令、泛型特化与元数据转译为平台无关的 C++ 源代码，再交由各平台标准原生编译器（Xcode Clang、MSVC、NDK Clang 或 Emscripten）执行深层优化并链接为原生二进制或 WebAssembly 产物。\n2. **轻量级运行时（`libil2cpp`）**：提供与生成 C++ 代码协同工作的虚拟机服务，涵盖增量垃圾回收（Boehm-Demers-Weiser GC）、异常分发、平台互操作（P/Invoke）与静态元数据查询。\n\n## 工程权衡与限制\n\n相较 Mono 后端，IL2CPP 通常带来更高的计算吞吐、更低的二进制逆向暴露面以及对 ARM64/iOS/主机/WebGL 的完整支持；但因为全面采用静态 AOT 编译，其构建耗时显著增加，且不支持 `System.Reflection.Emit` 等依赖运行时动态代码生成（JIT）的特性，对复杂泛型共享与反射裁剪也要求在构建期通过 `link.xml` 等机制显式保留。\n\n## 参考\n\n- [Unity 官方手册：IL2CPP Overview](https://docs.unity3d.com/Manual/il2cpp-introduction.html)\n- [Unity 官方手册：How IL2CPP Works](https://docs.unity3d.com/Manual/il2cpp-how-it-works.html)\n- [Unity 官方手册：Managed Code Stripping](https://docs.unity3d.com/Manual/managed-code-stripping.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 60,
+  "official_site": "https://docs.unity3d.com/Manual/il2cpp-introduction.html"
+}

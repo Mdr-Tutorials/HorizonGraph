@@ -1,0 +1,76 @@
+{
+  "id": "unity-dots",
+  "name": "Unity DOTS",
+  "abbreviation": "DOTS",
+  "display_primary": "Unity DOTS 数据导向技术栈",
+  "display_secondary": "Unity DOTS",
+  "aliases": [
+    "Unity DOTS 数据导向技术栈",
+    "Unity DOTS",
+    "Data-Oriented Technology Stack",
+    "Unity Entities"
+  ],
+  "type": "framework",
+  "ecosystems": [
+    "unity-ecosystem",
+    "dotnet-ecosystem",
+    "game-runtime-ecosystem",
+    "graphics_gaming"
+  ],
+  "domains": [
+    "game-development",
+    "high-performance-computing",
+    "systems-programming"
+  ],
+  "abstraction_level": "framework_library",
+  "tags": [
+    "concurrency",
+    "vectorization",
+    "compiler"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "client-and-game-framework"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "unity"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "csharp"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "unity-technologies"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "ecs"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "llvm",
+      "context": "通过基于 LLVM 的 Burst 编译器将受限高性能 C#（HPC#）作业编译为高度优化的原生机器码。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "simd-vectorization",
+      "context": "结合线性连续内存布局与 Burst 编译器自动向量化，生成 AVX/NEON 等 SIMD 指令以释放现代 CPU 算力。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cache-line",
+      "context": "按原型（Archetype）在 16KB 连续 Chunk 内存中以结构数组方式紧密排布组件数据，大幅提升 CPU 缓存行局部性。"
+    }
+  ],
+  "summary": "结合 ECS、Job System 与 Burst 的 Unity 数据导向高性能框架。",
+  "description": "## 机制与三大支柱\n\nUnity DOTS（Data-Oriented Technology Stack，数据导向技术栈）是 Unity Technologies 围绕数据导向设计（DOD）构建的高性能并发运行时与工具包集合，旨在突破传统 `GameObject` / `MonoBehaviour` 面向对象架构在大量实体更新时面临的主线程瓶颈、堆内存碎片化、GC 停顿与 CPU 缓存未命中问题。\n\nDOTS 的核心由三大互补组件构成：\n\n1. **Entities（ECS 实体组件系统）**：将对象拆分为轻量级整数句柄 `Entity`、纯值类型非托管结构体 `IComponentData` 与集中批处理的 `ISystem`。拥有相同组件组合的实体被归入同一原型（Archetype），紧密存储在 16KB 连续内存块（Chunk）的结构数组（SoA）中，避免随机指针跳转与托管垃圾回收。\n2. **C# Job System**：提供安全的多线程任务调度器与 `NativeArray` 非托管容器，借助内置安全系统在调度期检测并发读写竞争，充分压榨多核 CPU 并发潜力。\n3. **Burst 编译器**：面向受限高性能 C# 子集（HPC#）的专用基于 **LLVM** 的 AOT 编译器，深度感知无别名（No-Alias）约束与内存布局，自动完成循环展开与跨架构 SIMD 向量化（SSE/AVX/Arm NEON）。\n\n## 生态配套与选型边界\n\n在此之上，Unity 还提供了 `Entities Graphics`（批量 GPU 实例化渲染）、`Unity Physics`（无状态确定性物理）与 `Netcode for Entities`（大世界多人同步）。DOTS 是 Unity 中的可选高阶架构，可与经典 GameObject 混合使用；它在万人同屏仿真、弹幕、城市建造与大规模物理交互场景收益巨大，但在常规中小型 UI 或叙事型项目中会引入较高的架构与心智复杂度。\n\n## 参考\n\n- [Unity 官方文档：Data-Oriented Technology Stack (DOTS)](https://unity.com/dots)\n- [Unity Entities 包官方手册](https://docs.unity3d.com/Packages/com.unity.entities@latest)\n- [Unity Burst 编译器官方文档](https://docs.unity3d.com/Packages/com.unity.burst@latest)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 58,
+  "official_site": "https://unity.com/dots"
+}

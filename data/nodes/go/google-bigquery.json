@@ -1,0 +1,82 @@
+{
+  "id": "google-bigquery",
+  "name": "BigQuery",
+  "display_primary": "Google BigQuery",
+  "display_secondary": "无服务器云数据仓库",
+  "aliases": [
+    "BigQuery",
+    "Google Cloud BigQuery",
+    "谷歌 BigQuery"
+  ],
+  "type": "product",
+  "domains": [
+    "databases",
+    "data-engineering",
+    "cloud-infrastructure",
+    "distributed-systems"
+  ],
+  "ecosystems": [
+    "database-ecosystem",
+    "big-data-ecosystem",
+    "public-cloud-ecosystem"
+  ],
+  "abstraction_level": "application_tool",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-product"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "google"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "gcp"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "data-warehouse"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "olap"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "column-store"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "storage-compute-disaggregation"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "serverless"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sql",
+      "context": "通过符合 ANSI 标准的 GoogleSQL 统一承载海量分析查询、地理空间函数与内嵌 BigQuery ML。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "parquet",
+      "context": "原生支持 Parquet 与 Apache Iceberg 开放湖仓格式的高速导入导出及 BigLake 跨云联邦查询。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "snowflake-data-cloud",
+      "context": "同为代表性云原生分析数仓，分别以全托管无服务器共享算力池与独立多云弹性虚拟仓库路线竞争。"
+    }
+  ],
+  "summary": "Google Cloud 全托管无服务器云数据仓库，基于 Dremel 实现 PB 级弹性分析。",
+  "description": "## 机制\n\nGoogle BigQuery 是 Google Cloud 提供的全托管、无服务器企业级云数据仓库，源自 Google 内部著名的 **Dremel** 分布式交互式分析引擎论文（VLDB 2010）。其核心架构实现了彻底的计算与存储分离：\n\n1. **列式存储（Colossus + Capacitor）**：底层持久化依托 Google 分布式文件系统 Colossus，并采用自研下一代列式格式 Capacitor（演进自 ColumnIO），在写入与后台整理阶段动态收集列统计信息、重排数据以优化压缩比与过滤跳过。\n2. **多级树状执行与内存混洗（Dremel + Jupiter）**：计算层由 Borg 调度的海量无状态计算槽位（Slots）组成，利用 Google 极高对分带宽的 Jupiter 数据中心网络与独立的分布式内存 Shuffle 层执行大规模 `JOIN` 和 `GROUP BY`，用户无需预先规划或扩容集群节点。\n3. **生态扩展**：通过 Storage Write API 支持高吞吐实时流式写入，通过 BigQuery ML 允许直接用 SQL 训练和调用机器学习与大模型推理，通过 BigLake 统一纳管 GCS/S3 上的 Apache Iceberg 与 Parquet 数据湖表。\n\n## 边界与应用\n\n按扫描字节数（On-Demand）或预留槽位（Editions）计费的模式使 BigQuery 极擅长突发性大规模即席分析与 BI 报表；但在高并发超低延迟（毫秒级）点查与频繁单行事务修改场景下并非合适选择，且深度绑定 GCP 生态（尽管 BigQuery Omni 提供了有限跨云能力）。\n\n## 参考\n\n- [Google Cloud: BigQuery Documentation](https://cloud.google.com/bigquery/docs)\n- [VLDB 2010: Dremel: Interactive Analysis of Web-Scale Datasets](https://research.google/pubs/dremel-interactive-analysis-of-web-scale-datasets/)\n- [VLDB 2020: Dremel: A Decade of Interactive SQL Analysis at Web Scale](https://research.google/pubs/dremel-a-decade-of-interactive-sql-analysis-at-web-scale/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "first_released": "2010-05-19",
+  "last_reviewed": "2026-12-12",
+  "importance": 5,
+  "popular": 78,
+  "official_site": "https://cloud.google.com/bigquery"
+}

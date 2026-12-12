@@ -1,0 +1,65 @@
+{
+  "id": "wgpu",
+  "name": "wgpu",
+  "display_primary": "wgpu",
+  "display_secondary": "Rust 跨平台 WebGPU 图形库",
+  "aliases": [
+    "Rust 跨平台 WebGPU 图形库",
+    "wgpu-rs",
+    "wgpu-native"
+  ],
+  "type": "library",
+  "domains": [
+    "real-time-rendering",
+    "graphics",
+    "systems-programming"
+  ],
+  "ecosystems": [
+    "rust-ecosystem",
+    "graphics-api-ecosystem",
+    "webassembly-ecosystem"
+  ],
+  "abstraction_level": "framework_library",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "graphics-and-media-library"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "rust"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "webgpu"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "vulkan",
+      "context": "底层硬件抽象层 wgpu-hal 在 Linux、Windows 与 Android 上调度原生 Vulkan 渲染与计算管线。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "metal",
+      "context": "在 macOS 与 iOS 平台上将 WebGPU 管线与命令编码无额外驱动转译地映射至 Metal API。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "directx",
+      "context": "在 Windows 平台上通过 Direct3D 12 后端提供原生高性能显式 GPU 访问。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "wgsl",
+      "context": "内置自研着色器翻译器 Naga，负责解析 WGSL 并交叉编译为 SPIR-V、MSL 与 HLSL 目标着色器。"
+    }
+  ],
+  "summary": "基于 Rust 的安全跨平台 WebGPU 图形库，支持原生 GPU 后端与浏览器部署。",
+  "description": "## 架构与多层设计\n\nwgpu 是由 gfx-rs 社区主导、采用纯 Rust 编写的安全且可移植的 **WebGPU** 图形与通用计算库。它在保持与 W3C WebGPU 规范语义高度一致的前提下，打破“仅限浏览器”的边界，让同一套渲染与计算代码既能编译为原生桌面/移动应用，也能通过 WebAssembly 无缝运行于浏览器 WebGPU/WebGL2 环境。\n\n项目内部按清晰的分层架构拆分：\n- **wgpu-hal**：薄硬件抽象层，直接对接 Vulkan、Metal、Direct3D 12 与 OpenGL ES 后端。\n- **wgpu-core**：实现完整的资源生命周期跟踪、内存屏障自动插入、命令校验与安全边界隔离，将底层 C/C++ 图形 API 常见的未定义行为与驱动崩溃前置转化为确定性校验错误。\n- **Naga**：纯 Rust 着色器翻译基础设施，支持在 WGSL、SPIR-V、GLSL、MSL 与 HLSL 之间双向验证与编译，无需外部庞大的 C++ 着色器编译器依赖。\n- **wgpu-native**：对外导出标准 C ABI（`webgpu.h`），供 C/C++、Go、Python 与 Zig 等语言调用。\n\n## 生态应用\n\nwgpu 不仅是 Mozilla Firefox 浏览器内建 WebGPU 规范引擎的核心实现，也是 Rust 图形与游戏开发生态的事实底层基座——被 Bevy 游戏引擎、Deno 运行时、Ruffle（Flash 模拟器）与众多跨平台 GUI / 科学可视化工具广泛采用。\n\n## 参考\n\n- [wgpu 官方网站](https://wgpu.rs/)\n- [wgpu 开源代码仓库（GitHub）](https://github.com/gfx-rs/wgpu)\n- [Learn Wgpu 社区权威教程](https://sotrh.github.io/learn-wgpu/)",
+  "official_site": "https://wgpu.rs/",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 3,
+  "popular": 56
+}

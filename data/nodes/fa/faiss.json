@@ -1,0 +1,99 @@
+{
+  "id": "faiss",
+  "name": "FAISS",
+  "abbreviation": "FAISS",
+  "display_primary": "FAISS",
+  "display_secondary": "Meta 高性能相似性向量检索库",
+  "aliases": [
+    "Facebook AI Similarity Search",
+    "Meta FAISS",
+    "FAISS 向量检索库"
+  ],
+  "type": "library",
+  "domains": [
+    "machine-learning",
+    "data-structures-and-algorithms",
+    "high-performance-computing",
+    "databases"
+  ],
+  "ecosystems": [
+    "open-source-ai-ecosystem",
+    "native-cpp-ecosystem",
+    "python-ecosystem",
+    "gpu-computing"
+  ],
+  "abstraction_level": "framework_library",
+  "tags": [
+    "open-source",
+    "embedding",
+    "quantization",
+    "vectorization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-data-library"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "meta"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "cpp",
+      "context": "核心向量距离计算核、量化编码器与图/倒排索引均以高性能 C++ 编写，并开放完整 Python 接口。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "hnsw"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "embeddings",
+      "context": "面向海量高维稠密嵌入向量集合提供精确与近似最近邻（ANN）相似性检索及大规模 K-Means 聚类。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "quantization",
+      "context": "系统性集成乘积量化（PQ）、优化乘积量化（OPQ）、残差量化（RQ）与标量量化（SQ），实现十亿级向量内存压缩。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "simd-vectorization",
+      "context": "底层针对 AVX2、AVX-512 与 ARM NEON 深度优化距离计算与 FastScan 查表指令吞吐。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cuda",
+      "context": "提供高度优化的单卡与多卡 CUDA GPU 后端，使超大规模批量 k-NN 检索与索引构建加速一个数量级以上。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "python",
+      "context": "与 NumPy 数组无缝互操作，广泛用于学术研究、推荐系统召回与本地 RAG 原型构建。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "vector-database"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "milvus",
+      "context": "Milvus 底层向量执行引擎 Knowhere 深度集成并封装了 FAISS 的 IVF、PQ 等核心算法族。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "langchain",
+      "context": "LangChain 提供官方 FAISS 向量存储适配器，广泛用于无外部服务依赖的本地检索原型与评测。"
+    }
+  ],
+  "summary": "Meta 开源的稠密向量高效相似性检索与聚类算法库，支持十亿级索引与 GPU 加速。",
+  "description": "## 机制\n\nFAISS（Facebook AI Similarity Search）由 Meta AI Research（FAIR）的 Hervé Jégou、Matthijs Douze 与 Jeff Johnson 等人主导研发并于 2017 年开源，是当代向量检索算法工程化的基石库，几乎所有主流向量数据库的设计都深受其索引工厂与压缩体系启发：\n\n1. **模块化索引工厂（Index Factory）**：以统一组合语法灵活拼接预处理（PCA / OPQ 旋转）、粗粒度空间划分（**IVF** 倒排文件、**HNSW** 层次可导航小世界图、IMI 多重倒排）与细粒度向量压缩（Flat、**PQ** 乘积量化、**SQ** 标量量化、**RQ** 残差量化），在召回率、查询延迟与内存占用三维前沿自由权衡。\n2. **极致硬件压榨**：CPU 侧结合 BLAS 矩阵乘、OpenMP 多线程与 AVX2/AVX-512/NEON SIMD 4-bit FastScan 查表；GPU 侧原生基于 CUDA 实现高度并行的 `warpSelect` Top-K 选择核函数，支持跨多张 GPU 透明分片（`IndexShards`）或复制。\n3. **十亿级外存支持**：通过 `OnDiskInvertedLists` 与内存映射机制支持超越单机物理内存容量的十亿级向量索引加载。\n\n## 边界与应用\n\nFAISS 的定位是**嵌入式算法与索引计算库**而非完整数据库服务：它不自带网络 API、分布式多副本高可用、实时并发 CRUD 事务持久化、细粒度标量属性过滤或权限控制。生产线上常将其作为底层算子封装于独立召回服务、Milvus/OpenSearch 等向量数据库内核之中。\n\n## 参考\n\n- [FAISS Official Documentation & Wiki](https://faiss.ai/)\n- [arXiv 2024: The Faiss Library (Douze et al., Meta FAIR)](https://arxiv.org/abs/2401.08281)",
+  "status": "active",
+  "origin": "ai_draft",
+  "first_released": "2017-03-29",
+  "last_reviewed": "2026-12-12",
+  "importance": 5,
+  "popular": 76,
+  "official_site": "https://faiss.ai"
+}

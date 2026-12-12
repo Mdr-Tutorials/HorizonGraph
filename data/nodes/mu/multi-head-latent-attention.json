@@ -1,0 +1,59 @@
+{
+  "id": "multi-head-latent-attention",
+  "name": "Multi-Head Latent Attention",
+  "abbreviation": "MLA",
+  "display_primary": "多头潜在注意力",
+  "display_secondary": "Multi-Head Latent Attention (MLA)",
+  "aliases": [
+    "多头潜在注意力",
+    "MLA 注意力",
+    "Multi-Head Latent Attention"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "open-source-ai-ecosystem",
+    "llm-agent-ecosystem"
+  ],
+  "domains": [
+    "machine-learning",
+    "natural-language-processing",
+    "high-performance-computing"
+  ],
+  "abstraction_level": "runtime_vm",
+  "tags": [
+    "inference"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "deepseek"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "attention-mechanism"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "attention-mechanism",
+      "context": "突破标准多头注意力（MHA）与分组查询注意力（GQA）在长序列下的 KV Cache 显存瓶颈，以低秩联合投影替代减少注意力头数的折中方案。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "kv-cache",
+      "context": "推理时仅需缓存极低维度的压缩键值潜在向量 c_KV 与少量解耦 RoPE 键向量，较标准 MHA 缩减逾 90% 显存占用。"
+    }
+  ],
+  "summary": "DeepSeek 提出的低秩键值压缩注意力机制，大幅削减长上下文 KV Cache 显存。",
+  "description": "## 机制\n\n多头潜在注意力（Multi-Head Latent Attention, MLA）由 DeepSeek 团队在 2024 年 5 月的 DeepSeek-V2 论文中提出，并沿用于 DeepSeek-V3 与 DeepSeek-R1 系列模型。在传统自回归 Transformer 推理中，随着上下文窗口扩展至数十万词元，KV Cache 迅速取代模型权重成为显存容量与带宽的首要瓶颈。此前主流方案多采用多查询注意力（MQA）或分组查询注意力（GQA），通过多组查询头共享少量键值头来削减缓存，但往往伴随模型表征质量折损。\n\nMLA 改走**低秩键值联合压缩（Low-Rank Key-Value Joint Compression）**路线：\n\n1. **潜在投影与缓存**：将每层输入隐状态 $h_t$ 向下投影为一个共享的低维潜在向量 $c_t^{KV}$（维度远小于 $n_h d_h$），推理阶段只需将该紧凑潜在向量写入 KV Cache，再经上投影矩阵 $W^{UK}, W^{UV}$ 恢复多头键与值。\n2. **矩阵吸收（Weight Absorption）**：由于线性投影具备结合律，推理时可将上投影矩阵 $W^{UK}$ 预先吸收到查询投影权重中、将 $W^{UV}$ 吸收到输出投影权重中，从而直接在压缩潜在向量上计算注意力分数，免去在线展开巨大完整 K/V 张量的显存读写。\n3. **解耦旋转位置编码（Decoupled RoPE）**：由于标准旋转位置编码（RoPE）具有位置敏感性会破坏矩阵吸收的结合律，MLA 将位置信息剥离到独立的小维度共享键向量与逐头查询向量上，在保持长上下文外推能力的同时完整保留矩阵吸收红利。\n\n## 工程意义与权衡\n\n在同等模型规模下，MLA 使每词元 KV Cache 开销降至标准 MHA 的 5%–10% 左右（甚至小于 2.25 组 GQA），同时模型困惑度与下游效果仍优于 MHA。其工程代价在于矩阵吸收模式下的注意力算子具有非对称头维度，且解码阶段算术强度变化显著，需要 FlashMLA、SGLang、vLLM 等推理引擎专门定制 CUDA 核函数以充分释放吞吐潜力。\n\n## 参考\n\n- [DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model](https://arxiv.org/abs/2405.04434)\n- [DeepSeek-V3 Technical Report](https://arxiv.org/abs/2412.19437)",
+  "status": "active",
+  "origin": "ai_draft",
+  "first_released": "2024-05-07",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 62,
+  "official_site": "https://arxiv.org/abs/2405.04434"
+}

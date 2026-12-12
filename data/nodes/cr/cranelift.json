@@ -1,0 +1,66 @@
+{
+  "id": "cranelift",
+  "name": "Cranelift",
+  "display_primary": "Cranelift",
+  "aliases": [
+    "Cranelift 代码生成器",
+    "Cranelift 编译器后端"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "rust-ecosystem",
+    "webassembly-ecosystem"
+  ],
+  "domains": [
+    "compilers",
+    "systems-programming",
+    "programming-languages"
+  ],
+  "abstraction_level": "framework_library",
+  "tags": [
+    "compiler",
+    "jit",
+    "open-source"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "systems-and-networking-library"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "rust"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "bytecode-alliance",
+      "context": "作为 Bytecode Alliance 核心基础设施子项目在 Wasmtime 仓库内长期维护与演化。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "code-generation"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "jit",
+      "context": "面向低延迟即时编译场景设计，在毫秒级编译时间内生成结构安全的高效机器码。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "wasm",
+      "context": "作为 Wasmtime 默认编译后端将 WebAssembly 字节码编译为 x86-64、Arm64 与 RISC-V 原生代码。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "llvm"
+    }
+  ],
+  "summary": "用 Rust 编写的轻量快速编译器后端，主打低延迟 JIT 与 WebAssembly 代码生成。",
+  "description": "## 概述\n\nCranelift 是由 Bytecode Alliance 维护、完全使用 Rust 编写的底层目标无关代码生成器（Compiler Backend），最初由 Mozilla 团队（原名 Cretonne）发起。它定位于“编译速度极快、内存安全且具备良好运行性能”的现代替代方案，既作为 Wasmtime 等 WebAssembly 运行时的默认 JIT/AOT 后端，也被广泛用于 Rust 编译器快速开发后端（`rustc_codegen_cranelift`）及实验性语言运行时。\n\n## 核心机制\n\n- **CLIF 中间表示与 E-Graph 中端优化**：前端将源语言或 Wasm 字节码降低为静态单赋值（SSA）形式的 Cranelift IR（CLIF），随后采用基于等价图（aegraph）的一趟式指令重写与公共子表达式消除，在不引入重型迭代 Pass 开销的前提下达成可观的代码质量。\n- **ISLE 声明式指令选择与 regalloc2**：使用自研 DSL——ISLE（Instruction Selection / Lowering Expressions）声明式编写目标架构降级与指令选择规则，不仅提升后端可维护性，也便于与 SMT 求解器结合对降级规则执行形式化等价验证；寄存器分配采用独立的 `regalloc2` 线性扫描/回溯分配器，支持 x86-64、AArch64、RISC-V 64 与 s390x。\n- **内存安全与沙箱友好**：全 Rust 实现天然消除 C++ 编译器后端常见的越界与释放后使用隐患，并原生支持针对 WebAssembly 线性内存的显式边界检查消除与 Spectre 缓解选项。\n\n## 边界与应用\n\n与体积庞大、拥有数十年激进循环与向量化优化积累的 LLVM 相比，Cranelift 在极端峰值运行吞吐（如高度数值计算与自动向量化基准）上通常略逊一筹，但其编译速度可快数倍且内存占用与代码体积小得多。因此在 WebAssembly 边缘无服务器函数冷启动、IDE 开发态快速增量调试构建及嵌入式 JIT 引擎中极具优势。\n\n## 参考\n\n- [Cranelift Official Website](https://cranelift.dev/)\n- [Wasmtime & Cranelift Repository](https://github.com/bytecodealliance/wasmtime/tree/main/cranelift)\n- [Fallin et al. (PLDI 2023): Verification of Instruction Lowering Rules in Cranelift](https://cfallin.org/pubs/isle-veri-pldi2023.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 3,
+  "popular": 54,
+  "official_site": "https://cranelift.dev/"
+}

@@ -1,0 +1,70 @@
+{
+  "id": "supabase",
+  "name": "Supabase",
+  "display_primary": "Supabase",
+  "display_secondary": "基于 PostgreSQL 的开源 BaaS 平台",
+  "aliases": [
+    "Supabase 平台",
+    "开源 Firebase 替代方案"
+  ],
+  "type": "product",
+  "domains": [
+    "web-development",
+    "databases",
+    "cloud-infrastructure",
+    "api-engineering"
+  ],
+  "ecosystems": [
+    "database-ecosystem",
+    "modern-web-frameworks-ecosystem",
+    "edge-serverless-ecosystem"
+  ],
+  "abstraction_level": "application_tool",
+  "tags": [
+    "open-source"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "developer-platform"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "postgresql",
+      "context": "平台全部核心服务——行级安全授权（RLS）、自动派生 API、用户认证表与向量检索——均建立在标准 PostgreSQL 之上。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "pgvector",
+      "context": "内置启用 pgvector 扩展，支持在同一关系库中为 AI 与 RAG 应用存储高维嵌入向量并执行混合检索。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "rest",
+      "context": "集成 PostgREST 实时内省 PostgreSQL 表结构并自动生成受 RLS 保护的 RESTful API。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "jwt",
+      "context": "认证模块签发 JWT 并在数据库会话上下文注入用户声明，由 PostgreSQL 行级安全策略实施细粒度访问控制。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "websocket",
+      "context": "通过 Elixir 编写的 Realtime 服务监听 PostgreSQL 逻辑复制变更并通过 WebSocket 广播给客户端。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "s3",
+      "context": "对象存储服务底层兼容 S3 协议并复用 PostgreSQL 元数据与权限规则管理媒体与文件资产。"
+    }
+  ],
+  "summary": "围绕 PostgreSQL 构建的开源后端即服务平台，集成认证、实时订阅、存储与边缘函数。",
+  "description": "## 机制\n\nSupabase 创立于 2020 年，定位为“开源的 Firebase 替代方案”，但选择摒弃专有 NoSQL 文档库路线，转而将**标准开源 PostgreSQL** 作为全部后端能力的单一真相源，并通过组合经过生产检验的开源组件构建完整后端即服务（BaaS）平台：\n\n1. **数据库即 API 与行级安全（RLS）**：借助 PostgREST 与 `pg_graphql` 自动将表、视图与存储过程暴露为即时可用的 REST 与 GraphQL API；前端客户端携带 Auth 服务签发的 JWT 直连 API 网关，PostgreSQL 内核依据声明式 **Row Level Security（RLS）** 策略在数据行粒度强制校验权限，极大精简传统 CRUD 后端样板。\n2. **一体化全栈组件**：除核心托管数据库与 Supavisor 连接池外，完整涵盖用户认证（GoTrue）、基于 PostgreSQL 逻辑复制的实时订阅与在线状态广播（Realtime）、兼容 S3 的文件存储（Storage）、基于 Deno 运行时的全球边缘函数（Edge Functions）以及内置 `pgvector` AI 向量能力。\n3. **可移植与自托管**：所有核心组件均为开源项目，用户既可使用官方托管云（支持分支预览与自动备份），也可通过 Docker Compose 或 Kubernetes 在私有基础设施完全自托管，规避深度厂商锁定。\n\n## 边界与应用\n\nSupabase 极大加速了全栈 Web、移动应用与 AI 原型到生产的交付速度；但在超复杂企业多微服务领域建模场景下，过度将业务逻辑与权限规则塞入 SQL 触发器和 RLS 策略可能增加调试与审计复杂度，团队往往会结合独立后端服务或 Edge Functions 分层解耦。\n\n## 参考\n\n- [Supabase Official Documentation](https://supabase.com/docs)\n- [Supabase Architecture Overview](https://supabase.com/docs/guides/getting-started/architecture)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 76,
+  "official_site": "https://supabase.com"
+}

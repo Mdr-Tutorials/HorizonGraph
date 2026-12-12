@@ -1,0 +1,79 @@
+{
+  "id": "nats",
+  "name": "NATS",
+  "abbreviation": "NATS",
+  "display_primary": "NATS",
+  "display_secondary": "云原生轻量级消息与通信系统",
+  "aliases": [
+    "NATS.io",
+    "NATS JetStream"
+  ],
+  "type": "product",
+  "domains": [
+    "distributed-systems",
+    "cloud-infrastructure",
+    "networking",
+    "edge-computing"
+  ],
+  "ecosystems": [
+    "go-ecosystem",
+    "kubernetes-ecosystem",
+    "cloud_native"
+  ],
+  "abstraction_level": "framework_library",
+  "tags": [
+    "open-source",
+    "concurrency"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cloud-and-infra-service"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "cncf",
+      "context": "2018 年捐赠加入云原生计算基金会（CNCF），作为核心云原生通信基础设施持续孵化治理。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "go",
+      "context": "核心服务端 nats-server 采用 Go 语言编写，以单一无依赖静态二进制实现极简部署与高并发吞吐。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "message-queue"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "event-driven-architecture"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "raft"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "edge-computing",
+      "context": "通过 Leaf Nodes 与 Supercluster 网格将云端集群无缝延展至弱网边缘节点与物联网设备。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "rabbitmq",
+      "context": "同为微服务与分布式通信常用消息系统，NATS 强调极致低延迟、文本级简洁协议与多云边缘互联，RabbitMQ 强调复杂路由与传统队列生态。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "redpanda",
+      "context": "在云原生实时消息流架构中，对比极简全拓扑通信底座 NATS JetStream 与兼容 Kafka 协议的高吞吐事件流平台 Redpanda。"
+    }
+  ],
+  "summary": "CNCF 孵化的高性能云原生消息系统，支持发布订阅、JetStream 流持久化与边缘互联。",
+  "description": "## 机制\n\nNATS 由 Derek Collison（Synadia 创始人）设计，2018 年加入云原生计算基金会（CNCF），是一款以极简协议、超低延迟和自适应拓扑著称的云原生分布式消息与连接系统。\n\n1. **Core NATS（位置透明通信原语）**：基于层级化主题（Subject，支持 `*` 与 `>` 通配符）提供纯内存、最多一次（At-Most-Once）的发布/订阅（Pub/Sub）、队列组负载均衡（Queue Groups）以及自带回传主题的同步请求/响应（Request-Reply），天然充当无中心服务发现与微服务总线。\n2. **JetStream 持久化引擎**：内置于同一 `nats-server` 二进制内，依托 **Raft 共识协议**实现至少一次与精确一次（Exactly-Once）消息流持久化、消费者回溯、工作队列语义，并在流之上进一步封装了分布式键值存储（Key-Value Store）与对象存储（Object Store）。\n3. **多云与边缘自适应拓扑**：通过 Cluster、跨地域 Gateway 组成的 Supercluster 以及单向连接的 **Leaf Nodes**，允许边缘网关在断网时本地缓存并在恢复后自动同步，实现多租户账户级安全隔离。\n\n## 边界与应用\n\nNATS 在微服务控制面通信、物联网/车联网边缘网关同步与轻量级事件驱动架构中极具运维优势；但在超大规模 TB/PB 级海量历史日志长期冷存储回放与深度绑定 Kafka Connect/Flink 的大数据批流生态中，仍常与 Kafka 或 Redpanda 分工协同。\n\n## 参考\n\n- [NATS Official Documentation](https://docs.nats.io/)\n- [NATS Server GitHub Repository](https://github.com/nats-io/nats-server)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 58,
+  "official_site": "https://nats.io"
+}

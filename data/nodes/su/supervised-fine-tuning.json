@@ -1,0 +1,62 @@
+{
+  "id": "supervised-fine-tuning",
+  "name": "Supervised Fine-Tuning",
+  "abbreviation": "SFT",
+  "display_primary": "监督微调",
+  "display_secondary": "Supervised Fine-Tuning (SFT)",
+  "aliases": [
+    "监督微调",
+    "有监督微调",
+    "指令微调",
+    "SFT"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "open-source-ai-ecosystem",
+    "llm-agent-ecosystem"
+  ],
+  "domains": [
+    "machine-learning",
+    "natural-language-processing"
+  ],
+  "abstraction_level": "theoretical",
+  "tags": [
+    "training"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "fine-tuning"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "supervised-learning",
+      "context": "通过高质量人工撰写或蒸馏构造的（指令，示范回复）成对样本直接监督更新模型参数。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cross-entropy",
+      "context": "通常屏蔽提示词段梯度，仅对目标回答（Completion）词元计算自回归交叉熵损失以强化指令遵循格式。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "rlhf"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "dpo"
+    }
+  ],
+  "summary": "在预训练基座模型上用标注指令-回复样本进行有监督训练的后训练核心阶段。",
+  "description": "## 机制\n\n监督微调（Supervised Fine-Tuning, SFT）是大语言模型与多模态基础模型后训练（Post-Training）流程的奠基阶段。经过海量无标注语料预训练得到的基座模型（Base Model）本质上是一个通用文本续写器，尚未形成多轮对话角色意识、工具调用格式规范或安全拒答边界。SFT 通过在精心构造的“系统提示 + 用户指令 + 理想回答”多轮对话样本上继续执行下一词元预测，将基座模型潜在的知识与推理能力转化为稳定可控的助手行为。\n\n在实现细节上，SFT 广泛采用 **Completion-Only Loss Masking**（仅对助手输出词元回传交叉熵梯度，对用户输入词元掩码），避免模型浪费容量去拟合用户提问分布；同时辅以序列打包（Sequence Packing）提升长短不一对话批次的 GPU 利用率。参数更新方式既可以是全参数微调（Full SFT），也可结合 LoRA/QLoRA 等参数高效微调方法降低显存需求。\n\n## 在现代后训练流水线中的定位\n\n- **冷启动与格式锚定**：在 InstructGPT 及后续 RLHF、DPO、RLVR 流水线中，SFT 通常先于强化学习执行，用于确立思维链模板、JSON/工具调用协议与可读性风格（如 DeepSeek-R1 报告中用于解决纯 RL 阶段语言混杂问题的冷启动 SFT）。\n- **数据质量优先于规模**：LIMA 等研究表明，相比堆砌数百万条低质合成指令，数千至数十万条高多样性、高难度、去重且经过严格校验的示范数据往往能获得更优泛化效果。\n- **核心局限**：SFT 本质是行为克隆（Behavior Cloning），仅提供正例模仿信号而缺乏负例惩罚与探索机制，过度 SFT 容易诱发灾难性遗忘、知识幻觉加剧（强迫模型模仿超出其预训练知识边界的答案）以及输出多样性坍塌，因此高阶推理与对齐通常仍需在 SFT 之后衔接偏好优化或强化学习。\n\n## 参考\n\n- [Training language models to follow instructions with human feedback（InstructGPT）](https://arxiv.org/abs/2203.02155)\n- [LIMA: Less Is More for Alignment](https://arxiv.org/abs/2305.11206)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 5,
+  "popular": 82,
+  "official_site": "https://arxiv.org/abs/2203.02155"
+}

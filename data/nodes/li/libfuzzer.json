@@ -1,0 +1,58 @@
+{
+  "id": "libfuzzer",
+  "name": "libFuzzer",
+  "display_primary": "libFuzzer",
+  "aliases": [
+    "LLVM 模糊测试库",
+    "libFuzzer 模糊测试引擎"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "llvm-ecosystem",
+    "native-cpp-ecosystem",
+    "rust-ecosystem"
+  ],
+  "domains": [
+    "software-testing",
+    "security",
+    "compilers",
+    "systems-programming"
+  ],
+  "abstraction_level": "framework_library",
+  "tags": [
+    "compiler",
+    "open-source"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "testing-and-validation-library"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "llvm"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "fuzzing"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "coverage-instrumentation",
+      "context": "依靠 LLVM SanitizerCoverage 提供的边覆盖计数与比较操作数反馈指导语料变异探索新执行路径。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "clang",
+      "context": "通过 Clang 的 -fsanitize=fuzzer 选项完成插桩编译并将驱动引擎直接链接进被测目标程序。"
+    }
+  ],
+  "summary": "LLVM 生态进程内覆盖率引导模糊测试库，面向 C/C++/Rust 接口自动化找错。",
+  "description": "## 概述\n\nlibFuzzer 是随 LLVM/Compiler-RT 发布的开源进程内（In-Process）、覆盖率引导（Coverage-Guided）进化式模糊测试引擎库。开发者只需为被测解析器、协议栈或加密库编写一个简单的入口函数 `LLVMFuzzerTestOneInput(const uint8_t *Data, size_t Size)`，通过 `-fsanitize=fuzzer` 编译链接即可在单进程内以每秒数万至数十万次迭代的吞吐自动变异输入语料、发现崩溃与安全漏洞。\n\n## 核心机制\n\n- **进程内循环免重启**：不同于早期每次测试都 `fork`/`exec` 新进程的外部模糊器，libFuzzer 与目标代码链接在同一地址空间中直接循环调用测试目标函数，极大降低单次执行开销，尤其契合解析器、编解码器与纯函数库的高频测验。\n- **SanitizerCoverage 反馈驱动变异**：编译器在基本块边、间接跳转与比较指令（`cmp`/`memcmp`）处插入轻量级跟踪回调；每当一次字节级变异（位翻转、字典插入、交叉拼接或自定义结构化变异器）触发了新的控制流边或比较匹配进度，该输入便被保留入语料库（Corpus）继续演化。\n- **与 Sanitizer 深度协同与语料最小化**：通常与 AddressSanitizer、UndefinedBehaviorSanitizer 或 MemorySanitizer 组合编译（`-fsanitize=fuzzer,address,undefined`），使静默内存越界与整数溢出立刻转化为确定性崩溃并自动执行崩溃用例最小化（`-minimize_crash`）以便复现调试。\n\n## 边界与应用\n\nlibFuzzer 要求目标测试函数具备良好状态重置能力且不主动退出进程；若被测代码存在严重全局状态污染或极高并发异步复杂性，进程内执行可能降低复现确定性。它在 Google OSS-Fuzz 平台、Chromium、OpenSSL 以及 Rust 的 `cargo-fuzz` 生态中得到大规模应用；当前 LLVM 社区已将其列为维护模式，并在新一代架构中同时向 FuzzTest 与 LibAFL 等现代框架演进。\n\n## 参考\n\n- [LLVM Documentation: libFuzzer](https://llvm.org/docs/LibFuzzer.html)\n- [LLVM SanitizerCoverage](https://clang.llvm.org/docs/SanitizerCoverage.html)\n- [Google OSS-Fuzz](https://google.github.io/oss-fuzz/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 3,
+  "popular": 62,
+  "official_site": "https://llvm.org/docs/LibFuzzer.html"
+}

@@ -1,0 +1,69 @@
+{
+  "id": "deepseek-api",
+  "name": "DeepSeek API",
+  "display_primary": "DeepSeek API",
+  "display_secondary": "深度求索开放平台",
+  "aliases": [
+    "深度求索开放平台",
+    "DeepSeek 开放平台",
+    "DeepSeek Platform"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "llm-agent-ecosystem",
+    "open-source-ai-ecosystem"
+  ],
+  "domains": [
+    "machine-learning",
+    "api-engineering",
+    "agent-development"
+  ],
+  "abstraction_level": "application_tool",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "maas"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "deepseek"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "deepseek-llm",
+      "context": "通过官方开放平台托管 DeepSeek 旗舰对话与代码模型族的高性价比在线推理服务。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "deepseek-r1",
+      "context": "通过 deepseek-reasoner 推理端点输出包含思维链（reasoning_content）与最终答复的深度推理结果。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "prefix-caching",
+      "context": "默认自动启用基于硬盘的上下文前缀缓存，对命中的重复输入前缀给予大幅计费折扣并缩短首字延迟。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "function-calling",
+      "context": "支持兼容 OpenAI 规范的 Function Calling 工具调用与 JSON Output 结构化输出。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "gemini-api"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "openai-api"
+    }
+  ],
+  "summary": "深度求索官方开放平台，提供兼容 OpenAI 规范的 DeepSeek 模型托管 API。",
+  "description": "## 概述\n\nDeepSeek API（深度求索开放平台）是 DeepSeek 官方推出的模型即服务（MaaS）开发者接口平台，自 2024 年 5 月随 DeepSeek-V2 推出极致性价比定价体系以来，凭借 MLA 与 MoE 架构带来的推理成本优势，迅速成为全球广泛接入的商用大模型 API 之一。\n\n## 核心接口与工程特性\n\n- **全面兼容 OpenAI 接口生态**：提供与 OpenAI Chat Completions 兼容的 REST 与 SSE 流式接口（及部分兼容 Anthropic 协议端点），开发者仅需替换 `base_url` 与密钥即可将现有 SDK、智能体框架或编程插件无缝切换至 `deepseek-chat` 与 `deepseek-reasoner` 模型别名。\n- **推理内容分离输出**：在深度思考模式（如 `deepseek-reasoner`）下，响应结构将模型内部思维链（`reasoning_content`）与面向用户的最终回答（`content`）显式分字段返回，便于上层应用流式展示思考过程并在多轮上下文拼接时剥离冗余思维链以节省 token。\n- **默认硬盘前缀缓存与错峰计价**：平台默认自动开启上下文硬盘缓存（Context Caching on Disk），无需显式声明缓存标记即可对重复系统提示或长文档前缀自动触发低价计费与加速；此外还提供前缀续写（Chat Prefix Completion）与 FIM（Fill-in-the-Middle）代码补全等实用特性。\n\n## 边界说明\n\nDeepSeek API 为深度求索第一方托管服务；由于 DeepSeek 主力模型同时以宽松协议开源权重，国内外各大公有云（如阿里云百炼、火山引擎、AWS Bedrock 等）与独立推理提供商也提供第三方托管的 DeepSeek 端点，各渠道在吞吐限流、上下文长度配置、隐私条款与数据所在地域上存在显著差异，需按业务合规要求分别核验。\n\n## 参考\n\n- [DeepSeek API 官方文档](https://api-docs.deepseek.com/)\n- [DeepSeek 上下文硬盘缓存机制说明](https://api-docs.deepseek.com/guides/kv_cache)\n- [DeepSeek 深度推理模型接口指南](https://api-docs.deepseek.com/guides/reasoning_model)\n",
+  "status": "active",
+  "origin": "ai_draft",
+  "first_released": "2024-05-06",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 84,
+  "official_site": "https://api-docs.deepseek.com/"
+}

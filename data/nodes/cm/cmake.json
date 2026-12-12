@@ -1,0 +1,70 @@
+{
+  "id": "cmake",
+  "name": "CMake",
+  "display_primary": "CMake",
+  "display_secondary": "跨平台元构建系统",
+  "aliases": [
+    "CMake 构建系统",
+    "CMake 元构建工具",
+    "CMakeLists"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "native-cpp-ecosystem",
+    "devops_tooling"
+  ],
+  "domains": [
+    "systems-programming",
+    "compilers",
+    "devops",
+    "language-tooling"
+  ],
+  "abstraction_level": "application_tool",
+  "tags": [
+    "open-source",
+    "compiler"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-and-build-tool"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "gnu-make",
+      "context": "通过平台无关的 CMakeLists.txt 生成各平台原生构建脚本，克服直接手写 Makefile 难以跨操作系统与 IDE 维护的局限。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cpp",
+      "context": "核心服务于 C++ 工程的跨平台编译配置、目标依赖传递与库查找，自身核心代码亦以 C++ 实现。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "c",
+      "context": "广泛用于 C 语言项目的头文件探测、ABI 与编译器特性检测以及静态/动态库构建。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ninja-build",
+      "context": "支持通过 Ninja 生成器输出 build.ninja，以显著加速大型原生代码库的增量编译与并行调度。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "gnu-make",
+      "context": "在类 Unix 环境下常用 Unix Makefiles 生成器产出 Makefile，交由 GNU Make 执行编译与链接配方。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "meson"
+    }
+  ],
+  "summary": "跨平台 C/C++ 元构建系统，按配置生成原生构建文件。",
+  "description": "CMake 是由 Kitware 发起并维护的开源跨平台元构建（Meta-build）系统，长期担任 C/C++ 原生生态的事实构建标准。它本身并不直接编译源代码，而是通过解析声明项目结构的 `CMakeLists.txt`，为目标平台生成对应的原生构建文件，例如 Unix Makefiles、Ninja 构建脚本、Visual Studio 解决方案或 Xcode 工程。\n\n## 机制\n\nCMake 的核心工作流分为配置（Configure）、生成（Generate）与构建（Build）三个阶段。配置阶段执行脚本、探测编译器与系统依赖并写入 `CMakeCache.txt`；生成阶段依据内部依赖图产出所选后端的构建描述；最终由原生构建器调用编译器执行增量编译。现代 CMake（3.x+）倡导以**目标（Target）为中心**的范式，通过 `PUBLIC`、`PRIVATE`、`INTERFACE` 可见性精确传播头文件路径、编译宏与链接依赖，避免全局目录污染。\n\n配套生态包含测试驱动器 CTest、打包工具 CPack 以及标准化配置预设 `CMakePresets.json`，同时通过 `find_package` 与导出配置文件（`*Config.cmake`）衔接 vcpkg、Conan 等外部包管理器。其工程权衡在于：历史包袱导致早期脚本语法与字符串/列表展开语义较易出错，且大型项目在配置阶段仍需审慎管理缓存失效与工具链文件（Toolchain File）以实现可靠的交叉编译。\n\n## 参考\n\n- [CMake 官方文档](https://cmake.org/documentation/)\n- [CMake 构建系统手册](https://cmake.org/cmake/help/latest/manual/cmake-buildsystem.7.html)\n- [CMake Presets 规范](https://cmake.org/cmake/help/latest/manual/cmake-presets.7.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 5,
+  "popular": 82,
+  "official_site": "https://cmake.org"
+}

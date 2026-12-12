@@ -1,0 +1,71 @@
+{
+  "id": "mesa-3d",
+  "name": "Mesa",
+  "display_primary": "Mesa 3D",
+  "display_secondary": "Mesa Graphics Library",
+  "aliases": [
+    "Mesa 3D",
+    "Mesa 图形库",
+    "Mesa3D"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "graphics-api-ecosystem",
+    "linux-gnu-ecosystem",
+    "gpu-computing"
+  ],
+  "domains": [
+    "graphics",
+    "real-time-rendering",
+    "operating-systems",
+    "systems-programming"
+  ],
+  "abstraction_level": "framework_library",
+  "tags": [
+    "open-source"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "graphics-and-media-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "vulkan"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "opengl"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "opengl-es"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "opencl"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "spir-v",
+      "context": "接收 Vulkan 与 OpenCL 应用提交的 SPIR-V 中间表示并转换为内部 NIR 进行优化和硬件代码生成。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "llvm",
+      "context": "在 llvmpipe 软件光栅化驱动与部分硬件着色器后端中借助 LLVM 完成 SIMD 向量化与机器码生成。"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "linux-kernel"
+    }
+  ],
+  "summary": "开源图形库与用户态 GPU 驱动集合，支撑 OpenGL 与 Vulkan 实现。",
+  "description": "## 概述\n\nMesa（常称 Mesa 3D）是由 Brian Paul 于 1993 年发起的开源三维图形库与用户态 GPU 驱动集合，现已成为 Linux、BSD 及 ChromeOS 等开源操作系统图形栈的核心基石。它向上实现 OpenGL、OpenGL ES、Vulkan、OpenCL、VA-API 等跨平台图形与视频硬件加速标准，向下通过 Linux 内核 DRM/KMS 子系统直接驱动 AMD、Intel、Qualcomm Adreno、Arm Mali（Panfrost/PanVK）、Broadcom 与 Apple Silicon（Asahi）等主流 GPU 硬件。\n\n## 核心机制\n\n- **Gallium3D 与原生 Vulkan 驱动体系**：OpenGL/OpenGL ES/视频编解码前端构建在模块化的 Gallium3D 硬件抽象架构之上（包含 RadeonSI、Iris、Freedreno、Zink 等驱动），避免为每种硬件重复实现状态跟踪；Vulkan 则拥有高度优化的专用用户态驱动（如 AMD 的 RADV、Intel 的 ANV、NVIDIA 开源的 NVK 及软件参考实现 Lavapipe）。\n- **NIR 统一着色器编译器框架**：Mesa 内建名为 NIR（New Intermediate Representation）的 SSA 形式中间表示，统一承接 GLSL、SPIR-V 等前端着色器语言，执行跨驱动共享的代数化简、死代码消除与控制流优化，再交由 ACO（AMD 专用低延迟编译器）或 LLVM 等后端生成 GPU 指令集。\n- **跨 API 转译与软件回退**：内置 Zink（在 Vulkan 之上实现 OpenGL）以及基于 LLVM 的高性能多线程 CPU 软件光栅化器 `llvmpipe`，在无物理 GPU 的 CI 测试与虚拟化环境中提供完整一致性渲染能力。\n\n## 边界与应用\n\nMesa 属于用户态图形库与驱动集合，依赖内核态 DRM/KMS 驱动完成显存调度、命令流提交与显示模式设置，本身并不替代内核驱动。针对 NVIDIA 专有闭源驱动栈，应用走厂商独立实现的 Vulkan/OpenGL 运行时而非 Mesa；不过社区主导的 NVK 开源驱动正持续推进 NVIDIA 现代架构对 Mesa 的原生支持。\n\n## 参考\n\n- [The Mesa 3D Graphics Library Official Website](https://www.mesa3d.org/)\n- [Mesa Documentation](https://docs.mesa3d.org/)\n- [Mesa NIR Shader Compiler Overview](https://docs.mesa3d.org/nir/index.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 73,
+  "official_site": "https://www.mesa3d.org/"
+}

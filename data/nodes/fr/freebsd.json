@@ -1,0 +1,83 @@
+{
+  "id": "freebsd",
+  "name": "FreeBSD",
+  "display_primary": "FreeBSD",
+  "aliases": [
+    "FreeBSD 操作系统",
+    "自由 BSD"
+  ],
+  "type": "architecture",
+  "ecosystems": [
+    "operating_systems",
+    "x86-ecosystem",
+    "arm-ecosystem",
+    "risc-v-ecosystem"
+  ],
+  "domains": [
+    "operating-systems",
+    "systems-programming",
+    "networking"
+  ],
+  "abstraction_level": "kernel_os",
+  "tags": [
+    "open-source"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "operating-system-platform"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "operating-system"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "posix"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "unix",
+      "context": "源自加州大学伯克利分校 4.4BSD-Lite 分支，以单一源码树维护完整内核与基础用户态，延续类 Unix 架构。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "zfs",
+      "context": "将 OpenZFS 作为原生一等文件系统深度集成，广泛用于企业级存储、NAS 与快照备份平台。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "bsd-2",
+      "context": "基础系统主体采用宽容的二条款 BSD 许可证，允许商业衍生系统在不强制开源的前提下复用内核与协议栈。"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "x86-64"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "arm"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "risc-v"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "linux-kernel"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "openbsd"
+    }
+  ],
+  "summary": "源自 4.4BSD 的开源类 Unix 操作系统，以网络栈、Jails 与 ZFS 著称。",
+  "description": "## 概述\n\nFreeBSD 是一款源自伯克利软件发行版（4.4BSD-Lite）的开源类 Unix 操作系统。与将内核和用户态拆分由不同发行版组装的 Linux 生态不同，FreeBSD 在单一主干源码仓库中统一维护内核、设备驱动、C 标准库与基础工具链（Base System），并通过 Ports/pkg 体系管理第三方软件包，从而提供高度一致的系统升级路径与文档规范。\n\n## 核心机制\n\n- **高性能网络栈与存储子系统**：FreeBSD 的 TCP/IP 协议栈与零拷贝 `sendfile` 路径长期被大规模内容分发网络（如 Netflix Open Connect）与网络设备厂商采用；存储层集成 GEOM 模块化磁盘变换框架与 OpenZFS，支持端到端校验和、快照与写时复制存储池。\n- **隔离与虚拟化**：FreeBSD Jails 是早期操作系统级轻量虚拟化（容器）先驱，支持独立文件系统根、进程空间与 VNET 网络协议栈；内核同时内置 bhyve Type-2 虚拟化监控器与 Capsicum 能力安全沙箱框架。\n- **观测与事件模型**：提供 `kqueue` 高效事件通知接口与移植自 Solaris 的 DTrace 动态追踪框架，便于生产环境低开销内核与用户态剖析。\n\n## 边界与应用\n\nFreeBSD 主体采用二条款 BSD 许可证，因此其内核子系统或用户态被 macOS/Darwin、PlayStation 系统软件以及众多商业防火墙和存储设备（如 Juniper Junos、TrueNAS CORE）借鉴或复用。FreeBSD 提供 Linux 二进制兼容层（Linuxulator），但并不等同于原生 Linux 内核 ABI，在特定 GPU 驱动、容器运行时生态和企业桌面支持方面仍需按目标硬件与软件栈评估。\n\n## 参考\n\n- [FreeBSD Official Website](https://www.freebsd.org/)\n- [FreeBSD Handbook](https://docs.freebsd.org/en/books/handbook/)\n- [The Design and Implementation of the FreeBSD Operating System](https://docs.freebsd.org/en/books/design-44bsd/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "first_released": "1993-11-01",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 74,
+  "official_site": "https://www.freebsd.org/"
+}

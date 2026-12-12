@@ -1,0 +1,60 @@
+{
+  "id": "uefi",
+  "name": "UEFI",
+  "abbreviation": "UEFI",
+  "display_primary": "UEFI",
+  "display_secondary": "Unified Extensible Firmware Interface",
+  "aliases": [
+    "统一可扩展固件接口",
+    "Unified Extensible Firmware Interface",
+    "UEFI 固件规范"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "hardware_iot",
+    "operating_systems",
+    "x86-ecosystem",
+    "arm-ecosystem",
+    "risc-v-ecosystem"
+  ],
+  "domains": [
+    "computer-architecture",
+    "operating-systems",
+    "security",
+    "embedded-systems"
+  ],
+  "abstraction_level": "hardware",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "hardware-specification"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "acpi",
+      "context": "在系统引导移交阶段通过 UEFI 配置表向操作系统提供 ACPI 硬件描述与电源管理表。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "asymmetric-encryption",
+      "context": "UEFI Secure Boot 基于公钥密码学密钥层级（PK/KEK/db）校验引导加载器与固件驱动的数字签名。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "pcie",
+      "context": "在 DXE 驱动执行阶段枚举 PCIe 总线拓扑、分配地址空间并加载外设 Option ROM 驱动。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "operating-system"
+    }
+  ],
+  "summary": "取代传统 BIOS 的现代操作系统与平台固件接口规范，支持 GPT 与安全启动。",
+  "description": "## 概述\n\nUEFI（Unified Extensible Firmware Interface，统一可扩展固件接口）是由 UEFI 论坛维护的跨平台系统固件与操作系统交互规范，源自 Intel 最初面向 Itanium 提出的 EFI 架构。它彻底取代了依赖 16 位实模式、1 MB 可寻址上限与主引导记录（MBR）的传统 IBM PC BIOS，成为现代 x86-64、Arm 服务器与 RISC-V 平台的标准启动接口。\n\n## 核心机制\n\n- **模块化引导生命周期与 64 位原生环境**：UEFI 固件启动遵循 SEC → PEI → DXE → BDS → TSL → RT 等清晰阶段（参考平台初始化规范 PI），直接在 32/64 位保护或长模式下运行 C 语言编写的 PE/COFF 格式驱动与引导应用，原生支持 GUID 分区表（GPT，突破 2 TiB 磁盘限制）、EFI 系统分区（ESP）及 FAT 文件系统读取。\n- **引导服务与运行时服务分离**：Boot Services 负责内存映射、设备协议枚举、控制台及网络（PXE/HTTP Boot）初始化，并在操作系统调用 `ExitBootServices()` 后释放回收；Runtime Services 则留驻内存，供操作系统在运行期读写 NVRAM 引导变量与硬件实时时钟。\n- **UEFI Secure Boot 信任链**：通过平台密钥（PK）、密钥交换密钥（KEK）、允许签名库（db）与吊销列表（dbx）对引导加载器、内核镜像与外设固件执行签名校验，与 TPM 度量启动协同抵御 Bootkit 持久化攻击。\n\n## 边界与应用\n\nUEFI 是一份接口规范而非单一闭源实现，业界广泛基于开源的 TianoCore EDK II 构建商业或开源固件，也可与 coreboot 等开源初始化层配合使用。固件自身代码复杂度显著高于早期 BIOS，且 NVRAM 变量与 SMM（系统管理模式）仍属于高特权攻击面，需要依赖严格的固件更新签名与供应链审计保障平台安全。\n\n## 参考\n\n- [UEFI Forum Specifications](https://uefi.org/specifications)\n- [TianoCore EDK II Open Source UEFI Implementation](https://github.com/tianocore/edk2)\n- [Linux Kernel Documentation: Unified Extensible Firmware Interface](https://docs.kernel.org/admin-guide/efi-stub.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 82,
+  "official_site": "https://uefi.org/specifications"
+}

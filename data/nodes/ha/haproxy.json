@@ -1,0 +1,76 @@
+{
+  "id": "haproxy",
+  "name": "HAProxy",
+  "display_primary": "HAProxy",
+  "display_secondary": "高性能 TCP/HTTP 负载均衡器",
+  "aliases": [
+    "HAProxy 负载均衡",
+    "HAProxy 反向代理"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "tcp-ip-ecosystem",
+    "cloud_native",
+    "linux-gnu-ecosystem"
+  ],
+  "domains": [
+    "networking",
+    "devops",
+    "cloud-infrastructure",
+    "low-latency-systems"
+  ],
+  "abstraction_level": "application_tool",
+  "tags": [
+    "open-source",
+    "concurrency"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "security-and-network-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "load-balancing"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "reverse-proxy"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "linux-kernel"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "tcp",
+      "context": "在四层传输层模式下以极低开销转发 TCP 流量，支持 PROXY Protocol、主动健康检查与连接队列保护。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "http",
+      "context": "在七层应用层提供高性能 HTTP/1.1、HTTP/2、HTTP/3 解析、ACL 细粒度路由、速率限制与后端连接复用。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "tls",
+      "context": "支持高吞吐 TLS 终结、SNI 路由、客户端证书双向校验与无缝证书热更新。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "nginx"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "traefik"
+    }
+  ],
+  "summary": "以 C 编写的高可靠、低延迟四层/七层负载均衡与反向代理工具。",
+  "description": "HAProxy（High Availability Proxy）是由 Willy Tarreau 自 2000 年发起并长期维护的开源高性能四层（TCP）与七层（HTTP）负载均衡器及反向代理软件。它以极致的运行稳定性、可预测的尾延迟表现以及丰富的流量整形与故障隔离原语著称，被广泛部署于大型互联网入口、金融核心网关、数据库集群代理与云平台基础设施中。\n\n## 机制\n\nHAProxy 采用全 C 语言实现的**多线程异步事件驱动（Event-driven）**单进程架构，在 Linux 上依托 `epoll`、内核 `splice` 零拷贝转发以及无锁/细粒度内存池管理，以极低内存占用承载数十万级并发连接。其抽象模型围绕 `frontend`（入口监听与 ACL 匹配）与 `backend`（上游服务器池、负载均衡算法与健康探测）展开，原生支持 `roundrobin`、`leastconn`、一致性哈希、响应时间加权以及连接队列限流（`maxconn`）以保护脆弱的后端应用不被瞬时流量雪崩击垮。\n\n高级流量治理能力方面，HAProxy 内置高性能内存键值表 **Stick Tables**，可在集群多实例间同步状态以实现会话粘滞、基于 IP/头部的滑动窗口限速与异常行为拦截；同时支持无损热重载（Hitless Reload）、Runtime API 动态调参、Lua 脚本扩展与原生 Prometheus 指标暴露。与 Nginx 相比，HAProxy 不定位静态文件 Web 服务器，而是专注于纯粹的代理转发与高可用负载均衡，配置语义更为严谨明确。\n\n## 参考\n\n- [HAProxy 官方网站与文档入口](https://www.haproxy.org/)\n- [HAProxy 配置手册（Configuration Manual）](https://docs.haproxy.org/)\n- [HAProxy 源码仓库](https://github.com/haproxy/haproxy)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 76,
+  "official_site": "https://www.haproxy.org"
+}

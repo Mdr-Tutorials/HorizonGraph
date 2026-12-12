@@ -1,0 +1,85 @@
+{
+  "id": "caddy",
+  "name": "Caddy",
+  "display_primary": "Caddy",
+  "display_secondary": "默认自动 HTTPS 的现代 Web 服务器",
+  "aliases": [
+    "Caddy 服务器",
+    "Caddy Web 服务器",
+    "Caddy 反向代理"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "cloud_native",
+    "tcp-ip-ecosystem",
+    "go-ecosystem"
+  ],
+  "domains": [
+    "networking",
+    "web-development",
+    "devops",
+    "security"
+  ],
+  "abstraction_level": "application_tool",
+  "tags": [
+    "open-source"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "security-and-network-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "reverse-proxy"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "load-balancing"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "acme",
+      "context": "内置 CertMagic 引擎原生实现 ACME 协议，自动完成域名签发、TLS 续期、OCSP 装订与内网本地 CA 签发。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "tls",
+      "context": "默认强制启用现代安全密码套件的 HTTPS/TLS，并支持面向多租户自定义域名的按需 TLS（On-Demand TLS）。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "http-3",
+      "context": "开箱原生支持基于 QUIC 的 HTTP/3 与 HTTP/2 传输协议，无需手工编译第三方模块。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "go",
+      "context": "以 Go 语言编写以获得内存安全与跨平台零依赖单二进制部署，并可通过 xcaddy 编译组装社区模块。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "envoy"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "haproxy"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "nginx"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "traefik"
+    }
+  ],
+  "summary": "Go 编写的现代 Web 服务器与反向代理，默认集成自动 HTTPS。",
+  "description": "Caddy 是一款以 Go 语言编写的开源现代 Web 服务器、反向代理与模块化应用平台，由 Matthew Holt 发起维护。它在同类基础设施中最具标志性的特性是**默认自动 HTTPS（Automatic HTTPS）**：只要为站点指定公网域名，Caddy 就会自动申请、配置、续期 TLS 证书并重定向 HTTP 流量，将原本繁琐且易错的证书运维简化为数行声明。\n\n## 机制\n\nCaddy 2 内部采用高度解耦的模块化核心架构：所有运行态配置底层均表示为统一的 JSON 结构，通过本地或受控 **Admin REST API** 支持零停机动态热更新；开发者日常书写的人类友好格式 **Caddyfile** 实质上是编译为原生 JSON 配置的适配前端。其证书生命周期管理依托同源库 **CertMagic**，默认内置 Let's Encrypt 与 ZeroSSL 双 ACME CA 自动回退、OCSP 装订、分布式共享存储集群证书同步以及支持 SaaS 多租户自定义域名的**按需 TLS（On-Demand TLS）**（在 TLS 握手瞬间校验合法性并即时签发证书）。\n\n借助 Go 运行时，Caddy 以单个无外部依赖的可执行文件运行，原生支持静态文件服务、HTTP/2 与基于 QUIC 的 HTTP/3、反向代理与健康检查，并通过构建工具 `xcaddy` 按需静态编译 DNS 挑战、L4 代理或自定义业务中间件插件。与 C/C++ 实现的 Nginx、HAProxy 或 Envoy 相比，Go 的垃圾回收与运行时抽象在极端高吞吐裸金属基准中略逊一筹，但在绝大多数中小规模 Web 服务、API 网关与多租户 HTTPS 边缘接入场景下提供了显著更高的安全默认配置与运维效率。\n\n## 参考\n\n- [Caddy 官方文档](https://caddyserver.com/docs/)\n- [Caddy 自动 HTTPS 工作机制](https://caddyserver.com/docs/automatic-https)\n- [Caddy 源码仓库](https://github.com/caddyserver/caddy)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 70,
+  "official_site": "https://caddyserver.com"
+}

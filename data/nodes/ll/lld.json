@@ -1,0 +1,64 @@
+{
+  "id": "lld",
+  "name": "LLD",
+  "abbreviation": "LLD",
+  "display_primary": "LLD",
+  "display_secondary": "LLVM Linker",
+  "aliases": [
+    "LLVM 链接器",
+    "LLVM Linker",
+    "ld.lld"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "llvm-ecosystem",
+    "native-cpp-ecosystem",
+    "rust-ecosystem"
+  ],
+  "domains": [
+    "compilers",
+    "systems-programming",
+    "language-tooling"
+  ],
+  "abstraction_level": "application_tool",
+  "tags": [
+    "compiler",
+    "open-source"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-and-build-tool"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "llvm"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "elf",
+      "context": "通过 ld.lld 驱动高速解析、重定位与合并 ELF 目标文件，并原生协同 LLVM ThinLTO 链接时优化。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "wasm",
+      "context": "通过 wasm-ld 链接器前端将 LLVM 与 Rust 生成的 WebAssembly 目标模块链接为完整 Wasm 二进制。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "mold-linker"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "rustc"
+    }
+  ],
+  "summary": "LLVM 生态高性能跨平台链接器，支持 ELF、COFF、Mach-O 与 Wasm 链接。",
+  "description": "## 概述\n\nLLD 是 LLVM 项目内置的现代跨平台静态与动态链接器，旨在作为 GNU `ld`/`gold` 与系统原生链接器的高性能即插即用替代品。它针对 ELF（`ld.lld`，Linux/BSD）、PE/COFF（`lld-link`，Windows）、Mach-O（`ld64.lld`，macOS）以及 WebAssembly（`wasm-ld`）分别实现原生驱动与架构特化后端，已成为 Chromium、Android NDK、FreeBSD、Zig 与现代 Rust 工具链的核心链接基础设施。\n\n## 核心机制\n\n- **单趟高效符号解析与多核并行重定位**：相较于传统 GNU `ld` 的单线程复杂抽象层，LLD 为每种目标文件格式定制简洁内存数据结构，在输入段扫描、字符串合并（String Merging）、相同代码折叠（ICF）与重定位写回阶段充分利用多线程并行，大型 C++/Rust 工程链接耗时通常较 GNU `ld` 缩短数倍至一个数量级。\n- **深度集成 LTO 与 ThinLTO**：由于共享 LLVM 核心代码库，LLD 无需像外部插件架构那样经过繁重序列化即可直接加载 LLVM Bitcode 并调度并行 ThinLTO 优化与机器码生成，显著提升大型发布构建的跨翻译单元内联与去虚拟化收益。\n- **交叉编译友好**：单一 LLD 二进制内置多目标架构与多可执行格式支持，无需为每个目标平台单独编译交叉链接器，极大简化现代交叉编译流水线（如 Zig 与 Clang 跨平台构建）。\n\n## 边界与应用\n\nLLD 在绝大多数 Linux 发行版与开源项目中高度兼容 GNU `ld` 命令行选项与链接脚本，但对某些极少见的非标准 GNU 链接脚本语法或历史遗留行为可能存在细微差异。在追求开发态极致增量链接速度的 Linux C++/Rust 场景中，LLD 常与更激进并行的 `mold` 对比权衡；而在发布态 ThinLTO 与跨平台（Windows/macOS/Wasm）统一工具链方面，LLD 仍具备显著生态整合优势。\n\n## 参考\n\n- [LLD — The LLVM Linker Official Documentation](https://lld.llvm.org/)\n- [LLVM Project: lld Source & Design Notes](https://github.com/llvm/llvm-project/tree/main/lld)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 66,
+  "official_site": "https://lld.llvm.org/"
+}

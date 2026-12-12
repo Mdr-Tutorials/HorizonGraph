@@ -1,0 +1,69 @@
+{
+  "id": "emscripten",
+  "name": "Emscripten",
+  "display_primary": "Emscripten",
+  "display_secondary": "C/C++ 到 WebAssembly 工具链",
+  "aliases": [
+    "Emscripten 工具链",
+    "Emscripten 编译器",
+    "Emscripten"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "webassembly-ecosystem",
+    "llvm-ecosystem",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "compilers",
+    "web-development",
+    "systems-programming"
+  ],
+  "abstraction_level": "application_tool",
+  "tags": [
+    "compiler",
+    "open-source"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-and-build-tool"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "llvm"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "compiler"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "clang",
+      "context": "通过 emcc/em++ 封装调用 Clang 前端将 C/C++ 源码编译为面向 wasm32 目标的 LLVM 中间表示。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "wasm",
+      "context": "以 WebAssembly 二进制模块为主要编译输出目标，并生成浏览器或 Node.js 加载胶水代码。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "webgl",
+      "context": "提供 OpenGL ES 到 WebGL 的 API 映射层，使既有 C/C++ 图形与游戏引擎能够运行在浏览器中。"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "javascript",
+      "context": "早期由 Alon Zakai 创建以将 LLVM IR 转译为 asm.js，随后演进为 C/C++ 面向 WebAssembly 的核心工具链。"
+    }
+  ],
+  "summary": "基于 LLVM 将 C/C++ 代码编译至 WebAssembly 的完整工具链。",
+  "description": "## 机制与编译管线\n\nEmscripten 是将 C/C++ 以及其他可生成 LLVM IR 的语言编译至 WebAssembly 的开源编译器工具链。其核心驱动 `emcc` / `em++` 作为 GCC/Clang 的直接替代入口，内部串联三条关键管线：\n\n1. **前端与代码生成**：调用 Clang 与 LLVM WebAssembly 后端生成目标模块及静态链接库（结合 musl libc、libc++ 等适配层）。\n2. **二进制优化**：使用 Binaryen（`wasm-opt`）执行面向 WebAssembly 的代码体积压缩、死代码消除及 Asyncify 异步栈变换。\n3. **宿主环境胶水层**：自动生成 JavaScript 引导脚本，桥接线性内存读写、虚拟文件系统（MEMFS / IDBFS）、SDL/OpenGL ES 到 WebGL 的图形映射，以及基于 Web Workers 与 SharedArrayBuffer 的 POSIX 线程（pthreads）模拟。\n\n## 应用与边界\n\nEmscripten 支撑了 Figma 渲染核心、FFmpeg.wasm、SQLite Web、AutoCAD Web 以及 Unity/Godot Web 导出等大型原生软件向浏览器的迁移。与纯 WASI 工具链相比，Emscripten 侧重浏览器 DOM/WebGL/POSIX 兼容生态，产物通常依赖自动生成的 JavaScript 运行时胶水，不自动等同于无 JS 依赖的纯 WASI 模块。\n\n## 参考\n\n- [Emscripten 官方网站与文档](https://emscripten.org)\n- [Emscripten GitHub 仓库](https://github.com/emscripten-core/emscripten)\n- [Emscripten 编译器工具链架构说明](https://emscripten.org/docs/compiling/WebAssembly.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 66,
+  "official_site": "https://emscripten.org"
+}

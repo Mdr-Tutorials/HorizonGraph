@@ -1,0 +1,66 @@
+{
+  "id": "htap",
+  "name": "HTAP",
+  "abbreviation": "HTAP",
+  "display_primary": "混合事务/分析处理",
+  "display_secondary": "HTAP",
+  "aliases": [
+    "混合事务/分析处理",
+    "混合事务与分析处理",
+    "超融合事务分析架构"
+  ],
+  "type": "concept",
+  "domains": [
+    "databases",
+    "distributed-systems",
+    "data-engineering"
+  ],
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "abstraction_level": "theoretical",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-concept"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "oltp",
+      "context": "在保障在线交易强一致性与低延迟的前提下，突破传统 OLTP 无法承载实时分析查询的局限。"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "olap",
+      "context": "消除从业务库经批量 ETL 同步到独立 OLAP 数仓的数据新鲜度延迟，实现秒级在线分析。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "column-store",
+      "context": "通过行列混存（PAX/双格式）或独立列存副本承接聚合扫描，兼顾点查效率与分析吞吐。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "mvcc",
+      "context": "利用多版本一致性快照使长耗时分析查询读取稳定视图，不阻塞在线事务写入。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "storage-compute-disaggregation",
+      "context": "借助计算与存储解耦及资源组隔离，避免突发性分析算力消耗冲击核心交易尾延迟。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "lakehouse",
+      "context": "对比数据库内核内嵌实时事务分析融合架构与基于开放对象存储的湖仓一体分析链路。"
+    }
+  ],
+  "summary": "在同一数据库体系内融合高并发事务处理与低延迟实时分析的架构范式。",
+  "description": "## 概述\n\n混合事务/分析处理（Hybrid Transactional/Analytical Processing，HTAP）由 Gartner 于 2014 年正式命名，旨在打破传统企业中 OLTP 在线业务库与 OLAP 离线数据仓库彼此割裂、依赖复杂 ETL 链路搬运数据的双轨架构，使分析引擎能够以极低延迟直接查询最新提交的业务事务数据。\n\n## 核心架构路线\n\n实现 HTAP 的关键矛盾在于**行列存储布局冲突**与**计算资源干扰隔离**，业界演化出三类代表方案：\n\n1. **单机内存行列双格式（Dual-Format In-Memory）**：如 SAP HANA、Oracle Database In-Memory，在内存中同步维护行存与列存视图以服务不同访问路径。\n2. **分布式多副本异构同步**：以 TiDB（TiKV 行存 + TiFlash 基于 Raft Learner 异步复制的列存副本）与 OceanBase 为代表，利用共识日志实时构建物理隔离的列存计算节点，既实现强资源隔离又保持秒级数据新鲜度。\n3. **共享日志/存算分离加速**：如 AlloyDB 列式引擎与单机/分布式云原生加速层，通过后台持续将事务页转化为内存列式缓存以加速分析。\n\n## 边界与应用\n\nHTAP 适用于实时风控、欺诈检测、在线运营看板与供应链动态调度等高时效性场景；但对于 PB 级多年历史归档、跨多异构数据源融合建模以及大规模机器学习特征湖，仍常与独立数据湖仓配合而非完全替代。\n\n## 参考\n\n- [Gartner IT Glossary: Hybrid Transaction/Analytical Processing (HTAP)](https://www.gartner.com/en/information-technology/glossary/hybrid-transaction-analytical-processing-htap)\n- [VLDB Survey: HTAP Databases — What is New and What is Next (2022)](https://dl.acm.org/doi/10.1145/3514221.3522565)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 55,
+  "official_site": "https://www.gartner.com/en/information-technology/glossary/hybrid-transaction-analytical-processing-htap"
+}

@@ -1,0 +1,56 @@
+{
+  "id": "local-first-software",
+  "name": "Local-First Software",
+  "display_primary": "本地优先软件",
+  "display_secondary": "Local-First Software",
+  "aliases": [
+    "本地优先软件",
+    "本地优先架构",
+    "Local-First 架构",
+    "Local-First Software"
+  ],
+  "type": "concept",
+  "domains": [
+    "distributed-systems",
+    "web-development",
+    "software_engineering"
+  ],
+  "ecosystems": [
+    "web_frontend",
+    "collaboration-ecosystem"
+  ],
+  "abstraction_level": "theoretical",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "software-architecture"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "martin-kleppmann"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "crdt",
+      "context": "以无冲突复制数据类型作为核心同步数学基础，使多设备离线并发修改在恢复连通后自动收敛。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "pwa",
+      "context": "在浏览器交付场景结合渐进式 Web 应用资源缓存与离线运行能力，提供接近原生客户端的秒开交互。"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "client-server",
+      "context": "反思传统云端 SaaS 将远程服务器作为唯一主数据库的客户端-服务器模式，把本地设备确立为主数据源并将云端退化为同步与备份通道。"
+    }
+  ],
+  "summary": "以本地存储为主数据源、云端仅作异步同步的架构理念，兼顾离线秒开与数据自主权。",
+  "description": "## 理念与七大核心原则\n\n本地优先软件（Local-First Software）由 Martin Kleppmann 与 Ink & Switch 研究团队于 2019 年在同名奠基论文中系统提出，旨在解决云端 SaaS 时代“协作便利”与“用户数据所有权/本地响应速度”之间的结构性对立。其核心架构原则是将**用户本地设备上的存储确立为主数据源（Primary Copy）**，所有 UI 读写均直接命中本地存储并在毫秒内响应，而远程服务器仅作为后台异步同步、备份与跨端中继节点。\n\n原始论文归纳了本地优先软件的七项理想特征：\n1. **极速响应（No Spinners）**：界面操作直接读写本地数据库，彻底消除网络往返转圈等待。\n2. **多设备无缝协同**：数据自动在手机、桌面与浏览器间后台同步。\n3. **完整离线可用**：断网或弱网环境下仍可完整读写，而非仅限只读缓存。\n4. **原生多人实时协作**：支持多人并发修改同一文档并在重连后自动合并冲突。\n5. **长久可访问（The Long Now）**：即使开发商倒闭或云服务下线，用户本地数据仍可长期打开与迁移。\n6. **隐私与端到端加密**：服务端无需读取明文即可中继加密变更日志。\n7. **用户完全掌控数据**：打破平台封闭数据孤岛。\n\n## 工程技术栈与实践边界\n\n落地本地优先架构通常围绕两类同步引擎路线演进：一是以 **CRDT**（如 Automerge、Yjs）为代表的去中心化/无冲突合并模型；二是以**本地 SQLite/IndexedDB/OPFS + 增量同步引擎**（如 Linear 同步架构、ElectricSQL、PowerSync、Zero、Jazz）为代表的状态同步模型。工程上仍需重点权衡初始大数据集部分同步（Partial Sync）、细粒度权限撤销、多端模式迁移（Schema Migration）及离线冲突的业务语义合理性。\n\n## 参考\n\n- [Ink & Switch：Local-First Software — You Own Your Data, in spite of the Cloud (2019)](https://www.inkandswitch.com/local-first/)\n- [Local-First Web Development 社区门户](https://localfirstweb.dev/)\n- [Local-First Conf 架构演讲与技术资料](https://www.localfirstconf.com/)",
+  "official_site": "https://www.inkandswitch.com/local-first/",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 68
+}

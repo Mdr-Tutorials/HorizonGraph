@@ -1,0 +1,62 @@
+{
+  "id": "clippy",
+  "name": "Clippy",
+  "display_primary": "Clippy",
+  "display_secondary": "Rust 官方静态代码检查器",
+  "aliases": [
+    "Clippy 检查器",
+    "Rust Clippy",
+    "cargo clippy",
+    "Clippy"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "rust-ecosystem"
+  ],
+  "domains": [
+    "software-quality",
+    "language-tooling",
+    "programming-languages"
+  ],
+  "abstraction_level": "application_tool",
+  "tags": [
+    "compiler",
+    "open-source"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "testing-and-quality-tool"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "rustc"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "rust"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "static-analysis"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "rust-foundation",
+      "context": "作为 Rust Project 官方静态检查工具随 rustup 工具链统一交付，由 Rust 基金会支撑基础设施与治理。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cargo",
+      "context": "通过 cargo clippy 子命令分析整个工作区 Crate，并支持以 --fix 自动应用机器可验证的代码改写。"
+    }
+  ],
+  "summary": "随 Rust 工具链发行的官方静态分析器，内置数百条惯用法与缺陷检查。",
+  "description": "## 机制与编译器深度集成\n\nClippy 是 Rust 官方维护的静态代码检查工具（Linter），随 `rustup` 标准工具链默认提供，并通过 `cargo clippy` 融入日常构建与 CI 流水线。与仅做词法或纯语法树匹配的轻量级检查器不同，Clippy 直接以编译器驱动插件形态挂载在 `rustc` 内部，能够访问完整的 AST、高层中间表示（HIR）、完整类型推导结果与 Trait 解析信息，从而精准识别复杂语义缺陷。\n\n## 分级规则体系\n\nClippy 内置超过 700 条检查规则（Lints），并按严重程度与噪音水平划分为多个可独立配置的分组：\n\n- **correctness（默认拒绝）**：几乎必定为逻辑 Bug 或未定义风险的代码模式。\n- **suspicious / complexity / perf / style（默认告警）**：涵盖低效克隆、冗余分配、可简化控制流与不符合 Rust 惯用法的写法。\n- **pedantic / restriction / nursery / cargo**：面向高标准代码库、无 panic 关键系统或包元数据合规的可选严格规则集。\n\n大量规则提供经过验证的机器可应用修复补丁（MachineApplicable），开发者可通过 `cargo clippy --fix` 安全批处理重构，同时可在模块或 `Cargo.toml` 中按规则粒度控制 `allow`、`warn` 或 `deny`。\n\n## 参考\n\n- [Clippy 官方文档与配置指南](https://doc.rust-lang.org/clippy/)\n- [Clippy 全部 Lint 规则索引](https://rust-lang.github.io/rust-clippy/master/index.html)\n- [rust-clippy GitHub 仓库](https://github.com/rust-lang/rust-clippy)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 58,
+  "official_site": "https://doc.rust-lang.org/clippy/"
+}

@@ -1,0 +1,58 @@
+{
+  "id": "oltp",
+  "name": "OLTP",
+  "abbreviation": "OLTP",
+  "display_primary": "联机事务处理",
+  "display_secondary": "OLTP",
+  "aliases": [
+    "联机事务处理",
+    "在线事务处理",
+    "事务型处理"
+  ],
+  "type": "concept",
+  "domains": [
+    "databases"
+  ],
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "abstraction_level": "theoretical",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "acid",
+      "context": "金融支付、订单库存等在线业务依赖 ACID 事务保证并发修改的原子性、一致性、隔离性与持久性。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "row-store",
+      "context": "短小事务频繁按主键整行读写，行式存储可将单条记录聚合于同一数据页以减少随机 I/O。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "mvcc",
+      "context": "主流 OLTP 数据库结合多版本并发控制实现非阻塞快照读，提升高并发读写吞吐。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "b-plus-tree",
+      "context": "通过 B+ 树索引将点查与窄范围扫描复杂度控制在少数磁盘页访问内。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "newsql"
+    }
+  ],
+  "summary": "面向高并发短小读写与强一致性约束的在线事务处理范式。",
+  "description": "## 概述\n\n联机事务处理（Online Transaction Processing，OLTP）是指面向用户实时交互与核心业务流转的数据库工作负载范式，典型场景包括银行转账、电商下单、票务扣减与账户鉴权。其核心诉求是在极高并发下维持毫秒级尾延迟、严格的数据完整性与故障可恢复性。\n\n## 核心机制与工程特征\n\n1. **访问模式**：每次请求通常只涉及单条或极少数记录（按主键或高选择性二级索引定位），读写频繁且事务生命周期极短。\n2. **存储与索引**：普遍采用行式存储（Row Store）搭配 B+ 树或 LSM-Tree 索引，确保整行插入、更新与点查在最小页读写开销内完成，并通过预写日志（WAL）与检查点实现崩溃恢复。\n3. **并发控制与高可用**：依赖 ACID 事务语义、锁机制（两阶段锁 2PL / 行级锁）及 MVCC 协调并发冲突；大规模场景下进一步引入读写分离、分库分表（Sharding）或基于 Raft/Paxos 共识协议的分布式 NewSQL 架构。\n\n## 边界与应用\n\n规范化程度高、面向短事务优化的 OLTP 库直接承载海量全表扫描与多表大聚合会迅速耗尽缓冲池与 CPU，进而引发在线交易延迟抖动。生产体系通常将分析流量剥离至只读副本、数据仓库或湖仓系统。\n\n## 参考\n\n- [Wikipedia: Online transaction processing](https://en.wikipedia.org/wiki/Online_transaction_processing)\n- [TPC-C OLTP Benchmark Specification](https://www.tpc.org/tpcc/)\n- [Jim Gray & Andreas Reuter: Transaction Processing: Concepts and Techniques](https://en.wikipedia.org/wiki/Transaction_Processing:_Concepts_and_Techniques)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 5,
+  "popular": 78,
+  "official_site": "https://en.wikipedia.org/wiki/Online_transaction_processing"
+}

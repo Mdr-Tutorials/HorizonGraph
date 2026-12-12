@@ -1,0 +1,63 @@
+{
+  "id": "3d-gaussian-splatting",
+  "name": "3D Gaussian Splatting",
+  "abbreviation": "3DGS",
+  "display_primary": "3D 高斯泼溅",
+  "display_secondary": "3D Gaussian Splatting",
+  "aliases": [
+    "3D 高斯泼溅",
+    "三维高斯泼溅",
+    "3DGS",
+    "Gaussian Splatting"
+  ],
+  "type": "concept",
+  "domains": [
+    "real-time-rendering",
+    "computer-vision",
+    "graphics"
+  ],
+  "ecosystems": [
+    "gpu-computing",
+    "graphics_gaming",
+    "open-source-ai-ecosystem"
+  ],
+  "abstraction_level": "theoretical",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "real-time-rendering-concept"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "nerf",
+      "context": "以显式可微各向异性 3D 高斯图元与分块光栅化取代 NeRF 的隐式神经网络光线步进，在保持照片级画质的同时将渲染帧率推升至 100 FPS 以上。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "rasterization",
+      "context": "使用面向 GPU 优化的 Tile 分块基数排序与可微光栅化泼溅器替代体素光线采样，实现高速前向渲染与反向梯度传播。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "alpha-blending",
+      "context": "在屏幕空间对按深度排序的 2D 高斯投影执行逐像素可微 Alpha 混合，合成最终图像颜色并计算光度损失。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "camera-projection",
+      "context": "借助局部仿射雅可比近似将三维高斯协方差矩阵投影变换为二维屏幕空间椭圆分布。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "nerf"
+    }
+  ],
+  "summary": "以显式可微 3D 高斯椭球和分块光栅化实现照片级辐射场实时渲染的新视角合成方法。",
+  "description": "## 机制与显式辐射场表示\n\n3D 高斯泼溅（3D Gaussian Splatting，简称 3DGS）由 Inria 与蔚蓝海岸大学团队在 SIGGRAPH 2023 提出，是一种兼具**照片级重建画质**与**高帧率实时渲染**能力的三维场景重建与新视角合成范式。\n\n与将场景隐式压缩在神经网络权重里的 NeRF 不同，3DGS 用数百万个显式、可微的**各向异性三维高斯椭球**直接表达连续三维空间。每个高斯基元携带四组可学习参数：三维中心位置 $\\mu$、由缩放矩阵与旋转四元数分解构造的 3D 协方差矩阵 $\\Sigma$、不透明度 $\\alpha$ 以及用于刻画视角相关高光反射的**球谐函数（SH）系数**。\n\n## 训练优化与分块光栅化管线\n\n重建通常从运动恢复结构（SfM，如 COLMAP）生成的稀疏点云初始化，随后在训练循环中交替执行：\n1. **可微 Tile 光栅化**：将 3D 高斯经相机投影变换为 2D 椭圆，按 16×16 像素分块与视深执行 GPU 高速基数排序，再通过前向 Alpha 混合渲染图像并直接回传光度梯度（$L_1 + \\text{D-SSIM}$ 损失）。\n2. **自适应密度控制**：对梯度过大但重建欠拟合的高斯执行克隆（Clone），对覆盖过大区域的过拟合高斯执行分裂（Split），并周期性剔除近乎透明的冗余高斯。\n\n## 工程优势与局限\n\n3DGS 在消费级 GPU 上可于数分钟内完成复杂场景训练，并在 1080p 分辨率下达到 100+ FPS 实时交互帧率，还因显式点集表示天然利于场景裁切、拼接编辑、WebGPU/移动端浏览器部署与自动驾驶/具身智能仿真资产构建。其局限在于显存与磁盘存储占用显著高于隐式 NeRF（百万级高斯常占数百 MB），且在动态非刚体形变、重光照（Relighting）及精确表面几何网格提取方面仍需 2DGS、压缩量化与动态高斯等后续变体持续改进。\n\n## 参考\n\n- [Kerbl et al.：3D Gaussian Splatting for Real-Time Radiance Field Rendering (SIGGRAPH 2023)](https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/)\n- [3DGS 官方参考代码仓库（GitHub）](https://github.com/graphdeco-inria/gaussian-splatting)\n- [gsplat：面向 PyTorch 与 CUDA 优化的开源高斯光栅化库](https://github.com/nerfstudio-project/gsplat)",
+  "official_site": "https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 78
+}

@@ -1,0 +1,57 @@
+{
+  "id": "mpeg-dash",
+  "name": "MPEG-DASH",
+  "abbreviation": "DASH",
+  "display_primary": "MPEG-DASH",
+  "display_secondary": "基于 HTTP 的动态自适应流媒体",
+  "aliases": [
+    "基于 HTTP 的动态自适应流媒体",
+    "DASH",
+    "Dynamic Adaptive Streaming over HTTP",
+    "ISO/IEC 23009-1"
+  ],
+  "type": "protocol",
+  "domains": [
+    "networking",
+    "web-development",
+    "graphics"
+  ],
+  "ecosystems": [
+    "web_frontend",
+    "tcp-ip-ecosystem"
+  ],
+  "abstraction_level": "application_tool",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-protocol"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "iso",
+      "context": "ISO/IEC MPEG 制定并持续修订 ISO/IEC 23009-1（MPEG-DASH）自适应流媒体国际标准。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "http"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "mp4",
+      "context": "主流部署使用分片 MP4（fMP4 / CMAF）承载多码率音视频媒体切片，实现跨 CDN 高命中缓存。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "webm",
+      "context": "协议保持编解码与容器无关，支持通过 MPD 清单描述并拉取 WebM 分片中的 VP9 或 AV1 流。"
+    }
+  ],
+  "summary": "ISO 标准化的编解码无关 HTTP 自适应流媒体协议，根据带宽动态切换清晰度分片。",
+  "description": "## 协议架构与自适应机制\n\nMPEG-DASH（Dynamic Adaptive Streaming over HTTP，标准号 ISO/IEC 23009-1）是首个由国际标准组织制定的基于 HTTP 的自适应码率（ABR）流媒体传输协议。相比依赖专用状态服务器的传统流媒体协议（如 RTMP/RTSP），DASH 将连续音视频切分为数秒长的独立 HTTP 文件段，直接复用全球标准 HTTP CDN、边缘缓存与负载均衡基础设施。\n\n协议核心由**媒体呈现描述文件（MPD，XML 格式）**驱动，层级组织为 `Period`（时段）→ `AdaptationSet`（音视频/字幕轨道组）→ `Representation`（同一内容的不同分辨率与码率档位）→ `Segment`（具体分片 URL 或时间模板）。客户端播放器（如 dash.js、Shaka Player、ExoPlayer）持续观测吞吐带宽与缓冲区水位，实时挑选最优码率切片，在网络波动时平滑降级而不中断播放。\n\n## 与 HLS 及 CMAF 的演进融合\n\nMPEG-DASH 的核心优势在于**编解码与 DRM 中立**：原生支持 H.264、HEVC、VP9、AV1 与 AAC/Opus，并配合公共加密标准（CENC）与 W3C EME 接口对接 Widevine、PlayReady 等多套内容保护系统。借助低延迟扩展 **LL-DASH**（结合分块传输编码 HTTP Chunked Transfer Encoding 与 CMAF Chunk），直播端到端时延可压缩至 2–4 秒。\n\n在终端生态上，YouTube、Netflix 与 Android/智能电视平台广泛采用 DASH，而 iOS Safari 则原生强制依赖 HLS；现代视频中台普遍通过 **CMAF（通用媒体应用格式）** 生成一份统一的分片 MP4 媒体文件，仅分别输出 MPD（DASH）与 M3U8（HLS）两份轻量索引清单，消除双份存储与缓存开销。\n\n## 参考\n\n- [DASH Industry Forum（DASH-IF）官方网站](https://dashif.org/)\n- [ISO/IEC 23009-1：MPEG-DASH 国际标准页](https://www.iso.org/standard/83314.html)\n- [MDN Web Docs：DASH 自适应流媒体指南](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/DASH_Adaptive_Streaming_for_HTML_5_Video)",
+  "official_site": "https://dashif.org/",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 3,
+  "popular": 65
+}

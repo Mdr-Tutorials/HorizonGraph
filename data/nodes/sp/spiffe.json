@@ -1,0 +1,61 @@
+{
+  "id": "spiffe",
+  "name": "SPIFFE",
+  "abbreviation": "SPIFFE",
+  "display_primary": "SPIFFE",
+  "display_secondary": "面向所有人的安全生产身份框架",
+  "aliases": [
+    "面向所有人的安全生产身份框架",
+    "Secure Production Identity Framework for Everyone",
+    "SPIFFE 工作负载身份标准"
+  ],
+  "type": "specification",
+  "domains": [
+    "security",
+    "cloud-infrastructure",
+    "distributed-systems"
+  ],
+  "ecosystems": [
+    "zero-trust-ecosystem",
+    "kubernetes-ecosystem",
+    "cryptography-pki-ecosystem"
+  ],
+  "abstraction_level": "framework_library",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "specification"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "cncf",
+      "context": "CNCF 毕业级开源标准项目，负责维护 SPIFFE 身份规范族及参考实现 SPIRE。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "zero-trust"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "authentication"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "x509",
+      "context": "规范 X.509-SVID 短期证书格式，将 SPIFFE ID 写入 SAN URI 扩展以承载工作负载加密身份。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "mtls",
+      "context": "通过短期 X.509-SVID 与信任包自动分发机制，驱动异构平台间工作负载原生建立双向 TLS 认证。"
+    }
+  ],
+  "summary": "CNCF 维护的开放工作负载身份规范，通过短期加密凭证实现跨云零信任服务认证。",
+  "description": "## 概述与核心规范\n\nSPIFFE（Secure Production Identity Framework for Everyone）是一套由 CNCF 托管的开放规范体系，旨在解决多云、混合云、Kubernetes 与裸机环境下“服务如何向彼此可信证明身份”的难题，彻底消除静态 API Key、硬编码密钥或基于 IP 白名单的脆弱信任假设。\n\n规范族由四个核心组件构成：\n1. **SPIFFE ID**：形如 `spiffe://<trust-domain>/<workload-identifier>` 的标准化 URI，唯一标识一个工作负载身份及其所属信任域。\n2. **SVID（SPIFFE Verifiable Identity Document）**：将 SPIFFE ID 封装进可密码学验证的短期凭证，目前支持 **X.509-SVID**（用于 mTLS 通道认证）与 **JWT-SVID**（用于七层代理或跨跳 HTTP 认证）。\n3. **Workload API**：定义工作负载通过本地 Unix Domain Socket 零配置拉取与热更新 SVID 及信任包（Trust Bundle）的接口，无需自身持有任何初始静态密钥。\n4. **信任域联邦（Federation）**：定义不同信任域之间交换公钥信任包的标准协议，实现跨集群、跨云乃至跨组织的互信认证。\n\n## 生态实现与工程实践\n\n**SPIRE**（SPIFFE Runtime Environment）是该标准的官方参考实现，通过节点证明（Node Attestation）与工作负载证明（Workload Attestation）核验内核进程、容器元数据或云实例身份后再签发短期 SVID。Istio、Envoy、Cilium 与 HashiCorp Vault 等主流云原生基础设施均原生支持 SPIFFE 身份互操作。\n\n## 参考\n\n- [SPIFFE 官方网站](https://spiffe.io/)\n- [SPIFFE 核心规范仓库（GitHub）](https://github.com/spiffe/spiffe/tree/main/standards)\n- [CNCF SPIFFE / SPIRE 项目页](https://www.cncf.io/projects/spiffe/)",
+  "official_site": "https://spiffe.io/",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 3,
+  "popular": 46
+}

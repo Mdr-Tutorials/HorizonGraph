@@ -1,0 +1,62 @@
+{
+  "id": "jaeger",
+  "name": "Jaeger",
+  "display_primary": "Jaeger",
+  "display_secondary": "开源分布式链路追踪系统",
+  "aliases": [
+    "Jaeger 分布式追踪",
+    "Jaeger 链路追踪"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "cloud_native",
+    "kubernetes-ecosystem",
+    "devops_tooling"
+  ],
+  "domains": [
+    "distributed-systems",
+    "devops",
+    "cloud-infrastructure"
+  ],
+  "abstraction_level": "application_tool",
+  "tags": [
+    "open-source"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "cncf",
+      "context": "CNCF 毕业级开源可观测性项目，在基金会中立治理下维护分布式追踪后端与 Jaeger v2 架构。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "observability"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "opentelemetry"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "go",
+      "context": "核心追踪采集管道、查询后端与基于 OpenTelemetry Collector 框架的 Jaeger v2 均以 Go 实现。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "grpc",
+      "context": "通过基于 gRPC 的 OTLP 协议高速接收并流式传输分布式调用链 Span 数据。"
+    }
+  ],
+  "summary": "源自 Uber、由 CNCF 毕业的分布式链路追踪与性能分析系统。",
+  "description": "Jaeger 是最初由 Uber 研发并开源、随后成为 CNCF 毕业项目的云原生分布式链路追踪系统，灵感源自 Google Dapper 论文与 OpenZipkin。在微服务与异步消息驱动的分布式架构中，单次用户请求往往跨越数十个服务节点，Jaeger 负责完整采集、存储、检索并可视化请求的端到端调用树，帮助工程师定位长尾延迟瓶颈、级联故障与服务依赖拓扑。\n\n## 机制\n\nJaeger 基于 **Trace（整条调用链）** 与 **Span（单个操作时间片及上下文标签/事件）** 模型运作。跨进程调用时，服务通过 W3C Trace Context 等 HTTP/gRPC 头传递 TraceID 与 ParentSpanID，将分散在各机器上的执行片段串联为有向因果树。在采样控制方面，Jaeger 支持客户端头部自适应采样（Adaptive Sampling，按服务接口 QPS 动态调整采样率）以及借助管道的尾部采样策略，以在可控存储成本下保留异常与高延迟追踪样本。\n\n架构演进上，Jaeger 已退役早期自有客户端 SDK，全面转向 **OpenTelemetry（OTLP）** 作为标准埋点与传输协议；**Jaeger v2** 更进一步直接构建于 OpenTelemetry Collector 组件框架之上，通过可组合的 Receiver、Processor、Exporter 与 Storage 扩展对接 Elasticsearch、OpenSearch、Cassandra、ClickHouse 或内存后端，并支持服务性能监控（SPM）派生 RED 指标与链路对比（Trace Comparison）。\n\n## 参考\n\n- [Jaeger 官方文档](https://www.jaegertracing.io/docs/)\n- [Jaeger v2 架构与 OpenTelemetry Collector 集成说明](https://www.jaegertracing.io/docs/latest/architecture/)\n- [CNCF Jaeger 项目主页](https://www.cncf.io/projects/jaeger/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 68,
+  "official_site": "https://www.jaegertracing.io"
+}

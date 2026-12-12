@@ -1,0 +1,79 @@
+{
+  "id": "verl",
+  "name": "verl",
+  "display_primary": "verl",
+  "display_secondary": "火山引擎开源大模型强化学习框架",
+  "aliases": [
+    "Volcano Engine Reinforcement Learning",
+    "HybridFlow",
+    "verl 框架"
+  ],
+  "type": "framework",
+  "ecosystems": [
+    "open-source-ai-ecosystem",
+    "dl-framework-ecosystem",
+    "python-ecosystem",
+    "llm-agent-ecosystem"
+  ],
+  "domains": [
+    "reinforcement-learning",
+    "natural-language-processing",
+    "machine-learning",
+    "distributed-systems"
+  ],
+  "abstraction_level": "framework_library",
+  "tags": [
+    "open-source",
+    "training"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-agent-framework"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "bytedance"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "pytorch"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "ray-framework"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "grpo"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "ppo"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "pytorch-fsdp",
+      "context": "解耦计算与调度层，原生对接 PyTorch FSDP、FSDP2 及 Megatron-LM 承担策略、参考与评论家模型的分布式训练更新。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "vllm",
+      "context": "在 Rollout 轨迹采样阶段无缝接入 vLLM 或 SGLang 推理后端，通过 3D-HybridEngine 在同一 GPU 集群上完成零冗余权重重分片。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "rlvr",
+      "context": "提供灵活的可验证奖励函数与多轮工具沙箱回调接口，成为工业界与学术界复现大规模数学、代码与智能体 RLVR 的主流框架。"
+    }
+  ],
+  "summary": "字节跳动开源的大模型强化学习框架，基于 HybridFlow 高效编排 PPO/GRPO 训练。",
+  "description": "## 机制与 HybridFlow 架构\n\nverl（Volcano Engine Reinforcement Learning for LLMs）是字节跳动 Seed 团队与香港大学联合研究工作 **HybridFlow**（EuroSys 2025 论文）的开源生产级实现。大模型强化学习（RLHF / RLVR）在系统工程上面临独特挑战：单步迭代同时横跨高吞吐自回归生成（Rollout）、打分验证（Reward）、前向对数概率计算（Reference）以及反向梯度更新（Actor/Critic Training）多个异构角色，各角色的最优并行拓扑截然不同。\n\nverl 提出**单控制器与多控制器混合编程模型（Hybrid Programming Model）**：\n\n- **单控制器数据流编排**：在顶层基于 Ray 使用直观的 Python 控制流编写 PPO、GRPO、RLOO、ReMax、DAPO 等任意 RL 算法逻辑，研究与算法工程师无需触碰底层分布式通信代码。\n- **多控制器高性能计算**：底层各模型 Worker 组直接复用成熟的 SPMD 引擎（训练侧接入 PyTorch FSDP / FSDP2 / Megatron-LM，采样侧接入 vLLM / SGLang），不重复造轮子。\n- **3D-HybridEngine 权重重分片**：在训练与生成阶段共享同一组物理 GPU 资源时，自动在训练并行策略与推理张量并行策略之间执行低开销权重重排，消除闲置空泡（GPU Bubble）与显存冗余。\n\n## 生态地位\n\n随着 DeepSeek-R1 掀起大规模 RLVR 与长思维链推理训练热潮，verl 凭借高吞吐扩展性（支持数百至数千卡集群与千亿级 MoE 模型）及模块化解耦设计，迅速演进为开源大模型强化学习后训练与多轮 Agent RL 的事实基础设施之一。\n\n## 参考\n\n- [HybridFlow: A Flexible and Efficient RLHF Framework（论文）](https://arxiv.org/abs/2409.19256)\n- [verl GitHub 官方仓库](https://github.com/volcengine/verl)\n- [verl 官方文档](https://verl.readthedocs.io/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "first_released": "2024-09-29",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 60,
+  "official_site": "https://github.com/volcengine/verl"
+}

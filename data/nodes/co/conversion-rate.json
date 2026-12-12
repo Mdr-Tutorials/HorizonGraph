@@ -1,0 +1,51 @@
+{
+  "id": "conversion-rate",
+  "name": "Conversion Rate",
+  "display_primary": "转化率",
+  "display_secondary": "Conversion Rate · CVR",
+  "abbreviation": "CVR",
+  "aliases": [
+    "转化率",
+    "点击转化率",
+    "CVR",
+    "Conversion Rate"
+  ],
+  "type": "metric",
+  "domains": [
+    "recommender-systems",
+    "machine-learning",
+    "statistics"
+  ],
+  "ecosystems": [
+    "ai_data_science",
+    "platform-commerce-ecosystem"
+  ],
+  "abstraction_level": "theoretical",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "recommender-metric"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "conditional-probability",
+      "context": "点击后转化率（Post-Click CVR）定义为在已发生点击条件下完成目标转化行为的条件概率 P(conversion=1 | click=1)。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "funnel-analysis"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "multi-task-ranking"
+    }
+  ],
+  "summary": "发生目标转化行为的次数与前置点击或访问次数之比，衡量推荐与投放闭环商业效率。",
+  "description": "## 机制与定义\n\n转化率（Conversion Rate，简称 CVR）用于衡量用户在进入特定业务漏斗环节（通常为点击商品、广告或落地页）后，最终完成预设目标动作（如下单、支付、注册、留资或订阅）的比例。在电商推荐与计算广告中，最常见的点击后转化率定义为：\n\n$$\\text{CVR} = \\frac{\\text{Conversions}}{\\text{Clicks}} = P(\\text{conversion}=1 \\mid \\text{click}=1)$$\n\n在全链路曝光转化建模中，曝光到转化的联合概率（CTCVR）可分解为点击率与点击后转化率之积：\n\n$$\\text{CTCVR} = P(\\text{click}=1, \\text{conversion}=1) = \\text{CTR} \\times \\text{CVR}$$\n\n## 工程挑战与建模难点\n\n- **样本选择偏差（Sample Selection Bias, SSB）**：传统 CVR 模型仅使用已点击样本进行训练，但线上推理阶段需要对全体曝光候选集打分，训练分布与推理分布存在系统性偏移。阿里提出的 ESMM（Entire Space Multi-Task Model）通过在全曝光空间联合学习 CTR 与 CTCVR 来隐式缓解该问题。\n- **数据稀疏性（Data Sparsity）**：相较曝光与点击，真实成交或付费转化事件数量少一至两个数量级，导致特征交叉参数难以充分收敛，常需结合多任务共享底层表征（如 MMoE、PLE）或迁移学习。\n- **延迟反馈（Delayed Feedback）**：用户点击后可能间隔数小时甚至数天才完成下单，若训练窗口过短会把尚未发生的转化误标为负样本，工业系统通常引入归因窗口、延迟分布建模与流式样本校正机制。\n\n## 边界说明\n\n计算与对比 CVR 时必须明确分子“转化事件”的定义、分母基准（按点击、会话还是曝光计算）以及归因窗口长度（如 1 天/7 天点击归因），不同归因口径下的 CVR 不可直接横向比较。\n\n## 参考\n\n- [Ma et al., Entire Space Multi-Task Model: An Effective Approach for Estimating Post-Click Conversion Rate (SIGIR 2018)](https://arxiv.org/abs/1804.07931)\n- [Chapelle, Modeling Delayed Feedback in Display Advertising (KDD 2014)](https://dl.acm.org/doi/10.1145/2623330.2623634)\n",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 80,
+  "official_site": "https://arxiv.org/abs/1804.07931"
+}

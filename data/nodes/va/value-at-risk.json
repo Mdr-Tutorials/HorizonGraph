@@ -1,0 +1,57 @@
+{
+  "id": "value-at-risk",
+  "name": "Value at Risk",
+  "display_primary": "风险价值",
+  "display_secondary": "Value at Risk · VaR",
+  "abbreviation": "VaR",
+  "aliases": [
+    "风险价值",
+    "在险价值",
+    "VaR",
+    "Value at Risk"
+  ],
+  "type": "metric",
+  "domains": [
+    "financial-risk-management",
+    "quantitative-finance",
+    "statistics",
+    "financial-market-regulation"
+  ],
+  "ecosystems": [
+    "fintech-ecosystem",
+    "electronic-trading-ecosystem"
+  ],
+  "abstraction_level": "theoretical",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "quantitative-metric"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "probability-distribution",
+      "context": "通过历史模拟法、参数分布法或蒙特卡洛模拟估计组合损益分布，并提取给定置信水平对应的分位数作为最大潜在损失阈值。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "variance",
+      "context": "在方差-协方差参数法（Delta-Normal VaR）中利用资产收益协方差矩阵计算组合波动率以推导分位数损失。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "stress-testing"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "hedging"
+    }
+  ],
+  "summary": "给定持有期与置信水平下投资组合可能面临的最大潜在损失阈值，核心风控指标。",
+  "description": "## 机制与定义\n\n风险价值（Value at Risk，简称 VaR）是现代银行、券商与量化机构度量市场风险的标准统计指标，由 J.P. Morgan 在 1990 年代通过 RiskMetrics 框架推广并被巴塞尔协议纳入银行资本监管体系。对给定置信水平 $\\alpha \\in (0,1)$（如 95% 或 99%）与持有期 $T$（如 1 天或 10 天），VaR 定义为组合损失 $L$ 分布的 $\\alpha$ 分位数：\n\n$$\\text{VaR}_{\\alpha} = \\inf \\{ l \\in \\mathbb{R} : P(L > l) \\le 1 - \\alpha \\}$$\n\n例如“1 日 99% VaR 为 1000 万元”，意味着在正常市场条件下，未来 1 个交易日内损失超过 1000 万元的概率不超过 1%。工业界常用三类估计方法：**参数法（方差-协方差法）**假设收益服从正态或 $t$ 分布，计算快但难以处理期权等非线性头寸；**历史模拟法**直接用过去窗口的真实收益率分位数估计，不预设分布形态但受限于历史样本；**蒙特卡洛模拟法**对随机路径重定价，可刻画路径依赖与非线性衍生品，但算力开销高且存在模型风险。\n\n## 理论局限与监管演进\n\n- **尾部损失盲区（Tail Risk Blindness）**：VaR 只说明损失超过阈值的概率不超过 $1-\\alpha$，但完全不度量一旦突破阈值后“究竟会亏多少”；在厚尾分布或卖空深度虚值期权组合中，99% VaR 可能极低却潜藏毁灭性尾部亏损。\n- **不满足次可加性（非一致性风险度量）**：Artzner 等学者证明，在一般非椭圆分布下，VaR 可能违反次可加性（即分散投资后组合的 VaR 反而大于各资产 VaR 之和）。\n- **向预期亏空（ES / CVaR）与压力测试演进**：鉴于 2008 年金融危机暴露的 VaR 缺陷，巴塞尔委员会在《交易账户基本审查》（FRTB）中已将内部模型市场风险资本计量的核心指标由 99% VaR 替换为 97.5% 预期亏空（Expected Shortfall，即条件风险价值 CVaR），并强制结合极端情景压力测试与回测穿透检验。\n\n## 参考\n\n- [Basel Committee on Banking Supervision (BIS): Minimum Capital Requirements for Market Risk (FRTB)](https://www.bis.org/bcbs/publ/d457.htm)\n- [Artzner, Delbaen, Eber & Heath, Coherent Measures of Risk (Mathematical Finance, 1999)](https://onlinelibrary.wiley.com/doi/10.1111/1467-9965.00068)\n",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 74,
+  "official_site": "https://www.bis.org/bcbs/publ/d457.htm"
+}

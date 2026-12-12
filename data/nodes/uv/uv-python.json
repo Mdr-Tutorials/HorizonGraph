@@ -1,0 +1,62 @@
+{
+  "id": "uv-python",
+  "name": "uv",
+  "display_primary": "uv",
+  "display_secondary": "Rust 编写的极速 Python 包与项目管理器",
+  "aliases": [
+    "uv Python 工具链",
+    "Astral uv",
+    "uv 包管理器"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "python-ecosystem",
+    "rust-ecosystem",
+    "devops_tooling"
+  ],
+  "domains": [
+    "programming-languages",
+    "language-tooling",
+    "devops",
+    "software-supply-chain"
+  ],
+  "abstraction_level": "application_tool",
+  "tags": [
+    "open-source"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-and-build-tool"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "pip",
+      "context": "针对传统 Python 打包生态工具割裂且解析安装缓慢的痛点，以 Rust 重写 PubGrub 依赖求解器与全局硬链接缓存，统一替代 pip、virtualenv、pip-tools 与 pyenv 的常见工作流。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "python",
+      "context": "负责 Python 解释器安装、虚拟环境创建、符合 PEP 标准的项目依赖锁定以及单文件脚本隔离执行。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "rust",
+      "context": "以 Rust 编写高并发 HTTP 下载、Wheel 解压与依赖求解核心，并分发为独立预编译二进制，用户运行无需安装 Rust 工具链。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "toml",
+      "context": "基于标准 pyproject.toml 读取项目依赖、Workspace 配置并输出跨平台通用锁文件 uv.lock。"
+    }
+  ],
+  "summary": "Astral 用 Rust 开发的极速一体化 Python 包、环境与版本管理工具。",
+  "description": "uv 是由 Astral（Ruff 背后的团队）使用 Rust 打造的极速 Python 包与项目管理器，旨在以单一无依赖的可执行程序统一整合 `pip`、`pip-tools`、`virtualenv`、`pipx`、`pyenv` 与 `poetry` 各自承担的分散环节。自 2024 年发布以来，凭借数量级的速度提升与严格的 Python 打包标准（PEP）兼容性，迅速成为现代 Python 工程与 CI/CD 的主流工具链。\n\n## 机制\n\nuv 的性能优势源自全链路工程优化：它采用基于 **PubGrub** 算法的 Rust 依赖求解器，支持基于 HTTP Range 请求仅拉取 Wheel 包元数据而避免下载完整归档，并维护全局去重内容缓存——在创建项目虚拟环境时优先通过文件系统写时复制（Reflink / Copy-on-Write）或硬链接瞬间映射包文件，极大降低磁盘占用与安装耗时。\n\n在工作流层面，`uv` 提供两套入口：既保留兼容传统脚本的 `uv pip` 底层接口，也提供面向现代工程的 `uv init`/`uv add`/`uv sync`/`uv run` 项目管理接口，并支持生成跨操作系统与 Python 版本的通用锁文件 `uv.lock`、多包工作区（Workspaces）、内联脚本依赖（PEP 723）以及自动下载独立托管的 Python 解释器构建（基于 python-build-standalone）。需要注意，uv 专注于 PyPI/PEP 原生包体系，不直接替代 Conda 对非 Python 系统级二进制科学库（如 CUDA 工具栈或复杂原生 C/Fortran 库分发通道）的管理能力。\n\n## 参考\n\n- [uv 官方文档](https://docs.astral.sh/uv/)\n- [uv 项目与通用锁文件解析](https://docs.astral.sh/uv/concepts/resolution/)\n- [Astral uv 源码仓库](https://github.com/astral-sh/uv)",
+  "status": "active",
+  "origin": "ai_draft",
+  "first_released": "2024-02-15",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 74,
+  "official_site": "https://docs.astral.sh/uv/"
+}

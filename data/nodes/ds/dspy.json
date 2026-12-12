@@ -1,0 +1,71 @@
+{
+  "id": "dspy",
+  "name": "DSPy",
+  "display_primary": "DSPy",
+  "display_secondary": "声明式大模型编程与自动提示编译框架",
+  "aliases": [
+    "DSPy 框架",
+    "Declarative Self-improving Python"
+  ],
+  "type": "framework",
+  "ecosystems": [
+    "llm-agent-ecosystem",
+    "python-ecosystem",
+    "open-source-ai-ecosystem"
+  ],
+  "domains": [
+    "natural-language-processing",
+    "agent-development",
+    "machine-learning"
+  ],
+  "abstraction_level": "framework_library",
+  "tags": [
+    "open-source"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-agent-framework"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "stanford-university"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "python"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "litellm"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "prompt-engineering",
+      "context": "将脆弱的手工字符串模板调优重构为类似 PyTorch 的声明式签名、模块化程序图与基于评估指标的自动提示/权重编译器。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cot",
+      "context": "提供 dspy.ChainOfThought、dspy.ProgramOfThought 与 dspy.ReAct 等可组合推理模块，并在编译期自动合成验证通过的少样本思维链。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "rag",
+      "context": "将多跳检索与问答合成统一表达为 Python 程序流，针对端到端指标联合优化查询改写指令与答案生成模块。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "langchain"
+    }
+  ],
+  "summary": "斯坦福 NLP 开源的声明式大模型编程框架，以自动编译优化替代手工提示词调优。",
+  "description": "## 机制与设计哲学\n\nDSPy（Declarative Self-improving Python）由斯坦福大学 NLP 实验室（Omar Khattab 等人）于 2023 年 10 月发起并开源，核心主张是**“编程而非手工拼接提示词（Programming—not prompting—LMs）”**。传统基于静态模板的提示工程高度耦合特定底层模型版本，一旦更换模型或增加多步推理/检索流水线，脆弱的字符串模板往往整体失效。DSPy 借鉴 PyTorch 将网络拓扑与权重参数分离的思想，把大模型系统拆分为三个正交抽象：\n\n1. **Signature（签名）**：用声明式输入/输出字段与类型说明“模块要做什么”（例如 `context, question -> answer: str`），彻底剥离与特定模型绑定的格式措辞。\n2. **Module（模块）**：可嵌套组合的参数化推理原语（如 `Predict`、`ChainOfThought`、`ReAct`、`BestOfN`），类似神经网络层，每个模块内部携带待优化的指令文本、少样本示范或适配器权重。\n3. **Optimizer（优化器 / 原称 Teleprompter）**：给定少量训练集与可量化评估指标（Metric），由编译器算法（如 `BootstrapFewShot`、`MIPROv2`、`SIMBA`、`GEPA` 或 `BootstrapFinetune`）自动执行轨迹采样、贝叶斯搜索指令改写、筛选最优示范或蒸馏微调小模型权重。\n\n## 工程价值与边界\n\n当业务需要从昂贵闭源旗舰模型迁移到低成本轻量模型或开源自托管模型时，DSPy 只需重新运行编译器即可针对目标模型自动重写整条多模块管线的提示与示范，大幅提升跨模型可移植性与系统可复现性。其前提与挑战在于：团队必须能够定义清晰、高信噪比的自动化评估指标与代表性验证集——在高度主观、难以编写程序化打分函数的纯开放创意任务中，自动优化收益有限，且编译过程本身需要消耗一定规模的试错评估 Token 预算。\n\n## 参考\n\n- [DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines](https://arxiv.org/abs/2310.03714)\n- [DSPy 官方网站与文档](https://dspy.ai/)\n- [DSPy GitHub 官方仓库](https://github.com/stanfordnlp/dspy)",
+  "status": "active",
+  "origin": "ai_draft",
+  "first_released": "2023-10-05",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 62,
+  "official_site": "https://dspy.ai/"
+}

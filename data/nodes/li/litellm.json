@@ -1,0 +1,69 @@
+{
+  "id": "litellm",
+  "name": "LiteLLM",
+  "display_primary": "LiteLLM",
+  "display_secondary": "多大模型统一接口适配与代理网关",
+  "aliases": [
+    "LiteLLM 代理",
+    "LiteLLM SDK"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "llm-agent-ecosystem",
+    "python-ecosystem",
+    "open-source-ai-ecosystem"
+  ],
+  "domains": [
+    "agent-development",
+    "api-engineering",
+    "mlops",
+    "natural-language-processing"
+  ],
+  "abstraction_level": "framework_library",
+  "tags": [
+    "open-source",
+    "inference"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-data-library"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "python"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "openai-api",
+      "context": "将 OpenAI Chat Completions、Embeddings 与 Responses 协议确立为统一调用格式，屏蔽百余家上游模型供应商的接口碎片化差异。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "anthropic-api",
+      "context": "自动转换消息角色、工具调用 Schema、扩展思考参数与流式事件格式，实现与 Anthropic Claude 接口的无缝互操作。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "amazon-bedrock",
+      "context": "封装云端 IAM 鉴权与区域路由，使企业可将 Amazon Bedrock 托管模型纳入统一成本核算与故障切换网关。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "google-vertex-ai",
+      "context": "将 Google Cloud Vertex AI 及 Gemini 系列接口映射为一致的调用与重试语义，降低多云模型迁移改造成本。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "openrouter"
+    }
+  ],
+  "summary": "将百余家大模型 API 统一为 OpenAI 格式的开源 Python SDK 与 AI 网关。",
+  "description": "## 机制与双形态定位\n\nLiteLLM 是由 BerriAI 发起并维护的开源大模型接口抽象库与企业级 AI 代理网关（AI Gateway），旨在解决不同云端与自托管大模型供应商在请求载荷、鉴权方式、错误码、流式分块格式与计费规则上的高度碎片化问题。它同时以两种形态服务研发与平台团队：\n\n- **LiteLLM Python SDK**：提供统一的 `completion()` / `acompletion()` / `embedding()` 接口，直接以 OpenAI 协议格式调用 OpenAI、Anthropic、Google Vertex AI、Amazon Bedrock、Azure OpenAI、DeepSeek 及本地 vLLM/Ollama 等逾百种模型后端，并做统一异常映射。\n- **LiteLLM Proxy Server（AI Gateway）**：可独立部署的开源集中式网关服务，向外暴露标准 OpenAI 兼容端点，向内统筹多部署负载均衡、延迟感知路由、自动熔断回退（Fallbacks）、虚拟 API Key 签发、团队级预算与 RPM/TPM 限流、语义缓存及审计日志。\n\n## 可观测性与生态角色\n\nLiteLLM 内置标准回调机制，可将每次调用的提示词、词元消耗与估算费用实时推送至 Langfuse、Weights & Biases Weave、Helicone 或 OpenTelemetry 后端，并广泛作为 DSPy、CrewAI、OpenHands、Aider 等智能体框架与编码工具的默认多模型路由底座。\n\n## 工程权衡\n\n统一的“最小公分母”封装极大地简化了多模型切换和 A/B 对比，但在面对特定厂商最新发布的专有特性（如精细化提示词缓存断点、特殊推理预算字段或原生态多模态扩展）时，抽象层可能存在短暂适配滞后或需要透传 `extra_body` 参数；同时在企业内网引入独立代理网关需重点考量高并发下的网关自身高可用、安全鉴权隔离与供应链版本治理。\n\n## 参考\n\n- [LiteLLM 官方主页](https://www.litellm.ai/)\n- [LiteLLM 官方文档](https://docs.litellm.ai/)\n- [LiteLLM GitHub 官方仓库](https://github.com/BerriAI/litellm)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 68,
+  "official_site": "https://www.litellm.ai/"
+}

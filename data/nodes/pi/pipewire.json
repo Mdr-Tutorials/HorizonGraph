@@ -1,0 +1,58 @@
+{
+  "id": "pipewire",
+  "name": "PipeWire",
+  "display_primary": "PipeWire",
+  "aliases": [
+    "PipeWire 多媒体服务",
+    "PipeWire 音视频守护进程"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "linux-gnu-ecosystem",
+    "operating_systems"
+  ],
+  "domains": [
+    "operating-systems",
+    "audio-and-speech-processing",
+    "low-latency-systems",
+    "desktop-application-development"
+  ],
+  "abstraction_level": "application_tool",
+  "tags": [
+    "open-source",
+    "zero-copy"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "linux-kernel"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "audio-playback",
+      "context": "统一承接桌面混音播放与专业级低延迟音频路由，无缝兼容 PulseAudio、JACK 与 ALSA 应用。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "wayland",
+      "context": "与 Wayland 合成器及 xdg-desktop-portal 协同实现受权限管控的屏幕录制、窗口共享与摄像头流分发。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "zero-copy",
+      "context": "利用共享内存环形缓冲区与内核 DMA-BUF 文件描述符在多媒体图节点间低开销传递音视频数据帧。"
+    }
+  ],
+  "summary": "统一 Linux 桌面低延迟音频、视频流路由与沙箱媒体共享的现代多媒体守护进程。",
+  "description": "## 概述\n\nPipeWire 是由 Wim Taymans 发起的 Linux 现代底层多媒体服务守护进程与框架，旨在以一套统一架构同时解决桌面消费音频（传统由 PulseAudio 负责）、专业低延迟音乐制作音频（传统由 JACK 负责）以及 Wayland/容器化桌面环境下的视频流与屏幕采集共享问题。自 Fedora、Ubuntu、Debian 等主流发行版相继切换默认栈以来，PipeWire 已成为现代 Linux 桌面的事实多媒体中枢。\n\n## 核心机制\n\n- **有向无环多媒体处理图与低延迟调度**：PipeWire 将麦克风、扬声器、摄像头、应用进程、蓝牙编解码器及滤波器统一建模为图节点（Node）与端口（Port），采用事件驱动的 `eventfd` 唤醒与无锁环形缓冲区驱动节点同步执行，可在动态调整缓冲区量子（Quantum）的前提下兼顾极低延迟专业音频与桌面省电。\n- **全面向后兼容层**：通过 `pipewire-pulse`、`pipewire-jack` 与 `pipewire-alsa` 模块透明模拟现有客户端协议与共享库接口，使既有浏览器、播放器与专业数字音频工作站（DAW）无需重写即可同时在同一音频图内协同工作与自由跳线。\n- **权限隔离与视频流共享**：内置基于对象能力的安全访问模型，配合 Flatpak 与 `xdg-desktop-portal` 为每个客户端独立授权摄像头与 Wayland 屏幕捕获权限，并通过 DMA-BUF 零拷贝将 GPU 合成帧高效递送给 OBS、浏览器 WebRTC 等接收端；会话路由策略则由独立的 WirePlumber 会话管理器负责。\n\n## 边界与应用\n\nPipeWire 聚焦 Linux 内核设施（`memfd`、`eventfd`、DMA-BUF、ALSA 与 V4L2/libcamera）之上的本地音视频流交换与路由，不包含完整的媒体编解码管线或时间轴编辑能力（通常与 GStreamer、FFmpeg 协作完成编解码）。在极端硬实时音频场景下，仍需配合实时内核调度权限（RTKit / `RLIMIT_RTPRIO`）与合理硬件缓冲区配置才能避免 xrun 爆音。\n\n## 参考\n\n- [PipeWire Official Website](https://pipewire.org/)\n- [PipeWire Documentation](https://docs.pipewire.org/)\n- [WirePlumber Session Manager Documentation](https://pipewire.pages.freedesktop.org/wireplumber/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 3,
+  "popular": 66,
+  "official_site": "https://pipewire.org/"
+}

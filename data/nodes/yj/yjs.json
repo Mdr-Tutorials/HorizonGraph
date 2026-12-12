@@ -1,0 +1,58 @@
+{
+  "id": "yjs",
+  "name": "Yjs",
+  "display_primary": "Yjs",
+  "display_secondary": "高性能模块化 CRDT 实时协作库",
+  "aliases": [
+    "Yjs 协作框架",
+    "高性能模块化 CRDT 实时协作库",
+    "YATA CRDT"
+  ],
+  "type": "library",
+  "domains": [
+    "web-development",
+    "distributed-systems"
+  ],
+  "ecosystems": [
+    "node-js-ecosystem",
+    "web_frontend",
+    "collaboration-ecosystem"
+  ],
+  "abstraction_level": "framework_library",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "web-and-ui-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "crdt"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "local-first-software"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "javascript"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "indexeddb",
+      "context": "通过官方 y-indexeddb 持久化适配器将文档状态增量与快照存储于浏览器本地实现离线启动。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "webrtc",
+      "context": "通过 y-webrtc 传输提供者在浏览器节点间建立去中心化 P2P 增量状态同步与光标感知。"
+    }
+  ],
+  "summary": "基于 YATA 算法的模块化 CRDT 协作库，支持网络无关的富文本与状态实时同步。",
+  "description": "## 机制与 YATA 算法\n\nYjs 是由 Kevin Jahns 创建的高性能开源 CRDT（无冲突复制数据类型）协作框架，围绕共享文档容器 `Y.Doc` 提供 `Y.Text`、`Y.Map`、`Y.Array` 与 `Y.XmlFragment` 等可嵌套共享数据结构，广泛用于构建多人实时协同富文本编辑器、代码协作平台、白板与本地优先应用。\n\n在序列协同算法层面，Yjs 实现了优化后的 **YATA（Yet Another Transformation Approach）** 链表模型：每个插入项记录逻辑时钟 `(clientID, clock)` 与左右邻接起源引用，能够在离线并发插入同一位置时确保所有副本按确定性偏序收敛且避免字符交错乱序。为突破传统序列 CRDT 的内存瓶颈，Yjs 在内部将连续字符合并为紧凑的 `Item` 结构块，配合紧凑二进制增量编码（lib0）与墓碑垃圾回收（GC）机制，在数十万字符的大型文档基准测试中依然保持极低的内存占用与毫秒级合并耗时。\n\n## 网络无关架构与多语言生态\n\nYjs 的核心设计哲学是**数据结构与传输/存储层完全解耦**：\n- **编辑器绑定**：开箱即用支持 ProseMirror、TipTap、Lexical、Quill、CodeMirror 6 与 Monaco Editor，并提供协同撤销重做（`Y.UndoManager`）与实时光标选区感知（Awareness Protocol）。\n- **传输与持久化适配器**：支持 `y-websocket`、Hocuspocus、PartyKit、`y-webrtc`（点对点）及 `y-indexeddb`、`y-leveldb` 等任意后端组合。\n- **跨语言互操作（Y-CRDT）**：社区以 Rust 重写了协议兼容的核心实现 **Yrs**，并衍生出 Python（pycrdt）、Swift、Go、Ruby 与 .NET 绑定，支撑 JupyterLab 等大型项目的实时协作。\n\n## 参考\n\n- [Yjs 官方网站与文档](https://yjs.dev/)\n- [Yjs 开源代码仓库（GitHub）](https://github.com/yjs/yjs)\n- [Y-CRDT 多语言兼容核心仓库（Yrs）](https://github.com/y-crdt/y-crdt)",
+  "official_site": "https://yjs.dev/",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 70
+}

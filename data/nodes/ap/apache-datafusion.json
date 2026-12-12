@@ -1,0 +1,88 @@
+{
+  "id": "apache-datafusion",
+  "name": "Apache DataFusion",
+  "display_primary": "Apache DataFusion",
+  "display_secondary": "Rust 可扩展查询引擎框架",
+  "aliases": [
+    "DataFusion",
+    "Arrow DataFusion"
+  ],
+  "type": "framework",
+  "domains": [
+    "databases",
+    "data-engineering",
+    "systems-programming"
+  ],
+  "ecosystems": [
+    "rust-ecosystem",
+    "big-data-ecosystem",
+    "database-ecosystem"
+  ],
+  "abstraction_level": "framework_library",
+  "tags": [
+    "open-source",
+    "vectorization",
+    "zero-copy"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-and-cloud-framework"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "apache-software-foundation",
+      "context": "2024 年由 Apache Arrow 子项目正式升级毕业为 Apache 软件基金会顶级开源项目。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "rust",
+      "context": "以高度模块化的 Rust crate 生态实现查询解析、优化与异步流式物理执行。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "arrow",
+      "context": "全程采用 Apache Arrow RecordBatch 作为算子间内存交换格式，消除序列化开销。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "vectorized-execution"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "query-optimization"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "olap"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "parquet",
+      "context": "内置深度优化的异步 Parquet 扫描路径，支持对象存储并行读取、页索引剪枝与延迟物化。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sql",
+      "context": "提供完整的 ANSI SQL 解析器、逻辑计划器及可扩展自定义函数（UDF/UDAF/UDWF）体系。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "duckdb",
+      "context": "同为现代高性能进程内列式分析引擎，DataFusion 侧重可自由组装扩展的数据库构建框架，DuckDB 侧重开箱即用的单机分析库。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "apache-iceberg",
+      "context": "通过 iceberg-rust 等生态项目支持基于 Apache Iceberg 开放表格式构建纯 Rust 湖仓查询服务。"
+    }
+  ],
+  "summary": "基于 Rust 与 Arrow 的可扩展模块化 SQL/DataFrame 查询引擎框架。",
+  "description": "## 机制\n\nApache DataFusion 最初由 Andy Grove 创建并并入 Apache Arrow，2024 年正式晋升为 Apache 顶级项目（TLP）。其定位并非单一封闭数据库产品，而是像“数据库领域的 LLVM”一样，为构建新一代分析数据库、时序引擎、流计算与湖仓服务提供**全链路可插拔查询引擎框架**：\n\n1. **全栈模块化分层**：完整涵盖 SQL 前端（`sqlparser-rs`）与 DataFrame API、逻辑计划与优化器规则集、基于物理分布与排序属性的物理计划器、以及基于 Tokio 异步流（`SendableRecordBatchStream`）的向量化执行算子，每一层均通过 Rust Trait 开放定制。\n2. **原生 Arrow + Parquet 高速路径**：算子之间全程传递零拷贝 `RecordBatch`，内置可溢出磁盘（Spill-to-Disk）的内存池管理以及对 S3/GCS/Azure 对象存储上 Parquet 文件的并发范围读取与延迟物化。\n3. **产业级底座生态**：InfluxDB 3.0、GreptimeDB、LanceDB、Delta-rs、Apache DataFusion Comet（加速 Spark 的原生执行器）以及大量初创数据系统均直接基于 DataFusion 构建。\n\n## 边界与应用\n\nDataFusion 默认不包含持久化表存储引擎、事务日志与分布式集群协调（分布式调度可配合 Ballista 或宿主系统自研），面向的是需要自主掌控存储格式、目录协议与调度策略的基础设施开发者与数据库团队。\n\n## 参考\n\n- [Apache DataFusion Official Documentation](https://datafusion.apache.org/)\n- [SIGMOD 2024: Apache Arrow DataFusion: A Fast, Embeddable, Modular Analytic Query Engine](https://dl.acm.org/doi/10.1145/3626246.3653368)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 50,
+  "official_site": "https://datafusion.apache.org"
+}

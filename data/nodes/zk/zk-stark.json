@@ -1,0 +1,56 @@
+{
+  "id": "zk-stark",
+  "name": "zk-STARK",
+  "abbreviation": "zk-STARK",
+  "display_primary": "zk-STARK",
+  "display_secondary": "零知识可扩展透明知识论证",
+  "aliases": [
+    "零知识可扩展透明知识论证",
+    "STARK",
+    "可扩展透明零知识证明"
+  ],
+  "type": "concept",
+  "domains": [
+    "cryptography",
+    "security",
+    "theoretical-computer-science"
+  ],
+  "ecosystems": [
+    "cryptography-pki-ecosystem",
+    "web3-blockchain-ecosystem"
+  ],
+  "abstraction_level": "theoretical",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cryptography-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "zkp"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "zk-snark",
+      "context": "为消除 zk-SNARK 对可信设置仪式与椭圆曲线配对假设的依赖，改用纯哈希承诺与低度测试实现透明且具备抗量子潜力的零知识证明。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cryptographic-hash-function",
+      "context": "全协议安全性归约于抗碰撞哈希函数，通过 Fiat-Shamir 启发式将交互式证明转化为非交互式验证。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "merkle-tree",
+      "context": "利用 Merkle 树对计算轨迹与 FRI 折叠多项式求值表进行向量承诺和随机抽样开启。"
+    }
+  ],
+  "summary": "无需可信设置且具备抗量子潜力的透明零知识证明体系，基于哈希与多项式交互证明。",
+  "description": "## 机制与核心特征\n\nzk-STARK（Zero-Knowledge Scalable Transparent Argument of Knowledge）是由 Eli Ben-Sasson 等人于 2018 年系统提出的零知识证明协议族，其名称对应四项核心属性：\n\n- **零知识（Zero-Knowledge）**：通过随机掩码多项式隐藏隐私见证（Witness），验证者无法获得除命题真伪之外的额外信息。\n- **可扩展（Scalable）**：证明者时间复杂度接近拟线性 $O(T \\operatorname{polylog} T)$，验证者时间与证明尺寸仅为计算规模的多对数级 $O(\\operatorname{polylog} T)$。\n- **透明（Transparent）**：所有公共参数均来自公开随机性，彻底摒弃 zk-SNARK 常见的“可信设置（Trusted Setup）”仪式，不存在秘密参数泄露伪造证明的隐患。\n- **抗量子潜力**：底层不依赖椭圆曲线配对或大整数分解难题，仅基于对称密码学抗碰撞哈希函数与信息论纠错码（Reed-Solomon 编码）。\n\n## 技术流水线与工程权衡\n\n典型 STARK 证明流程包括：**代数中间表示（AIR）**将程序执行轨迹编码为多项式约束，利用 Reed-Solomon 编码低度扩展并借助 **Merkle 树**承诺，随后运行 **FRI（Fast Reed-Solomon Interactive Oracle Proof of Proximity）**协议证明商多项式确实接近低次多项式，最后由 Fiat-Shamir 变换去除交互。\n\n与 Groth16 等 zk-SNARK 相比，zk-STARK 证明生成吞吐更高、无需可信设置，但单个证明体积较大（通常数十至上百 KB）。工程实践中（如 Starknet、RISC Zero、SP1 等 zkVM）常采用**递归 STARK 聚合**并在链上结算最终一步用 SNARK 包装，兼顾高证明速度与极低链上验证成本。\n\n## 参考\n\n- [Ben-Sasson et al.：Scalable, transparent, and post-quantum secure computational integrity (IACR ePrint 2018/046)](https://eprint.iacr.org/2018/046)\n- [StarkWare STARK 技术文档](https://starkware.co/stark/)\n- [FRI 低度测试原始论文（ICALP 2018）](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ICALP.2018.14)",
+  "official_site": "https://eprint.iacr.org/2018/046",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 3,
+  "popular": 52
+}

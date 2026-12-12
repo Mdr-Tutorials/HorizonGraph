@@ -1,0 +1,58 @@
+{
+  "id": "fp8",
+  "name": "FP8",
+  "abbreviation": "FP8",
+  "display_primary": "FP8",
+  "display_secondary": "8 位浮点数格式",
+  "aliases": [
+    "8 位浮点数",
+    "FP8 精度格式",
+    "E4M3 / E5M2"
+  ],
+  "type": "format",
+  "ecosystems": [
+    "gpu-computing",
+    "dl-framework-ecosystem",
+    "open-source-ai-ecosystem"
+  ],
+  "domains": [
+    "high-performance-computing",
+    "machine-learning",
+    "computer-architecture"
+  ],
+  "abstraction_level": "hardware",
+  "tags": [
+    "quantization",
+    "training",
+    "inference"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "serialization-format"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "floating-point-arithmetic"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "quantization",
+      "context": "在深度学习训练与推理中通过张量级、通道级或细粒度分块动态缩放因子将高精度张量映射到 8 位浮点表示。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "matrix-multiplication",
+      "context": "面向现代 GPU Tensor Core 与 NPU 矩阵乘加单元设计，将硬件矩阵计算峰值相对 FP16/BF16 提升约两倍并减半显存带宽压力。"
+    }
+  ],
+  "summary": "面向 AI 训练与推理的 8 位浮点格式（E4M3/E5M2），兼顾动态范围与算力翻倍。",
+  "description": "## 机制与编码格式\n\nFP8（8-bit Floating Point）是专为大规模神经网络混合精度训练与低比特推理制定的 8 位浮点数二进制格式家族，由 NVIDIA、Arm 与 Intel 于 2022 年 9 月联合发布规范建议，并逐步由 OCP（Open Compute Project）与 IEEE P3109 工作组推进标准化。与固定步长的 INT8 整数相比，FP8 通过保留指数位获得更宽的非均匀动态范围，能更自然地拟合大语言模型激活值与梯度中的离群大值（Outliers）。\n\n规范定义了两种互补位宽布局：\n\n- **E4M3（1 位符号 + 4 位指数 + 3 位尾数）**：精度更高但动态范围较窄（最大正规数 448，不支持无穷大编码以换取额外数值位），主要用于前向传播的权重与激活张量，以及模型推理权重量化。\n- **E5M2（1 位符号 + 5 位指数 + 2 位尾数）**：指数范围与 IEEE FP16 持平（动态范围可达 $\\pm 57344$），尾数精度较低，主要用于动态跨度剧烈的反向传播梯度。\n\n## 硬件支持与细粒度缩放演进\n\n从 NVIDIA Hopper（H100/H200）架构与 AMD MI300X 起，主流数据中心加速器均内置原生 FP8 Tensor Core，可提供约两倍于 BF16/FP16 的理论算力与减半的 HBM 权重传输量。早期逐张量延迟缩放（Delayed Scaling）在超大规模 MoE 模型预训练中仍易受极端离群值干扰；随后 DeepSeek-V3 等实践证明采用 **1×128 激活块与 128×128 权重块的细粒度分块缩放（Fine-grained Block Scaling）** 以及 Blackwell 架构原生的 **OCP MXFP8** 微缩放格式，可在几乎零精度损失下完成万亿词元级原生 FP8 预训练。\n\n## 参考\n\n- [FP8 Formats for Deep Learning（NVIDIA / Arm / Intel 联合规范论文）](https://arxiv.org/abs/2209.05433)\n- [OCP Microscaling Formats (MX) Specification](https://www.opencompute.org/documents/ocp-microscaling-formats-mx-v1-0-spec-final-pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "first_released": "2022-09-12",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 66,
+  "official_site": "https://arxiv.org/abs/2209.05433"
+}

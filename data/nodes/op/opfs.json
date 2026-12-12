@@ -1,0 +1,56 @@
+{
+  "id": "opfs",
+  "name": "Origin Private File System",
+  "abbreviation": "OPFS",
+  "display_primary": "OPFS",
+  "display_secondary": "源私有文件系统",
+  "aliases": [
+    "源私有文件系统",
+    "Origin Private File System",
+    "浏览器源私有文件系统"
+  ],
+  "type": "specification",
+  "domains": [
+    "web-development",
+    "operating-systems",
+    "databases"
+  ],
+  "ecosystems": [
+    "w3c-standards-ecosystem",
+    "browser-engine-ecosystem",
+    "web_frontend"
+  ],
+  "abstraction_level": "runtime_vm",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "api-specification"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "whatwg",
+      "context": "WHATWG File System Living Standard 制定并持续演进 Origin Private File System 浏览器存储接口。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "file-system"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "same-origin-policy",
+      "context": "按网页源（Origin）严格划分独立私有沙箱目录，对用户操作系统文件管理器隐藏且免除频繁权限弹窗。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "local-first-software"
+    }
+  ],
+  "summary": "WHATWG 标准化的浏览器源私有沙箱文件系统，支持 Worker 内高性能同步随机读写。",
+  "description": "## 机制与性能突破\n\nOrigin Private File System（OPFS，源私有文件系统）是 WHATWG File System 标准定义的浏览器沙箱化本地存储端点，通过 `navigator.storage.getDirectory()` 获取当前源专属的虚拟根目录句柄。与面向宿主机可见文件的 File System Access API 不同，OPFS 内部文件对操作系统用户不可见且无需每次弹窗授权，因此浏览器能够跳过杀毒实时扫描与写时复制临时中转，直接提供接近原生磁盘的 I/O 性能。\n\nOPFS 最核心的工程特性是在专用 **Web Worker** 中提供 **`FileSystemSyncAccessHandle`** 同步原地读写接口：\n- 支持按字节偏移量执行同步 `read()`、`write()`、`truncate()` 与 `flush()`。\n- 在打开同步句柄期间施加排他文件锁，保障字节级数据一致性。\n- 完美匹配依赖 POSIX 风格同步随机页读写的 C/C++/Rust 存储引擎（经 WebAssembly 编译）。\n\n## 与 IndexedDB 对比及应用场景\n\n相较于面向结构化 JavaScript 对象的 IndexedDB，OPFS 更适合存储大体积连续二进制文件、AI 模型权重缓存、本地音视频剪辑工程以及**浏览器端嵌入式数据库**。官方 SQLite WebAssembly（`sqlite-wasm`）、DuckDB-Wasm 与 wa-sqlite 均已提供基于 OPFS 的虚拟文件系统（VFS），让浏览器本地直接运行完整 ACID 关系数据库与分析查询成为现实，成为现代本地优先（Local-First）Web 应用的核心存储底座。\n\n需注意，OPFS 受浏览器源存储配额与存储回收策略约束（可申请 `navigator.storage.persist()` 提升持久度），且多标签页并发访问同一同步句柄时需借助 Web Locks API 或 SharedWorker 协调。\n\n## 参考\n\n- [WHATWG File System Living Standard](https://fs.spec.whatwg.org/)\n- [MDN Web Docs：Origin private file system 指南](https://developer.mozilla.org/en-US/docs/Web/API/File_System_API/Origin_private_file_system)\n- [SQLite WebAssembly：OPFS 持久化方案文档](https://sqlite.org/wasm/doc/trunk/persistence.md)",
+  "official_site": "https://fs.spec.whatwg.org/",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 3,
+  "popular": 55
+}

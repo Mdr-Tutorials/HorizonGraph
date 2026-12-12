@@ -1,0 +1,77 @@
+{
+  "id": "redpanda",
+  "name": "Redpanda",
+  "display_primary": "Redpanda",
+  "display_secondary": "C++ 高性能流数据平台",
+  "aliases": [
+    "Redpanda Data",
+    "Redpanda 流平台"
+  ],
+  "type": "product",
+  "domains": [
+    "distributed-systems",
+    "data-engineering",
+    "systems-programming",
+    "low-latency-systems"
+  ],
+  "ecosystems": [
+    "big-data-ecosystem",
+    "native-cpp-ecosystem",
+    "cloud_native"
+  ],
+  "abstraction_level": "framework_library",
+  "tags": [
+    "concurrency",
+    "zero-copy"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-product"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "cpp",
+      "context": "基于现代 C++ 与 Seastar 异步框架以单二进制交付，无 JVM 垃圾回收停顿与外部协调组件依赖。"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "kafka",
+      "context": "针对 Apache Kafka 的 JVM GC 尾延迟、复杂多层运维与硬件利用率瓶颈，以线程每核架构重构并保持 Kafka API 协议级兼容。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "raft"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "event-driven-architecture"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "message-queue"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "io-uring",
+      "context": "借助 Seastar 底层在现代 Linux 内核上采用 io_uring / Direct I/O 绕过页缓存锁竞争，直接调度 NVMe 磁盘队列。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "s3",
+      "context": "通过 Tiered Storage 分层存储将历史主题日志段透明上传至 Amazon S3 等对象存储，支撑无限数据保留与快速节点重建。"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "linux-kernel"
+    }
+  ],
+  "summary": "基于 C++ 与 Seastar 架构构建、原生兼容 Kafka API 的低延迟流数据平台。",
+  "description": "## 机制\n\nRedpanda 是一款采用 C++ 编写、完全兼容 Apache Kafka 客户端线协议的新一代实时流数据平台，主打极低 P99.99 尾延迟、极简无 ZooKeeper/JVM 单二进制架构以及极致硬件资源利用率：\n\n1. **线程每核（Thread-per-Core）与 Seastar 架构**：将每个物理 CPU 核心绑定为独立无共享（Shared-Nothing）执行分片，内部采用协作式异步 Future/Promise 与无锁核心间消息队列，配合 Direct I/O（AIO / `io_uring`）绕过操作系统页缓存全局锁，显著消除跨核上下文切换与 JVM GC 抖动。\n2. **原生 Raft 分区共识与自包含控制面**：放弃外部 ZooKeeper，每个主题分区由内置 Raft 共识组直接保障强一致多副本复制，并通过 Jepsen 独立一致性验证。\n3. **云原生分层存储与数据转换**：原生支持将已归档日志段自动卸载至 S3/GCS/Azure Blob 实现远近端透明读取，并内置基于 WebAssembly（Wasm）的 Broker 端内联数据转换、Schema Registry 与 HTTP Proxy。\n\n## 边界与应用\n\nRedpanda 的核心引擎采用源码可用许可（BSL，一定期限后转为 Apache-2.0），企业级特性与全托管 BYOC（Bring Your Own Cloud）是其商业模式重点；对于已有深厚 Kafka 运维资产或严格要求全链路 OSI 开源许可的组织，往往会在 Redpanda 与升级至 KRaft 模式的 Apache Kafka 之间权衡。\n\n## 参考\n\n- [Redpanda Official Documentation](https://docs.redpanda.com/)\n- [Redpanda GitHub Repository](https://github.com/redpanda-data/redpanda)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 50,
+  "official_site": "https://www.redpanda.com"
+}

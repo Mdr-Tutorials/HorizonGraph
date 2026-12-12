@@ -1,0 +1,54 @@
+{
+  "id": "path-tracing",
+  "name": "Path Tracing",
+  "display_primary": "路径追踪",
+  "display_secondary": "Path Tracing",
+  "aliases": [
+    "路径追踪",
+    "蒙特卡洛路径追踪",
+    "全路径追踪",
+    "Path Tracing"
+  ],
+  "type": "concept",
+  "domains": [
+    "real-time-rendering",
+    "graphics"
+  ],
+  "ecosystems": [
+    "graphics_gaming",
+    "gpu-computing"
+  ],
+  "abstraction_level": "theoretical",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "real-time-rendering-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "ray-tracing"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "brdf",
+      "context": "在每次光线表面碰撞时依据材质 BRDF 分布执行重要性采样，模拟物理准确的漫反射与镜面反射能量传递。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "pbr",
+      "context": "与基于物理的材质及能量守恒光学模型结合，统一生成全局光照、软阴影、反射与焦散效果。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "rasterization"
+    }
+  ],
+  "summary": "基于蒙特卡洛积分求解渲染方程的物理光照算法，可统一模拟全局光照与软阴影。",
+  "description": "## 机制与渲染方程\n\n路径追踪（Path Tracing）是 James Kajiya 于 1986 年在提出**渲染方程（Rendering Equation）**的同时发明的无偏蒙特卡洛全局光照算法。与早期 Whitted 风格光线追踪仅追踪理想镜面反射和折射光线不同，路径追踪从相机像素出发，在每次光线命中物体表面后按材质双向反射分布函数（BRDF）随机采样一条出射方向继续弹射，形成一条完整的光传输路径，并通过**俄罗斯轮盘赌（Russian Roulette）**无偏终止递归。\n\n通过对每个像素累积大量随机路径的辐射度均值，路径追踪能够用单一统一的物理框架自然产生软阴影、颜色溢出（Color Bleeding）、景深、运动模糊、焦散、次表面散射与环境光遮蔽，无需光栅化管线中繁琐的阴影贴图、光照探针与屏幕空间反射等近似技巧。\n\n## 方差缩减与实时演进\n\n原始路径追踪面临的主要瓶颈是蒙特卡洛估计的**收敛方差（画面噪点）**与海量光线求交开销。现代离线渲染器（如 Blender Cycles、Pixar RenderMan、Arnold）与实时引擎（如 Unreal Engine、RTX Remix）依赖一系列关键优化：\n- **加速结构与硬件光追**：利用包围体层次结构（BVH）与 GPU RT Core 硬件加速光线-三角形求交。\n- **高级采样策略**：采用多重重要性采样（MIS）、下一事件估计（NEE）与 ReSTIR（时空蓄水池重采样）在极低每像素采样数（1–4 SPP）下大幅降低直接与间接光照方差。\n- **实时降噪与重建**：结合时空滤波降噪器或基于神经网络的光学重建（如 NVIDIA DLSS Ray Reconstruction），使交互式全路径追踪（Overdrive Mode）已在高端消费级 GPU 上成为现实。\n\n## 参考\n\n- [Kajiya (1986)：The Rendering Equation (SIGGRAPH 1986)](https://dl.acm.org/doi/10.1145/15886.15902)\n- [Physically Based Rendering: From Theory to Implementation (PBRT Book)](https://www.pbr-book.org/)\n- [Ray Tracing in One Weekend 开源教程系列](https://raytracing.github.io/)",
+  "official_site": "https://www.pbr-book.org/",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 74
+}

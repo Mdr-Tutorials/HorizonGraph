@@ -1,0 +1,55 @@
+{
+  "id": "gptq",
+  "name": "GPTQ",
+  "abbreviation": "GPTQ",
+  "display_primary": "GPTQ",
+  "display_secondary": "基于近似二阶信息的训练后权重量化",
+  "aliases": [
+    "GPTQ 量化",
+    "生成式预训练 Transformer 量化"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "open-source-ai-ecosystem",
+    "gpu-computing"
+  ],
+  "domains": [
+    "machine-learning",
+    "natural-language-processing",
+    "high-performance-computing"
+  ],
+  "abstraction_level": "runtime_vm",
+  "tags": [
+    "quantization",
+    "inference"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "quantization"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "transformer",
+      "context": "针对千亿参数级 Transformer 线性投影层执行逐层单次低比特权重量化，将模型压缩至 4-bit 或 3-bit 仍保持接近全精度效果。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "matrix-multiplication",
+      "context": "采用 Cholesky 数值稳定分解与懒批量更新将二阶误差补偿转化为稠密矩阵乘运算，使 175B 模型可在单张高端 GPU 数小时内完成量化。"
+    }
+  ],
+  "summary": "基于近似二阶海森误差补偿的大语言模型单次训练后低比特权重量化算法。",
+  "description": "## 机制\n\nGPTQ（Accurate Post-Training Quantization for Generative Pre-trained Transformers）由 IST Austria 等机构研究者于 2022 年底提出（发表于 ICLR 2023），是首个证明千亿级大语言模型能够在无需重新训练的前提下高效压缩至 4-bit 甚至 3-bit 权重的训练后量化（PTQ）里程碑方法。\n\nGPTQ 继承了经典最优脑量化（Optimal Brain Quantization, OBQ）的二阶误差最小化框架：对每一层权重矩阵 $W$，目标是在少量校准输入 $X$ 下最小化量化后的输出重构误差 $\\|WX - \\widehat{W}X\\|_2^2$。当某一列权重被舍入到低比特网格后，利用近似逆海森矩阵 $H^{-1} = (2XX^T + \\lambda I)^{-1}$ 将引入的量化误差最优分摊补偿到尚未量化的剩余权重上。为突破 OBQ 的高阶计算复杂度，GPTQ 引入三项关键工程加速：\n\n1. **统一固定列序量化**：所有行按同一顺序依次量化，避免每行独立寻找最优顺序带来的冗余逆矩阵更新。\n2. **懒批量更新（Lazy Batch-Updates）**：按 128 列分块累加误差后再一次性更新剩余矩阵，把显存带宽受限的逐列向量操作升级为高算力利用率的 BLAS-3 矩阵乘。\n3. **Cholesky 重构**：预先一次性计算逆海森矩阵的 Cholesky 因子，规避大规模递推更新中的数值不稳定发散。\n\n## 生态与工程权衡\n\nGPTQ 催生了 AutoGPTQ、ExLlamaV2 与 Marlin 核函数等高速推理生态，被 Hugging Face Transformers、vLLM 与 TensorRT-LLM 原生支持。其主要权衡在于：量化过程较依赖校准数据分布，若校准集覆盖不足可能在某些领域发生轻微过拟合；同时静态量化耗时略高于 AWQ，但在开启 `act_order`（按对角海森幅值重排量化顺序）与分组缩放（如 `group_size=128`）后能实现极高的 INT4/INT3 压缩精度。\n\n## 参考\n\n- [GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers](https://arxiv.org/abs/2210.17323)\n- [IST-DASLab GPTQ 官方实现](https://github.com/IST-DASLab/gptq)",
+  "status": "active",
+  "origin": "ai_draft",
+  "first_released": "2022-10-31",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 64,
+  "official_site": "https://arxiv.org/abs/2210.17323"
+}

@@ -1,0 +1,57 @@
+{
+  "id": "unreal-blueprints",
+  "name": "Unreal Blueprints",
+  "display_primary": "Unreal 蓝图可视化脚本",
+  "display_secondary": "Unreal Blueprints",
+  "aliases": [
+    "虚幻蓝图",
+    "Unreal 蓝图可视化脚本",
+    "Blueprints 可视化脚本",
+    "Unreal Blueprints"
+  ],
+  "type": "language",
+  "ecosystems": [
+    "unreal-engine-ecosystem",
+    "graphics_gaming",
+    "game-runtime-ecosystem"
+  ],
+  "domains": [
+    "game-development",
+    "programming-languages",
+    "human-computer-interaction"
+  ],
+  "abstraction_level": "runtime_vm",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "general-purpose-language"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "unreal-engine"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "epic-games"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cpp",
+      "context": "基于 Unreal 反射宏（UCLASS、UFUNCTION、UPROPERTY）继承原生 C++ 基类并无缝互调函数与事件。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "game-loop",
+      "context": "通过 Event BeginPlay、Event Tick 与潜伏动作节点接入引擎 Actor 生命周期和帧更新调度。"
+    }
+  ],
+  "summary": "Unreal Engine 内置节点式可视化脚本语言，与 C++ 反射系统深度互通。",
+  "description": "## 机制与执行模型\n\nUnreal Blueprints（虚幻蓝图可视化脚本系统）是 Epic Games 在 Unreal Engine 4 及后续版本中内置的完整面向对象可视化编程语言，由 Unreal Engine 3 的 Kismet 系统演进而来。开发者通过拖拽事件节点、控制流执行引脚（Execution Pins）与强类型数据引脚在图表画布上定义类继承层级、组件组合、函数、宏、接口与事件分发器。\n\n在底层实现上，蓝图并非解释执行纯图形对象，而是经过 **Blueprint Compiler** 编译为引擎内部的 **UClass** 与 **Kismet 字节码**，在运行时由 Unreal 虚拟机（Blueprint VM）解释执行。得益于 Unreal Header Tool（UHT）构建的统一 C++ 反射系统，任何标注 `Blueprintable`、`BlueprintCallable` 或 `BlueprintImplementableEvent` 的 C++ 类与成员都可直接暴露为蓝图节点，蓝图类也能直接作为 C++ 基类的子类参与多态。\n\n## 工业工作流与性能权衡\n\n现代大型 Unreal 项目普遍采用 **C++ 与 Blueprint 混合架构**：底层高频运算、核心网络同步、重型数据结构与底层框架在 C++ 中实现以获得原生编译性能与精细内存控制；关卡编排、角色交互原型、UI 表现逻辑、动画状态机与资产引用配置则交由策划、技术美术与设计师在蓝图中快速迭代。需要注意蓝图资产为二进制 `.uasset` 格式，在大型多人协作中合并冲突成本高于纯文本代码，且高频循环逻辑在虚拟机解释执行时存在明显函数调用开销。\n\n## 参考\n\n- [Unreal Engine 官方文档：Blueprints Visual Scripting](https://dev.epicgames.com/documentation/en-us/unreal-engine/blueprints-visual-scripting-in-unreal-engine)\n- [Unreal Engine 官方文档：Blueprint vs. C++ 协作指南](https://dev.epicgames.com/documentation/en-us/unreal-engine/coding-in-unreal-engine-blueprint-vs-cplusplus)",
+  "status": "active",
+  "origin": "ai_draft",
+  "first_released": "2014-03-19",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 68,
+  "official_site": "https://dev.epicgames.com/documentation/en-us/unreal-engine/blueprints-visual-scripting-in-unreal-engine"
+}

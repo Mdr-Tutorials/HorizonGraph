@@ -1,0 +1,51 @@
+{
+  "id": "chacha20-poly1305",
+  "name": "ChaCha20-Poly1305",
+  "display_primary": "ChaCha20-Poly1305",
+  "display_secondary": "ChaCha20-Poly1305 认证加密",
+  "aliases": [
+    "ChaCha20-Poly1305 认证加密",
+    "RFC 8439 AEAD",
+    "ChaCha20 流密码与 Poly1305 认证码"
+  ],
+  "type": "concept",
+  "domains": [
+    "cryptography",
+    "security"
+  ],
+  "ecosystems": [
+    "cryptography-pki-ecosystem"
+  ],
+  "abstraction_level": "theoretical",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cryptography-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "aead"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "symmetric-encryption"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "ietf",
+      "context": "IETF 通过 RFC 8439 标准化 ChaCha20-Poly1305，并将其纳入 TLS 1.3 与 QUIC 核心密码套件。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "wireguard"
+    }
+  ],
+  "summary": "结合 ChaCha20 流密码与 Poly1305 认证码的高性能认证加密方案。",
+  "description": "## 机制与构造\n\nChaCha20-Poly1305 是一种带关联数据的认证加密（AEAD）算法，由密码学家 Daniel J. Bernstein 分别设计核心组件，并经 IETF 在 RFC 8439 中标准化为通用互联网密码套件。它采用**先加密后认证（Encrypt-then-MAC）**模式：\n\n1. **ChaCha20 流密码**：基于 256 位密钥、96 位 Nonce 与 32 位块计数器维护 512 位内部状态矩阵，通过 20 轮仅包含模加、异或与循环移位（ARX）的四分之一轮变换生成密钥流并与明文异或。\n2. **Poly1305 一次性认证码**：使用块计数器为 0 生成的前 32 字节密钥流派生一次性密钥 $(r, s)$，在素数域 $\\mathbb{F}_{2^{130}-5}$ 上对附加认证数据（AAD）、密文及长度字段执行多项式求值，输出 128 位认证标签。\n\n## 工程优势与使用边界\n\n由于全程仅依赖 ARX 整数指令，完全不涉及查找表（S-Box），ChaCha20-Poly1305 在缺乏 AES-NI 硬件加速的移动设备、嵌入式 ARM 芯片与纯软件环境中，既能实现极高的 SIMD 吞吐性能，又天然免疫基于缓存时序的侧信道攻击。\n\n与 AES-GCM 类似，**同一密钥下严禁重用 Nonce**：Nonce 重复不仅泄露两份明文的异或差值，还会直接暴露 Poly1305 的一次性认证密钥，彻底破坏完整性保护。需要随机生成大量 Nonce 时，工程上通常选用扩展 192 位 Nonce 的变体 **XChaCha20-Poly1305**。\n\n## 参考\n\n- [RFC 8439：ChaCha20 and Poly1305 for IETF Protocols](https://www.rfc-editor.org/rfc/rfc8439)\n- [ChaCha 流密码原始设计论文](https://cr.yp.to/chacha.html)\n- [TLS 1.3（RFC 8446）标准密码套件定义](https://www.rfc-editor.org/rfc/rfc8446)",
+  "official_site": "https://www.rfc-editor.org/rfc/rfc8439",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 66
+}

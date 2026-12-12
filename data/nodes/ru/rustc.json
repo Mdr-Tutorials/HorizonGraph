@@ -1,0 +1,67 @@
+{
+  "id": "rustc",
+  "name": "rustc",
+  "display_primary": "rustc",
+  "display_secondary": "Rust 官方编译器",
+  "aliases": [
+    "Rust 编译器",
+    "rustc 编译器",
+    "rustc"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "rust-ecosystem",
+    "llvm-ecosystem"
+  ],
+  "domains": [
+    "compilers",
+    "programming-languages",
+    "systems-programming"
+  ],
+  "abstraction_level": "application_tool",
+  "tags": [
+    "compiler",
+    "open-source"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-and-build-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "rust"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "compiler"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "llvm"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "rust-foundation",
+      "context": "作为 Rust Project 核心交付工具链，其基础设施运维、商标管理与安全计划由 Rust 基金会提供保障。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "borrow-checker",
+      "context": "在 MIR 控制流图层运行非词法生命周期（NLL）借用检查，于编译期静态验证内存与线程安全。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ast",
+      "context": "通过词法语法分析构造 AST，并逐级降级为 HIR 与 MIR 驱动类型推导、单态化与代码生成。"
+    }
+  ],
+  "summary": "基于 HIR/MIR 与 LLVM 后端的 Rust 官方自举编译器。",
+  "description": "## 机制与多级中间表示管线\n\n`rustc` 是 Rust 语言的官方自举编译器（早期原型以 OCaml 编写，自 2011 年起改以 Rust 自身实现自举）。为了同时承载复杂的类型系统、所有权安全证明、高质量错误诊断与跨平台优化，`rustc` 采用**按需查询系统（Query System）**驱动的多级编译管线：\n\n1. **词法解析与 AST**：将源码与声明/过程宏展开为抽象语法树（AST）。\n2. **HIR（高层中间表示）**：去糖化后的编译器友好树结构，执行名称解析、Trait 求解与完整类型推导。\n3. **MIR（中层中间表示）**：简化的控制流图（CFG）表示，是**非词法生命周期（NLL）借用检查器**、编译期常量求值（CTFE / Miri）、Drop 析构插入以及 Rust 专属优化的核心舞台。\n4. **单态化与代码生成后端**：将泛型实例单态化后默认交由 **LLVM** 优化并生成 x86-64、Arm64、RISC-V、WebAssembly 等数十种目标架构机器码；同时支持可插拔的 Cranelift（用于快速开发调试构建）与 GCC 后端。\n\n## 工程定位与边界\n\n`rustc` 以结构化、带修复建议的高可读性诊断信息在编译器领域著称，但在日常工程中通常由构建与包管理器 Cargo 统一调用调度，而非由开发者直接手工拼接编译参数。此外，`rustc` 采用多阶段（Stage 0/1/2）引导构建流程以保障自举一致性。\n\n## 参考\n\n- [The rustc book 官方文档](https://doc.rust-lang.org/rustc/)\n- [Guide to Rustc Development（rustc 编译器内部架构手册）](https://rustc-dev-guide.rust-lang.org)\n- [Rust 官方代码仓库](https://github.com/rust-lang/rust)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 5,
+  "popular": 68,
+  "official_site": "https://doc.rust-lang.org/rustc/"
+}

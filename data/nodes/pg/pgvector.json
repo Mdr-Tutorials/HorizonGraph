@@ -1,0 +1,88 @@
+{
+  "id": "pgvector",
+  "name": "pgvector",
+  "display_primary": "pgvector",
+  "display_secondary": "PostgreSQL 开源向量检索扩展",
+  "aliases": [
+    "pgvector 扩展",
+    "PostgreSQL 向量扩展"
+  ],
+  "type": "library",
+  "domains": [
+    "databases",
+    "machine-learning",
+    "data-engineering"
+  ],
+  "ecosystems": [
+    "database-ecosystem",
+    "open-source-ai-ecosystem",
+    "llm-agent-ecosystem"
+  ],
+  "abstraction_level": "framework_library",
+  "tags": [
+    "open-source",
+    "embedding"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-data-library"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "postgresql",
+      "context": "以 PostgreSQL 原生 C 共享库扩展形式加载，直接复用宿主的 ACID 事务、MVCC、WAL 复制与查询规划器。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "c",
+      "context": "向量数据类型、距离算子与索引访问方法采用 C 实现并针对 SIMD 向量化编译优化。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "vector-database"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "hnsw"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "embeddings",
+      "context": "提供单精度（vector）、半精度（halfvec）、二进制（bit）与稀疏向量（sparsevec）类型存储高维嵌入并计算 L2、余弦、内积与汉明距离。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "rag",
+      "context": "支撑 RAG 检索管线在单一关系库内将语义相似度召回与多租户权限、时间范围、全文检索等 SQL 条件事务性联查。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "quantization",
+      "context": "支持半精度标量量化与二进制量化压缩高维索引，大幅降低内存占用并提升大数据集检索吞吐。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "pinecone",
+      "context": "在 AI 向量检索基础设施选型中，对比复用既有 PostgreSQL 事务底座的 pgvector 扩展与全托管专用云向量库 Pinecone。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "qdrant",
+      "context": "对比关系型数据库内嵌向量扩展 pgvector 与独立 Rust 编写的高性能专用向量数据库 Qdrant。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "weaviate",
+      "context": "对比依托 SQL 生态融合结构化与向量检索的 pgvector 与独立云原生混合检索向量库 Weaviate。"
+    }
+  ],
+  "summary": "为 PostgreSQL 原生引入向量类型与 HNSW/IVFFlat 近似近邻索引的开源扩展。",
+  "description": "## 机制\n\npgvector 由 Andrew Kane 创建并开源，是目前将向量检索能力融入关系型数据库生态最普及的 PostgreSQL 扩展。它允许开发者在不引入独立向量数据库、避免双写数据一致性难题的前提下，直接在既有 PostgreSQL 实例中完成 AI 嵌入存储与近似最近邻（ANN）检索：\n\n1. **多形态向量类型与距离度量**：原生提供 `vector`（float32）、`halfvec`（float16 半精度标量量化）、`bit`（二进制量化）与 `sparsevec`（稀疏向量）数据类型，支持欧氏距离（`<->`）、负内积（`<#>`）、余弦距离（`<=>`）、曼哈顿距离及汉明/Jaccard 距离。\n2. **双索引算法与迭代扫描（Iterative Index Scans）**：支持基于多层图导航的 **HNSW**（查询速度快、无需预训练步骤）与基于倒排聚类的 **IVFFlat**（构建快、内存占用低）；0.8.0 起引入迭代索引扫描机制，当 `WHERE` 过滤条件选择性极高时自动动态放宽图遍历范围，显著缓解“后过滤导致召回不足”经典痛点。\n3. **完整继承 PostgreSQL 底座**：向量数据天然享有 ACID 事务、MVCC 隔离、行级安全（RLS）、时间点恢复（PITR）、物理/逻辑复制以及与关系表 `JOIN` 和 `tsvector` 全文检索的无缝融合，并已被 AWS RDS/Aurora、Google Cloud SQL、Supabase、Neon 等全部主流云托管 Postgres 原生预装。\n\n## 边界与应用\n\n在数百万至数千万级向量规模及强业务关系关联场景下，pgvector 具备极佳的架构简洁性与运维成本优势；但当向量规模跃升至十亿级超大规模、需要跨多节点自动向量分片或专用磁盘图索引（DiskANN）极致 QPS 时，通常需配合 pgvectorscale 或独立分布式向量数据库。\n\n## 参考\n\n- [pgvector Official GitHub Repository](https://github.com/pgvector/pgvector)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 5,
+  "popular": 74,
+  "official_site": "https://github.com/pgvector/pgvector"
+}

@@ -1,0 +1,77 @@
+{
+  "id": "bazel",
+  "name": "Bazel",
+  "display_primary": "Bazel",
+  "display_secondary": "多语言可复现构建与测试系统",
+  "aliases": [
+    "Bazel 构建系统",
+    "Google Bazel"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "devops_tooling",
+    "native-cpp-ecosystem",
+    "jvm-ecosystem",
+    "go-ecosystem"
+  ],
+  "domains": [
+    "devops",
+    "software-supply-chain",
+    "language-tooling",
+    "compilers"
+  ],
+  "abstraction_level": "application_tool",
+  "tags": [
+    "open-source",
+    "compiler"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-and-build-tool"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "google"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "build-cache"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "component-dependency-graph",
+      "context": "依据 BUILD 文件显式声明的目标依赖有向无环图（DAG）精准裁剪受变更影响的子图并并行调度构建与测试。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "python",
+      "context": "采用受 Python 语法启发的确定性扩展语言 Starlark 编写规则，并支持构建与测试 Python 项目。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "cmake"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "gradle"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "maven"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "meson"
+    }
+  ],
+  "summary": "Google 开源的多语言构建与测试工具，强调沙箱化与增量缓存。",
+  "description": "Bazel 是 Google 内部构建系统 Blaze 的开源实现，专为超大规模多语言单仓库（Monorepo）与高可靠性工程流水线设计。它通过严格的依赖显式声明与沙箱执行模型，追求构建与测试结果的**密封性（Hermeticity）**和跨机器可复现性，支持 C++、Java、Go、Python、Rust、TypeScript 等多种语言统一编排。\n\n## 机制\n\nBazel 将构建切分为加载（Loading）、分析（Analysis）与执行（Execution）三阶段，并常驻客户端-服务端架构以缓存内存中的 Skyframe 增量求值图。开发者使用名为 Starlark 的非图灵完备、无副作用方言定义 `BUILD` 目标与 `.bzl` 规则；每个构建动作（Action）均在隔离沙箱中仅暴露显式声明的输入文件，其输入文件内容与命令行摘要共同构成内容寻址键（Content-Addressed Digest）。\n\n依托这一模型，Bazel 可直接接入远程缓存（Remote Caching）与远程执行（Remote Execution API），让 CI 与全球开发者共享已编译产物并弹性分发测试任务。从 Bzlmod（`MODULE.bazel`）取代传统 `WORKSPACE` 后，外部依赖版本解析与锁文件机制得到显著增强。其主要代价在于初期迁移与维护细粒度 `BUILD` 文件的工程成本较高，且部分生态的第三方库需要额外封装规则或工具链才能实现完全密封构建。\n\n## 参考\n\n- [Bazel 官方文档](https://bazel.build/docs)\n- [Bazel 架构与构建阶段说明](https://bazel.build/extend/concepts)\n- [Bazel 远程缓存与远程执行指南](https://bazel.build/remote/caching)",
+  "status": "active",
+  "origin": "ai_draft",
+  "first_released": "2015-03-24",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 68,
+  "official_site": "https://bazel.build"
+}

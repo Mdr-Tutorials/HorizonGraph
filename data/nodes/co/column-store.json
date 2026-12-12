@@ -4,11 +4,16 @@
   "display_primary": "列式存储",
   "display_secondary": "Column Store",
   "aliases": [
-    "列式存储"
+    "列式存储",
+    "列式存储架构",
+    "Columnar Storage",
+    "列存布局",
+    "按列存储"
   ],
   "type": "concept",
   "domains": [
-    "databases"
+    "databases",
+    "data-engineering"
   ],
   "relations": [
     {
@@ -18,13 +23,49 @@
     {
       "relation_type": "alternative_to",
       "target_id": "row-store"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "row-store",
+      "context": "针对宽表分析场景下按行读取无关列造成的磁盘带宽与缓存浪费，演进出按列连续布局的存储组织。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "simd-vectorization",
+      "context": "同类型标量值在内存与数据页内紧密相邻，便于直接利用 CPU SIMD 寄存器并行执行过滤与聚合。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "olap"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "vectorized-execution"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "parquet"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "arrow"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "data-warehouse"
     }
   ],
-  "summary": "按列组织数据，分析查询只读需要的列。",
+  "summary": "将同列值连续布局并结合压缩编码与裁剪元数据以加速分析扫描的存储架构。",
   "status": "active",
   "origin": "ai_draft",
-  "last_reviewed": "2026-09-05",
-  "importance": 3,
+  "last_reviewed": "2026-12-12",
+  "importance": 5,
   "abstraction_level": "framework_library",
-  "popular": 48
+  "popular": 74,
+  "ecosystems": [
+    "database-ecosystem",
+    "big-data-ecosystem"
+  ],
+  "description": "## 机制\n\n列式存储架构（Columnar Storage / Decomposition Storage Model，DSM）将关系表的物理布局从传统的按元组连续存储（NSM，行存）转置为按属性列连续存储。现代工程实现普遍采用**PAX（Partition Attributes Across）混合行组布局**——先水平切分为 Row Group / Stripe，再在组内按列连续存放，以兼顾对象存储大块顺序读取与列级裁剪。\n\n## 核心优化技术\n\n1. **列裁剪（Projection Pushdown）**：查询只需读取 `SELECT` 与 `WHERE` 涉及的少数列，I/O 吞吐量常可降低一个数量级。\n2. **轻量级专用编码**：同列数据具有高度类型同质性与值域局部性，可高效应用字典编码（Dictionary Encoding）、游程编码（RLE）、增量编码（Delta Encoding）与位打包（Bit-Packing），常无需解压即可直接在编码数据上执行等值/范围过滤。\n3. **块级跳过与延迟物化（Late Materialization）**：配合每个数据块的 Min/Max Zone Map 与 Bloom Filter 跳过无关块；在多层过滤完成后再按行号拼接结果列，减少无效内存拷贝与 CPU 缓存污染。\n\n## 边界与应用\n\n列式存储是 Apache Parquet、Apache Arrow、ClickHouse、BigQuery 与 DuckDB 等现代分析基建的基石；但其代价是单行随机插入、就地更新与全列重建开销高昂，因此不适用于高频点写的纯 OLTP 场景。\n\n## 参考\n\n- [Abadi, Boncz, Harizopoulos: The Design and Implementation of Modern Column-Oriented Database Systems](https://db.cs.cmu.edu/papers/2013/abadi-fntdb2013.pdf)\n- [Apache Parquet File Format Documentation](https://parquet.apache.org/docs/file-format/)\n- [Wikipedia: Column-oriented DBMS](https://en.wikipedia.org/wiki/Column-oriented_DBMS)",
+  "official_site": "https://en.wikipedia.org/wiki/Column-oriented_DBMS"
 }

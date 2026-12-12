@@ -1,0 +1,60 @@
+{
+  "id": "rcu",
+  "name": "Read-Copy-Update",
+  "abbreviation": "RCU",
+  "display_primary": "读-拷贝-更新",
+  "display_secondary": "Read-Copy-Update (RCU)",
+  "aliases": [
+    "读-拷贝-更新",
+    "RCU 同步机制",
+    "Read-Copy-Update"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "linux-gnu-ecosystem",
+    "operating_systems"
+  ],
+  "domains": [
+    "operating-systems",
+    "systems-programming",
+    "low-latency-systems"
+  ],
+  "abstraction_level": "kernel_os",
+  "tags": [
+    "concurrency",
+    "memory-model"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "os-mechanism"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "copy-on-write",
+      "context": "更新者不原地覆盖共享节点，而是分配副本修改后通过单次原子指针切换发布新版本。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "memory-ordering",
+      "context": "借助发布-订阅（publish-subscribe）语义与内存序保证并发读者解引用指针时观测到完整的新数据。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "memory-barrier",
+      "context": "在指针发布与宽限期状态收敛阶段利用内存屏障或地址依赖约束防止 CPU 和编译器重排。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "spinlock"
+    }
+  ],
+  "summary": "读端无锁低开销、写端复制发布并延迟至宽限期后回收旧数据的同步机制。",
+  "description": "## 概述\n\nRead-Copy-Update（RCU，读-拷贝-更新）是一种面向“读远多于写”并发数据结构的高可扩展性同步机制，由 Paul E. McKenney 等人系统化并于 2002 年引入 Linux 2.5 内核。与传统读写锁（rwlock）需要所有读者原子修改共享计数器从而引发严重多核缓存行颠簸不同，RCU 允许多个读者与写者并发执行，在非抢占内核下其读临界区几乎退化为零指令的编译器屏障，实现了近乎线性的多核读扩展性。\n\n## 核心机制\n\n- **发布-订阅（Publish-Subscribe）**：写者修改数据时先复制目标对象副本、在副本上完成修改，再通过 `rcu_assign_pointer` 以释放语义原子替换全局指针；读者通过 `rcu_dereference` 读取指针并依赖数据地址依赖或消费语义确保看到完全初始化的新版本，旧读者继续安全访问原版本。\n- **宽限期（Grace Period）与延迟回收**：新指针发布后，写者不能立即释放旧版本内存，因为仍有先前的读者处于读临界区内。RCU 将更新拆分为“移除（Removal）”与“回收（Reclamation）”两阶段：等待所有在移除发生前已进入读临界区的 CPU 均经历一次静止状态（Quiescent State，例如上下文切换或返回用户态）——即经历一个完整宽限期后，再通过 `synchronize_rcu` 或异步回调 `call_rcu` 安全释放旧对象。\n- **演进变体**：除经典内核不可抢占 RCU 外，Linux 还演化出支持内核抢占的 Preemptible RCU、允许读者阻塞睡眠的 SRCU（Sleepable RCU）以及面向用户态高性能网络与存储系统的 Userspace RCU（liburcu）。\n\n## 边界与应用\n\nRCU 并非通用锁替代品：其写路径成本较高（需额外内存分配、数据拷贝与写者间互斥），且在宽限期结束前内存占用会临时上升；此外 RCU 仅保证读者看到一致的快照版本，而不像互斥锁那样提供强线性化的全局读写互斥。在 Linux 内核的路由表查询、目录项缓存（dcache）、进程表与虚拟文件系统路径解析，以及用户态 DPDK/高性能数据库索引回收中应用极为广泛。\n\n## 参考\n\n- [Linux Kernel Documentation: What is RCU?](https://docs.kernel.org/RCU/whatisRCU.html)\n- [Paul E. McKenney: Is Parallel Programming Hard, And, If So, What Can You Do About It?](https://mirrors.edge.kernel.org/pub/linux/kernel/people/paulmck/perfbook/perfbook.html)\n- [Userspace RCU (liburcu)](https://liburcu.org/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 64,
+  "official_site": "https://docs.kernel.org/RCU/whatisRCU.html"
+}

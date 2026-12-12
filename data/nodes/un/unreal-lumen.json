@@ -1,0 +1,67 @@
+{
+  "id": "unreal-lumen",
+  "name": "Lumen",
+  "display_primary": "Lumen 动态全局光照与反射",
+  "display_secondary": "Lumen",
+  "aliases": [
+    "Lumen 全局光照",
+    "Lumen 动态全局光照与反射",
+    "Unreal Lumen",
+    "Lumen"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "unreal-engine-ecosystem",
+    "graphics_gaming",
+    "game-runtime-ecosystem"
+  ],
+  "domains": [
+    "real-time-rendering",
+    "graphics",
+    "game-development"
+  ],
+  "abstraction_level": "framework_library",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "real-time-rendering-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "unreal-engine"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "epic-games"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "lighting-model",
+      "context": "以实时混合光线追踪与表面辐射度缓存替代传统离线光照贴图烘焙，支持昼夜变化与可破坏场景的动态间接照明。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ray-tracing",
+      "context": "综合运用屏幕空间追踪、基于有向距离场（SDF）的软件光线追踪与可选硬件光线追踪求解动态全局光照与反射。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "pbr",
+      "context": "在 Surface Cache 中缓存基于物理材质的漫反射与光照响应，支撑多弹射间接照明与全粗糙度范围镜面反射。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "compute-shader",
+      "context": "通过 GPU 计算着色器完成屏幕探针辐射度积分、世界空间辐射度缓存与时空滤波降噪。"
+    }
+  ],
+  "summary": "Unreal Engine 5 的全动态全局光照与反射系统，无需离线烘焙光照贴图。",
+  "description": "## 机制与混合追踪管线\n\nLumen 是 Unreal Engine 5 默认搭载的全动态全局光照（Dynamic Global Illumination）与反射解决方案。传统实时 3D 项目依赖耗时的离线光照贴图（Lightmap）烘焙和手动摆放光照 UV，难以响应昼夜循环、动态手电筒或可破坏地形变化；Lumen 在实时帧预算内直接计算漫反射多弹射间接光、自发光材质照明以及全粗糙度范围镜面反射。\n\n为在无专用光追硬件的显卡与新一代主机上同样可达 60fps，Lumen 采用了**分层多级混合光线追踪架构**：\n\n1. **屏幕空间追踪（Screen Traces）**：首先针对当前可见深度缓冲追踪近距离细节，成本最低且无几何代理误差。\n2. **软件光线追踪（Signed Distance Fields）**：当射线离开屏幕或遇背面遮挡时，先在逐物体网格距离场（Mesh SDF）追踪，再回退到场景全局距离场（Global SDF），天然适合大尺度开放世界。\n3. **硬件光线追踪（Hardware Ray Tracing）**：在支持 DXR/Vulkan Ray Tracing 的 GPU 上，可直接对高精几何或代理网格执行硬件光追，提升高光镜面反射与复杂几何遮挡精度。\n4. **Surface Cache 与屏幕探针辐射度缓存**：为避免每次光线命中都重新评估昂贵的像素着色器，Lumen 从多方向将静态网格材质参数与光照烘焙入实时更新的 Surface Cache 卡片图集，并借助世界空间与屏幕空间辐射度缓存（Radiance Cache）配合时空降噪器收敛多次弹射照明。\n\n## 工程边界\n\nLumen 面向中高端桌面与当代主机平台（PS5 / Xbox Series X|S 等），依赖时空累积与缓存异步更新，在极快速光源突变时可能出现轻微光照延迟收敛，低端移动端或极低功耗设备通常仍选用烘焙光照或轻量级替代方案。\n\n## 参考\n\n- [Unreal Engine 官方文档：Lumen Global Illumination and Reflections](https://dev.epicgames.com/documentation/en-us/unreal-engine/lumen-global-illumination-and-reflections-in-unreal-engine)\n- [SIGGRAPH 2022: Lumen: Real-time Global Illumination in Unreal Engine 5 (Daniel Wright 等)](https://advances.realtimerendering.com/s2022/SIGGRAPH2022-Advances-Lumen-Wright%20et%20al.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "first_released": "2022-04-05",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 66,
+  "official_site": "https://dev.epicgames.com/documentation/en-us/unreal-engine/lumen-global-illumination-and-reflections-in-unreal-engine"
+}

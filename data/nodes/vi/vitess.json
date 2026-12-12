@@ -1,0 +1,77 @@
+{
+  "id": "vitess",
+  "name": "Vitess",
+  "display_primary": "Vitess",
+  "display_secondary": "云原生 MySQL 分布式分片系统",
+  "aliases": [
+    "Vitess 集群",
+    "Vitess 分片中间件"
+  ],
+  "type": "tool",
+  "domains": [
+    "databases",
+    "distributed-systems",
+    "cloud-infrastructure",
+    "devops"
+  ],
+  "ecosystems": [
+    "database-ecosystem",
+    "go-ecosystem",
+    "kubernetes-ecosystem"
+  ],
+  "abstraction_level": "framework_library",
+  "tags": [
+    "open-source"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "google"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "cncf",
+      "context": "2018 年捐赠进入云原生计算基金会（CNCF）并于 2019 年毕业，成为 CNCF 核心分布式数据库基础设施项目。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "go",
+      "context": "无状态查询路由层 VTGate、实例管理代理 VTTablet 与高可用控制面均使用 Go 语言编写。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "mysql",
+      "context": "底层数据分片直接托管标准 MySQL（及 Percona / MariaDB）实例以复用成熟 InnoDB 事务与生态能力。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "sharding"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "database-partitioning"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "oltp",
+      "context": "面向超大规模互联网核心交易提供高并发连接池复用、读写分离、透明路由与在线无感扩缩容。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "kubernetes",
+      "context": "原生深度集成 Kubernetes Operator，自动化调度海量 MySQL 分片集群、故障主从切换与滚动升级。"
+    }
+  ],
+  "summary": "源自 YouTube 的 CNCF 毕业级 MySQL 分布式分片与云原生集群编排系统。",
+  "description": "## 机制\n\nVitess 最初由 YouTube 工程团队（Google 旗下）于 2010 年为解决海量视频元数据 MySQL 扩展瓶颈而构建，2018 年捐赠给 CNCF 并在 2019 年毕业。它通过在标准 MySQL 实例之上叠加云原生分布式路由与编排控制面，使单机 MySQL 能够近乎无上限地水平扩展：\n\n1. **透明代理与连接池（VTGate + VTTablet）**：**VTGate** 对外暴露标准 MySQL 线协议，依据逻辑分片拓扑（VSchema / Keyspace）将查询解析路由至目标分片并聚合跨片结果；每个 MySQL 实例旁路部署轻量 **VTTablet** 负责超高并发连接复用、查询超时保护、热点行合并与安全限流。\n2. **VReplication 在线无停机重分片**：核心流复制引擎 **VReplication** 消费 MySQL Binlog 持续同步数据流，使得集群拆分分片（Resharding）、垂直拆表、跨云迁移、在线无锁 DDL 变更以及物化视图构建均可在零停机或亚秒级流量切换内完成。\n3. **云原生高可用编排（VTOrc）**：依托 etcd/ZooKeeper/Consul 拓扑服务与内置 VTOrc 自动侦测主库故障并基于半同步复制与 GTID 实施自动化安全选主。\n\n## 边界与应用\n\nVitess 被 Slack、GitHub、JD.com、Square 与 PlanetScale 等超大规模生产平台广泛采用；由于基于分片中间件模式，复杂跨分片分布式事务（需显式开启实验性/原子 2PC 支持）与跨分片大表多路 `JOIN` 存在性能与隔离语义约束，工程上高度依赖合理设计 Vindex 分片键。\n\n## 参考\n\n- [Vitess Official Documentation](https://vitess.io/docs/)\n- [Vitess GitHub Repository](https://github.com/vitessio/vitess)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 55,
+  "official_site": "https://vitess.io"
+}

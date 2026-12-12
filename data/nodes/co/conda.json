@@ -1,0 +1,63 @@
+{
+  "id": "conda",
+  "name": "Conda",
+  "display_primary": "Conda",
+  "display_secondary": "跨语言科学计算包与环境管理器",
+  "aliases": [
+    "Conda 包管理器",
+    "Anaconda Conda",
+    "Miniconda"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "python-ecosystem",
+    "ai_data_science",
+    "devops_tooling"
+  ],
+  "domains": [
+    "data-engineering",
+    "scientific-computing",
+    "machine-learning",
+    "devops"
+  ],
+  "abstraction_level": "application_tool",
+  "tags": [
+    "open-source"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-and-build-tool"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "python",
+      "context": "以 Python 编写核心 CLI 并广泛用于隔离管理多版本 Python 解释器及其数据科学与深度学习依赖栈。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "yaml",
+      "context": "通过 environment.yml 声明与复现包含跨语言二进制依赖与通道优先级的环境规格。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "pip"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "python-poetry"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "uv-python"
+    }
+  ],
+  "summary": "跨平台、跨语言的二进制包与虚拟环境管理器，广泛用于科学计算。",
+  "description": "Conda 是一款开源的跨平台、跨语言二进制包管理与环境隔离系统，由 Anaconda 公司发起并由社区广泛使用。与仅面向 Python 包（PyPI Wheel/sdist）的 `pip` 不同，Conda 将 Python 解释器本身以及 C/C++、Fortran、R、CUDA 运行时、GDAL、FFmpeg 等非 Python 底层共享库一并纳入统一包管理模型，因此长期成为数据科学、生物信息学与机器学习研究的核心环境工具。\n\n## 机制\n\nConda 以独立前缀目录（Prefix）构建完全隔离的虚拟环境，在安装预编译 `.conda`/`.tar.bz2` 二进制归档时自动重定位共享库路径（如 ELF RPATH/RUNPATH 或 macOS `@rpath`）与硬编码前缀，使同一机器上的不同环境可并存互不冲突的原生 ABI 栈。包元数据从配置的频道（Channel，如社区驱动的 `conda-forge`、生物信息通道 `bioconda` 或商业 `defaults` 通道）拉取，并由约束求解器计算全局一致的依赖集合。\n\n早期 Conda 凭借纯 Python SAT 求解器处理大型通道时耗时较长；现代版本已默认切换至基于 C++ `libsolv` 的 `conda-libmamba-solver`，将求解速度提升了一个量级，生态中还衍生出 `mamba`、`micromamba` 与 `pixi` 等轻量或声明式前端。在企业实践中需特别注意渠道许可边界：Conda 工具本身采用 BSD-3-Clause 开源协议，但 Anaconda 默认商业频道（`defaults`）对达到规模的商业组织设有服务条款限制，因此在商业与开源 CI 环境中普遍推荐以 `conda-forge` 作为主通道，并审慎处理同一环境中混用 `conda` 与 `pip` 可能引发的依赖元数据漂移。\n\n## 参考\n\n- [Conda 官方文档](https://docs.conda.io/projects/conda/en/stable/)\n- [conda-forge 社区打包生态](https://conda-forge.org/docs/)\n- [Conda libmamba 求解器说明](https://conda.github.io/conda-libmamba-solver/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 82,
+  "official_site": "https://docs.conda.io"
+}

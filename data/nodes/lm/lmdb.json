@@ -1,0 +1,82 @@
+{
+  "id": "lmdb",
+  "name": "LMDB",
+  "abbreviation": "LMDB",
+  "display_primary": "LMDB",
+  "display_secondary": "闪电内存映射数据库",
+  "aliases": [
+    "闪电内存映射数据库",
+    "Lightning Memory-Mapped Database",
+    "OpenLDAP LMDB"
+  ],
+  "type": "library",
+  "domains": [
+    "databases",
+    "systems-programming"
+  ],
+  "ecosystems": [
+    "database-ecosystem",
+    "native-cpp-ecosystem"
+  ],
+  "abstraction_level": "framework_library",
+  "tags": [
+    "zero-copy",
+    "open-source"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "systems-and-networking-library"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "c",
+      "context": "以极简零依赖 C 代码库实现，编译产物体积仅数十 KB，并提供广泛的多语言绑定。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "acid"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "mvcc"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "b-plus-tree"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "mmap",
+      "context": "通过将数据库文件整体映射到进程虚拟地址空间，直接返回只读内存指针以消除用户态缓存拷贝。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "copy-on-write",
+      "context": "所有写修改均分配新页并原子交替写入双元页（Meta Page），使数据库始终处于一致状态且免去独立 WAL 恢复。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "zero-copy",
+      "context": "读事务直接读取操作系统页缓存映射地址，无反序列化与内存分配开销。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "rocksdb",
+      "context": "同为嵌入式键值存储引擎，LMDB 在极速零拷贝点读与低运维复杂度上占优，RocksDB 在高并发随机写入与压缩比上更强。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "sqlite",
+      "context": "在进程内嵌入式持久化场景中，权衡极简有序键值零拷贝存储与完整关系型 SQL 引擎。"
+    }
+  ],
+  "summary": "基于内存映射与写时复制 B+ 树的超轻量级零拷贝嵌入式键值存储库。",
+  "description": "## 机制\n\nLMDB（Lightning Memory-Mapped Database）由 Howard Chu（Symas）为 OpenLDAP 项目主导研发，是一款体积极小却以极致读吞吐和强崩溃安全性著称的嵌入式有序键值数据库库。\n\n1. **内存映射零拷贝（mmap）**：LMDB 不在用户空间维护私有 Buffer Pool，而是直接把数据文件通过 `mmap` 映射进进程地址空间并交由操作系统页缓存管理。读事务只需返回指向映射页的指针，彻底消除用户态与内核态之间的数据拷贝。\n2. **写时复制（Copy-on-Write）B+ 树**：写事务从不覆盖正在被活跃读事务引用的旧数据页，而是将变更路径上的节点复制并写入空闲页，提交时通过单次原子写交替更新两个根元页（Meta Page）。因此即使发生突然断电或进程崩溃，磁盘上的树结构依然严格一致，重启无需回放 WAL。\n3. **单写多读 MVCC**：支持多进程、多线程高并发无锁快照读（读不阻塞写、写不阻塞读），但全局同一时刻仅允许一个活跃写事务（SWMR，Single-Writer Multiple-Reader）串行提交。\n\n## 边界与应用\n\nLMDB 被广泛用于 OpenLDAP、Monero/Erigon/Reth 等区块链节点、Meilisearch 与深度学习数据集加载器等读密集型系统。其主要约束在于：单写事务串行化限制了极高并发随机写吞吐；长时间不关闭的只读事务会阻止旧页复用导致文件膨胀；且在 64 位地址空间外难以映射超大库。\n\n## 参考\n\n- [Symas: LMDB Official Page](https://www.symas.com/lmdb)\n- [OpenLDAP LMDB Technical Documentation](http://www.lmdb.tech/doc/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 46,
+  "official_site": "https://www.symas.com/lmdb"
+}

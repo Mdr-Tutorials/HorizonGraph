@@ -1,0 +1,76 @@
+{
+  "id": "trino",
+  "name": "Trino",
+  "display_primary": "Trino",
+  "display_secondary": "分布式联邦 SQL 查询引擎",
+  "aliases": [
+    "PrestoSQL",
+    "Trino 查询引擎"
+  ],
+  "type": "tool",
+  "domains": [
+    "databases",
+    "data-engineering",
+    "distributed-systems"
+  ],
+  "ecosystems": [
+    "big-data-ecosystem",
+    "database-ecosystem",
+    "jvm-ecosystem"
+  ],
+  "abstraction_level": "framework_library",
+  "tags": [
+    "open-source"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-and-content-tool"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "java",
+      "context": "Coordinator 与 Worker 核心分布式执行引擎基于 Java 与现代 JVM 特性构建。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "olap"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "lakehouse"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "storage-compute-disaggregation"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sql",
+      "context": "提供高标准兼容的 ANSI SQL 引擎，支持在单一语句中跨异构数据源执行联邦关联分析。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "apache-iceberg",
+      "context": "通过一等 Iceberg Connector 读写开放湖仓表，并利用快照隔离、分区裁剪与列统计加速扫描。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "parquet",
+      "context": "内置向量化列式读取器并结合动态过滤与延迟物化直接扫描对象存储上的 Parquet 文件。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "delta-lake",
+      "context": "支持通过原生 Delta Lake Connector 直接读写并分析对象存储上的 Delta 事务表。"
+    }
+  ],
+  "summary": "高性能分布式内存 SQL 查询引擎，面向湖仓与多源异构数据提供联邦分析。",
+  "description": "## 机制\n\nTrino（原名 PrestoSQL）由原 Facebook Presto 项目的三位核心创始人 Martin Traverso、Dain Sundstrom 与 David Phillips 于 2019 年独立创建社区分支并在 2020 年底更名为 Trino。它是一款彻底解耦存储与计算的开源分布式 MPP SQL 查询引擎：\n\n1. **纯计算联邦架构**：Trino 本身不拥有持久化存储，而是通过插件化 **Connector SPI** 将 Apache Iceberg、Delta Lake、Apache Hudi、Hive、PostgreSQL、MySQL、Elasticsearch、Kafka 等数十种异构系统统一映射为 `Catalog.Schema.Table` 命名空间，支持在单条 SQL 中跨源关联。\n2. **内存流水线执行与动态过滤**：查询由 Coordinator 经基于成本的优化器（CBO）拆分为有向无环的 Stage 与 Split，交由多台无状态 Worker 通过纯内存流水线（Pipelined Execution）与列式页块（Page）高速流转，并支持 **Dynamic Filtering** 将构建侧哈希键范围实时下推至扫描侧以跳过大量数据文件。\n3. **容错执行（Project Tardigrade）**：除传统面向低延迟交互式查询的全内存流水线模式外，Trino 引入了基于中间结果物化的容错执行机制，使其同时能够稳定承接长耗时大规模 ETL 批处理作业。\n\n## 边界与应用\n\nTrino 擅长 PB 级开放数据湖仓的即席交互式查询、跨库联邦探索与统一数据访问层建设；但其设计初衷不是低延迟事务库（OLTP），也不提供高频流式状态计算（通常由 Apache Flink 承担）。\n\n## 参考\n\n- [Trino Official Documentation](https://trino.io/docs/current/)\n- [Trino GitHub Repository](https://github.com/trinodb/trino)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 62,
+  "official_site": "https://trino.io"
+}

@@ -1,0 +1,71 @@
+{
+  "id": "dagster",
+  "name": "Dagster",
+  "display_primary": "Dagster",
+  "display_secondary": "以数据资产为中心的编排框架",
+  "aliases": [
+    "Dagster 编排平台"
+  ],
+  "type": "framework",
+  "domains": [
+    "data-engineering",
+    "devops"
+  ],
+  "ecosystems": [
+    "python-ecosystem",
+    "big-data-ecosystem",
+    "devops_tooling"
+  ],
+  "abstraction_level": "framework_library",
+  "tags": [
+    "open-source"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-and-cloud-framework"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "python",
+      "context": "数据资产定义、类型校验、资源依赖注入与执行引擎核心均以 Python 编写。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "data-lineage"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "elt",
+      "context": "面向现代数据栈统一编排原始数据加载、dbt 转换模型、数据质量检查与下游报表物化。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "etl",
+      "context": "通过分区资产、传感器与调度策略管理经典批处理数据抽取转换管线。"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "apache-airflow",
+      "context": "针对任务中心型调度器缺乏一等数据资产血缘、本地单元测试困难与隐式任务耦合等痛点，提出软件定义资产（SDA）编排范式。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "prefect",
+      "context": "同为新一代 Python 数据工作流编排平台，Dagster 侧重声明式资产图与数据血缘治理，Prefect 侧重灵活函数级动态编排。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "dbt",
+      "context": "通过官方 dagster-dbt 集成将 dbt 项目模型自动映射为 Dagster 资产节点，贯通跨工具端到端列级与表级血缘。"
+    }
+  ],
+  "summary": "以软件定义数据资产为核心的 Python 云原生数据管线编排与血缘治理框架。",
+  "description": "## 机制\n\nDagster 由前 GraphQL 联合创始人 Nick Schrock 发起（Elementl / Dagster Labs 维护），致力于将软件工程的最佳实践引入数据与机器学习管线开发。其核心设计突破在于从“任务中心（Task-Centric）”转向**“资产中心（Asset-Centric）”**：\n\n1. **软件定义资产（Software-Defined Assets，SDA）**：开发者不再仅编排抽象的任务先后顺序，而是直接通过 `@asset` 声明应存在的持久化数据表、文件或机器学习模型及其上游资产依赖；平台据此自动推导全局数据血缘图（Asset Graph）、新鲜度策略（Freshness Policy）与按时间/维度切分的分区回溯（Backfill）。\n2. **可插拔资源与 I/O Manager**：将业务逻辑与底层存储（如本地 DuckDB vs 生产 Snowflake/S3）彻底解耦，允许同一套管线代码在本地开发机上进行确定性单元测试，无需启动完整分布式集群。\n3. **异构生态统一控制面**：通过 Pipes 协议与原生集成无缝编排 dbt、Apache Spark、Kubernetes Job、Polars 与云数仓作业，并将元数据与资产检查（Asset Checks）统一汇集至 Web 控制台。\n\n## 边界与应用\n\nDagster 非常适合数据资产规模庞大、强依赖血缘治理与频繁局部补数的数据平台团队；相比传统纯脚本或轻量定时调度，其资产建模、IO Manager 与分区抽象带来一定前期学习与架构规范成本。\n\n## 参考\n\n- [Dagster Official Documentation](https://docs.dagster.io/)\n- [Dagster GitHub Repository](https://github.com/dagster-io/dagster)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 54,
+  "official_site": "https://dagster.io"
+}

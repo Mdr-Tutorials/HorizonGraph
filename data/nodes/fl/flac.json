@@ -1,0 +1,57 @@
+{
+  "id": "flac",
+  "name": "FLAC",
+  "abbreviation": "FLAC",
+  "display_primary": "FLAC",
+  "display_secondary": "无损音频压缩编解码器",
+  "aliases": [
+    "无损音频压缩编解码器",
+    "免费无损音频编解码器",
+    "Free Lossless Audio Codec",
+    "RFC 9639"
+  ],
+  "type": "format",
+  "domains": [
+    "audio-and-speech-processing",
+    "signal-processing",
+    "digital-content-creation"
+  ],
+  "ecosystems": [
+    "linux-gnu-ecosystem",
+    "web_frontend"
+  ],
+  "abstraction_level": "runtime_vm",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "graphics-asset-format"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "audio-codec"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "ietf",
+      "context": "IETF CELLAR 工作组通过 RFC 9639 将 FLAC 正式发布为开放互联网标准，参考实现由 Xiph.Org 社区长期维护。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cryptographic-hash-function",
+      "context": "在 STREAMINFO 元数据头中保存原始未压缩 PCM 音频的 MD5 摘要，便于归档与解码端执行比特级完整性校验。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "opus"
+    }
+  ],
+  "summary": "开放免版税的无损音频压缩格式，可比特精确还原原始 PCM 音频并缩减约半数体积。",
+  "description": "## 压缩机制与帧设计\n\nFLAC（Free Lossless Audio Codec）由 Josh Coalson 创建于 2001 年、现由 Xiph.Org 维护并于 2024 年经 IETF RFC 9639 正式标准化的开源免版税无损音频格式。与 AAC、Opus 等依赖心理声学丢弃人耳不敏感频段的有损格式不同，FLAC 保证解码输出的 PCM 样点与原始母带**逐比特完全一致**，典型音乐压缩体积为原始 WAV 的 50%–70%。\n\n其无损压缩流水线由四个高效步骤组成：\n1. **分帧与声道去相关**：将音频切分为独立帧，并对立体声执行左右/中侧（Mid-Side）相关性变换降低冗余。\n2. **线性预测编码（LPC）**：使用固定多项式预测器或自相关求解的有限冲激响应（FIR）线性预测模型逼近波形，仅保留预测残差。\n3. **Rice 熵编码**：利用预测残差近似拉普拉斯分布的统计特征，采用参数化 Golomb-Rice 编码极速压缩残差。\n4. **容错与完整性校验**：每帧携带独立同步码与 CRC-8/CRC-16 校验，文件头嵌入完整原始 PCM 流的 MD5 校验和，支持流式播放、快速精确寻址与坏帧隔离。\n\n## 应用场景与生态定位\n\nFLAC 支持最高 32-bit 采样位深、655350 Hz 采样率与 8 声道，原生兼容 Vorbis Comment 标签与封面嵌入。由于解码仅涉及整数乘加与位移运算，CPU 占用极低且无需浮点硬件，已成为高解析度无损流媒体（如 Qobuz、Tidal）、数字音乐归档及开源游戏/影音母带存储的事实标准，同时已被全部主流桌面和移动浏览器及操作系统原生支持。\n\n## 参考\n\n- [Xiph.Org FLAC 官方主页](https://xiph.org/flac/)\n- [RFC 9639：Free Lossless Audio Codec (FLAC) 规范](https://www.rfc-editor.org/rfc/rfc9639)\n- [FLAC 格式技术文档](https://xiph.org/flac/format.html)",
+  "official_site": "https://xiph.org/flac/",
+  "first_released": "2001-07-20",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 3,
+  "popular": 82
+}

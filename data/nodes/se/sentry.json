@@ -1,0 +1,56 @@
+{
+  "id": "sentry",
+  "name": "Sentry",
+  "display_primary": "Sentry",
+  "display_secondary": "应用错误追踪与性能监控平台",
+  "aliases": [
+    "Sentry 错误监控",
+    "Sentry 监控平台",
+    "Sentry APM"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "devops_tooling",
+    "cloud_native",
+    "web_frontend"
+  ],
+  "domains": [
+    "devops",
+    "software-quality",
+    "web-development"
+  ],
+  "abstraction_level": "application_tool",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "developer-platform"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "observability"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "source-map",
+      "context": "在前端 JavaScript/TypeScript 异常上报后自动匹配发布制品关联的 Source Map，将混淆压缩后的调用栈还原为原始源码位置。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "opentelemetry",
+      "context": "支持接入 OpenTelemetry 追踪上下文与 Span 数据，打通客户端异常、事务性能分析与后端分布式调用链。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "python",
+      "context": "核心平台服务基于 Python 与 Rust 组件构建，并提供覆盖 Python、JavaScript、Go、Rust、iOS、Android 等多语言采集 SDK。"
+    }
+  ],
+  "summary": "面向全栈应用的实时异常捕获、堆栈还原与性能监控平台。",
+  "description": "Sentry 是面向现代全栈软件团队的实时错误追踪（Error Monitoring）与应用程序性能监控（APM）平台，支持云端托管 SaaS 与自托管部署。它专注于在生产环境异常发生的第一时间自动捕获上下文现场、归并重复报错并关联代码提交与责任人，缩短故障发现与修复周期（MTTR）。\n\n## 机制\n\n接入应用集成各语言官方 SDK 后，Sentry 在未捕获异常、崩溃信号或手动上报事件触发时，连同堆栈帧、局部变量、面包屑操作轨迹（Breadcrumbs）、设备与浏览器环境以及发布版本（Release）一同经高速 Rust 网关 Relay 异步摄入。后端通过符号化服务（Symbolicator）依据前端上传的 Source Map 或移动/原生端的 dSYM、ProGuard、DWARF 调试符号将地址与压缩代码还原为可读源码上下文，再利用指纹聚类算法（Issue Grouping）将海量同类报错折叠为可跟踪的 Issue。\n\n除传统崩溃监控外，现代 Sentry 已将能力延伸至分布式链路追踪、Web Vitals 前端性能监控、持续代码剖析（Continuous Profiling）、会话回放（Session Replay）以及崩溃率驱动的发布健康度评估（Release Health）。需要注意的是，Sentry 自托管代码库采用 Functional Source License（FSL，一种源可用延迟开源协议，而非 OSI 传统开源协议），团队在合规与二次商业化分发场景中应核验具体许可条款。\n\n## 参考\n\n- [Sentry 官方文档](https://docs.sentry.io/)\n- [Sentry 源码仓库与架构说明](https://github.com/getsentry/sentry)\n- [Sentry 自托管部署指南](https://develop.sentry.dev/self-hosted/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 78,
+  "official_site": "https://sentry.io"
+}

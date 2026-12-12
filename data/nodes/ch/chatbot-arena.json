@@ -1,0 +1,56 @@
+{
+  "id": "chatbot-arena",
+  "name": "Chatbot Arena",
+  "display_primary": "Chatbot Arena",
+  "display_secondary": "LMSYS / LMArena 大模型众包盲测竞技场",
+  "aliases": [
+    "LMSYS Chatbot Arena",
+    "LMArena",
+    "大模型竞技场"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "llm-agent-ecosystem",
+    "open-source-ai-ecosystem"
+  ],
+  "domains": [
+    "machine-learning",
+    "natural-language-processing",
+    "human-computer-interaction"
+  ],
+  "abstraction_level": "application_tool",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "developer-platform"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "uc-berkeley"
+    },
+    {
+      "relation_type": "describes",
+      "target_id": "benchmark",
+      "context": "通过真实开放式用户对话与双匿名模型成对盲测投票，构建反映大语言模型与多模态模型综合人类偏好的全球公认排行榜。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "a-b-testing",
+      "context": "在完全隐匿模型身份的条件下向同一用户提问并行展示两个模型回复，收集成对偏好投票并经 Bradley-Terry 统计模型拟合 Elo 评分。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "evaluation-harness",
+      "context": "集成低延迟多模型并发推理网关、异常投票反作弊检测、风格控制回归去偏与多模态分榜评测流水线。"
+    }
+  ],
+  "summary": "源自 UC Berkeley LMSYS 的大模型众包匿名盲测与 Elo 排名评测平台。",
+  "description": "## 机制与统计建模\n\nChatbot Arena（现已品牌升级并扩展为 **LMArena**）由加州大学伯克利分校 Sky Computing Lab 发起的开源研究组织 LMSYS Org 于 2023 年 5 月推出，是目前全球最具影响力的开放式众包人类偏好大模型评测平台。针对静态学术测试集容易过时、遭受训练语料污染以及脱离真实用户交互体验的问题，Chatbot Arena 引入**双盲成对对战（Side-by-Side Blind A/B Testing）**机制：用户输入任意真实提示词，平台随机抽取两个匿名模型同时生成回复，用户选出更优一方（或平局/均差）后才揭晓模型身份。\n\n在评分算法层面，早期版本采用在线顺序更新的国际象棋 Elo 体系，随后正式升级为顺序无关、统计方差更低的 **Bradley-Terry 成对比较最大似然模型**（输出保留 Elo 量纲，并结合自助法 Bootstrap 计算 95% 置信区间），确保历史全部数百万次投票能够稳健收敛并给出具有统计显著性的分档排名。\n\n## 演进与偏差治理\n\n随着平台从纯文本对话扩展至编程（WebDev Arena）、视觉理解、文生图、视频生成与联网搜索等细分竞技场，学术界与社区也深入剖析并治理了众包盲测的固有偏差：\n\n- **风格与长度偏置（Style & Verbosity Bias）**：人类普通投票者在短时阅读中容易偏好篇幅更长、Markdown 标题/列表排版更精致、语气更迎合（Sycophancy）的回答。为此 LMArena 引入 **Style Control（风格控制）**回归剥离机制，在统计模型中显式控制回复长度与格式特征作为协变量，以更纯粹地衡量内容实质质量。\n- **私测选优争议**：部分商业实验室被指通过大量匿名变体测试筛选专门迎合 Arena 分布的检查点；平台随后公开了更严格的匿名测试配额、异常刷票过滤与版本透明披露政策。因此工程选型中通常需将 Chatbot Arena 人类体感排名与 GPQA、SWE-bench、LiveCodeBench 等客观可验证基准交叉印证。\n\n## 参考\n\n- [Chatbot Arena: An Open Platform for Evaluating LLMs by Human Preference（ICML 2024 论文）](https://arxiv.org/abs/2403.04132)\n- [LMArena（原 Chatbot Arena）官方平台](https://lmarena.ai/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "first_released": "2023-05-03",
+  "last_reviewed": "2026-12-12",
+  "importance": 5,
+  "popular": 80,
+  "official_site": "https://lmarena.ai/"
+}

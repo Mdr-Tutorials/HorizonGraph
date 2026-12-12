@@ -1,0 +1,82 @@
+{
+  "id": "neon-db",
+  "name": "Neon",
+  "display_primary": "Neon",
+  "display_secondary": "存算分离无服务器 PostgreSQL",
+  "aliases": [
+    "Neon Database",
+    "Neon Serverless Postgres"
+  ],
+  "type": "product",
+  "domains": [
+    "databases",
+    "cloud-infrastructure",
+    "distributed-systems"
+  ],
+  "ecosystems": [
+    "database-ecosystem",
+    "rust-ecosystem",
+    "edge-serverless-ecosystem"
+  ],
+  "abstraction_level": "application_tool",
+  "tags": [
+    "open-source"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-product"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "postgresql",
+      "context": "保留上游 PostgreSQL 计算与协议完全兼容性，将底层本地存储替换为云原生多租户日志即数据库存储层。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "postgresql",
+      "context": "无状态计算节点直接运行轻量扩展后的上游 PostgreSQL 进程以保障 100% SQL 与扩展生态兼容。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "rust",
+      "context": "核心分布式存储引擎 Pageserver、高可用 WAL 共识服务 Safekeeper 与连接代理均使用 Rust 原生构建。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "storage-compute-disaggregation"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "serverless"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "wal",
+      "context": "计算节点将所有数据修改以 WAL 日志流发送给多副本 Safekeeper 持久化，由 Pageserver 异步按需重建数据页。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "copy-on-write",
+      "context": "依托时间线日志与写时复制页面快照实现秒级零数据拷贝数据库分支（Database Branching）。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "s3",
+      "context": "Pageserver 将不可变历史页面层（Layer Files）分层卸载至 Amazon S3，支撑低成本海量分支与任意时间点恢复。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "supabase",
+      "context": "同为现代云原生 PostgreSQL 生态代表平台，Neon 侧重存算分离、自动缩容至零与 Git 式分支，Supabase 侧重全栈 BaaS 套件。"
+    }
+  ],
+  "summary": "采用 Rust 重构存储层的存算分离无服务器 PostgreSQL，支持缩容至零与写时复制分支。",
+  "description": "## 机制\n\nNeon 是一款开源的云原生无服务器（Serverless）PostgreSQL 平台，其核心架构由前 PostgreSQL 核心黑客团队主导，借鉴“日志即数据库（The Log is the Database）”思路，用 Rust 将 PostgreSQL 的存储与计算彻底解耦：\n\n1. **三层存算分离架构**：\n   - **Compute（无状态计算节点）**：运行轻度改造的上游 PostgreSQL 进程，在 Kubernetes 轻量虚机（VM）内按负载动态垂直扩缩容，空闲时可自动挂起缩容至零（Scale-to-Zero）并在数百毫秒内唤醒；\n   - **Safekeeper（WAL 共识层）**：基于类 Paxos 多数派协议接收并持久化计算节点产生的 WAL 流，保证高可用与零数据丢失；\n   - **Pageserver（多租户页存储层）**：持续消费 WAL、在本地高速 SSD 与云对象存储（S3）中以不可变层文件维护全部历史版本页面，并响应计算节点的 `GetPage@LSN` 按需拉页请求。\n2. **Git 式即时数据库分支（Branching）**：因为数据按时间线与写时复制组织，无论主库容量是 1 GB 还是数 TB，都能在数秒内以近乎零额外存储成本创建可读写分支，完美融入 PR 预览环境、CI 自动化测试与 AI Coding Agent 独立沙箱。\n3. **边缘友好连接**：内置 HTTP / WebSocket Serverless 驱动与内置连接池，解决 Cloudflare Workers、Vercel 等无服务器边缘函数连接传统 TCP Postgres 的连接耗尽难题。\n\n## 边界与应用\n\nNeon 极适合流量波峰波谷明显、需要高频分支预览或为大量租户/AI 智能体按需创建隔离数据库的现代云应用；在极度敏感于单页冷读网络 RTT 的重型传统持续满载核心库场景中，其远程拉页相比本地直连 NVMe SSD 存在一定延迟与成本权衡。\n\n## 参考\n\n- [Neon Official Architecture Documentation](https://neon.tech/docs/introduction/architecture-overview)\n- [Neon Storage Engine GitHub Repository](https://github.com/neondatabase/neon)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 62,
+  "official_site": "https://neon.tech"
+}

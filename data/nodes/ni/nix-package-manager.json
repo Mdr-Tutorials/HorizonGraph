@@ -1,0 +1,59 @@
+{
+  "id": "nix-package-manager",
+  "name": "Nix",
+  "display_primary": "Nix",
+  "display_secondary": "纯函数式可复现包管理器",
+  "aliases": [
+    "Nix 包管理器",
+    "Nix 函数式包管理",
+    "Nix 包管理工具"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "linux-gnu-ecosystem",
+    "devops_tooling"
+  ],
+  "domains": [
+    "devops",
+    "software-supply-chain",
+    "developer-environments",
+    "systems-programming"
+  ],
+  "abstraction_level": "application_tool",
+  "tags": [
+    "open-source"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "functional-programming",
+      "context": "将软件包构建抽象为纯函数 Derivation，输出路径嵌入全部输入与依赖的加密哈希，从而实现多版本共存、原子切换与可靠回滚。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "build-cache",
+      "context": "依托输入哈希寻址的只读 /nix/store 实现二进制替代缓存（Binary Cache），可直接下载预编译制品跳过本地重编。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "posix",
+      "context": "运行于 Linux 与 macOS 等类 POSIX 系统，通过隔离构建环境与符号链接视图管理跨项目工具链。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "nixos"
+    }
+  ],
+  "summary": "基于纯函数式求值与内容隔离存储的声明式可复现包管理器。",
+  "description": "Nix 是由 Eelco Dolstra 提出并实现的纯函数式包管理器，同时也是声明式操作系统 NixOS 与大型软件包仓库 Nixpkgs 的核心技术基座。与将文件覆盖写入 `/usr/lib` 等全局可变目录的传统包管理器不同，Nix 将每个软件包视为不可变值，隔离存储在 `/nix/store/<hash>-<name>` 路径下。\n\n## 机制\n\nNix 配套专用的惰性纯函数式配置语言（Nix Language），将构建配方求值为低层构建指令文件 **Derivation（`.drv`）**。输出路径前缀中的密码学哈希由构建脚本、环境变量、编译器版本及所有传递依赖的哈希共同计算决定：只要任一依赖发生微小变动，就会产生全新的存储路径。因此同一台机器可以无冲突地并存同一库的任意多个版本，升级与回滚仅需原子切换用户环境符号链接代际（Generation）。\n\n在构建执行时，Nix 在隔离沙箱中隐藏未声明的系统路径与网络访问，并通过扫描输出产物中引用的 `/nix/store` 哈希精确计算运行时依赖闭包（Closure），进而支撑二进制缓存（Binary Cache）复用与 `nix develop` 临时开发环境隔离。随着 **Flakes**（`flake.nix` 与 `flake.lock`）的普及，输入锁定与跨仓库复用进一步标准化；但其独特语言心智、非 FHS 路径布局（需 `patchelf` 处理预编译动态二进制）以及较高的学习门槛，仍是团队引入时的主要工程权衡。\n\n## 参考\n\n- [Nix 官方参考手册](https://nix.dev/manual/nix/stable/)\n- [nix.dev 官方指南](https://nix.dev/)\n- [The Purely Functional Software Deployment Model（Eelco Dolstra 博士论文）](https://edolstra.github.io/pubs/phd-thesis.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 64,
+  "official_site": "https://nixos.org"
+}

@@ -1,0 +1,84 @@
+{
+  "id": "weaviate",
+  "name": "Weaviate",
+  "display_primary": "Weaviate",
+  "display_secondary": "AI 原生开源混合检索向量数据库",
+  "aliases": [
+    "Weaviate 向量数据库"
+  ],
+  "type": "product",
+  "domains": [
+    "databases",
+    "machine-learning",
+    "natural-language-processing",
+    "data-engineering"
+  ],
+  "ecosystems": [
+    "database-ecosystem",
+    "open-source-ai-ecosystem",
+    "llm-agent-ecosystem",
+    "go-ecosystem"
+  ],
+  "abstraction_level": "framework_library",
+  "tags": [
+    "open-source",
+    "embedding",
+    "quantization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-product"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "go",
+      "context": "核心向量数据库引擎、LSM 倒排存储、HNSW 图索引与 Raft 集群控制面均采用 Go 语言实现。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "vector-database"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "hnsw"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "raft"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "bm25",
+      "context": "原生将 BM25 词法全文搜索与 HNSW 语义向量搜索结合（RRF / 相对分融合），提供开箱即用的混合检索（Hybrid Search）。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "embeddings",
+      "context": "既支持写入外部预计算向量，也可通过模块化向量化插件自动调用模型将文本、图像与音频对象转为嵌入向量。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "rag",
+      "context": "内置 Generative Search 模块，可在单次检索调用内串联重排器与大语言模型完成检索增强生成。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "quantization",
+      "context": "提供乘积量化（PQ）、二进制量化（BQ）与标量量化（SQ）压缩向量索引，并支持动态扁平/HNSW 切换以控制内存成本。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "graphql",
+      "context": "提供 GraphQL 与高性能 gRPC 双查询接口，支持属性过滤、交叉引用与聚合统计。"
+    }
+  ],
+  "summary": "基于 Go 的开源 AI 原生向量数据库，融合 HNSW 语义检索与 BM25 混合搜索。",
+  "description": "## 机制\n\nWeaviate 是一款以 Go 语言编写、采用 BSD-3 开源许可的云原生 AI 向量数据库，主打开箱即用的**混合检索（Hybrid Search）**、面向 SaaS 场景的**高密度多租户隔离**与内置 AI 模块生态：\n\n1. **语义 + 词法一体化引擎**：底层同时维护自研的持久化 **HNSW** 向量图索引（搭配 Roaring Bitmap 过滤）与基于 LSM-Tree 的 **BM25 / BM25F** 倒排索引，查询时通过可调权重 $\\alpha$ 与 RRF（倒数排名融合）或相对分数融合返回兼顾关键词精确命中与语义泛化的高质量结果。\n2. **高密度多租户与冷热分层**：通过独立隔离的轻量级租户分片（Multi-Tenancy）支持单集群承载数万至百万级租户，结合动态索引（小租户用 Flat、大租户自动升格 HNSW）与冷租户卸载至对象存储显著降低闲置内存开销；集群元数据与分片拓扑依托 **Raft** 共识维护。\n3. **模块化 AI 管线**：原生集成 OpenAI、Cohere、Hugging Face、Ollama 等数十种嵌入向量化（Vectorizer）、重排（Reranker）与生成（Generative）模块，以及支持单对象多命名向量（Named Vectors）的多模态检索。\n\n## 边界与应用\n\nWeaviate 极契合需要同时具备全文检索、语义检索、重排与多租户 SaaS 隔离的现代 RAG 与智能搜索应用；在大规模纯图索引极限写吞吐与底层 SIMD 内存控制上，Go 运行时的垃圾回收调优需要针对大内存 HNSW 节点进行精细配置。\n\n## 参考\n\n- [Weaviate Official Documentation](https://weaviate.io/developers/weaviate)\n- [Weaviate GitHub Repository](https://github.com/weaviate/weaviate)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 62,
+  "official_site": "https://weaviate.io"
+}

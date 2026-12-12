@@ -1,0 +1,51 @@
+{
+  "id": "xfs",
+  "name": "XFS",
+  "display_primary": "XFS",
+  "aliases": [
+    "XFS 文件系统",
+    "扩展文件系统"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "linux-gnu-ecosystem",
+    "operating_systems"
+  ],
+  "domains": [
+    "operating-systems",
+    "systems-programming"
+  ],
+  "abstraction_level": "kernel_os",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "os-mechanism"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "file-system"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "b-plus-tree",
+      "context": "采用 B+ 树组织空闲空间、inode 分配、目录项与文件区间（extent）索引，保障大目录与大文件场景的检索吞吐。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "copy-on-write",
+      "context": "现代 XFS 借助 reflink 写时复制机制实现文件级瞬间克隆与共享数据块去重。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "zfs"
+    }
+  ],
+  "summary": "面向大文件与高并发 I/O 的 64 位日志文件系统，采用分配组与 B+ 树索引。",
+  "description": "## 概述\n\nXFS 是最初由 SGI 为 IRIX 操作系统设计的 64 位高性能日志文件系统，2001 年并入 Linux 内核主线，目前是 RHEL 等企业级 Linux 发行版的默认根文件系统。其架构核心针对大容积存储卷、海量并发读写与超高吞吐顺序/直接 I/O 进行了深度优化。\n\n## 核心机制\n\n- **分配组（Allocation Groups, AG）并发模型**：XFS 将整个底层块设备划分为多个相互独立的分配组，每个 AG 拥有独立的空闲空间与 inode 管理结构。不同线程可在不同 AG 上并行分配块和 inode，大幅降低多核高并发写入时的全局锁竞争。\n- **全 B+ 树索引与延迟分配**：空闲块、动态分配的 inode、大目录以及文件逻辑块到物理块的 extent 映射均采用 B+ 树管理；结合延迟分配（Delayed Allocation），内核在页缓存聚合多次小写后再统一分配连续物理区间，有效缓解碎片化。\n- **元数据日志、Direct I/O 与 Reflink**：XFS 默认记录元数据日志以实现崩溃后快速挂载恢复，并以近裸盘带宽的 Direct I/O 表现闻名数据库与媒体处理领域；现代版本引入反向映射（rmapbt）与基于写时复制的 reflink，支持快速文件克隆与在线自检修复演进。\n\n## 边界与应用\n\n与 ext4 相比，XFS 历史上仅支持在线扩容而不支持离线或在线缩容文件系统大小（尽管社区持续探索收缩能力，生产运维仍以不可缩容规划）。此外，XFS 本身只做元数据校验与日志而不内置类 ZFS/Btrfs 的跨盘 RAID 卷管理与数据块端到端校验和，通常与 LVM、MDRAID 或硬件阵列配合部署于数据库服务器、对象存储节点与视频后期集群。\n\n## 参考\n\n- [Linux Kernel XFS Documentation](https://docs.kernel.org/filesystems/xfs/index.html)\n- [XFS Algorithms & Data Structures](https://mirrors.edge.kernel.org/pub/linux/utils/fs/xfs/docs/xfs_filesystem_structure.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 3,
+  "popular": 68,
+  "official_site": "https://docs.kernel.org/filesystems/xfs/"
+}

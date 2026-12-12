@@ -1,0 +1,55 @@
+{
+  "id": "avif",
+  "name": "AVIF",
+  "abbreviation": "AVIF",
+  "display_primary": "AVIF",
+  "display_secondary": "AV1 图像文件格式",
+  "aliases": [
+    "AV1 图像文件格式",
+    "AV1 Image File Format",
+    "AVIF 图片格式"
+  ],
+  "type": "format",
+  "domains": [
+    "graphics",
+    "web-development",
+    "digital-content-creation"
+  ],
+  "ecosystems": [
+    "web_frontend",
+    "browser-engine-ecosystem"
+  ],
+  "abstraction_level": "runtime_vm",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "graphics-asset-format"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "av1",
+      "context": "采用 AV1 视频编码的关键帧（帧内编码）作为图像压缩内核，并支持多帧序列动图。"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "webp",
+      "context": "突破 WebP 源自 VP8 且仅限 8-bit SDR 的压缩与色彩天花板，借助 AV1 帧内编码支持 10/12-bit HDR 与大幅提升低码率压缩率。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "webp"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "jpeg-xl"
+    }
+  ],
+  "summary": "基于 AV1 帧内编码与 HEIF 容器的免版税图像格式，支持高压缩率、透明通道与 HDR。",
+  "description": "## 格式架构与压缩优势\n\nAVIF（AV1 Image File Format）是由开放媒体联盟（AOMedia）制定的现代免版税静态与动态图像格式，将 **AV1 视频编码的帧内压缩算法** 封装于基于 ISO BMFF 的 **HEIF** 容器中，可视为摆脱专利费用束缚的 HEIC 开放对标方案。\n\n在 Web 摄影图像与中低码率压缩场景中，AVIF 通常能比传统 JPEG 节省约 50% 文件体积，比 WebP 额外节省 20%–30%，同时原生支持多项现代视觉特性：\n- **高色深与广色域 HDR**：完整支持 8/10/12-bit 色深、Rec.2020 广色域、PQ/HLG 传递函数以及增益图（Gain Map）HDR 渲染。\n- **透明通道与动画**：支持独立编码的 Alpha 透明平面（辅助项）以及基于帧间预测的高效动态图像序列，体积远小于 GIF 与动态 WebP。\n- **分块并行**：支持大尺寸网格分块（Grid）编码，便于并行解码与超大分辨率突破单帧编码限制。\n\n## 浏览器支持与工程权衡\n\nChrome、Firefox、Safari 与 Edge 均已全面原生支持 AVIF，使其成为当前 `<picture>` 响应式图片交付链路上压缩收益最高的主流首选。其主要短板在于：纯软件编码耗时显著高于 JPEG 与 WebP（需依赖 libavif + SVT-AV1 或硬件编码器离线批处理），不支持类似传统 JPEG 的原生逐行渐进模糊扫描体验，且高保真无损压缩表现弱于 JPEG XL。\n\n## 参考\n\n- [AOMedia AVIF 官方规范](https://aomediacodec.github.io/av1-avif/)\n- [libavif 参考编解码库（GitHub）](https://github.com/AOMediaCodec/libavif)\n- [MDN Web Docs：AVIF 图像格式指南](https://developer.mozilla.org/en-US/docs/Web/Media/Formats/Image_types#avif_image)",
+  "official_site": "https://aomediacodec.github.io/av1-avif/",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 3,
+  "popular": 72
+}

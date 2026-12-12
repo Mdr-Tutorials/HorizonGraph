@@ -1,0 +1,62 @@
+{
+  "id": "grafana-loki",
+  "name": "Grafana Loki",
+  "display_primary": "Grafana Loki",
+  "display_secondary": "受 Prometheus 启发的云原生日志聚合系统",
+  "aliases": [
+    "Loki 日志系统",
+    "Grafana Loki 日志聚合",
+    "Loki"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "cloud_native",
+    "kubernetes-ecosystem",
+    "devops_tooling"
+  ],
+  "domains": [
+    "devops",
+    "cloud-infrastructure",
+    "distributed-systems"
+  ],
+  "abstraction_level": "application_tool",
+  "tags": [
+    "open-source"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cloud-and-infra-service"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "observability"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "prometheus",
+      "context": "受 Prometheus 多维标签模型与 PromQL 查询语法启发，设计仅索引流标签、按需并行扫描压缩日志块的轻量云原生日志架构。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "opentelemetry"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "prometheus"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "kubernetes",
+      "context": "原生复用 Kubernetes 服务发现与 Pod/Namespace 标签体系，实现指标、日志与追踪间的统一标签下钻关联。"
+    }
+  ],
+  "summary": "仅索引标签元数据而不全文索引日志正文的水平可扩展日志聚合系统。",
+  "description": "Grafana Loki 是由 Grafana Labs 开发的开源多租户、水平可扩展日志聚合系统，设计理念概括为“像 Prometheus 一样工作，但面向日志（Like Prometheus, but for logs）”。与对每一行日志正文构建庞大全文倒排索引的 Elasticsearch/OpenSearch 方案不同，Loki 仅对每条日志流（Log Stream）的元数据标签建立紧凑索引，从而大幅降低写入内存消耗与对象存储成本。\n\n## 机制\n\nLoki 的读写路径可按单体、简单可扩展（Simple Scalable）或完整微服务模式部署：采集代理（如 Grafana Alloy 或支持 OTLP 的 OpenTelemetry Collector）将带标签的日志流推送至 Distributor，再路由至 Ingester 在内存中按流分块压缩，并周期性刷新为不可变 Chunk 文件落盘至 S3、GCS、Azure Blob 等低成本对象存储，配合 TSDB 索引格式维护标签到 Chunk 的映射。\n\n查询层面，Loki 提供与 PromQL 高度一致的 **LogQL** 语言：先利用高选择性标签（如 `namespace`、`app`）快速缩小候选日志块范围，再由无状态 Querier 与 Query Frontend 将时间区间切片并行扇出，对解压后的日志流执行过滤、JSON/logfmt 结构化解析以及即席指标聚合（Metric Queries），也可配合结构化元数据（Structured Metadata）在避免高基数标签爆炸的前提下加速 `trace_id` 等高基数字段检索。其核心权衡在于：如果缺乏合理标签筛选而执行大跨度全量全文模糊搜索，扫描延迟会显著高于全文倒排搜索引擎。\n\n## 参考\n\n- [Grafana Loki 官方文档](https://grafana.com/docs/loki/latest/)\n- [Grafana Loki 架构与组件说明](https://grafana.com/docs/loki/latest/get-started/architecture/)\n- [LogQL 查询语言手册](https://grafana.com/docs/loki/latest/query/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 70,
+  "official_site": "https://grafana.com/oss/loki/"
+}

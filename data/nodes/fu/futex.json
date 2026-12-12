@@ -1,0 +1,59 @@
+{
+  "id": "futex",
+  "name": "futex",
+  "abbreviation": "futex",
+  "display_primary": "futex",
+  "display_secondary": "快速用户态互斥机制",
+  "aliases": [
+    "快速用户态互斥锁",
+    "Fast Userspace Mutex",
+    "Futex 机制"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "linux-gnu-ecosystem",
+    "operating_systems"
+  ],
+  "domains": [
+    "operating-systems",
+    "systems-programming",
+    "low-latency-systems"
+  ],
+  "abstraction_level": "kernel_os",
+  "tags": [
+    "concurrency"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "os-mechanism"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cas",
+      "context": "在无竞争快路径上完全于用户态通过原子比较并交换（CAS）修改共享 32 位状态字，避免陷入内核。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "system-call",
+      "context": "仅在发生竞争需要挂起线程或释放锁且存在等待者时调用 futex 系统调用进入内核等待队列。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "memory-ordering",
+      "context": "用户态原子状态字转换须严格遵循获取/释放内存序，确保竞争判定与内核等待队列同步不丢失唤醒。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "spinlock"
+    }
+  ],
+  "summary": "无竞争时纯用户态原子操作、仅在冲突时陷入内核休眠唤醒的同步原语。",
+  "description": "## 概述\n\nfutex（Fast Userspace Mutex，快速用户态互斥）是 Linux 内核自 2.6 版本引入的底层同步原语架构，由 Hubertus Franke、Rusty Russell 与 Matthew Kirkwood 设计。其核心思想是将高频且通常无冲突的加锁/解锁快路径完全留在用户空间通过一条原子指令完成，仅在确实发生线程竞争需要阻塞或唤醒时才陷入内核，从而消除传统内核态互斥锁每次加锁的系统调用开销。\n\n## 核心机制\n\n- **用户态状态字与内核等待队列解耦**：一个 futex 仅由用户态共享内存中一个 32 位对齐整数（futex word）标识。内核并不为每个未竞争的锁维护常驻对象，而是在有线程等待时以该地址的哈希值临时挂载到内核哈希桶等待队列中，使得系统可极低成本地创建数百万个互斥锁。\n- **消除唤醒丢失竞争（Lost Wakeup）**：`FUTEX_WAIT(addr, expected)` 在内核持有桶锁后原子地重验 `*addr == expected`，若值已被其他线程修改则立即返回 `EAGAIN` 而非休眠，从协议层面防止“检查失败—释放锁唤醒—进入睡眠”交错导致的永久死锁。\n- **高级同步扩展**：现代 Linux `futex(2)` 及其新近演进的多字等待接口 `futex_waitv` 进一步支持进程私有优化（`FUTEX_PRIVATE_FLAG` 跳过物理页解析）、优先级继承（`FUTEX_LOCK_PI` 缓解实时系统优先级反转）、条件变量批量重排（`FUTEX_REQUEUE` 抑制惊群效应）以及健壮锁清理（Robust Futex）。\n\n## 边界与应用\n\nfutex 本身并非面向普通应用开发者的易用锁类型，而是构建 `glibc NPTL pthread_mutex`、`std::mutex`、Rust `parking_lot`、Go 调度器睡眠原语以及跨进程共享同步结构的通用底层构件（Windows 的 `WaitOnAddress` 与 macOS `os_unfair_lock`/`ulock` 也采用了高度相似的设计哲学）。直接手写 futex 协议极易因三态转换或内存序疏漏引入罕见死锁，通常应优先复用成熟标准库或同步库封装。\n\n## 参考\n\n- [Ulrich Drepper: Futexes Are Tricky](https://www.akkadia.org/drepper/futex.pdf)\n- [Linux man-pages: futex(2)](https://man7.org/linux/man-pages/man2/futex.2.html)\n- [Linux Kernel Documentation: PI-futex & Robust Futexes](https://docs.kernel.org/locking/futex-requeue-pi.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 62,
+  "official_site": "https://man7.org/linux/man-pages/man2/futex.2.html"
+}

@@ -1,0 +1,66 @@
+{
+  "id": "mtls",
+  "name": "Mutual TLS",
+  "abbreviation": "mTLS",
+  "display_primary": "mTLS",
+  "display_secondary": "双向传输层安全认证",
+  "aliases": [
+    "双向传输层安全认证",
+    "双向 TLS",
+    "Mutual TLS",
+    "双向认证 TLS"
+  ],
+  "type": "protocol",
+  "domains": [
+    "security",
+    "networking",
+    "cryptography"
+  ],
+  "ecosystems": [
+    "zero-trust-ecosystem",
+    "cryptography-pki-ecosystem",
+    "tcp-ip-ecosystem"
+  ],
+  "abstraction_level": "runtime_vm",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "security-protocol"
+    },
+    {
+      "relation_type": "extends",
+      "target_id": "tls"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "zero-trust"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "authentication"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "x509",
+      "context": "握手双方均须出示由受信任 CA 签发的 X.509 数字证书并验证对应私钥所有权。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "pki",
+      "context": "依赖私有或联邦公钥基础设施体系管理客户端与服务端证书的签发、短期轮换与吊销校验。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "ietf",
+      "context": "客户端证书双向认证流程作为标准握手能力定义于 IETF TLS 规范（如 RFC 8446）。"
+    }
+  ],
+  "summary": "客户端与服务端在 TLS 握手中双向验证证书的身份认证协议，零信任与服务网格基石。",
+  "description": "## 机制与握手流程\n\nMutual TLS（mTLS，双向 TLS）是在标准 TLS 协议基础上启用**客户端证书认证**的运行模式。常规 HTTPS 仅由客户端校验证书来确认服务端身份（单向认证），而 mTLS 在握手阶段额外要求服务端发送 `CertificateRequest` 消息，客户端回传自身 X.509 证书并使用对应私钥对握手抄本（Handshake Transcript）签名发送 `CertificateVerify`。\n\n双方均完成证书链、有效期、主题备用名（SAN）及私钥持有证明的校验后，才建立加密会话通道。在 TLS 1.3 中，客户端证书本身在加密状态下传输，避免了早先 TLS 1.2 中客户端身份明文暴露的隐私缺陷。\n\n## 应用场景与工程挑战\n\nmTLS 是云原生**零信任网络**和**服务网格**（如 Istio、Linkerd、Cilium）实现东西向流量强身份认证与传输加密的事实标准，也广泛应用于开放银行 API（OAuth 2.0 RFC 8705 证书绑定令牌）、B2B 接口调用与物联网设备准入。\n\n工程落地 mTLS 的主要复杂度不在协议本身，而在**大规模证书全生命周期治理**：传统静态长效证书一旦泄露难以即时吊销（CRL/OCSP 存在延迟与可用性瓶颈），因此现代架构普遍引入 SPIFFE/SPIRE 或 Vault 等自动化 PKI 控制面，将客户端证书有效期缩短至数小时级并自动无缝轮换。\n\n## 参考\n\n- [RFC 8446：TLS 1.3 协议规范（含客户端认证）](https://www.rfc-editor.org/rfc/rfc8446)\n- [RFC 8705：OAuth 2.0 Mutual-TLS 客户端认证与证书绑定访问令牌](https://www.rfc-editor.org/rfc/rfc8705)\n- [Cloudflare Learning：What is mTLS?](https://www.cloudflare.com/learning/access-management/what-is-mutual-tls/)",
+  "official_site": "https://www.rfc-editor.org/rfc/rfc8446",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 74
+}

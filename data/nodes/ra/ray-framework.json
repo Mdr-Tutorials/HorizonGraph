@@ -1,0 +1,70 @@
+{
+  "id": "ray-framework",
+  "name": "Ray",
+  "display_primary": "Ray",
+  "display_secondary": "分布式 Python 与 AI 计算框架",
+  "aliases": [
+    "Ray 框架",
+    "Ray 分布式计算框架"
+  ],
+  "type": "framework",
+  "ecosystems": [
+    "python-ecosystem",
+    "open-source-ai-ecosystem",
+    "dl-framework-ecosystem",
+    "kubernetes-ecosystem"
+  ],
+  "domains": [
+    "distributed-systems",
+    "machine-learning",
+    "mlops",
+    "high-performance-computing"
+  ],
+  "abstraction_level": "framework_library",
+  "tags": [
+    "open-source",
+    "training",
+    "inference",
+    "concurrency"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-and-cloud-framework"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "uc-berkeley"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "python"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "actor-architecture"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "arrow",
+      "context": "通过分布式共享内存对象存储与 Ray Data 结合 Apache Arrow 实现跨进程零拷贝张量与列式数据交换。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "kubernetes",
+      "context": "在云原生生产环境中通常借助 KubeRay Operator 在 Kubernetes 集群上编排异构 GPU 节点与自动扩缩容。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "vllm"
+    }
+  ],
+  "summary": "UC Berkeley 发起的通用分布式计算框架，支撑大规模 AI 训练、数据与推理调度。",
+  "description": "## 机制与核心原语\n\nRay 是源自加州大学伯克利分校 RISELab（后由商业公司 Anyscale 主导维护）的开源通用分布式计算框架，专为弥补传统大数据批处理引擎（如 Spark）难以高效表达细粒度异构状态与强化学习异步工作流的短板而设计。其底层内核以 C++ 构建分布式去中心化调度器与基于共享内存的对象存储（Object Store），对外则提供极简的 Python 装饰器抽象：\n\n- **Tasks（无状态远程函数）**：将普通 Python 函数标记为 `@ray.remote`，异步提交至集群任意 CPU/GPU 节点并行执行，返回 `ObjectRef` 未来对象并自动构建动态任务依赖图。\n- **Actors（有状态远程对象）**：将类封装为长期驻留并持有可变状态（如模型权重、环境模拟器或 KV 状态）的工作进程，天然适配强化学习采样器、参数服务器与在线推理副本。\n\n## Ray AI Libraries 生态\n\n围绕 Ray Core，官方构建了覆盖全生命周期的 AI 计算套件：\n\n- **Ray Data**：面向多模态大规模数据的流式异构预处理与离线批量推理引擎，可与 GPU 训练流水线重叠。\n- **Ray Train / Ray Tune**：统一封装 PyTorch DDP/FSDP、DeepSpeed 与 JAX 分布式训练容错，以及大规模超参数并行搜索。\n- **Ray Serve**：可编程多模型组合推理服务层，支持路由编排、动态批处理与基于请求的细粒度 GPU 弹性扩缩。\n\n凭借对异构任务与动态拓扑的强表达力，Ray 已成为 vLLM 多机张量并行、OpenAI 与众多大模型厂商万卡级强化学习后训练（如 verl、OpenRLHF）以及大规模离线数据清洗的核心底座。\n\n## 参考\n\n- [Ray: A Distributed Framework for Emerging AI Applications（OSDI 2018）](https://www.usenix.org/conference/osdi18/presentation/moritz)\n- [Ray 官方文档](https://docs.ray.io/)\n- [Ray GitHub 官方仓库](https://github.com/ray-project/ray)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 5,
+  "popular": 74,
+  "official_site": "https://www.ray.io/"
+}

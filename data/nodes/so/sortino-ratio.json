@@ -1,0 +1,51 @@
+{
+  "id": "sortino-ratio",
+  "name": "Sortino Ratio",
+  "display_primary": "索提诺比率",
+  "display_secondary": "Sortino Ratio",
+  "aliases": [
+    "索提诺比率",
+    "索提诺比例",
+    "Sortino Ratio"
+  ],
+  "type": "metric",
+  "domains": [
+    "quantitative-finance",
+    "financial-risk-management",
+    "statistics"
+  ],
+  "ecosystems": [
+    "fintech-ecosystem",
+    "electronic-trading-ecosystem"
+  ],
+  "abstraction_level": "theoretical",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "quantitative-metric"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "sharpe-ratio",
+      "context": "针对夏普比率用总标准差同等惩罚上行盈利波动与下行亏损波动的局限，索提诺比率将分母替换为低于最低可接受收益率（MAR）的下行偏差。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "variance",
+      "context": "基于低于目标收益率阈值的单侧半方差（目标下行方差）开方构造下行偏差，作为风险调整分母。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "expected-value",
+      "context": "分子采用投资组合收益率相对最低可接受收益率（MAR）的期望超额收益。"
+    }
+  ],
+  "summary": "超额收益与下行标准差之比，只惩罚低于目标阈值的有害波动以改进夏普比率。",
+  "description": "## 机制与定义\n\n索提诺比率（Sortino Ratio）由 Frank A. Sortino 等学者在 1990 年代初围绕下行风险框架提出，是夏普比率的重要改进变体。夏普比率在分母中使用收益率总标准差，会将大幅正收益带来的上行波动与亏损波动一视同仁地视作“风险”；而索提诺比率引入投资者设定的最低可接受收益率（Minimum Acceptable Return，简称 MAR，常取无风险利率或 0），仅对低于 MAR 的收益偏差进行惩罚：\n\n$$\\text{Sortino Ratio} = \\frac{E[R_p] - \\text{MAR}}{\\sigma_d}, \\quad \\sigma_d = \\sqrt{\\frac{1}{N} \\sum_{t=1}^{N} \\left(\\min(0, R_{p,t} - \\text{MAR})\\right)^2}$$\n\n其中 $\\sigma_d$ 为目标下行偏差（Target Downside Deviation）。计算时应注意：分母求均值须除以**全部**样本期数 $N$（将高于 MAR 的期间视作零下行偏差），而非仅除以亏损期数，否则会系统性高估下行风险并扭曲不同胜率策略之间的可比性。\n\n## 适用场景与边界局限\n\n- **非对称收益策略评估**：对于趋势跟踪 CTA、期权买方或其他呈现正偏态（右尾肥厚）的量化策略，索提诺比率能比夏普比率更合理地刻画风险调整回报。\n- **样本量与口径敏感性**：若观察窗口过短或策略亏损期极少，下行偏差估计方差会显著放大甚至趋近于零，导致比率失真或溢出；跨产品横向对比时必须统一 MAR 设定、收益采样频率（日频/月频）与年化缩放约定。\n- **尾部极端路径盲区**：与夏普比率类似，索提诺比率仍基于二阶矩汇总单期收益，不直接反映连续亏损形成的极端最大回撤（需配合卡玛比率、最大回撤及 VaR/ES 联合审查）。\n\n## 参考\n\n- [Sortino & Price, Performance Measurement in a Downside Risk Framework (The Journal of Investing, 1994)](https://www.pm-research.com/content/iijinvest/3/3/59)\n- [Rollinger & Hoffman, Sortino: A 'Sharper' Ratio (Red Rock Capital)](https://www.redrockcapital.com/Sortino__A__Sharper__Ratio_Red_Rock_Capital.pdf)\n",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 3,
+  "popular": 58,
+  "official_site": "https://www.pm-research.com/content/iijinvest/3/3/59"
+}

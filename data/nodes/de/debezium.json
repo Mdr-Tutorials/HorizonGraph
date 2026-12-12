@@ -1,0 +1,85 @@
+{
+  "id": "debezium",
+  "name": "Debezium",
+  "display_primary": "Debezium",
+  "display_secondary": "开源分布式 CDC 变更捕获平台",
+  "aliases": [
+    "Debezium CDC"
+  ],
+  "type": "tool",
+  "domains": [
+    "data-engineering",
+    "databases",
+    "distributed-systems"
+  ],
+  "ecosystems": [
+    "big-data-ecosystem",
+    "database-ecosystem",
+    "jvm-ecosystem"
+  ],
+  "abstraction_level": "framework_library",
+  "tags": [
+    "open-source"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-and-content-tool"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "redhat"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "java",
+      "context": "核心连接器引擎、日志解析器与 Kafka Connect 插件均基于 Java 构建。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "cdc"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "event-driven-architecture"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "wal",
+      "context": "直接消费 PostgreSQL WAL、MySQL Binlog、Oracle Redo Log 等底层事务日志以低开销捕获行级变更。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "logical-replication",
+      "context": "针对 PostgreSQL 通过标准逻辑复制协议（pgoutput）订阅数据表插入、更新与删除流。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "kafka",
+      "context": "最经典的生产部署形态是作为 Apache Kafka Connect 源连接器将每张表的行变更持久化发布至独立 Kafka Topic。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "postgresql",
+      "context": "提供官方 PostgreSQL 连接器解析逻辑复制流并支持增量快照（Incremental Snapshot）。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "mysql",
+      "context": "以伪从库方式实时拉取 MySQL Binlog 事件，支持 GTID 断点续传与 DDL 模式历史追踪。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "mongodb-database",
+      "context": "通过监听 MongoDB 副本集 Change Streams 捕获集合级文档增删改事件。"
+    }
+  ],
+  "summary": "基于数据库事务日志的非侵入式开源分布式变更数据捕获（CDC）平台。",
+  "description": "## 机制\n\nDebezium 由 Red Hat 发起并开源，是目前云原生与数据工程领域事实标准的开源日志型变更数据捕获（Log-based CDC）平台。它通过直接读取源数据库底层的事务日志（而非高频轮询业务表），将每一次行级插入、更新、删除与模式变更实时转化为结构化事件流：\n\n1. **全量快照 + 增量流无缝衔接**：首次接入时通过无锁增量快照（基于 DBLog 算法的水印分块机制）读取存量数据，随后精确衔接事务日志位点（如 MySQL GTID、PostgreSQL LSN）进入毫秒级流式捕获，避免长时间锁表。\n2. **统一事件信封与模式演化**：输出包含 `before`、`after`、事务元信息与操作类型（`c/u/d/r`）的标准化事件，常配合 Schema Registry（Avro / Protobuf）保障上下游模式兼容，并支持单消息转换（SMT）实现 Outbox 事务发件箱模式。\n3. **灵活部署形态**：既可作为 Kafka Connect 分布式连接器运行于大规模 Kafka/Redpanda 集群，也可通过 Debezium Server 直接投递至 NATS、Redis Streams、Pub/Sub、Kinesis 或以 Debezium Engine 嵌入 Java 应用进程内运行。\n\n## 边界与应用\n\n日志型 CDC 要求源库开启相应日志级别（如 MySQL `ROW` 模式 Binlog、PostgreSQL `logical` WAL）并妥善管理复制槽积压以防磁盘爆满；Debezium 负责“至少一次（At-Least-Once）”高可靠事件捕获，下游消费端仍需实现幂等写入。\n\n## 参考\n\n- [Debezium Official Documentation](https://debezium.io/documentation/reference/stable/index.html)\n- [Debezium GitHub Repository](https://github.com/debezium/debezium)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 62,
+  "official_site": "https://debezium.io"
+}

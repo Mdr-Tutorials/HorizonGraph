@@ -1,0 +1,63 @@
+{
+  "id": "ntfs",
+  "name": "NTFS",
+  "abbreviation": "NTFS",
+  "display_primary": "NTFS",
+  "display_secondary": "New Technology File System",
+  "aliases": [
+    "新技术文件系统",
+    "NTFS 文件系统",
+    "New Technology File System"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "windows-ecosystem",
+    "operating_systems"
+  ],
+  "domains": [
+    "operating-systems",
+    "systems-programming"
+  ],
+  "abstraction_level": "kernel_os",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "os-mechanism"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "file-system"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "microsoft"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "b-tree",
+      "context": "通过 B 树索引大型目录中的文件名记录，在包含数十万文件的目录中保持对数级查找效率。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "acl",
+      "context": "在文件安全描述符属性中存储访问控制列表（ACL），支撑 Windows 细粒度身份授权与审计策略。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "xfs"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "zfs"
+    }
+  ],
+  "summary": "Windows 默认日志文件系统，基于主文件表管理大卷、权限与元数据。",
+  "description": "## 概述\n\nNTFS（New Technology File System）是微软为 Windows NT 体系研发的专有日志文件系统，随 Windows NT 3.1 于 1993 年发布，取代早期 FAT 系列成为现代 Windows 桌面与服务器系统的默认本地文件系统。它面向可靠性、大容量存储、企业安全授权与在线恢复而设计。\n\n## 核心机制\n\n- **主文件表（MFT）与属性化模型**：NTFS 将卷上的一切对象（包括文件系统自身的元数据、位图、日志与根目录）都抽象为由属性集合组成的文件，并登记在主文件表（Master File Table）记录中。极小文件的数据流可直接作为常驻属性（Resident Attribute）内联存放在 MFT 记录内，减少额外磁盘寻道；大文件则以数据运行区间（Data Runs）指向外部分配簇。\n- **元数据日志与变更日志**：通过 `$LogFile` 元数据事务日志保证断电或崩溃后可回滚未完成结构变更、快速恢复卷一致性；另提供 USN Journal（更新序列号日志）供备份、杀毒与桌面搜索工具高效增量追踪文件变更。\n- **企业级高级特性**：原生支持基于 ACL 的安全描述符、多数据流（Alternate Data Streams, ADS）、重解析点（符号链接、挂载点与云文件占位符）、透明压缩、EFS 文件级加密以及与卷影复制服务（VSS）协同的快照能力。\n\n## 边界与应用\n\nNTFS 规范未完整公开，Linux 生态长期通过用户态 NTFS-3G 与较新的内核级 `ntfs3` 驱动实现跨平台互操作，但在复杂 ACL、EFS 或重解析点语义上仍以原生 Windows 驱动为准。在面向超大规模数据中心容错与写时复制校验场景中，微软在服务器领域正逐步并行推进 ReFS（Resilient File System），但 NTFS 仍是 Windows 系统启动卷与通用本地存储的核心基石。\n\n## 参考\n\n- [Microsoft Learn: NTFS Overview](https://learn.microsoft.com/en-us/windows-server/storage/file-server/ntfs-overview)\n- [Microsoft Learn: How NTFS Works](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2003/cc781134(v=ws.10))",
+  "status": "active",
+  "origin": "ai_draft",
+  "first_released": "1993-07-27",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 88,
+  "official_site": "https://learn.microsoft.com/en-us/windows-server/storage/file-server/ntfs-overview"
+}

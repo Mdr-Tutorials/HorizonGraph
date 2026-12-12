@@ -1,0 +1,81 @@
+{
+  "id": "aws-trainium",
+  "name": "AWS Trainium",
+  "display_primary": "AWS Trainium",
+  "display_secondary": "亚马逊自研 AI 训练加速器",
+  "aliases": [
+    "Trainium",
+    "亚马逊 Trainium 芯片",
+    "AWS Trainium2"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "public-cloud-ecosystem",
+    "gpu-computing",
+    "ai_data_science",
+    "dl-framework-ecosystem"
+  ],
+  "domains": [
+    "machine-learning",
+    "computer-architecture",
+    "cloud-infrastructure",
+    "high-performance-computing"
+  ],
+  "abstraction_level": "hardware",
+  "tags": [
+    "training",
+    "inference"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "hardware-product"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "aws"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "asic"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "hbm",
+      "context": "采用高容量高带宽内存（HBM）满足千亿至万亿参数大模型权重、梯度与激活张量驻留需求。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "fp8",
+      "context": "张量脉动阵列原生支持 BF16、FP16 与 cFP8/FP8 混合精度矩阵计算及随机舍入以加速大规模训练。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "pytorch"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "jax"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "nvidia-h100"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "nvidia-gb200"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "tpu"
+    }
+  ],
+  "summary": "AWS 自研云端 AI 训练专用 ASIC，借助 Neuron SDK 支撑大模型训练。",
+  "description": "## 概述\n\nAWS Trainium 是亚马逊云科技（由旗下 Annapurna Labs 团队设计）推出的云端深度学习训练专用集成电路（ASIC）系列，涵盖第一代 Trainium（EC2 Trn1）、第二代 Trainium2（EC2 Trn2 与 Trn2 UltraServer）及后续代际路线。作为 AWS 对标 NVIDIA 数据中心 GPU 与 Google Cloud TPU 的垂直整合算力基座，Trainium 专攻大语言模型与生成式 AI 的大规模分布式训练与高性价比推理。\n\n## 核心机制\n\n- **NeuronCore 异构计算引擎与随机舍入**：每颗 Trainium 芯片集成多个 NeuronCore，内部细分为专精矩阵乘法的 Tensor Engine、逐元素向量引擎、标量控制单元以及面向集合通信与稀疏操作的专用单元；硬件原生支持 FP32、TF32、BF16、FP16 与可配置 FP8（cFP8）以及硬件级随机舍入（Stochastic Rounding），兼顾低精度吞吐与训练收敛稳定性。\n- **NeuronLink 与 EFA 集群扩展**：单节点内通过高带宽低延迟 NeuronLink 非阻塞互连多颗芯片（如 Trn2 UltraServer 将 64 颗 Trainium2 通过 NeuronLink 联结为统一算力域），跨节点依托 AWS Elastic Fabric Adapter（EFA）超大规模网络与原生硬件集合通信（AllReduce/AllGather）引擎扩展至数十万卡规模集群（如 Project Rainier）。\n- **AWS Neuron SDK 与 NKI 编程栈**：软件层通过 XLA 编译器集成 PyTorch 与 JAX，并开放底层 Neuron Kernel Interface（NKI）Python 编程接口，允许算法工程师直接编写贴近片上 SRAM 与 DMA 引擎的自定义融合算子（如 FlashAttention）。\n\n## 边界与应用\n\nTrainium 为 AWS 云独占基础设施，无法采购用于本地私有数据中心部署。由于采用静态图编译（XLA/Neuron Compiler）路线，动态控制流与频繁变化输入形状的实验性模型相较 CUDA 即时执行模式需要更多适配工作与编译缓存管理；其核心优势体现在大规模稳态预训练与托管模型推理（如 Anthropic Claude 在 AWS 上的训练与推理集群）的单位算力成本与能效比。\n\n## 参考\n\n- [AWS Trainium Official Page](https://aws.amazon.com/machine-learning/trainium/)\n- [AWS Neuron SDK Documentation](https://awsdocs-neuron.readthedocs-hosted.com/)\n- [AWS Neuron Kernel Interface (NKI) Guide](https://awsdocs-neuron.readthedocs-hosted.com/en/latest/general/nki/index.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 3,
+  "popular": 66,
+  "official_site": "https://aws.amazon.com/machine-learning/trainium/"
+}

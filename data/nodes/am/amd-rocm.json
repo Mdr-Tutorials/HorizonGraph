@@ -1,0 +1,72 @@
+{
+  "id": "amd-rocm",
+  "name": "AMD ROCm",
+  "abbreviation": "ROCm",
+  "display_primary": "AMD ROCm",
+  "display_secondary": "Radeon Open Compute",
+  "aliases": [
+    "ROCm",
+    "AMD 开放计算平台",
+    "Radeon Open Compute"
+  ],
+  "type": "framework",
+  "ecosystems": [
+    "gpu-computing",
+    "open-source-ai-ecosystem",
+    "linux-gnu-ecosystem"
+  ],
+  "domains": [
+    "high-performance-computing",
+    "machine-learning",
+    "computer-architecture"
+  ],
+  "abstraction_level": "framework_library",
+  "tags": [
+    "open-source",
+    "training",
+    "inference"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-and-cloud-framework"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "amd"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "cuda"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "amd-mi300x"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "linux-kernel"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "llvm",
+      "context": "ROCm 编译器栈基于开源 LLVM AMDGPU 后端将 HIP、OpenMP 与 Triton 核函数编译为 AMD GPU 机器码。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "pytorch"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "vllm"
+    }
+  ],
+  "summary": "AMD 开源 GPU 并行计算软件栈，提供 HIP 编程接口与 AI/HPC 加速库。",
+  "description": "## 概述\n\nAMD ROCm（Radeon Open Compute）是 AMD 面向高性能计算（HPC）与大规模人工智能训练/推理打造的开源异构计算软件平台，也是工业界对标 NVIDIA CUDA 生态的核心开放替代栈。它向上为 PyTorch、JAX、vLLM、Triton 等主流 AI 框架提供原生算子与分布式通信后端，向下贯穿 Linux 内核驱动（`amdgpu`）、HSA 运行时、LLVM 编译器以及面向 Instinct 加速器与部分 Radeon GPU 的数学库。\n\n## 核心机制\n\n- **HIP（Heterogeneous-Compute Interface for Portability）**：作为 ROCm 的核心 C++ 编程模型，HIP 刻意在语法、线程块调度抽象与运行时 API 上与 CUDA 保持高度对应，配套 `hipify` 自动化迁移工具，使既有 CUDA 核函数能以极低改造成本编译运行在 AMD CDNA/RDNA GPU 或回退至 NVIDIA GPU。\n- **全栈数学、深度学习与集合通信库**：内置与 CUDA 生态逐一对标的高性能基础库，包括矩阵线性代数 `rocBLAS`/`hipBLASLt`、深度学习原语 `MIOpen`、可组合核模板 `Composable Kernel (CK)`、多卡多节点集合通信 `RCCL`（对应 NCCL）以及性能剖析与调试器 `rocprof`/`rocgdb`。\n- **开源编译器与内核态集成**：底层基于上游 Linux `amdgpu` 驱动与开源 LLVM AMDGPU 后端构建，赋予超算中心（如美国 Frontier、El Capitan 百亿亿次超算）与云厂商完整的源码级可观测与定制能力。\n\n## 边界与应用\n\nROCm 在数据中心 Linux + Instinct（MI250X/MI300X/MI325X）组合上成熟度最高，已广泛部署于大语言模型推理集群与国家级超算；但在消费级桌面 GPU 支持范围、Windows 平台全功能对等性以及海量第三方社区手写 CUDA PTX 算子的开箱兼容性方面，仍需持续追赶 CUDA 长期沉淀的生态惯性。\n\n## 参考\n\n- [AMD ROCm Documentation](https://rocm.docs.amd.com/)\n- [AMD ROCm Official Product Page](https://www.amd.com/en/products/software/rocm.html)\n- [ROCm Open Source GitHub Organization](https://github.com/ROCm)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 73,
+  "official_site": "https://www.amd.com/en/products/software/rocm.html"
+}

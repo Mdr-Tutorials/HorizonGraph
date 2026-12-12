@@ -1,0 +1,59 @@
+{
+  "id": "awq-quantization",
+  "name": "Activation-aware Weight Quantization",
+  "abbreviation": "AWQ",
+  "display_primary": "AWQ 量化",
+  "display_secondary": "Activation-aware Weight Quantization",
+  "aliases": [
+    "AWQ 量化",
+    "激活感知权重量化",
+    "Activation-aware Weight Quantization"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "open-source-ai-ecosystem",
+    "gpu-computing"
+  ],
+  "domains": [
+    "machine-learning",
+    "natural-language-processing",
+    "high-performance-computing"
+  ],
+  "abstraction_level": "runtime_vm",
+  "tags": [
+    "quantization",
+    "inference"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "mit-university"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "quantization"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "transformer",
+      "context": "基于少量校准文本统计 Transformer 线性层输入激活幅值，通过等价通道缩放保护约 1% 关键权重通道免受低比特量化精度塌缩。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "gptq"
+    }
+  ],
+  "summary": "通过激活分布识别并缩放保护约 1% 显著权重通道的免反传 INT4 权重量化方法。",
+  "description": "## 机制\n\n激活感知权重量化（Activation-aware Weight Quantization, AWQ）由 MIT HAN Lab 于 2023 年提出，获 MLSys 2024 最佳论文奖，是大语言模型 4-bit 仅权重量化（Weight-Only Quantization, W4A16）最主流的工业算法之一。\n\nAWQ 的核心洞察在于：**大模型中并非所有权重同等重要，仅保留约 0.1%–1% 的显著权重通道（Salient Weights）不失真即可大幅避免量化后的困惑度崩塌；且判断显著通道的依据不是权重自身的绝对值，而是对应的输入激活幅值**。然而，直接对这 1% 权重保持 FP16 混合精度存储会破坏硬件规则访存效率。\n\n为此，AWQ 提出数学等价的**逐通道激活感知缩放（Per-Channel Scaling）**：将显著通道的权重乘以缩放系数 $s > 1$（提高其在统一 INT4 量化网格中的相对分辨率、降低相对舍入误差），同时在上一层输出或运行时将对应激活除以 $s$ 以保持前向乘积不变。缩放系数通过极小规模无标签校准集上的简单网格搜索确定，全程无需反向传播或逆海森矩阵求逆。\n\n## 工程优势与对比\n\n- **强泛化与防过拟合**：相比逐层拟合校准集误差重建权重的 GPTQ，AWQ 不直接修改权重分布去迎合校准集，因此在指令遵循、代码、多模态视觉语言模型（VLM）及域外任务上泛化表现往往更稳健。\n- **端到端推理加速**：配套发布的 TinyChat 与 Marlin/ExLlama 等反量化融合 GEMM 核函数已全面集成进 vLLM、SGLang、TensorRT-LLM 与 LMDeploy，可在显存带宽受限的自回归解码阶段带来 2–3 倍吞吐提升。\n\n## 参考\n\n- [AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration](https://arxiv.org/abs/2306.00978)\n- [MIT HAN Lab llm-awq 官方仓库](https://github.com/mit-han-lab/llm-awq)",
+  "status": "active",
+  "origin": "ai_draft",
+  "first_released": "2023-06-01",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 62,
+  "official_site": "https://arxiv.org/abs/2306.00978"
+}

@@ -1,0 +1,68 @@
+{
+  "id": "apfs",
+  "name": "APFS",
+  "abbreviation": "APFS",
+  "display_primary": "APFS",
+  "display_secondary": "Apple File System",
+  "aliases": [
+    "苹果文件系统",
+    "Apple File System",
+    "APFS 文件系统"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "macos-darwin-ecosystem",
+    "ios-ecosystem",
+    "operating_systems"
+  ],
+  "domains": [
+    "operating-systems",
+    "systems-programming"
+  ],
+  "abstraction_level": "kernel_os",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "os-mechanism"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "file-system"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "apple"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "copy-on-write",
+      "context": "元数据与文件克隆均基于写时复制设计，支持近零额外占用的文件克隆、只读快照与原子崩溃保护。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "encryption",
+      "context": "原生集成无加密、单密钥与每文件多密钥加密模式，结合硬件安全隔区保护静态文件与元数据。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "ext4"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "ntfs"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "zfs"
+    }
+  ],
+  "summary": "苹果为闪存与固态硬盘设计的写时复制文件系统，支持空间共享与原生加密。",
+  "description": "## 概述\n\nAPFS（Apple File System）是苹果研发并用于 macOS、iOS、iPadOS、watchOS 与 tvOS 的现代专有文件系统，自 2017 年起全面取代沿用数十年的 HFS+。它面向固态硬盘与闪存介质的并行低延迟特性重新设计，原生内建强加密、容器空间共享、快照与纳秒级时间戳。\n\n## 核心机制\n\n- **容器与空间共享（Space Sharing）**：APFS 引入容器（Container）作为存储池抽象，同一容器内可动态创建多个独立卷（Volume）并实时共享全部剩余物理空间，避免传统固定分区切分造成的容量碎片与重分区风险。\n- **写时复制与克隆/快照**：对目录元数据采用写时复制（Copy-on-Write）提交以保障崩溃一致性（无需传统二次写日志）；在同一卷内复制大文件时仅生成共享物理块的轻量元数据克隆（Clone），后续修改按块分离，大幅降低 SSD 写入量并支撑 Time Machine 本地只读快照。\n- **原生多密钥加密与元数据校验**：与苹果设备硬件加密引擎协同，支持针对敏感文件与不同数据保护等级分配独立密钥，并对文件系统元数据计算 Fletcher-64 校验和。\n\n## 边界与应用\n\nAPFS 默认仅对元数据而非用户文件数据块执行端到端校验和，也不提供类似 ZFS/Btrfs 的原生跨盘软件 RAID 自愈能力。此外，其面向闪存的写时复制碎片特征在传统机械硬盘（HDD）上的顺序读写表现通常逊于 HFS+，且开源跨平台读写支持较为有限。\n\n## 参考\n\n- [Apple Developer: About Apple File System](https://developer.apple.com/documentation/foundation/file_system/about_apple_file_system)\n- [Apple File System Reference (PDF)](https://developer.apple.com/support/downloads/Apple-File-System-Reference.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "first_released": "2017-03-27",
+  "last_reviewed": "2026-12-12",
+  "importance": 3,
+  "popular": 74,
+  "official_site": "https://developer.apple.com/documentation/foundation/file_system/about_apple_file_system"
+}

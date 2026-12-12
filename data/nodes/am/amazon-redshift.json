@@ -1,0 +1,88 @@
+{
+  "id": "amazon-redshift",
+  "name": "Amazon Redshift",
+  "display_primary": "Amazon Redshift",
+  "display_secondary": "AWS 云数据仓库",
+  "aliases": [
+    "AWS Redshift",
+    "Redshift",
+    "亚马逊 Redshift"
+  ],
+  "type": "product",
+  "domains": [
+    "databases",
+    "data-engineering",
+    "cloud-infrastructure"
+  ],
+  "ecosystems": [
+    "database-ecosystem",
+    "big-data-ecosystem",
+    "public-cloud-ecosystem"
+  ],
+  "abstraction_level": "application_tool",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-product"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "aws"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "postgresql",
+      "context": "早期代码库源自基于 PostgreSQL 8.0.2 的 ParAccel MPP 引擎，并逐步演进为云原生托管列式数据仓库。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "data-warehouse"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "olap"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "column-store"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "storage-compute-disaggregation"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "s3",
+      "context": "通过 Redshift Managed Storage（RA3）与 Redshift Spectrum 将持久化数据托管于 S3 并支持直接联邦查询数据湖文件。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sql",
+      "context": "提供兼容 PostgreSQL 协议的 ANSI SQL 接口，支持物化视图、窗口函数与高并发 BI 查询。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "google-bigquery",
+      "context": "作为 AWS 与 GCP 各自的核心全托管云数据仓库服务展开直接竞争。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "snowflake-data-cloud",
+      "context": "在企业云上数仓选型中，对比深度集成 AWS 生态的 Redshift 与跨云独立的 Snowflake。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "clickhouse",
+      "context": "在海量日志与实时商业分析场景下与开源列式数据库 ClickHouse 竞争。"
+    }
+  ],
+  "summary": "AWS 全托管大规模并行列式云数据仓库，支持集群与 Serverless 弹性分析。",
+  "description": "## 机制\n\nAmazon Redshift 是 AWS 于 2013 年正式推出的全托管云数据仓库服务，开创了云时代低成本 MPP（大规模并行处理）数仓的普及浪潮。其架构经历了从共享无存储（Shared-Nothing）向存算分离的持续演进：\n\n1. **MPP 并行架构与列式存储**：集群由负责查询解析优化的 Leader Node 与多个按 Slice 划分的 Compute Node 组成；表数据按列存储并自动应用 Zone Map 块元数据与列压缩编码，通过排序键（Sort Key）和分布键（Distribution Key）控制局部性与跨节点网络混洗。\n2. **RA3 存算分离与 Serverless**：新一代 RA3 实例引入 Redshift Managed Storage（RMS），将热数据缓存于本地高速 NVMe SSD、冷数据自动透明分层至 Amazon S3；Redshift Serverless 则进一步屏蔽集群容量规划，按计算单位（RPU）自动扩缩容。\n3. **湖仓联邦与零 ETL 集成**：通过 Redshift Spectrum 与 AWS Glue Catalog 可直接用 SQL 查询 S3 上的 Parquet 与 Apache Iceberg 表；并与 Amazon Aurora、DynamoDB 等提供 Zero-ETL 近实时同步能力。\n\n## 边界与应用\n\nRedshift 极度契合已深度部署于 AWS 生态的企业分析架构；但在非 AWS 多云环境下缺乏跨云部署灵活性，且传统预置集群模式在并发波峰、表空间 Vacuum 维护及分布键调优上仍需一定治理经验。\n\n## 参考\n\n- [AWS Documentation: Amazon Redshift](https://docs.aws.amazon.com/redshift/)\n- [SIGMOD 2015: Amazon Redshift and the Case for Simpler Data Warehouses](https://dl.acm.org/doi/10.1145/2723372.2742795)",
+  "status": "active",
+  "origin": "ai_draft",
+  "first_released": "2013-02-15",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 74,
+  "official_site": "https://aws.amazon.com/redshift/"
+}

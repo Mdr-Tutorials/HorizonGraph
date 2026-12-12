@@ -1,0 +1,62 @@
+{
+  "id": "iommu",
+  "name": "IOMMU",
+  "abbreviation": "IOMMU",
+  "display_primary": "IOMMU",
+  "display_secondary": "Input-Output Memory Management Unit",
+  "aliases": [
+    "输入输出内存管理单元",
+    "I/O 内存管理单元",
+    "SMMU",
+    "Intel VT-d",
+    "AMD-Vi"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot",
+    "virtualization-ecosystem",
+    "x86-ecosystem",
+    "arm-ecosystem",
+    "risc-v-ecosystem"
+  ],
+  "domains": [
+    "computer-architecture",
+    "operating-systems",
+    "virtualization",
+    "security"
+  ],
+  "abstraction_level": "hardware",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "computer-architecture"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "virtual-memory",
+      "context": "将虚拟内存页表翻译范式扩展至外设总线，把设备可见的 I/O 虚拟地址（IOVA）动态映射为系统物理地址。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dma",
+      "context": "拦截并重映射外设发起的直接内存访问（DMA）事务，防止恶意或故障设备越界读写任意宿主内存。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "page-table",
+      "context": "按设备标识维护独立多级 I/O 页表与 IOTLB 缓存，为每个 PCIe 设备或 VF 提供独立地址域。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "hardware-assisted-virtualization"
+    }
+  ],
+  "summary": "将设备 DMA 地址映射到物理内存并提供设备隔离与直通虚拟化的硬件单元。",
+  "description": "## 概述\n\nIOMMU（Input-Output Memory Management Unit，输入输出内存管理单元）是位于外设总线（如 PCIe）与系统主存之间的硬件地址翻译与访问控制单元。正如 CPU 内部的 MMU 为软件进程提供虚拟地址翻译与内存保护，IOMMU 为支持 DMA 的外部设备提供 I/O 虚拟地址（IOVA）到主机物理地址（HPA）的页表映射与权限隔离。主流硬件实现包括 Intel VT-d、AMD-Vi、Arm SMMU 以及 RISC-V IOMMU。\n\n## 核心机制\n\n- **DMA 重映射与防越界保护**：没有 IOMMU 时，具备总线主控能力的网卡、GPU 或 Thunderbolt 外设可直接访问任意物理内存，一旦驱动故障或遭受物理 DMA 攻击即可突破内核防线。启用 IOMMU 后，内核按设备或 IOMMU 组建立独立页表，仅暴露显式映射的 DMA 缓冲区，并将离散物理页拼合为设备视角下连续的 IOVA 区间。\n- **设备直通与中断重映射**：在 KVM/VFIO 等虚拟化场景中，IOMMU 支持二阶段地址翻译，将物理 GPU、NVMe 或 SR-IOV 虚拟功能（VF）安全直通给虚拟机独占使用，使客户机驱动直接编程硬件并绕过宿主模拟层；同时通过中断重映射（Interrupt Remapping）校验并路由 MSI/MSI-X 中断，阻止恶意伪造中断注入。\n- **共享虚拟地址（SVA）与 IOTLB**：结合 PCIe PASID（进程地址空间 ID）与 PRI（页请求接口），现代 IOMMU 允许 GPU 或 AI 加速器直接与 CPU 共享进程页表并按需触发缺页，配合硬件 IOTLB 与设备端 ATC 缓存降低翻译延迟。\n\n## 边界与应用\n\n开启严格模式的 IOMMU 映射与解映射会在高频小包网络或存储 I/O 场景引入 IOTLB 刷新开销（因此 Linux 提供直通模式、延迟批刷新与静态缓冲池优化）。此外，设备隔离粒度受主板 PCIe 拓扑与 ACS（访问控制服务）支持限制，同一 IOMMU 组内无法隔离的设备必须成组直通。\n\n## 参考\n\n- [Linux Kernel Documentation: IOMMU Userspace API & Driver API](https://docs.kernel.org/driver-api/iommu.html)\n- [Intel Virtualization Technology for Directed I/O (VT-d) Architecture Specification](https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html)\n- [Arm System Memory Management Unit (SMMU) Architecture Specification](https://developer.arm.com/documentation/ihi0070/latest/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 63,
+  "official_site": "https://docs.kernel.org/driver-api/iommu.html"
+}

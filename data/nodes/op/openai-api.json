@@ -1,0 +1,73 @@
+{
+  "id": "openai-api",
+  "name": "OpenAI API",
+  "display_primary": "OpenAI API",
+  "display_secondary": "OpenAI 模型接口平台",
+  "aliases": [
+    "OpenAI 开放平台",
+    "OpenAI 开发者 API",
+    "OpenAI Platform",
+    "Chat Completions API",
+    "OpenAI Responses API"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "llm-agent-ecosystem",
+    "public-cloud-ecosystem"
+  ],
+  "domains": [
+    "machine-learning",
+    "api-engineering",
+    "agent-development"
+  ],
+  "abstraction_level": "application_tool",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "maas"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "openai"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "gpt",
+      "context": "通过统一模型接口提供 GPT 系列语言与多模态基础模型的在线推理、微调与批处理服务。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "openai-o3",
+      "context": "通过 Responses 与推理端点托管 o 系列深度推理模型，支持可调推理投入度。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "openai-whisper",
+      "context": "在音频转写与多语种语音翻译接口中提供 Whisper 系列语音识别能力。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "function-calling",
+      "context": "支持工具声明与结构化函数参数输出，用于将模型连接至外部 API 与业务系统。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "structured-output",
+      "context": "提供基于 JSON Schema 约束解码的严格结构化输出模式，保障下游解析可靠性。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sse",
+      "context": "在流式生成接口中通过 Server-Sent Events 逐块向客户端推送文本增量与事件流。"
+    }
+  ],
+  "summary": "OpenAI 官方模型服务平台，提供 GPT、o 系列推理模型与多模态托管 API。",
+  "description": "## 概述\n\nOpenAI API 是 OpenAI 面向开发者与企业提供的模型即服务（MaaS）商业接口平台，最早于 2020 年 6 月推出。它与面向终端消费者的 ChatGPT 产品分属不同交付面：OpenAI API 按 token 计费，提供独立的 API 密钥、组织与项目管理、速率限制分级（Usage Tiers）以及默认不将 API 请求数据用于模型训练的企业数据边界。\n\n## 核心接口演进与能力\n\n- **协议事实标准**：早期的 Chat Completions API（`/v1/chat/completions`）因简洁的消息数组与流式 SSE 约定，成为整个开源推理引擎（如 vLLM、SGLang、Ollama）和第三方 MaaS 平台普遍兼容的“OpenAI 兼容接口”事实标准。\n- **Responses API 与智能体原语**：随着长程工具调用与推理模型普及，OpenAI 推出新一代 Responses API，将多轮状态管理、内置网络检索/文件检索/代码解释器工具、结构化输出（Structured Outputs）与推理模型调用整合到统一事件流模型中。\n- **全模态与工程特性**：除文本与多模态生成外，平台涵盖实时低延迟语音（Realtime API，基于 WebRTC/WebSocket）、Whisper 语音转写、文本嵌入（Embeddings）、图像生成、异步批处理（Batch API，降低离线作业成本）、Prompt Caching 与托管微调（SFT/DPO/RFT）。\n\n## 边界说明\n\nOpenAI API 直接运行于 OpenAI 托管端点；若企业需要依托自有云账号、私有网络（VNet）与区域数据驻留合规体系调用同源模型，则通常需经由 Azure OpenAI 等独立云托管服务，其计费、SLA 与内容过滤策略与 OpenAI 直连平台存在差异。\n\n## 参考\n\n- [OpenAI API 官方文档](https://platform.openai.com/docs/overview)\n- [OpenAI API Reference](https://platform.openai.com/docs/api-reference/introduction)\n- [OpenAI Enterprise Privacy 与 API 数据政策](https://openai.com/enterprise-privacy/)\n",
+  "status": "active",
+  "origin": "ai_draft",
+  "first_released": "2020-06-11",
+  "last_reviewed": "2026-12-12",
+  "importance": 5,
+  "popular": 93,
+  "official_site": "https://platform.openai.com/docs/overview"
+}

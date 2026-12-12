@@ -1,0 +1,69 @@
+{
+  "id": "address-sanitizer",
+  "name": "AddressSanitizer",
+  "abbreviation": "ASan",
+  "display_primary": "AddressSanitizer",
+  "display_secondary": "内存错误检测工具 (ASan)",
+  "aliases": [
+    "地址消毒器",
+    "ASan",
+    "内存地址检测器",
+    "AddressSanitizer"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "llvm-ecosystem",
+    "native-cpp-ecosystem",
+    "rust-ecosystem"
+  ],
+  "domains": [
+    "software-testing",
+    "security",
+    "compilers",
+    "systems-programming"
+  ],
+  "abstraction_level": "application_tool",
+  "tags": [
+    "compiler",
+    "open-source"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "testing-and-quality-tool"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "llvm"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "google"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "buffer-overflow",
+      "context": "通过编译期访存插桩与红区影子内存检测堆、栈与全局变量缓冲区越界及释放后使用等内存破坏错误。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "clang"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "gcc"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "libfuzzer"
+    }
+  ],
+  "summary": "基于编译期插桩与影子内存的快速动态检测工具，捕捉越界与释放后使用。",
+  "description": "## 概述\n\nAddressSanitizer（简称 ASan）是由 Google 研究团队提出并集成进 LLVM/Clang、GCC 与 MSVC 的快速动态内存错误检测工具。它能够在测试与模糊测试运行期间精准捕获堆/栈/全局缓冲区越界读写、释放后使用（Use-After-Free）、返回后使用（Use-After-Return）、双重释放以及（配合 LeakSanitizer）内存泄漏，而平均运行速度开销仅约 2 倍，远低于基于动态二进制插桩的 Valgrind Memcheck（通常 10–20 倍）。\n\n## 核心机制\n\n- **紧凑影子内存（Shadow Memory）编码**：ASan 利用虚拟地址空间的直接线性映射规则（典型为 `(addr >> 3) + ShadowOffset`），用 1 字节影子内存编码对应 8 字节应用内存的可寻址状态（0 表示全部合法，1–7 表示前 k 字节合法，负值表示各类“中毒”不可访问区域）。每次访存前由编译器插入极短的移位查表指令，仅当影子值非零时才进入慢路径检查并立刻报错打印精确堆栈。\n- **红区（Redzone）与隔离区（Quarantine）**：替换标准 `malloc`/`free` 实现，在每个堆分配块、栈帧局部变量与全局变量两侧填充不可访问的中毒红区以拦截越界；被释放的堆内存不会立即复用，而是先置毒并放入 FIFO 隔离队列一段时间，从而高概率捕捉悬垂指针造成的 Use-After-Free。\n- **内核与硬件演进**：衍生出面向操作系统内核的 KASAN（Kernel AddressSanitizer）以及利用 Arm Top-Byte Ignore（TBI）和 Memory Tagging Extension（MTE）大幅降低内存占用的 HWASan，适用于 Android 等内存敏感移动端与生产级采样排查。\n\n## 边界与应用\n\nASan 依赖编译期插桩（`-fsanitize=address`），未重新编译的第三方二进制库内部的内存读写仅能通过标准库拦截器部分检测；其影子内存与红区隔离机制也会带来约 2–3 倍的实际物理内存开销，且不支持检测未初始化内存读取（需使用 MemorySanitizer）或数据竞争（需使用 ThreadSanitizer）。在 CI 回归测试与 libFuzzer 持续模糊测试中，ASan 已成为 C/C++ 及含 `unsafe` Rust 代码库的标准防线。\n\n## 参考\n\n- [Clang Documentation: AddressSanitizer](https://clang.llvm.org/docs/AddressSanitizer.html)\n- [Serebryany et al. (USENIX ATC 2012): AddressSanitizer: A Fast Address Sanity Checker](https://www.usenix.org/conference/atc12/technical-sessions/presentation/serebryany)\n- [Google Sanitizers Wiki](https://github.com/google/sanitizers/wiki/AddressSanitizer)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 75,
+  "official_site": "https://clang.llvm.org/docs/AddressSanitizer.html"
+}

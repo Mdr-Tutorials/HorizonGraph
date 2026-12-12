@@ -1,0 +1,73 @@
+{
+  "id": "mmap",
+  "name": "mmap",
+  "display_primary": "mmap",
+  "display_secondary": "内存映射系统调用",
+  "aliases": [
+    "内存映射",
+    "Memory-Mapped I/O",
+    "mmap 系统调用"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "operating_systems",
+    "linux-gnu-ecosystem",
+    "macos-darwin-ecosystem"
+  ],
+  "domains": [
+    "operating-systems",
+    "systems-programming",
+    "low-latency-systems"
+  ],
+  "abstraction_level": "kernel_os",
+  "tags": [
+    "zero-copy"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "api-specification"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "posix"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "system-call"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "virtual-memory",
+      "context": "将文件对象、设备内存或匿名物理页直接映射进调用进程的虚拟地址空间供普通访存指令读写。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "page-table",
+      "context": "内核维护虚拟内存区域（VMA）并按需填充进程页表项以关联虚拟地址与页缓存物理帧。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "page-fault",
+      "context": "遵循按需分页机制，首次访问映射地址时触发缺页中断并由内核从存储加载或分配零页。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "copy-on-write",
+      "context": "私有映射（MAP_PRIVATE）依赖写时复制机制，使多进程共享只读代码与数据页直到发生写入。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "zero-copy",
+      "context": "用户态程序直接通过指针访问内核页缓存，省去传统 read/write 在内核与用户缓冲区之间的数据复制。"
+    }
+  ],
+  "summary": "将文件或设备直接映射至进程虚拟地址空间的 POSIX 系统调用接口。",
+  "description": "## 概述\n\n`mmap`（Memory Map）是 POSIX 标准定义的核心操作系统接口，用于在调用进程的虚拟地址空间中创建新的内存映射。它既可将常规文件或字符设备映射到进程地址空间实现内存映射 I/O，也可通过匿名映射（`MAP_ANONYMOUS`）向操作系统直接申请大块堆内存，是动态链接库加载、进程间共享内存（IPC）、现代内存分配器与高性能嵌入式数据库（如 LMDB）的底层基石。\n\n## 核心机制\n\n- **按需分页与页缓存直访**：调用 `mmap` 时内核通常仅在进程地址空间登记一段虚拟内存区域（VMA），并不立即将完整文件读入物理内存。当 CPU 首次读写映射地址时触发缺页异常（Page Fault），内核才分配物理页或将底层文件页加载至操作系统页缓存并建立页表映射，从而消除用户态与内核态之间额外的 `read`/`write` 内存拷贝。\n- **共享与私有映射语义**：`MAP_SHARED` 将写入直接反映到底层页缓存并可跨多个映射同一文件的进程立即可见，配合 `msync` 控制脏页刷盘；`MAP_PRIVATE` 则采用写时复制（Copy-on-Write），常用于加载可执行文件与共享库只读段或实现只读快照隔离。\n- **地址空间权限控制**：通过 `PROT_READ`、`PROT_WRITE`、`PROT_EXEC` 结合硬件页表位实施精细读写执行保护，配合 `mprotect`、`madvise` 与 `munmap` 管理生命周期与预取策略。\n\n## 边界与应用\n\n尽管 `mmap` 编程模型优雅且在大文件随机只读访问时开销极低，在高性能数据库或存储引擎中使用时仍面临诸多工程陷阱：缺页阻塞难以像异步 I/O 一样精确调度、后台脏页回写难以由应用精确控制刷盘顺序（影响事务持久性）、映射变更触发多核 TLB Shootdown 导致扩展性下降，以及底层存储 I/O 错误会以难以优雅捕获的 `SIGBUS` 信号交付进程。\n\n## 参考\n\n- [POSIX.1-2024: mmap Specification](https://pubs.opengroup.org/onlinepubs/9799919799/functions/mmap.html)\n- [Linux man-pages: mmap(2)](https://man7.org/linux/man-pages/man2/mmap.2.html)\n- [Crotty et al. (CIDR 2022): Are You Sure You Want to Use MMAP in Your Database Management System?](https://db.cs.cmu.edu/mmap-cidr2022/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 5,
+  "popular": 82,
+  "official_site": "https://pubs.opengroup.org/onlinepubs/9799919799/functions/mmap.html"
+}

@@ -1,0 +1,61 @@
+{
+  "id": "prefix-caching",
+  "name": "Prefix Caching",
+  "display_primary": "前缀缓存",
+  "display_secondary": "Prefix Caching",
+  "aliases": [
+    "前缀缓存",
+    "提示词缓存",
+    "Prompt Caching",
+    "自动前缀缓存",
+    "RadixAttention"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "llm-agent-ecosystem",
+    "open-source-ai-ecosystem"
+  ],
+  "domains": [
+    "mlops",
+    "natural-language-processing",
+    "high-performance-computing"
+  ],
+  "abstraction_level": "runtime_vm",
+  "tags": [
+    "inference",
+    "batching"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "mlops-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "caching"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "kv-cache",
+      "context": "跨并发请求或多轮会话复用相同前缀词元序列对应的 KV Cache 张量，避免重复执行高算力开销的预填充（Prefill）前向计算。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "paged-attention",
+      "context": "借助分页 KV 块表、块级内容哈希或基数树（Radix Tree）索引实现多请求间的物理显存页零拷贝共享与 LRU 淘汰。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ttft",
+      "context": "直接削减长系统提示、工具定义与多轮历史上下文的重复 Prefill 耗时，显著压低首字延迟（TTFT）并节省推理算力成本。"
+    }
+  ],
+  "summary": "跨请求复用共享提示前缀 KV Cache 以跳过重复预填充、大幅降低 TTFT 的推理优化。",
+  "description": "## 机制\n\n前缀缓存（Prefix Caching，在云厂商 API 产品层面常称为 Prompt Caching）是大语言模型推理服务的核心系统优化机制。得益于因果注意力掩码（Causal Attention Mask）的下三角特性，序列前 $k$ 个词元生成的 Key/Value 状态仅取决于这 $k$ 个前缀词元本身，完全不受后续词元变化影响。因此，只要不同请求或同一多轮会话的相邻轮次共享完全一致的词元前缀，推理引擎即可直接复用已驻留于显存（乃至分级卸载至主机 DRAM/NVMe）的 KV Cache 块，仅对新增的后缀差异部分执行 Prefill 计算。\n\n## 核心实现架构\n\n- **块级内容哈希（Block-level Hashing）**：以 vLLM Automatic Prefix Caching（APC）为代表，将词元序列按固定块大小（如 16 或 32 tokens）切分，每一块以“前序块链哈希 + 本块词元序列”作为唯一键映射到分页显存物理块，配合引用计数与 LRU 驱逐策略实现零拷贝跨请求共享。\n- **基数树索引（RadixAttention）**：由 SGLang 系统化推广，将所有活跃与历史请求的 KV 缓存组织为一棵压缩基数树（Radix Tree），天然支持动态变长最长前缀匹配、多分支树状搜索（Tree-of-Thought）与多轮智能体工具调用状态共享。\n- **分布式前缀感知路由**：在多副本推理集群中，前端网关引入缓存感知调度（Cache-Aware Routing），优先将拥有相同会话 ID 或前缀哈希的请求导向对应 KV 缓存已预热的实例，并结合 PD 分离架构与分布式 KV 池进一步放大命中率。\n\n## 工程最佳实践与局限\n\n前缀缓存对词元序列具有严格的**逐比特前缀匹配要求**：若在系统提示开头插入动态时间戳、随机 UUID 或频繁变动工具列表顺序，将导致整段缓存瞬间失效。因此智能体工程普遍遵循“静态指令与工具定义置顶、长参考资料居中、动态会话与查询置底”的提示词分层排布原则；多租户部署中亦需通过租户命名空间隔离防止跨用户侧信道时序探测。\n\n## 参考\n\n- [SGLang: Efficient Execution of Structured Language Model Programs（RadixAttention）](https://arxiv.org/abs/2312.07104)\n- [vLLM Automatic Prefix Caching 设计文档](https://docs.vllm.ai/en/latest/design/prefix_caching/)\n- [Anthropic Prompt Caching 技术说明](https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 5,
+  "popular": 68,
+  "official_site": "https://arxiv.org/abs/2312.07104"
+}

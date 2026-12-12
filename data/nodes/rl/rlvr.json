@@ -1,0 +1,64 @@
+{
+  "id": "rlvr",
+  "name": "Reinforcement Learning with Verifiable Rewards",
+  "abbreviation": "RLVR",
+  "display_primary": "RLVR",
+  "display_secondary": "可验证奖励强化学习",
+  "aliases": [
+    "可验证奖励强化学习",
+    "基于可验证奖励的强化学习",
+    "Reinforcement Learning with Verifiable Rewards"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "llm-agent-ecosystem",
+    "open-source-ai-ecosystem"
+  ],
+  "domains": [
+    "reinforcement-learning",
+    "natural-language-processing",
+    "machine-learning"
+  ],
+  "abstraction_level": "theoretical",
+  "tags": [
+    "training"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "reinforcement-learning-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "reinforcement-learning"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "rlhf",
+      "context": "将主观且易受奖励黑客攻击的神经人类偏好奖励模型替换为数学等价判定、单元测试或形式化证明器等客观确定性验证器，实现可规模扩展的推理强化学习。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "grpo",
+      "context": "在主流开源推理模型训练中常以 GRPO 或 PPO 变体作为策略优化器，结合批量采样与自动验证器产出二值或分层奖励。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cot",
+      "context": "在不对中间推理步骤施加人工监督的前提下，通过最终答案可验证奖励自发激励模型扩展长思维链并涌现回溯反思行为。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "test-time-compute"
+    }
+  ],
+  "summary": "以数学校验、单测等确定性规则信号替代主观奖励模型的推理强化学习范式。",
+  "description": "## 机制\n\n可验证奖励强化学习（Reinforcement Learning with Verifiable Rewards, RLVR）是驱动新一代深度推理大模型（如 OpenAI o1/o3、DeepSeek-R1 与 AllenAI Tülu 3 等）的核心后训练范式。其命名由 AllenAI 在 2024 年 11 月的 Tülu 3 技术报告中明确普及，核心思想在于：对于存在客观正确标准的任务领域（数学解题、竞赛编程、软件仓库修补、形式化定理证明、逻辑谜题、结构化指令遵循），直接采用确定性程序或沙箱执行结果作为奖励函数（验证通过得 1 分，失败得 0 分，辅以少量格式规范奖励），从而取代传统 RLHF 中基于人类偏好拟合的神经奖励模型。\n\n## 为何突破 RLHF 瓶颈\n\n- **抵御奖励黑客（Reward Hacking）**：传统神经奖励模型在高强度 RL 优化下极易被策略模型找到高分漏洞（如输出冗长华丽但事实错误的“奉承文本”）；而确定性验证器（符号数学化简器、编译器与隐藏单元测试套件）提供难以伪造的客观反馈，允许投入远超传统 RLHF 的在线探索算力。\n- **长推理行为涌现**：正如 DeepSeek-R1-Zero 所展示，仅凭格式与答案可验证奖励进行大规模强化学习，基座模型便会自发学会延长思维链、分步验算、发现矛盾后回溯重算（“Aha Moment”），无需昂贵的人工标注推理过程数据。\n\n## 边界与挑战\n\nRLVR 高度依赖任务的可自动验证性：在创意写作、开放式商业分析、人际沟通等缺乏唯一真值的领域难以直接构造规则验证器，当前研究正探索将 RLVR 与生成式评判模型（Generative Reward Model）、Rubric 细粒度评分准则以及多轮真实环境工具交互结合，以将可验证信号泛化到更广泛的智能体任务。\n\n## 参考\n\n- [Tülu 3: Pushing Frontiers in Open Language Model Post-Training（提出 RLVR 命名）](https://arxiv.org/abs/2411.15124)\n- [DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning](https://arxiv.org/abs/2501.12948)",
+  "status": "active",
+  "origin": "ai_draft",
+  "first_released": "2024-11-22",
+  "last_reviewed": "2026-12-12",
+  "importance": 5,
+  "popular": 68,
+  "official_site": "https://arxiv.org/abs/2411.15124"
+}

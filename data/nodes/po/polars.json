@@ -1,0 +1,79 @@
+{
+  "id": "polars",
+  "name": "Polars",
+  "display_primary": "Polars",
+  "display_secondary": "Rust 高性能 DataFrame 库",
+  "aliases": [
+    "Polars DataFrame",
+    "Polars 查询引擎"
+  ],
+  "type": "library",
+  "domains": [
+    "data-engineering",
+    "databases",
+    "systems-programming"
+  ],
+  "ecosystems": [
+    "rust-ecosystem",
+    "python-ecosystem",
+    "big-data-ecosystem"
+  ],
+  "abstraction_level": "framework_library",
+  "tags": [
+    "open-source",
+    "vectorization",
+    "zero-copy"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-data-library"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "rust",
+      "context": "核心 DataFrame 算子、查询优化器与多线程调度引擎均以 Rust 原生实现，彻底规避 Python GIL 制约。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "arrow",
+      "context": "底层采用 Apache Arrow 列式内存布局，支持与 PyArrow、DuckDB 等工具零拷贝互操作。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "vectorized-execution"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "column-store"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "simd-vectorization",
+      "context": "在列式块运算中广泛运用 SIMD 向量化与无锁多线程并行充分释放现代多核 CPU 吞吐。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "parquet",
+      "context": "内置多线程 Parquet 读写与投影/谓词下推，支持直接流式处理超过单机内存上限的大型文件。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "python",
+      "context": "通过 PyO3 提供一等 Python API，广泛用于数据科学特征工程与轻量级数据管线。"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "pandas",
+      "context": "针对 pandas 单线程受限于 GIL、即时求值导致高内存膨胀等痛点，转向基于 Rust 与 Arrow 的多线程惰性优化引擎。"
+    }
+  ],
+  "summary": "基于 Rust 与 Arrow 的多线程惰性求值高性能 DataFrame 查询库。",
+  "description": "## 机制\n\nPolars 由 Ritchie Vink 创建，是一款以 Rust 编写核心引擎、以 Python / Rust / Node.js / SQL 为交互入口的新一代高性能 DataFrame 与进程内分析查询库，广泛被视为现代单机数据工程生态中替代传统 pandas 的代表方案。\n\n1. **惰性 API 与关系型查询优化器（LazyFrame）**：除即时执行的 `DataFrame` 外，Polars 鼓励通过 `LazyFrame` 与声明式表达式（Expression API）构建逻辑执行计划，在触发 `.collect()` 前自动执行**谓词下推（Predicate Pushdown）、投影下推（Projection Pushdown）、公共子表达式消除（CSE）与切片下推**。\n2. **Arrow 列式内存与多线程向量化**：底层数据结构遵循 Apache Arrow 列式内存模型，算子全部在 Rust 侧无 GIL 并发执行，并深度结合 SIMD 向量化与缓存友好分块（ChunkedArray）。\n3. **流式引擎与 GPU 后端**：通过新一代流式执行引擎支持超内存（Out-of-Core）分块处理大型 Parquet/CSV/Iceberg 数据集，并联合 NVIDIA RAPIDS cuDF 提供可选 GPU 加速后端。\n\n## 边界与应用\n\nPolars 在数百万至数十亿行规模的单机特征工程、ETL 与交互式数据清洗场景中常比传统 pandas 快一个数量级且内存占用大幅降低；但在跨多台机器的超大规模分布式集群调度方面仍以单机/单节点强算力为主（分布式扩展 Polars Cloud 处于商业化演进阶段）。\n\n## 参考\n\n- [Polars Official User Guide](https://docs.pola.rs/)\n- [Polars GitHub Repository](https://github.com/pola-rs/polars)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 68,
+  "official_site": "https://pola.rs"
+}

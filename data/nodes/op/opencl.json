@@ -1,0 +1,58 @@
+{
+  "id": "opencl",
+  "name": "OpenCL",
+  "abbreviation": "OpenCL",
+  "display_primary": "OpenCL",
+  "display_secondary": "Open Computing Language",
+  "aliases": [
+    "开放计算语言",
+    "Open Computing Language",
+    "OpenCL 规范"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "gpu-computing",
+    "graphics-api-ecosystem",
+    "hardware_iot"
+  ],
+  "domains": [
+    "high-performance-computing",
+    "computer-architecture",
+    "systems-programming"
+  ],
+  "abstraction_level": "runtime_vm",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "api-specification"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "khronos-group",
+      "context": "由 Khronos Group OpenCL 工作组制定跨厂商异构计算 API 与语言规范，并维护官方一致性测试套件。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "spir-v",
+      "context": "自 OpenCL 2.1 起将 SPIR-V 作为标准核函数中间二进制输入格式，支持跨语言前端与离线编译分发。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "simd-architecture",
+      "context": "通过 NDRange、工作项与工作组执行模型将统一并行核函数映射到 GPU SIMT 与 CPU SIMD 硬件单元。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "openmp"
+    }
+  ],
+  "summary": "Khronos 维护的跨厂商异构并行计算开放标准，覆盖 CPU、GPU 与 FPGA。",
+  "description": "## 概述\n\nOpenCL（Open Computing Language，开放计算语言）最初由苹果发起并与多家芯片厂商协作提交，自 2008 年起由 Khronos Group 维护的跨厂商、跨平台异构并行计算开放标准。它定义了一套面向主机端的 C API 与面向加速设备的类 C/C++ 核函数语言（OpenCL C / C++ for OpenCL），使同一套并行计算程序能够面向多核 CPU、独立/集成 GPU、DSP 与 FPGA 统一编排执行。\n\n## 核心机制\n\n- **平台、执行与分层内存抽象**：主机应用通过上下文（Context）与命令队列（Command Queue）向不同厂商的计算设备提交核函数执行与数据传输任务；并行任务按一至三维索引空间（NDRange）划分为工作组（Work-Group）与工作项（Work-Item），显式区分全局内存、常量内存、工作组共享局部内存（Local Memory）与私有寄存器，指导开发者贴近真实硬件内存层次优化带宽。\n- **SPIR-V 生态收敛与模块化 3.0 规范**：早期 OpenCL 依赖驱动在运行期即时编译源码，存在前端分歧与冷启动开销；OpenCL 2.1/3.0 引入 SPIR-V 作为标准二进制中间表示并把 2.x 复杂特性（如共享虚拟内存 SVM、设备端入队）调整为可查询可选扩展，显著降低跨硬件厂商实现门槛，同时支撑高层单源码 C++ 标准 SYCL 运行其上。\n- **多硬件与开源驱动实现**：除 Intel、AMD、Qualcomm、Arm 与 NVIDIA 的官方驱动外，开源界还拥有 PoCL（Portable Computing Language）及 Mesa 的 Rusticl 实现。\n\n## 边界与应用\n\nOpenCL 虽实现了广泛跨厂商覆盖，但“代码可移植”并不自动等于“性能可移植”——针对某款 GPU 调优的工作组尺寸与局部内存布局迁移到其他架构后往往需重新调优。在前沿深度学习领域，因早期厂商支持节奏不一（如苹果在 macOS 弃用 OpenCL 转向 Metal、NVIDIA 长期仅停留在 1.2 直到 3.0 才跟进），主流 AI 训练生态更多向 CUDA、ROCm、Vulkan Compute、WebGPU 与 Triton/SYCL 分流，而 OpenCL 在图像处理（OpenCV）、视频后期、嵌入式移动 GPU 与 FPGA 异构加速中仍保有稳固存量。\n\n## 参考\n\n- [Khronos Group: OpenCL Overview & Registry](https://www.khronos.org/opencl/)\n- [OpenCL 3.0 Specification](https://registry.khronos.org/OpenCL/specs/3.0-unified/html/OpenCL_API.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "first_released": "2008-12-08",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 76,
+  "official_site": "https://www.khronos.org/opencl/"
+}

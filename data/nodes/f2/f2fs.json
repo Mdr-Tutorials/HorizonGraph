@@ -1,0 +1,54 @@
+{
+  "id": "f2fs",
+  "name": "F2FS",
+  "abbreviation": "F2FS",
+  "display_primary": "F2FS",
+  "display_secondary": "Flash-Friendly File System",
+  "aliases": [
+    "闪存友好文件系统",
+    "Flash-Friendly File System",
+    "F2FS 文件系统"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "linux-gnu-ecosystem",
+    "android-ecosystem",
+    "operating_systems"
+  ],
+  "domains": [
+    "operating-systems",
+    "systems-programming",
+    "embedded-systems"
+  ],
+  "abstraction_level": "kernel_os",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "os-mechanism"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "file-system"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "samsung"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "xfs"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "zfs"
+    }
+  ],
+  "summary": "面向 NAND 闪存与移动设备的日志结构文件系统，降低写放大并优化随机写。",
+  "description": "## 概述\n\nF2FS（Flash-Friendly File System）是由三星电子于 2012 年设计并合入 Linux 3.8 主线内核的日志结构文件系统（Log-Structured File System, LFS）。其设计紧密贴合 NAND 闪存及内建闪存转换层（FTL）的物理特性，如今已成为 Android 智能手机与众多嵌入式 Linux 设备中替代 ext4 的主流数据分区文件系统。\n\n## 核心机制\n\n- **FTL 感知的异地顺序追加与冷热分离**：NAND 闪存写入前必须先按大擦除块执行擦除，小粒度随机覆写会导致严重的 FTL 垃圾回收与写放大。F2FS 将磁盘划分为对齐闪存段（Segment）与区（Section/Zone）的多条并发日志流，依据数据访问频率将热/温/冷节点与数据块写入不同活动日志，避免冷热数据混杂并提升垃圾回收效率。\n- **节点地址表（NAT）化解游走树问题**：经典日志结构文件系统在更新叶节点时会引发祖先指针级联重写（Wandering Tree Problem）。F2FS 引入定长间接索引表 NAT 将逻辑节点 ID 映射到物理块地址，更新数据块时仅需修改对应直接节点及 NAT 表项，阻断向上传播开销。\n- **双检查点与前滚恢复**：通过成对超级块与检查点机制保证崩溃一致性，同时对频繁调用 `fsync` 的 SQLite 等移动应用负载采用轻量级前滚恢复（Roll-Forward Recovery），无需每次刷写全局检查点即可保证持久性。\n\n## 边界与应用\n\n在高占用率或长期碎片化负载下，F2FS 需要后台或前台段清理（Segment Cleaning）来腾出连续空闲段，可能带来阶段性尾延迟抖动，因此内核在空间紧张时也支持回退至线程化日志（Threaded Logging）原地覆盖空闲槽位。F2FS 针对闪存介质设计，不适用于传统机械硬盘，且在通用服务器生态的运维工具链成熟度仍低于 ext4 与 XFS。\n\n## 参考\n\n- [Linux Kernel F2FS Documentation](https://docs.kernel.org/filesystems/f2fs.html)\n- [Lee et al. (FAST 2015): F2FS: A New File System for Flash Storage](https://www.usenix.org/conference/fast15/technical-sessions/presentation/lee)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 3,
+  "popular": 55,
+  "official_site": "https://docs.kernel.org/filesystems/f2fs.html"
+}

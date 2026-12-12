@@ -1,0 +1,67 @@
+{
+  "id": "pulumi",
+  "name": "Pulumi",
+  "display_primary": "Pulumi",
+  "display_secondary": "通用编程语言基础设施即代码平台",
+  "aliases": [
+    "Pulumi 基础设施即代码",
+    "Pulumi IaC"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "iac-ecosystem",
+    "cloud_native",
+    "devops_tooling"
+  ],
+  "domains": [
+    "cloud-infrastructure",
+    "devops"
+  ],
+  "abstraction_level": "application_tool",
+  "tags": [
+    "open-source"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "iac"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "terraform",
+      "context": "针对专用配置 DSL 在复杂抽象、类型校验与单元测试方面的局限，引入通用编程语言表达声明式云资源图并支持桥接既有 Terraform Provider。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "typescript",
+      "context": "提供一等 TypeScript/JavaScript SDK，利用静态类型检查、IDE 补全与 npm 包生态抽象可复用云架构组件。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "python",
+      "context": "支持使用 Python 编写多云基础设施程序，方便数据工程与 AI 团队统一代码栈。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "go",
+      "context": "底层部署引擎与 CLI 由 Go 语言实现，同时提供 Go SDK 编写基础设施栈。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "terraform"
+    }
+  ],
+  "summary": "使用 TypeScript、Python、Go 等通用语言编排云资源的基础设施工具。",
+  "description": "Pulumi 是一个开源基础设施即代码（IaC）平台，允许工程团队使用 TypeScript、JavaScript、Python、Go、C#、Java 等通用编程语言（也支持 YAML）定义、部署与管理公有云、Kubernetes 及 SaaS 资源。其核心理念是将软件工程的静态类型系统、循环条件抽象、包管理分发与自动化单元测试无缝引入基础设施编排。\n\n## 机制\n\n尽管用户以命令式通用语言编写代码，Pulumi 底层依然保持**声明式期望状态收敛模型**。执行 `pulumi preview` 或 `pulumi up` 时，语言宿主进程运行用户代码，通过 gRPC 将注册的资源定义与异步依赖（`Output<T>`）发送给 Go 编写的 Pulumi Deployment Engine；引擎将其与持久化状态后端（Pulumi Cloud、S3、GCS、Azure Blob 等）中的当前快照比对，生成最小差异计划并经由各云 Provider 插件并行执行增删改操作。\n\n在生态复用方面，Pulumi 除了原生云 Provider（如直接基于云 API 规范生成的 Azure Native / Google Native），还通过 Terraform Bridge 与 `pulumi package add` 工具动态桥接大量 Terraform/OpenTofu Provider，并支持 **ComponentResource** 跨语言封装高级平台组件以及基于 **CrossGuard** 的策略即代码（Policy as Code）合规拦截。工程实践中需注意：通用语言的极高表达自由度也可能带来过度抽象或副作用调用（如在资源声明中随意发起网络 I/O）的风险，团队仍需遵循无副作用与确定性编码约束以保障计划阶段可预测。\n\n## 参考\n\n- [Pulumi 官方文档](https://www.pulumi.com/docs/)\n- [Pulumi 工作原理与架构设计](https://www.pulumi.com/docs/iac/concepts/how-pulumi-works/)\n- [Pulumi 源码仓库](https://github.com/pulumi/pulumi)",
+  "status": "active",
+  "origin": "ai_draft",
+  "first_released": "2018-06-18",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 64,
+  "official_site": "https://www.pulumi.com"
+}

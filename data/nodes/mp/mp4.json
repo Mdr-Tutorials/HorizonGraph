@@ -1,0 +1,62 @@
+{
+  "id": "mp4",
+  "name": "MP4",
+  "abbreviation": "MP4",
+  "display_primary": "MP4",
+  "display_secondary": "MPEG-4 Part 14 媒体容器格式",
+  "aliases": [
+    "MPEG-4 Part 14 媒体容器格式",
+    "MPEG-4 Part 14",
+    "ISO/IEC 14496-14",
+    "MP4 容器格式"
+  ],
+  "type": "format",
+  "domains": [
+    "graphics",
+    "web-development",
+    "digital-content-creation"
+  ],
+  "ecosystems": [
+    "web_frontend",
+    "graphics_gaming"
+  ],
+  "abstraction_level": "runtime_vm",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "graphics-asset-format"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "iso",
+      "context": "ISO/IEC JTC 1/SC 29（MPEG）制定并维护 ISO/IEC 14496-14（MP4）多媒体容器格式标准。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "h264",
+      "context": "作为互联网与终端最通用的媒体容器，广泛封装 H.264/AVC 视频流轨道。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "h265-hevc",
+      "context": "通过 ISO BMFF 扩展样本项封装 H.265/HEVC 视频轨道以支持 4K 与 HDR 媒体分发。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "aac",
+      "context": "主流 MP4 文件普遍采用 AAC 音频编码轨道以获得最高跨平台兼容与压缩效率。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "webm"
+    }
+  ],
+  "summary": "基于 ISO BMFF 的通用多媒体容器，广泛封装视频、音频、字幕与流媒体分片。",
+  "description": "## 容器结构与机制\n\nMP4（MPEG-4 Part 14，标准号 ISO/IEC 14496-14）是基于 ISO 基本媒体文件格式（ISO BMFF，ISO/IEC 14496-12，溯源于 Apple QuickTime MOV 格式）的数字多媒体容器标准。需明确区分的是，**MP4 是封装容器而非编解码器**，它定义了如何把多路视频、音频、字幕、章节与元数据轨道按时间轴复用组织为统一字节流。\n\n文件内部采用层级化的 **Box（又称 Atom）**结构存储：\n- `ftyp`：声明文件遵循的品牌与兼容规范（如 `isom`、`mp42`）。\n- `moov`：保存全片元数据索引表（采样时间、关键帧位置、字节偏移与编解码配置）。\n- `mdat`：存放实际压缩后的媒体有效载荷字节。\n\n## 流式演进与工程实践\n\n在传统点播分发中，若 `moov` Box 位于文件末尾，播放器必须下载完整个文件或发起多次 HTTP Range 请求才能起播；因此 Web 分发普遍要求执行 **Fast Start**（将 `moov` 移至文件头部，如 FFmpeg `-movflags +faststart`）。\n\n为适应自适应流媒体与低延迟直播，行业进一步采用**分片 MP4（fMP4 / CMAF）**，使用 `moof` + `mdat` 小切片交替组织媒体帧，使得同一份媒体分片即可同时服务于 MPEG-DASH 与现代 HLS 播放器，显著降低 CDN 缓存冗余与存储开销。MP4 支持封装 H.264、HEVC、AV1 视频以及 AAC、Opus、FLAC 等多种音频编码。\n\n## 参考\n\n- [ISO/IEC 14496-14：MP4 文件格式标准](https://www.iso.org/standard/79110.html)\n- [ISO/IEC 14496-12：ISO 基本媒体文件格式（ISO BMFF）](https://www.iso.org/standard/83102.html)\n- [MDN Web Docs：Web 媒体容器格式指南（MP4）](https://developer.mozilla.org/en-US/docs/Web/Media/Formats/Containers#mpeg-4_mp4)",
+  "official_site": "https://www.iso.org/standard/79110.html",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 94
+}

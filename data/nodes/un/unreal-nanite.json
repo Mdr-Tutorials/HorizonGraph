@@ -1,0 +1,67 @@
+{
+  "id": "unreal-nanite",
+  "name": "Nanite",
+  "display_primary": "Nanite 虚拟微多边形几何体",
+  "display_secondary": "Nanite",
+  "aliases": [
+    "Nanite 虚拟几何体",
+    "Nanite 虚拟微多边形几何体",
+    "Unreal Nanite",
+    "Nanite"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "unreal-engine-ecosystem",
+    "graphics_gaming",
+    "game-runtime-ecosystem"
+  ],
+  "domains": [
+    "real-time-rendering",
+    "graphics",
+    "game-development"
+  ],
+  "abstraction_level": "framework_library",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "real-time-rendering-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "unreal-engine"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "epic-games"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "level-of-detail",
+      "context": "以连续层级三角形簇 DAG 与像素误差驱动的流式细节选择，取代易出现跳变且依赖人工减面的离散网格 LOD。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "compute-shader",
+      "context": "通过 GPU 驱动的两阶段层次化遮挡剔除与计算着色器软件光栅化，高效渲染像素级微小三角形。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "rasterization",
+      "context": "采用软件光栅化处理微像素三角形、硬件光栅化处理大三角形的混合管线，统一输出至 Visibility Buffer。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "frustum-culling",
+      "context": "在实例边界体与 128 三角形簇粒度执行全 GPU 视锥剔除与两遍 HZB 遮挡剔除。"
+    }
+  ],
+  "summary": "Unreal Engine 5 的虚拟微多边形几何体系统，实现影视级网格实时渲染。",
+  "description": "## 机制与虚拟微多边形架构\n\nNanite 是 Epic Games 在 Unreal Engine 5 中推出的虚拟微多边形几何体（Virtualized Micropolygon Geometry）渲染系统，旨在让美术团队直接导入千万至亿级多边形的影视级雕刻与扫描资产，无需传统的手工拓扑减面、法线贴图烘焙与离散 LOD 层级制作。\n\n其核心渲染管线由四项关键技术协同构成：\n\n1. **层级簇 DAG 与无裂缝简化**：离线导入时将网格切分为约 128 个三角形的簇（Cluster），逐级分组简化并强制锁死边界顶点，形成有向无环图（DAG）；运行时依据屏幕投影像素误差精确裁剪出连续无缝的“切割面”，并按需从磁盘流式加载所需几何页。\n2. **全 GPU 驱动两阶段剔除**：利用持久线程（Persistent Threads）遍历实例与簇层级包围盒，基于上一帧与当前帧构建的层次深度缓冲（HZB）执行视锥与遮挡剔除，大幅减少 CPU Draw Call 瓶颈。\n3. **混合软件/硬件光栅化**：传统 GPU 硬件光栅化器在处理亚像素/微像素三角形时因 2x2 Quad 辅助像素浪费严重；Nanite 对小三角形改用计算着色器配合 64 位原子操作执行高速软件光栅化，大三角形仍走硬件光栅化。\n4. **Visibility Buffer 延迟材质求值**：光栅化阶段仅写入紧凑的可见性缓冲（深度、实例与三角形索引），随后按材质 ID 分类分派着色，确保每个屏幕像素仅着色一次并彻底消除几何 Overdraw。\n\n## 工程边界\n\nNanite 显著降低了开放世界与写实场景的几何资产管线成本，但仍受目标 GPU 原子操作与计算着色器能力约束，且在半透明材质、高度非刚性复杂变形等场景存在特定支持范围或额外开销，需结合项目目标硬件帧预算综合评估。\n\n## 参考\n\n- [Unreal Engine 官方文档：Nanite Virtualized Geometry](https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-virtualized-geometry-in-unreal-engine)\n- [SIGGRAPH 2021: A Deep Dive into Nanite Virtualized Geometry (Brian Karis 等)](https://advances.realtimerendering.com/s2021/Karis_Nanite_SIGGRAPH_Advances_2021_final.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "first_released": "2022-04-05",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 68,
+  "official_site": "https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-virtualized-geometry-in-unreal-engine"
+}

@@ -1,0 +1,61 @@
+{
+  "id": "ed25519",
+  "name": "Ed25519",
+  "display_primary": "Ed25519",
+  "display_secondary": "爱德华兹曲线数字签名算法",
+  "aliases": [
+    "爱德华兹曲线数字签名算法",
+    "EdDSA Curve25519",
+    "RFC 8032 Ed25519"
+  ],
+  "type": "concept",
+  "domains": [
+    "cryptography",
+    "security"
+  ],
+  "ecosystems": [
+    "cryptography-pki-ecosystem"
+  ],
+  "abstraction_level": "theoretical",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cryptography-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "digital-signature"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "elliptic-curve-cryptography",
+      "context": "在扭曲爱德华兹曲线 Edwards25519 上执行完备加法公式的标量乘法构造签名与验证。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sha-2",
+      "context": "标准构造使用 SHA-512 完成私钥种子派生、确定性随机数生成与挑战哈希计算。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "ietf",
+      "context": "IETF 通过 RFC 8032 标准化 Ed25519，并纳入 TLS 1.3、SSH 与 X.509 协议生态。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "rsa"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "ml-dsa"
+    }
+  ],
+  "summary": "基于扭曲爱德华兹曲线的高速确定性数字签名方案，抗侧信道且密钥短小。",
+  "description": "## 机制与数学基础\n\nEd25519 是 Daniel J. Bernstein 等人于 2011 年提出的爱德华兹曲线数字签名算法（EdDSA）具体实例化，基于与 Curve25519 双有理等价的扭曲爱德华兹曲线 $-x^2 + y^2 = 1 - \\frac{121665}{121666} x^2 y^2$（定义在素数域 $\\mathbb{F}_{2^{255}-19}$ 上），提供约 128 位经典安全强度。\n\n相比传统 ECDSA，Ed25519 的核心工程突破体现在三点：\n1. **确定性签名**：通过私钥派生前缀与消息经 SHA-512 哈希确定性生成随机数 $r$，彻底消除随机数生成器熵不足或 nonce 复用导致私钥瞬时泄露的致命风险。\n2. **完备点加公式与防侧信道**：扭曲爱德华兹曲线点加公式对所有合法输入均无特例分支，天然利于编写无分支、恒定时间、抗缓存计时攻击的软件实现。\n3. **紧凑与高效**：公钥固定 32 字节、签名固定 64 字节，支持批量验证（Batch Verification），在通用 CPU 上可达到每秒数万次签名的吞吐。\n\n## 工程实践与边界\n\nEd25519 已广泛成为 OpenSSH 默认密钥类型、TLS 1.3 证书签名、Signal 协议、WireGuard 身份认证与各类区块链交易签名的首选算法。工程互操作中需留意 RFC 8032、FIPS 186-5 与 ZIP-215 对**余因子验证（cofactorless vs cofactored）**及小阶点合法性检查的细微差异，防止在共识协议中出现跨实现签名验证分歧。面对长期量子威胁时，Ed25519 需逐步向 ML-DSA 等后量子签名迁移。\n\n## 参考\n\n- [Ed25519 官方主页](https://ed25519.cr.yp.to/)\n- [RFC 8032：Edwards-Curve Digital Signature Algorithm (EdDSA)](https://www.rfc-editor.org/rfc/rfc8032)\n- [Bernstein et al.：High-speed high-security signatures (CHES 2011)](https://ed25519.cr.yp.to/ed25519-20110926.pdf)",
+  "official_site": "https://ed25519.cr.yp.to/",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 72
+}

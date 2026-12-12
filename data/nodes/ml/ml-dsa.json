@@ -1,0 +1,60 @@
+{
+  "id": "ml-dsa",
+  "name": "ML-DSA",
+  "abbreviation": "ML-DSA",
+  "display_primary": "ML-DSA",
+  "display_secondary": "模块格数字签名算法",
+  "aliases": [
+    "模块格数字签名算法",
+    "Dilithium",
+    "CRYSTALS-Dilithium",
+    "FIPS 204"
+  ],
+  "type": "specification",
+  "domains": [
+    "cryptography",
+    "security"
+  ],
+  "ecosystems": [
+    "cryptography-pki-ecosystem"
+  ],
+  "abstraction_level": "runtime_vm",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "specification"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "nist",
+      "context": "NIST 于 2024 年发布并维护 FIPS 204 后量子数字签名国家标准。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "post-quantum-cryptography"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "digital-signature"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cryptographic-hash-function",
+      "context": "内部使用 SHAKE128 与 SHAKE256 生成挑战多项式、伪随机矩阵与消息摘要。"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "rsa",
+      "context": "为应对量子计算对大整数分解与椭圆曲线签名的威胁，演进至基于模块格难题的后量子签名标准。"
+    }
+  ],
+  "summary": "NIST FIPS 204 标准化的抗量子模块格数字签名算法，基于格难题提供长期签名安全。",
+  "description": "## 概述与机制\n\nML-DSA（Module-Lattice-Based Digital Signature Algorithm）是 NIST 在 FIPS 204 中标准化的通用后量子数字签名规范，前身为 CRYSTALS-Dilithium。其安全性归约于**模块短整数解（Module-SIS）**与**模块容错学习（Module-LWE）**格难题，能够抵御量子计算机对 RSA 与 ECDSA 签名体系的破坏。\n\n算法基于“带中断的 Fiat-Shamir（Fiat-Shamir with Aborts）”框架构造：签名过程生成掩码向量并计算承诺值，经 SHAKE256 哈希产生稀疏挑战多项式，随后利用拒绝采样确保输出响应向量不泄露任何私钥统计信息。与同样基于格的 Falcon（FN-DSA）不同，ML-DSA 完全避免高精度浮点高斯采样，大幅降低了恒定时间实现与防侧信道泄漏的工程门槛。\n\n## 参数集与应用场景\n\nFIPS 204 定义了 `ML-DSA-44`、`ML-DSA-65` 和 `ML-DSA-87` 三档参数，分别对应 NIST 2、3、5 级安全强度。其公钥尺寸约 1.3–2.6 KB，签名尺寸约 2.4–4.6 KB，虽显著大于 Ed25519 或 ECDSA，但签名与验证耗时保持在微秒至亚毫秒量级，并支持确定性签名与上下文字符串域分离。\n\n在 PKI 证书链、软件供应链代码签名与 TLS 服务端认证迁移中，ML-DSA 是当前最受推荐的通用后量子签名主干方案，常配合预哈希（HashML-DSA）或复合签名证书实现平滑过渡。\n\n## 参考\n\n- [NIST FIPS 204：ML-DSA 标准](https://csrc.nist.gov/pubs/fips/204/final)\n- [CRYSTALS-Dilithium 官方主页](https://pq-crystals.org/dilithium/)\n- [NIST 后量子密码标准化项目](https://csrc.nist.gov/projects/post-quantum-cryptography)",
+  "official_site": "https://csrc.nist.gov/pubs/fips/204/final",
+  "first_released": "2024-08-13",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 54
+}

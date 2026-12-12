@@ -1,0 +1,68 @@
+{
+  "id": "wasmer",
+  "name": "Wasmer",
+  "display_primary": "Wasmer",
+  "display_secondary": "跨平台 WebAssembly 运行时",
+  "aliases": [
+    "Wasmer 运行时",
+    "Wasmer"
+  ],
+  "type": "architecture",
+  "ecosystems": [
+    "webassembly-ecosystem",
+    "rust-ecosystem"
+  ],
+  "domains": [
+    "systems-programming",
+    "compilers",
+    "virtualization",
+    "edge-computing"
+  ],
+  "abstraction_level": "runtime_vm",
+  "tags": [
+    "wasi",
+    "jit",
+    "open-source"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "virtual-machine"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "wasm"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "wasi"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "wasmtime"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "rust",
+      "context": "核心运行时引擎以 Rust 构建，并对外暴露跨 C、Python、Go、PHP 等语言的嵌入接口。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "llvm",
+      "context": "提供可选 LLVM 后端以对计算密集型 WebAssembly 负载执行激进原生优化。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sandboxing",
+      "context": "在服务端与边缘环境中利用线性内存与能力边界隔离多租户 WebAssembly 模块。"
+    }
+  ],
+  "summary": "支持多编译器后端与多语言嵌入的跨平台 WebAssembly 运行时。",
+  "description": "## 机制与多后端架构\n\nWasmer 是一个用 Rust 编写的通用独立 WebAssembly 运行时，核心特点在于可插拔的多编译器引擎架构。开发者可根据延迟与吞吐权衡在多种后端间切换：\n\n- **Singlepass**：单遍线性编译，编译延迟极低且抵抗 JIT 炸弹攻击，适合区块链智能合约等不可信代码。\n- **Cranelift**：兼顾编译速度与运行效率的平衡型后端，适合通用服务端与命令行工具。\n- **LLVM**：借助完整 LLVM 优化管线生成接近原生性能的机器码，适合预编译（AOT）与长生命周期计算服务。\n\n此外，Wasmer 还提供无头（Headless）模式，允许在移动或受限设备上仅加载并执行预编译产物而无需携带编译器本身。\n\n## 生态与对比边界\n\nWasmer 围绕 WebAssembly 包分发构建了 Wasmer Registry 与 WASIX 扩展（在 WASI 基础上补充线程、套接字、fork 等类 POSIX 扩展能力），并与 Wasmtime 形成主要技术路线对比：Wasmtime 紧跟 Bytecode Alliance 与 W3C 组件模型演进，而 Wasmer 强调多语言嵌入体验、WASIX 兼容性及云端托管分发。选择时需注意 WASIX 扩展并非 W3C 标准化接口，跨运行时移植需评估依赖范围。\n\n## 参考\n\n- [Wasmer 官方网站](https://wasmer.io)\n- [Wasmer 官方文档](https://docs.wasmer.io)\n- [Wasmer GitHub 仓库](https://github.com/wasmerio/wasmer)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 3,
+  "popular": 56,
+  "official_site": "https://wasmer.io"
+}

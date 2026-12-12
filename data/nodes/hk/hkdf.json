@@ -1,0 +1,54 @@
+{
+  "id": "hkdf",
+  "name": "HKDF",
+  "abbreviation": "HKDF",
+  "display_primary": "HKDF",
+  "display_secondary": "基于 HMAC 的密钥派生函数",
+  "aliases": [
+    "基于 HMAC 的密钥派生函数",
+    "HMAC-based Extract-and-Expand Key Derivation Function",
+    "RFC 5869"
+  ],
+  "type": "concept",
+  "domains": [
+    "cryptography",
+    "security"
+  ],
+  "ecosystems": [
+    "cryptography-pki-ecosystem"
+  ],
+  "abstraction_level": "theoretical",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cryptography-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "hmac",
+      "context": "提取与扩展两阶段均以 HMAC 作为底层伪随机函数原语处理盐值、输入密钥材料与上下文信息。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cryptographic-hash-function",
+      "context": "通过选定哈希算法（如 SHA-256 或 SHA-384）决定伪随机密钥输出长度与抗碰撞强度。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "ietf",
+      "context": "IETF 通过 RFC 5869 标准化 HKDF，并将其作为 TLS 1.3、HPKE 与 QUIC 的核心密钥调度组件。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "tls"
+    }
+  ],
+  "summary": "基于 HMAC 的两阶段提取与扩展密钥派生函数，用于从输入熵源派生多组会话密钥。",
+  "description": "## 机制：提取-扩展范式\n\nHKDF（HMAC-based Extract-and-Expand Key Derivation Function）由 Hugo Krawczyk 与 Pasi Eronen 提出并经 RFC 5869 标准化，旨在将非均匀分布的共享秘密（如 Diffie-Hellman 或 X25519 输出）安全地转化为任意所需长度的密码学强密钥。其核心设计解耦为两个阶段：\n\n1. **HKDF-Extract（提取）**：以可选盐值（Salt）作密钥、输入密钥材料（IKM）作消息计算 `PRK = HMAC-Hash(salt, IKM)`，将分散的高熵输入浓缩为固定长度、统计分布近似均匀的伪随机密钥（PRK）。\n2. **HKDF-Expand（扩展）**：以 `PRK` 为密钥，结合应用上下文绑定字符串（`info`）和递增单字节计数器迭代调用 HMAC，派生出多组彼此密码学独立的输出密钥材料（OKM），例如加密密钥、IV 与认证密钥。\n\n## 应用边界\n\nTLS 1.3 的密钥调度表（Key Schedule）、Signal 双棘轮协议、HPKE（RFC 9180）以及 WireGuard 的密钥演化均直接依赖 HKDF 的“提取-扩展”构造与 `info` 域分离特性，避免同一秘密被误用于不同协议角色。\n\n需严格区分的是，HKDF 属于**高速密钥派生函数**，设计前提是输入密钥材料本身已具备足够熵值（如密钥协商产物或随机主密钥）。它绝不应用于人类低熵口令的派生或存储，口令场景必须选用具备抗暴力破解特性的内存困难函数（如 Argon2id 或 scrypt）。\n\n## 参考\n\n- [RFC 5869：HMAC-based Extract-and-Expand Key Derivation Function (HKDF)](https://www.rfc-editor.org/rfc/rfc5869)\n- [Hugo Krawczyk：Cryptographic Extraction and Key Derivation (CRYPTO 2010)](https://eprint.iacr.org/2010/264)\n- [NIST SP 800-56C：密钥派生规范](https://csrc.nist.gov/pubs/sp/800/56/c/r2/final)",
+  "official_site": "https://www.rfc-editor.org/rfc/rfc5869",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 60
+}

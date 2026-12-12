@@ -1,0 +1,71 @@
+{
+  "id": "pytorch-fsdp",
+  "name": "PyTorch FSDP",
+  "abbreviation": "FSDP",
+  "display_primary": "PyTorch FSDP",
+  "display_secondary": "PyTorch 全分片数据并行库",
+  "aliases": [
+    "PyTorch 全分片数据并行",
+    "FSDP",
+    "FSDP2",
+    "Fully Sharded Data Parallel"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "dl-framework-ecosystem",
+    "python-ecosystem",
+    "open-source-ai-ecosystem"
+  ],
+  "domains": [
+    "machine-learning",
+    "high-performance-computing",
+    "distributed-systems"
+  ],
+  "abstraction_level": "framework_library",
+  "tags": [
+    "training",
+    "open-source"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-data-library"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "pytorch"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "meta"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "data-parallel"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sharding",
+      "context": "在数据并行通信组内跨卡分片模型参数、梯度与优化器状态，前向与反向按层执行 All-Gather 重聚并在算后立即释放非本地分片。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "nccl",
+      "context": "依托 NCCL 后端执行高速 All-Gather 与 Reduce-Scatter 集合通信，并通过异步预取与通信计算重叠隐藏网络时延。"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "deepspeed",
+      "context": "借鉴 DeepSpeed ZeRO-3 与 FairScale 消除数据并行显存冗余的理念，发展为 PyTorch 原生一等公民分布式训练栈并演进出基于 DTensor 的 FSDP2。"
+    }
+  ],
+  "summary": "PyTorch 原生全分片数据并行训练库，跨卡分片参数、梯度与优化器状态。",
+  "description": "## 机制\n\nPyTorch FSDP（Fully Sharded Data Parallel）是 Meta 研发并内置于 PyTorch 核心分布式模块（`torch.distributed.fsdp`）的大规模模型并行训练库，灵感源于微软 DeepSpeed ZeRO 与 FairScale。传统分布式数据并行（DDP）会在每张 GPU 上完整复制模型权重、梯度与优化器状态，一旦模型规模超过单卡显存即无法装载；FSDP 则将这三类状态沿数据并行组均匀切分，单卡仅持久保存属于自己的 $1/N$ 分片。\n\n在执行计算时，FSDP 按模块（如单个 Transformer Block）编排细粒度生命周期：\n\n1. **前向传播**：计算当前层前发起 `All-Gather` 汇聚该层完整参数（通常提前一层异步预取以重叠通信与计算），算完后立即丢弃其他卡的参数副本。\n2. **反向传播**：重新 `All-Gather` 该层完整权重计算局部梯度，随后通过 `Reduce-Scatter` 对梯度求和并按分片归属回落到各自 GPU，最后每张卡仅在本地更新自己负责的参数与优化器状态。\n\n## FSDP1 到 FSDP2 的架构演进\n\n- **FSDP1（FlatParameter 模式）**：将整个子模块所有参数展平拼接为一个大一维张量后再分片，虽然通信打包高效，但对权重冻结、LoRA 局部参数训练、多维并行组合以及异步检查点保存造成较多侵入式约束。\n- **FSDP2（`fully_shard` + DTensor）**：基于 PyTorch 分布式张量原语 `DTensor` 沿第 0 维对每个参数张量独立分片，天然无缝组合张量并行（TP）、流水线并行（PP）与上下文并行（CP）构成 2D/3D/ND 混合并行，同时原生兼容 `torch.compile`、FP8 混合精度训练与免显存峰值的分布式检查点（DCP）。\n\n## 参考\n\n- [PyTorch FSDP: Experiences on Scaling Fully Sharded Data Parallel（VLDB 2023 论文）](https://arxiv.org/abs/2304.11277)\n- [PyTorch FSDP2 官方文档](https://docs.pytorch.org/docs/stable/distributed.fsdp.fully_shard.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "first_released": "2022-03-10",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 62,
+  "official_site": "https://docs.pytorch.org/docs/stable/fsdp.html"
+}

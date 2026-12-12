@@ -1,0 +1,83 @@
+{
+  "id": "nvidia-gb200",
+  "name": "NVIDIA GB200 NVL72",
+  "display_primary": "NVIDIA GB200 NVL72",
+  "display_secondary": "Blackwell 机柜级 AI 超算系统",
+  "aliases": [
+    "GB200",
+    "GB200 NVL72",
+    "NVIDIA GB200 Grace Blackwell Superchip"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "gpu-computing",
+    "ai_data_science",
+    "arm-ecosystem"
+  ],
+  "domains": [
+    "machine-learning",
+    "high-performance-computing",
+    "computer-architecture"
+  ],
+  "abstraction_level": "hardware",
+  "tags": [
+    "training",
+    "inference",
+    "quantization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "gpu"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "nvidia"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "nvidia-h100",
+      "context": "从 Hopper 单机八卡形态演进为 Blackwell 架构全液冷 72-GPU 单一 NVLink 机柜级超算，突破万亿参数专家并行通信墙。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "cuda"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "nvlink"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "nvidia-b200",
+      "context": "整机柜整合 18 台计算节点共 36 颗 Grace CPU 与 72 颗 Blackwell（B200）GPU 组成统一超大规模算力域。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "hbm",
+      "context": "整柜聚合超 13.5 TB HBM3e 高带宽显存与超 570 TB/s 聚合显存带宽，直接承载万亿参数模型权重与海量 KV Cache。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "fp8",
+      "context": "搭载第二代 Transformer Engine 原生支持微缩放 FP8 与 FP4（NVFP4）低精度计算，大幅提升长推理吞吐。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "arm",
+      "context": "每颗 GB200 超级芯片集成基于 Arm Neoverse V2 架构的 Grace CPU，经 900 GB/s NVLink-C2C 与双 Blackwell GPU 一致性直连。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "tpu"
+    }
+  ],
+  "summary": "NVIDIA Blackwell 液冷机柜系统，以 NVLink 全互联 72 颗 GPU。",
+  "description": "## 概述\n\nNVIDIA GB200 NVL72 是基于 Blackwell 架构打造的整机柜级（Rack-Scale）全液冷人工智能超级计算系统。它以 **GB200 Grace Blackwell Superchip**（1 颗 Arm 架构 Grace CPU + 2 颗双裸片 Blackwell GPU，通过 900 GB/s 一致性 NVLink-C2C 互连）为基本构建单元，借助第五代 NVLink 铜背板与专用 NVLink Switch 托盘将整机柜内的 36 颗 Grace CPU 与 72 颗 Blackwell GPU 融合为单一高带宽一致性算力与显存域，标志着 AI 基础设施从“单机 8 卡服务器”迈向“整机柜即一颗巨型 GPU”的系统级范式跃迁。\n\n## 核心机制\n\n- **72-GPU 单一 NVLink 全互联域**：传统 Hopper 世代的单 NVLink 域限于 8 卡节点，跨节点通信必须降速经过 InfiniBand/以太网；GB200 NVL72 通过 9 块第五代 NVLink Switch 托盘在整机柜内提供高达 130 TB/s 的全对全聚合带宽（每颗 GPU 双向 1.8 TB/s），并支持硬件内网规约（SHARP），极大加速混合专家（MoE）全对全路由与大规模张量并行推理。\n- **双裸片 Blackwell GPU 与第二代 Transformer Engine**：每颗 Blackwell GPU 采用台积电 4NP 定制工艺与 10 TB/s 片间高速互连将两块逼近光罩极限的裸片合二为一（对软件呈现单一统一 GPU），引入微张量缩放（Micro-Tensor Scaling）原生支持 FP4（NVFP4）与 FP8，单机柜提供高达 1.4 ExaFLOPS 级别 FP4 AI 推理算力与海量统一内存空间（HBM3e + LPDDR5X）。\n- **高密度直触液冷与机柜运维集成**：单机柜功耗高达约 120 kW，必须采用机柜级直触液冷（Direct-to-Chip Liquid Cooling）热管理系统，并内置专用 RAS（可靠性、可用性与可维护性）健康预测引擎应对超大规模集群故障。\n\n## 边界与应用\n\nGB200 NVL72 的部署门槛远高于传统风冷 PCIe/HGX 服务器，对数据中心配电母线、冷却液分配单元（CDU）、机柜承重及光互连布线提出全面基础设施重构要求。它主要面向前沿万亿参数大语言模型预训练、大规模强化学习后训练以及超低延迟高并发推理工厂（AI Factory），中小型部署则多采用风冷/液冷 HGX B200 八卡节点。\n\n## 参考\n\n- [NVIDIA GB200 NVL72 Official Architecture Page](https://www.nvidia.com/en-us/data-center/gb200-nvl72/)\n- [NVIDIA Blackwell Architecture Technical Brief](https://resources.nvidia.com/en-us-blackwell-architecture)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 82,
+  "official_site": "https://www.nvidia.com/en-us/data-center/gb200-nvl72/"
+}

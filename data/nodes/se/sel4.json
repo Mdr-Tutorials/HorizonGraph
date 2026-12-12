@@ -1,0 +1,70 @@
+{
+  "id": "sel4",
+  "name": "seL4",
+  "display_primary": "seL4",
+  "aliases": [
+    "seL4 微内核",
+    "安全嵌入式 L4 微内核"
+  ],
+  "type": "architecture",
+  "ecosystems": [
+    "operating_systems",
+    "embedded-ecosystem",
+    "arm-ecosystem",
+    "risc-v-ecosystem",
+    "x86-ecosystem"
+  ],
+  "domains": [
+    "operating-systems",
+    "formal-methods",
+    "security",
+    "embedded-systems"
+  ],
+  "abstraction_level": "kernel_os",
+  "tags": [
+    "open-source"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "operating-system-platform"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "operating-system"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "microkernel-architecture"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "capability-based-security"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "formal-verification",
+      "context": "使用 Isabelle/HOL 定理证明器完成从抽象规范、C 实现到编译后二进制代码的功能正确性与信息流隔离证明。"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "x86-64"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "arm"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "risc-v"
+    }
+  ],
+  "summary": "首个完成端到端形式化正确性与隔离验证的高性能 L4 家族微内核。",
+  "description": "## 概述\n\nseL4 是第三代 L4 家族微内核，最初由澳大利亚 NICTA（后并入 CSIRO Data61）团队研发，现由 seL4 基金会维护。2009 年，seL4 成为世界上首个完成机器可检查（Machine-Checked）端到端功能正确性形式化验证的通用操作系统内核，并在随后完成了二进制翻译验证、完整性、机密性及最坏情况执行时间（WCET）分析。\n\n## 核心机制\n\n- **基于能力的资源与内存管理**：seL4 不在内核内维护动态堆分配器，所有物理内存作为 `Untyped` 能力交给用户态显式拆分并转换为页表、线程控制块（TCB）或 IPC 端点对象。任何系统调用都必须携带并校验对应 Capability，从机制上杜绝越权访问与内核内存耗尽攻击。\n- **极致精简与快速 IPC**：内核代码量维持在约一万行 C 级别，仅提供地址空间隔离、线程调度、中断转发与同步/异步 IPC 原语，文件系统、网络栈与设备驱动全部运行于隔离的用户态组件中，同时保持 L4 系列极低的单向 IPC 周期开销。\n- **形式化精化链**：通过 Isabelle/HOL 建立“抽象规范 → 可执行规范 → C 语言实现 → 目标架构机器码”的数学精化证明链，在满足硬件行为假设与构建配置前提下，排除了空指针解引用、缓冲区溢出、算术未定义行为与非预期信息泄漏。\n\n## 边界与应用\n\nseL4 本身只是微内核而非开箱即用的桌面操作系统，工程落地通常结合 seL4 Core Platform（Microkit）或 CAmkES 构建静态隔离组件系统，也可作为虚拟机监控器托管受限的 Linux 客户机。其形式化证明针对特定架构（如 ARM、RISC-V、x86-64）及特定编译/内核配置成立，硬件侧信道与未验证用户态组件仍需系统级工程隔离。主要应用于航空航天、汽车安全域控、国防通信与高保障关键基础设施。\n\n## 参考\n\n- [seL4 Official Website](https://sel4.systems/)\n- [Klein et al. (SOSP 2009): seL4: Formal Verification of an OS Kernel](https://trustworthy.systems/publications/nicta_full_text/1852.pdf)\n- [seL4 Verification Overview](https://docs.sel4.systems/projects/sel4/verified-configurations.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 52,
+  "official_site": "https://sel4.systems/"
+}

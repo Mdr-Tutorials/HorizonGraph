@@ -1,0 +1,65 @@
+{
+  "id": "chisel-hdl",
+  "name": "Chisel",
+  "display_primary": "Chisel 硬件构造语言",
+  "display_secondary": "Chisel",
+  "aliases": [
+    "Chisel 硬件构造语言",
+    "Chisel HDL",
+    "Chisel"
+  ],
+  "type": "language",
+  "ecosystems": [
+    "risc-v-ecosystem",
+    "jvm-ecosystem"
+  ],
+  "domains": [
+    "digital-design",
+    "computer-architecture",
+    "programming-languages",
+    "semiconductor-engineering"
+  ],
+  "abstraction_level": "hardware",
+  "tags": [
+    "metaprogramming",
+    "open-source"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "systems-and-hardware-language"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "scala"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "uc-berkeley",
+      "context": "由加州大学伯克利分校计算机架构研究团队创立，用以支撑开源 RISC-V 处理器与片上系统生成器研发。"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "verilog",
+      "context": "针对传统 Verilog 抽象能力与参数化元编程薄弱的痛点，将硬件描述嵌入现代函数式与面向对象语言 Scala。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "rtl",
+      "context": "通过运行 Scala 程序构造参数化寄存器传输级电路图，经 FIRRTL 与 CIRCT 编译器生成可综合 Verilog RTL。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "fpga",
+      "context": "输出的标准化 SystemVerilog/Verilog 可直接对接 FPGA 原型验证及 ASIC 综合与物理实现工具链。"
+    }
+  ],
+  "summary": "嵌入 Scala 的开源硬件构造语言，经 FIRRTL 生成参数化 RTL。",
+  "description": "## 机制与硬件生成器范式\n\nChisel（Constructing Hardware in a Scala Embedded Language）是由加州大学伯克利分校研发的开源硬件构造语言（HCL）。与直接手写固定电路实例的传统硬件描述语言不同，Chisel 以领域特定语言（DSL）形式嵌入在 Scala 之中：工程师编写的是“生成硬件电路的 Scala 程序”，能够充分利用 Scala 的泛型、高阶函数、类型类、模式匹配与面向对象抽象来构建高度参数化的硬件生成器（Hardware Generators）。\n\n其编译链路采用现代硬件编译器架构：\n\n1. **电路阐释（Elaboration）**：运行 Scala/Chisel 代码并在内存中构造出完整的寄存器传输级（RTL）硬件对象图。\n2. **FIRRTL 与 CIRCT 优化**：将电路导出为 FIRRTL（Flexible Intermediate Representation for RTL）中间表示，交由基于 MLIR 的 CIRCT（`firtool`）执行去重、位宽推导、内存变换与自定义编译 Pass。\n3. **后端输出**：生成可直接进入 Verilator 仿真、FPGA 综合与商业 ASIC EDA 流程的标准 SystemVerilog / Verilog 代码。\n\n## 在 RISC-V 生态中的地位\n\nChisel 是现代开源芯片运动的核心工具之一，著名的 Rocket Chip、乱序核 BOOM、Chipyard SoC 框架以及中国科学院计算所主导的高性能开源 RISC-V 处理器“香山”均基于 Chisel 构建。需要区分的是，Chisel 并非高层次综合（HLS）工具——开发者依然精确控制时钟周期、流水线寄存器与硬件接口边界。\n\n## 参考\n\n- [Chisel 官方网站与文档](https://www.chisel-lang.org)\n- [Chisel GitHub 仓库（CHIPS Alliance）](https://github.com/chipsalliance/chisel)\n- [Chisel: Constructing Hardware in a Scala Embedded Language (DAC 2012)](https://people.eecs.berkeley.edu/~krste/papers/chisel-dac2012.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 3,
+  "popular": 46,
+  "official_site": "https://www.chisel-lang.org"
+}

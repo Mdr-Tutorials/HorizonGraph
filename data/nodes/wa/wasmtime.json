@@ -1,0 +1,73 @@
+{
+  "id": "wasmtime",
+  "name": "Wasmtime",
+  "display_primary": "Wasmtime",
+  "display_secondary": "WebAssembly 独立运行时",
+  "aliases": [
+    "Wasmtime 运行时",
+    "Wasmtime"
+  ],
+  "type": "architecture",
+  "ecosystems": [
+    "webassembly-ecosystem",
+    "rust-ecosystem"
+  ],
+  "domains": [
+    "systems-programming",
+    "compilers",
+    "virtualization",
+    "edge-computing"
+  ],
+  "abstraction_level": "runtime_vm",
+  "tags": [
+    "wasi",
+    "jit",
+    "open-source"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "virtual-machine"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "wasm"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "wasi"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "wasm-component-model"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "bytecode-alliance",
+      "context": "由字节码联盟作为旗舰开源运行时项目负责社区治理、安全响应与规范一致性推进。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "rust",
+      "context": "运行时引擎、Cranelift 编译器及内存安全沙箱基础设施采用 Rust 实现。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sandboxing",
+      "context": "借助硬件虚拟内存保护页、显式边界检查与燃料计数机制隔离不可信 WebAssembly 模块。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cranelift",
+      "context": "Wasmtime 默认使用 Cranelift 作为即时编译与预编译代码生成后端。"
+    }
+  ],
+  "summary": "字节码联盟维护的高性能、安全优先独立 WebAssembly 运行时。",
+  "description": "## 机制与架构\n\nWasmtime 是由 Bytecode Alliance 主导维护的独立 WebAssembly 运行时，面向云原生、边缘无服务器计算、插件系统与嵌入式托管场景。它以 Rust 编写，默认采用 Cranelift 作为即时编译（JIT）与预编译（AOT）代码生成后端，同时也提供面向极速编译场景的 Winch 单遍基线编译器。\n\n在安全模型上，Wasmtime 将 WebAssembly 的线性内存与控制流完整性约束转化为可验证的机器码边界，结合内存池复用（Pooling Allocator）、Epoch 中断与 Fuel 燃料计量，实现微秒级冷启动、高密度多租户隔离以及确定性的 CPU/内存配额控制。其核心指令选择与关键子系统引入了形式化验证（如 ISLE 规则与 SMT 求解）以减少编译器漏洞。\n\n## 标准支持与生态嵌入\n\nWasmtime 往往是 WebAssembly 新提案、WASI 0.2 及 WebAssembly Component Model 的首批参考实现，并向 Rust、C/C++、Python、Go、.NET 等宿主语言提供稳定嵌入 API。生产环境中，Fastly Compute 等边缘计算平台将其用于隔离大规模多租户工作负载。\n\n## 参考\n\n- [Wasmtime 官方网站](https://wasmtime.dev)\n- [Wasmtime 官方文档与架构指南](https://docs.wasmtime.dev)\n- [Wasmtime GitHub 仓库](https://github.com/bytecodealliance/wasmtime)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 62,
+  "official_site": "https://wasmtime.dev"
+}

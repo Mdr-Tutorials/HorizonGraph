@@ -1,0 +1,64 @@
+{
+  "id": "olap",
+  "name": "OLAP",
+  "abbreviation": "OLAP",
+  "display_primary": "联机分析处理",
+  "display_secondary": "OLAP",
+  "aliases": [
+    "联机分析处理",
+    "在线分析处理",
+    "多维分析"
+  ],
+  "type": "concept",
+  "domains": [
+    "databases",
+    "data-engineering"
+  ],
+  "ecosystems": [
+    "database-ecosystem",
+    "big-data-ecosystem"
+  ],
+  "abstraction_level": "theoretical",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-concept"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "oltp",
+      "context": "OLAP 与 OLTP 分别针对大批量历史数据多维分析扫描与高并发短小事务读写两类负载进行系统设计权衡。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "column-store",
+      "context": "分析查询常仅访问宽表中的少数列并对海量行聚合，广泛采用列式存储架构减少磁盘与内存 I/O。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "vectorized-execution",
+      "context": "现代分析引擎通过按列块批量处理并结合 SIMD 向量化指令提升过滤、连接与聚合吞吐。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "star-schema",
+      "context": "数据仓库多维建模常采用星型模型组织事实表与维度表以优化多表关联聚合。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "data-warehouse"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "lakehouse"
+    }
+  ],
+  "summary": "面向海量历史数据多维聚合与复杂即席查询的分析处理范式。",
+  "description": "## 概述\n\n联机分析处理（Online Analytical Processing，OLAP）由关系数据库奠基人 Edgar F. Codd 于 1993 年提出，泛指面向海量历史或实时汇总数据执行多维切片（Slice）、切块（Dice）、上卷（Roll-up）、下钻（Drill-down）与复杂即席（Ad-hoc）聚合查询的数据处理范式。\n\n## 核心机制与架构特征\n\n与强调低延迟单行读写的 OLTP 不同，OLAP 负载具有**读多写少、单次扫描行数巨大、宽表投影少数列、批量导入为主**的特点。工程实现上通常围绕以下技术演进：\n\n1. **物理存储**：普遍采用列式存储架构（如 Parquet、ClickHouse MergeTree），借助同类数据连续存放实现极高压缩比与谓词下推、分区裁剪及 Zone Map 块级跳过。\n2. **执行引擎**：采用 MPP（大规模并行处理）分布式调度、向量化执行（Vectorized Execution）或 LLVM 即时编译（JIT Codegen），显著降低每行处理的解释开销与缓存未命中。\n3. **实现形态**：历史上划分为基于多维数组立方体的 MOLAP、直接运行于关系数据库之上的 ROLAP 及折中的 HOLAP；当代云原生时代则演进为弹性存算分离的云数仓与开放湖仓查询引擎。\n\n## 边界与应用\n\nOLAP 系统通常放宽单行高并发更新与细粒度行锁能力，不适合作为核心交易账务主库；当业务需要同时满足在线交易与秒级实时分析时，往往借助 CDC 流式同步至 OLAP 引擎或转向 HTAP 融合架构。\n\n## 参考\n\n- [Wikipedia: Online analytical processing](https://en.wikipedia.org/wiki/Online_analytical_processing)\n- [Codd, E. F. et al. (1993): Providing OLAP to User-Analysts](https://en.wikipedia.org/wiki/Codd%27s_12_rules#OLAP_rules)\n- [Martin Kleppmann: Designing Data-Intensive Applications (Ch. 3)](https://dataintensive.net/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 5,
+  "popular": 78,
+  "official_site": "https://en.wikipedia.org/wiki/Online_analytical_processing"
+}

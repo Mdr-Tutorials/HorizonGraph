@@ -1,0 +1,63 @@
+{
+  "id": "amd-fsr",
+  "name": "AMD FidelityFX Super Resolution",
+  "abbreviation": "FSR",
+  "display_primary": "AMD FSR",
+  "display_secondary": "AMD FidelityFX 超级分辨率",
+  "aliases": [
+    "AMD FidelityFX 超级分辨率",
+    "FSR",
+    "FidelityFX Super Resolution",
+    "AMD 超级分辨率"
+  ],
+  "type": "library",
+  "domains": [
+    "real-time-rendering",
+    "graphics",
+    "game-development"
+  ],
+  "ecosystems": [
+    "gpu-computing",
+    "graphics_gaming",
+    "graphics-api-ecosystem"
+  ],
+  "abstraction_level": "framework_library",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "graphics-and-media-library"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "amd"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "nvidia-dlss"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "compute-shader",
+      "context": "通过开源可移植 GPU 计算着色器执行边缘自适应放大、时域超分重建与光流插帧，支持多厂商显卡。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "vulkan",
+      "context": "FidelityFX SDK 提供原生 Vulkan 渲染后端，支持桌面跨平台、Steam Deck 与开源驱动栈。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "directx",
+      "context": "原生接入 DirectX 12 渲染管线消费颜色、深度与运动矢量缓冲并输出高分辨率帧。"
+    }
+  ],
+  "summary": "AMD 开源跨平台实时超分辨率与帧生成渲染库，不绑定专用硬件并兼容多厂商 GPU。",
+  "description": "## 架构与演进路线\n\nAMD FidelityFX Super Resolution（简称 **AMD FSR**）是由 AMD GPUOpen 团队在 MIT 许可证下开源发布的实时图形超分辨率与帧生成软件库，隶属于 FidelityFX SDK。其核心工程定位是**硬件中立与跨平台开放**：不仅运行于 AMD Radeon GPU，还广泛支持 NVIDIA、Intel 显卡、游戏主机（PlayStation / Xbox）与掌机设备。\n\nFSR 历经四代架构演进：\n- **FSR 1（2021）**：纯单帧空间放大算法，由边缘自适应空间上采样（EASU）与鲁棒对比度自适应锐化（RCAS）组成，集成极简且不依赖历史帧。\n- **FSR 2（2022）**：升级为基于运动矢量、深度缓冲与抖动采样的**时域超分辨率重建**算法，无需机器学习硬件即可大幅改善画面细节与抗锯齿。\n- **FSR 3 / 3.1（2023–2024）**：引入纯计算着色器实现的**光流帧生成（Fluid Motion Frames）**与延迟控制，并解耦超分与帧生成管线接口、引入 API 版本化升级能力。\n- **FSR 4（2025）**：面向 RDNA 4 架构引入基于 FP8 矩阵加速的**机器学习超分辨率模型**，显著消除解析式时域算法的粒子闪烁与解散鬼影，同时保持与 FSR 3.1 API 的平滑升级兼容。\n\n## 工程集成与生态意义\n\n由于代码完全开源且原生提供 HLSL/GLSL 着色器源码与 DirectX 12、Vulkan 后端，FSR 成为跨平台游戏引擎（Unreal Engine、Unity、Godot）、Linux Proton/SteamOS 以及老旧硬件延寿生态中最易落地的超分辨率基线方案。\n\n## 参考\n\n- [AMD GPUOpen：FidelityFX Super Resolution 官方主页](https://gpuopen.com/fidelityfx-super-resolution/)\n- [FidelityFX SDK 开源代码仓库（GitHub）](https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK)\n- [AMD FSR 3 技术文档](https://gpuopen.com/fidelityfx-super-resolution-3/)",
+  "official_site": "https://gpuopen.com/fidelityfx-super-resolution/",
+  "first_released": "2021-06-22",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 3,
+  "popular": 78
+}

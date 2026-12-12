@@ -1,0 +1,72 @@
+{
+  "id": "traefik",
+  "name": "Traefik",
+  "display_primary": "Traefik",
+  "display_secondary": "云原生动态边缘路由器与反向代理",
+  "aliases": [
+    "Traefik 代理",
+    "Traefik Proxy",
+    "Traefik 反向代理"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "cloud_native",
+    "kubernetes-ecosystem",
+    "container-ecosystem"
+  ],
+  "domains": [
+    "networking",
+    "cloud-infrastructure",
+    "devops"
+  ],
+  "abstraction_level": "application_tool",
+  "tags": [
+    "open-source"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "security-and-network-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "reverse-proxy"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "ingress-controller"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "load-balancing"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "acme",
+      "context": "内置 ACME 协议客户端，支持 HTTP-01、TLS-ALPN-01 与 DNS-01 挑战自动向 Let's Encrypt 等 CA 申请和续签证书。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "docker",
+      "context": "通过监听 Docker 守护进程事件与容器标签自动发现后端服务并实时热更新路由，无需手动维护静态反向代理配置。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "kubernetes",
+      "context": "原生实现 Kubernetes Ingress、Gateway API 与自定义 CRD（IngressRoute）动态路由编排。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "go",
+      "context": "以 Go 语言构建并发布为轻量单二进制或容器镜像，支持通过 Yaegi 解释器加载动态插件。"
+    }
+  ],
+  "summary": "面向容器与微服务的云原生动态反向代理、负载均衡与入口控制器。",
+  "description": "Traefik（Traefik Proxy）是面向容器与微服务环境设计的开源云原生边缘路由器（Edge Router）与反向代理，由 Traefik Labs 发起并维护。针对传统静态反向代理在容器频繁启停、IP 动态漂移时需要反复生成配置并重载进程的痛点，Traefik 将**自动服务发现与零中断动态配置热更新**作为核心设计原则。\n\n## 机制\n\nTraefik 严格分离**静态配置**（启动参数、端口 EntryPoints、后端 Provider 接入与日志指标配置）与**动态配置**（路由规则 Routers、中间件链 Middlewares、后端目标 Services 与 TLS 证书）。通过内置的 Provider 适配器，Traefik 持续监听 Docker、Kubernetes（支持标准 Ingress、Gateway API 与原生 `IngressRoute` CRD）、Consul、Nomad 或动态文件目录的变更事件，毫秒级原子重建内存中的路由表而不中断存量连接。\n\n在请求处理链路上，EntryPoint 接收 HTTP/HTTPS、HTTP/3、gRPC、TCP 或 UDP 流量后，由 Router 按域名、路径、请求头等规则匹配，依次流经可插拔的 Middleware（如鉴权 ForwardAuth、限流、熔断、压缩、路径重写或重定向），最终通过带权轮询或金丝雀镜像转发至后端 Service。此外，Traefik 原生内置 ACME 自动 HTTPS 证书管理、Web 仪表盘以及面向 OpenTelemetry 与 Prometheus 的可观测性导出。但在需要极致 L4 裸金属吞吐或深度自定义 C 扩展模块的传统场景下，HAProxy 与 Nginx 仍具备性能与成熟度优势。\n\n## 参考\n\n- [Traefik 官方文档](https://doc.traefik.io/traefik/)\n- [Traefik 架构与动态配置概念](https://doc.traefik.io/traefik/getting-started/concepts/)\n- [Traefik 源码仓库](https://github.com/traefik/traefik)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 72,
+  "official_site": "https://traefik.io/traefik/"
+}

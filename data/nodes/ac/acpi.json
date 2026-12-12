@@ -1,0 +1,55 @@
+{
+  "id": "acpi",
+  "name": "ACPI",
+  "abbreviation": "ACPI",
+  "display_primary": "ACPI",
+  "display_secondary": "Advanced Configuration and Power Interface",
+  "aliases": [
+    "高级配置与电源接口",
+    "Advanced Configuration and Power Interface",
+    "ACPI 规范"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "hardware_iot",
+    "operating_systems",
+    "x86-ecosystem",
+    "arm-ecosystem",
+    "risc-v-ecosystem"
+  ],
+  "domains": [
+    "computer-architecture",
+    "operating-systems",
+    "embedded-systems"
+  ],
+  "abstraction_level": "hardware",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "hardware-specification"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "interrupt",
+      "context": "通过 MADT/APIC 描述表与系统控制中断（SCI）向内核报告中断控制器拓扑与硬件异步事件。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "numa",
+      "context": "利用 SRAT 与 SLIT 系统表向操作系统描述多路服务器的 CPU/内存 NUMA 拓扑与跨节点距离。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "pcie",
+      "context": "借助 MCFG 表暴露 PCIe 增强配置机制（ECAM）地址范围，并管理 PCIe 设备热插拔与功耗状态。"
+    }
+  ],
+  "summary": "操作系统定向硬件配置、设备拓扑发现与电源热管理的核心平台接口规范。",
+  "description": "## 概述\n\nACPI（Advanced Configuration and Power Interface，高级配置与电源接口）是由行业联盟发起、现由 UEFI 论坛维护的开放硬件配置与电源管理标准。它将传统由主板 BIOS 隐式接管的电源与资源配置策略移交给操作系统内核集中管控（即 OSPM，Operating System-directed configuration and Power Management），使操作系统能够跨主板厂商统一发现硬件拓扑、调节能效与响应热管理事件。\n\n## 核心机制\n\n- **静态描述表与硬件拓扑发现**：固件在内存中提供由 RSDP/XSDT 索引的一系列结构化表，包括 FADT（固定硬件寄存器）、MADT（多核中断控制器布局）、MCFG（PCIe 配置空间）、SRAT/SLIT（NUMA 亲和性与距离）以及 HMAT（异构内存属性），内核无需针对每块主板硬编码即可完成启动配置。\n- **ASL/AML 字节码与动态控制方法**：除静态表外，DSDT 与 SSDT 包含由 ACPI 源语言（ASL）编译生成的平台无关字节码（AML）。操作系统内置 AML 解释器（如 Linux/BSD 普遍采用的 ACPICA），可在运行期动态执行固件提供的设备初始化、电池读取、风扇温控、设备热插拔与按键事件回调。\n- **分层电源与性能状态模型**：系统化定义了全局睡眠状态（G0–G3 与 S0–S5，以及现代低功耗空闲 S0ix）、处理器空闲深度（C-States）、电压频率性能档位（P-States / CPPC）与外设电源状态（D0–D3）。\n\n## 边界与应用\n\nACPI 在 x86 PC 与服务器生态中处于绝对主导地位，同时借助 Arm SBBR 与 RISC-V BRSI 规范成为通用企业级服务器实现“单一 OS 镜像跨硬件启动”的基石。在高度定制化与资源受限的嵌入式 SoC 生态中，设备树（Device Tree）因更轻量直观仍与 ACPI 并行存在。由于 AML 由主板固件提供且难以完全静态验证，固件 ACPI 表缺陷常需依赖操作系统内核维护 quirk 补丁绕过。\n\n## 参考\n\n- [UEFI Forum: ACPI Specification](https://uefi.org/specs/ACPI/6.5/)\n- [ACPICA: ACPI Component Architecture](https://www.intel.com/content/www/us/en/developer/topic-technology/open/acpica/overview.html)\n- [Linux Kernel ACPI Documentation](https://docs.kernel.org/firmware-guide/acpi/index.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 74,
+  "official_site": "https://uefi.org/specs/ACPI/6.5/"
+}

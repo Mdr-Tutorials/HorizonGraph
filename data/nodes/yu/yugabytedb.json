@@ -1,0 +1,84 @@
+{
+  "id": "yugabytedb",
+  "name": "YugabyteDB",
+  "display_primary": "YugabyteDB",
+  "display_secondary": "PostgreSQL 兼容分布式 SQL 数据库",
+  "aliases": [
+    "Yugabyte",
+    "YugabyteDB 分布式数据库"
+  ],
+  "type": "product",
+  "domains": [
+    "databases",
+    "distributed-systems",
+    "cloud-infrastructure"
+  ],
+  "ecosystems": [
+    "database-ecosystem",
+    "native-cpp-ecosystem",
+    "kubernetes-ecosystem"
+  ],
+  "abstraction_level": "framework_library",
+  "tags": [
+    "open-source"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-product"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "postgresql",
+      "context": "直接复用上游 PostgreSQL 查询解析与优化器前端（YSQL），并在下方替换为分布式强一致存储引擎 DocDB。"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "google-spanner",
+      "context": "借鉴 Google Spanner 的跨地域强一致分布式事务架构，以通用商业硬件加混合逻辑时钟（HLC）实现开源替代。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "cpp",
+      "context": "分布式文档存储层 DocDB、Raft 共识引擎与表分片调度服务采用 C++ 实现以控制尾延迟。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "newsql"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "acid"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "raft"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "mvcc"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "sharding"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "rocksdb",
+      "context": "每个 Tablet 分片底层基于深度定制的 RocksDB LSM-Tree 引擎管理本地键值持久化、MVCC 版本与压缩。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sql",
+      "context": "通过 YSQL 接口高度兼容 PostgreSQL 语法、触发器、存储过程、扩展生态与可串行化/快照隔离事务。"
+    }
+  ],
+  "summary": "兼容 PostgreSQL 语义、基于 Raft 与 DocDB 的分布式 SQL 数据库。",
+  "description": "## 机制\n\nYugabyteDB 由前 Facebook Apache HBase / Cassandra 核心团队成员创立，是一款面向云原生与全球多地域部署的开源分布式 SQL 数据库（Apache-2.0）。其架构明确划分为上下两层：\n\n1. **可插拔查询层（YSQL 与 YCQL）**：关系型接口 **YSQL** 并非从零重写 SQL 兼容层，而是直接复用了上游 PostgreSQL 的解析器、查询优化器与执行器代码，从而天然高度兼容 PostgreSQL 的存储过程、触发器、部分索引、外键、JSONB 与丰富扩展；同时提供面向宽列半结构化高吞吐场景的 **YCQL**（兼容 Cassandra CQL）接口。\n2. **分布式事务存储层（DocDB）**：灵感源自 Google Spanner，将表按哈希或范围自动切分为多个 **Tablet**，每个 Tablet 构成独立的 **Raft** 共识组以实现自动故障切换与强一致多副本复制；跨分片分布式事务采用基于混合逻辑时钟（HLC）的 MVCC 与分布式两阶段提交实现 ACID 保证，单机存储依托深度定制的 RocksDB。\n3. **地理分布式拓扑**：原生支持跨可用区同步多活、按行地理归属（Row-level Geo-Partitioning，满足数据驻留合规）与跨地域只读副本、异步 xCluster 复制。\n\n## 边界与应用\n\nYugabyteDB 尤其适合希望从单机 PostgreSQL 平滑演进至多活高可用与水平扩展架构、同时尽量减少业务 SQL 改写成本的金融、零售与 SaaS 系统；与所有跨分片分布式数据库类似，大跨度跨地域多表 `JOIN` 与高频跨区写事务仍受物理网络光速延迟约束，需合理设计分片键与表共置（Colocation）。\n\n## 参考\n\n- [YugabyteDB Official Documentation](https://docs.yugabyte.com/)\n- [YugabyteDB Architecture Overview](https://docs.yugabyte.com/preview/architecture/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 48,
+  "official_site": "https://www.yugabyte.com"
+}

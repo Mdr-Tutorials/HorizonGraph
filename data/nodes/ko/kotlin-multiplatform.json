@@ -1,0 +1,74 @@
+{
+  "id": "kotlin-multiplatform",
+  "name": "Kotlin Multiplatform",
+  "abbreviation": "KMP",
+  "display_primary": "Kotlin Multiplatform",
+  "display_secondary": "Kotlin 跨平台开发框架",
+  "aliases": [
+    "Kotlin 跨平台开发框架",
+    "KMP",
+    "Kotlin 多平台",
+    "KMM"
+  ],
+  "type": "framework",
+  "domains": [
+    "mobile-app-development",
+    "desktop-application-development",
+    "web-development"
+  ],
+  "ecosystems": [
+    "jvm-ecosystem",
+    "android-ecosystem",
+    "ios-ecosystem"
+  ],
+  "abstraction_level": "framework_library",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "client-and-game-framework"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "jetbrains"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "kotlin"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "jvm"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "android"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "ios"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "wasm",
+      "context": "借助 Kotlin/Wasm 编译目标与浏览器 WasmGC 支持将共享业务代码与 Compose UI 部署至 Web 平台。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "skia",
+      "context": "配套跨端声明式 UI 框架 Compose Multiplatform 通过 Skiko 封装 Skia 在 iOS、桌面与 Web 上统一渲染界面。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "react-native"
+    }
+  ],
+  "summary": "JetBrains 推出的 Kotlin 跨平台方案，支持多端原生共享业务与界面。",
+  "description": "## 架构理念与渐进式共享\n\nKotlin Multiplatform（简称 **KMP**）是 JetBrains 推出、Google 在 Android 官方生态中力推的跨平台开发框架，于 2023 年 11 月达到正式稳定版。与要求全盘接管界面渲染或引入额外脚本运行时的跨端框架不同，KMP 主打**渐进式原生代码共享**：团队可以仅共享网络请求（Ktor）、数据序列化（kotlinx.serialization）、本地存储（SQLDelight / Room KMP）与领域状态逻辑，而在 Android（Jetpack Compose）与 iOS（SwiftUI / UIKit）保留 100% 原生界面与交互体验；也可以按需引入 **Compose Multiplatform** 进一步共享跨端 UI。\n\n## 编译目标与互操作机制\n\nKMP 将源码划分为公共模块（`commonMain`）与平台特定源集（`androidMain`、`iosMain`、`desktopMain`、`wasmJsMain` 等），通过 `expect` / `actual` 声明机制以零运行时反射开销桥接平台差异，并针对不同目标平台直接编译为原生目标代码：\n- **Android / Desktop / Server**：编译为标准 JVM 字节码。\n- **iOS / macOS / Linux / Windows**：通过 **Kotlin/Native**（基于 LLVM 后端）直接编译为原生机器码并导出 Objective-C/Swift Framework（以及正在演进的直接 Swift Export），无桥接序列化损耗。\n- **Web**：支持编译为 JavaScript 或基于现代浏览器 WasmGC 标准的 **Kotlin/Wasm**。\n\n## 生态对比与边界\n\n相比 React Native 与 Flutter，KMP 对既有原生工程的侵入性最低、性能与系统 API 接入最贴近原生，尤其适合以 Android/JVM 为技术主力且重视 iOS 原生手感的中大型团队（如 Netflix、McDonald's、Forbes 与 Google Workspace 部分模块）。其主要挑战在于 iOS 侧 Swift 互操作的人体工学（如泛型、协程挂起函数映射）与 Xcode 调试体验仍需持续打磨，且需要团队熟悉 Gradle 多平台构建配置。\n\n## 参考\n\n- [JetBrains：Kotlin Multiplatform 官方主页](https://www.jetbrains.com/kotlin-multiplatform/)\n- [Kotlin Multiplatform 官方开发文档](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html)\n- [Android Developers：Kotlin Multiplatform 官方指南](https://developer.android.com/kotlin/multiplatform)",
+  "official_site": "https://www.jetbrains.com/kotlin-multiplatform/",
+  "first_released": "2023-11-01",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 78
+}

@@ -1,0 +1,76 @@
+{
+  "id": "rust-analyzer",
+  "name": "rust-analyzer",
+  "display_primary": "rust-analyzer",
+  "display_secondary": "Rust 官方 LSP 语言服务器",
+  "aliases": [
+    "rust-analyzer 语言服务器",
+    "Rust 语言服务器",
+    "rust-analyzer"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "rust-ecosystem",
+    "editor-ide-ecosystem"
+  ],
+  "domains": [
+    "language-tooling",
+    "programming-languages",
+    "developer-environments"
+  ],
+  "abstraction_level": "application_tool",
+  "tags": [
+    "compiler",
+    "open-source"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ide-and-editor"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "language-server-protocol"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "language-server"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "rust"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "rust-foundation",
+      "context": "作为 Rust Project 正式官方语言服务器，其基础设施与维护协作由 Rust 基金会支持。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "incremental-parsing",
+      "context": "采用无损红绿树（Rowan）与 Salsa 增量记忆化框架，对不完整编辑源码执行容错解析与局部重算。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "type-inference",
+      "context": "内置轻量级类型推导、Trait 求解与宏展开前端，在 IDE 中实时提供补全、跳转与内联类型提示。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cargo",
+      "context": "通过 cargo metadata 获取工作区依赖拓扑、特性标记与过程宏动态库，并按需联动 cargo check/clippy 诊断。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "vscode"
+    }
+  ],
+  "summary": "基于 Salsa 增量查询与 LSP 协议的 Rust 官方 IDE 语言服务器。",
+  "description": "## 机制与 IDE 优先编译器架构\n\n`rust-analyzer` 是 Rust 官方的 Language Server Protocol（LSP）实现，取代了早期直接包装 `rustc` 编译输出的 RLS（Rust Language Server）。传统批处理编译器假设输入源码语法完整且按文件全量编译，难以满足编辑器在按键级输入中“语法残缺且需毫秒响应”的交互需求。\n\n为此，`rust-analyzer` 从零构建了一套**IDE 优先（IDE-first）增量前端**：\n\n- **无损容错语法树（Rowan）**：借鉴 Roslyn 的红绿树设计，完整保留空白、注释与错误恢复节点，使不完整代码片段依然能生成稳定语法树以支撑补全与代码重构。\n- **Salsa 增量计算引擎**：将语法解析、名称解析、宏展开、类型推导与 Trait 求解组织为细粒度记忆化查询，单行函数体修改不会触发整个工作区重算。\n- **与编译器的协作分工**：`rust-analyzer` 自身独立提供极速补全、定义跳转、调用层级、内联提示（Inlay Hints）与数百项结构化辅助重构（Assists）；而完整借用检查与严格错误诊断则在文件保存时异步调用 `cargo check` 或 `cargo clippy` 叠加呈现。\n\n## 生态普及\n\n得益于标准 LSP 协议，`rust-analyzer` 广泛服务于 VS Code、Neovim、Helix、Zed、Emacs 等主流编辑器，成为现代语言工具链增量架构的标杆参考实现。\n\n## 参考\n\n- [rust-analyzer 官方网站与用户手册](https://rust-analyzer.github.io)\n- [rust-analyzer 内部架构文档](https://github.com/rust-lang/rust-analyzer/blob/master/docs/book/src/contributing/architecture.md)\n- [rust-analyzer GitHub 仓库](https://github.com/rust-lang/rust-analyzer)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 60,
+  "official_site": "https://rust-analyzer.github.io"
+}

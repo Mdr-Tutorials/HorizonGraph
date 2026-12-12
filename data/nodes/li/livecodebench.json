@@ -1,0 +1,69 @@
+{
+  "id": "livecodebench",
+  "name": "LiveCodeBench",
+  "display_primary": "LiveCodeBench",
+  "display_secondary": "动态更新防污染代码评测基准",
+  "aliases": [
+    "LiveCodeBench 基准",
+    "实时代码基准"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "llm-agent-ecosystem",
+    "open-source-ai-ecosystem"
+  ],
+  "domains": [
+    "machine-learning",
+    "ai-assisted-software-engineering",
+    "data-structures-and-algorithms"
+  ],
+  "abstraction_level": "application_tool",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "dataset"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "uc-berkeley"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "mit-university"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "humaneval",
+      "context": "解决 HumanEval 等静态代码基准易被预训练语料记忆污染与场景单一的问题，持续按时间戳收录最新算法竞赛题并扩展至代码执行推理与自修复。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "pass-at-k",
+      "context": "在隔离沙箱中对竞赛隐藏测试用例执行生成代码，计算指定时间切片内新题的 pass@1 等通过率指标。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "execution-based-evaluation",
+      "context": "通过真实编译运行候选程序并比对全部公开与隐藏测试输入输出及复杂度时限，客观判定解答正确性。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "benchmark-contamination",
+      "context": "每道试题均标注原始线上竞赛发布时间戳，使评测方能够仅选取晚于模型知识截止日期的题目进行无污染横向对比。"
+    },
+    {
+      "relation_type": "describes",
+      "target_id": "coding-agent-evaluation",
+      "context": "衡量大模型与推理模型在算法设计、错误反馈自修复、测试输出预测与程序执行追踪四大代码能力维度的动态基准。"
+    }
+  ],
+  "summary": "按发布时间戳持续抓取竞赛新题的防污染代码生成、自修复与执行推理综合基准。",
+  "description": "## 机制与防污染设计\n\nLiveCodeBench 由 UC Berkeley、MIT 与康奈尔大学研究者于 2024 年 3 月联合发起，是一项面向大语言模型代码能力的**持续更新、防数据污染（Contamination-Free）**综合评测基准。早期静态代码基准（如 HumanEval、MBPP）长期公开在互联网上，极易被模型预训练或后训练爬虫直接吸收，导致高分无法区分“真实算法推理”与“死记硬背”。\n\nLiveCodeBench 通过周期性从 **LeetCode、AtCoder 与 Codeforces** 三大权威算法竞赛平台采集新近发布的编程竞赛题，并为每道题目打上精确发布时间戳，形成滚动版本演进（v1 至 v6+）。评测任意模型时，研究者可直接按模型发布或训练截断日期过滤时间窗口，清晰暴露模型在“截断前旧题”与“截断后全新题”之间的分数落差，从而定量诊断基准污染。\n\n## 四大评估维度\n\n除传统的算法解题代码生成外，LiveCodeBench 还围绕代码理解全链路构造了四类评测场景：\n\n1. **Code Generation（代码生成）**：根据自然语言题面与约束条件编写满足时间与空间复杂度的完整解法，并以大量隐藏测试点验证 `pass@1`。\n2. **Self-Repair（代码自修复）**：向模型反馈初次提交产生的编译错误、运行时异常或错误用例，考察其多步调试修正能力。\n3. **Code Execution（代码执行预测）**：给定源代码与具体输入，要求模型不借助解释器直接推演程序运行后的精确输出。\n4. **Test Output Prediction（测试输出预测）**：依据题面规范与测试输入推算预期正确输出，检验模型对复杂边界需求的理解。\n\n## 工程意义\n\n在推理模型（o1/o3、DeepSeek-R1、Qwen 与 Claude 系列）的竞争中，LiveCodeBench 已成为衡量模型硬核数据结构与算法推理水平的首选行业风向标；报告对比成绩时必须注明所用题库时间区间与版本号，避免不同时间窗口分母混比。\n\n## 参考\n\n- [LiveCodeBench: Holistic and Contamination Free Evaluation of Large Language Models for Code（论文）](https://arxiv.org/abs/2403.07974)\n- [LiveCodeBench 官方主页与实时排行榜](https://livecodebench.github.io/)\n- [LiveCodeBench GitHub 官方仓库](https://github.com/LiveCodeBench/LiveCodeBench)",
+  "status": "active",
+  "origin": "ai_draft",
+  "first_released": "2024-03-12",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 62,
+  "official_site": "https://livecodebench.github.io/"
+}

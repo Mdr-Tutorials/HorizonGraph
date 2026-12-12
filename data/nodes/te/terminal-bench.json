@@ -1,0 +1,73 @@
+{
+  "id": "terminal-bench",
+  "name": "Terminal-Bench",
+  "display_primary": "Terminal-Bench",
+  "display_secondary": "真实终端环境智能体评测基准",
+  "aliases": [
+    "Terminal-Bench 基准",
+    "终端智能体基准"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "llm-agent-ecosystem",
+    "linux-gnu-ecosystem",
+    "container-ecosystem",
+    "open-source-ai-ecosystem"
+  ],
+  "domains": [
+    "agent-development",
+    "terminal-engineering",
+    "ai-assisted-software-engineering",
+    "devops"
+  ],
+  "abstraction_level": "application_tool",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "dataset"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "stanford-university"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "swe-bench",
+      "context": "将智能体代码评测从单一软件仓库 Git 补丁生成延伸至涵盖编译构建、系统运维、安全取证、科学计算与交互式命令排障的通用真实终端工作流。"
+    },
+    {
+      "relation_type": "describes",
+      "target_id": "agent-evaluation",
+      "context": "提供端到端容器化任务规范与确定性验证脚本，用以客观衡量通用自主智能体在真实操作系统命令行中的任务完成率。"
+    },
+    {
+      "relation_type": "describes",
+      "target_id": "terminal-coding-agent",
+      "context": "直接评测 Claude Code、Codex CLI、Terminus 等终端编程智能体在交互式 Shell 中自主试错、调用工具链与修复系统状态的能力。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "execution-based-evaluation",
+      "context": "任务运行结束后自动执行预置 pytest / Shell 验证脚本，直接核查容器内文件产物、服务状态或运行结果而非依赖主观模型打分。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "reproducible-evaluation-environment",
+      "context": "每道任务均配套独立 Dockerfile、固定依赖镜像、参考解法（Oracle Solution）与确定性测试套件，保障跨框架复现一致性。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "docker",
+      "context": "评测执行框架在隔离的 Docker 容器与伪终端（tmux / PTY）会话中承载智能体交互操作并防止宿主环境被破坏。"
+    }
+  ],
+  "summary": "斯坦福与 Laude 研究院联合打造的容器化真实 Linux 终端智能体端到端评测基准。",
+  "description": "## 机制与任务架构\n\nTerminal-Bench 是由斯坦福大学与 Laude Institute（联合 UC Berkeley 等社区贡献者）于 2025 年 5 月发起的开源自主智能体评测基准与执行套件，专注于评估 AI 智能体在真实 **Linux 终端命令行环境**中端到端完成复杂工程任务的能力。相比局限于单仓库代码修补的 SWE-bench，现实世界中的软件工程、科研计算与运维工作往往跨越多个工具链与系统层级——需要智能体自主阅读日志、排查编译依赖、操作交互式 CLI、配置网络或数据库服务并验证最终系统状态。\n\nTerminal-Bench 的每项基准任务均遵循高度工程化的可复现封装契约：\n\n1. **隔离容器环境**：包含完整的 `Dockerfile` 与初始文件系统状态，启动后通过伪终端（如 `tmux` 会话）交由被测智能体自由执行命令。\n2. **多样化真实域覆盖**：任务横跨软件编译构建（如从源码交叉编译工具链）、系统管理与 DevOps 故障恢复、网络安全攻防与取证、数据科学与机器学习训练脚本调试、模型部署与科学计算。\n3. **参考解与确定性测试校验**：每题强制配备经验证 100% 通过的参考脚本（Oracle Solution）与独立单元测试套件，仅在任务结束检查真实环境状态是否全部满足断言，杜绝脆弱的字符串输出比对。\n\n## 评测分离与生态演进\n\nTerminal-Bench 明确区分**底层模型能力**与**智能体脚手架（Agent Harness）**的贡献：官方提供极简无偏基线脚手架 **Terminus** 以公平比较不同大模型的原生终端规划能力，同时支持直接接入 Claude Code、Codex CLI、OpenHands、Aider 等成熟商业与开源终端智能体进行整体系统对比。从 Terminal-Bench 1.0 演进到经更严格人工审计与难度校准的 **Terminal-Bench 2.0**（配套新一代 Harbor 评测运行器），它已迅速成为衡量前沿编码与运维智能体落地可靠性的核心行业基准之一。\n\n## 参考\n\n- [Terminal-Bench 官方网站与排行榜](https://www.tbench.ai/)\n- [Terminal-Bench GitHub 官方仓库](https://github.com/laude-institute/terminal-bench)\n- [Terminal-Bench 2.0 发布与论文说明](https://www.tbench.ai/news/announcement-2-0)",
+  "status": "active",
+  "origin": "ai_draft",
+  "first_released": "2025-05-19",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 62,
+  "official_site": "https://www.tbench.ai/"
+}

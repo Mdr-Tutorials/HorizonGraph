@@ -1,0 +1,73 @@
+{
+  "id": "crossplane",
+  "name": "Crossplane",
+  "display_primary": "Crossplane",
+  "display_secondary": "基于 Kubernetes 的云原生控制平面",
+  "aliases": [
+    "Crossplane 控制平面",
+    "Crossplane IaC"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "iac-ecosystem",
+    "kubernetes-ecosystem",
+    "cloud_native"
+  ],
+  "domains": [
+    "cloud-infrastructure",
+    "devops",
+    "distributed-systems"
+  ],
+  "abstraction_level": "application_tool",
+  "tags": [
+    "open-source"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "cncf",
+      "context": "CNCF 毕业级开源项目，在云原生计算基金会治理下演进基于 Kubernetes API 的通用控制平面生态。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "iac"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "kubernetes-operator"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "kubernetes"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "gitops",
+      "context": "将外部云资源表达为标准 Kubernetes YAML 清单并持续自愈漂移，天然融入 Argo CD、Flux 等 GitOps 交付流水线。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "opentofu"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "pulumi"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "terraform"
+    }
+  ],
+  "summary": "将 Kubernetes 扩展为多云控制平面的声明式基础设施编排框架。",
+  "description": "Crossplane 是由 Upbound 发起并已从 CNCF 毕业的开源云原生控制平面框架。它以 Kubernetes API Server 与控制器调谐循环（Reconciliation Loop）为底座，使平台工程团队能够像管理容器工作负载一样，以声明式 Kubernetes 对象统一编排 AWS、Azure、GCP 等外部公有云数据库、消息队列、网络与身份资源。\n\n## 机制\n\nCrossplane 的核心抽象分为三层：第一层是 **Provider 与 Managed Resource（MR）**，每个 Provider 安装一组与外部云 API 一一对应的 CRD 及后台控制器，持续比对外部云资源实际状态与集群期望状态并自动修复配置漂移（Drift Correction）；第二层是 **Composite Resource Definition（XRD）与 Composition**，平台团队可自定义面向内部业务的高层抽象 API（例如 `PostgreSQLInstance`），并通过可插拔的 **Composition Functions** 将其动态渲染为底层多个托管资源（数据库实例、子网组、安全组、密钥 Secret 等）；第三层是 **Claim（或直接命名空间级复合资源）**，业务开发者只需提交简洁的自助请求清单而无需理解底层云厂商细节。\n\n与 Terraform/OpenTofu 等基于 CLI 触发、依赖集中状态文件的推送式 IaC 工具不同，Crossplane 通过常驻集群控制器实现持续闭环调谐，并原生复用 Kubernetes RBAC、准入控制（Admission Webhook）与 GitOps 工作流。其主要代价在于必须运维高可用的 Kubernetes 控制平面作为底座，同时大规模安装海量 CRD（如覆盖全量云资源的 Upjet Provider）会给 API Server 内存与 etcd 带来额外负担，通常需结合细粒度 Provider 家族按需裁剪。\n\n## 参考\n\n- [Crossplane 官方文档](https://docs.crossplane.io/)\n- [Crossplane 概念与 Composition 架构](https://docs.crossplane.io/latest/concepts/)\n- [CNCF Crossplane 项目页](https://www.cncf.io/projects/crossplane/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 58,
+  "official_site": "https://www.crossplane.io"
+}

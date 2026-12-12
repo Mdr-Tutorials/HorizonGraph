@@ -1,0 +1,89 @@
+{
+  "id": "google-spanner",
+  "name": "Cloud Spanner",
+  "display_primary": "Google Cloud Spanner",
+  "display_secondary": "全球强一致性分布式数据库",
+  "aliases": [
+    "Spanner",
+    "Google Spanner",
+    "谷歌 Spanner"
+  ],
+  "type": "product",
+  "domains": [
+    "databases",
+    "distributed-systems",
+    "cloud-infrastructure"
+  ],
+  "ecosystems": [
+    "database-ecosystem",
+    "public-cloud-ecosystem"
+  ],
+  "abstraction_level": "application_tool",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-product"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "google"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "gcp"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "newsql"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "acid"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "paxos"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "two-phase-commit"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "mvcc"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "sharding"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "oltp",
+      "context": "为全球跨洲在线核心交易提供 99.999% 可用性、无上限水平扩展与外部一致性（External Consistency）事务。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sql",
+      "context": "同时支持 GoogleSQL 与 PostgreSQL 双 SQL 方言，并扩展支持图查询（Spanner Graph）与全文/向量检索。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "tidb",
+      "context": "在分布式强一致 SQL 领域，对比 Google 全托管云服务 Cloud Spanner 与开源可跨云自建的 TiDB。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "yugabytedb",
+      "context": "对比依赖 Google 专用原子钟与全球骨干网的 Cloud Spanner 与基于通用云基础设施运行的开源分布式库 YugabyteDB。"
+    }
+  ],
+  "summary": "Google 基于 Paxos 与 TrueTime 原子钟构建的全球水平扩展强一致关系数据库。",
+  "description": "## 机制\n\nGoogle Spanner（2012 年发表于 OSDI 论文，2017 年作为 **Google Cloud Spanner** 商业化对外开放）是分布式数据库领域的里程碑之作，首次在工业界大规模证明了**全球水平扩展、关系型模式与外部一致性（严格可串行化）**可以在同一系统中同时实现，直接催生了 CockroachDB、TiDB、YugabyteDB 等一整代现代 NewSQL 数据库：\n\n1. **TrueTime 全局硬件时钟 API**：Google 在全球数据中心同时部署 GPS 接收器与原子钟，对外暴露带严格误差上界的时间区间 `[earliest, latest]`（不确定度 $\\epsilon$ 通常仅数毫秒）。写事务提交前通过 **Commit Wait** 等待 $2\\epsilon$，从而无需全局中心授时节点即可在物理时间意义上确保先提交事务的时间戳严格小于后开始事务。\n2. **Paxos 共识组 + 两阶段提交（2PC）**：表数据按主键范围切分为 Split，每个 Split 由独立 Paxos 组保证多地域强一致与高可用；跨 Split 写事务在各分片 Paxos Leader 之上执行 2PC 协调（由 Paxos 持久化 2PC 协调者状态以避免传统单点阻塞）；而得益于 TrueTime 与 MVCC，跨洲**只读事务完全无锁（Lock-Free）**且可在最近副本本地完成。\n3. **分层存储与模式扩展**：底层基于 Colossus 与 Ressi 存储引擎，支持父子表物理交错存储（Interleaved Tables）减少跨分片关联；近年持续演进加入 PostgreSQL 兼容接口、Spanner Graph 属性图与向量索引能力。\n\n## 边界与应用\n\nCloud Spanner 为深度依托 Google Cloud 的全球金融账务、游戏全球同服与超大规模 SaaS 提供了极高 SLA（多区域高达 99.999%）；但其为 GCP 专有闭源托管服务，跨洲强一致写事务受光速往返及 Commit Wait 物理延迟制约，且按节点/PU 计费门槛相对传统单机云库更高。\n\n## 参考\n\n- [Google Cloud: Spanner Documentation](https://cloud.google.com/spanner/docs)\n- [OSDI 2012: Spanner: Google's Globally-Distributed Database](https://research.google/pubs/spanner-googles-globally-distributed-database/)\n- [SIGMOD 2017: Spanner: Becoming a SQL System](https://research.google/pubs/spanner-becoming-a-sql-system/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "first_released": "2017-02-14",
+  "last_reviewed": "2026-12-12",
+  "importance": 5,
+  "popular": 74,
+  "official_site": "https://cloud.google.com/spanner"
+}

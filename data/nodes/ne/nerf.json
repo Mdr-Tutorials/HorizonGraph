@@ -1,0 +1,57 @@
+{
+  "id": "nerf",
+  "name": "Neural Radiance Fields",
+  "abbreviation": "NeRF",
+  "display_primary": "神经辐射场",
+  "display_secondary": "Neural Radiance Fields",
+  "aliases": [
+    "神经辐射场",
+    "NeRF",
+    "神经隐式辐射场"
+  ],
+  "type": "concept",
+  "domains": [
+    "real-time-rendering",
+    "computer-vision",
+    "machine-learning"
+  ],
+  "ecosystems": [
+    "gpu-computing",
+    "open-source-ai-ecosystem",
+    "graphics_gaming"
+  ],
+  "abstraction_level": "theoretical",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "real-time-rendering-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "backpropagation",
+      "context": "基于可微体渲染光度损失，通过反向传播端到端优化隐式多层感知机的空间密度与辐射颜色权重。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "camera-projection",
+      "context": "依据多视角标定相机内外参将像素映射为三维观测射线，在空间内沿射线采样位置与视线方向。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ray-tracing",
+      "context": "沿每条相机射线进行体光线步进与分层重要性采样，沿路径积分体密度与视角相关辐射度。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "3d-gaussian-splatting"
+    }
+  ],
+  "summary": "利用神经网络隐式编码三维场景密度与视角相关颜色的体渲染新视角合成范式。",
+  "description": "## 机制与核心公式\n\n神经辐射场（Neural Radiance Fields，简称 NeRF）由 UC Berkeley、Google Research 与 UC San Diego 团队在 ECCV 2020 提出，开创了以**连续隐式神经表示**进行三维场景重建与照片级新视角合成的新范式。\n\nNeRF 用一个多层感知机（MLP）近似五维连续函数 $F_\\Theta(\\mathbf{x}, \\mathbf{d}) \\to (\\mathbf{c}, \\sigma)$：输入三维空间坐标 $\\mathbf{x} = (x, y, z)$ 与二维观测方向 $\\mathbf{d} = (\\theta, \\phi)$，输出该点的体积密度 $\\sigma$（仅与空间位置相关以保证多视角几何一致）及视角相关发射颜色 $\\mathbf{c} = (r, g, b)$（捕捉高光与非朗伯反射）。渲染像素时，沿相机射线采样并用经典体渲染方程积分累加透射率与颜色，全过程完全可微，直接用观测图像像素的均方误差反向传播训练。\n\n## 关键技术突破与演进\n\n原始 NeRF 依赖两项核心设计克服神经网络低频偏置与采样开销：\n- **位置编码（Positional Encoding）**：通过多频正弦/余弦傅里叶特征映射将低维输入抬升至高维空间，使 MLP 能够拟合锐利的高频几何边缘与细腻纹理。\n- **由粗到细的分层采样**：先用粗糙网络估计射线上的密度概率分布，再将精细网络采样点集中投放到物体表面附近。\n\n针对原始 NeRF 训练耗时数小时、渲染单帧需数秒的瓶颈，后续研究涌现出 **Instant-NGP**（多分辨率哈希网格编码将训练缩短至秒级）、**Mip-NeRF 360**（圆锥体抗锯齿与无界场景收缩）与 Nerfstudio 生态，并最终催生了转向显式光栅化的 **3D 高斯泼溅（3DGS）**。NeRF 仍凭借极度紧凑的存储体积和连续平滑几何特性，在三维生成、机器人空间理解与逆向渲染中具有重要价值。\n\n## 参考\n\n- [Mildenhall et al.：NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis (ECCV 2020)](https://www.matthewtancik.com/nerf)\n- [NVIDIA Instant-NGP：多分辨率哈希编码实时 NeRF](https://nvlabs.github.io/instant-ngp/)\n- [Nerfstudio：开源神经辐射场开发框架](https://docs.nerf.studio/)",
+  "official_site": "https://www.matthewtancik.com/nerf",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 80
+}

@@ -1,0 +1,75 @@
+{
+  "id": "arkcompiler",
+  "name": "ArkCompiler",
+  "display_primary": "方舟编译器",
+  "display_secondary": "ArkCompiler",
+  "aliases": [
+    "方舟编译器",
+    "华为方舟编译器",
+    "ArkCompiler 运行时",
+    "ArkCompiler"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "harmonyos-ecosystem",
+    "languages_runtimes"
+  ],
+  "domains": [
+    "compilers",
+    "programming-languages",
+    "mobile-app-development",
+    "systems-programming"
+  ],
+  "abstraction_level": "application_tool",
+  "tags": [
+    "compiler",
+    "jit",
+    "gc",
+    "open-source"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-and-build-tool"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "huawei"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "compiler"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "aot"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "harmonyos"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "openharmony"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "arkts",
+      "context": "作为鸿蒙生态编译与运行时核心，将 ArkTS/TypeScript 编译为方舟字节码（ABC）并利用静态类型信息执行高效 AOT 优化。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "jit",
+      "context": "在终端运行期协同解释器、热点 JIT 即时编译与基于配置文件引导优化（PGO）的 AOT 编译平衡启动与峰值吞吐。"
+    }
+  ],
+  "summary": "华为打造的统一多语言编译与运行时底座，以字节码与 AOT/JIT 支撑鸿蒙生态。",
+  "description": "## 机制与演进脉络\n\nArkCompiler（华为方舟编译器）是华为自研的统一多语言静态/动态编译与运行时基础设施。2019 年最初面向 Android/Java 生态发布，通过静态编译与跨语言统一中间表示（Maple IR）减少运行时解释开销与 JNI 跨界损耗；随着 HarmonyOS 与 OpenHarmony 演进，ArkCompiler 成为支撑 **ArkTS / TypeScript / JavaScript** 及后续鸿蒙应用生态的核心编译与执行引擎（在 OpenHarmony 中以 `arkcompiler_ets_frontend`、`arkcompiler_ets_runtime`、`arkcompiler_runtime_core` 等仓开源）。\n\n## 核心编译与运行时技术\n\n- **方舟字节码（Ark Bytecode, `.abc`）**：应用构建期由前端将 ArkTS/TS/JS 源码离线编译为紧凑寄存器型字节码，大幅缩短终端加载与解析时间，避免传统脚本引擎在运行期从文本源码即时解析的冷启动损耗。\n- **静态类型驱动的 AOT + PGO + JIT 分层执行**：充分挖掘 ArkTS 的强静态类型约束，结合采集的运行时热点画像（Profile-Guided Optimization, PGO），通过 AOT 编译器直接生成高度特化的本地机器码，辅以快速解释器与端侧 JIT 兼顾安装体积与执行效率。\n- **并发垃圾回收与轻量线程**：集成并发标记清扫/分代整理垃圾回收器（CMC/HPP GC）以及面向 ArkTS 的并发通信内存模型（Sendable 对象），降低高帧率 UI 渲染期间的卡顿抖动。\n\n## 参考\n\n- [OpenHarmony 方舟运行时仓（arkcompiler_ets_runtime）](https://gitee.com/openharmony/arkcompiler_ets_runtime)\n- [OpenHarmony 方舟编译器前端与公共运行时（arkcompiler_runtime_core）](https://gitee.com/openharmony/arkcompiler_runtime_core)\n- [华为开发者文档：ArkTS 编译与方舟运行时原理](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-overview)",
+  "status": "active",
+  "origin": "ai_draft",
+  "first_released": "2019-04-11",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 66,
+  "official_site": "https://gitee.com/openharmony/arkcompiler_ets_runtime"
+}

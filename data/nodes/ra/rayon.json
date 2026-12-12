@@ -1,0 +1,61 @@
+{
+  "id": "rayon",
+  "name": "Rayon",
+  "display_primary": "Rayon",
+  "display_secondary": "Rust 数据并行计算库",
+  "aliases": [
+    "Rayon 并行计算库",
+    "Rayon"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "rust-ecosystem"
+  ],
+  "domains": [
+    "systems-programming",
+    "high-performance-computing",
+    "programming-languages"
+  ],
+  "abstraction_level": "framework_library",
+  "tags": [
+    "concurrency",
+    "open-source"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "systems-and-networking-library"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "rust"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "data-parallel"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "threadpool",
+      "context": "通过内置基于工作窃取（Work-Stealing）算法的全局或独立线程池动态均衡多核任务调度。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ownership",
+      "context": "依托 Rust 的 Send/Sync 特质与借用检查在编译期彻底消除并行迭代中的共享内存数据竞争。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "concurrency",
+      "context": "提供 par_iter、join 与 scope 原语，将顺序 CPU 密集计算安全转化为结构化并行执行。"
+    }
+  ],
+  "summary": "基于工作窃取与所有权安全保证的 Rust 数据并行计算库。",
+  "description": "## 机制与工作窃取调度\n\nRayon 是 Rust 生态中最具代表性的轻量级数据并行（Data Parallelism）计算库，旨在让开发者以极低的认知成本将顺序计算改造为无数据竞争的多核并行代码。其核心抽象分为两层：\n\n- **并行迭代器（Parallel Iterators）**：将标准库中的 `.iter()` / `.iter_mut()` 替换为 `.par_iter()` / `.par_iter_mut()`，即可在保留 `map`、`filter`、`fold`、`reduce`、`sort` 等组合子习惯的前提下自动将集合切片并行化。\n- **底层分治原语（`join` 与 `scope`）**：`rayon::join(op_a, op_b)` 声明两个潜在可并行执行的闭包，由底层**工作窃取（Work-Stealing）线程池**动态决策：当其他核心空闲时，任务被窃取并并行执行；当核心饱和时则直接在当前线程栈上顺序执行，避免过度拆分的线程调度与分配开销。\n\n## 编译期安全与适用边界\n\n得益于 Rust 的所有权、`Send`/`Sync` 类型标记与作用域生命周期，Rayon 能在编译期阻止对同一可变状态的并发非同步访问，同时允许并行闭包安全借用栈上局部变量而无需全部装箱进 `Arc`。在生态分工上，Rayon 专注于 **CPU 密集型数据并行**，与聚焦 **I/O 密集型异步并发**的 Tokio 互补而非替代；实际工程中常将耗时 CPU 计算卸载至 Rayon 线程池以免阻塞 Tokio 异步事件循环。\n\n## 参考\n\n- [Rayon GitHub 仓库与设计说明](https://github.com/rayon-rs/rayon)\n- [Rayon API 文档（docs.rs）](https://docs.rs/rayon/latest/rayon/)\n- [Rayon 工作窃取调度原理解析](https://smallcultfollowing.com/babysteps/blog/2015/12/18/rayon-data-parallelism-in-rust/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-12",
+  "importance": 4,
+  "popular": 50,
+  "official_site": "https://github.com/rayon-rs/rayon"
+}
