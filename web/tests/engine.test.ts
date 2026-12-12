@@ -130,7 +130,11 @@ test("graph queries preserve version siblings, direction labels, ecosystems and 
   const rows = await engine.getRelations("alpha-v1");
   assert.deepEqual(rows.filter((r) => r.label === "版本").map((r) => r.entry.id), ["alpha-v1", "alpha-v2"]);
   assert.ok(rows.some((r) => r.label === "属于" && r.entry.id === "alpha"));
-  assert.ok(rows.some((r) => r.label === "依赖" && r.entry.id === "alpha-v2"));
+  assert.ok(rows.some((r) => r.label === "依赖" && r.entry.id === "alpha-v2" && r.context === "context"));
+  const hops = await engine.findPath("alpha-v1", "architecture");
+  assert.equal(hops.length, 2);
+  assert.equal(hops[0].entry.id, "alpha-v2");
+  assert.equal(hops[1].entry.id, "architecture");
   assert.deepEqual(await engine.getEcoChains("alpha-v1"), [[{ value: "web", zh: "Web", en: "Web" }, { value: "compiler", zh: "编译器", en: "Compiler" }]]);
   assert.ok(!f.requests.some((name) => name.startsWith("l2/")));
   assert.equal(await engine.getDescription("alpha"), "Long description");

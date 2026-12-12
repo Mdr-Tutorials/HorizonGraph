@@ -16,15 +16,11 @@
   "relations": [
     {
       "relation_type": "is_instance_of",
-      "target_id": "product"
+      "target_id": "cloud-and-infra-service"
     },
     {
       "relation_type": "competes_with",
       "target_id": "rabbitmq"
-    },
-    {
-      "relation_type": "powers",
-      "target_id": "confluent"
     },
     {
       "relation_type": "competes_with",
@@ -34,12 +30,49 @@
       "relation_type": "stewarded_by",
       "target_id": "apache-software-foundation",
       "context": "项目在 Apache 基金会框架下由对应社区与项目管理委员会治理。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cdc",
+      "context": "Debezium 等 CDC 管线可以把捕获的变更事件交给 Kafka 向下游分发。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "kappa-architecture",
+      "context": "以不可变追加写入的事件流日志作为唯一事实源，统一历史回放与实时处理。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "lambda-architecture",
+      "context": "Lambda 架构的速度层依赖流式消息中间件缓冲并传输实时事件数据。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "event-sourcing",
+      "context": "分布式持久化事件日志架构天然契合事件溯源与流式状态重建。"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "rabbitmq",
+      "context": "以分区持久化追加日志与消费者拉取位点重构高吞吐分布式事件流平台。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "zero-copy",
+      "context": "依托操作系统 sendfile 零拷贝与顺序页缓存读写达成极高消息吞吐。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "page-cache",
+      "context": "直接利用 Linux 内核页缓存而非 JVM 堆内缓存存放热点消息段。"
     }
   ],
   "summary": "分布式分区日志平台，高吞吐事件流与回放的事实标准。",
   "status": "active",
   "origin": "ai_draft",
   "last_reviewed": "2026-09-05",
-  "importance": 4,
-  "official_site": "https://kafka.apache.org"
+  "importance": 5,
+  "official_site": "https://kafka.apache.org",
+  "first_released": "2011-01-01",
+  "popular": 84
 }

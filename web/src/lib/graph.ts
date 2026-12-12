@@ -1,2 +1,2 @@
-export { getNode, getRelations, getEcoChains } from "./engine";
-export type { NodeView, Entry, Row, EcoLabel } from "./engine-types";
+export { getNode, getRelations, getEcoChains, getDomainChains, findPath } from "./engine";
+export type { NodeView, Entry, Row, PathHop, EcoLabel } from "./engine-types";

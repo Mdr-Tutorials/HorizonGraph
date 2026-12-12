@@ -192,3 +192,11 @@
 - 圈复杂度定义与词法近似、可维护性公式变体、克隆与唯一行分别说明。成本模型及修复时间是有假设的估计，计数和检测阈值不自动证明质量、生产力、因果或实际工作量。
 - 仓库语言份额、源码计数、历史变更与贡献、声明责任和身份解析各有范围。Git 历史完整性、重命名启发式和研究采样需注明条件，不能从版本记录推导完整的个人工作或缺陷来源。
 - 覆盖、插桩与变异指标按对象、排除、分母、超时和等价判定定义。DORA、SPACE、DevEx 和实证研究按当前原始资料解释作用域、效度和外推边界；版本或产品代际的状态分别限定。完整范围和来源见 ADR-0034 及对应内容批次记录。
+
+## 21. v4.0 四维正交拓扑、关系收敛与类型统一约定（ADR-0037）
+
+- **四轴分工**：本体（`ontology.json`）回答“这是什么”，二级学科领域（`vocab/domains.json`）回答“属于哪门知识学科”，生态（`vocab/ecosystems.json`）仅收录围绕真实平台、标准、工具链或产业共同体形成的生态圈（CI 禁止纯概念伪生态），`abstraction_level` 表达全栈运行层级（鼓励为具象系统/协议/硬件机制概念标定）。
+- **关系收敛（24 种）**：`bases_for`/`powers`/`assesses`/`prepares_for`/`discusses`/`refers_to` 已退役并归入 `depends_on`/`runs_on`/`uses`/`describes`；新增 `evolved_from`（技术血缘与代际演进，须填 `context`，无环）与 `prerequisite_of`（学习前置基础，无环）。
+- **方向与无环铁律**：抽象概念/指标不得 `uses` 具体软件工具/库/框架/产品；禁止 `uses` 互指 2-cycle；禁止 `developed_by`+`provides`、`part_of`+`uses`、`implements`+`uses`、`governs`+`uses` 重叠双存；所有 `symmetric=true` 关系仅存于字典序较小侧，所有 `acyclic=true` 关系全图无环。
+- **灰色 `EntityType` 统一口径**：语言与字节码运行时（`nodejs`/`deno`/`bun`/`jvm`/`v8`/`cpython`/`wasm`）统一为 `architecture` 挂 `virtual-machine`；操作系统内核与执行平台（`linux-kernel`/`macos`/`android`/`ios`/`wsl` 等）统一为 `architecture` 挂 `operating-system-platform`，OS 发行版与商业桌面/服务器 OS 打包产品挂 `desktop-and-client-app`（`product`）。
+- **非技术外围主题**：学习认知、健康人体工学、个人财务与职业发展保留在主图中，统一归口于 `career_cognition_life` 一级学科根与 `career-and-personal-concept` 本体簇下，不混入计算机科学核心分类。

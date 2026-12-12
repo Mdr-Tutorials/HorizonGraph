@@ -24,6 +24,8 @@ export type NodeView = {
   status: string;
   first: string;
   ecosystems: string[];
+  domains: string[];
+  degree: number;
   kind: number;
   level: string;
   aliases: string[];
@@ -32,7 +34,21 @@ export type NodeView = {
 };
 
 export type Entry = NodeView & { id: string };
-export type Row = { label: string; entry: Entry };
+export type Row = {
+  label: string;
+  relation: string;
+  direction: "out" | "in";
+  context: string;
+  group: string;
+  entry: Entry;
+};
+export type PathHop = {
+  label: string;
+  relation: string;
+  direction: "out" | "in";
+  context: string;
+  entry: Entry;
+};
 export type EcoLabel = { value: string; zh: string; en: string };
 export type Hit = {
   idx: number;
@@ -52,6 +68,8 @@ export interface GraphEngine {
   getNode(id: string): Promise<NodeView | null>;
   getRelations(id: string): Promise<Row[]>;
   getEcoChains(id: string): Promise<EcoLabel[][]>;
+  getDomainChains(id: string): Promise<EcoLabel[][]>;
+  findPath(fromId: string, toId: string): Promise<PathHop[]>;
   search(query: string): Promise<SearchResult>;
   getDescription(id: string): Promise<string>;
   diagnostics(): Promise<EngineDiagnostics>;

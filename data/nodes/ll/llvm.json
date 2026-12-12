@@ -14,28 +14,15 @@
   "relations": [
     {
       "relation_type": "is_instance_of",
-      "target_id": "tool"
+      "target_id": "compiler-and-build-tool"
     },
     {
       "relation_type": "developed_by",
       "target_id": "chris-lattner"
     },
     {
-      "relation_type": "bases_for",
-      "target_id": "clang"
-    },
-    {
-      "relation_type": "bases_for",
-      "target_id": "rust"
-    },
-    {
       "relation_type": "implements",
       "target_id": "ir"
-    },
-    {
-      "relation_type": "uses",
-      "target_id": "ir",
-      "context": "以 LLVM IR 连接前端、优化 Pass 和目标后端。"
     },
     {
       "relation_type": "implements",
@@ -56,6 +43,26 @@
     {
       "relation_type": "implements",
       "target_id": "register-allocation"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "gcc",
+      "context": "以模块化 SSA 中间表示（LLVM IR）解耦前后端并采用宽松开源许可，催生 Clang/Rust/Swift。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "x86-64",
+      "context": "后端代码生成器将 LLVM IR 优化并降低为 x86-64 目标机器指令。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "arm",
+      "context": "后端代码生成器支持 ARM64 指令选择、寄存器分配与 NEON 向量化。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "risc-v",
+      "context": "原生支持 RISC-V 模块化指令集代码生成与向量扩展优化。"
     }
   ],
   "summary": "提供 IR、优化与多目标后端的可复用编译工具体系。",
@@ -65,5 +72,6 @@
   "last_reviewed": "2026-10-26",
   "origin": "ai_draft",
   "status": "active",
-  "description": "## 机制\n\nLLVM 的 IR 与 Pass 基础设施承载分析和变换，目标后端完成指令选择与寄存器分配等降低。Clang 是使用 LLVM 的独立前端，ORC 提供运行时编译与链接设施。\n\n## 边界与应用\n\nLLVM 不是一个单独的源语言编译器，也不保证所有语言语义自动兼容。具体优化流水线、目标支持和 JIT 能力取决于构建与调用方式。\n\n## 参考\n\n- [LLVM IR 语言参考](https://llvm.org/docs/LangRef.html)\n- [LLVM 代码生成器](https://llvm.org/docs/CodeGenerator.html)\n- [LLVM ORC JIT 架构](https://llvm.org/docs/ORCv2.html)\n- [LLVM 分析与优化 Pass](https://llvm.org/docs/Passes.html)"
+  "description": "## 机制\n\nLLVM 的 IR 与 Pass 基础设施承载分析和变换，目标后端完成指令选择与寄存器分配等降低。Clang 是使用 LLVM 的独立前端，ORC 提供运行时编译与链接设施。\n\n## 边界与应用\n\nLLVM 不是一个单独的源语言编译器，也不保证所有语言语义自动兼容。具体优化流水线、目标支持和 JIT 能力取决于构建与调用方式。\n\n## 参考\n\n- [LLVM IR 语言参考](https://llvm.org/docs/LangRef.html)\n- [LLVM 代码生成器](https://llvm.org/docs/CodeGenerator.html)\n- [LLVM ORC JIT 架构](https://llvm.org/docs/ORCv2.html)\n- [LLVM 分析与优化 Pass](https://llvm.org/docs/Passes.html)",
+  "first_released": "2003-10-24"
 }

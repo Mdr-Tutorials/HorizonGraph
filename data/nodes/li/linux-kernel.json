@@ -6,8 +6,7 @@
   ],
   "type": "architecture",
   "ecosystems": [
-    "linux-gnu-ecosystem",
-    "os-kernel-ecosystem"
+    "linux-gnu-ecosystem"
   ],
   "domains": [
     "systems-programming",
@@ -17,7 +16,7 @@
   "relations": [
     {
       "relation_type": "is_instance_of",
-      "target_id": "platform"
+      "target_id": "operating-system-platform"
     },
     {
       "relation_type": "part_of",
@@ -33,7 +32,7 @@
     },
     {
       "relation_type": "implements",
-      "target_id": "syscall"
+      "target_id": "system-call"
     },
     {
       "relation_type": "implements",
@@ -59,6 +58,74 @@
     {
       "relation_type": "implements",
       "target_id": "operating-system"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "gpl-2-0",
+      "context": "Linux 内核采用 GPLv2 开源许可证发布与分发。"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "unix",
+      "context": "承袭 Unix 哲学、一切皆文件与 POSIX 系统调用语义的开源宏内核实现。"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "x86-64"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "arm"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "risc-v"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "loongarch"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "tlb",
+      "context": "在上下文切换与页表更新时刷新或利用 ASID 复用 TLB 缓存在硬件加速地址翻译。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dma",
+      "context": "内核块设备与网卡驱动依托 DMA 控制器绕过 CPU 直接传输大块数据。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "numa",
+      "context": "内核内存分配器与调度器感知 NUMA 节点拓扑优先分配本地内存。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "pcie",
+      "context": "通过 PCIe 总线枚举并驱动显卡、NVMe 固态硬盘与高速网卡。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "nvme",
+      "context": "内核 blk-mq 多队列块层直接驱动 NVMe 高并发低延迟闪存协议。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cache-coherence",
+      "context": "多核内核同步原语与内存屏障依赖硬件缓存一致性协议（MESI）。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "docker"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "kubernetes"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "ebpf"
     }
   ],
   "summary": "提供进程、内存、文件、设备与网络机制的 Linux 内核。",

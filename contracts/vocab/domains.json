@@ -1,104 +1,890 @@
 {
-  "version": "0.13.0",
-  "policy": "登记制：新词随数据 PR 同步登记。CI 双向校验：数据出现未登记 value 即失败；登记项连续多个周期未被引用则告警。节点字段存储 value，en/zh 供展示。",
+  "version": "1.0.0",
+  "policy": "二级学科领域 DAG（11 个宏观学科根 + 细分领域）。领域回答“属于哪门知识学科”，与本体（这是什么）和生态（围绕何种平台/产业成圈）严格正交。CI 校验无环且所有链路终于宏观学科根。",
   "entries": [
-    { "value": "systems-programming", "en": "Systems Programming", "zh": "系统编程" },
-    { "value": "compilers", "en": "Compilers", "zh": "编译器" },
-    { "value": "distributed-systems", "en": "Distributed Systems", "zh": "分布式系统" },
-    { "value": "machine-learning", "en": "Machine Learning", "zh": "机器学习" },
-    { "value": "natural-language-processing", "en": "Natural Language Processing", "zh": "自然语言处理" },
-    { "value": "computer-vision", "en": "Computer Vision", "zh": "计算机视觉" },
-    { "value": "databases", "en": "Databases", "zh": "数据库" },
-    { "value": "networking", "en": "Networking", "zh": "网络" },
-    { "value": "security", "en": "Security", "zh": "安全" },
-    { "value": "graphics", "en": "Graphics", "zh": "图形学" },
-    { "value": "game-development", "en": "Game Development", "zh": "游戏开发" },
-    { "value": "embedded-systems", "en": "Embedded Systems", "zh": "嵌入式系统" },
-    { "value": "web-development", "en": "Web Development", "zh": "Web 开发" },
-    { "value": "devops", "en": "DevOps", "zh": "运维与交付" },
-    { "value": "cloud-infrastructure", "en": "Cloud Infrastructure", "zh": "云基础设施" },
-    { "value": "high-performance-computing", "en": "High-Performance Computing", "zh": "高性能计算" },
-    { "value": "programming-languages", "en": "Programming Languages", "zh": "程序设计语言" },
-    { "value": "quantitative-finance", "en": "Quantitative Finance", "zh": "量化金融" },
-    { "value": "formal-methods", "en": "Formal Methods", "zh": "形式化方法" },
-    { "value": "human-computer-interaction", "en": "Human-Computer Interaction", "zh": "人机交互" },
-    { "value": "career-development", "en": "Career Development", "zh": "职业发展" },
-    { "value": "quantum-computing", "en": "Quantum Computing", "zh": "量子计算" },
-    { "value": "computer-history", "en": "Computer History", "zh": "计算机历史" },
-    { "value": "industry-landscape", "en": "Industry Landscape", "zh": "产业格局" },
-    { "value": "learning-cognition", "en": "Learning & Cognition", "zh": "学习与认知" },
-    { "value": "health-ergonomics", "en": "Health & Ergonomics", "zh": "健康与人体工学" },
-    { "value": "personal-finance", "en": "Personal Finance", "zh": "个人财务" },
-    { "value": "mathematics", "en": "Mathematics", "zh": "数学" },
-    { "value": "statistics", "en": "Statistics", "zh": "统计学" },
-    { "value": "data-engineering", "en": "Data Engineering", "zh": "数据工程" },
-    { "value": "robotics", "en": "Robotics", "zh": "机器人" },
-    { "value": "control-theory", "en": "Control Theory", "zh": "控制理论" },
-    { "value": "digital-design", "en": "Digital Design", "zh": "数字电路设计" },
-    { "value": "semiconductor-engineering", "en": "Semiconductor Engineering", "zh": "半导体工程" },
-    { "value": "geospatial-computing", "en": "Geospatial Computing", "zh": "地理空间计算" },
-    { "value": "remote-sensing", "en": "Remote Sensing", "zh": "遥感" },
-    { "value": "medical-informatics", "en": "Medical Informatics", "zh": "医疗信息学" },
-    { "value": "bioinformatics", "en": "Bioinformatics", "zh": "生物信息学" },
-    { "value": "computational-biology", "en": "Computational Biology", "zh": "计算生物学" },
-    { "value": "power-energy-systems", "en": "Power & Energy Systems", "zh": "电力与能源系统" },
-    { "value": "analog-electronics", "en": "Analog Electronics", "zh": "模拟电子" },
-    { "value": "rf-engineering", "en": "RF Engineering", "zh": "射频工程" },
-    { "value": "industrial-automation", "en": "Industrial Automation", "zh": "工业自动化" },
-    { "value": "operations-research", "en": "Operations Research", "zh": "运筹学" },
-    { "value": "mathematical-optimization", "en": "Mathematical Optimization", "zh": "数学优化" },
-    { "value": "scientific-computing", "en": "Scientific Computing", "zh": "科学计算" },
-    { "value": "computational-engineering", "en": "Computational Engineering", "zh": "计算工程" },
-    { "value": "signal-processing", "en": "Signal Processing", "zh": "信号处理" },
-    { "value": "information-theory", "en": "Information Theory", "zh": "信息论" },
-    { "value": "materials-science", "en": "Materials Science", "zh": "材料科学" },
-    { "value": "computational-chemistry", "en": "Computational Chemistry", "zh": "计算化学" },
-    { "value": "knowledge-engineering", "en": "Knowledge Engineering", "zh": "知识工程" },
-    { "value": "semantic-web", "en": "Semantic Web", "zh": "语义网" },
-    { "value": "interactive-graphics", "en": "Interactive Graphics", "zh": "交互图形" },
-    { "value": "real-time-rendering", "en": "Real-Time Rendering", "zh": "实时渲染" },
-    { "value": "creative-coding", "en": "Creative Coding", "zh": "创意编程" },
-    { "value": "computer-animation", "en": "Computer Animation", "zh": "计算机动画" },
-    { "value": "digital-content-creation", "en": "Digital Content Creation", "zh": "数字内容创作" },
-    { "value": "data-visualization", "en": "Data Visualization", "zh": "数据可视化" },
-    { "value": "web-services", "en": "Web Services", "zh": "Web 服务" },
-    { "value": "edge-computing", "en": "Edge Computing", "zh": "边缘计算" },
-    { "value": "api-engineering", "en": "API Engineering", "zh": "API 工程" },
-    {"value":"containerization","en":"Containerization","zh":"容器化"},
-    {"value":"virtualization","en":"Virtualization","zh":"系统虚拟化"},
-    {"value":"developer-environments","en":"Developer Environments","zh":"开发环境"},
-    {"value":"software-supply-chain","en":"Software Supply Chain","zh":"软件供应链"},
-    {"value":"market-microstructure","en":"Market Microstructure","zh":"市场微观结构"},
-    {"value":"electronic-trading","en":"Electronic Trading","zh":"电子交易"},
-    {"value":"low-latency-systems","en":"Low-Latency Systems","zh":"低延迟系统"},
-    {"value":"financial-risk-management","en":"Financial Risk Management","zh":"金融风险管理"},
-    {"value":"financial-market-regulation","en":"Financial Market Regulation","zh":"金融市场监管"},
-    {"value":"agent-development","en":"Agent Development","zh":"智能体开发"},
-    {"value":"ai-assisted-software-engineering","en":"AI-assisted Software Engineering","zh":"AI 辅助软件工程"},
-    {"value":"browser-automation","en":"Browser Automation","zh":"浏览器自动化"},
-    {"value":"terminal-engineering","en":"Terminal Engineering","zh":"终端工程"},
-    {"value":"command-line-tools","en":"Command-line Tools and TUIs","zh":"命令行工具与文本界面"},
-    {"value":"language-tooling","en":"Language Tooling","zh":"语言工具链"},
-    {"value":"text-rendering","en":"Unicode and Text Rendering","zh":"Unicode 与文本渲染"},
-    {"value":"desktop-application-development","en":"Desktop Application Development","zh":"桌面应用开发"},
-    {"value":"mobile-app-development","en":"Mobile App Development","zh":"移动应用开发"},
-    {"value":"software-measurement","en":"Software Measurement","zh":"软件度量"},
-    {"value":"repository-analysis","en":"Repository Analysis","zh":"仓库分析"},
-    {"value":"software-quality","en":"Software Quality","zh":"软件质量"},
-    {"value":"software-testing","en":"Software Testing","zh":"软件测试"},
-    {"value":"empirical-software-engineering","en":"Empirical Software Engineering","zh":"实证软件工程"},
-    {"value":"data-structures-and-algorithms","en":"Data Structures & Algorithms","zh":"数据结构与算法"},
-    {"value":"operating-systems","en":"Operating Systems","zh":"操作系统"},
-    {"value":"computer-architecture","en":"Computer Architecture","zh":"计算机体系结构"},
-    {"value":"cryptography","en":"Cryptography","zh":"密码学"},
-    {"value":"recommender-systems","en":"Recommender Systems","zh":"推荐系统"},
-    {"value":"reinforcement-learning","en":"Reinforcement Learning","zh":"强化学习"},
-    {"value":"mlops","en":"MLOps","zh":"机器学习工程化"},
-    {"value":"ai-safety","en":"AI Safety & Alignment","zh":"AI 安全与对齐"},
-    {"value":"privacy-and-compliance","en":"Privacy & Compliance","zh":"数据隐私与合规"},
-    {"value":"audio-and-speech-processing","en":"Audio & Speech Processing","zh":"音频与语音处理"},
-    {"value":"autonomous-driving","en":"Autonomous Driving","zh":"自动驾驶与车载软件"},
-    {"value":"spatial-computing","en":"Spatial Computing","zh":"空间计算与扩展现实"},
-    {"value":"theoretical-computer-science","en":"Theoretical Computer Science","zh":"理论计算机科学"}
+    {
+      "value": "cs_theory_math",
+      "en": "CS Theory & Mathematics",
+      "zh": "计算机理论与数学",
+      "parents": []
+    },
+    {
+      "value": "languages_compilers",
+      "en": "Programming Languages & Compilers",
+      "zh": "编程语言与编译",
+      "parents": []
+    },
+    {
+      "value": "systems_architecture",
+      "en": "Systems, OS & Architecture",
+      "zh": "系统、内核与体系结构",
+      "parents": []
+    },
+    {
+      "value": "networking_security_domain",
+      "en": "Networking & Information Security",
+      "zh": "网络与信息安全",
+      "parents": []
+    },
+    {
+      "value": "distributed_cloud",
+      "en": "Distributed Systems & Cloud",
+      "zh": "分布式与云计算",
+      "parents": []
+    },
+    {
+      "value": "data_databases",
+      "en": "Data Engineering & Databases",
+      "zh": "数据工程与数据库",
+      "parents": []
+    },
+    {
+      "value": "ai_ml",
+      "en": "AI & Machine Learning",
+      "zh": "人工智能与机器学习",
+      "parents": []
+    },
+    {
+      "value": "software_engineering",
+      "en": "Software Engineering & DevOps",
+      "zh": "软件工程与工具链",
+      "parents": []
+    },
+    {
+      "value": "web_graphics_hci",
+      "en": "Web, Graphics & HCI",
+      "zh": "Web、图形与人机交互",
+      "parents": []
+    },
+    {
+      "value": "applied_engineering",
+      "en": "Applied Science & Industry Computing",
+      "zh": "交叉工程与行业计算",
+      "parents": []
+    },
+    {
+      "value": "career_cognition_life",
+      "en": "Career, Cognition & Personal Growth",
+      "zh": "职业发展、认知与个人成长",
+      "parents": []
+    },
+    {
+      "value": "systems-programming",
+      "en": "Systems Programming",
+      "zh": "系统编程",
+      "parents": [
+        "systems_architecture"
+      ]
+    },
+    {
+      "value": "compilers",
+      "en": "Compilers",
+      "zh": "编译器",
+      "parents": [
+        "languages_compilers"
+      ]
+    },
+    {
+      "value": "distributed-systems",
+      "en": "Distributed Systems",
+      "zh": "分布式系统",
+      "parents": [
+        "distributed_cloud"
+      ]
+    },
+    {
+      "value": "machine-learning",
+      "en": "Machine Learning",
+      "zh": "机器学习",
+      "parents": [
+        "ai_ml"
+      ]
+    },
+    {
+      "value": "natural-language-processing",
+      "en": "Natural Language Processing",
+      "zh": "自然语言处理",
+      "parents": [
+        "ai_ml"
+      ]
+    },
+    {
+      "value": "computer-vision",
+      "en": "Computer Vision",
+      "zh": "计算机视觉",
+      "parents": [
+        "ai_ml"
+      ]
+    },
+    {
+      "value": "databases",
+      "en": "Databases",
+      "zh": "数据库",
+      "parents": [
+        "data_databases"
+      ]
+    },
+    {
+      "value": "networking",
+      "en": "Networking",
+      "zh": "网络",
+      "parents": [
+        "networking_security_domain"
+      ]
+    },
+    {
+      "value": "security",
+      "en": "Security",
+      "zh": "安全",
+      "parents": [
+        "networking_security_domain"
+      ]
+    },
+    {
+      "value": "graphics",
+      "en": "Graphics",
+      "zh": "图形学",
+      "parents": [
+        "web_graphics_hci"
+      ]
+    },
+    {
+      "value": "game-development",
+      "en": "Game Development",
+      "zh": "游戏开发",
+      "parents": [
+        "web_graphics_hci"
+      ]
+    },
+    {
+      "value": "embedded-systems",
+      "en": "Embedded Systems",
+      "zh": "嵌入式系统",
+      "parents": [
+        "systems_architecture"
+      ]
+    },
+    {
+      "value": "web-development",
+      "en": "Web Development",
+      "zh": "Web 开发",
+      "parents": [
+        "web_graphics_hci"
+      ]
+    },
+    {
+      "value": "devops",
+      "en": "DevOps",
+      "zh": "运维与交付",
+      "parents": [
+        "software_engineering"
+      ]
+    },
+    {
+      "value": "cloud-infrastructure",
+      "en": "Cloud Infrastructure",
+      "zh": "云基础设施",
+      "parents": [
+        "distributed_cloud"
+      ]
+    },
+    {
+      "value": "high-performance-computing",
+      "en": "High-Performance Computing",
+      "zh": "高性能计算",
+      "parents": [
+        "systems_architecture",
+        "distributed_cloud"
+      ]
+    },
+    {
+      "value": "programming-languages",
+      "en": "Programming Languages",
+      "zh": "程序设计语言",
+      "parents": [
+        "languages_compilers"
+      ]
+    },
+    {
+      "value": "quantitative-finance",
+      "en": "Quantitative Finance",
+      "zh": "量化金融",
+      "parents": [
+        "applied_engineering"
+      ]
+    },
+    {
+      "value": "formal-methods",
+      "en": "Formal Methods",
+      "zh": "形式化方法",
+      "parents": [
+        "cs_theory_math",
+        "languages_compilers"
+      ]
+    },
+    {
+      "value": "human-computer-interaction",
+      "en": "Human-Computer Interaction",
+      "zh": "人机交互",
+      "parents": [
+        "web_graphics_hci"
+      ]
+    },
+    {
+      "value": "career-development",
+      "en": "Career Development",
+      "zh": "职业发展",
+      "parents": [
+        "career_cognition_life"
+      ]
+    },
+    {
+      "value": "quantum-computing",
+      "en": "Quantum Computing",
+      "zh": "量子计算",
+      "parents": [
+        "cs_theory_math",
+        "systems_architecture"
+      ]
+    },
+    {
+      "value": "computer-history",
+      "en": "Computer History",
+      "zh": "计算机历史",
+      "parents": [
+        "career_cognition_life",
+        "cs_theory_math"
+      ]
+    },
+    {
+      "value": "industry-landscape",
+      "en": "Industry Landscape",
+      "zh": "产业格局",
+      "parents": [
+        "career_cognition_life"
+      ]
+    },
+    {
+      "value": "learning-cognition",
+      "en": "Learning & Cognition",
+      "zh": "学习与认知",
+      "parents": [
+        "career_cognition_life"
+      ]
+    },
+    {
+      "value": "health-ergonomics",
+      "en": "Health & Ergonomics",
+      "zh": "健康与人体工学",
+      "parents": [
+        "career_cognition_life"
+      ]
+    },
+    {
+      "value": "personal-finance",
+      "en": "Personal Finance",
+      "zh": "个人财务",
+      "parents": [
+        "career_cognition_life"
+      ]
+    },
+    {
+      "value": "mathematics",
+      "en": "Mathematics",
+      "zh": "数学",
+      "parents": [
+        "cs_theory_math"
+      ]
+    },
+    {
+      "value": "statistics",
+      "en": "Statistics",
+      "zh": "统计学",
+      "parents": [
+        "cs_theory_math",
+        "ai_ml"
+      ]
+    },
+    {
+      "value": "data-engineering",
+      "en": "Data Engineering",
+      "zh": "数据工程",
+      "parents": [
+        "data_databases"
+      ]
+    },
+    {
+      "value": "robotics",
+      "en": "Robotics",
+      "zh": "机器人",
+      "parents": [
+        "applied_engineering",
+        "systems_architecture"
+      ]
+    },
+    {
+      "value": "control-theory",
+      "en": "Control Theory",
+      "zh": "控制理论",
+      "parents": [
+        "applied_engineering"
+      ]
+    },
+    {
+      "value": "digital-design",
+      "en": "Digital Design",
+      "zh": "数字电路设计",
+      "parents": [
+        "systems_architecture"
+      ]
+    },
+    {
+      "value": "semiconductor-engineering",
+      "en": "Semiconductor Engineering",
+      "zh": "半导体工程",
+      "parents": [
+        "systems_architecture"
+      ]
+    },
+    {
+      "value": "geospatial-computing",
+      "en": "Geospatial Computing",
+      "zh": "地理空间计算",
+      "parents": [
+        "applied_engineering"
+      ]
+    },
+    {
+      "value": "remote-sensing",
+      "en": "Remote Sensing",
+      "zh": "遥感",
+      "parents": [
+        "applied_engineering"
+      ]
+    },
+    {
+      "value": "medical-informatics",
+      "en": "Medical Informatics",
+      "zh": "医疗信息学",
+      "parents": [
+        "applied_engineering"
+      ]
+    },
+    {
+      "value": "bioinformatics",
+      "en": "Bioinformatics",
+      "zh": "生物信息学",
+      "parents": [
+        "applied_engineering"
+      ]
+    },
+    {
+      "value": "computational-biology",
+      "en": "Computational Biology",
+      "zh": "计算生物学",
+      "parents": [
+        "applied_engineering"
+      ]
+    },
+    {
+      "value": "power-energy-systems",
+      "en": "Power & Energy Systems",
+      "zh": "电力与能源系统",
+      "parents": [
+        "applied_engineering"
+      ]
+    },
+    {
+      "value": "analog-electronics",
+      "en": "Analog Electronics",
+      "zh": "模拟电子",
+      "parents": [
+        "applied_engineering",
+        "systems_architecture"
+      ]
+    },
+    {
+      "value": "rf-engineering",
+      "en": "RF Engineering",
+      "zh": "射频工程",
+      "parents": [
+        "applied_engineering",
+        "networking_security_domain"
+      ]
+    },
+    {
+      "value": "industrial-automation",
+      "en": "Industrial Automation",
+      "zh": "工业自动化",
+      "parents": [
+        "applied_engineering"
+      ]
+    },
+    {
+      "value": "operations-research",
+      "en": "Operations Research",
+      "zh": "运筹学",
+      "parents": [
+        "cs_theory_math",
+        "applied_engineering"
+      ]
+    },
+    {
+      "value": "mathematical-optimization",
+      "en": "Mathematical Optimization",
+      "zh": "数学优化",
+      "parents": [
+        "cs_theory_math"
+      ]
+    },
+    {
+      "value": "scientific-computing",
+      "en": "Scientific Computing",
+      "zh": "科学计算",
+      "parents": [
+        "applied_engineering",
+        "cs_theory_math"
+      ]
+    },
+    {
+      "value": "computational-engineering",
+      "en": "Computational Engineering",
+      "zh": "计算工程",
+      "parents": [
+        "applied_engineering"
+      ]
+    },
+    {
+      "value": "signal-processing",
+      "en": "Signal Processing",
+      "zh": "信号处理",
+      "parents": [
+        "applied_engineering"
+      ]
+    },
+    {
+      "value": "information-theory",
+      "en": "Information Theory",
+      "zh": "信息论",
+      "parents": [
+        "cs_theory_math",
+        "networking_security_domain"
+      ]
+    },
+    {
+      "value": "materials-science",
+      "en": "Materials Science",
+      "zh": "材料科学",
+      "parents": [
+        "applied_engineering"
+      ]
+    },
+    {
+      "value": "computational-chemistry",
+      "en": "Computational Chemistry",
+      "zh": "计算化学",
+      "parents": [
+        "applied_engineering"
+      ]
+    },
+    {
+      "value": "knowledge-engineering",
+      "en": "Knowledge Engineering",
+      "zh": "知识工程",
+      "parents": [
+        "data_databases",
+        "ai_ml"
+      ]
+    },
+    {
+      "value": "semantic-web",
+      "en": "Semantic Web",
+      "zh": "语义网",
+      "parents": [
+        "data_databases",
+        "web_graphics_hci"
+      ]
+    },
+    {
+      "value": "interactive-graphics",
+      "en": "Interactive Graphics",
+      "zh": "交互图形",
+      "parents": [
+        "web_graphics_hci"
+      ]
+    },
+    {
+      "value": "real-time-rendering",
+      "en": "Real-Time Rendering",
+      "zh": "实时渲染",
+      "parents": [
+        "web_graphics_hci"
+      ]
+    },
+    {
+      "value": "creative-coding",
+      "en": "Creative Coding",
+      "zh": "创意编程",
+      "parents": [
+        "web_graphics_hci"
+      ]
+    },
+    {
+      "value": "computer-animation",
+      "en": "Computer Animation",
+      "zh": "计算机动画",
+      "parents": [
+        "web_graphics_hci"
+      ]
+    },
+    {
+      "value": "digital-content-creation",
+      "en": "Digital Content Creation",
+      "zh": "数字内容创作",
+      "parents": [
+        "web_graphics_hci"
+      ]
+    },
+    {
+      "value": "data-visualization",
+      "en": "Data Visualization",
+      "zh": "数据可视化",
+      "parents": [
+        "web_graphics_hci",
+        "data_databases"
+      ]
+    },
+    {
+      "value": "web-services",
+      "en": "Web Services",
+      "zh": "Web 服务",
+      "parents": [
+        "web_graphics_hci",
+        "distributed_cloud"
+      ]
+    },
+    {
+      "value": "edge-computing",
+      "en": "Edge Computing",
+      "zh": "边缘计算",
+      "parents": [
+        "distributed_cloud",
+        "web_graphics_hci"
+      ]
+    },
+    {
+      "value": "api-engineering",
+      "en": "API Engineering",
+      "zh": "API 工程",
+      "parents": [
+        "web_graphics_hci",
+        "software_engineering"
+      ]
+    },
+    {
+      "value": "containerization",
+      "en": "Containerization",
+      "zh": "容器化",
+      "parents": [
+        "distributed_cloud",
+        "software_engineering"
+      ]
+    },
+    {
+      "value": "virtualization",
+      "en": "Virtualization",
+      "zh": "系统虚拟化",
+      "parents": [
+        "systems_architecture",
+        "distributed_cloud"
+      ]
+    },
+    {
+      "value": "developer-environments",
+      "en": "Developer Environments",
+      "zh": "开发环境",
+      "parents": [
+        "software_engineering"
+      ]
+    },
+    {
+      "value": "software-supply-chain",
+      "en": "Software Supply Chain",
+      "zh": "软件供应链",
+      "parents": [
+        "networking_security_domain",
+        "software_engineering"
+      ]
+    },
+    {
+      "value": "market-microstructure",
+      "en": "Market Microstructure",
+      "zh": "市场微观结构",
+      "parents": [
+        "applied_engineering"
+      ]
+    },
+    {
+      "value": "electronic-trading",
+      "en": "Electronic Trading",
+      "zh": "电子交易",
+      "parents": [
+        "applied_engineering"
+      ]
+    },
+    {
+      "value": "low-latency-systems",
+      "en": "Low-Latency Systems",
+      "zh": "低延迟系统",
+      "parents": [
+        "systems_architecture",
+        "networking_security_domain"
+      ]
+    },
+    {
+      "value": "financial-risk-management",
+      "en": "Financial Risk Management",
+      "zh": "金融风险管理",
+      "parents": [
+        "applied_engineering"
+      ]
+    },
+    {
+      "value": "financial-market-regulation",
+      "en": "Financial Market Regulation",
+      "zh": "金融市场监管",
+      "parents": [
+        "applied_engineering"
+      ]
+    },
+    {
+      "value": "agent-development",
+      "en": "Agent Development",
+      "zh": "智能体开发",
+      "parents": [
+        "ai_ml",
+        "software_engineering"
+      ]
+    },
+    {
+      "value": "ai-assisted-software-engineering",
+      "en": "AI-assisted Software Engineering",
+      "zh": "AI 辅助软件工程",
+      "parents": [
+        "ai_ml",
+        "software_engineering"
+      ]
+    },
+    {
+      "value": "browser-automation",
+      "en": "Browser Automation",
+      "zh": "浏览器自动化",
+      "parents": [
+        "web_graphics_hci",
+        "software_engineering"
+      ]
+    },
+    {
+      "value": "terminal-engineering",
+      "en": "Terminal Engineering",
+      "zh": "终端工程",
+      "parents": [
+        "systems_architecture",
+        "software_engineering"
+      ]
+    },
+    {
+      "value": "command-line-tools",
+      "en": "Command-line Tools and TUIs",
+      "zh": "命令行工具与文本界面",
+      "parents": [
+        "software_engineering",
+        "systems_architecture"
+      ]
+    },
+    {
+      "value": "language-tooling",
+      "en": "Language Tooling",
+      "zh": "语言工具链",
+      "parents": [
+        "languages_compilers",
+        "software_engineering"
+      ]
+    },
+    {
+      "value": "text-rendering",
+      "en": "Unicode and Text Rendering",
+      "zh": "Unicode 与文本渲染",
+      "parents": [
+        "web_graphics_hci"
+      ]
+    },
+    {
+      "value": "desktop-application-development",
+      "en": "Desktop Application Development",
+      "zh": "桌面应用开发",
+      "parents": [
+        "web_graphics_hci"
+      ]
+    },
+    {
+      "value": "mobile-app-development",
+      "en": "Mobile App Development",
+      "zh": "移动应用开发",
+      "parents": [
+        "web_graphics_hci"
+      ]
+    },
+    {
+      "value": "software-measurement",
+      "en": "Software Measurement",
+      "zh": "软件度量",
+      "parents": [
+        "software_engineering"
+      ]
+    },
+    {
+      "value": "repository-analysis",
+      "en": "Repository Analysis",
+      "zh": "仓库分析",
+      "parents": [
+        "software_engineering"
+      ]
+    },
+    {
+      "value": "software-quality",
+      "en": "Software Quality",
+      "zh": "软件质量",
+      "parents": [
+        "software_engineering"
+      ]
+    },
+    {
+      "value": "software-testing",
+      "en": "Software Testing",
+      "zh": "软件测试",
+      "parents": [
+        "software_engineering"
+      ]
+    },
+    {
+      "value": "empirical-software-engineering",
+      "en": "Empirical Software Engineering",
+      "zh": "实证软件工程",
+      "parents": [
+        "software_engineering"
+      ]
+    },
+    {
+      "value": "data-structures-and-algorithms",
+      "en": "Data Structures & Algorithms",
+      "zh": "数据结构与算法",
+      "parents": [
+        "cs_theory_math"
+      ]
+    },
+    {
+      "value": "operating-systems",
+      "en": "Operating Systems",
+      "zh": "操作系统",
+      "parents": [
+        "systems_architecture"
+      ]
+    },
+    {
+      "value": "computer-architecture",
+      "en": "Computer Architecture",
+      "zh": "计算机体系结构",
+      "parents": [
+        "systems_architecture"
+      ]
+    },
+    {
+      "value": "cryptography",
+      "en": "Cryptography",
+      "zh": "密码学",
+      "parents": [
+        "networking_security_domain",
+        "cs_theory_math"
+      ]
+    },
+    {
+      "value": "recommender-systems",
+      "en": "Recommender Systems",
+      "zh": "推荐系统",
+      "parents": [
+        "ai_ml",
+        "data_databases"
+      ]
+    },
+    {
+      "value": "reinforcement-learning",
+      "en": "Reinforcement Learning",
+      "zh": "强化学习",
+      "parents": [
+        "ai_ml"
+      ]
+    },
+    {
+      "value": "mlops",
+      "en": "MLOps",
+      "zh": "机器学习工程化",
+      "parents": [
+        "ai_ml",
+        "software_engineering"
+      ]
+    },
+    {
+      "value": "ai-safety",
+      "en": "AI Safety & Alignment",
+      "zh": "AI 安全与对齐",
+      "parents": [
+        "ai_ml",
+        "networking_security_domain"
+      ]
+    },
+    {
+      "value": "privacy-and-compliance",
+      "en": "Privacy & Compliance",
+      "zh": "数据隐私与合规",
+      "parents": [
+        "networking_security_domain"
+      ]
+    },
+    {
+      "value": "audio-and-speech-processing",
+      "en": "Audio & Speech Processing",
+      "zh": "音频与语音处理",
+      "parents": [
+        "ai_ml",
+        "applied_engineering"
+      ]
+    },
+    {
+      "value": "autonomous-driving",
+      "en": "Autonomous Driving",
+      "zh": "自动驾驶与车载软件",
+      "parents": [
+        "applied_engineering",
+        "ai_ml"
+      ]
+    },
+    {
+      "value": "spatial-computing",
+      "en": "Spatial Computing",
+      "zh": "空间计算与扩展现实",
+      "parents": [
+        "web_graphics_hci",
+        "systems_architecture"
+      ]
+    },
+    {
+      "value": "theoretical-computer-science",
+      "en": "Theoretical Computer Science",
+      "zh": "理论计算机科学",
+      "parents": [
+        "cs_theory_math"
+      ]
+    }
   ]
 }

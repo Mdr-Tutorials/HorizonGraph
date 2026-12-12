@@ -2,27 +2,109 @@
 import Base from "../layouts/Base.astro";
 import TermLink from "../components/TermLink.astro";
 import { readFileSync } from "node:fs";
-import { Boxes, Globe } from "@lucide/astro";
+import { Boxes, Globe, Layers, BookOpen } from "@lucide/astro";
 
 const wv = JSON.parse(readFileSync(new URL("../../../dist/site/worldview.json", import.meta.url), "utf8"));
-const ecoVocab = JSON.parse(readFileSync(new URL("../../../contracts/vocab/ecosystems.json", import.meta.url), "utf8"));
 const B = import.meta.env.BASE_URL;
-const roots = ecoVocab.entries.filter((e: any) => !(e.parents ?? []).length);
+const ecoRoots = wv.ecosystem_roots ?? [];
+const domRoots = wv.domain_roots ?? [];
+const stackLevels = wv.abstraction_levels ?? [];
+
+const ANCHOR_POS: Record<string, { x: number; y: number }> = {
+  "meta-concept": { x: 110, y: 46 },
+  "meta-architecture": { x: 340, y: 46 },
+  "meta-protocol": { x: 570, y: 46 },
+  "meta-artifact": { x: 340, y: 152 },
+  "meta-organization": { x: 110, y: 152 },
+};
+const REL_ZH: Record<string, string> = {
+  governs: "约束",
+  depends_on: "依赖",
+  developed_by: "研发归属",
+  implements: "实现",
+};
+const anchorById = new Map<string, any>((wv.anchors ?? []).map((a: any) => [a.id, a]));
 ---
 <Base title="HorizonGraph">
   <section>
-    <h2 class="flex items-center gap-2 text-sm font-semibold text-ink-2"><Boxes size={15} />五维骨架</h2>
-    <ul class="mt-2">
-      {wv.anchors.map((a: any) => (
+    <h2 class="flex items-center gap-2 text-sm font-semibold text-ink-2"><Boxes size={15} />五维世界观骨架</h2>
+    <div class="mt-3 overflow-x-auto">
+      <svg viewBox="0 0 680 198" class="w-full max-w-2xl text-ink" role="img" aria-label="五维世界观拓扑图">
+        <defs>
+          <marker id="hg-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" opacity="0.45" />
+          </marker>
+        </defs>
+        {(wv.meta_edges ?? []).map((e: any) => {
+          const p1 = ANCHOR_POS[e.from];
+          const p2 = ANCHOR_POS[e.to];
+          if (!p1 || !p2) return null;
+          const dx = p2.x - p1.x, dy = p2.y - p1.y;
+          const dist = Math.hypot(dx, dy) || 1;
+          const padX = Math.abs(dx) > Math.abs(dy) ? 88 : 42;
+          const padY = Math.abs(dy) > Math.abs(dx) ? 28 : 18;
+          const x1 = p1.x + (dx / dist) * padX, y1 = p1.y + (dy / dist) * padY;
+          const x2 = p2.x - (dx / dist) * padX, y2 = p2.y - (dy / dist) * padY;
+          const mx = (x1 + x2) / 2, my = (y1 + y2) / 2 - 5;
+          return (
+            <g>
+              <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="currentColor" stroke-opacity="0.32" stroke-width="1.25" marker-end="url(#hg-arrow)" />
+              <text x={mx} y={my} text-anchor="middle" fill="currentColor" fill-opacity="0.58" font-size="10">{REL_ZH[e.relation] ?? e.relation}</text>
+            </g>
+          );
+        })}
+        {(wv.anchors ?? []).map((a: any) => {
+          const pos = ANCHOR_POS[a.id];
+          if (!pos) return null;
+          return (
+            <a href={`${B}cat/${a.id}`}>
+              <g transform={`translate(${pos.x - 84}, ${pos.y - 24})`} class="cursor-pointer">
+                <rect width="168" height="48" rx="6" fill="transparent" stroke="currentColor" stroke-opacity="0.22" stroke-width="1" />
+                <text x="84" y="21" text-anchor="middle" fill="currentColor" font-size="13" font-weight="600">{a.zh || a.name}</text>
+                <text x="84" y="37" text-anchor="middle" fill="currentColor" fill-opacity="0.55" font-size="10">{a.total_count ?? ""} 词条</text>
+              </g>
+            </a>
+          );
+        })}
+      </svg>
+    </div>
+    <ul class="mt-3 term-grid">
+      {(wv.anchors ?? []).map((a: any) => (
         <li><TermLink href={`${B}cat/${a.id}`} primary={a.zh || a.name} secondary={a.name} tone="concept" /></li>
       ))}
     </ul>
   </section>
 
+  {stackLevels.length > 0 && (
+    <section class="mt-10">
+      <h2 class="flex items-center gap-2 text-sm font-semibold text-ink-2"><Layers size={15} />全栈六层穿透</h2>
+      <ol class="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+        {stackLevels.map((lv: any, i: number) => (
+          <li class="flex items-baseline justify-between gap-3 py-1 border-b border-line/60">
+            <span class="text-sm text-ink-2">
+              <span class="font-mono text-xs text-ink-3 mr-2">L{i}</span>
+              {lv.label}
+            </span>
+            <span class="font-mono text-xs text-ink-3">{lv.count}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+  )}
+
   <section class="mt-10">
-    <h2 class="flex items-center gap-2 text-sm font-semibold text-ink-2"><Globe size={15} />十大生态圈</h2>
-    <ul class="mt-2">
-      {roots.map((e: any) => (
+    <h2 class="flex items-center gap-2 text-sm font-semibold text-ink-2"><BookOpen size={15} />十一大学科领域</h2>
+    <ul class="mt-2 term-grid">
+      {domRoots.map((d: any) => (
+        <li><TermLink href={`${B}domain/${d.value}`} primary={d.zh} secondary={d.en} tone="concept" /></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="mt-10">
+    <h2 class="flex items-center gap-2 text-sm font-semibold text-ink-2"><Globe size={15} />十大产业生态圈</h2>
+    <ul class="mt-2 term-grid">
+      {ecoRoots.map((e: any) => (
         <li><TermLink href={`${B}eco/${e.value}`} primary={e.zh} secondary={e.en} tone="tech" /></li>
       ))}
     </ul>

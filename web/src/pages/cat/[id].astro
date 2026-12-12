@@ -17,21 +17,26 @@ const taxonomy: any[] = json("dist/site/taxonomy.json");
 const B = import.meta.env.BASE_URL;
 const cat = taxonomy.find((t) => t.id === id);
 const children = taxonomy.filter((t) => (t.parents ?? []).includes(id));
-const instances = (cat?.instances ?? [])
-  .map((i: number) => {
-    const n = nodes[i] ?? [];
-    const l = labelOf(n[0] ?? "", n[1], n[10] ?? [], n[12] ?? "", n[13] ?? "", n[2]);
-    return {
-      id: ids[i],
-      primary: l.primary,
-      secondary: l.secondary,
-      realm: REALM_OF[n[2]] ?? "technical",
-      type: String(n[2] ?? ""),
-      popular: Number(n[14] ?? 0),
-      first_released: String(n[6] ?? ""),
-      href: `${B}term/${ids[i]}`,
-    };
-  });
+const directSet = new Set<number>(cat?.instances ?? []);
+const rawList: number[] = (cat?.all_instances ?? cat?.instances ?? []);
+const instances = rawList.map((i: number) => {
+  const n = nodes[i] ?? [];
+  const l = labelOf(n[0] ?? "", n[1], n[10] ?? [], n[12] ?? "", n[13] ?? "", n[2]);
+  return {
+    id: ids[i],
+    primary: l.primary,
+    secondary: l.secondary,
+    realm: REALM_OF[n[2]] ?? "technical",
+    type: String(n[2] ?? ""),
+    popular: Number(n[14] ?? 0),
+    degree: Number(n[15] ?? 0),
+    level: String(n[9] ?? ""),
+    first_released: String(n[6] ?? ""),
+    direct: directSet.has(i),
+    href: `${B}term/${ids[i]}`,
+  };
+});
+const hasDirectSplit = children.length > 0 && directSet.size > 0 && directSet.size < instances.length;
 ---
 <Base title={`${cat?.zh || cat?.name || id} · 分类 · HorizonGraph`}>
   <h1 class="text-2xl font-semibold flex items-baseline gap-3 flex-wrap">
@@ -70,6 +75,7 @@ const instances = (cat?.instances ?? [])
             <a href={`${B}cat/${c.id}`} class="flex items-baseline gap-2 py-1 hover:underline no-underline">
               <span class="font-term font-medium text-realm-concept">{c.zh || c.name}</span>
               {c.zh && c.name && <span class="font-term text-sm text-secondary-name">{c.name}</span>}
+              {typeof c.total_count === "number" && <span class="font-mono text-xs text-ink-3">{c.total_count}</span>}
             </a>
           </li>
         ))}
@@ -77,9 +83,9 @@ const instances = (cat?.instances ?? [])
     </section>
   )}
   {instances.length > 0 && (
-    <MemberBrowser client:load members={instances} heading="实例">
+    <MemberBrowser client:load members={instances} heading="实例" showDirectToggle={hasDirectSplit}>
       <ul class="term-grid mt-2">
-        {instances.map((m: any) => (
+        {instances.slice(0, 120).map((m: any) => (
           <li><TermRow {...m} /></li>
         ))}
       </ul>

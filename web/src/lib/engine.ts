@@ -1,7 +1,7 @@
 import { loadDataset } from "./dataset";
 import { GraphEngineCore } from "./engine-core";
 import { DatasetLoader, EngineDataError } from "./engine-dataset";
-import type { EcoLabel, EngineDiagnostics, EngineInitPayload, EngineOperation, EngineResponse, GraphEngine, NodeView, Row, SearchResult } from "./engine-types";
+import type { EcoLabel, EngineDiagnostics, EngineInitPayload, EngineOperation, EngineResponse, GraphEngine, NodeView, PathHop, Row, SearchResult } from "./engine-types";
 
 class WorkerUnavailableError extends Error {
   constructor(message: string) { super(message); this.name = "WorkerUnavailableError"; }
@@ -79,7 +79,7 @@ class EngineClient implements GraphEngine {
     }
   }
 
-  private async call<T>(op: Exclude<EngineOperation, "init">, payload?: string): Promise<T> {
+  private async call<T>(op: Exclude<EngineOperation, "init">, payload?: unknown): Promise<T> {
     if (this.transport) {
       try { return await this.transport.call(op, payload) as T; }
       catch (error) {
@@ -90,12 +90,18 @@ class EngineClient implements GraphEngine {
     }
     this.fallback ??= new GraphEngineCore(this.dataset);
     if (op === "diagnostics") return await this.fallback.diagnostics() as T;
-    return await this.fallback[op](payload ?? "") as T;
+    if (op === "findPath") {
+      const [fromId, toId] = (payload as [string, string]) ?? ["", ""];
+      return await this.fallback.findPath(fromId, toId) as T;
+    }
+    return await this.fallback[op](String(payload ?? "")) as T;
   }
 
   getNode(id: string) { return this.call<NodeView | null>("getNode", id); }
   getRelations(id: string) { return this.call<Row[]>("getRelations", id); }
   getEcoChains(id: string) { return this.call<EcoLabel[][]>("getEcoChains", id); }
+  getDomainChains(id: string) { return this.call<EcoLabel[][]>("getDomainChains", id); }
+  findPath(fromId: string, toId: string) { return this.call<PathHop[]>("findPath", [fromId, toId]); }
   getDescription(id: string) { return this.call<string>("getDescription", id); }
   search(query: string) { return this.call<SearchResult>("search", query); }
   diagnostics() { return this.call<EngineDiagnostics>("diagnostics"); }
@@ -113,5 +119,7 @@ export function getEngine(): Promise<GraphEngine> {
 export const getNode = async (id: string) => (await getEngine()).getNode(id);
 export const getRelations = async (id: string) => (await getEngine()).getRelations(id);
 export const getEcoChains = async (id: string) => (await getEngine()).getEcoChains(id);
+export const getDomainChains = async (id: string) => (await getEngine()).getDomainChains(id);
+export const findPath = async (fromId: string, toId: string) => (await getEngine()).findPath(fromId, toId);
 export const search = async (query: string) => (await getEngine()).search(query);
 export const getDescription = async (id: string) => (await getEngine()).getDescription(id);

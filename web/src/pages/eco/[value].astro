@@ -28,14 +28,16 @@ const members = (data?.members ?? [])
       realm: REALM_OF[n[2]] ?? "technical",
       type: String(n[2] ?? ""),
       popular: Number(n[14] ?? 0),
+      degree: Number(n[15] ?? 0),
+      level: String(n[9] ?? ""),
       first_released: String(n[6] ?? ""),
       href: `${B}term/${ids[i]}`,
     };
   });
-// SSR 降级列表（noscript 内）：popular 未填时即 id 序，供爬虫与无 JS 环境
 const membersSorted = members
   .slice()
-  .sort((a: any, b: any) => b.popular - a.popular || (a.id < b.id ? -1 : 1))
+  .sort((a: any, b: any) => b.popular - a.popular || b.degree - a.degree || (a.id < b.id ? -1 : 1))
+  .slice(0, 120)
   .map((m: any) => ({ id: m.id, primary: m.primary, secondary: m.secondary, realm: m.realm }));
 ---
 <Base title={`${data?.zh ?? value} · 生态 · HorizonGraph`}>

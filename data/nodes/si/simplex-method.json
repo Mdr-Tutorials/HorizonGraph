@@ -2,15 +2,22 @@
   "id": "simplex-method",
   "name": "Simplex Method",
   "aliases": [
-    "单纯形法"
+    "单纯形法",
+    "单纯形算法",
+    "Simplex Method",
+    "线性规划单纯形法",
+    "Simplex Algorithm"
   ],
   "type": "concept",
   "ecosystems": [
-    "optimization-ecosystem"
+    "ai_data_science",
+    "languages_runtimes"
   ],
   "domains": [
     "operations-research",
-    "mathematical-optimization"
+    "mathematical-optimization",
+    "data-structures-and-algorithms",
+    "theoretical-computer-science"
   ],
   "relations": [
     {
@@ -30,13 +37,21 @@
       "relation_type": "uses",
       "target_id": "feasible-region",
       "context": "原始单纯形更新在可行基之间移动，并用比例检验维持约束可行性。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "computational-complexity",
+      "context": "最坏情况为指数复杂度但在工业实用多面体规划中表现出优异的多项式平均性能。"
     }
   ],
   "summary": "沿可行基更新搜索线性规划最优解的方法。",
-  "description": "单纯形法以线性规划的基表示候选解，通过入基和出基变量更新改善目标。修订单纯形法避免维护完整表格；原始与对偶单纯形法在保持可行性的方式上不同。\n\n退化可能造成停滞或循环，需使用适当选基规则；最坏情况并非多项式时间。用于非线性无导数优化的 Nelder–Mead 单纯形方法是另一种算法，不能与线性规划单纯形法合并。\n\n参考：[MIT 运筹优化讲义](https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/pages/lecture-notes/)；[SciPy 线性规划算法](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.linprog.html)。",
+  "description": "## 机制\n\n单纯形法（Simplex Algorithm）由乔治·丹齐格（George Dantzig）于 1947 年提出，是运筹学与数学规划史上最伟大的算法突破之一，用于求解形如以下标准型的线性规划（LP, Linear Programming）：\n$$\\text{minimize} \\quad c^T x \\quad \\text{subject to} \\quad A x = b, \\, x \\ge 0$$\n\n其几何与代数机制完美对应：线性不等式约束在 $n$ 维几何空间中界定出一个凸多面体（Polytope，可行域）。根据极值基本定理，若线性规划存在最优解，则必可在该可行域多面体的某个顶点（极点 Extreme Point / 基本可行解 Basic Feasible Solution）处取到。\n\n算法流程如下：\n1. **构建单纯形表（Simplex Tableau）**：将约束矩阵通过高斯消元转化为规范形式，区分基变量与非基变量；\n2. **进基与出基旋转（Pivot）**：计算各非基变量的检验数（Reduced Cost）。若存在能降低目标函数的变量，选择该非基变量作为“进基变量”；利用最小比值测试（Ratio Test）确定最先达到非负边界的基变量作为“出基变量”；\n3. 执行初等行变换更新单纯形表，在几何上等价于沿着多面体的一条边从当前顶点移动到目标值更优的相邻顶点；\n4. 重复上述旋转过程，直至所有检验数均非负（达到局部即全局最优）。\n\n## 复杂度悖论与工业求解器\n\n在理论最坏情况下，Klee-Minty 构造的变形超立方体反例证明单纯形法需要访问多面体全部 $2^n$ 个顶点，表现出指数级复杂度；但在真实工业世界海量运筹问题中，单纯形法平均迭代步数仅为约束行数的数倍（多项式表现），至今仍是商业求解器（Gurobi、CPLEX）及开源求解器（HiGHS）求解大规模 LP 的主力内核。\n\n## 参考\n\n- [Dantzig: Maximization of a linear function of variables subject to linear inequalities (Activity Analysis of Production and Allocation, 1951)](https://www.scirp.org)\n- [Klee & Minty: How good is the simplex algorithm? (Inequalities III, Academic Press, 1972)](https://www.sciencedirect.com)",
   "status": "active",
   "origin": "ai_draft",
-  "last_reviewed": "2026-10-01",
-  "importance": 4,
-  "official_site": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/pages/lecture-notes/"
+  "last_reviewed": "2026-11-08",
+  "importance": 3,
+  "official_site": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/pages/lecture-notes/",
+  "abstraction_level": "theoretical",
+  "first_released": "1947-01-01",
+  "popular": 58
 }

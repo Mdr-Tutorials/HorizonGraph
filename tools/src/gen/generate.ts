@@ -42,6 +42,15 @@ const fieldLines = Object.entries(types.fields as Record<string, any>)
   })
   .join("\n");
 
+const relationOrder: string[] = relations.display_order ?? [];
+const relationGroups: Record<string, string> = Object.fromEntries(
+  Object.entries(relations.relations as Record<string, any>).map(([k, v]) => [k, v.group ?? "usage"])
+);
+const groupLabels: Record<string, { zh: string; en: string }> = relations.groups ?? {};
+const symmetricRelations = relTypes.filter((k) => !!relations.relations[k].symmetric);
+const acyclicRelations = relTypes.filter((k) => !!relations.relations[k].acyclic);
+const levelLabels: Record<string, string> = types.enums.AbstractionLevel ?? {};
+
 const out = `// 生成文件：由 tools/src/gen 从 contracts/*.json 生成，改动请走 contracts/。
 export type EntityType = ${union(entityTypes)};
 export const ENTITY_TYPES = [${entityTypes.map(q).join(", ")}] as const;
@@ -49,11 +58,17 @@ export const ENTITY_TYPES = [${entityTypes.map(q).join(", ")}] as const;
 export type Realm = ${union(Object.keys(types.enums.Realm))};
 export type AbstractionLevel = ${union(Object.keys(types.enums.AbstractionLevel))};
 export const ABSTRACTION_LEVELS = [${Object.keys(types.enums.AbstractionLevel).map(q).join(", ")}] as const;
+export const ABSTRACTION_LEVEL_LABELS: Record<string, string> = ${JSON.stringify(levelLabels)};
 export type Status = ${union(Object.keys(types.enums.Status))};
 export type Origin = ${union(Object.keys(types.enums.Origin))};
 
 export type RelationType = ${union(relTypes)};
 export const RELATION_TYPES = [${relTypes.map(q).join(", ")}] as const;
+export const RELATION_LABEL_ORDER: readonly string[] = ${JSON.stringify(relationOrder)};
+export const RELATION_GROUP_OF: Record<string, string> = ${JSON.stringify(relationGroups)};
+export const RELATION_GROUP_LABELS: Record<string, { zh: string; en: string }> = ${JSON.stringify(groupLabels)};
+export const SYMMETRIC_RELATIONS: readonly string[] = ${JSON.stringify(symmetricRelations)};
+export const ACYCLIC_RELATIONS: readonly string[] = ${JSON.stringify(acyclicRelations)};
 
 export interface RelationEdge {
   relation_type: RelationType;
@@ -83,6 +98,13 @@ export interface EcosystemEntry {
   parents?: string[];
   blurb?: string;
   maintainers?: string[];
+}
+
+export interface DomainEntry {
+  value: string;
+  en?: string;
+  zh: string;
+  parents?: string[];
 }
 `;
 

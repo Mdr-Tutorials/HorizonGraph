@@ -20,13 +20,18 @@ self.addEventListener("message", async (event: MessageEvent<EngineRequest>) => {
       response.value = null;
     } else {
       if (!engine || request.dataVersion !== version) throw new Error("图谱 Worker 数据版本不一致");
-      const payload = request.payload as string;
       switch (request.op) {
-        case "getNode": response.value = await engine.getNode(payload); break;
-        case "getRelations": response.value = await engine.getRelations(payload); break;
-        case "getEcoChains": response.value = await engine.getEcoChains(payload); break;
-        case "getDescription": response.value = await engine.getDescription(payload); break;
-        case "search": response.value = await engine.search(payload); break;
+        case "getNode": response.value = await engine.getNode(request.payload as string); break;
+        case "getRelations": response.value = await engine.getRelations(request.payload as string); break;
+        case "getEcoChains": response.value = await engine.getEcoChains(request.payload as string); break;
+        case "getDomainChains": response.value = await engine.getDomainChains(request.payload as string); break;
+        case "findPath": {
+          const [fromId, toId] = (request.payload as [string, string]) ?? ["", ""];
+          response.value = await engine.findPath(fromId, toId);
+          break;
+        }
+        case "getDescription": response.value = await engine.getDescription(request.payload as string); break;
+        case "search": response.value = await engine.search(request.payload as string); break;
         case "diagnostics": response.value = await engine.diagnostics(); break;
         default: throw new Error("未知图谱 Worker 请求");
       }

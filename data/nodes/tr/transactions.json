@@ -18,7 +18,7 @@
   "relations": [
     {
       "relation_type": "is_instance_of",
-      "target_id": "theory"
+      "target_id": "database-concept"
     },
     {
       "relation_type": "uses",
@@ -29,6 +29,26 @@
       "relation_type": "uses",
       "target_id": "wal",
       "context": "采用预写日志的数据库在持久化相关修改前写入恢复日志，支持事务故障恢复。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "acid"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "isolation-level"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "mvcc"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "wal"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "two-phase-commit"
     }
   ],
   "summary": "把多步数据操作组织为具有提交或回滚边界的单元。",
@@ -36,5 +56,7 @@
   "origin": "ai_draft",
   "last_reviewed": "2026-10-01",
   "importance": 5,
-  "description": "## 机制\n\n事务在提交前执行一组操作，成功后一起生效，失败时可撤销未提交修改；隔离级别控制与并发事务之间的可见性和冲突。数据库日志及恢复机制支持持久化与故障处理。\n\n## 边界与应用\n\n事务边界之外的邮件、文件或远程 API 不自动随数据库回滚。隔离和持久性选项影响保证，应用仍需处理提交结果未知、重试和业务不变量。\n\n## 参考\n\n- [PostgreSQL：事务教程](https://www.postgresql.org/docs/current/tutorial-transactions.html)\n- [PostgreSQL：事务隔离](https://www.postgresql.org/docs/current/transaction-iso.html)"
+  "description": "## 机制\n\n事务在提交前执行一组操作，成功后一起生效，失败时可撤销未提交修改；隔离级别控制与并发事务之间的可见性和冲突。数据库日志及恢复机制支持持久化与故障处理。\n\n## 边界与应用\n\n事务边界之外的邮件、文件或远程 API 不自动随数据库回滚。隔离和持久性选项影响保证，应用仍需处理提交结果未知、重试和业务不变量。\n\n## 参考\n\n- [PostgreSQL：事务教程](https://www.postgresql.org/docs/current/tutorial-transactions.html)\n- [PostgreSQL：事务隔离](https://www.postgresql.org/docs/current/transaction-iso.html)",
+  "abstraction_level": "framework_library",
+  "popular": 64
 }

@@ -18,15 +18,26 @@
     {
       "relation_type": "is_instance_of",
       "target_id": "data-structure"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "compiler"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "static-analysis"
     }
   ],
   "summary": "用声明和表达式等节点表示源程序抽象语法结构。",
   "status": "active",
   "origin": "ai_draft",
   "last_reviewed": "2026-10-08",
-  "importance": 4,
+  "importance": 5,
   "description": "AST 用声明、语句和表达式等节点表达源程序的抽象语法结构，通常省略部分标点或文法辅助节点。抽象程度由工具决定；Clang 的树保留源码位置、类型和声明属性，JavaScript 工具又有各自结构接口。\n\nESTree 约定共享的 JavaScript 节点结构，Acorn 和 Esprima 等解析库提供相应树；Babel 默认 AST 有差异，SWC 也有自己的表示。遍历器和转换器必须匹配节点模型，处理同种语言不代表树接口可直接互换。\n\n语法树可供名称分析、类型查询和源码改写使用，但仅有语法结构不证明程序正确。Lezer 与 Tree-sitter 的具体语法树、完整解析树及机器中间表示各有边界，保留注释、格式与原文改写也需额外信息及机制。\n\n## 参考\n\n- [Clang：AST 与源码位置](https://clang.llvm.org/docs/IntroductionToTheClangAST.html)\n- [ESTree：结构规范](https://github.com/estree/estree/blob/master/README.md)\n- [Babel：AST 差异](https://babeljs.io/docs/babel-parser)",
   "ecosystems": [
-    "language-tooling-ecosystem"
-  ]
+    "languages_runtimes",
+    "editor-ide-ecosystem"
+  ],
+  "abstraction_level": "runtime_vm",
+  "popular": 58
 }

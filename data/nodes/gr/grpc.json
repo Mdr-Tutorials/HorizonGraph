@@ -17,7 +17,7 @@
   "relations": [
     {
       "relation_type": "is_instance_of",
-      "target_id": "framework"
+      "target_id": "web-backend-framework"
     },
     {
       "relation_type": "depends_on",
@@ -52,6 +52,20 @@
       "relation_type": "uses",
       "target_id": "protocol-buffers",
       "context": "默认以 Protobuf IDL 与消息格式生成服务接口和客户端存根；官方允许其他格式。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "netty"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "microservices",
+      "context": "作为微服务架构中高性能跨服务 RPC 通信骨干。"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "http-2",
+      "context": "依托 HTTP/2 多路复用流与 Protobuf 演进出跨语言高性能 RPC 框架。"
     }
   ],
   "summary": "基于 HTTP/2 与 Protobuf 的高性能 RPC 框架。",
@@ -60,5 +74,7 @@
   "last_reviewed": "2026-10-07",
   "importance": 4,
   "official_site": "https://grpc.io",
-  "description": "gRPC 是多语言远程过程调用框架，围绕服务定义和客户端存根组织调用，支持一元、服务端流、客户端流和双向流方法。默认使用 Protocol Buffers 描述服务和消息，再借助编译器插件生成客户端与服务接口；服务端实现这些接口中的业务方法。原生 gRPC 采用其 HTTP/2 协议映射，面向浏览器的 gRPC-Web 等接入方案另有边界。\n\nProtobuf 是默认选择，官方允许采用其他接口定义或消息格式，因此不能把它写成每种 gRPC 实现不可移除的依赖。调用还涉及截止时间、取消、状态、元数据和流控制，客户端与服务端可能对完成状态有不同判断，取消不会自动回滚既有副作用。消息类型和生成存根约束接口形状，业务验证、鉴权及兼容性管理仍需相应实现。\n\n## 参考\n\n- [gRPC：服务、存根与默认序列化](https://grpc.io/docs/what-is-grpc/introduction/)\n- [gRPC：方法种类与调用生命周期](https://grpc.io/docs/what-is-grpc/core-concepts/)\n- [gRPC：原生 HTTP/2 协议映射](https://github.com/grpc/grpc/blob/master/doc/PROTOCOL-HTTP2.md)"
+  "description": "gRPC 是多语言远程过程调用框架，围绕服务定义和客户端存根组织调用，支持一元、服务端流、客户端流和双向流方法。默认使用 Protocol Buffers 描述服务和消息，再借助编译器插件生成客户端与服务接口；服务端实现这些接口中的业务方法。原生 gRPC 采用其 HTTP/2 协议映射，面向浏览器的 gRPC-Web 等接入方案另有边界。\n\nProtobuf 是默认选择，官方允许采用其他接口定义或消息格式，因此不能把它写成每种 gRPC 实现不可移除的依赖。调用还涉及截止时间、取消、状态、元数据和流控制，客户端与服务端可能对完成状态有不同判断，取消不会自动回滚既有副作用。消息类型和生成存根约束接口形状，业务验证、鉴权及兼容性管理仍需相应实现。\n\n## 参考\n\n- [gRPC：服务、存根与默认序列化](https://grpc.io/docs/what-is-grpc/introduction/)\n- [gRPC：方法种类与调用生命周期](https://grpc.io/docs/what-is-grpc/core-concepts/)\n- [gRPC：原生 HTTP/2 协议映射](https://github.com/grpc/grpc/blob/master/doc/PROTOCOL-HTTP2.md)",
+  "first_released": "2015-02-26",
+  "popular": 78
 }

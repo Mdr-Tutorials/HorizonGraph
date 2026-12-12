@@ -29,6 +29,8 @@ test("actual WASM decodes CSR directions and context sentinel", () => {
     assert.deepEqual([...graph.neighbors(0, 0)], [1, 0, 0xffffffff]);
     assert.deepEqual([...graph.neighbors(1, 1)], [0, 0, 0xffffffff, 2, 1, 7]);
     assert.equal(graph.neighbors(1, 0).length, 0);
+    assert.deepEqual([...graph.shortest_path(0, 2, 4, new Uint32Array())], [1, 0, 0, 0xffffffff, 2, 1, 1, 7]);
+    assert.equal(graph.shortest_path(0, 2, 4, new Uint32Array([0])).length, 0);
     assert.throws(() => graph.neighbors(3, 0));
     assert.throws(() => graph.neighbors(0, 2));
     for (const invalid of [-1, 0.5, 0x100000000, NaN, Infinity]) {

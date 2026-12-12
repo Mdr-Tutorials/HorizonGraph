@@ -17,7 +17,7 @@
   "relations": [
     {
       "relation_type": "is_instance_of",
-      "target_id": "theory"
+      "target_id": "os-mechanism"
     },
     {
       "relation_type": "uses",
@@ -37,6 +37,22 @@
     {
       "relation_type": "part_of",
       "target_id": "operating-system"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "paging"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "page-table"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "tlb"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "paged-attention"
     }
   ],
   "summary": "以地址翻译和权限隔离组织进程地址空间的机制。",
@@ -45,5 +61,6 @@
   "last_reviewed": "2026-10-01",
   "origin": "ai_draft",
   "status": "active",
-  "description": "## 机制\n\n进程看到独立虚拟地址空间；页表映射虚拟页并控制访问权限。文件映射、按需分配和写时复制让逻辑地址空间与物理内存占用分开，TLB 加速常用翻译。\n\n## 边界与应用\n\n虚拟内存不等于交换空间，也不保证任意地址可用。缺页处理和映射更新均有成本；是否存在交换、页大小及层级取决于系统与硬件。\n\n## 参考\n\n- [OSTEP：分页](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-paging.pdf)\n- [Linux 页表文档](https://docs.kernel.org/mm/page_tables.html)"
+  "description": "## 机制\n\n进程看到独立虚拟地址空间；页表映射虚拟页并控制访问权限。文件映射、按需分配和写时复制让逻辑地址空间与物理内存占用分开，TLB 加速常用翻译。\n\n## 边界与应用\n\n虚拟内存不等于交换空间，也不保证任意地址可用。缺页处理和映射更新均有成本；是否存在交换、页大小及层级取决于系统与硬件。\n\n## 参考\n\n- [OSTEP：分页](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-paging.pdf)\n- [Linux 页表文档](https://docs.kernel.org/mm/page_tables.html)",
+  "abstraction_level": "kernel_os"
 }

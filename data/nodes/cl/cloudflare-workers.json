@@ -85,13 +85,19 @@
       "relation_type": "uses",
       "target_id": "request-lifecycle",
       "context": "区分请求处理、流式响应存续及 waitUntil 的有界延长，不把响应返回视为所有任务完成。"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "aws-lambda",
+      "context": "采用 V8 Isolates 毫秒级冷启动替代容器/微虚拟机沙箱，将无服务器计算推至全球边缘节点。"
     }
   ],
   "summary": "在 Cloudflare 网络运行事件处理器的托管计算平台。",
   "status": "active",
   "origin": "ai_draft",
   "last_reviewed": "2026-10-07",
-  "importance": 4,
+  "importance": 5,
   "official_site": "https://workers.cloudflare.com",
-  "description": "Cloudflare Workers 在 Cloudflare 的分布式网络执行应用处理器，运行时以 V8 isolate 隔离应用。一个实例可在单线程事件循环中交错处理多个请求，并非每次请求都创建独立虚拟机；平台也不保证两个请求落到同一实例，模块全局变量不能作为跨请求持久状态保证。\n\nModule Worker 的 fetch 处理器接收 Request、资源绑定 env 和执行上下文 ctx，并返回 Response。绑定授予访问指定资源的能力；Web Streams 支持逐块传输响应。WebAssembly 是可选执行能力，普通 JavaScript 处理器无需附带 Wasm 模块。Hono 可通过标准接口及其 Workers 接入路径运行。\n\n兼容日期与标志影响 API 行为，Node 兼容层同时包含原生实现、部分支持与仅可导入的 stub，能加载 npm 包不等于其方法都可执行。HTTP 调用在响应流仍传输时保持活动；waitUntil 可为响应结束或断开后的工作延长有界时间，不能替代可靠队列或无限后台任务。\n\n## 参考\n\n- [Cloudflare：isolate 与多请求执行](https://developers.cloudflare.com/workers/reference/how-workers-works/)\n- [Cloudflare：Web 标准运行时 API](https://developers.cloudflare.com/workers/runtime-apis/)\n- [Cloudflare：资源绑定及能力](https://developers.cloudflare.com/workers/runtime-apis/bindings/)\n- [Cloudflare：Web Streams](https://developers.cloudflare.com/workers/runtime-apis/streams/)\n- [Cloudflare：Node API 的支持与 stub 边界](https://developers.cloudflare.com/workers/runtime-apis/nodejs/)\n- [Cloudflare：waitUntil 与响应流存续](https://developers.cloudflare.com/workers/runtime-apis/context/)\n- [Hono：Cloudflare Workers 接入](https://hono.dev/docs/getting-started/cloudflare-workers)"
+  "description": "Cloudflare Workers 在 Cloudflare 的分布式网络执行应用处理器，运行时以 V8 isolate 隔离应用。一个实例可在单线程事件循环中交错处理多个请求，并非每次请求都创建独立虚拟机；平台也不保证两个请求落到同一实例，模块全局变量不能作为跨请求持久状态保证。\n\nModule Worker 的 fetch 处理器接收 Request、资源绑定 env 和执行上下文 ctx，并返回 Response。绑定授予访问指定资源的能力；Web Streams 支持逐块传输响应。WebAssembly 是可选执行能力，普通 JavaScript 处理器无需附带 Wasm 模块。Hono 可通过标准接口及其 Workers 接入路径运行。\n\n兼容日期与标志影响 API 行为，Node 兼容层同时包含原生实现、部分支持与仅可导入的 stub，能加载 npm 包不等于其方法都可执行。HTTP 调用在响应流仍传输时保持活动；waitUntil 可为响应结束或断开后的工作延长有界时间，不能替代可靠队列或无限后台任务。\n\n## 参考\n\n- [Cloudflare：isolate 与多请求执行](https://developers.cloudflare.com/workers/reference/how-workers-works/)\n- [Cloudflare：Web 标准运行时 API](https://developers.cloudflare.com/workers/runtime-apis/)\n- [Cloudflare：资源绑定及能力](https://developers.cloudflare.com/workers/runtime-apis/bindings/)\n- [Cloudflare：Web Streams](https://developers.cloudflare.com/workers/runtime-apis/streams/)\n- [Cloudflare：Node API 的支持与 stub 边界](https://developers.cloudflare.com/workers/runtime-apis/nodejs/)\n- [Cloudflare：waitUntil 与响应流存续](https://developers.cloudflare.com/workers/runtime-apis/context/)\n- [Hono：Cloudflare Workers 接入](https://hono.dev/docs/getting-started/cloudflare-workers)",
+  "popular": 68
 }

@@ -1,5 +1,7 @@
-//! HGC2 adjacency decoding and candidate scoring shared by native tests and WASM.
+//! HGC2 adjacency decoding, multi-hop path search, and candidate scoring shared by native tests and WASM.
 //! The caller verifies the pinned dataset manifest before decoding graph bytes.
+
+use std::collections::VecDeque;
 
 use serde::Deserialize;
 use wasm_bindgen::prelude::*;
@@ -128,6 +130,90 @@ impl CsrGraph {
         }
         Ok(result)
     }
+
+    /// Bounded undirected BFS returning flattened quadruples [next_node, relation, direction, context]
+    /// per hop from `src` to `dst`, skipping relations listed in `skip_relations`.
+    pub fn shortest_path(
+        &self,
+        src: u32,
+        dst: u32,
+        max_depth: u32,
+        skip_relations: &[u32],
+    ) -> Result<Vec<u32>, String> {
+        if src >= self.node_count || dst >= self.node_count {
+            return Err("HGC2: requested node index out of range".into());
+        }
+        if src == dst || max_depth == 0 {
+            return Ok(Vec::new());
+        }
+        let limit = max_depth.min(16);
+        let mut skip = vec![false; self.relation_count as usize];
+        for &r in skip_relations {
+            if (r as usize) < skip.len() {
+                skip[r as usize] = true;
+            }
+        }
+        let n = self.node_count as usize;
+        let mut visited = vec![false; n];
+        let mut prev_node = vec![u32::MAX; n];
+        let mut prev_rel = vec![0_u32; n];
+        let mut prev_dir = vec![0_u32; n];
+        let mut prev_ctx = vec![u32::MAX; n];
+
+        let mut queue: VecDeque<(u32, u32)> = VecDeque::new();
+        visited[src as usize] = true;
+        queue.push_back((src, 0));
+
+        let mut found = false;
+        while let Some((u, depth)) = queue.pop_front() {
+            if depth >= limit {
+                continue;
+            }
+            for (dir, section) in [(0_u32, &self.outgoing), (1_u32, &self.incoming)] {
+                let start = self.words[section.offsets + u as usize] as usize;
+                let end = self.words[section.offsets + u as usize + 1] as usize;
+                for edge in start..end {
+                    let rel = self.words[section.relations + edge];
+                    if skip[rel as usize] {
+                        continue;
+                    }
+                    let v = self.words[section.peers + edge];
+                    if visited[v as usize] {
+                        continue;
+                    }
+                    visited[v as usize] = true;
+                    prev_node[v as usize] = u;
+                    prev_rel[v as usize] = rel;
+                    prev_dir[v as usize] = dir;
+                    prev_ctx[v as usize] = self.words[section.contexts + edge];
+                    if v == dst {
+                        found = true;
+                        break;
+                    }
+                    queue.push_back((v, depth + 1));
+                }
+                if found {
+                    break;
+                }
+            }
+            if found {
+                break;
+            }
+        }
+
+        if !found {
+            return Ok(Vec::new());
+        }
+        let mut hops: Vec<[u32; 4]> = Vec::new();
+        let mut cur = dst;
+        while cur != src {
+            let idx = cur as usize;
+            hops.push([cur, prev_rel[idx], prev_dir[idx], prev_ctx[idx]]);
+            cur = prev_node[idx];
+        }
+        hops.reverse();
+        Ok(hops.into_iter().flatten().collect())
+    }
 }
 
 #[wasm_bindgen]
@@ -149,6 +235,21 @@ impl GraphIndex {
         let direction = checked_u32(direction).map_err(|error| JsValue::from_str(&error))?;
         self.graph
             .neighbors(node, direction)
+            .map_err(|error| JsValue::from_str(&error))
+    }
+
+    pub fn shortest_path(
+        &self,
+        src: f64,
+        dst: f64,
+        max_depth: f64,
+        skip_relations: &[u32],
+    ) -> Result<Vec<u32>, JsValue> {
+        let src = checked_u32(src).map_err(|error| JsValue::from_str(&error))?;
+        let dst = checked_u32(dst).map_err(|error| JsValue::from_str(&error))?;
+        let max_depth = checked_u32(max_depth).map_err(|error| JsValue::from_str(&error))?;
+        self.graph
+            .shortest_path(src, dst, max_depth, skip_relations)
             .map_err(|error| JsValue::from_str(&error))
     }
 
@@ -275,6 +376,20 @@ mod tests {
         assert!(graph.neighbors(0, 1).unwrap().is_empty());
         assert!(graph.neighbors(3, 0).is_err());
         assert!(graph.neighbors(0, 2).is_err());
+    }
+
+    #[test]
+    fn finds_shortest_path_respecting_depth_and_skipped_relations() {
+        let graph = CsrGraph::decode(&fixture()).unwrap();
+        // 0 -> 1 (out rel 0) <- 2 (in rel 1 ctx 7)
+        assert_eq!(
+            graph.shortest_path(0, 2, 4, &[]).unwrap(),
+            [1, 0, 0, u32::MAX, 2, 1, 1, 7]
+        );
+        assert!(graph.shortest_path(0, 2, 1, &[]).unwrap().is_empty());
+        assert!(graph.shortest_path(0, 2, 4, &[0]).unwrap().is_empty());
+        assert!(graph.shortest_path(0, 0, 4, &[]).unwrap().is_empty());
+        assert!(graph.shortest_path(0, 9, 4, &[]).is_err());
     }
 
     #[test]

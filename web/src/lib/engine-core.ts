@@ -1,8 +1,8 @@
-import { REALM_OF } from "../generated/contracts.gen";
+import { REALM_OF, RELATION_GROUP_OF, RELATION_LABEL_ORDER } from "../generated/contracts.gen";
 import { labelOf } from "./ui";
 import { CsrIndex, type NeighborIndex } from "./engine-csr";
 import { DatasetLoader, EngineDataError } from "./engine-dataset";
-import type { EcoLabel, Entry, GraphEngine, NodeView, Row, SearchResult } from "./engine-types";
+import type { EcoLabel, Entry, GraphEngine, NodeView, PathHop, Row, SearchResult } from "./engine-types";
 
 export type SearchRecord = {
   idx: number; id: string; name: string; abbr: string; aliases: string[]; type: string;
@@ -19,11 +19,10 @@ type GraphManifest = {
   relation_display: Record<string, { zh: string; en?: string }>;
   relation_inverse: Record<string, string>;
 };
-type GraphState = { ids: string[]; nodes: unknown[][]; manifest: GraphManifest; index: NeighborIndex; idToIndex: Map<string, number> };
-const ORDER = [
-  "属于", "版本", "实现", "依赖", "使用", "考察", "用于准备", "描述", "沟通内容", "指代", "母公司", "可能引入偏差", "扩展", "基座", "内嵌", "组成", "开发者", "治理方", "驱动", "约束", "竞争", "被替代",
-  "实例", "被实现", "依赖方", "使用方", "考察场景", "准备资源", "描述于", "沟通场景", "相关称谓", "子公司", "偏差来源", "被扩展", "基于", "内嵌于", "包含", "替代", "开发了", "治理项目", "驱动于", "受约束于", "细分",
-];
+type GraphState = { ids: string[]; nodes: unknown[][]; manifest: GraphManifest; index: NeighborIndex; csr: CsrIndex; idToIndex: Map<string, number> };
+
+const ORDER_RANK = new Map(RELATION_LABEL_ORDER.map((label, i) => [label, i]));
+const rankLabel = (label: string) => ORDER_RANK.get(label) ?? 999;
 
 export function gramBucket(gram: string): number {
   let hash = 2166136261;
@@ -66,7 +65,7 @@ export function rankMatches(records: SearchRecord[], scores: Map<number, number>
     secondary: record.secondary, realm: record.realm, kind: record.kind, score: scores.get(record.idx)! });
   return {
     terms: matched.filter((record) => record.kind === 1 && !(record.parent >= 0 && record.parent !== record.idx && matchedIndices.has(record.parent))).slice(0, 8).map(hit),
-    nav: matched.filter((record) => record.kind === 0).slice(0, 4).map(hit),
+    nav: matched.filter((record) => record.kind !== 1).slice(0, 6).map(hit),
   };
 }
 
@@ -77,7 +76,8 @@ function viewOf(graph: GraphState, idx: number): NodeView {
   const label = labelOf(name, abbr, aliases, String(n[12] ?? ""), String(n[13] ?? ""), type);
   return { ...label, name, abbr, type, summary: String(n[3] ?? ""), popular: Number(n[14] ?? 0),
     importance: Number(n[4] ?? 0), status: String(n[5] ?? ""), first: String(n[6] ?? ""),
-    ecosystems: (n[7] ?? []) as string[], kind: Number(n[8] ?? 1), level: String(n[9] ?? ""), aliases,
+    ecosystems: (n[7] ?? []) as string[], domains: (n[16] ?? []) as string[], degree: Number(n[15] ?? 0),
+    kind: Number(n[8] ?? 1), level: String(n[9] ?? ""), aliases,
     official: String(n[11] ?? ""), realm: REALM_OF[type] ?? "technical" };
 }
 
@@ -91,6 +91,7 @@ export class GraphEngineCore implements GraphEngine {
   private postings = new Map<number, Promise<Record<string, number[]>>>();
   private records = new Map<number, Promise<Map<number, SearchRecord>>>();
   private eco?: Promise<{ chains: string[][][]; vocab: Map<string, EcoLabel> }>;
+  private dom?: Promise<{ chains: string[][][]; vocab: Map<string, EcoLabel> }>;
 
   constructor(readonly dataset: DatasetLoader, private options: { loadWasm?: () => Promise<WasmExports> } = {}) {}
 
@@ -101,7 +102,6 @@ export class GraphEngineCore implements GraphEngine {
         this.wasm = await this.options.loadWasm();
         return this.wasm;
       } catch (error) {
-        // Only code loading/initialization can fall back. Data decoding happens below, outside this catch.
         this.wasmUnavailable = error instanceof Error ? error.message : String(error);
         return null;
       }
@@ -138,9 +138,8 @@ export class GraphEngineCore implements GraphEngine {
           if (context !== 0xffffffff && context >= manifest.contexts.length) throw new EngineDataError("关系上下文索引越界");
         }
       }
-      // Validate with the JS decoder before constructing WASM, so corrupt data never silently selects another backend.
       const index = wasm ? new wasm.GraphIndex(bytes) : csr;
-      return { ids, nodes: rawNodes as unknown[][], manifest, index, idToIndex: new Map(ids.map((id, i) => [id, i])) };
+      return { ids, nodes: rawNodes as unknown[][], manifest, index, csr, idToIndex: new Map(ids.map((id, i) => [id, i])) };
     })();
     const pending = this.graph;
     pending.catch(() => { if (this.graph === pending) this.graph = undefined; });
@@ -162,50 +161,99 @@ export class GraphEngineCore implements GraphEngine {
     const families: number[] = [];
     for (let i = 0; i < out.length; i += 3) if (out[i + 1] === version) families.push(out[i]);
     const rows: Row[] = [], seen = new Set<string>();
-    const push = (label: string, other: number) => {
+    const ctxOf = (raw: number) => raw === 0xffffffff ? "" : (graph.manifest.contexts[raw] ?? "");
+    const groupOf = (relation: string) => RELATION_GROUP_OF[relation] ?? (relation === "_subclass_of" ? "taxonomy" : "usage");
+    const push = (label: string, relation: string, direction: "out" | "in", other: number, context: string) => {
       const key = `${label}:${other}`;
       if (seen.has(key) || (other === idx && label !== "版本")) return;
       seen.add(key);
       const entry: Entry = { ...viewOf(graph, other), id: graph.ids[other] };
-      rows.push({ label, entry });
+      rows.push({ label, relation, direction, context, group: groupOf(relation), entry });
     };
     for (let i = 0; i < out.length; i += 3) {
       const relation = relations[out[i + 1]];
-      if (relation === "version_of" || relation === "part_of") push("属于", out[i]);
-      else if (!(relation === "is_instance_of" && families.length)) push(graph.manifest.relation_display[relation]?.zh ?? relation, out[i]);
+      const context = ctxOf(out[i + 2]);
+      if (relation === "version_of" || relation === "part_of") push("属于", relation, "out", out[i], context);
+      else if (!(relation === "is_instance_of" && families.length))
+        push(graph.manifest.relation_display[relation]?.zh ?? relation, relation, "out", out[i], context);
     }
     for (let i = 0; i < incoming.length; i += 3) {
       const relation = relations[incoming[i + 1]];
-      push(relation === "version_of" ? "版本" : (graph.manifest.relation_inverse[relation] ?? relation), incoming[i]);
+      const context = ctxOf(incoming[i + 2]);
+      push(relation === "version_of" ? "版本" : (graph.manifest.relation_inverse[relation] ?? relation), relation, "in", incoming[i], context);
     }
     for (const family of families) {
       const siblings = graph.index.neighbors(family, 1);
-      for (let i = 0; i < siblings.length; i += 3) if (siblings[i + 1] === version) push("版本", siblings[i]);
+      for (let i = 0; i < siblings.length; i += 3) if (siblings[i + 1] === version) push("版本", "version_of", "in", siblings[i], "");
     }
-    return rows.sort((a, b) => ORDER.indexOf(a.label) - ORDER.indexOf(b.label) ||
+    return rows.sort((a, b) => rankLabel(a.label) - rankLabel(b.label) ||
       (a.label === "版本" ? (a.entry.id < b.entry.id ? -1 : a.entry.id === b.entry.id ? 0 : 1) : 0) ||
-      b.entry.importance - a.entry.importance || (a.entry.id < b.entry.id ? -1 : a.entry.id === b.entry.id ? 0 : 1));
+      b.entry.importance - a.entry.importance || b.entry.popular - a.entry.popular ||
+      (a.entry.id < b.entry.id ? -1 : a.entry.id === b.entry.id ? 0 : 1));
   }
 
-  async getEcoChains(id: string): Promise<EcoLabel[][]> {
+  private async loadTreeChains(
+    id: string,
+    slot: "eco" | "dom",
+    chainsAsset: string,
+    vocabAsset: string,
+    errorMsg: string,
+  ): Promise<EcoLabel[][]> {
     const ids = await this.getIds(), idx = ids.indexOf(id);
     if (idx < 0) return [];
-    this.eco ??= (async () => {
-      const [chains, raw] = await Promise.all([
-        this.dataset.assetJson<string[][][]>("graph/node-ecosystems.json"),
-        this.dataset.assetJson<{ entries: Array<{ value: string; zh: string; en?: string }> }>("eco-vocab.json"),
-      ]);
-      if (!Array.isArray(chains) || chains.length !== ids.length || !raw || !Array.isArray(raw.entries) ||
-          chains.some((node) => !Array.isArray(node) || node.some((chain) => !Array.isArray(chain) || chain.some((v) => typeof v !== "string")))) {
-        throw new EngineDataError("生态链资源无效");
-      }
-      const vocab = new Map(raw.entries.map((entry) => [entry.value, { value: entry.value, zh: entry.zh, en: entry.en ?? "" }]));
-      return { chains, vocab };
-    })();
-    const pending = this.eco;
-    pending.catch(() => { if (this.eco === pending) this.eco = undefined; });
-    const eco = await pending;
-    return eco.chains[idx].map((chain) => chain.map((value) => eco.vocab.get(value) ?? { value, zh: value, en: "" }));
+    if (!this[slot]) {
+      const pending = (async () => {
+        const [chains, raw] = await Promise.all([
+          this.dataset.assetJson<string[][][]>(chainsAsset),
+          this.dataset.assetJson<{ entries: Array<{ value: string; zh: string; en?: string }> }>(vocabAsset),
+        ]);
+        if (!Array.isArray(chains) || chains.length !== ids.length || !raw || !Array.isArray(raw.entries) ||
+            chains.some((node) => !Array.isArray(node) || node.some((chain) => !Array.isArray(chain) || chain.some((v) => typeof v !== "string")))) {
+          throw new EngineDataError(errorMsg);
+        }
+        const vocab = new Map(raw.entries.map((entry) => [entry.value, { value: entry.value, zh: entry.zh, en: entry.en ?? "" }]));
+        return { chains, vocab };
+      })();
+      this[slot] = pending;
+      pending.catch(() => { if (this[slot] === pending) this[slot] = undefined; });
+    }
+    const tree = await this[slot]!;
+    return tree.chains[idx].map((chain) => chain.map((value) => tree.vocab.get(value) ?? { value, zh: value, en: "" }));
+  }
+
+  getEcoChains(id: string): Promise<EcoLabel[][]> {
+    return this.loadTreeChains(id, "eco", "graph/node-ecosystems.json", "eco-vocab.json", "生态链资源无效");
+  }
+
+  async getDomainChains(id: string): Promise<EcoLabel[][]> {
+    if (!this.dataset.manifest.assets["graph/node-domains.json"]) return [];
+    return this.loadTreeChains(id, "dom", "graph/node-domains.json", "dom-vocab.json", "领域链资源无效");
+  }
+
+  async findPath(fromId: string, toId: string): Promise<PathHop[]> {
+    const graph = await this.ensureGraph();
+    const src = graph.idToIndex.get(fromId), dst = graph.idToIndex.get(toId);
+    if (src === undefined || dst === undefined || src === dst) return [];
+    const skipList: number[] = [];
+    for (const rel of ["is_instance_of", "_subclass_of"]) {
+      const r = graph.manifest.relations.indexOf(rel);
+      if (r >= 0) skipList.push(r);
+    }
+    const skip = new Uint32Array(skipList);
+    const raw = graph.index.shortest_path
+      ? graph.index.shortest_path(src, dst, 8, skip)
+      : graph.csr.shortest_path(src, dst, 8, skip);
+    const hops: PathHop[] = [];
+    for (let i = 0; i < raw.length; i += 4) {
+      const nextIdx = raw[i], relIdx = raw[i + 1], dir = raw[i + 2] === 0 ? "out" as const : "in" as const, ctxIdx = raw[i + 3];
+      const relation = graph.manifest.relations[relIdx] ?? "";
+      const label = dir === "out"
+        ? (graph.manifest.relation_display[relation]?.zh ?? relation)
+        : (graph.manifest.relation_inverse[relation] ?? relation);
+      const context = ctxIdx === 0xffffffff ? "" : (graph.manifest.contexts[ctxIdx] ?? "");
+      hops.push({ label, relation, direction: dir, context, entry: { ...viewOf(graph, nextIdx), id: graph.ids[nextIdx] } });
+    }
+    return hops;
   }
 
   private ensureRouting(): Promise<void> {
@@ -241,7 +289,7 @@ export class GraphEngineCore implements GraphEngine {
         const result = new Map<number, SearchRecord>();
         for (const record of records) {
           if (!record || !Number.isSafeInteger(record.idx) || record.idx < 0 || record.idx > 0xffffffff || record.idx % 16 !== bucket || result.has(record.idx) ||
-              !Number.isSafeInteger(record.parent) || record.parent < -1 || record.parent > 0xffffffff || ![0, 1].includes(record.kind) ||
+              !Number.isSafeInteger(record.parent) || record.parent < -1 || record.parent > 0xffffffff || ![0, 1, 2, 3].includes(record.kind) ||
               !Number.isInteger(record.importance) || record.importance < 0 || record.importance > 5 ||
               !Array.isArray(record.aliases) || record.aliases.some((alias) => typeof alias !== "string") ||
               [record.id, record.name, record.abbr, record.type, record.primary, record.secondary, record.realm].some((value) => typeof value !== "string")) {

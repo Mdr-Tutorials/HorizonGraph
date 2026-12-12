@@ -11,12 +11,13 @@
     "high-performance-computing"
   ],
   "ecosystems": [
-    "low-latency-systems-ecosystem"
+    "operating_systems",
+    "networking_security"
   ],
   "relations": [
     {
       "relation_type": "is_instance_of",
-      "target_id": "library"
+      "target_id": "systems-and-networking-library"
     },
     {
       "relation_type": "implements",
@@ -31,6 +32,21 @@
       "relation_type": "uses",
       "target_id": "numa",
       "context": "将设备队列、工作核与包缓冲区放在相近 NUMA 节点，评估跨节点访问成本。"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "linux-kernel",
+      "context": "绕过内核网络协议栈采用用户态轮询驱动实现千万级包每秒线速处理。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "huge-pages",
+      "context": "借助 2MB/1GB 大页内存降低高速网络转发中的 TLB 缺失率。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "pcie",
+      "context": "通过 VFIO/UIO 用户态直接接管 PCIe 网卡寄存器与收发队列。"
     }
   ],
   "summary": "提供用户态包处理、设备抽象与轮询驱动的库集。",
@@ -40,5 +56,6 @@
   "last_reviewed": "2026-10-08",
   "importance": 3,
   "abstraction_level": "framework_library",
-  "official_site": "https://www.dpdk.org"
+  "official_site": "https://www.dpdk.org",
+  "popular": 53
 }

@@ -10,11 +10,16 @@
     {
       "relation_type": "is_instance_of",
       "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "http",
+      "context": "攻击者诱使服务端向内网或云元数据地址发起非预期 HTTP 请求。"
     }
   ],
   "summary": "让不可信输入驱动服务端请求非预期或受限目标。",
   "description": "SSRF 发生在服务器、代理或具备受信网络位置的程序按不可信输入发起请求时，攻击者由此接触本来不能直接访问的目标。常见触点包括 URL 抓取、预览、回调及元数据发现。这里的服务端角色也可能由 MCP 客户端所在服务承担，不能因组件名字叫客户端就忽略它对内网的可达性。\n\n防护需按业务限制协议、目的地和实际连接路径，并处理 URL 规范化、解析结果、重定向及检查后变化。字符串前缀、少量被禁 IP 或 HTTPS 单独都不能覆盖目标授权。允许访问的内部服务应根据明确业务范围处理，不能把开发环境允许的 loopback 规则无条件推广到生产部署。\n\n当前 MCP 安全指南指出，受攻击者影响的 resource_metadata、authorization_servers 和端点 URL 可让服务端部署的客户端访问内网或云元数据地址。对应控制可组合地址与重定向验证、出站代理和网络规则；授权服务器抓取客户端元数据时也有类似风险。验证应覆盖真正发出的请求，而非只验证最初看见的 URL。\n\n## 参考\n\n- [OWASP：Server Side Request Forgery Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html)\n- [MCP 2026-07-28：Security Best Practices](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices)",
-  "importance": 4,
+  "importance": 3,
   "official_site": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html",
   "last_reviewed": "2026-10-08",
   "origin": "ai_draft",
@@ -27,5 +32,7 @@
     "web-development",
     "agent-development"
   ],
-  "abbreviation": "SSRF"
+  "abbreviation": "SSRF",
+  "abstraction_level": "theoretical",
+  "popular": 42
 }
