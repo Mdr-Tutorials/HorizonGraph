@@ -2,17 +2,17 @@ import { test, expect } from "@playwright/test";
 
 const base = (process.env.HG_TEST_BASE || "/").replace(/\/?$/, "/");
 
-test("home worldview SVG, macro domains, category aggregation, and term pathfinder work end-to-end", async ({ browser }) => {
+test("home navigation sections, macro domains, category aggregation, and term pathfinder work end-to-end", async ({ browser }) => {
   const context = await browser.newContext({ serviceWorkers: "block" });
   const page = await context.newPage();
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
 
   await page.goto(base);
-  await expect(page.locator('svg[aria-label="五维世界观拓扑图"]')).toBeVisible();
-  await expect(page.locator("main")).toContainText("全栈六层穿透");
+  await expect(page.locator("main")).toContainText("五维骨架");
   await expect(page.locator("main")).toContainText("十一大学科领域");
-  await expect(page.locator("main")).toContainText("十大产业生态圈");
+  await expect(page.locator("main")).toContainText("十大生态圈");
+  await expect(page.locator(`main a[href='${base}cat/meta-concept']`)).toHaveCount(1);
 
   // Navigate to a macro domain page and verify members render
   await page.locator(`main a[href='${base}domain/ai_ml']`).first().click();
