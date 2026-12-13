@@ -200,3 +200,9 @@
 - **方向与无环铁律**：抽象概念/指标不得 `uses` 具体软件工具/库/框架/产品；禁止 `uses` 互指 2-cycle；禁止 `developed_by`+`provides`、`part_of`+`uses`、`implements`+`uses`、`governs`+`uses` 重叠双存；所有 `symmetric=true` 关系仅存于字典序较小侧，所有 `acyclic=true` 关系全图无环。
 - **灰色 `EntityType` 统一口径**：语言与字节码运行时（`nodejs`/`deno`/`bun`/`jvm`/`v8`/`cpython`/`wasm`）统一为 `architecture` 挂 `virtual-machine`；操作系统内核与执行平台（`linux-kernel`/`macos`/`android`/`ios`/`wsl` 等）统一为 `architecture` 挂 `operating-system-platform`，OS 发行版与商业桌面/服务器 OS 打包产品挂 `desktop-and-client-app`（`product`）。
 - **非技术外围主题**：学习认知、健康人体工学、个人财务与职业发展保留在主图中，统一归口于 `career_cognition_life` 一级学科根与 `career-and-personal-concept` 本体簇下，不混入计算机科学核心分类。
+
+## 22. 职业、招聘与工程组织知识体系扩充约定（ADR-0038）
+
+- **领域与本体分层**：在 `career_cognition_life` 宏根下拆分 `recruitment-and-hiring`、`technical-interviewing`、`compensation-and-equity`、`employment-and-labor-compliance`、`engineering-management`、`independent-career` 六个细分领域，同时保留 `career-development` 稳定 ID。本体新增 `interview-and-assessment`、`employment-compliance-and-mobility`、`engineering-org-and-management`、`hiring-and-org-metric`、`hr-and-assessment-platform`、`professional-certification` 六个分类，并将招聘软件与运营公司归入真实产业生态 `hrtech-and-recruitment-ecosystem`。
+- **职业岗位连接技术栈的精准放行**：仅直接挂载 `career-role` 的职业岗位节点允许持有 `uses` 指向具体工程工件（`tool`/`library`/`framework`/`product`/`model_family`），且必须通过非空 `context` 限定工作场景与可选性，不得表述为所有岗位的唯一要求；其他所有抽象概念与指标继续严格禁止反向 `uses` 具体工件。
+- **拓扑闭环与法域边界**：优先使用 `prerequisite_of` 连接技术基础与岗位/面试专题，用 `specializes` 表达岗位与面试/权益细分，用 `can_bias` 连接面试及绩效认知偏差与受影响环节/指标，用 `implements` 表达 ATS/测评产品对招聘机制的软件化落地。劳动合同、三方协议、竞业补偿、离职裁员与工签类词条必须明确标注中国大陆、美国或欧盟等适用法域，不作跨法域统一法律推论。

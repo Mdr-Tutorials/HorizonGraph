@@ -162,6 +162,11 @@ for (const [key, ids] of byTypeName.entries()) {
 
 // ---------- 边校验 ----------
 const ARTIFACT_TYPES = new Set(["tool", "library", "framework", "product", "model_family"]);
+const careerRoleIds = new Set<string>();
+for (const { n } of nodes.values()) {
+  if ((n.relations ?? []).some((e: any) => e?.relation_type === "is_instance_of" && e?.target_id === "career-role"))
+    careerRoleIds.add(n.id);
+}
 const directedByRel = new Map<string, Map<string, string[]>>();
 const usesEdges = new Set<string>();
 const pairRels = new Map<string, Set<string>>();
@@ -222,7 +227,7 @@ for (const { n, file } of nodes.values()) {
     if (rt === "deprecated_by" && n.status !== "deprecated")
       err(`${file}: deprecated_by 要求源 status=deprecated 且填 deprecated_at`);
     if (rt === "uses") {
-      if ((t === "concept" || t === "metric") && ARTIFACT_TYPES.has(target.n.type))
+      if ((t === "concept" || t === "metric") && !careerRoleIds.has(n.id) && ARTIFACT_TYPES.has(target.n.type))
         err(`${file}: 方向倒置 — 抽象概念/指标不应 uses 具体工件 ${tid}（${target.n.type}）`);
       usesEdges.add(`${n.id}|${tid}`);
     }

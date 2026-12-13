@@ -250,7 +250,8 @@ for (const e of semEdges) {
   if (e.rel === "uses") {
     usesCount++;
     usesSet.add(`${e.src}|${e.tgt}`);
-    if ((s.type === "concept" || s.type === "metric") && artifactTypes.has(t.type)) conceptUsesArtifact++;
+    const isCareerRole = (nodeCats.get(e.src) ?? []).includes("career-role");
+    if ((s.type === "concept" || s.type === "metric") && !isCareerRole && artifactTypes.has(t.type)) conceptUsesArtifact++;
   }
   if (relSpec[e.rel]?.symmetric && e.src > e.tgt) symmetricLexViolations++;
   const [a, b] = e.src < e.tgt ? [e.src, e.tgt] : [e.tgt, e.src];

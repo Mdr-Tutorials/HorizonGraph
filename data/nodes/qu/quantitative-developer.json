@@ -7,54 +7,86 @@
   "aliases": [
     "量化开发工程师",
     "量化开发",
+    "量化系统工程师",
     "量化开发岗",
-    "QD",
     "Quant Developer",
-    "Quant Dev"
+    "Quant Dev",
+    "QD"
   ],
   "type": "concept",
   "domains": [
     "career-development",
-    "quantitative-finance"
+    "quantitative-finance",
+    "low-latency-systems",
+    "electronic-trading"
   ],
+  "abstraction_level": "theoretical",
   "relations": [
     {
       "relation_type": "is_instance_of",
       "target_id": "career-role"
     },
     {
+      "relation_type": "specializes",
+      "target_id": "software-engineer"
+    },
+    {
       "relation_type": "uses",
       "target_id": "python",
-      "context": "采用 Python 的量化开发岗位用它构建研究工具、数据处理流程和可维护的生产代码；Citadel 的数据策略团队明确使用这一技术。"
+      "context": "采用 Python 的量化开发岗位用它构建研究工具、因子计算框架、数据处理流程与可维护的生产胶水代码。"
     },
     {
       "relation_type": "uses",
       "target_id": "cpp",
-      "context": "采用 C++ 的自动化交易系统团队可用它开发和优化系统软件；Citadel Securities 将 C++ 列为量化开发岗位可选语言之一。"
+      "context": "在高频与低延迟自动化交易系统团队中，使用现代 C++ 开发微秒级行情解析、订单路由与风控执行核心。"
     },
     {
       "relation_type": "uses",
       "target_id": "etl",
-      "context": "负责另类数据基础设施且采用先转换后加载流程的量化开发岗位，用 ETL 抽取、清洗并装载研究数据；其他管线可采用不同处理顺序。"
+      "context": "负责另类数据与多交易所历史行情基础设施的量化开发岗位，建设严格时间戳对齐的清洗与入库管线。"
     },
     {
       "relation_type": "uses",
       "target_id": "cicd",
-      "context": "采用持续集成与交付的量化开发团队用 CI/CD 验证和交付工具或系统代码；Citadel 的数据策略岗位把它列为相关 DevOps 实践。"
+      "context": "采用持续集成与自动化仿真回归验证策略代码、风控阈值与执行引擎变更，严控实盘发布事故。"
     },
     {
       "relation_type": "uses",
       "target_id": "backtesting",
-      "context": "开发量化研究平台的岗位可实现回测引擎、数据接口及结果校验，具体职责取决于团队。"
+      "context": "设计高性能、防未来函数泄漏的历史回测引擎、逐笔撮合模拟器与实盘/回测一致性校验工具。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "fix-protocol",
+      "context": "对接全球证券、期货交易所及券商主经纪商接口时，实现或优化 FIX 与交易所原生二进制网关。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "kdb-plus",
+      "context": "在需要超高速存储与查询海量逐笔 Tick 行情和订单簿时间序列的机构中，维护 kdb+/q 数据平台。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "limit-order-book",
+      "context": "构建低延迟本地限价订单簿重建模块，将交易所增量行情流实时还原为精确盘口状态。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "kernel-bypass",
+      "context": "在极致延迟敏感的高频交易链路中，结合内核旁路网络栈与 CPU 绑核技术压低端到端抖动。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dpdk",
+      "context": "部分超低延迟网络基础设施团队基于 DPDK 或专用网卡 SDK 直接在用户态收发行情与报单数据包。"
     }
   ],
-  "summary": "为量化研究与交易开发工具、数据管线及系统，推进研究成果的工程实现。",
-  "description": "量化开发工程师（Quantitative Developer，QD）为量化研究和交易工作开发软件，可涉及研究工具、数据基础设施、实验工作流和自动化交易系统。职责通常包括与量化研究员（QR）确认需求，设计、实现、测试和部署软件，并改进数据质量、运行可靠性或代码性能。\n\nQD 的岗位范围随团队而异：有的偏研究平台与数据管线，有的偏交易系统实现。Python、C++、ETL 与 CI/CD 关系分别限定在采用这些语言或流程的场景，不能把所有 QD 等同于只做 C++ 低延迟开发。QR 也会编程，QD 也需要理解研究目标和定量方法；应通过具体职位描述判断分工。\n\n参考：[Citadel 量化开发职责](https://www.citadel.com/careers/details/quantitative-developer-data-strategies-group/)；[Citadel Securities 量化开发与研究工程职责](https://www.citadelsecurities.com/careers/details/quantitative-developer-research-engineer/)。",
+  "summary": "为量化研究与电子交易构建数据平台、回测框架及超低延迟执行系统，推进策略工程落地的岗位。",
+  "description": "## 职责与定位\n\n量化开发工程师（Quantitative Developer，简称 QD 或 Quant Dev）位于软件工程与金融市场交叉领域，负责为对冲基金、自营做市商及资产管理机构构建高可靠、高性能的研究与交易软件基础设施，使量化策略从数学公式安全转化为实盘盈利引擎。\n\n业内 QD 通常按业务贴近度分为两类典型形态：\n\n1. **研究与数据平台方向（Research / Data QD）**：建设海量历史行情与另类数据清洗管线、分布式因子研究框架、高保真回测模拟器以及组合优化/风险分析工具。\n2. **交易与低延迟执行方向（Core / Trading Systems QD）**：开发直连交易所的微秒/纳秒级行情解码、订单簿重建、订单管理系统（OMS）、执行管理系统（EMS）与盘前硬风控闸门。\n\n## 核心能力与协作边界\n\nQD 既需极强的系统软件工程能力（现代 C++/Rust/Python、多线程并发、缓存局部性、网络协议、大规模时间序列存储），也需理解金融市场微观结构、成交假设、滑点与风控逻辑。QD 与 **量化研究员（QR）** 和 **量化交易员（QT）** 构成量化团队核心铁三角：QR 主导统计建模与 Alpha 信号假设，QD 负责平台/执行系统稳定性与极限性能优化，QT 侧重盘中策略运行与风险定价决策；具体边界因机构文化而异（部分自营机构鼓励全栈混合）。\n\n## 中美行业语境与常见误区\n\n全球头部买方与做市机构（Citadel、Citadel Securities、Jane Street、Jump Trading、Two Sigma、HRT 及国内头部百亿量化私募）对 QD 均给出极具竞争力的薪酬与严苛的系统/算法面试门槛。常见误区是把所有 QD 等同于“只写 C++ 纳秒级高频代码”——实际上，中低频多策略基金同样极度依赖 Python/分布式计算/数据工程方向的 QD 来提升全团队研究员的迭代效率。\n\n## 参考\n\n- [Citadel: Quantitative Developer Roles](https://www.citadel.com/careers/details/quantitative-developer-data-strategies-group/)\n- [Citadel Securities: Quantitative Developer & Research Engineer](https://www.citadelsecurities.com/careers/details/quantitative-developer-research-engineer/)",
   "status": "active",
   "origin": "ai_draft",
-  "last_reviewed": "2026-09-20",
-  "importance": 3,
-  "official_site": "https://www.citadel.com/careers/details/quantitative-developer-data-strategies-group/",
-  "abstraction_level": "theoretical",
-  "popular": 53
+  "last_reviewed": "2026-12-13",
+  "importance": 4,
+  "popular": 66,
+  "official_site": "https://www.citadel.com/careers/details/quantitative-developer-data-strategies-group/"
 }

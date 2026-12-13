@@ -2,16 +2,25 @@
   "id": "qa-engineer",
   "name": "QA Engineer",
   "display_primary": "测试工程师",
-  "display_secondary": "QA Engineer",
+  "display_secondary": "QA Engineer · QA",
+  "abbreviation": "QA",
   "aliases": [
     "测试工程师",
-    "QA",
-    "测试"
+    "质量保障工程师",
+    "测试开发工程师",
+    "测开",
+    "Quality Assurance Engineer",
+    "SDET",
+    "Software Development Engineer in Test",
+    "QA"
   ],
   "type": "concept",
   "domains": [
-    "career-development"
+    "career-development",
+    "software-testing",
+    "software-quality"
   ],
+  "abstraction_level": "theoretical",
   "relations": [
     {
       "relation_type": "is_instance_of",
@@ -20,19 +29,64 @@
     {
       "relation_type": "uses",
       "target_id": "integration-testing",
-      "context": "验证接口与组件协作时采用集成测试，检查跨模块行为。"
+      "context": "验证微服务接口、数据库交互与跨模块协作契约时设计与维护自动化集成测试。"
     },
     {
       "relation_type": "uses",
       "target_id": "e2e-testing",
-      "context": "验证完整关键用户流程时采用端到端测试，覆盖系统整体行为。"
+      "context": "围绕核心下单、登录、支付等关键用户路径建设端到端自动化回归，防范发布级阻断故障。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "unit-testing",
+      "context": "推动测试左移，与研发团队共同约定关键业务逻辑的单元测试覆盖与可测性设计。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "regression-testing",
+      "context": "在高频迭代与大版本发版前筛选高风险回归用例集，平衡反馈速度与线上漏测风险。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "exploratory-testing",
+      "context": "跳出固化脚本边界，基于风险启发式主动探索复杂状态组合、异常输入与极端交互缺陷。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "playwright",
+      "context": "构建跨浏览器、稳定抗抖动的现代 Web UI 端到端自动化测试与视觉回归套件。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "pytest",
+      "context": "在 Python 自动化测试框架中编写参数化接口测试、固件隔离与自动化断言报告。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "performance-testing",
+      "context": "通过全链路压测、长稳测试与容量基准识别高并发下的内存泄漏、锁争用与尾延迟拐点。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "contract-testing",
+      "context": "在多团队微服务并行演进场景中采用消费者驱动契约测试提前暴露破坏性接口变更。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "code-coverage",
+      "context": "结合增量代码覆盖率与变更风险分析识别未验证关键分支，同时避免盲目追求 100% 虚高数字。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cicd",
+      "context": "将分层测试门禁嵌入持续集成流水线，实现合入前快速阻断回归缺陷与测试环境按需拉起。"
     }
   ],
-  "summary": "设计并执行质量验证，发现缺陷并改进软件交付过程的岗位。",
+  "summary": "围绕软件风险构建自动化测试体系、质量门禁与工程效能工具，守护产品发布质量的岗位。",
+  "description": "## 职责与定位\n\n测试工程师（QA Engineer / Quality Assurance Engineer）负责从需求评审到线上灰度监控的全流程软件质量风险识别与验证体系建设。现代科技企业中，传统纯手工执行测试用例的角色已大幅向 **测试开发工程师（SDET，Software Development Engineer in Test）** 或 **质量效能工程师** 演进：核心价值从“发版前人工点界面找 Bug”升级为“构建高信噪比自动化测试框架、模拟造数平台、全链路压测与 CI/CD 质量门禁”。\n\n典型职责包括：\n\n1. **质量策略与风险建模**：在需求与技术方案评审阶段尽早介入（测试左移），识别边界条件、并发竞态、兼容性与数据迁移风险。\n2. **自动化与专项验证**：搭建分层自动化回归（接口、契约、UI 端到端）、性能压测、弱网/容灾演练与探索性测试。\n3. **缺陷度量与流程改进**：复盘线上逃逸缺陷（Escaped Defects）根因，推动研发与发布流程防呆改进。\n\n## 核心能力与协作边界\n\n现代 QA/SDET 需要扎实的编程与调试能力、分布式与前后端架构理解以及敏锐的对抗性思维。需要明确的是：**软件质量是整个研发团队的共同责任**，QA 工程师充当质量倡导者、风险放大镜与测试基础设施建设者，而非替不写测试的开发兜底的“最后一道人工防线”。\n\n## 中美行业语境与常见误区\n\n在北美互联网大厂（如 Meta、Google、Netflix），许多团队不再为每个业务组配专职手工 QA，而是推行“开发自测 + 专职测试基础设施/发布工程团队（Test Infra / Productivity Engineering）”；在金融、医疗、车规软件、游戏与国内多数大型互联网业务线中，专职 QA 与测开（SDET）依然扮演关键角色。常见误区是把自动化测试写成脆弱易碎的大量 UI 端到端脚本（倒测试金字塔），导致维护成本高昂、误报频发而被研发团队集体忽略。\n\n## 参考\n\n- [Google Testing Blog](https://testing.googleblog.com/)\n- [Martin Fowler: The Practical Test Pyramid](https://martinfowler.com/articles/practical-test-pyramid.html)\n- [美国劳工统计局：Software Developers, Quality Assurance Analysts, and Testers](https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm)",
   "status": "active",
   "origin": "ai_draft",
-  "last_reviewed": "2026-09-20",
-  "importance": 3,
-  "description": "测试或质量保障工程师围绕软件需求与风险设计测试计划、用例和验证流程，执行检查、记录缺陷并跟踪修复。工作既可能包含手工探索，也可能包含自动化测试及测试基础设施建设。\n\nQA 的范围可以包含过程质量，不能只理解为在发布前点击界面。测试工程师也不独自承担全部软件质量责任。集成测试用于检查组件协作，端到端测试用于验证关键用户流程；具体测试组合应由系统风险、成本和团队分工决定。\n\n参考：[美国劳工统计局：软件开发与测试职责](https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm)。",
-  "abstraction_level": "theoretical"
+  "last_reviewed": "2026-12-13",
+  "importance": 4,
+  "popular": 74
 }

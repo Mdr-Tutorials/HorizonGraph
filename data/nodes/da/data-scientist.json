@@ -7,13 +7,18 @@
   "aliases": [
     "数据科学家",
     "数据科学岗",
+    "应用数据科学家",
+    "Product Data Scientist",
+    "Applied Data Scientist",
     "DS"
   ],
   "type": "concept",
   "domains": [
     "career-development",
-    "machine-learning"
+    "machine-learning",
+    "statistics"
   ],
+  "abstraction_level": "theoretical",
   "relations": [
     {
       "relation_type": "is_instance_of",
@@ -22,26 +27,65 @@
     {
       "relation_type": "uses",
       "target_id": "machine-learning",
-      "context": "采用预测或模式识别模型解决问题的数据科学工作使用机器学习；描述性分析不必采用它。"
+      "context": "在用户流失预警、定价预测、反欺诈或个性化排序等预测场景中建立和评估机器学习模型；纯因果或描述分析不必强行引入复杂模型。"
     },
     {
       "relation_type": "uses",
       "target_id": "out-of-sample-validation",
-      "context": "评估预测模型时，使用未参与拟合或选择的保留数据检查泛化表现。"
+      "context": "评估统计与预测模型时，严格使用未参与拟合和超参选择的样本外数据检验泛化能力。"
     },
     {
       "relation_type": "uses",
       "target_id": "python",
-      "context": "采用 Python 的团队可用它整理数据、编写分析与建模程序。"
+      "context": "采用 Python 生态编写数据探索、统计推断、因果分析与建模实验脚本。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sql",
+      "context": "直接从企业数仓抽取样本、核对实验分流日志与验证业务指标口径。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "scikit-learn",
+      "context": "用于快速迭代传统监督/无监督建模、特征选择与交叉验证基线。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "pandas",
+      "context": "完成探索性数据分析（EDA）、样本清洗、时间窗口特征构造与结果汇总。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "jupyter",
+      "context": "以可复现交互式笔记本记录分析假设、图表可视化与实验结论，便于跨团队评审。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "a-b-testing",
+      "context": "设计复杂随机对照实验、处理网络效应与长期回流、纠正多重检验偏差并支撑核心产品拍板。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "bayes-theorem",
+      "context": "在贝叶斯实验评估、先验融合与不确定性量化场景中应用概率推断方法。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "linear-regression",
+      "context": "在归因建模、弹性估计与准实验因果推断（如双重差分）中作为核心可解释统计模型。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cross-validation",
+      "context": "通过分层或时间序列交叉验证评估模型稳定性并防范数据泄露。"
     }
   ],
-  "summary": "通过统计、编程与建模分析数据，为研究或业务问题提供证据的岗位。",
-  "description": "数据科学家（Data Scientist，DS）从问题定义、数据整理和探索分析出发，运用统计或机器学习建立模型、评估结果并解释发现。产出可以是实验结论、预测模型或支持决策的分析，工作并不都以训练复杂模型为目标。\n\nDS 与数据分析师、机器学习工程师的职责可能重叠。前者通常更侧重分析与指标解释，机器学习工程师通常更侧重模型的工程交付；实际分工取决于团队。涉及预测模型时，样本外验证用于检查对未参与拟合的数据是否仍有效。\n\n参考：[美国劳工统计局：数据科学家](https://www.bls.gov/ooh/math/data-scientists.htm)；[scikit-learn：数据划分与时间序列验证](https://scikit-learn.org/stable/modules/cross_validation.html)。",
+  "summary": "结合统计学、因果实验、编程与机器学习分析复杂数据，为产品、商业与研究决策提供严谨证据的岗位。",
+  "description": "## 职责与定位\n\n数据科学家（Data Scientist，简称 DS）融合统计学、实验设计、编程与机器学习方法，从高噪声、不完备的现实数据中提炼可靠洞见、检验因果假设或构建预测/优化模型，直接服务于产品策略、定价风控、供应链优化及战略决策。\n\n业界成熟科技企业常将数据科学家分化为两类主流方向：\n\n1. **分析与因果推断型（Analytics / Product DS）**：深耕指标设计、复杂 A/B 实验平台方法论、准实验因果推断（DID、合成控制、工具变量）与商业策略洞察。\n2. **算法与预测建模型（Modeling / Core DS）**：侧重时间序列预测、风控反欺诈、动态定价、运筹与机器学习建模原型研发，并协助工程化落地。\n\n## 核心能力与协作边界\n\nDS 的核心护城河在于**严谨的统计直觉与问题定义能力**——能识别选择偏差、辛普森悖论、指标好哈特效应（Goodhart's Law）与数据泄露，并清楚知道何时一个简单的统计检验胜过黑盒深度学习模型。与 **数据分析师（DA）** 相比，DS 更深入实验统计方法论与预测建模；与 **机器学习工程师（MLE）** 相比，DS 通常更侧重假设验证、因果归因与业务决策，而非高并发在线推理服务工程（但小团队常合二为一）。\n\n## 中美行业语境与常见误区\n\n在北美（如 Meta、Airbnb、Uber、Netflix），Data Scientist 是一条独立且薪资竞争力很强的核心序列；国内互联网公司则更多将该职责拆分至“数据分析师 / 商业分析”与“算法工程师”两条线。常见误区是认为 DS 每天都在训练最前沿的深度神经网络——实际上，绝大多数高价值数据科学工作依赖干净的数据理解、扎实的实验设计和清晰的决策沟通。\n\n## 参考\n\n- [美国劳工统计局：Data Scientists](https://www.bls.gov/ooh/math/data-scientists.htm)\n- [scikit-learn: Cross-Validation Guide](https://scikit-learn.org/stable/modules/cross_validation.html)",
   "status": "active",
   "origin": "ai_draft",
-  "last_reviewed": "2026-09-20",
-  "importance": 3,
-  "official_site": "https://www.bls.gov/ooh/math/data-scientists.htm",
-  "abstraction_level": "theoretical",
-  "popular": 49
+  "last_reviewed": "2026-12-13",
+  "importance": 4,
+  "popular": 78,
+  "official_site": "https://www.bls.gov/ooh/math/data-scientists.htm"
 }

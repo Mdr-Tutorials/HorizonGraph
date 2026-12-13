@@ -4,33 +4,97 @@
   "display_primary": "数据工程师",
   "display_secondary": "Data Engineer",
   "aliases": [
-    "数据工程师"
+    "数据工程师",
+    "大数据开发工程师",
+    "数据仓库工程师",
+    "数据平台工程师",
+    "Analytics Engineer",
+    "Big Data Engineer",
+    "DE"
   ],
   "type": "concept",
   "domains": [
-    "career-development"
+    "career-development",
+    "data-engineering",
+    "databases",
+    "distributed-systems"
   ],
+  "abstraction_level": "theoretical",
   "relations": [
     {
       "relation_type": "is_instance_of",
       "target_id": "career-role"
     },
     {
+      "relation_type": "specializes",
+      "target_id": "software-engineer"
+    },
+    {
       "relation_type": "uses",
       "target_id": "etl",
-      "context": "在先转换再入仓的管线中组织数据抽取、清洗与加载。"
+      "context": "在入仓前需要强清洗、脱敏或跨源合并的管线中组织抽取、转换与加载流程。"
     },
     {
       "relation_type": "uses",
       "target_id": "elt",
-      "context": "目标系统适合承担转换计算时，可先加载原始数据再进行转换。"
+      "context": "在云数据仓库与湖仓架构计算弹性充足的场景中，先落地原始数据再于仓内执行模块化 SQL 转换。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sql",
+      "context": "编写数仓分层建模脚本、复杂聚合逻辑与数据质量断言校验。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "python",
+      "context": "开发数据采集连接器、工作流编排 DAG、PySpark 作业及自动化数据质量监控脚本。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "apache-spark",
+      "context": "面向 TB/PB 级离线批处理数据清洗、数仓宽表构建与特征预处理时，使用 Spark 分布式计算引擎。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "apache-flink",
+      "context": "在实时数仓、风控特征计算与低延迟指标聚合场景中，采用 Flink 处理有状态事件流。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "apache-airflow",
+      "context": "编排跨上下游依赖的定时批处理数据管线，管理重试、回溯补数与 SLA 告警。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "kafka",
+      "context": "构建高吞吐实时日志采集与数据库变更流（CDC）缓冲总线，解耦业务生产库与下游消费。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dbt",
+      "context": "在现代数仓转换层引入版本控制、模块化 SQL、血缘文档与自动化数据测试实践。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "apache-iceberg",
+      "context": "在开放数据湖仓（Lakehouse）架构中采用 Iceberg 等开放表格式支持 ACID 事务、模式演进与时间旅行。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "parquet",
+      "context": "以列式压缩存储格式沉淀海量分析数据，显著降低对象存储成本并加速 OLAP 扫描查询。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "data-contract",
+      "context": "与上游业务研发约定数据模式、新鲜度与非空约束，防止上游静默改表破坏下游报表与模型训练。"
     }
   ],
-  "summary": "建设数据采集、转换与存储管线，为分析和业务应用提供可用数据。",
+  "summary": "设计并维护数据采集、批流计算、湖仓存储与治理管线，为分析、业务及 AI 模型提供可靠数据底座。",
+  "description": "## 职责与定位\n\n数据工程师（Data Engineer，简称 DE；国内亦常称大数据开发工程师或数仓工程师）负责搭建和维护企业级**数据生命周期基础设施**：从异构业务库、埋点日志、第三方 API 与物联网设备采集原始数据，经由可靠的批处理或流式转换管线沉淀为结构清晰、口径统一、可审计且满足时效 SLA 的数据仓库或湖仓资产，支撑商业分析（BI）、运营产品以及机器学习/大模型训练。\n\n核心职责通常涵盖：\n\n1. **数据集成与批流管线**：构建高可靠 ETL/ELT、变更数据捕获（CDC）与实时流处理管道，兼顾幂等性、回溯重跑（Backfill）与计算成本控制。\n2. **数据建模与湖仓架构**：设计维度建模（星型/雪花模型）与分层数仓规范，选型并调优存储格式（Parquet/Iceberg/Delta）与分析引擎。\n3. **数据质量与治理**：推动数据契约（Data Contract）、血缘追踪、权限脱敏（PII 合规）与数据新鲜度/完整性监控。\n\n## 核心能力与协作边界\n\n数据工程师本质上是专精数据密集型系统的软件工程师，需平衡分布式计算性能、SQL/建模功底与软件工程规范（CI/CD、测试、可观测性）。在大型组织中，该角色常进一步细分为偏底层平台/引擎的 **数据平台工程师** 与偏数仓建模/业务口径的 **分析工程师（Analytics Engineer）**。DE 向上承接后端业务数据源，向下服务 **数据分析师**、**数据科学家** 和 **机器学习工程师**。\n\n## 中美行业语境与常见误区\n\n北美现代数据栈（Modern Data Stack）高度普及云原生托管数仓与湖仓（Snowflake、BigQuery、Databricks + dbt + Airflow/Iceberg）；国内大厂除云上方案外，仍存在大量自研或深度定制的 Hadoop/Spark/Flink/Doris/StarRocks/Paimon 集群。常见误区是把数据工程理解为“写一堆定时跑的 SQL 脚本”——真正困难之处在于海量数据倾斜调优、跨团队上游模式漂移治理、流批一体一致性以及在预算内实现稳定准时产出。\n\n## 参考\n\n- [Joe Reis & Matt Housley: Fundamentals of Data Engineering](https://www.oreilly.com/library/view/fundamentals-of-data/9781098108298/)\n- [AWS: What is ETL vs ELT?](https://aws.amazon.com/what-is/etl/)",
   "status": "active",
   "origin": "ai_draft",
-  "last_reviewed": "2026-09-20",
-  "importance": 3,
-  "description": "数据工程师建设和维护数据管线，处理多来源数据的采集、转换与存储，并关注数据质量和可用性。ETL 和 ELT 是可选的数据处理组织方式，适用方案取决于来源、目标系统与处理需求。\n\n参考：[AWS：ETL 与 ELT](https://aws.amazon.com/what-is/etl/)。",
-  "abstraction_level": "theoretical"
+  "last_reviewed": "2026-12-13",
+  "importance": 4,
+  "popular": 74
 }

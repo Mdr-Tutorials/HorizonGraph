@@ -2,43 +2,100 @@
   "id": "sre",
   "name": "SRE",
   "display_primary": "站点可靠性工程师",
-  "display_secondary": "SRE",
+  "display_secondary": "Site Reliability Engineer · SRE",
+  "abbreviation": "SRE",
   "aliases": [
     "站点可靠性工程师",
+    "网站可靠性工程师",
+    "稳定性工程师",
     "Site Reliability Engineer",
-    "可靠性工程师"
+    "可靠性工程师",
+    "SRE"
   ],
   "type": "concept",
   "domains": [
-    "career-development"
+    "career-development",
+    "devops",
+    "distributed-systems",
+    "cloud-infrastructure"
   ],
+  "abstraction_level": "theoretical",
   "relations": [
     {
       "relation_type": "is_instance_of",
       "target_id": "career-role"
     },
     {
+      "relation_type": "specializes",
+      "target_id": "software-engineer"
+    },
+    {
       "relation_type": "uses",
       "target_id": "slo",
-      "context": "用明确服务目标安排可靠性投入与改进优先级。"
+      "context": "与业务研发和产品共同定义明确可量化的服务等级目标，将抽象的“高可用”转化为可执行的工程契约。"
     },
     {
       "relation_type": "uses",
       "target_id": "error-budget",
-      "context": "根据预算消耗协调发布节奏与可靠性工作。"
+      "context": "用错误预算余量客观调节新特性发布速度与稳定性治理投入，消除开发与运维之间的对立。"
     },
     {
       "relation_type": "uses",
       "target_id": "observability",
-      "context": "运行服务时通过指标、日志和追踪了解服务状态，辅助告警、故障定位与改进。"
+      "context": "构建覆盖指标、结构化日志与分布式追踪的可观测性体系，大幅缩短线上故障发现与根因定位时间。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "kubernetes",
+      "context": "治理大规模容器集群弹性调度、多区容灾、节点自愈与控制平面升级稳定性。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "prometheus",
+      "context": "部署和维护高可靠时序指标采集与多维度基于 SLO 燃烧率的智能告警体系。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "grafana",
+      "context": "搭建服务黄金信号（延迟、流量、错误、饱和度）大盘与故障排障视图。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "terraform",
+      "context": "通过基础设施即代码实现跨区域灾备环境的一致性重建与变更审计。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "opentelemetry",
+      "context": "推动跨语言微服务统一接入开放遥测标准，消除监控孤岛。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "chaos-engineering",
+      "context": "通过受控故障注入与容灾演练（GameDay）在真实线上危机爆发前暴露脆弱单点。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "incident-management",
+      "context": "建立分级事件指挥流程、快速止损手册与跨团队沟通通报机制，压低平均恢复时间（MTTR）。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "blameless-postmortem",
+      "context": "重大线上事故后主持无指责复盘，聚焦系统与流程防呆改进而非追责个人失误。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "on-call-rotation",
+      "context": "通过健康可控的轮值制度响应高优生产告警，并将重复性人工告警转化为自动化消除琐事（Toil）。"
     }
   ],
-  "summary": "用软件工程方法改进服务可靠性、运行效率与故障应对的岗位。",
+  "summary": "用软件工程与自动化方法治理大规模生产系统的可靠性、容量规划、可观测性与故障恢复的岗位。",
+  "description": "## 职责与定位\n\n站点可靠性工程师（Site Reliability Engineer，简称 SRE）最初由 Google 在 2003 年前后提出并体系化，其核心信条是 **“让软件工程师来设计并解决运维与可靠性问题”**。SRE 的使命并非追求不计成本的 100% 永不宕机，而是通过量化可靠性目标、消除重复手工琐事（Toil）、强化架构韧性与高效应急响应，让大规模在线系统在持续高速迭代的同时保持可预期的用户体验。\n\n典型职责包括：\n\n1. **SLO 与错误预算治理**：联合产品与业务研发设定核心黄金信号（延迟、流量、错误率、饱和度）与错误预算策略，实现变更速度与稳定性的量化平衡。\n2. **自动化与琐事消除**：编写可靠性工具、自愈控制器、容量预测系统与渐进式发布护栏（Google 经典实践倡导将人工运维琐事控制在总工时 50% 以内，其余投入软件工程改进）。\n3. **架构评审、演练与事故管理**：在上线前参与生产就绪评审（PRR），常态化开展压测、容灾切换与混沌演练，并在事故后主导无指责复盘。\n\n## 核心能力与协作边界\n\nSRE 通常要求具备扎实的编程与系统排障能力（Go/Python/Linux 内核/网络/分布式系统），与 **DevOps 工程师**（侧重交付文化与全链路 CI/CD 自动化）及 **平台工程师**（侧重内部开发者平台体验）高度互补。在大型组织中，SRE 既可以嵌入核心产品线团队，也可以作为公共可靠性底座团队赋能全公司。\n\n## 中美行业语境与常见误区\n\nGoogle 开源出版的《Site Reliability Engineering》三部曲深刻影响了全球云原生与互联网稳定性工程实践，国内头部互联网、云厂商与金融科技企业亦普遍设立 SRE 团队。常见误区是“换汤不换药”——把传统 24 小时人肉重启服务器、手工改配置的传统运维直接改名 SRE，却不赋予其通过错误预算叫停不安全发布或投入工程代码根除告警的权限。\n\n## 参考\n\n- [Google SRE Book: Site Reliability Engineering](https://sre.google/sre-book/table-of-contents/)\n- [Google SRE Workbook: Practical Ways to Implement SRE](https://sre.google/workbook/table-of-contents/)",
   "status": "active",
   "origin": "ai_draft",
-  "last_reviewed": "2026-09-20",
-  "importance": 3,
-  "description": "站点可靠性工程师（Site Reliability Engineer，SRE）把软件工程方法用于服务运行，工作可包括自动化、容量规划、监控、事件响应和可靠性改进。目标之一是减少重复性运维劳动，使系统在增长时仍可维护。\n\nSRE 通常利用服务等级目标（SLO）与错误预算沟通可靠性和变更速度之间的取舍，并通过可观测性理解系统状态。值班安排、职责边界和投入比例取决于组织；Google SRE 文档提供一种实践体系，不能据此给所有公司规定同一岗位模式。\n\n参考：[Google SRE：Introduction](https://sre.google/sre-book/introduction/)。",
-  "abstraction_level": "theoretical",
-  "popular": 46
+  "last_reviewed": "2026-12-13",
+  "importance": 4,
+  "popular": 78,
+  "official_site": "https://sre.google/sre-book/introduction/"
 }

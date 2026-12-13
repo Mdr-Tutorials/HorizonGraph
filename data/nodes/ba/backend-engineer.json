@@ -4,33 +4,86 @@
   "display_primary": "后端工程师",
   "display_secondary": "Backend Engineer",
   "aliases": [
-    "后端工程师"
+    "后端工程师",
+    "服务端工程师",
+    "后端开发工程师",
+    "服务器开发工程师",
+    "Server-Side Engineer",
+    "Back-End Developer"
   ],
   "type": "concept",
   "domains": [
-    "career-development"
+    "career-development",
+    "web-services",
+    "distributed-systems",
+    "databases"
   ],
+  "abstraction_level": "theoretical",
   "relations": [
     {
       "relation_type": "is_instance_of",
       "target_id": "career-role"
     },
     {
+      "relation_type": "specializes",
+      "target_id": "software-engineer"
+    },
+    {
       "relation_type": "uses",
       "target_id": "http",
-      "context": "开发 Web 接口时处理 HTTP 请求和响应，接口协议由具体系统决定。"
+      "context": "开发 Web 服务与对外 API 时处理 HTTP/HTTPS 请求路由、鉴权、幂等与响应状态语义。"
     },
     {
       "relation_type": "uses",
       "target_id": "sql",
-      "context": "在使用关系型数据库的业务系统中，用 SQL 查询或修改业务数据。"
+      "context": "在使用关系型数据库的业务系统中，用 SQL 设计表结构、编写查询并排查慢查询瓶颈。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "grpc",
+      "context": "在微服务内部低延迟、强类型远程过程调用场景下，使用 gRPC 与 Protocol Buffers 定义服务契约。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "postgresql",
+      "context": "在需要强事务一致性、复杂查询与丰富扩展能力的业务持久化场景中选用 PostgreSQL 等关系数据库。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "redis",
+      "context": "用于热点数据缓存、分布式限流、会话状态存储与轻量异步队列，缓解底层数据库读压力。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "docker",
+      "context": "将服务端运行环境与应用制品容器化打包，保障开发测试与线上部署行为一致。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "transactions",
+      "context": "在支付、库存、账务与核心状态变更路径中设计 ACID 事务边界或最终一致性补偿机制。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "load-balancing",
+      "context": "在高并发服务部署中结合负载均衡、熔断与限流策略保障集群吞吐与故障隔离。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "message-queue",
+      "context": "在异步解耦、削峰填谷与事件驱动业务流转场景中引入消息队列，并处理重复消费与死信重试。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "system-design-interview",
+      "context": "后端中高级岗位面试常以高并发读写、分布式一致性、缓存穿透与容灾架构设计作为核心评估环节。"
     }
   ],
-  "summary": "设计与实现服务端业务、接口及数据处理，并关注系统可靠性和性能。",
+  "summary": "设计与实现服务端核心业务逻辑、接口契约、数据存储与高并发高可用分布式系统的工程岗位。",
+  "description": "## 职责与定位\n\n后端工程师（Backend Engineer，国内亦称服务端研发工程师）负责客户端与浏览器背后所有“不可见却决定系统可靠性与数据正确性”的核心软件层，包括业务领域建模、对外/内部接口设计、数据库读写与一致性保障、异步任务编排、权限安全控制以及高并发性能优化。\n\n典型职责包括：\n\n1. **接口与领域建模**：将业务规则抽象为清晰的 API 契约（REST/gRPC/GraphQL）与可演进的数据模型，兼顾向后兼容与幂等语义。\n2. **存储与并发治理**：合理选用关系型数据库、缓存、搜索引擎与消息队列，处理事务隔离、锁竞争、分库分表与热点流量冲击。\n3. **线上稳定性与可观测**：落实限流熔断、结构化日志、链路追踪、自动化测试与灰度发布，保障服务满足 SLO 目标。\n\n## 核心能力与协作边界\n\n后端技术栈常见语言包括 Go、Java、Python、C++、Rust、Node.js、C# 等，核心竞争力不在单一框架语法，而在计算机网络、操作系统并发、数据库内核原理与分布式取舍（一致性、延迟、吞吐、成本）。后端工程师与 **前端/移动端工程师**（对齐接口契约）、**DBA / SRE / 平台工程师**（基础设施与容量韧性）以及 **产品经理** 紧密合作。\n\n## 中美行业语境与常见误区\n\n中国互联网招聘普遍严格区分“前端 / 后端 / 客户端”；北美许多头部科技公司（如 Google、Meta）招聘入口则偏向泛化 **Software Engineer（SWE）**，入职或团队匹配后再聚焦后端服务或基础设施方向。常见误区是将后端开发窄化为“写 CRUD 增删改查接口”——在高流量、资金敏感或长周期演进的系统中，并发安全、数据一致性、边界容错与优雅演进才是真正的专业壁垒。\n\n## 参考\n\n- [MDN: Server-side Website Programming](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Introduction)\n- [Martin Kleppmann: Designing Data-Intensive Applications](https://dataintensive.net/)",
   "status": "active",
   "origin": "ai_draft",
-  "last_reviewed": "2026-09-20",
-  "importance": 3,
-  "description": "后端工程师承担服务端业务逻辑、接口与数据处理工作。在 Web 服务场景中，需要理解请求响应、数据读写与访问控制，并根据业务约束选择实现方式。\n\n岗位要求应结合具体职位描述阅读；以下技术关系描述常见工作场景，不表示每个后端岗位都使用同一套技术。\n\n参考：[MDN 服务端开发入门](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Introduction)。",
-  "abstraction_level": "theoretical"
+  "last_reviewed": "2026-12-13",
+  "importance": 4,
+  "popular": 84
 }

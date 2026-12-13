@@ -48,3 +48,4 @@
 | [0035](0035-foundational-ai-compliance-industry-expansion.md) | 计算机基础、AI垂直扩展、安全合规与关键工业领域补全 | 已接受 | 2026-11-08 |
 | [0036](0036-cs-algorithms-and-theory-expansion.md) | 计算机科学算法与理论知识版图扩展 | 已接受 | 2026-11-08 |
 | [0037](0037-global-topology-refactoring.md) | 全局拓扑重构：四维正交契约、关系收敛、多跳引擎与认知导航升级 | 已接受 | 2026-12-12 |
+| [0038](0038-career-recruitment-expansion.md) | 职业、招聘与工程组织知识体系扩充及契约升级 | 已接受 | 2026-12-13 |

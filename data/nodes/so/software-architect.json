@@ -4,12 +4,20 @@
   "display_primary": "软件架构师",
   "display_secondary": "Software Architect",
   "aliases": [
-    "软件架构师"
+    "软件架构师",
+    "系统架构师",
+    "企业架构师",
+    "首席架构师",
+    "System Architect",
+    "Application Architect"
   ],
   "type": "concept",
   "domains": [
-    "career-development"
+    "career-development",
+    "distributed-systems",
+    "engineering-management"
   ],
+  "abstraction_level": "theoretical",
   "relations": [
     {
       "relation_type": "is_instance_of",
@@ -18,25 +26,64 @@
     {
       "relation_type": "uses",
       "target_id": "trade-off",
-      "context": "评审架构方案时，对照约束比较可靠性、成本、复杂度及演进空间。"
+      "context": "软件架构的核心在于没有绝对最优解，需结合业务约束在一致性、可用性、延迟、成本与演进复杂度间做显式取舍。"
     },
     {
       "relation_type": "uses",
       "target_id": "availability",
-      "context": "对有连续服务要求的系统，用可用性目标评估容错与恢复设计。"
+      "context": "针对高连续性业务场景设计容错边界、降级开关、多活容灾与故障隔离机制。"
     },
     {
       "relation_type": "uses",
       "target_id": "latency",
-      "context": "对有响应时间要求的系统，用延迟指标评估调用路径及架构方案。"
+      "context": "剖析关键调用链路的尾延迟预算、序列化开销与跨区网络跳数，消除结构性性能瓶颈。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "microservices",
+      "context": "在组织规模和独立部署需求足以支撑分布式运维成本时，合理规划微服务领域边界与通信治理。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "event-driven-architecture",
+      "context": "在需要跨领域异步解耦与高吞吐扩展的场景下设计事件契约、幂等消费与最终一致性方案。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ddd",
+      "context": "运用领域驱动设计的限界上下文与通用语言对齐复杂业务模型与软件模块边界。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "clean-architecture",
+      "context": "通过依赖倒置隔离核心业务逻辑与易变外部框架/存储细节，延长核心系统寿命。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "architectural-decision-record",
+      "context": "将重大架构选型的背景约束、备选方案对比与后果沉淀为可追溯的架构决策记录。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "tech-spec",
+      "context": "编写与审阅关键系统的技术设计规格，确保非功能需求（安全、扩展性、可观测性）落到实处。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "rfc-process",
+      "context": "通过公开 RFC 征询多团队意见，让跨系统接口与演进方案在充分辩论后形成组织共识。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "conways-law",
+      "context": "在划分系统边界时充分审视研发团队组织结构与沟通成本，避免设计出与组织逆向冲突的架构。"
     }
   ],
-  "summary": "结合系统需求与约束设计软件结构，并评估关键技术取舍的岗位。",
+  "summary": "结合业务约束与非功能目标定义软件核心结构、模块边界与长期演进取舍的高阶技术岗位。",
+  "description": "## 职责与定位\n\n软件架构师（Software Architect）负责做出软件系统中**最难逆转、变更成本最高的关键结构决策**——包括系统分层与子系统边界划分、核心数据流与一致性模型、关键技术栈选型、可扩展性/高可用/安全性等非功能属性（Architecture Characteristics）保障，以及指导系统在数年的业务变化中平滑演进。\n\n典型职责涵盖：\n\n1. **架构设计与显式权衡**：将商业约束转化为清晰的系统蓝图，用 ADR 和 Tech Spec 说明“为什么选方案 A 而不选方案 B”以及接受了哪些代价。\n2. **跨团队技术对齐与治理**：制定接口契约、可观测与容错基线，建立演进式架构（Evolutionary Architecture）度量手段而非僵化教条。\n3. **一线验证与反馈闭环**：通过原型验证、代码审查与复盘线上故障确保架构意图真正落地，而非停留在设计图上。\n\n## 核心能力与协作边界\n\n软件架构师通常属于高阶技术专业序列，不必然承担行政人员管理职责。在大型企业、金融与传统软件公司中，Software Architect 往往是正式岗位头衔；而在 Google、Meta、Stripe 等现代硅谷科技公司中，架构师职责通常不设独立孤立部门，而是由深度参与一线编码与运行的 **Staff / Principal Engineer** 承担，以避免“象牙塔架构师”脱离代码现实。\n\n## 中美行业语境与常见误区\n\n国内中大型政企、金融科技及互联网业务中台常见“架构师 / 主任架构师”头衔；同时细分出更偏云基础设施的 **云架构师** 与更偏客户侧售前交付的 **解决方案架构师**。常见误区包括：① 脱离代码与线上监控的“PPT 架构师”，产出落地困难且无视运维成本的复杂蓝图；② 盲目追逐热门架构风潮（如在 5 人团队强上几十个微服务），违背“复杂度须由真实业务规模买单”的基本原则。\n\n## 参考\n\n- [Mark Richards & Neal Ford: Fundamentals of Software Architecture](https://fundamentalssoftwarearchitecture.com/)\n- [AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html)\n- [Gregor Hohpe: The Software Architect Elevator](https://architectelevator.com/)",
   "status": "active",
   "origin": "ai_draft",
-  "last_reviewed": "2026-09-20",
-  "importance": 3,
-  "description": "软件架构师围绕系统目标和约束设计主要组件、交互方式与演进方向，并说明关键决策的理由。工作涉及需求澄清、技术评估、设计评审和跨团队沟通，也需要关注方案在实现与运行中的反馈。\n\n架构师并不必然是人员管理岗位，架构工作也可以由多位工程师共同承担。可用性、延迟、安全、成本与可维护性之间常存在取舍。AWS Well-Architected 等评审框架提供检查系统设计的方法，具体架构仍须适配业务和运行环境。\n\n参考：[AWS：Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html)。",
-  "abstraction_level": "theoretical",
-  "popular": 46
+  "last_reviewed": "2026-12-13",
+  "importance": 4,
+  "popular": 78
 }

@@ -1,0 +1,47 @@
+{
+  "id": "time-to-fill",
+  "name": "Time to Fill",
+  "display_primary": "岗位填补周期",
+  "display_secondary": "Time to Fill",
+  "aliases": [
+    "岗位填补周期",
+    "到岗周期",
+    "空缺填补天数",
+    "招聘填补周期",
+    "TTF"
+  ],
+  "type": "metric",
+  "domains": [
+    "recruitment-and-hiring",
+    "engineering-management"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "hiring-and-org-metric"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "time-to-hire"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "headcount",
+      "context": "以获批岗位编制需求（Requisition / Headcount）正式开启招聘作为计日起点。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "job-offer",
+      "context": "通常以候选人接受录用通知（部分口径计至实际入职日）作为空缺填补终点。"
+    }
+  ],
+  "summary": "从岗位需求获批开放到候选人接受录用或入职所经历的总天数，反映人力供给响应能力。",
+  "description": "## 核心定义与机制\n\n岗位填补周期（Time to Fill，亦纳入 ISO 30414 人力资本报告标准框架）从组织业务规划视角度量一个岗位空缺持续的时间跨度，常见计算公式为：\n\n$$\\text{Time to Fill} = t_{\\text{Offer Accepted (or Start Date)}} - t_{\\text{Requisition Approved / Opened}}$$\n\n与以候选人视角出发的 Time to Hire 不同，Time to Fill 覆盖了职位描述定稿、渠道发布、市场寻源等待、多轮筛选、候选人拒绝 Offer 后重启寻访以及内部审批在内的全部空缺时间，直接关系到研发团队项目排期与人力预算规划。\n\n## 实施实践与中英文语境边界\n\n英文人力分析体系严格区分两种终点口径：**Time to Fill（签收 Offer 为止）** 与 **Time to Start / Time to Productivity（含通知期 Notice Period 与入职适应）**。在欧洲（如德国、英国资深岗常见 2–3 个月法定或合同离职通知期）与中国大陆（法定 30 日离职通知期）之间横向对比时，必须统一终点口径，否则会出现严重的跨地区失真。\n\n此外，长期常驻招聘（Evergreen Requisitions，如全年持续开放的通用软件工程师岗）若直接混入单坑位岗位计算平均 Time to Fill，会严重拉偏整体均值，实践中通常采用中位数与 P75 分位数并剔除常驻岗单独统计。\n\n## 参考\n\n- [ISO 30414 — Human Capital Reporting Guidelines](https://www.iso.org/standard/69338.html)\n- [SHRM — Time-to-Fill Calculation and Benchmarks](https://www.shrm.org/topics-tools/tools/how-to-guides)\n- [GitLab Handbook — Recruiting Metrics (Time to Offer Accept / Time to Fill)](https://handbook.gitlab.com/handbook/hiring/metrics/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-13",
+  "importance": 4,
+  "popular": 54,
+  "official_site": "https://handbook.gitlab.com/handbook/hiring/metrics/",
+  "abstraction_level": "theoretical"
+}

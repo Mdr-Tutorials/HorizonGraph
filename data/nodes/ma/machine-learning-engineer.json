@@ -6,43 +6,94 @@
   "abbreviation": "MLE",
   "aliases": [
     "机器学习工程师",
-    "ML Engineer",
     "机器学习工程岗",
+    "ML 工程师",
+    "ML Engineer",
     "MLE"
   ],
   "type": "concept",
   "domains": [
     "career-development",
-    "machine-learning"
+    "machine-learning",
+    "mlops"
   ],
+  "abstraction_level": "theoretical",
   "relations": [
     {
       "relation_type": "is_instance_of",
       "target_id": "career-role"
     },
     {
+      "relation_type": "specializes",
+      "target_id": "software-engineer"
+    },
+    {
       "relation_type": "uses",
       "target_id": "machine-learning",
-      "context": "构建预测或生成能力时使用机器学习模型及其训练、评估方法。"
+      "context": "围绕推荐、广告、风控、搜索或生成式任务设计、训练、调优与评估统计及深度学习模型。"
     },
     {
       "relation_type": "uses",
       "target_id": "out-of-sample-validation",
-      "context": "交付预测模型前，用保留数据评估泛化能力，避免只依据训练表现判断效果。"
+      "context": "上线前严格使用时间切分或保留验证集评估泛化表现，防止特征穿越与过拟合。"
     },
     {
       "relation_type": "uses",
       "target_id": "observability",
-      "context": "运营在线模型服务时观察服务状态及模型表现变化，辅助诊断与维护。"
+      "context": "持续观测在线模型服务的尾延迟、特征缺失率、分布漂移与业务转化反馈。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "pytorch",
+      "context": "在深度神经网络建模、微调、分布式训练与自定义算子导出中以 PyTorch 为核心框架。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "python",
+      "context": "用于数据特征探索、模型训练管线开发、离线评测与在线推理服务封装。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "scikit-learn",
+      "context": "在结构化数据基线模型、预处理流水线与传统特征工程验证中使用 scikit-learn。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "onnx",
+      "context": "将训练完成的模型导出为开放计算图格式，便于跨框架、端侧或高性能 C++ 引擎加速推理。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "vllm",
+      "context": "在生产环境部署大语言模型微调权重与高吞吐在线推理服务时采用 vLLM 等服务化引擎。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "mlflow",
+      "context": "管理实验超参、训练曲线、评估指标与模型制品版本以保障迭代可复现性。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "feature-store",
+      "context": "统一管理离线训练与在线实时推理特征定义，消除训练与服务特征偏差。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "fine-tuning",
+      "context": "在通用基础模型难以满足垂直领域精度或延迟预算时，执行有监督微调与对齐迭代。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ml-system-design-interview",
+      "context": "中高级 MLE 面试通常重点考察端到端模型架构、样本构造、冷启动、在线延迟预算与线上迭代闭环。"
     }
   ],
-  "summary": "构建、评估并部署机器学习系统，维护模型在生产环境中的表现。",
-  "description": "机器学习工程师（Machine Learning Engineer，MLE）把机器学习方法用于可运行的软件系统，工作可包括训练和评估模型、组织数据与训练管线、部署推理服务以及监控上线后的表现。模型精度、运行成本、延迟与可靠性需要结合使用场景考虑。\n\nMLE 与数据科学家、算法工程师和软件工程师存在职责交集。部分岗位偏模型开发，部分偏平台与部署，不能把 MLE 固定解释为只负责上线。Google Cloud 的职业能力说明将模型构建、评估、生产化及持续监控共同列入这一角色。\n\n参考：[Google Cloud：机器学习工程师职责](https://cloud.google.com/learn/certification/machine-learning-engineer)。",
+  "summary": "将机器学习与深度学习模型工程化落地，覆盖数据特征、训练微调、评测与高可靠在线服务的岗位。",
+  "description": "## 职责与定位\n\n机器学习工程师（Machine Learning Engineer，简称 MLE）横跨软件工程与机器学习研究，负责将统计学习、深度学习与大模型技术转化为在真实生产流量下稳定创造业务价值的软件系统。典型场景包括推荐系统、搜索排序、计算广告、反欺诈风控、语音视觉识别以及垂直领域大模型微调与部署。\n\n核心职责贯穿模型全链路：\n\n1. **数据与特征工程**：与数据团队协作定义训练标签、防止未来信息泄露、处理样本不平衡，并保证离线与在线特征一致性。\n2. **模型研发与评估**：根据延迟、算力与可解释性约束在树模型、神经网络或微调大模型间做务实选型，建立严格的离线评测与线上 A/B 实验闭环。\n3. **生产服务化与持续演进**：通过量化、蒸馏、批处理与缓存满足线上 SLA，并监控模型漂移与反馈回流。\n\n## 核心能力与协作边界\n\nMLE 强调“强工程底座 + 扎实 ML 建模能力”的复合结构：与 **研究科学家（Research Scientist）** 相比，MLE 更侧重可复现、低延迟、可维护的生产落地而非发表新算法论文；与 **数据科学家（DS）** 相比，MLE 更侧重在线系统工程与持续训练部署；与 **AI 工程师** 相比，MLE 通常更多参与模型权重训练、特征工程与传统/定制建模；与 **AI Infra / MLOps 工程师** 相比，MLE 聚焦特定业务模型效果本身而非底层万卡算子或通用公司级平台。\n\n## 中美行业语境与常见误区\n\n在北美（Meta、Google、LinkedIn、OpenAI、TikTok US 等），MLE 是最核心且薪酬极具竞争力的工程方向之一；在国内往往与“算法工程师”高度重合，但在强调工程落地能力的团队也越来越多采用 MLE 头衔。常见误区是把 MLE 简单拆成“只调参不写工程代码”或“只做上线不管模型效果”——真正高杠杆的 MLE 能够端到端诊断瓶颈究竟出在数据质量、目标函数还是线上系统架构。\n\n## 参考\n\n- [Google Cloud: Professional Machine Learning Engineer](https://cloud.google.com/learn/certification/machine-learning-engineer)\n- [Chip Huyen: Designing Machine Learning Systems](https://www.oreilly.com/library/view/designing-machine-learning/9781098107956/)",
   "status": "active",
   "origin": "ai_draft",
-  "last_reviewed": "2026-09-20",
-  "importance": 3,
-  "official_site": "https://cloud.google.com/learn/certification/machine-learning-engineer",
-  "abstraction_level": "theoretical",
-  "popular": 49
+  "last_reviewed": "2026-12-13",
+  "importance": 4,
+  "popular": 82,
+  "official_site": "https://cloud.google.com/learn/certification/machine-learning-engineer"
 }

@@ -1,0 +1,93 @@
+{
+  "id": "firmware-engineer",
+  "name": "Firmware Engineer",
+  "display_primary": "固件工程师",
+  "display_secondary": "Firmware Engineer",
+  "aliases": [
+    "固件工程师",
+    "底层固件工程师",
+    "BIOS/UEFI 工程师",
+    "单片机固件工程师",
+    "Embedded Firmware Engineer"
+  ],
+  "type": "concept",
+  "domains": [
+    "career-development",
+    "embedded-systems",
+    "systems-programming",
+    "computer-architecture"
+  ],
+  "abstraction_level": "theoretical",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "career-role"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "embedded-engineer"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "c",
+      "context": "在资源极度受限的微控制器、引导程序与硬件寄存器直接控制场景中，C 语言是最核心的实现语言。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "arm",
+      "context": "面向 ARM Cortex-M/R/A 系列处理器编写启动代码、异常向量表与外设驱动。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "risc-v",
+      "context": "在采用开放指令集架构的新型物联网芯片、存储主控与车载 MCU 上进行固件移植与优化。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "freertos",
+      "context": "在需要确定性任务调度与轻量级多任务协作的 MCU 固件中，集成并裁剪实时操作系统内核。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "uefi",
+      "context": "在服务器、PC 与高性能计算平台的系统固件研发中，遵循 UEFI 规范实现硬件初始化、安全启动与操作系统引导。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "spi",
+      "context": "通过 SPI 串行外设接口读写 Flash 存储器、高速传感器或射频模块。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "i2c",
+      "context": "使用 I2C 总线驱动电源管理芯片、温湿度传感器及板级外设控制。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "uart",
+      "context": "借助 UART 串口进行底层调试日志输出、Modem 通信及产线烧录测试。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "jtag",
+      "context": "在板级点亮（Bring-up）和硬件级单步调试阶段，使用 JTAG/SWD 接口连接调试探头定位底层异常。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "interrupt",
+      "context": "设计低延迟中断服务例程与优先级嵌套策略，保障外设事件响应不丢失。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dma",
+      "context": "配置直接内存访问通道完成外设与内存间的高速数据搬运，释放 CPU 周期并降低功耗。"
+    }
+  ],
+  "summary": "开发贴近硬件与芯片启动层的底层控制软件，负责板级点亮、驱动、实时调度及安全固件更新。",
+  "description": "## 职责与定位\n\n固件工程师（Firmware Engineer）是嵌入式工程领域中最贴近硅片与电路板的角色，负责编写直接烧录在非易失性存储器（Flash/ROM）中、控制硬件初始化与基础行为的底层软件。应用场景横跨物联网终端、消费电子、SSD 存储主控、网卡/BMC、服务器 BIOS/UEFI、汽车 ECU 以及芯片流片回片后的首次点亮（Silicon Bring-up）。\n\n典型职责包括：\n\n1. **启动链与板级点亮**：编写 Bootloader、时钟/电源/内存初始化代码及安全启动（Secure Boot）验签流程，配合硬件工程师完成首版 PCB 与芯片验证。\n2. **外设驱动与低功耗设计**：依据芯片数据手册（Datasheet）直接操作寄存器与总线（SPI/I2C/UART/PCIe/CAN），精细控制中断、DMA、看门狗和休眠功耗。\n3. **可靠升级与量产支持**：实现防变砖的 A/B 分区 OTA 固件升级、产线测试固件及长期现场稳定性维护。\n\n## 核心能力与协作边界\n\n固件工程师必须能读懂电路原理图与芯片手册，熟练使用示波器、逻辑分析仪与 JTAG 调试器联合排查软硬件边界问题。与广义 **嵌入式工程师**（可能涵盖嵌入式 Linux 应用层与 UI）相比，固件工程师更专注裸机、RTOS、Bootloader、UEFI/BMC 等紧贴硬件的底层层次；同时与芯片设计（IC Design）和硬件板级团队日常紧密协作。\n\n## 中美行业语境与常见误区\n\n半导体公司（NVIDIA、AMD、Qualcomm、Apple、华为海思）、存储与网络设备商及新能源车企对资深固件工程师需求稳定且生命周期长。常见误区是低估固件的安全性与可维护性——一旦设备规模出货，底层固件缺陷可能导致不可逆的“变砖”或大范围供应链安全漏洞，因而代码静态检查、内存安全（部分前沿场景引入 Rust）与完备的硬件在环测试（HIL）至关重要。\n\n## 参考\n\n- [UEFI Forum Specifications](https://uefi.org/specifications)\n- [Arm CMSIS Documentation](https://arm-software.github.io/CMSIS_6/latest/General/index.html)\n- [FreeRTOS Kernel Documentation](https://www.freertos.org/Documentation/00-Overview)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-13",
+  "importance": 3,
+  "popular": 54
+}

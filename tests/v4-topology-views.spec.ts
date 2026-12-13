@@ -42,3 +42,26 @@ test("home worldview SVG, macro domains, category aggregation, and term pathfind
   expect(errors).toEqual([]);
   await context.close();
 });
+
+test("ADR-0038 career/recruitment domains, HR Tech ecosystem, and role-to-tech views render cleanly", async ({ browser }) => {
+  const context = await browser.newContext({ serviceWorkers: "block" });
+  const page = await context.newPage();
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+
+  await page.goto(`${base}domain/recruitment-and-hiring`);
+  await expect(page.locator("main")).toContainText("招聘与人才选拔");
+
+  await page.goto(`${base}eco/hrtech-and-recruitment-ecosystem`);
+  await expect(page.locator("main")).toContainText("招聘与 HR Tech 生态");
+
+  await page.goto(`${base}cat/interview-and-assessment`);
+  await expect(page.locator("main")).toContainText("面试与评估方法");
+
+  await page.goto(`${base}term/ai-infra-engineer`);
+  await expect(page.locator("main")).toContainText("AI 基础设施工程师");
+  await expect(page.locator("main")).toContainText("使用");
+
+  expect(errors).toEqual([]);
+  await context.close();
+});

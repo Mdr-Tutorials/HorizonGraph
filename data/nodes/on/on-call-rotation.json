@@ -1,0 +1,62 @@
+{
+  "id": "on-call-rotation",
+  "name": "On-Call Rotation",
+  "display_primary": "值班轮转",
+  "display_secondary": "On-Call Rotation",
+  "aliases": [
+    "值班轮转",
+    "线上值班",
+    "On-Call 值班",
+    "7x24 轮值",
+    "Pager Rotation"
+  ],
+  "type": "concept",
+  "domains": [
+    "engineering-management",
+    "career-development",
+    "devops"
+  ],
+  "ecosystems": [
+    "devops_tooling"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "engineering-org-and-management"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "slo",
+      "context": "健康的值班告警规则以服务等级目标为触发边界，减少无意义的低信号吵醒。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "error-budget",
+      "context": "当值班期间事故持续消耗错误预算时，团队需将迭代资源转向稳定性治理。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "observability",
+      "context": "值班工程师依赖可观测性指标、日志与调用链快速定位线上异常根因。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "incident-management",
+      "context": "值班轮转是生产事故管理流程的一线响应入口，承担初诊、止血与升级调度职责。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "blameless-postmortem",
+      "context": "重大值班事故恢复后通过无指责复盘补齐自动化防护与应急手册，消除重复告警。"
+    }
+  ],
+  "summary": "团队成员按排班周期轮流承担生产告警响应、故障止血与系统兜底的机制。",
+  "description": "## 核心概念与实践机制\n\n值班轮转（On-Call Rotation）是现代互联网与云原生研发组织保障生产系统持续可用的核心运维制度：团队成员按约定周期（如每周或每两周，含主值班 Primary 与备援 Secondary）轮流响应线上紧急告警、执行应急止血、协调升级并在交接时同步遗留风险。\n\n在 Google SRE 与现代 DevOps 倡导的“谁开发谁运维（You build it, you run it）”模式下，让研发工程师参与值班的核心目的不仅是分摊运维人力，更在于建立直接的质量反馈闭环——承受脆弱代码带来的半夜告警，会强烈驱动团队消除噪声告警、补齐自动化回滚与完善 Runbook。健康的值班制度通常需要满足两项量化底线：单次值班不可操作告警趋近于零，且团队具备足够轮转人数（Google SRE 建议单轮值班池不少于 8 人或采用跨时区 Follow-the-Sun 接力）。\n\n## 中美工程组织语境与实践边界\n\nGoogle、Amazon、Stripe 等公司广泛推行研发自值班，并配套值班津贴、夜间响应补休与告警疲劳度审计（定期清理低信噪比告警）；跨国团队常借助欧美亚三地时区轮换避免深夜被叫醒。中国互联网大厂的核心交易、基础架构与云服务团队同样普遍实行周级 On-Call 轮值，但在部分高增长业务团队中，若缺乏告警治理预算、合理调休制度或清晰的故障定级标准，值班很容易演变为 7×24 隐性加班与严重职业倦怠源头。\n\n实践边界在于：值班并非人力肉盾替代架构高可用，若同一根因反复触发夜间告警而组织拒不投入工程治理，值班轮转就会丧失正向反馈意义。\n\n## 参考\n\n- [Google SRE Book：Being On-Call](https://sre.google/sre-book/being-on-call/)\n- [PagerDuty：Effective On-Call Rotation Best Practices](https://response.pagerduty.com/oncall/being_oncall/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-13",
+  "importance": 4,
+  "popular": 65,
+  "official_site": "https://sre.google/sre-book/being-on-call/",
+  "abstraction_level": "theoretical"
+}

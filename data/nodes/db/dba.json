@@ -2,15 +2,23 @@
   "id": "dba",
   "name": "DBA",
   "display_primary": "数据库管理员",
-  "display_secondary": "DBA",
+  "display_secondary": "Database Administrator · DBA",
+  "abbreviation": "DBA",
   "aliases": [
     "数据库管理员",
-    "Database Administrator"
+    "数据库运维工程师",
+    "数据库可靠性工程师",
+    "Database Administrator",
+    "Database Reliability Engineer",
+    "DBRE",
+    "DBA"
   ],
   "type": "concept",
   "domains": [
-    "career-development"
+    "career-development",
+    "databases"
   ],
+  "abstraction_level": "theoretical",
   "relations": [
     {
       "relation_type": "is_instance_of",
@@ -19,25 +27,65 @@
     {
       "relation_type": "uses",
       "target_id": "sql",
-      "context": "管理关系型数据库时，使用 SQL 查询、管理和诊断数据操作。"
+      "context": "管理关系型数据库时，使用 SQL 审核 DDL 变更、诊断锁等待与执行数据核对维护。"
     },
     {
       "relation_type": "uses",
       "target_id": "query-optimization",
-      "context": "处理慢查询与资源瓶颈时，分析执行计划并优化查询或索引。"
+      "context": "处理慢查询与资源瓶颈时，解读执行计划、改写低效查询并设计合理复合索引。"
     },
     {
       "relation_type": "uses",
       "target_id": "replication",
-      "context": "数据库采用复制架构时，维护副本状态并处理复制相关的可用性问题。"
+      "context": "在主从或分布式多副本架构中监控复制延迟、演练高可用切换并处理脑裂与数据一致性风险。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "postgresql",
+      "context": "在采用 PostgreSQL 的业务环境中治理 VACUUM 膨胀、连接池、流复制及版本大升级。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "mysql",
+      "context": "在广泛使用 MySQL/InnoDB 的互联网业务中调优缓冲池、Binlog 复制、主从高可用与在线改表。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "oracle-database",
+      "context": "在金融、电信与大型政企核心交易系统中维护 Oracle RAC、表空间、AWR 性能诊断与容灾体系。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "database-indexes",
+      "context": "结合读写比例与数据基数评估索引开销，治理冗余索引及缺失索引引发的全表扫描。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "mvcc",
+      "context": "理解多版本并发控制机制，排查长事务导致的版本链膨胀、锁冲突与读写阻塞。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "wal",
+      "context": "依托预写日志机制配置崩溃恢复、归档保留策略与任意时间点恢复（PITR）演练。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "pgbackrest",
+      "context": "在 PostgreSQL 生产运维中借助专业备份工具实施增量备份、校验与跨区灾备恢复。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "on-call-rotation",
+      "context": "参与核心存储层告警值班，在主库宕机、磁盘打满或异常流量冲击时执行紧急止损与切换。"
     }
   ],
-  "summary": "管理数据库的可用性、访问、安全、备份恢复及运行性能的岗位。",
+  "summary": "保障企业生产数据库的高可用、备份恢复、安全合规、容量规划与极端性能调优的专业岗位。",
+  "description": "## 职责与定位\n\n数据库管理员（Database Administrator，简称 DBA）负责生产数据库全生命周期的稳定运行与数据资产安全。工作核心涵盖容量规划、架构高可用与容灾（主从切换、两地三中心）、周期性备份与真实恢复演练、权限隔离与敏感数据审计、SQL/Schema 变更评审以及高负载性能故障排障。\n\n随着托管云数据库（RDS、Aurora、Cloud Spanner 等）与容器化数据库普及，传统手工装机备份的初级运维工作被大幅自动化，现代 DBA 正向 **数据库可靠性工程师（DBRE）** 与 **数据库平台工程师** 演进：以代码自动化管理成百上千套集群，并深入参与业务前期数据建模与分库分表/分布式数据库演进。\n\n## 核心能力与协作边界\n\n资深 DBA 需要透彻理解至少一至两种主流数据库引擎（如 PostgreSQL、MySQL、Oracle、OceanBase、MongoDB、Redis 等）的存储引擎结构（B+Tree/LSM）、事务与锁机制、日志复制和底层 OS/I/O 特性。与 **后端工程师** 相比，DBA 聚焦全公司存储底座的极端边界与灾备底线；与 **数据工程师（DE）** 相比，DBA 守卫在线事务与数据库运行稳态，DE 关注分析型数据管线与数仓资产交付。\n\n## 中美行业语境与常见误区\n\n在金融、电商、政企与高并发互联网公司，资深 DBA 依然是保障数据不丢不错的关键防线；初创团队则常由后端或 SRE 搭配云托管数据库兼任基础职责。常见误区是认为“上了云数据库就不再需要 DBA”——托管服务减轻了硬件更换和基础打补丁负担，但糟糕的索引设计、失控的长事务、锁死雪崩、跨区切换演练和成本失控依然高度依赖专业数据库工程判断。\n\n## 参考\n\n- [美国劳工统计局：Database Administrators and Architects](https://www.bls.gov/ooh/computer-and-information-technology/database-administrators.htm)\n- [Laine Campbell & Charity Majors: Database Reliability Engineering](https://www.oreilly.com/library/view/database-reliability-engineering/9781491925935/)",
   "status": "active",
   "origin": "ai_draft",
-  "last_reviewed": "2026-09-20",
+  "last_reviewed": "2026-12-13",
   "importance": 3,
-  "description": "数据库管理员（Database Administrator，DBA）负责数据库的日常运行与维护，工作通常涉及账号和权限、备份恢复、可用性、容量以及性能问题处理。职责会随数据库产品、托管方式和团队分工变化。\n\nDBA 与数据库架构师、数据工程师会协作，但三者侧重点不同：DBA 关注数据库运行，架构工作关注结构与设计，数据工程关注数据管线和交付。关系型数据库场景可使用 SQL 与查询优化；采用复制方案时还要理解复制延迟和故障处理。\n\n参考：[美国劳工统计局：数据库管理员与架构师](https://www.bls.gov/ooh/computer-and-information-technology/database-administrators.htm)。",
-  "abstraction_level": "theoretical",
-  "popular": 46
+  "popular": 62,
+  "official_site": "https://www.bls.gov/ooh/computer-and-information-technology/database-administrators.htm"
 }
