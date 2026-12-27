@@ -1,0 +1,36 @@
+{
+  "id": "dependency-lockfile",
+  "name": "Lockfile",
+  "aliases": [
+    "依赖锁文件",
+    "锁定文件",
+    "依赖锁定文件",
+    "Dependency Lockfile"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "devops_tooling"
+  ],
+  "domains": [
+    "software-supply-chain"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "software-supply-chain-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cryptographic-hash-function",
+      "context": "许多锁文件为每个包记录内容摘要，安装时据此核对下载到的制品是否一致。"
+    }
+  ],
+  "summary": "包管理器记录依赖解析结果、使后续安装得到相同版本的文件。",
+  "description": "项目清单里写的往往是版本范围，例如“兼容 1.2 的任意版本”。同一份清单今天和下个月安装，可能解析出不同的包，间接依赖更是如此。锁文件把某次解析得到的完整依赖树写下来，包括每个直接与间接依赖的确切版本和来源，让同事、持续集成和部署环境装出同样的结果。\n\n## 工作方式\n\n包管理器在首次解析或主动更新时生成锁文件，之后优先按它安装，而不是重新求解。npm 的 `package-lock.json` 还为每个包保存下载地址和完整性摘要；`npm ci` 会在锁文件与 `package.json` 不一致时直接报错，且不改写锁文件，适合自动化环境。Cargo 的 `Cargo.lock` 通过 `cargo update` 刷新。Python 长期由各工具自定格式，PEP 751 为此定义了统一的 `pylock.toml`。\n\n这类文件应当由工具维护并提交到版本库，合并冲突时重新生成通常比手工拼接可靠。\n\n## 边界\n\n锁文件固定的是依赖，不包括编译器、操作系统和环境变量，所以只是可复现构建的一部分。它通常只对当前项目生效：发布成库之后，下游按清单里的范围重新解析，不会读取上游的锁文件。锁定还意味着不会自动得到安全修复，需要有计划地更新。它与用来防止两个进程同时操作的进程锁文件是两回事。\n\n## 参考\n\n- [npm 文档：package-lock.json](https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json)\n- [The Cargo Book：Cargo.toml 与 Cargo.lock](https://doc.rust-lang.org/cargo/guide/cargo-toml-vs-cargo-lock.html)\n- [PEP 751：记录 Python 依赖的文件格式](https://peps.python.org/pep-0751/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "application_tool",
+  "popular": 42
+}

@@ -1,0 +1,43 @@
+{
+  "id": "ambient-occlusion",
+  "name": "Ambient Occlusion",
+  "aliases": [
+    "环境光遮蔽",
+    "环境光遮挡",
+    "AO"
+  ],
+  "type": "concept",
+  "abbreviation": "AO",
+  "ecosystems": [
+    "graphics_gaming",
+    "graphics-api-ecosystem"
+  ],
+  "domains": [
+    "graphics",
+    "real-time-rendering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "real-time-rendering-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ray-tracing",
+      "context": "离线计算时向表面上方半球投射射线，以未命中几何的射线比例作为可见度。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "texture-baking",
+      "context": "静态模型的遮蔽值与光源无关，可预先烘焙成贴图供运行时读取。"
+    }
+  ],
+  "summary": "估计表面各点被周围几何遮挡的程度，据此压暗环境光的着色方法。",
+  "description": "把一只杯子放在阴天的桌上，没有清晰的影子，杯底与桌面接触的地方却明显更暗，因为那里能“看见”的天空更少。传统光照模型给环境光设一个固定值，画不出这种差别，物体像是浮在空中。环境光遮蔽（AO）为每个点估计上方半球中未被遮挡的比例，再用它缩放环境光。\n\n## 离线与实时\n\n离线做法从表面点向半球发射许多射线，统计有多少没有碰到物体。结果只取决于模型形状，与光源无关，可以提前算好存入贴图，缺点是难以应对相互移动的物体。\n\n实时做法多在屏幕空间进行。SSAO 把深度缓冲当作粗略的几何，在每个像素附近取样判断遮挡；GTAO 改为沿若干方向寻找地平线角，并采用辐射度学上正确的遮蔽积分，使结果更接近光线追踪的参考值。取样少会产生噪点，因此后面通常接一遍去噪。\n\n## 能力边界\n\nAO 只是对间接光的近似，它不知道光从哪里来，也不会把红墙的颜色染到地面，后者需要全局光照。它应当作用于环境光，若连直射光一并压暗，角落会出现不该有的脏黑色。屏幕空间版本看不到画面外和被挡住的物体，镜头移动时，屏幕边缘的遮蔽可能忽然出现或消失。\n\n## 参考\n\n- [GPU Gems 第 17 章：Ambient Occlusion](https://developer.nvidia.com/gpugems/gpugems/part-iii-materials/chapter-17-ambient-occlusion)\n- [Activision：Practical Realtime Strategies for Accurate Indirect Occlusion（GTAO）](https://research.activision.com/publications/archives/atvi-tr-16-01practical-realtime-strategies-for-accurate-indirect-occlusion)\n- [Intel XeGTAO 实现说明](https://github.com/GameTechDev/XeGTAO)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 45
+}

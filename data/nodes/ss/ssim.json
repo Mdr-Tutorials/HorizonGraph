@@ -1,0 +1,45 @@
+{
+  "id": "ssim",
+  "name": "Structural Similarity Index Measure",
+  "abbreviation": "SSIM",
+  "aliases": [
+    "结构相似性指数",
+    "结构相似性",
+    "结构相似度",
+    "SSIM",
+    "Structural Similarity Index"
+  ],
+  "type": "metric",
+  "ecosystems": [
+    "graphics_gaming"
+  ],
+  "domains": [
+    "multimedia-codecs",
+    "signal-processing",
+    "computer-vision"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "engineering-physical-metric"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "covariance",
+      "context": "结构项由两个局部窗口的协方差除以各自标准差得到，反映明暗变化是否同步。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "vmaf",
+      "context": "评估编码画质时常被拿来比较；VMAF 用主观实验数据训练融合模型，SSIM 则按固定公式比较局部结构。"
+    }
+  ],
+  "summary": "从亮度、对比度和结构三方面比较两幅图像相似程度的质量指标。",
+  "description": "均方误差相同的几张图，观感可以相差很远：整体稍微调亮几乎看不出问题，模糊或满是方块则一眼可见。SSIM 正是针对这一点提出的。Zhou Wang、Alan Bovik、Hamid Sheikh 与 Eero Simoncelli 在 2004 年的论文中认为，人眼擅长提取画面结构，质量评价应比较结构，而不是逐点累加误差。\n\n## 怎样计算\n\n用一个小窗口在两幅图上同步滑动，在每个位置比较三项：\n\n- 亮度：窗口内的均值是否接近；\n- 对比度：标准差是否接近；\n- 结构：去除亮度和对比度影响后，像素的起伏是否一致，由协方差得出。\n\n三项相乘得到该位置的分数，再对全图取平均。公式中另有几个小常数，防止分母接近零时结果不稳定。完全相同的图像得分为 1，分数越低，差别越大。中间过程还能输出一张“质量图”，指出失真集中在哪里。\n\n作者主页有一组直观的例子：几张失真图的 MSE 都约为 144，SSIM 却从 0.988 一直降到 0.662。\n\n## 局限\n\n- 它仍需要原图，也要求两图对齐，对轻微平移和旋转较敏感。\n- 结果与图像分辨率、观看距离有关，作者建议先按尺寸适当缩小再计算。多尺度版本 MS-SSIM 在几个分辨率上综合计算，就是为了缓解这个问题。\n- 窗口大小、是否转为灰度会改变数值，不同软件给出的分数不宜直接比较。\n- 它是对人眼感受的近似，不是主观评分本身。\n\n## 参考\n\n- [Zhou Wang：The SSIM Index for Image Quality Assessment](https://www.cns.nyu.edu/~lcv/ssim/)\n- [MathWorks：ssim](https://www.mathworks.com/help/images/ref/ssim.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 20
+}

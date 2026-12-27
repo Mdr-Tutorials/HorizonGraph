@@ -1,0 +1,45 @@
+{
+  "id": "java-virtual-threads",
+  "name": "Virtual Threads",
+  "aliases": [
+    "Java 虚拟线程",
+    "虚拟线程",
+    "Project Loom",
+    "JEP 444"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "jvm-ecosystem"
+  ],
+  "domains": [
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "concurrency-theory"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "java"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "thread",
+      "context": "运行时挂载到平台线程上执行，平台线程再由操作系统调度。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "threadpool",
+      "context": "JDK 用一个工作窃取的 ForkJoinPool 充当虚拟线程的调度器。"
+    }
+  ],
+  "summary": "由 JDK 调度、不独占操作系统线程的轻量 Java 线程，JDK 21 起正式可用。",
+  "description": "传统 Java 线程与操作系统线程一一对应，数量有限。服务端若为每个请求分配一个线程，大量线程会耗在等待网络和数据库上，处理器还没用满，线程先不够了；改用异步回调能省线程，却让代码、堆栈和调试都变得零碎。虚拟线程的目标是保留“一个请求一个线程”的直白写法，同时支撑大量并发。\n\n## 挂载与卸载\n\n虚拟线程同样是 java.lang.Thread 的实例，但只在执行计算时才挂载到某个平台线程上，后者称为载体线程。遇到 JDK 中大多数阻塞操作时，它会卸下来，让载体去运行别的虚拟线程，等待结束后再重新调度。因此少量系统线程就能承载数量大得多的虚拟线程。它经 JDK 19、20 两次预览，由 JEP 444 在 JDK 21 中定稿。\n\n## 使用要点\n\n虚拟线程创建成本低，不应放进线程池复用，每个任务新建一个即可；如果要限制对下游的并发，应使用信号量等专门手段。它提高的是吞吐规模，不会让单个任务算得更快，计算密集型工作不会因此受益。JDK 21 中，在 synchronized 内阻塞会把虚拟线程“钉”在载体上，JDK 24 的 JEP 491 消除了其中绝大多数情况，但执行本地方法时仍可能被钉住。\n\n## 参考\n\n- [JEP 444：Virtual Threads](https://openjdk.org/jeps/444)\n- [JEP 491：Synchronize Virtual Threads without Pinning](https://openjdk.org/jeps/491)\n- [Oracle JDK 25 文档：Virtual Threads](https://docs.oracle.com/en/java/javase/25/core/virtual-threads.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "runtime_vm",
+  "popular": 45
+}

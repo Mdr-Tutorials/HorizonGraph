@@ -1,0 +1,46 @@
+{
+  "id": "splunk-platform",
+  "name": "Splunk",
+  "display_primary": "Splunk",
+  "display_secondary": "机器数据检索与分析平台",
+  "aliases": [
+    "Splunk 数据分析平台",
+    "Splunk Enterprise",
+    "Splunk Cloud Platform",
+    "Splunk 日志平台"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "cybersecurity-ecosystem",
+    "devops_tooling"
+  ],
+  "domains": [
+    "security",
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cloud-and-infra-service"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "cisco",
+      "context": "产品由 Splunk 公司开发，该公司在 2024 年 3 月被 Cisco 收购后归入其旗下。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "siem",
+      "context": "平台加上 Enterprise Security 应用后，可汇聚并关联安全事件，充当 SIEM 使用。"
+    }
+  ],
+  "summary": "采集、索引并检索机器数据的商业平台，常用于日志分析与安全监控。",
+  "description": "Splunk 是一套处理机器数据的商业软件。服务器日志、网络设备记录、应用事件这类数据量大、格式杂，出了问题往往要登录多台机器逐个翻找；Splunk 把它们集中收进索引，再提供统一的搜索、告警和仪表盘。自行部署的版本叫 Splunk Enterprise，托管版本叫 Splunk Cloud Platform。\n\n## 数据经过哪些环节\n\n转发器装在数据源一侧，负责收集并送出数据。通用转发器几乎不做加工，重型转发器则可以先行解析。索引器把数据流切成一条条带时间戳的事件，提取主机、来源、来源类型等默认字段，再写入原始数据和索引文件。搜索头接收用户请求，把搜索分发给多台索引器后合并结果。部署规模较小时，这些角色可以由同一个实例承担。\n\n查询使用专门的搜索处理语言 SPL：先筛选事件，再用管道把结果交给统计、变换或绘图命令。许多字段可以留到搜索时才提取，所以不必在写入前为每种日志设计完整的表结构。\n\n## 边界\n\n平台本身是通用的数据检索引擎，并不等于 SIEM；安全运营所需的关联规则与事件处置，主要由 Enterprise Security 等上层产品提供。另外要区分产品与公司：Splunk 公司于 2024 年 3 月 18 日被 Cisco 完成收购，产品沿用原名。\n\n## 参考\n\n- [Splunk 文档：组件与数据管道](https://help.splunk.com/en/splunk-enterprise/administer/distributed-deployment-manual/10.6/overview-of-splunk-enterprise-distributed-deployments/components-and-the-data-pipeline)\n- [Splunk 文档：索引的工作方式](https://help.splunk.com/en/data-management/manage-splunk-enterprise-indexers/10.9/indexing-overview/how-indexing-works)\n- [Cisco 新闻稿：完成收购 Splunk](https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2024/m03/cisco-completes-acquisition-of-splunk.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.splunk.com/",
+  "abstraction_level": "application_tool",
+  "popular": 45
+}

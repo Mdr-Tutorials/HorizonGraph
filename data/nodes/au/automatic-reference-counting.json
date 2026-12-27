@@ -1,0 +1,44 @@
+{
+  "id": "automatic-reference-counting",
+  "name": "Automatic Reference Counting",
+  "abbreviation": "ARC",
+  "aliases": [
+    "自动引用计数",
+    "ARC 内存管理",
+    "Swift ARC",
+    "Objective-C ARC"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ios-ecosystem",
+    "macos-darwin-ecosystem",
+    "llvm-ecosystem"
+  ],
+  "domains": [
+    "programming-languages",
+    "mobile-app-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-mechanism"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "reference-counting"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "garbage-collection",
+      "context": "两者都免去手工释放；ARC 由编译器插入计数操作，且不提供循环引用回收。"
+    }
+  ],
+  "summary": "由编译器自动插入保留与释放操作，管理 Swift 和 Objective-C 对象寿命。",
+  "description": "Objective-C 早期要求程序员手写 retain 和 release：少写一次释放会泄漏，多写一次会访问已销毁的对象。自动引用计数把这项工作交给编译器，它按照所有权规则在合适的位置插入保留和释放，并去掉可以证明多余的操作。Swift 从语言层面采用同样的模型管理类实例。\n\n## 对象何时消失\n\n把实例赋给变量、常量或属性，默认会建立一个强引用。只要还有强引用，实例就不会被释放；最后一个强引用消失后，内存随之回收，Swift 还会先执行 deinit。结构体和枚举是值类型，本身不参与引用计数。\n\n## 循环引用\n\n两个对象互相强引用时，计数永远不会归零。ARC 不带循环回收器，需要开发者自己打破环：对方可能先消失时用 weak，对方寿命不短于自己时用 unowned。闭包捕获 self 是最常见的成环方式，可以用捕获列表处理。\n\n## 容易混淆的地方\n\nARC 不是追踪式垃圾回收，没有定期扫描堆的过程；但计数的增减发生在运行期，仍有开销。编译器可以在对象最后一次使用后提前释放它，所以不应假设局部变量一定活到作用域末尾。Rust 标准库的 Arc 是“原子引用计数”智能指针，由程序员显式选用，与这里的编译器机制只是缩写相同。\n\n## 参考\n\n- [The Swift Programming Language：Automatic Reference Counting](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/automaticreferencecounting/)\n- [Clang 文档：Objective-C Automatic Reference Counting](https://releases.llvm.org/18.1.8/tools/clang/docs/AutomaticReferenceCounting.html)\n- [Rust 标准库：std::sync::Arc](https://doc.rust-lang.org/std/sync/struct.Arc.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "runtime_vm",
+  "popular": 45
+}

@@ -1,0 +1,54 @@
+{
+  "id": "googletest",
+  "name": "GoogleTest",
+  "aliases": [
+    "GoogleTest C++ 测试框架",
+    "gtest",
+    "Google Test",
+    "GoogleMock",
+    "gMock"
+  ],
+  "type": "framework",
+  "ecosystems": [
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "software-testing",
+    "language-tooling"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "client-and-game-framework"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "google",
+      "context": "由 Google 的测试技术团队按公司内部的需求与约束开发。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "unit-testing",
+      "context": "以测试宏、断言和测试套件组织单元测试，也支持其他种类的测试。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "cpp",
+      "context": "框架以 C++ 编写，当前主线要求至少 C++17。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "mocking",
+      "context": "随附的 gMock 用于声明模拟类，并对调用次数、参数和返回行为设定期望。"
+    }
+  ],
+  "summary": "Google 开发的 C++ 测试框架，内含模拟对象库 gMock。",
+  "description": "GoogleTest 是写 C++ 测试用的框架。手工列出并登记每个测试函数既繁琐又容易遗漏；GoogleTest 用宏定义测试并自动登记，运行时无需再列清单。它沿用 xUnit 架构，用过 JUnit 的人会觉得结构很熟悉。\n\n一条 `TEST()` 对应一个具体测试，若干相关测试归入一个测试套件；需要共享准备与清理代码时使用测试夹具。每个测试在不同的对象上运行，以减少相互影响。断言分两类：致命断言失败会结束当前函数，非致命断言失败后继续执行，因此一次运行可以暴露多处问题。框架还支持参数化测试，以及检查程序是否按预期终止的“死亡测试”。\n\n## gMock 的角色\n\ngMock（GoogleMock）如今与 GoogleTest 同仓维护，用来生成模拟对象。它的设计受到 jMock 与 EasyMock 的启发。模拟对象事先设定“应当被怎样调用”，违背期望即报错；假对象（fake）则是能够工作的简化实现，两者不要混用。\n\n术语上还有一处历史包袱：早期 GoogleTest 把一组测试称为 Test Case，与 ISTQB 等通行定义不一致，现在推荐使用 Test Suite。\n\n## 参考\n\n- [GoogleTest Primer](https://google.github.io/googletest/primer.html)\n- [gMock for Dummies](https://google.github.io/googletest/gmock_for_dummies.html)\n- [google/googletest 仓库](https://github.com/google/googletest)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://google.github.io/googletest/",
+  "abstraction_level": "framework_library",
+  "popular": 46
+}

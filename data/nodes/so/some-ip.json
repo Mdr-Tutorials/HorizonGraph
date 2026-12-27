@@ -1,0 +1,53 @@
+{
+  "id": "some-ip",
+  "name": "SOME/IP",
+  "aliases": [
+    "SOME/IP 车载服务通信协议",
+    "基于 IP 的可扩展面向服务中间件",
+    "Scalable service-Oriented MiddlewarE over IP"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "hardware_iot",
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "embedded-systems",
+    "autonomous-driving",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "automotive-specification"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "remote-procedure-call",
+      "context": "“方法”允许客户端调用另一个控制器上的操作并取回结果。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "publish-subscribe-pattern",
+      "context": "客户端订阅事件组之后，服务端在数据变化或周期到达时主动推送。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "udp",
+      "context": "常规消息可直接装入 UDP 报文，服务发现部分则只使用 UDP。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "tcp",
+      "context": "单条消息超过约 1400 字节、需要可靠传输大块数据时改用 TCP 连接。"
+    }
+  ],
+  "summary": "在车载以太网上提供远程调用与事件订阅的通信协议。",
+  "description": "在传统 CAN 网络里，控制器把信号不断广播到总线上，谁需要谁就收。车载以太网带宽更大、节点更多，再把所有数据发给所有人就很浪费。SOME/IP 改用服务的思路：一个控制器声明自己提供什么，其他控制器按需调用或订阅。它的规范由 AUTOSAR 发布。\n\n## 三种交互\n\n- 方法：客户端发起一次远程过程调用，可以要求返回，也可以发出后不等结果。\n- 事件：提供方在数据变化时或按周期通知订阅者。\n- 字段：表示一个状态值，可以读取、设置，也能在变化时通知；与事件不同，订阅成功后会立刻先收到当前值。\n\n## 报文与发现\n\n每条消息的头部带有服务与方法编号、长度、请求编号、版本、消息类型和返回码，一律采用大端序，后面是序列化的参数。较小的消息走 UDP，超过约 1400 字节时可以改走 TCP 或分段发送。配套的 SOME/IP-SD 负责宣告服务是否可用、处理订阅。\n\n## 边界\n\nSOME/IP 只规定怎样通信，不规定服务的内容，双方仍需共享接口定义。基础协议本身也不提供加密和身份认证，要靠 TLS、IPsec 或网络隔离等其他手段补足。\n\n## 参考\n\n- [AUTOSAR：SOME/IP Protocol Specification R24-11](https://www.autosar.org/fileadmin/standards/R24-11/FO/AUTOSAR_FO_PRS_SOMEIPProtocol.pdf)\n- [GitHub：COVESA/vsomeip](https://github.com/COVESA/vsomeip)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "runtime_vm",
+  "popular": 24
+}

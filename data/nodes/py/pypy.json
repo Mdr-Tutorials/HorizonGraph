@@ -1,0 +1,46 @@
+{
+  "id": "pypy",
+  "name": "PyPy",
+  "aliases": [
+    "PyPy 解释器",
+    "PyPy 虚拟机"
+  ],
+  "type": "architecture",
+  "ecosystems": [
+    "python-ecosystem"
+  ],
+  "domains": [
+    "programming-languages",
+    "compilers"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "virtual-machine"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "python",
+      "context": "支持 Python 2.7 与部分 3.x 版本的全部核心语言特性。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "tracing-jit",
+      "context": "对用 RPython 编写的解释器做追踪，再把记录的操作编译成机器码。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "global-interpreter-lock",
+      "context": "官方文档说明它同样带有全局解释器锁。"
+    }
+  ],
+  "summary": "带即时编译器的 Python 实现，可加速长时间运行的纯 Python 代码。",
+  "description": "PyPy 是 Python 语言的另一种实现，目标是在不改代码的情况下跑得比官方的 CPython 快。名称与包索引 PyPI 只差一个字母：PyPI 是下载第三方库的地方，PyPy 是执行 Python 程序的软件。\n\n它自身用 RPython 编写，这是 Python 的一个受限子集，可以翻译成原生可执行文件。即时编译器也由这套工具链生成，做法比较特别：它追踪的不是用户程序，而是“正在解释用户程序的解释器”。当某个循环执行次数够多，就把实际操作记录下来，优化后编译成机器码，并设置检查点，条件变化时退回解释执行。\n\n适合它的是长时间运行、主要时间花在 Python 代码上的程序。只跑几秒的脚本来不及预热；大部分时间花在 C 库里的程序，也得不到多少好处。它支持许多 C 扩展，但经由兼容层调用，速度偏慢。\n\n有一处行为差异容易踩坑：PyPy 不使用引用计数，对象失去引用后不会立刻释放。依赖 CPython“用完自动关闭文件”的代码，在这里可能长时间占用资源，应当用 `with` 语句显式关闭。它与 CPython 支持的语言版本也不完全同步，使用前要核对官网。\n\n## 参考\n\n- [PyPy 官网：特性](https://pypy.org/features.html)\n- [RPython 文档：即时编译器设计](https://rpython.readthedocs.io/en/latest/jit/pyjitpl5.html)\n- [PyPy 文档：与 CPython 的差异](https://doc.pypy.org/cpython_differences.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://pypy.org/",
+  "abstraction_level": "runtime_vm",
+  "popular": 36
+}

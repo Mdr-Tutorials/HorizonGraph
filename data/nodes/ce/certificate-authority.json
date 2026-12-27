@@ -1,0 +1,57 @@
+{
+  "id": "certificate-authority",
+  "name": "Certificate Authority",
+  "aliases": [
+    "证书颁发机构",
+    "证书授权中心",
+    "证书认证机构",
+    "Certification Authority"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cryptography-pki-ecosystem"
+  ],
+  "domains": [
+    "cryptography",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "pki",
+      "context": "公钥基础设施中负责签发和吊销证书的角色，脱离这套信任体系就没有意义。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "digital-signature",
+      "context": "用自己的私钥对证书内容签名，依赖方再用其公钥核对证书是否被改动。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "x509",
+      "context": "签发的公钥证书采用 X.509 结构，写明主体、公钥、有效期和签发者。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ocsp",
+      "context": "可以通过在线证书状态协议对外答复某张证书是否已被吊销。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "certificate-revocation-list",
+      "context": "颁发机构通过定期签发吊销列表，公布自己已作废的证书。"
+    }
+  ],
+  "summary": "公钥基础设施中受信任的一方，核验申请者后签发证书，并负责吊销。",
+  "description": "证书颁发机构（业内常简称 CA）解决的是“这把公钥到底属于谁”。任何人都能生成密钥对并自称是某个网站，浏览器无从分辨。于是双方都信任的第三方先核验申请者，再用自己的私钥签一份声明，把名称与公钥绑在一起，这份声明就是证书。\n\n## 签发过程\n\n以网站证书为例，申请者在本地生成密钥对，把公钥和域名写进证书签名请求；机构确认对方确实控制该域名后签发证书。申请者的私钥不需要交给机构。实际部署中，根证书通常离线保管，日常由中间机构签发，浏览器沿证书链一直验证到本机预置的根。\n\n## 责任与风险\n\n私钥泄露或信息有误时，机构要吊销证书并公布状态。由于原则上任何一家受信任的机构都能为任意域名签名，某一家失守会影响整个体系，因此行业要求在不断收紧。CA/浏览器论坛规定，公开信任的 TLS 证书自 2026 年 3 月 15 日起最长 200 天，2027 年起进一步缩短，2029 年 3 月 15 日起为 47 天。\n\n## 常见误解\n\n证书说明的是域名（或机构名称）与公钥的对应关系，并不保证网站内容可信，钓鱼网站同样可以持有有效证书。企业也可以自建机构，其证书只在安装了相应根证书的设备上被信任。\n\n## 参考\n\n- [NIST 术语表：certification authority](https://csrc.nist.gov/glossary/term/certification_authority)\n- [CA/浏览器论坛：TLS 证书基线要求](https://cabforum.org/working-groups/server/baseline-requirements/requirements/)\n- [Let’s Encrypt：How It Works](https://letsencrypt.org/how-it-works/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 52
+}

@@ -1,0 +1,43 @@
+{
+  "id": "automated-market-maker",
+  "name": "Automated Market Maker",
+  "abbreviation": "AMM",
+  "aliases": [
+    "自动做市商",
+    "AMM",
+    "自动化做市商"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "web3-blockchain-ecosystem",
+    "fintech-ecosystem"
+  ],
+  "domains": [
+    "blockchain-and-web3",
+    "market-microstructure"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "blockchain-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "smart-contract",
+      "context": "资金池的储备、定价公式和手续费分配都写在合约中，由合约执行兑换。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "limit-order-book",
+      "context": "不撮合买卖挂单，而让交易者按公式与资金池成交，两者是组织市场的不同方式。"
+    }
+  ],
+  "summary": "用资金池储备和公式给代币报价的链上交易机制。",
+  "description": "自动做市商让交易者直接与一个资金池兑换代币，价格由公式算出，不需要对手方恰好挂出相反的订单。区块链上每次改单、撤单都要付费并等待出块，照搬高频更新的订单簿很昂贵；AMM 把报价规则固定在智能合约里，绕开了这个困难。\n\n## 以恒定乘积为例\n\nUniswap v2 一类的池子存有两种代币，储备量分别记为 x 和 y，要求每次兑换后 x × y 不下降。假设池中有 100 份甲和 100 份乙，乘积为 10000。不计手续费，有人放入 10 份甲，乙的储备就要降到约 90.91，他得到约 9.09 份乙，而不是 10 份。单笔交易相对池子越大，成交价偏离原价越多，这部分差异称为价格影响。\n\n任何人都可以按比例存入两种代币成为流动性提供者，并分得手续费。代价是当外部价格变化时，套利者会把池价推向市场价，提供者手中的资产组合可能不如原样持有，这种差额称为无常损失或背离损失。\n\n## 与传统做市商的区别\n\n证券市场的做市商是机构：它主动报出买卖价，管理库存，并按判断撤改报价。AMM 是一段规则，自身不预测行情，也不承担报价义务，风险由存入资产的人承担。公式也不只恒定乘积一种：按守恒函数报价的一大类统称恒定函数做市商（CFMM），有的协议还允许把资金限定在某个价格区间，即集中流动性。\n\n## 参考\n\n- [Uniswap v2 Core 白皮书](https://app.uniswap.org/whitepaper.pdf)\n- [SoK: Decentralized Exchanges (DEX) with Automated Market Maker (AMM) Protocols](https://arxiv.org/abs/2103.12732)\n- [Uniswap 文档：How Uniswap Works](https://developers.uniswap.org/docs/get-started/concepts/how-uniswap-works)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 34
+}

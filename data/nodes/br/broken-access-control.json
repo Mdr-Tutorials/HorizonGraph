@@ -1,0 +1,36 @@
+{
+  "id": "broken-access-control",
+  "name": "Broken Access Control",
+  "aliases": [
+    "访问控制失效",
+    "越权访问漏洞",
+    "失效的访问控制"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "owasp-top-10",
+      "context": "该清单中的一个风险类别，2021 与 2025 两版均列首位。"
+    }
+  ],
+  "summary": "应用没能正确限制用户可做之事的一类安全风险。",
+  "description": "用户已经登录，不代表他可以做任何事。访问控制失效指应用缺少检查，或检查可以被绕过，结果用户能够查看、修改本不属于他的数据，或执行超出权限的功能。“访问控制”是一套机制，本词条说的是这套机制出错之后形成的风险类别，名称来自 OWASP Top 10。\n\n## 常见表现\n\n- 改动网址或请求中的编号，就能看到别人的订单，即不安全的直接对象引用。\n- 普通用户直接请求管理接口，服务器没有核对角色。\n- 页面隐藏了按钮，但对应的 POST、PUT、DELETE 接口照样可用。\n- 篡改 Cookie、隐藏字段或令牌中的内容来抬高权限。\n- 跨源配置过宽，让不受信任的站点能够调用接口。\n\nOWASP 2025 版统计称，所测应用全部存在某种形式的这类问题。该版还把服务端请求伪造并入本类，因此其范围比日常所说的“越权”更宽。\n\n## 为何难以靠扫描发现\n\n工具不知道某张发票应归谁所有，这属于业务规则。因此除自动扫描外，还需要用不同身份的账号交叉测试。\n\n防护的要点是：检查放在攻击者改不了的服务端；除公开资源外默认拒绝；按记录的归属逐条判断，而不是只看是否登录；对失败的访问做记录和告警。\n\n## 参考\n\n- [OWASP Top 10:2025 A01 Broken Access Control](https://owasp.org/Top10/2025/A01_2025-Broken_Access_Control/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 38
+}

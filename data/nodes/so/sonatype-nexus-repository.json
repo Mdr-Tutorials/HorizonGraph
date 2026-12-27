@@ -1,0 +1,41 @@
+{
+  "id": "sonatype-nexus-repository",
+  "name": "Sonatype Nexus Repository",
+  "display_primary": "Nexus Repository",
+  "display_secondary": "Sonatype 制品仓库",
+  "aliases": [
+    "Nexus 制品仓库",
+    "Nexus 私服",
+    "Sonatype Nexus",
+    "Nexus Repository Manager"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "devops_tooling",
+    "jvm-ecosystem"
+  ],
+  "domains": [
+    "software-supply-chain",
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cloud-and-infra-service"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "container-registry",
+      "context": "可托管或代理 Docker 镜像，充当企业内部的镜像仓库。"
+    }
+  ],
+  "summary": "Sonatype 的制品仓库软件，用于托管、代理和聚合多种格式的软件包。",
+  "description": "国内 Java 团队说的“搭一个私服”，指的常常就是 Nexus。它部署在企业内部，替开发机和构建服务器缓存公共依赖，同时保存团队自己发布的组件。\n\n## 托管、代理与组合\n\n代理仓库指向外部源，客户端请求某个组件时先查本地缓存，没有再去远端取回并存下。托管仓库是组件的权威存放处，适合内部发布的包，也适合无法从公共源获得的商业库。组合仓库把若干仓库并成一个地址，按成员顺序依次查找，所以排在前面的仓库会优先命中，配置时需要留心顺序。\n\n默认安装就带有指向 Maven 中央仓库的代理，还分别设有正式版和快照版的托管仓库：前者用于发布后不再变动的版本，后者用于开发中不断更新的版本。除 Maven 外，也支持 npm、NuGet、PyPI、Docker、Go 等格式。\n\n## 版本选择要留意\n\n过去广泛使用的开源版 OSS Core 已不再更新，Sonatype 在其公开代码仓库中说明了这一点，并引导用户改用免费的社区版（Community Edition）。社区版需要接受最终用户许可协议，还有用量上限，官方文档列出的是 4 万个组件和每天 10 万次请求，超出后会暂停新增组件。高可用、单点登录等功能属于付费的 Pro 版。\n\n沿用旧教程安装 OSS 版的团队，也就不能再指望得到后续的安全修复。\n\n## 参考\n\n- [Sonatype Help：Repository Types](https://help.sonatype.com/en/repository-types.html)\n- [Sonatype Help：Community Edition Onboarding](https://help.sonatype.com/en/ce-onboarding.html)\n- [GitHub：sonatype/nexus-public](https://github.com/sonatype/nexus-public)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://help.sonatype.com/en/sonatype-nexus-repository.html",
+  "abstraction_level": "application_tool",
+  "popular": 42
+}

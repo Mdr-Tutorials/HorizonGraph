@@ -1,0 +1,51 @@
+{
+  "id": "adamw-optimizer",
+  "name": "AdamW",
+  "aliases": [
+    "AdamW 优化器",
+    "解耦权重衰减 Adam",
+    "Adam with Decoupled Weight Decay"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "deep-learning",
+    "mathematical-optimization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "adam-optimizer",
+      "context": "沿用 Adam 的矩估计更新，只把权重衰减从梯度中移出，改为直接作用于参数。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "regularization",
+      "context": "以权重衰减约束参数大小，减轻过拟合。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "weight-decay",
+      "context": "把权重衰减从梯度中拆出，直接作用在参数上。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "muon-optimizer",
+      "context": "Muon 可在隐藏层权重矩阵上替换 AdamW，其余参数通常仍交给 AdamW。"
+    }
+  ],
+  "summary": "把权重衰减从梯度更新中拆出、直接作用于参数的 Adam 变体。",
+  "description": "AdamW 只改了 Adam 的一处：权重衰减放在哪里。这个改动来自 Loshchilov 与 Hutter 的论文《Decoupled Weight Decay Regularization》（ICLR 2019）。\n\n## 问题出在哪\n\n想让权重保持较小，有两种写法。L2 正则化把 `λ·θ` 加进梯度；权重衰减则在每一步直接把参数乘以略小于 1 的系数。对普通 SGD，只要按学习率换算一下系数，两者完全等价，因此许多代码库把它们当成一回事。\n\n到了 Adam 就不同了。加进梯度的 `λ·θ` 也要除以二阶矩的平方根，于是历史梯度大的参数，受到的约束反而被削弱。使用者以为所有权重都在按同一比例收缩，实际并非如此。\n\n## 改法\n\nAdamW 计算矩估计时只用损失函数本身的梯度，衰减另外执行：`θ ← θ - η·λ·θ`，随后再做 Adam 更新（这是 PyTorch 的写法，η 为学习率；论文原式中 η 是单独的调度系数）。这样各参数按相同比例收缩，与梯度历史无关。论文的实验显示，解耦之后学习率与衰减系数的最佳取值不再紧密牵连，调参更容易，在图像分类任务上的泛化也优于 Adam 加 L2。\n\n## 使用提示\n\n- 两种优化器的衰减系数含义不同，从 Adam 换到 AdamW 时不能照抄原值。PyTorch 2.9 中，`AdamW` 的 `weight_decay` 默认为 0.01，`Adam` 默认为 0。\n- 实践中常把偏置和归一化层的参数排除在衰减之外，这是惯例，不是算法的规定。\n- 若把衰减系数设为 0，AdamW 就退化为 Adam。\n\n## 参考\n\n- [Decoupled Weight Decay Regularization](https://arxiv.org/abs/1711.05101)\n- [PyTorch 文档：AdamW](https://docs.pytorch.org/docs/2.9/generated/torch.optim.AdamW.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 38
+}

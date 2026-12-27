@@ -1,0 +1,56 @@
+{
+  "id": "kyverno",
+  "name": "Kyverno",
+  "aliases": [
+    "Kyverno 策略引擎"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "kubernetes-ecosystem",
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "containerization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "security-and-network-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "kubernetes-admission-controller",
+      "context": "在集群中作为动态准入控制器运行，接收 API 服务器的校验与变更回调。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "policy-as-code",
+      "context": "策略以声明式资源保存，可像代码一样用 Git 管理并编写测试。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "yaml",
+      "context": "策略用 YAML 编写，并可嵌入 CEL 表达式，不要求学习专门的策略语言。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "cncf",
+      "context": "由 Nirmata 创建后于 2020 年贡献给 CNCF，2026 年成为毕业项目。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "open-policy-agent",
+      "context": "两者都能在 Kubernetes 准入阶段执行策略，OPA 使用专门的 Rego 语言。"
+    }
+  ],
+  "summary": "用 YAML 编写规则的云原生策略引擎，主要用于 Kubernetes。",
+  "description": "Kyverno 用来给 Kubernetes 集群立规矩，例如禁止特权容器、要求每个工作负载带有负责人标签，或只允许使用已签名的镜像。Kubernetes 的配置十分灵活，多个团队共用集群时，单靠文档约定很难落实，需要在资源写入之前自动检查。它的名字来自希腊语，意为“治理”。\n\n## 工作方式\n\nKyverno 以准入控制器的身份运行。有人创建或修改资源时，API 服务器会把请求发给它，它根据匹配的策略作出判断。校验类策略决定放行或拒绝，变更类策略自动补全字段，生成类策略可以连带创建其他资源，此外还有清理资源和验证镜像的策略。对于策略上线之前就已存在的资源，后台扫描会把检查结果写进策略报告。\n\n同样的策略也能用命令行工具在集群之外执行，提前检查 Kubernetes 清单、Terraform 计划等文件，让问题在合并代码时就暴露。\n\n## 与 OPA 的取舍\n\nOpen Policy Agent 是通用策略引擎，规则用 Rego 语言编写。Kyverno 从 Kubernetes 出发，策略本身就是集群资源，用 YAML 和 CEL 描述，熟悉清单的人上手较快。它也能处理其他 JSON 数据。\n\n## 边界\n\n准入检查只覆盖经过 API 服务器的请求，容器启动之后的异常行为要靠运行时检测工具。新策略应先以只报告不拦截的方式试运行，直接强制执行可能阻断正常部署。\n\n## 参考\n\n- [Kyverno：Introduction](https://kyverno.io/docs/introduction/)\n- [Kyverno：How Kyverno Works](https://kyverno.io/docs/introduction/how-kyverno-works/)\n- [CNCF：Kyverno’s Graduation](https://www.cncf.io/announcements/2026/03/24/cloud-native-computing-foundation-announces-kyvernos-graduation/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://kyverno.io/",
+  "abstraction_level": "application_tool",
+  "popular": 25
+}

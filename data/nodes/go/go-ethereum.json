@@ -1,0 +1,57 @@
+{
+  "id": "go-ethereum",
+  "name": "Go Ethereum",
+  "aliases": [
+    "以太坊 Go 客户端",
+    "Geth",
+    "go-ethereum"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "web3-blockchain-ecosystem",
+    "go-ecosystem"
+  ],
+  "domains": [
+    "blockchain-and-web3"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "ethereum",
+      "context": "实现以太坊协议的执行层，负责交易处理、状态管理与点对点交易传播。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "evm",
+      "context": "内含一份 EVM 实现，新区块到达时重新执行其中的交易以核对结果。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "ethereum-foundation",
+      "context": "基金会 2024 年报告将 Geth 列为内部团队，负责开发与维护该客户端。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "go",
+      "context": "全部核心代码以 Go 编写，也可作为 Go 库嵌入其他程序。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "leveldb",
+      "context": "已有的 LevelDB 数据目录会继续沿用；自 v1.12.0 起，新建节点默认改用 Pebble。"
+    }
+  ],
+  "summary": "用 Go 语言实现的以太坊执行层客户端，通称 Geth。",
+  "description": "以太坊首先是一份协议，得有软件照着它运行，网络才存在。Geth 是其中最早的实现之一，用 Go 编写。启动它就等于运行了一个自己验证数据的节点，不必信任第三方接口。\n\n## 在节点中的位置\n\n以太坊转向权益证明后，完整节点由两个程序配合：\n\n- 执行客户端（Geth 属于这一类）处理交易、维护账户状态、运行 EVM，并组装执行载荷。\n- 共识客户端负责同步区块、分叉选择和权益证明逻辑。\n\n两者在本机通过 Engine API 通信。只装 Geth 已不能跟上主网，这是照旧教程操作时常见的失败原因。\n\n## 用途\n\n钱包、脚本和网页应用可通过它的 RPC 接口查询链上数据、提交交易；开发者也用它搭私有网络，或用配套的 `abigen` 生成合约的 Go 绑定。存储方面，近期数据用快速的键值数据库（自 [v1.12.0](https://github.com/ethereum/go-ethereum/releases/tag/v1.12.0) 起新建节点默认为 Pebble，旧节点可沿用 LevelDB），旧区块放进可置于廉价磁盘的冷冻区。\n\n## 注意\n\n把 RPC 端口暴露到公网会带来风险，应限制访问来源。另外，若多数节点使用同一客户端，它的一个缺陷就可能波及全网，以太坊社区因此鼓励选用 Nethermind、Besu、Erigon 等不同实现。Geth 是软件名，不是另一条链或代币。\n\n## 参考\n\n- [Geth 文档：Node architecture](https://geth.ethereum.org/docs/fundamentals/node-architecture)\n- [Geth 文档：Databases](https://geth.ethereum.org/docs/fundamentals/databases)\n- [Ethereum Foundation Report 2024（PDF）](https://ethereum.foundation/report-2024.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://geth.ethereum.org",
+  "abstraction_level": "application_tool",
+  "popular": 28
+}

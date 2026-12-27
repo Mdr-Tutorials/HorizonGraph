@@ -1,0 +1,45 @@
+{
+  "id": "elgamal-encryption",
+  "name": "ElGamal Encryption",
+  "aliases": [
+    "ElGamal 加密",
+    "ElGamal 公钥加密",
+    "ElGamal Cryptosystem"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cryptography-pki-ecosystem"
+  ],
+  "domains": [
+    "cryptography"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cryptography-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "public-key-cryptography",
+      "context": "一种带随机化的公钥加密方案。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "diffie-hellman",
+      "context": "相当于先做一次迪菲-赫尔曼密钥协商，再用得到的共享值遮盖消息。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "discrete-logarithm-problem",
+      "context": "若能高效求解离散对数，就能由公钥算出私钥。"
+    }
+  ],
+  "summary": "基于迪菲-赫尔曼思想的随机化公钥加密方案，密文由两部分组成。",
+  "description": "迪菲-赫尔曼能让双方协商出共享秘密，但要求双方都参与。ElGamal 加密把它改造成“单方就能发送”的公钥加密：接收者公开一个长期公钥，发送者每次临时生成自己的那一半，算出共享值，把消息乘上去，再把临时公钥一并寄出。\n\n## 计算过程\n\n公开参数是素数 p 和生成元 g，接收者的私钥是 a，公钥是 g^a。发送者选随机数 k，发送两部分：g^k 和 m·(g^a)^k。接收者用 a 从第一部分算出 (g^k)^a，除掉它就得到 m。同样的构造可以换到椭圆曲线等其他群上。\n\n## 特点与陷阱\n\n- 同一明文每次加密的结果都不同，这种随机化提高了安全性，代价是密文长度约为明文的两倍。\n- 随机数 k 绝不能重复使用：用同一个 k 加密两条消息，只要知道其中一条就能算出另一条。\n- 两份密文逐项相乘，得到的是两条明文乘积的密文。这对电子投票一类协议有用，也说明基本方案能被人篡改，不能抵抗选择密文攻击。\n\n破解它等价于求解迪菲-赫尔曼问题；它是否与离散对数问题一样难，尚未得到证明。另有同名的 ElGamal 签名，是用途和算法都不同的另一个方案，不能把加密过程倒过来当签名用。\n\n## 参考\n\n- [《应用密码学手册》第 8 章：公钥加密（§8.4）](https://cacr.uwaterloo.ca/hac/about/chap8.pdf)\n- [Boneh 与 Shoup：A Graduate Course in Applied Cryptography（§11.5）](https://toc.cryptobook.us/book.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 24
+}

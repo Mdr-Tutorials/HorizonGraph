@@ -1,0 +1,45 @@
+{
+  "id": "popek-goldberg-virtualization-requirements",
+  "name": "Popek and Goldberg Virtualization Requirements",
+  "aliases": [
+    "Popek-Goldberg 虚拟化准则",
+    "波佩克与戈德堡虚拟化需求",
+    "Popek-Goldberg 定理",
+    "可虚拟化条件"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "virtualization-ecosystem"
+  ],
+  "domains": [
+    "virtualization",
+    "computer-architecture"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "virtualization-concept"
+    },
+    {
+      "relation_type": "governs",
+      "target_id": "hypervisor"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "user-mode-and-kernel-mode",
+      "context": "按指令在用户态执行时是否陷入来界定特权指令，并据此判断架构能否虚拟化。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "hardware-assisted-virtualization"
+    }
+  ],
+  "summary": "判断一种处理器架构能否高效支持虚拟机监控器的经典条件。",
+  "description": "这组准则出自 Gerald Popek 与 Robert Goldberg 1974 年的论文，回答两个问题：什么样的软件才算虚拟机监控器，处理器要满足什么条件才能支持它。\n\n## 监控器的三个性质\n\n- 等价性：程序在监控器上的行为与直接在硬件上基本一致，时间差异除外。\n- 资源控制：真正的硬件资源始终由监控器掌握。\n- 效率：绝大多数指令由硬件直接执行，不需要监控器介入。\n\n## 核心定理\n\n论文区分两类指令。特权指令在用户态执行会触发陷入；敏感指令会改变系统资源配置，或其结果取决于这些配置。若所有敏感指令都是特权指令，就能构造出监控器：让客体在低权限下运行，敏感操作自动陷入，由监控器代为处理。这种做法称为“陷入并模拟”。\n\n## x86 的例子\n\n传统 x86 有一批敏感却不会陷入的指令，课程资料通常列出 17 条。例如 POPF 在用户态执行时不会改动中断标志，也不报错，监控器无从得知。二进制翻译、半虚拟化和后来的硬件辅助虚拟化，都是绕过或补上这一缺口的办法。\n\n## 常见误解\n\n该条件是充分条件，不是必要条件。x86 不满足它，只说明不能单靠陷入并模拟；VMware 的研究者指出，借助二进制翻译的监控器仍然符合论文对监控器的定义。\n\n## 参考\n\n- [CMU 15-410 课件：Virtualization](https://www.cs.cmu.edu/~410-s09/lectures/L33_Virtualization.pdf)\n- [哈佛 CS161 讲义：Popek-Goldberg 与 x86](https://read.seas.harvard.edu/cs161/2018/lectures/lecture25/)\n- [Adams 与 Agesen：x86 虚拟化的软硬件技术比较（ASPLOS 2006）](https://pages.cs.wisc.edu/~remzi/Classes/838/Spring2013/Papers/asplos235_adams.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 15
+}

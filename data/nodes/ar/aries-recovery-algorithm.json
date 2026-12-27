@@ -1,0 +1,47 @@
+{
+  "id": "aries-recovery-algorithm",
+  "name": "ARIES",
+  "display_primary": "ARIES 恢复算法",
+  "display_secondary": "Algorithm for Recovery and Isolation Exploiting Semantics",
+  "aliases": [
+    "ARIES 恢复算法",
+    "Algorithm for Recovery and Isolation Exploiting Semantics",
+    "ARIES 算法"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "domains": [
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-concept"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "ibm",
+      "context": "1992 年的论文由 C. Mohan 等 IBM 研究与开发人员撰写。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "wal",
+      "context": "以预写日志为前提，靠日志记录与页面上的序列号判断更新是否已经落盘。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "checkpointing",
+      "context": "从最近的模糊检查点开始扫描日志，缩短重启时间而不必停下事务。"
+    }
+  ],
+  "summary": "基于预写日志的数据库崩溃恢复算法，分分析、重做、撤销三遍。",
+  "description": "数据库突然断电时，磁盘上的数据页处于混杂状态：有的已提交修改还没写进去，有的未提交修改却已经写了。重启后必须补上前者、消除后者。ARIES 给出了一套按日志恢复的方法，由 C. Mohan 等人在 1992 年的论文中系统阐述。\n\n## 重启后的三遍扫描\n\n1. 分析：从最近的检查点起，朝日志末尾方向扫描，找出崩溃时哪些事务没有结束、哪些页面可能没写盘。\n2. 重做：把所有缺失的更新按原顺序补上，连未完成事务的更新也一并重做，使数据库回到崩溃瞬间的状态。论文称之为“重复历史”。\n3. 撤销：按相反顺序回滚没有完成的事务。\n\n第二步看似多余，却让后续的撤销面对一个确定的状态，从而支持行级等细粒度锁。\n\n## 两个关键设计\n\n每条日志都有递增的序列号（LSN），数据页上记着最近一次修改它的 LSN。页面上的号码不小于日志的号码，就说明该更新已经生效，不必重做。\n\n撤销动作本身也写日志，称为补偿日志记录，它只重做、不再撤销。即使恢复途中再次崩溃，也不会把同一操作撤销两遍。\n\n## 适用背景\n\n缓冲池允许未提交的脏页先写盘，也不要求提交时立即写出数据页，性能更好，但恢复更复杂，ARIES 正适用于这种组合。许多教材用它讲解恢复，实际产品多有改动，不宜假定某个数据库逐条照搬。它解决的是单个系统的崩溃恢复，不涉及多副本之间的共识。\n\n## 参考\n\n- [Mohan 等：ARIES 论文（ACM TODS，1992，斯坦福课程副本）](https://web.stanford.edu/class/cs345d-01/rl/aries.pdf)\n- [UC Berkeley CS 186：Recovery 讲义](https://cs186berkeley.net/notes/note14/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 22
+}

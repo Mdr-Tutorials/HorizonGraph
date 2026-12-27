@@ -1,0 +1,50 @@
+{
+  "id": "threshold-cryptography",
+  "name": "Threshold Cryptography",
+  "aliases": [
+    "门限密码学",
+    "阈值密码学",
+    "门限签名",
+    "门限解密",
+    "Threshold Signature",
+    "TSS"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cryptography-pki-ecosystem",
+    "web3-blockchain-ecosystem"
+  ],
+  "domains": [
+    "cryptography"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cryptography-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "secret-sharing",
+      "context": "私钥以份额形式分布在各参与方，但运算时不把份额拼回完整私钥。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "secure-multi-party-computation",
+      "context": "借用多方计算的原理，让各方在份额上协作完成签名或解密。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "schnorr-signature",
+      "context": "FROST 等协议利用其线性结构，把各方的部分签名合成一个普通签名。"
+    }
+  ],
+  "summary": "私钥分散在多方手中，凑够门限即可签名或解密，全程不重建私钥。",
+  "description": "服务器上只要存着完整私钥，攻破那一台机器就等于拿到全部权限。门限密码学把“使用私钥”这项操作本身分给多方：n 个参与者各持一份，至少 t 个合作才能产生签名或解开密文，使用过程中完整私钥不在任何一处出现。\n\n## 与秘密共享的分工\n\n秘密共享解决的是保管与恢复，恢复时必须把秘密拼出来；门限方案在此基础上更进一步，各方只用自己的份额算出部分结果，再合成最终输出。假如流程中有一步是“收齐份额，还原私钥，然后签名”，那只是秘密共享，执行还原的机器依旧是单点。\n\n## 一个例子\n\nRFC 9591 描述的 FROST 用两轮通信生成 Schnorr 签名：第一轮各方提交一次性随机数的承诺，第二轮给出签名份额，由协调者汇总。其中两个密码套件的产物能被标准的 Ed25519 或 Ed448 验证程序接受，验证者看不出背后有多少人参与。\n\n## 使用时要问的问题\n\n- 密钥份额由可信分发者生成，还是由各方分布式生成；\n- 能容忍多少参与者被攻破，掉线后是否还能完成；\n- 份额是否放在相互独立的系统与管理员手中。\n\n它也不同于链上多重签名：后者会留下多个可见的签名或公钥条件，门限签名对外只是一个签名。NIST 设有专门项目征集和评估这类多方方案。\n\n## 参考\n\n- [NIST：Multi-Party Threshold Cryptography](https://csrc.nist.gov/projects/threshold-cryptography)\n- [RFC 9591：FROST 两轮 Schnorr 门限签名](https://datatracker.ietf.org/doc/rfc9591/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://csrc.nist.gov/projects/threshold-cryptography",
+  "abstraction_level": "theoretical",
+  "popular": 28
+}

@@ -1,0 +1,50 @@
+{
+  "id": "ieee-754",
+  "name": "IEEE 754",
+  "aliases": [
+    "IEEE 754 浮点数标准",
+    "IEEE 浮点标准",
+    "IEEE Standard for Floating-Point Arithmetic",
+    "ISO/IEC 60559",
+    "IEC 60559"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "hardware_iot",
+    "languages_runtimes"
+  ],
+  "domains": [
+    "computer-architecture",
+    "scientific-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "specification"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "floating-point-arithmetic",
+      "context": "把浮点运算落实为确定的编码格式、舍入方向和特殊值规则，供软硬件遵循。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "ieee",
+      "context": "由 IEEE 计算机学会下的微处理器标准委员会制定和修订。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "binary-number",
+      "context": "常用的单精度与双精度格式以二进制编码符号、指数和小数部分。"
+    }
+  ],
+  "summary": "规定浮点数存储格式、舍入与异常处理的国际通用标准。",
+  "description": "在它出现之前，各家计算机的浮点格式和舍入方法互不相同，同一段计算换台机器可能得到不同答案。IEEE 754 于 1985 年发布，统一了浮点数怎样存放、怎样舍入、出错时返回什么；William Kahan 参与了主要草案的设计。现行版本是 2019 年的修订版，同时覆盖二进制和十进制浮点。\n\n最常见的是 32 位单精度和 64 位双精度，在许多语言里对应 `float` 和 `double`。单精度用 1 位表示正负，8 位表示指数，23 位表示小数部分；规格化数最前面的 1 不必存储，因此实际有 24 位精度。\n\n标准要求加、减、乘、除和平方根的结果，如同先精确算出再舍入一次，默认舍入到最近值，恰好居中时取末位为偶数的那个。它还定义了正负无穷、带符号的零和 NaN。NaN 表示无效结果，例如 0 除以 0，并且与自己比较也不相等。溢出、除以零等五类异常默认只设置标志，程序继续运行。\n\n遵守标准不代表结果没有误差，十进制的 0.1 仍然只能近似表示。各平台也未必逐位一致，编译器重排运算、使用更高的中间精度，都会改变最后几位。\n\n## 参考\n\n- [IEEE SA：IEEE 754-2019](https://standards.ieee.org/ieee/754/6210/)\n- [Goldberg：What Every Computer Scientist Should Know About Floating-Point Arithmetic](https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html)\n- [William Kahan 访谈：IEEE 754 的制定经过](https://people.eecs.berkeley.edu/~wkahan/ieee754status/754story.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "official_site": "https://standards.ieee.org/ieee/754/6210/",
+  "abstraction_level": "hardware",
+  "popular": 46
+}

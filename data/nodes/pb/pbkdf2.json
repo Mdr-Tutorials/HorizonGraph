@@ -1,0 +1,46 @@
+{
+  "id": "pbkdf2",
+  "name": "PBKDF2",
+  "aliases": [
+    "基于口令的密钥派生函数 2",
+    "Password-Based Key Derivation Function 2"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cryptography-pki-ecosystem"
+  ],
+  "domains": [
+    "cryptography",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cryptography-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "key-derivation-function",
+      "context": "面向口令这类低熵输入、以迭代次数提高成本的密钥派生函数。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "hmac",
+      "context": "通常以 HMAC-SHA-256 等作为反复调用的伪随机函数。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cryptographic-salt",
+      "context": "每次派生都要输入盐值，使相同口令产生不同结果。"
+    }
+  ],
+  "summary": "以盐值和大量迭代，从口令派生密钥的标准函数，由 RFC 8018 规定。",
+  "description": "人选的口令太容易猜，直接拿来做密钥，攻击者一秒就能试很多个。PBKDF2 的办法是“磨时间”：把口令和盐送进伪随机函数，结果再送回去，如此反复成千上万次，最后把每次的输出异或起来。正常用户只算一次，几乎察觉不到；攻击者每猜一个口令都得重复整个过程。\n\n## 参数\n\n函数有四个输入：口令、盐、迭代次数和所需密钥长度，另外可选伪随机函数，常用 HMAC-SHA-256。它定义在 PKCS #5 v2.1，也就是 2017 年发布的 RFC 8018。\n\n迭代次数应随硬件进步而调高。NIST SP 800-132 建议至少 1000 次，这只是下限；OWASP 口令存储指南现在对 HMAC-SHA-256 给出的数字是 60 万次。盐的随机部分，SP 800-132 要求不少于 128 位。\n\n## 优势与短板\n\n它的长处是标准成熟、支持广泛，并有通过 FIPS 140 验证的实现，有 FIPS 140 要求时，OWASP 也建议优先选它。短处是几乎不占内存，攻击者可以用显卡或专用芯片大规模并行计算。没有合规限制的新系统，OWASP 更推荐 Argon2id。\n\n它派生的是密钥，不是可以解密回口令的密文。如果输入本来就是高熵随机密钥，用 HKDF 之类的快速函数更合适。\n\n## 参考\n\n- [RFC 8018：PKCS #5 v2.1（§5.2 PBKDF2）](https://www.rfc-editor.org/rfc/rfc8018.html)\n- [NIST SP 800-132：基于口令的密钥派生建议](https://csrc.nist.gov/pubs/sp/800/132/final)\n- [OWASP：Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.rfc-editor.org/rfc/rfc8018.html",
+  "abstraction_level": "theoretical",
+  "popular": 38
+}

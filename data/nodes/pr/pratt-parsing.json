@@ -1,0 +1,42 @@
+{
+  "id": "pratt-parsing",
+  "name": "Pratt Parsing",
+  "aliases": [
+    "Pratt 解析",
+    "普拉特解析",
+    "自顶向下运算符优先级解析",
+    "Top-Down Operator Precedence Parsing",
+    "Pratt Parser"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "compilers"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-mechanism"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "recursion",
+      "context": "遇到右操作数时带着新的最小绑定力递归调用自身。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "recursive-descent-parsing",
+      "context": "解析表达式时，用绑定力数值取代为每个优先级各写一个函数的做法。"
+    }
+  ],
+  "summary": "用绑定力数值处理运算符优先级的自顶向下表达式解析法。",
+  "description": "用普通递归下降解析 `1 + 2 * 3`，往往要为每个优先级各写一个函数，运算符一多就很繁琐。Vaughan Pratt 在 1973 年的论文《Top Down Operator Precedence》里给出另一种办法：把解析规则挂在记号上，并给运算符标上数值，称为绑定力，数值越大，越能把相邻的操作数拉到自己这边。\n\n## 核心循环\n\n解析函数带一个参数，表示当前允许的最小绑定力。它先读入一个记号，按“出现在开头”的规则处理，得到左侧表达式；然后观察下一个运算符，只要绑定力足够大，就把已有结果作为左操作数交给它，并递归解析右侧，如此循环，直到遇见绑定力不够的运算符为止。\n\n论文把两类规则分别称为 nud 与 led，前者不需要左侧表达式，后者需要。减号正好两样都有：开头出现是取负，中间出现是相减。\n\n## 结合性\n\n只需让左右两侧的绑定力略有差别，就能表达左结合或右结合，不必改动算法。后缀运算符、下标和三元表达式也能放进同一框架。\n\n## 如何看待它\n\nPratt 解析常与手写的递归下降搭配：语句和声明用后者，表达式交给前者。它同调度场算法解决的是同类问题，区别在于借助函数递归，而非显式维护运算符栈。它并不是一种文法，绑定力设错时不会有工具报告冲突，只能依靠测试发现。\n\n## 参考\n\n- [Vaughan Pratt：Top Down Operator Precedence](https://tdop.github.io/)\n- [Crafting Interpreters：Compiling Expressions](https://craftinginterpreters.com/compiling-expressions.html)\n- [matklad：Simple but Powerful Pratt Parsing](https://matklad.github.io/2020/04/13/simple-but-powerful-pratt-parsing.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 17
+}

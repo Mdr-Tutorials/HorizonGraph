@@ -1,0 +1,45 @@
+{
+  "id": "expected-shortfall",
+  "name": "Expected Shortfall",
+  "abbreviation": "ES",
+  "aliases": [
+    "预期亏损",
+    "预期尾部损失",
+    "条件风险价值",
+    "ES",
+    "CVaR",
+    "Conditional Value at Risk"
+  ],
+  "type": "metric",
+  "ecosystems": [
+    "fintech-ecosystem"
+  ],
+  "domains": [
+    "financial-risk-management",
+    "quantitative-finance"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "quantitative-metric"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "monte-carlo-method",
+      "context": "组合收益没有解析分布时，可模拟大量情景，再对最差的一部分损失取平均。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "value-at-risk",
+      "context": "两者都描述损失分布的尾部：风险价值给出分位点，预期亏损给出越过分位点之后的平均损失。"
+    }
+  ],
+  "summary": "最坏一部分情形下的平均损失，用于衡量尾部风险。",
+  "description": "预期亏损（ES）回答的问题是：如果真的遇到最坏的那一小部分情形，平均会亏多少。以 97.5% 置信水平为例，把可能的损失从小到大排列，取最差的 2.5% 求平均，得到的就是 ES。\n\n它的提出针对风险价值（VaR）的两处不足。第一，VaR 只是一个分位点，告诉你“有 97.5% 的把握损失不超过多少”，却不说超过之后有多惨；两个组合的 VaR 可以相同，尾部却相差很大。第二，VaR 一般不满足次可加性，即合并两个组合后算出的风险可能大于各自之和，与分散投资降低风险的直觉相悖。Acerbi 与 Tasche 证明，在恰当的定义下，无论损失服从什么分布，ES 都是一致性风险度量。\n\n## 名称与计算\n\n条件风险价值（CVaR）、尾部均值等名称常与 ES 混用。损失分布连续时，多数定义结果相同；分布有跳跃（例如历史样本很少、离散情景）时，不同写法会有差别，需要看清所用定义。估计方法包括历史模拟和蒙特卡洛模拟。\n\n## 使用与局限\n\n巴塞尔框架的市场风险内部模型法按 97.5% 单尾置信水平逐日计算 ES，并要求按压力时期校准；而全行模型的回溯测试仍用 VaR，说明两者在实务中并存。ES 依赖尾部样本，数据稀少时估计误差很大，也不能代替对极端情景的专门压力测试。\n\n## 参考\n\n- [Acerbi 与 Tasche：On the coherence of Expected Shortfall](https://arxiv.org/abs/cond-mat/0104295)\n- [Acerbi 与 Tasche：预期亏损作为 VaR 的一致性替代](https://arxiv.org/abs/cond-mat/0105191)\n- [巴塞尔框架：市场风险加权资产计算（MAR）](https://www.bis.org/committees/bcbs/basel-framework/MAR/standard-no-footnotes.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 40
+}

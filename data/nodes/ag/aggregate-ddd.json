@@ -1,0 +1,42 @@
+{
+  "id": "aggregate-ddd",
+  "name": "Aggregate (Domain-Driven Design)",
+  "aliases": [
+    "聚合",
+    "聚合根",
+    "领域聚合",
+    "Aggregate Root"
+  ],
+  "display_primary": "聚合（领域驱动设计）",
+  "type": "concept",
+  "ecosystems": [
+    "enterprise_industry"
+  ],
+  "domains": [
+    "software-design"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "software-architecture"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "ddd",
+      "context": "领域驱动设计的战术建模要素之一，用来划定领域对象的一致性边界。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "eventual-consistency",
+      "context": "聚合内部同步保持一致，跨聚合的更新改用领域事件异步达成最终一致。"
+    }
+  ],
+  "summary": "作为一个整体修改和保存、共同维护业务规则的一组领域对象。",
+  "description": "订单有“明细金额之和等于总价”的规则。如果任何代码都能绕过订单直接改某条明细，这条规则迟早会被破坏。聚合的作用是划一条线：订单和它的明细算一个整体，外面的代码只能找订单说话。\n\n## 聚合根\n\n每个聚合指定一个实体作为根，这里就是订单。外部对象只能引用根，要改明细也得通过根的方法，由它检查规则后再执行。读取和保存同样以整个聚合为单位，不单独存取内部对象。\n\n## 边界也是事务边界\n\n聚合之内的规则在一次事务里同步满足；聚合之间允许短暂不一致，用领域事件通知对方稍后更新。由此得出几条常见的设计建议：\n\n- 聚合尽量小，只放必须同时保持一致的数据，否则无关的修改会互相争锁。\n- 引用别的聚合时只存标识，不直接持有对象。\n- 一次事务只修改一个聚合。\n\n只有一个实体也可以构成聚合，决定它是不是聚合的是一致性边界，而不是对象数量。\n\n## 几处同名\n\n它不是列表、字典这样的通用集合，聚合是订单、病历一类的业务概念。UML 类图里的聚合表示整体与部分的关联，数据库的聚合函数用来求和计数，都不是这里的意思。\n\n最难的是边界画多大。把客户、订单、库存全装进一个聚合，看似规则最严，实际会让并发修改频频冲突。\n\n## 参考\n\n- [Martin Fowler：DDD Aggregate](https://martinfowler.com/bliki/DDD_Aggregate.html)\n- [Eric Evans：Domain-Driven Design Reference（PDF）](https://www.domainlanguage.com/wp-content/uploads/2016/05/DDD_Reference_2015-03.pdf)\n- [Microsoft Learn：Use tactical DDD to design microservices](https://learn.microsoft.com/en-us/azure/architecture/microservices/model/tactical-domain-driven-design)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 30
+}

@@ -1,0 +1,61 @@
+{
+  "id": "kube-proxy",
+  "name": "kube-proxy",
+  "aliases": [
+    "kube-proxy 网络代理",
+    "Kubernetes 网络代理"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "kubernetes-ecosystem",
+    "cloud_native"
+  ],
+  "domains": [
+    "containerization",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "kubernetes"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "kubernetes-service",
+      "context": "把 Service 的虚拟 IP 和端口转换成通往后端 Pod 的转发规则。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "kube-apiserver",
+      "context": "需要监听 API 服务器上 Service 与 EndpointSlice 的变化。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "iptables",
+      "context": "iptables 模式下在节点内核中安装转发规则，1.38 版文档仍将其列为 Linux 默认模式。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "nftables",
+      "context": "nftables 模式用较新的内核接口安装规则，官方计划今后改为默认。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "linux-virtual-server",
+      "context": "IPVS 模式借用内核的四层负载均衡转发 Service 流量，该模式自 Kubernetes 1.35 起弃用。"
+    }
+  ],
+  "summary": "在节点上配置转发规则、实现 Service 虚拟 IP 的组件。",
+  "description": "Service 的虚拟 IP 并不属于任何一块网卡，发往它的数据包却能到达某个 Pod，常见的幕后执行者就是 kube-proxy。它在每个节点上运行，监听 Service 和 EndpointSlice 的变化，再把对应的转发规则写进操作系统。\n\n虽然名字里有“代理”，它在常用模式下并不亲自搬运流量。以 iptables 模式为例，kube-proxy 只负责安装规则，数据包由内核改写目标地址后直接送往后端，默认随机挑选一个 Pod。\n\nLinux 上有三种模式。截至 1.38 版文档，iptables 仍是默认值；nftables 模式要求 5.13 或更新的内核，处理大量 Service 时更新规则更快，官方打算以后将它设为默认；ipvs 模式自 1.35 起弃用。Windows 节点则使用 kernelspace 模式。为避免升级时行为突变，官方建议在配置里明确写出所用模式。\n\n它不是必装组件。有些网络插件自带等效的转发实现，部署后可以不运行 kube-proxy。它也不负责给 Pod 分配 IP 或打通跨节点网络，那是 CNI 网络插件的工作；按域名和路径分流则属于 Ingress 控制器。\n\n## 参考\n\n- [Kubernetes：虚拟 IP 与服务代理](https://kubernetes.io/docs/reference/networking/virtual-ips/)\n- [Kubernetes：kube-proxy 参考](https://kubernetes.io/docs/reference/command-line-tools-reference/kube-proxy/)\n- [Kubernetes：集群架构](https://kubernetes.io/docs/concepts/architecture/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://kubernetes.io/docs/reference/command-line-tools-reference/kube-proxy/",
+  "abstraction_level": "kernel_os",
+  "popular": 22
+}

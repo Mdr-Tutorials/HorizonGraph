@@ -1,0 +1,37 @@
+{
+  "id": "dynamic-time-warping",
+  "name": "Dynamic Time Warping",
+  "abbreviation": "DTW",
+  "aliases": [
+    "动态时间规整",
+    "动态时间弯曲",
+    "DTW"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "audio-and-speech-processing",
+    "data-structures-and-algorithms"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "algorithm"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dynamic-programming",
+      "context": "逐格累积局部代价并回溯，在多项式时间内求出最优对齐路径。"
+    }
+  ],
+  "summary": "对齐两条快慢不一的序列，并给出最小累计差异。",
+  "description": "同一个词，两个人说的快慢不同，逐帧相减会把“说得慢”误判成“说得不一样”。动态时间规整允许时间轴局部拉伸或压缩，先找到两条序列之间最合适的对应关系，再计算差异，因此适合比较长度不等的语音、音乐或传感器信号。\n\n## 怎样求解\n\n算法先算出两条序列每对元素之间的局部代价，排成一张表。一条合法路径要从表的左上角走到右下角，只能向前，每步移动一格，从而保证首尾对齐、顺序不颠倒。候选路径的数量随长度呈指数增长，动态规划则只保留到达每一格的最小累计代价，时间复杂度为 `O(NM)`，最后回溯得到对齐路径。\n\n## 历史与限制\n\n迫江与千叶 1978 年的论文把这种动态规划对齐用于口语单词识别。它不需要训练，适合模板匹配，但序列很长时计算与存储开销明显，实践中常限制路径偏离对角线的范围。路径过度弯曲还会让一个点对应一长段信号，造成看似很近的错误匹配。它与编辑距离同样填表求最优，区别在于编辑距离计插入、删除和替换的次数，这里累计的是元素间的数值差异。\n\n## 参考\n\n- [FMP Notebooks：Dynamic Time Warping](https://www.audiolabs-erlangen.de/resources/MIR/FMP/C3/C3S2_DTWbasic.html)\n- [Dynamic programming algorithm optimization for spoken word recognition](https://doi.org/10.1109/TASSP.1978.1163055)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 25
+}

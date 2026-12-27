@@ -1,0 +1,47 @@
+{
+  "id": "avalanche-blockchain",
+  "name": "Avalanche",
+  "aliases": [
+    "Avalanche 雪崩网络",
+    "雪崩协议",
+    "Avalanche 区块链",
+    "Avalanche Network"
+  ],
+  "type": "protocol",
+  "ecosystems": [
+    "web3-blockchain-ecosystem"
+  ],
+  "domains": [
+    "blockchain-and-web3"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "blockchain-protocol"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "consensus",
+      "context": "Snowman 共识让验证者反复询问随机小样本，直到偏好连续多轮稳定。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "evm",
+      "context": "主网络中的 C-Chain 提供 EVM 环境，可部署 Solidity 合约。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "proof-of-stake",
+      "context": "成为主网络验证者须质押 AVAX，抽样以验证者集合为对象。"
+    }
+  ],
+  "summary": "以反复随机抽样投票达成共识、由多条区块链组成的公链网络。",
+  "description": "多数拜占庭容错协议需要领导者收集大部分节点的投票，节点越多，通信负担越重。Avalanche 采用另一种办法：每个节点只问少数随机挑出的验证者“你倾向哪个”，若足够多的回答一致，就采纳这个偏好，再换一批人继续问。连续若干轮得到相同结果后便接受。\n\n## 为什么会收敛\n\n可以想象一屋子人商量午饭吃什么，每人反复打听几位旁人的选择并跟随多数。最初的微小优势会不断放大，直到大家一致。论文把这一族协议描述为无领导者的拜占庭容错协议，其安全性是概率性的：出错的可能性可以压到极小，但并非数学上的零。区块链实际使用的线性化版本叫 Snowman。\n\n## 网络由多条链组成\n\n- **P-Chain**：管理验证者、质押以及新建的 Avalanche L1。\n- **X-Chain**：创建和转移网络原生资产。\n- **C-Chain**：兼容以太坊虚拟机，可部署 Solidity 合约。\n\n三者合称主网络。其他团队可以建立自己的 Avalanche L1（早期称为子网），自定虚拟机、手续费和验证者资格；自 Etna 升级起，这些验证者只需同步 P-Chain，不必验证整个主网络。相应地，每条 L1 的安全取决于它自己的验证者集合。\n\n名称相近的“缓存雪崩”和密码学中的“雪崩效应”是另外两个概念，与这条链没有联系。\n\n## 参考\n\n- [Avalanche Builder Hub：主网络](https://build.avax.network/docs/primary-network)\n- [Avalanche Builder Hub：Snowman 共识](https://build.avax.network/docs/primary-network/avalanche-consensus)\n- [Scalable and Probabilistic Leaderless BFT Consensus through Metastability](https://arxiv.org/abs/1906.08936)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://www.avax.network/",
+  "abstraction_level": "runtime_vm",
+  "popular": 34
+}

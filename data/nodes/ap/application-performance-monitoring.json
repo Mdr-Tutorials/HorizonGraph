@@ -1,0 +1,46 @@
+{
+  "id": "application-performance-monitoring",
+  "name": "Application Performance Monitoring",
+  "aliases": [
+    "应用性能监控",
+    "应用性能管理",
+    "Application Performance Management"
+  ],
+  "abbreviation": "APM",
+  "type": "concept",
+  "ecosystems": [
+    "devops_tooling",
+    "cloud_native"
+  ],
+  "domains": [
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "distributed-tracing",
+      "context": "跟踪单个事务经过的函数、数据库和外部调用，定位耗时最多的一段。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "latency",
+      "context": "以响应时间及其基线作为判断应用快慢的主要依据。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "alerting",
+      "context": "响应时间或错误率越过设定阈值时通知维护人员。"
+    }
+  ],
+  "summary": "从应用内部采集响应时间、错误和调用链，以发现并定位性能问题。",
+  "description": "服务器的处理器和内存都很空闲，用户却抱怨页面要等五秒，只看机器指标解释不了这种情况。应用性能监控把视线移到程序内部：哪个接口慢，慢在数据库、外部接口，还是自己的代码。\n\n## 看些什么\n\n常见指标包括响应时间、错误率、请求量、实例数与可用时间。除汇总数字外，APM 还保留单次事务的明细，例如某次下单执行了哪几条 SQL、各用多久，因而能从“整体变慢”一路查到具体语句。\n\n## 数据从哪里来\n\n多数产品提供语言代理。以 Java 为例，代理可以在类加载时改写字节码，在框架和数据库驱动的调用前后插入计时，业务代码无需修改。OpenTelemetry 把这类做法称为零代码埋点，同时说明它通常覆盖的是所用的库，自己写的业务逻辑仍要手工埋点。\n\n## 成本与隐私\n\n埋点会带来一定开销，流量大时一般只采样部分请求，少数异常可能因此没有留下记录。采集的 SQL 参数和请求内容还可能含有个人信息，上线前应设置脱敏。\n\n## 与可观测性的关系\n\nAPM 侧重应用的已知性能指标和事务；可观测性的范围更宽，强调综合日志、指标和追踪，回答事先没有预料到的问题。如今许多厂商的产品两者兼有，名称的界线已不清晰。缩写 APM 有时也展开为“应用性能管理”，含义大体相同。\n\n## 参考\n\n- [AWS：What is Application Performance Monitoring?](https://aws.amazon.com/what-is/application-performance-monitoring/)\n- [Microsoft Learn：Application Insights 概述](https://learn.microsoft.com/en-us/azure/azure-monitor/app/app-insights-overview)\n- [OpenTelemetry 文档：Zero-code Instrumentation](https://opentelemetry.io/docs/concepts/instrumentation/zero-code/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "popular": 36
+}

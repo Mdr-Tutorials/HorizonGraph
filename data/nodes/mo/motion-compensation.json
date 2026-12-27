@@ -1,0 +1,36 @@
+{
+  "id": "motion-compensation",
+  "name": "Motion Compensation",
+  "aliases": [
+    "运动补偿",
+    "运动补偿预测",
+    "Motion-Compensated Prediction"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "graphics_gaming"
+  ],
+  "domains": [
+    "multimedia-codecs",
+    "signal-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "multimedia-codec-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "numerical-interpolation",
+      "context": "运动矢量精确到半像素或四分之一像素时，参考样本需要由相邻像素插值得到。"
+    }
+  ],
+  "summary": "用运动矢量从参考帧搬移图像块来预测当前帧，只编码差值。",
+  "description": "视频相邻帧往往大部分相同，只是物体或镜头挪动了位置。直接相减，移动的边缘会留下大片差值；运动补偿则先把参考帧里的内容按位移搬到新位置，再与当前帧相减，剩下的残差小得多，需要的比特也就更少。\n\n## 两个步骤\n\n**运动估计**在编码端进行：把当前帧分成块，在参考帧的一定范围内寻找最相似的位置，常用绝对差之和（SAD）或平方差之和衡量相似度，得到的偏移就是运动矢量。逐点搜索代价很高，实际编码器会采用快速搜索。\n\n**运动补偿**在编码端和解码端都要做：按运动矢量取出参考块作为预测值，解码端再加上残差还原画面。矢量常细到半像素或四分之一像素，落在像素之间的样本靠插值得出。\n\n## 权衡与误解\n\n块切得越小，预测越准，要传的矢量也越多，编码器需要在运动信息和残差之间分配码率。参考帧既可以是之前的画面，也可以是播放顺序上靠后、但已先解码的画面。\n\n运动矢量追求的是“预测便宜”，不一定等于物体的真实运动；在平坦或重复纹理区域，两者可能相差很远。这也是它与以估计真实位移场为目标的光流的差别。场景切换或快速闪光时找不到合适的参考，编码器会改用帧内预测。\n\n## 参考\n\n- [斯坦福 EE398A：Motion Estimation for Video Coding（PDF）](https://web.stanford.edu/class/ee398a/handouts/lectures/EE398a_MotionEstimation_2012.pdf)\n- [MDN：Web video codec guide](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Video_codecs)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 26
+}

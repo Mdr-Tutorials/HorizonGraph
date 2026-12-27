@@ -1,0 +1,32 @@
+{
+  "id": "quaternion",
+  "name": "Quaternion",
+  "aliases": [
+    "四元数",
+    "Quaternions"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "graphics_gaming",
+    "hardware_iot"
+  ],
+  "domains": [
+    "mathematics",
+    "graphics",
+    "robotics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "mathematical-foundations"
+    }
+  ],
+  "summary": "一个实部加三个虚部的数系，常用来表示三维旋转。",
+  "description": "单位复数乘法可以表示平面旋转，三维空间里起类似作用的是四元数。它写作 w+xi+yj+zk，虚数单位满足 i²=j²=k²=ijk=-1，由 Hamilton 提出。乘法满足结合律但不可交换，这正好对应“先绕 X 转再绕 Y 转”与反过来做结果不同。\n\n用于旋转的是长度为 1 的四元数。绕单位轴 u 转 θ 角，对应 w=cos(θ/2)，虚部为 sin(θ/2)·u；旋转向量时计算 q·v·q*，其中 q* 是共轭。连续两次旋转等于两个四元数相乘。与旋转矩阵的 9 个数相比它只存 4 个数，也只有“长度为 1”这一个约束，累积误差后重新归一化即可；与欧拉角相比，插值时不会遇到万向锁。\n\n姿态之间的平滑过渡通常用球面线性插值（slerp）。要当心 q 与 -q 表示同一个旋转：插值前若两者点积为负，应先把其中一个取反，否则会绕远路。\n\n实际使用中最多的错误来自约定不一致。有的库把实部放在最前，有的放在最后，glTF 就采用 XYZW 顺序；机器人与航天文献中还有 Hamilton 与 JPL 两种乘法约定。跨系统传递数据前必须核对。它与四叉树（quadtree）只是中文、英文名称相近，没有关联。\n\n## 参考\n\n- [Solà：Quaternion kinematics for the error-state Kalman filter](https://arxiv.org/abs/1711.02508)\n- [Khronos：glTF 2.0 规范](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html)\n- [Unity 脚本参考：Quaternion](https://docs.unity3d.com/ScriptReference/Quaternion.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 45
+}

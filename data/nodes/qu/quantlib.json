@@ -1,0 +1,57 @@
+{
+  "id": "quantlib",
+  "name": "QuantLib",
+  "aliases": [
+    "QuantLib 量化金融库",
+    "QuantLib C++",
+    "QuantLib-Python"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "fintech-ecosystem",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "quantitative-finance"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-data-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "black-scholes-model",
+      "context": "欧式期权的解析定价引擎采用 Black–Scholes–Merton 公式。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "cpp",
+      "context": "核心库用 C++ 编写，其他语言通过绑定调用。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "boost-cpp-libraries",
+      "context": "构建脚本把 Boost 列为必需依赖。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "observer-pattern",
+      "context": "行情或利率曲线变化时，依赖它们的金融工具会收到通知并重新计算。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "monte-carlo-method",
+      "context": "定价引擎可以换成蒙特卡洛模拟，用于没有解析公式的产品。"
+    }
+  ],
+  "summary": "用于金融工具建模、定价与风险管理的开源 C++ 库。",
+  "description": "给债券、互换、期权定价，需要日历、计息规则、利率曲线和数值算法等大量基础部件。QuantLib 把它们做成可复用的开源 C++ 库，项目自述的用途是实际业务中的建模、交易和风险管理。\n\n## 核心设计\n\n- 金融工具与定价引擎分离：同一份欧式期权可以换用解析公式、有限差分或蒙特卡洛引擎，便于互相验证。\n- 观察者模式：报价或利率曲线变化时，依赖它们的对象会收到通知；工具对象缓存结果，需要时才重算。\n\nQuantLib-SWIG 提供其他语言的绑定，目前包括 Python、C#、Java、Scala 和 R。许多用户只接触 Python 接口，但报错信息和类的层次仍来自 C++ 部分。\n\n## 边界\n\nQuantLib 是计算库，不提供行情数据，不连接交易所，也不是回测或自动下单平台。它算出的价格取决于输入的曲线、波动率和模型假设，结果能运行并不代表参数合理；日历或计息规则选错，是常见的误差来源。\n\n它与微软的 Qlib 只是名字相近：Qlib 面向用机器学习做投资研究，两者没有从属关系。许可证属于 OSI 认可的非 copyleft 类型。\n\n## 参考\n\n- [QuantLib 源代码与说明](https://github.com/lballabio/QuantLib)\n- [Implementing QuantLib：Financial instruments and pricing engines](https://leanpub.com/read/implementingquantlib/chap-instruments)\n- [QuantLib-SWIG：多语言绑定](https://github.com/lballabio/QuantLib-SWIG)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.quantlib.org/",
+  "abstraction_level": "framework_library",
+  "popular": 36
+}

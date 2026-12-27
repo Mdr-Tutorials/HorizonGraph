@@ -1,0 +1,39 @@
+{
+  "id": "thymeleaf",
+  "name": "Thymeleaf",
+  "aliases": [
+    "Thymeleaf 模板引擎"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "jvm-ecosystem"
+  ],
+  "domains": [
+    "web-services",
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "web-and-ui-library"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "java"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "html",
+      "context": "模板本身就是 HTML 文件，动态逻辑写在附加属性里。"
+    }
+  ],
+  "summary": "Java 服务端模板引擎，模板本身可作为 HTML 在浏览器打开。",
+  "description": "Thymeleaf 在服务器上把数据填进模板，生成 HTML 返回给浏览器，常与 Spring 一起使用。它的特点是“自然模板”：模板文件不经服务器处理，也能直接用浏览器打开并看到合理的样子，便于设计人员和开发人员共用一份文件。\n\n## 怎么做到的\n\n动态逻辑写在附加属性里，例如：\n\n`<td th:text=\"${item.price}\">0.99</td>`\n\n浏览器会忽略不认识的 `th:text`，显示示例值 0.99；服务器渲染时，则用真实价格替换标签内容。若要严格符合 HTML5，可以改用 `data-th-text` 形式。\n\n除 HTML 外，它还有 XML、TEXT、JAVASCRIPT、CSS 和 RAW 模板模式，可以用来生成邮件或脚本。\n\n## 与 Spring 集成时的差别\n\n单独使用时，标准方言以 OGNL 计算表达式；与 Spring 集成后换成 Spring 表达式语言（SpEL），并增加表单绑定等功能。集成包按 Spring 的大版本区分，选错会出现类找不到的问题。\n\n## 安全边界\n\n`th:text` 默认转义内容；`th:utext` 原样输出，用于用户输入时会带来跨站脚本风险。模板名称和表达式也不应由请求参数拼接而成。需要大量客户端交互的页面，仍要配合前端脚本或采用前后端分离。\n\n## 参考\n\n- [Thymeleaf 官网](https://www.thymeleaf.org/)\n- [教程：Using Thymeleaf 3.1](https://www.thymeleaf.org/doc/tutorials/3.1/usingthymeleaf.html)\n- [教程：Thymeleaf + Spring](https://www.thymeleaf.org/doc/tutorials/3.1/thymeleafspring.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.thymeleaf.org/",
+  "abstraction_level": "framework_library",
+  "popular": 34
+}

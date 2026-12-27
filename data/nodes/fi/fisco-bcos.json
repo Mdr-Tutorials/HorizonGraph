@@ -1,0 +1,57 @@
+{
+  "id": "fisco-bcos",
+  "name": "FISCO BCOS",
+  "aliases": [
+    "FISCO BCOS 联盟链平台",
+    "飞梭链",
+    "金链盟区块链平台"
+  ],
+  "type": "framework",
+  "ecosystems": [
+    "web3-blockchain-ecosystem"
+  ],
+  "domains": [
+    "blockchain-and-web3",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-and-cloud-framework"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "consortium-blockchain",
+      "context": "节点须经许可加入，并区分共识节点与只同步验证的观察节点。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "practical-byzantine-fault-tolerance",
+      "context": "共识模块实现了 PBFT，由 3f+1 个节点组成的群组可容忍 f 个作恶节点。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sm2",
+      "context": "国密版以 SM2 替换 ECDSA 对交易签名，并配合 SM3 与 SM4 完成哈希和加密。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "tikv",
+      "context": "面向大容量部署的 Max 形态接入 TiKV，做分布式事务提交与存储扩展。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "hyperledger-fabric",
+      "context": "同为机构间共建联盟链的开源底层平台；FISCO BCOS 沿用 Solidity 合约路线并原生支持国密算法。"
+    }
+  ],
+  "summary": "金链盟开源、面向机构协作的联盟链底层平台。",
+  "description": "几家机构想共同记账，又不愿把账本交给其中一方，也不适合放到人人可加入的公链上，这正是联盟链的场景。FISCO BCOS 是金融区块链合作联盟（深圳）（简称“金链盟”）开源工作组 2017 年推出的底层平台。\n\n## 共识与角色\n\n默认思路是拜占庭容错共识而非挖矿。文档介绍的 PBFT 在 3f+1 个节点中容忍 f 个作恶者，每轮更换打包区块的 leader。PBFT 的开销随节点数上升，于是又有 rPBFT：每轮只选一部分节点执行共识，并按区块高度定期轮换。观察节点只同步和验证数据，不参与投票。\n\n## 部署形态\n\n- Air：所有功能在一个进程内，适合学习与验证。\n- Pro：把接入层拆出来，便于多群组扩展。\n- Max：核心模块主备切换，执行器可多机部署，存储接入 TiKV，运维要求也最高。\n\n3.x 用流水线重叠打包、共识、执行、落盘四个阶段，并以确定性多合约并行方案把交易调度到多台机器执行。\n\n## 国密支持\n\n[国密方案](https://fisco-bcos-doc.readthedocs.io/zh-cn/latest/docs/design/guomi.html) 替换了签名、哈希、落盘加密和节点间 SSL 所用的算法，合约也须用国密版编译器，国密链与标准链的密钥、哈希和交易长度因此也不相同，立链时就要选定。它是搭链所用的软件，不是一条现成的公共网络。\n\n## 参考\n\n- [FISCO BCOS 文档：平台介绍](https://fisco-bcos-doc.readthedocs.io/zh-cn/latest/docs/introduction/introduction.html)\n- [FISCO BCOS 文档：关键特性](https://fisco-bcos-doc.readthedocs.io/zh-cn/latest/docs/introduction/key_feature.html)\n- [FISCO BCOS 文档：PBFT](https://fisco-bcos-doc.readthedocs.io/zh-cn/latest/docs/design/consensus/pbft.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/FISCO-BCOS/FISCO-BCOS",
+  "abstraction_level": "framework_library",
+  "popular": 28
+}

@@ -1,0 +1,47 @@
+{
+  "id": "tomasulo-algorithm",
+  "name": "Tomasulo's Algorithm",
+  "display_primary": "Tomasulo 算法",
+  "display_secondary": "Tomasulo's Algorithm",
+  "aliases": [
+    "Tomasulo 算法",
+    "托马苏洛算法",
+    "Tomasulo Algorithm"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "computer-architecture"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "computer-architecture"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "out-of-order-execution",
+      "context": "是硬件动态调度指令的一种具体方案，由保留站决定指令何时开始执行。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "register-renaming",
+      "context": "用保留站标签代替寄存器名来标识结果，从而避免读后写与写后写冲突。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "reorder-buffer",
+      "context": "原始算法不保证按程序顺序提交，理解这一缺口后才能看出重排序缓冲补上了什么。"
+    }
+  ],
+  "summary": "用保留站与公共数据总线动态调度指令的硬件算法。",
+  "description": "一台机器有多个运算单元，怎样让互不相关的指令同时执行，又不破坏程序原有的先后关系？IBM 的 R. M. Tomasulo 在 1967 年发表的论文给出了一种完全由硬件完成的办法，用在 System/360 Model 91 的浮点部分。\n\n## 两个关键部件\n\n- 保留站：每个运算单元前的等待区。指令发射到这里，操作数若已就绪就直接存入；若还没算出来，就记下“将由哪个保留站产生”的标签。\n- 公共数据总线（CDB）：运算完成后，结果连同标签一起广播，所有等待该标签的保留站和寄存器同时接收。\n\n指令于是经历三步：发射到保留站，等操作数齐备后执行，最后通过总线写出结果。哪条指令先凑齐操作数，哪条就先执行。\n\n## 为什么有效\n\n寄存器里登记的是“谁将给出我的新值”，而不是死守寄存器名，读后写和写后写冲突因此消失，效果相当于寄存器重命名。论文指出，它不要求编译器专门优化代码，硬件会在一小段指令范围内自行安排。\n\n## 局限与后续\n\n公共总线每次只能传送有限的结果，会成为瓶颈；标签比较电路也随保留站增多而变复杂。原始设计中指令完成的次序可能与程序不同，出现异常时难以恢复到精确的状态。后来的处理器加入重排序缓冲，让指令乱序执行、按序提交，同时支持推测执行。因此教材中的“带推测的 Tomasulo”与 1967 年的版本并不相同。\n\n## 参考\n\n- [Tomasulo（1967）：An Efficient Algorithm for Exploiting Multiple Arithmetic Units](https://www.cs.virginia.edu/~evans/greatworks/tomasulo.pdf)\n- [帝国理工学院讲义：Dynamic Scheduling with Tomasulo](https://www.doc.ic.ac.uk/~phjk/AdvancedCompArchitecture/Lectures/pdfs/Ch02-part1-DynamicSchedulingWithTomasulo.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 18
+}

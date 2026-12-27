@@ -1,0 +1,44 @@
+{
+  "id": "openblas",
+  "name": "OpenBLAS",
+  "aliases": [],
+  "type": "library",
+  "ecosystems": [
+    "native-cpp-ecosystem",
+    "ai_data_science"
+  ],
+  "domains": [
+    "high-performance-computing",
+    "scientific-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-data-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "matrix-multiplication",
+      "context": "为多种处理器分别编写 GEMM 计算内核，承担稠密矩阵相乘。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "blas",
+      "context": "以 BLAS 约定的例程名称与参数对外提供服务，内部换成按处理器调优的内核。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "lapack",
+      "context": "发行内容附带 LAPACK 与 LAPACKE 例程，并用优化后的 BLAS 为其加速。"
+    }
+  ],
+  "summary": "兼容 BLAS 接口、面向多种处理器优化的开源线性代数库。",
+  "description": "BLAS 只规定函数叫什么、参数怎么传，Netlib 的参考实现注重正确而不求快。OpenBLAS 则是一份跑得快的实现：接口不变，底层针对不同处理器换上手工调优的计算内核。程序通常无需改代码，换个库重新链接即可提速。\n\n## 来历与授权\n\n它以 GotoBLAS2 1.13 的 BSD 版本为起点继续开发，早期工作包括为 Intel Sandy Bridge 和龙芯 3A 优化矩阵乘法。项目采用三条款 BSD 许可，由志愿者维护，因此对新处理器的支持可能会晚一些。目前覆盖 x86、ARM、MIPS、POWER、RISC-V 等架构。\n\n## 使用要点\n\n- 除 BLAS 外，它一般还带有 LAPACK 及其 C 接口，解方程、求特征值也能用。\n- 它自带多线程。应用本身已经多线程时会互相争抢核心，官方建议用环境变量 `OPENBLAS_NUM_THREADS=1` 关掉库内线程。\n- 只处理稠密矩阵。稀疏问题应交给 SuiteSparse 之类的库，后者可以把 OpenBLAS 当作底层。\n- 它运行在 CPU 上，曾有 OpenCL 版本的尝试，2015 年后停止。\n\n安装 NumPy 时未必会注意到它，但 NumPy 构建时会自动寻找可用的 BLAS 库，OpenBLAS 就在候选之列，与 Intel 的 MKL、苹果的 Accelerate 并列。\n\n## 参考\n\n- [OpenBLAS 文档首页：Introduction 与 License](http://www.openmathlib.org/OpenBLAS/docs/)\n- [OpenBLAS 文档：FAQ](http://www.openmathlib.org/OpenBLAS/docs/faq/)\n- [NumPy 手册：BLAS and LAPACK 后端选择](https://numpy.org/doc/stable/building/blas_lapack.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "http://www.openmathlib.org/OpenBLAS/",
+  "abstraction_level": "framework_library",
+  "popular": 38
+}

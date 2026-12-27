@@ -1,0 +1,47 @@
+{
+  "id": "polkadot",
+  "name": "Polkadot",
+  "aliases": [
+    "波卡",
+    "波卡链",
+    "Polkadot 网络",
+    "DOT"
+  ],
+  "type": "protocol",
+  "ecosystems": [
+    "web3-blockchain-ecosystem"
+  ],
+  "domains": [
+    "blockchain-and-web3"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "blockchain-protocol"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "proof-of-stake",
+      "context": "采用提名权益证明：提名人用质押支持验证者，协议据此选出验证者集合。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "consensus",
+      "context": "BABE 负责持续出块，GRANDPA 负责把已有的链最终敲定，两者并行运行。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "wasm",
+      "context": "只要状态转换逻辑能编译成 WebAssembly 并遵守平行链协议，就可以作为平行链接入。"
+    }
+  ],
+  "summary": "让多条专用区块链共享安全性并互相通信的多链协议。",
+  "description": "一条新公链要自己招募验证者，还得另想办法与别的链打交道。Polkadot 把这两件事收进同一套协议：中央的中继链负责共识与安全，业务各异的平行链接在它上面。官方文档称它为 Layer-0，意思是它主要为其他链提供底座。\n\n## 分工方式\n\n平行链的收集人打包候选区块，交给中继链验证者检查可用性与有效性，再随中继链一起敲定。平行链因此不必单独维持一批验证者。链与链之间用跨共识消息格式（XCM）交换信息；接入比特币这类有自己终局规则的网络，则要靠桥。\n\n共识也拆成两层。BABE 按时隙随机分配出块权，允许短暂分叉；GRANDPA 对整段链投票，敲定之后不可回退。这样出块不必等待终局确认。\n\n## 容易过时的说法\n\n早期资料会讲平行链插槽拍卖和众贷，这套机制已被弃用，现在的做法是购买核心时间（coretime），按月批量获取或续期。DOT 是网络的原生代币，用于质押、治理和支付资源，它与协议本身是两回事。\n\n## 参考\n\n- [Polkadot 文档：中继链概览](https://developers.polkadot.com/reference/polkadot-hub/consensus-and-security/relay-chain/)\n- [Polkadot 文档：权益证明共识](https://developers.polkadot.com/reference/polkadot-hub/consensus-and-security/pos-consensus/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://polkadot.com",
+  "abstraction_level": "runtime_vm",
+  "popular": 42
+}

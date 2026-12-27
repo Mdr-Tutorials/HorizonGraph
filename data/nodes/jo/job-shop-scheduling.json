@@ -1,0 +1,47 @@
+{
+  "id": "job-shop-scheduling",
+  "name": "Job Shop Scheduling",
+  "abbreviation": "JSSP",
+  "aliases": [
+    "作业车间调度",
+    "车间作业调度",
+    "作业车间调度问题",
+    "Job Shop Problem"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "enterprise_industry",
+    "industrial-automation-ecosystem"
+  ],
+  "domains": [
+    "operations-research"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "optimization-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "combinatorial-optimization"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "constraint-programming",
+      "context": "以任务的开始时间为变量，用先后约束与同机不重叠约束建模并搜索最短工期。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "simulated-annealing",
+      "context": "大规模实例可用模拟退火在各机器的加工次序之间搜索较短的工期。"
+    }
+  ],
+  "summary": "给多个作业的有序工序安排机器和时间，通常要求总完工时间最短。",
+  "description": "一个车间里有若干台机器和一批作业。每个作业由一串工序组成，工序的先后固定，每道工序指定在某台机器上加工，耗时已知。同一台机器同一时刻只能处理一道工序，工序一旦开始就不能中断。作业车间调度要决定每道工序何时开始，最常见的目标是让最后一个作业尽早完工，这个时间称为最大完工时间（makespan）。\n\n## 难在哪里\n\n工序时间给定以后，真正要决定的是每台机器上各道工序的先后次序。次序一旦定下，工期就等于由先后关系构成的有向图中最长路径的长度。可能的次序组合随规模迅速膨胀，最小化最大完工时间已被证明是强 NP 难的；除特殊情形外，不能指望有高效的通用精确算法。小规模实例可以交给约束规划求解器求最优并给出证明，大规模实例多用启发式、局部搜索或模拟退火换取可接受的解。\n\n## 与相近问题的区别\n\n如果所有作业都按同一顺序经过全部机器，就是流水车间，它是作业车间的特例。操作系统的进程调度通常允许抢占，任务也在运行中不断到达，关注点和模型都不同。现实排产还有换模时间、人员班次和设备故障，经典模型的“最优”只对写进模型的约束成立。\n\n## 参考\n\n- [Google OR-Tools：The Job Shop Problem](https://developers.google.com/optimization/scheduling/job_shop)\n- [van Laarhoven、Aarts 与 Lenstra：Job Shop Scheduling by Simulated Annealing](https://ir.cwi.nl/pub/5966/5966D.pdf)\n- [Mastrolilli 与 Svensson：Hardness of Approximating Flow and Job Shop Scheduling Problems](https://theory.epfl.ch/osven/Ola%20Svensson_publications/JACM11.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 30
+}

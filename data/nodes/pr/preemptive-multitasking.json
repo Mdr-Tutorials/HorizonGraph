@@ -1,0 +1,43 @@
+{
+  "id": "preemptive-multitasking",
+  "name": "Preemptive Multitasking",
+  "aliases": [
+    "抢占式多任务",
+    "抢占式多任务处理",
+    "抢占式调度",
+    "抢占",
+    "Preemption",
+    "Preemptive Scheduling"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "operating_systems"
+  ],
+  "domains": [
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "os-mechanism"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "interrupt",
+      "context": "由定时器中断周期性打断正在运行的任务，使内核在任务不配合时也能收回处理器。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "context-switch",
+      "context": "抢占发生后保存被打断任务的现场，再恢复下一个任务的现场继续执行。"
+    }
+  ],
+  "summary": "操作系统可强制中断运行中的任务，并把处理器交给其他任务。",
+  "description": "抢占式多任务指操作系统有权在任务没有主动让出的情况下暂停它，把处理器分给别的任务。它解决的是控制权问题：处理器正在执行用户程序时，内核代码并没有在运行，那么内核靠什么把控制权拿回来？\n\n答案是硬件定时器。内核在启动时设好中断处理程序并开启定时器，之后每隔一段时间产生一次中断，当前任务被停下，内核随即取得处理器，再决定让它继续还是换人。以 Windows 为例，每个线程分得一个时间片（微软文档给出的量级约为 20 毫秒），用完即被挂起，系统保存其上下文并恢复队列中下一个线程。\n\n与之相对的是**协作式多任务**：任务要靠系统调用或显式让出（yield）交回控制权，早期 Macintosh 系统即采用这种方式。它实现简单，但只要有一个程序陷入死循环，整台机器就可能失去响应。今天的协程和单线程事件循环仍在应用层使用协作方式。\n\n抢占只说明“能不能打断”，不说明“接下来选谁”，后者由轮转、优先级等调度策略决定。它也不等于并行：单核上任何时刻仍只有一个任务在跑。代价是任务可能停在两条指令之间的任意位置，访问共享数据就必须加锁或使用原子操作。\n\n## 参考\n\n- [OSTEP 第 6 章：Mechanism: Limited Direct Execution（PDF）](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf)\n- [Microsoft Learn：Multitasking](https://learn.microsoft.com/en-us/windows/win32/procthread/multitasking)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "kernel_os",
+  "popular": 40
+}

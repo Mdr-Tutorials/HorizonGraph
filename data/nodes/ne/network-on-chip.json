@@ -1,0 +1,43 @@
+{
+  "id": "network-on-chip",
+  "name": "Network on Chip",
+  "abbreviation": "NoC",
+  "aliases": [
+    "片上网络",
+    "NoC",
+    "Network-on-Chip",
+    "片上互连网络"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "digital-design",
+    "computer-architecture"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "computer-architecture"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "soc-architecture",
+      "context": "作为片上系统内部的通信子系统，连接处理器、存储器与外设控制器。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "packet-switching",
+      "context": "模块之间的数据切成数据包，由片上路由器逐跳转发，共享同一组连线。"
+    }
+  ],
+  "summary": "用路由器和共享链路在芯片内部各模块之间传递数据包的互连方式。",
+  "description": "片上网络（NoC）把计算机网络的思路搬进芯片：处理器核、存储器、加速器和外设控制器不再两两拉专线，而是接到一张共用的网络上，彼此发送数据包。2001 年 Dally 与 Towles 的论文以“路由数据包，而不是布线”为题，概括了这一主张。\n\n## 要解决的问题\n\n模块少时，总线简单够用；模块增多后，总线同一时刻通常只能服务有限的通信，成为瓶颈，而大量专用长线的延迟和串扰又难以预估。论文把总线称为网络的一种退化形式：网络带宽更高，并支持多组通信同时进行；规整的连线也让电气特性更可控，模块接口统一后更便于复用。\n\n## 基本组成\n\n典型结构由网络接口、路由器和链路构成。网络接口把模块的读写请求打包，路由器根据目的地选择输出端口，链路连接相邻路由器。数据包常被拆成更小的流控单元（flit），虚通道则让不同数据流分享同一条物理链路而不互相堵死。网格、环等拓扑在延迟、面积和布线难度之间各有取舍。\n\n## 与互联网的差别\n\n片上网络距离短、连线多，但缓冲区占用的面积和功耗十分宝贵，所以协议比 TCP/IP 精简得多。它也不是免费的：路由器要占面积，每一跳都会增加延迟；只有几个模块的小芯片往往仍用总线或交叉开关。\n\n缩写 NOC 在软件度量中另指“子类数目”，与此无关。\n\n## 参考\n\n- [Dally、Towles：Route Packets, Not Wires: On-Chip Interconnection Networks（DAC 2001）](http://cva.stanford.edu/publications/2001/onchip_dac01.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 18
+}

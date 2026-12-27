@@ -1,0 +1,36 @@
+{
+  "id": "feature-pyramid-network",
+  "name": "Feature Pyramid Network",
+  "aliases": [
+    "特征金字塔网络",
+    "特征金字塔"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "computer-vision",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cnn",
+      "context": "以卷积骨干网络各阶段输出的特征图为输入，补上自顶向下通路与横向连接。"
+    }
+  ],
+  "abbreviation": "FPN",
+  "summary": "把高层语义逐级传回高分辨率特征图、用于多尺度检测的网络结构。",
+  "description": "同一张照片里，远处的行人可能只有几十像素，近处的汽车却占去半幅画面。卷积网络越深，语义越强，但分辨率越低；浅层看得清细节，却不懂内容。早期做法是把图像缩放成多个尺寸分别计算，代价很高。特征金字塔网络（FPN）改为利用网络内部本来就有的多级特征图。\n\n## 结构\n\n自底向上的部分就是普通骨干网络的前向计算。自顶向下的部分从最深一层开始，每次把特征图放大两倍，再与同尺寸的浅层特征相加；浅层特征先经过 1×1 卷积统一通道数，这一步称为横向连接。相加后再用 3×3 卷积减轻上采样造成的混叠，最终得到各级通道数一致、语义都较强的特征图。\n\n检测头在每一级上共享参数，小物体交给高分辨率层，大物体交给低分辨率层。\n\n## 与相似结构的区别\n\nU-Net 也有自顶向下加跳跃连接的形状，但通常只在最精细的一层输出结果；FPN 则在每一级都做预测。SSD 同样使用多级特征，却没有把高层语义传回浅层。FPN 不是独立的检测器，需要接在骨干网络和检测头之间使用。\n\n## 参考\n\n- [Feature Pyramid Networks for Object Detection](https://arxiv.org/abs/1612.03144)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

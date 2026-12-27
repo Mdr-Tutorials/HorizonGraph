@@ -1,0 +1,54 @@
+{
+  "id": "deepmd-kit",
+  "name": "DeePMD-kit",
+  "aliases": [
+    "DeePMD-kit 深度势能框架",
+    "深度势能工具包",
+    "DeePMD",
+    "deepmd-kit"
+  ],
+  "type": "framework",
+  "ecosystems": [
+    "python-ecosystem",
+    "dl-framework-ecosystem"
+  ],
+  "domains": [
+    "computational-chemistry",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "engineering-and-scientific-framework"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "machine-learned-interatomic-potential",
+      "context": "实现深度势能方法，用神经网络拟合原子间相互作用。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "pytorch",
+      "context": "作为可选训练与推理后端之一。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "tensorflow",
+      "context": "作为可选训练与推理后端之一。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "lammps",
+      "context": "训练好的势函数可由 LAMMPS 加载，驱动大规模分子动力学。"
+    }
+  ],
+  "summary": "训练和部署深度势能模型的开源软件，用于分子动力学模拟。",
+  "description": "分子动力学要反复计算原子受力。用量子力学算，精度高但体系稍大就算不动；用经验力场算，速度快却未必准确。深度势能（Deep Potential）走中间路线：先用量子力学算出一批样本，再让神经网络学会“原子怎么排列，能量和受力就是多少”。DeePMD-kit 是实现这套方法的开源软件，2017 年首次发布，采用 LGPL-3.0 许可证。\n\n## 从数据到模拟\n\n1. 准备参考数据：不同原子构型及其能量、受力。\n2. 选择描述原子周围环境的模型并训练，也可以在预训练模型上微调。\n3. 测试、压缩并导出模型。\n4. 在 LAMMPS、ASE、GROMACS 等程序中加载，代替原来的力场运行模拟。\n\n训练后端可选 TensorFlow、PyTorch、JAX 或 Paddle，但并非每种模型都支持全部后端，官方文档逐项标注了兼容情况。\n\n## 精度从哪里来\n\n提出该方法的论文指出，网络设计保留了问题本身的对称性，计算量随体系大小线性增长，在所测试的体系上结果与原始量子力学数据几乎无法区分。这里的前提是训练数据覆盖得到：模型学到的是参考计算，参考方法的误差会一并继承；遇到训练集中没有的结构或化学环境，预测可能失准，需要补充数据再训练。\n\n名称上，“深度势能”是方法，DeePMD 指用它做分子动力学，DeePMD-kit 才是软件包。\n\n## 参考\n\n- [GitHub：deepmodeling/deepmd-kit](https://github.com/deepmodeling/deepmd-kit)\n- [Zhang 等：Deep Potential Molecular Dynamics（arXiv:1707.09571）](https://arxiv.org/abs/1707.09571)\n- [Zeng 等：DeePMD-kit v2（arXiv:2304.09409）](https://arxiv.org/abs/2304.09409)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://docs.deepmodeling.com/projects/deepmd/en/stable/",
+  "abstraction_level": "framework_library",
+  "popular": 9
+}

@@ -1,0 +1,54 @@
+{
+  "id": "nx-build-system",
+  "name": "Nx",
+  "aliases": [
+    "Nx 单仓构建系统",
+    "Nx 构建系统",
+    "Nx Build System"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "node-js-ecosystem",
+    "devops_tooling",
+    "cicd-ecosystem"
+  ],
+  "domains": [
+    "web-development",
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-and-build-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "build-system",
+      "context": "读取项目依赖后安排任务顺序，并缓存和并行执行构建与测试。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "git",
+      "context": "nx affected 借助 Git 找出分支改动的文件，再推算受影响的任务。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "turborepo",
+      "context": "两者都面向 JavaScript 单仓，提供任务图调度与本地、远程缓存。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "vite",
+      "context": "官方插件读取 Vite 配置文件，自动推断构建、开发和预览任务。"
+    }
+  ],
+  "summary": "分析单仓内项目依赖、按需运行并缓存构建与测试任务的构建系统。",
+  "description": "单仓里的项目越多，每次提交都全部重新构建和测试就越不现实。Nx 的思路是先弄清楚项目之间谁依赖谁，再只做必要的工作。\n\n## 两张图\n\n项目图来自代码本身：Nx 读取 TypeScript 导入、`package.json` 依赖等信息，得出项目之间的联系。任务图则针对某条命令临时生成，例如规定“构建前先构建所依赖的项目”之后，互不依赖的构建会并行执行，依赖它们的应用最后构建。\n\n## 少做重复工作\n\n运行任务前，Nx 会对源文件、相关配置、外部依赖版本等输入计算哈希。哈希与以前相同，就直接恢复当时的输出文件和终端日志。远程缓存让开发者与持续集成机器共享结果。`nx affected` 更进一步，根据改动的文件挑出需要重跑的任务，其余不再触发。\n\n## 边界\n\nNx 面向 JavaScript 和 TypeScript 单仓，通过插件也能纳入 Gradle 等其他技术栈的项目。它负责调度，真正的编译、打包和测试仍由 Vite 等工具完成。缓存能否信任取决于输入声明是否完整：任务若读取了没有声明的文件或环境信息，就可能得到过期结果。远程缓存和跨机器分发与配套的 Nx Cloud 服务有关，不能都算作命令行工具自带的功能。此处的 Nx 与任天堂 NX、西门子 NX 无关。\n\n## 参考\n\n- [Nx 文档：What is Nx?](https://nx.dev/docs/getting-started/intro)\n- [Nx 文档：How Nx works](https://nx.dev/docs/getting-started/how-nx-works)\n- [Nx 文档：Run Only Tasks Affected by a PR](https://nx.dev/docs/features/ci-features/affected)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://nx.dev/",
+  "abstraction_level": "application_tool",
+  "popular": 28
+}

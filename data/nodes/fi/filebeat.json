@@ -1,0 +1,51 @@
+{
+  "id": "filebeat",
+  "name": "Filebeat",
+  "aliases": [
+    "Filebeat 日志采集器",
+    "Filebeat 日志采集代理"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "devops_tooling",
+    "big-data-ecosystem"
+  ],
+  "domains": [
+    "devops",
+    "data-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "elastic-stack",
+      "context": "是 Elastic Stack 中 Beats 系列的一员，专门负责采集日志文件。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "elastic"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "logstash",
+      "context": "Filebeat 可把事件发往 Logstash，由 Logstash 完成较复杂的解析与加工。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "fluent-bit",
+      "context": "两者都作为轻量代理部署在主机上读取日志并转发。"
+    }
+  ],
+  "summary": "Elastic 出品的轻量日志采集代理，跟踪文件新增内容并转发。",
+  "description": "日志散落在每台服务器的磁盘上，出事时逐台登录翻找既慢又容易遗漏。Filebeat 作为代理装在这些机器上，持续读取指定的日志文件，把新增内容送到 Elasticsearch 或 Logstash 集中处理。\n\n## 输入与收割器\n\n配置里的“输入”负责按路径规则寻找文件，每找到一个就启动一个“收割器”逐行读取。两者交出的事件由底层的 libbeat 框架汇总，再发往输出端。一个 Filebeat 实例只能配置一种输出。\n\n读到哪里了，记录在本地的注册表文件中。下游暂时不可用时，它会记住最后发送的位置，恢复后接着读；进程重启也依靠这份记录回到原处。文件可能改名或移动，所以它靠唯一标识而不是文件名来辨认。\n\n## 常见的坑\n\n收割器运行期间会一直占着文件句柄，日志被删除后磁盘空间可能迟迟不释放，需要用关闭条件来控制。如果每天产生大量新文件，注册表也会不断变大。\n\nFilebeat 的定位是“搬运”。它能做简单处理，复杂的解析和字段加工通常放到 Logstash 或 Elasticsearch 一侧。采集指标则由同系列的其他 Beats 负责。\n\n## 参考\n\n- [Elastic 文档：Filebeat](https://www.elastic.co/docs/reference/beats/filebeat/)\n- [Elastic 文档：Filebeat 如何工作](https://www.elastic.co/docs/reference/beats/filebeat/how-filebeat-works)\n- [Elastic 文档：配置输出](https://www.elastic.co/docs/reference/beats/filebeat/configuring-output)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.elastic.co/beats/filebeat",
+  "abstraction_level": "application_tool",
+  "popular": 22
+}

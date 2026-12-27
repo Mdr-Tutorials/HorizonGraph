@@ -1,0 +1,53 @@
+{
+  "id": "autoware",
+  "name": "Autoware",
+  "aliases": [
+    "Autoware 自动驾驶软件栈",
+    "Autoware Core/Universe",
+    "Autoware.AI",
+    "Autoware.Auto"
+  ],
+  "type": "framework",
+  "ecosystems": [
+    "robotics-ecosystem"
+  ],
+  "domains": [
+    "autonomous-driving",
+    "robotics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "engineering-and-scientific-framework"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "autonomous-driving",
+      "context": "提供从感知、定位、规划到车辆控制的完整软件模块。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "ros-2",
+      "context": "现行 Core/Universe 版本以 ROS 2 软件包的形式组织和通信。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "carla-simulator",
+      "context": "CARLA 官方集成了 Autoware，可让 Autoware 软件栈在仿真中闭环控制车辆。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "baidu-apollo",
+      "context": "同为开放的自动驾驶软件平台，可在搭建研究或量产原型时对照选择。"
+    }
+  ],
+  "summary": "由 Autoware 基金会维护、基于 ROS 2 的开源自动驾驶软件栈。",
+  "description": "Autoware 是一套开源的自动驾驶软件，覆盖从传感器数据到控制指令的完整链路，采用 Apache-2.0 许可证。研究团队和车企可以在它的基础上替换或增加模块，不必从零搭建整套系统。\n\n## 三代演进\n\n- Autoware.AI：2015 年首次发布，基于 ROS 1。模块耦合较紧、缺少明确的架构设计，已于 2022 年底停止维护。\n- Autoware.Auto：转向 ROS 2，并重写了代码，但新人参与和合入新功能的门槛偏高。\n- Autoware Core/Universe：2022 年起的现行结构，同样基于 ROS 2。\n\n因此在查找教程时，应先确认它对应哪一代，旧版的软件包和启动方式不能直接套用。\n\n## 架构思路\n\n官方把设计称为“微自动驾驶”（microautonomy）：将自动驾驶拆成许多输入输出清晰、可以替换的小模块。Core 收录由基金会维护、测试要求较严的基础包；Universe 由社区贡献者维护，用来试验新算法和新硬件。依赖只能从 Universe 指向 Core，成熟的包可以再吸收进 Core。\n\n项目由 2018 年成立的非营利组织 Autoware Foundation 管理。需要区分的是，ROS 2 提供通用的机器人通信与工具，Autoware 则是在其上实现驾驶功能的应用层软件。拿到源码也不等于拥有可以上路的车辆，适配、标定、安全论证和当地许可仍需使用者完成。\n\n## 参考\n\n- [Autoware 文档：Autoware concepts](https://docs.autoware.org/main/design/autoware-concepts/)\n- [Autoware 文档：History of Autoware](https://docs.autoware.org/main/design/autoware-concepts/difference-from-ai-and-auto/)\n- [Autoware 源码仓库](https://github.com/autowarefoundation/autoware)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://autoware.org/",
+  "abstraction_level": "framework_library",
+  "popular": 34
+}

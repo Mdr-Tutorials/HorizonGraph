@@ -1,0 +1,49 @@
+{
+  "id": "policy-iteration",
+  "name": "Policy Iteration",
+  "aliases": [
+    "策略迭代",
+    "策略迭代算法"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "reinforcement-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "reinforcement-learning-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "bellman-equation",
+      "context": "策略评估阶段求解当前策略对应的贝尔曼期望方程，得到各状态的价值。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dynamic-programming",
+      "context": "利用后继状态的价值估计逐个更新当前状态，属于已知模型时的动态规划算法。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "markov-decision-process",
+      "context": "需要完整的状态转移概率与奖励，才能进行期望形式的评估和改进。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "value-iteration",
+      "context": "两者求解同一类已知模型的决策过程；策略迭代在每轮改进前完整评估策略，单轮较重而轮数往往较少。"
+    }
+  ],
+  "summary": "交替执行策略评估与策略改进，直至策略不再变化的规划算法。",
+  "description": "假设一个马尔可夫决策过程的转移概率和奖励都已知，如何找到最优策略？策略迭代从任意一个策略出发，重复两个步骤。\n\n- 策略评估：固定当前策略，算出从每个状态开始长期能得到多少回报。\n- 策略改进：在每个状态改选按这份价值看来最好的动作，得到新的贪心策略。\n\n策略改进定理保证新策略不会比旧策略差；如果没有任何状态能够改进，当前策略就已最优。有限决策过程只有有限多个确定性策略，因此算法会在有限轮内结束。Sutton 与 Barto 的教材指出，它常常只需出人意料的少数几轮。Ronald Howard 在 1960 年的著作中为马尔可夫决策过程给出了这一方法。\n\n## 与价值迭代的差别\n\n评估步骤本身通常也是迭代计算，可能要多次扫描全部状态，这是策略迭代的主要开销。实际实现会用上一策略的价值作为初值来加速。若把评估截断为只扫描一遍，就得到价值迭代；介于两者之间、每次扫描若干遍的做法也能收敛。\n\n“评估与改进相互推动”的思路并不限于已知模型的情形，教材称之为广义策略迭代，SARSA 等依靠采样的控制算法也沿用这一结构。不过策略迭代本身要求已知模型，并且要遍历状态，状态数极多时难以直接使用。\n\n## 参考\n\n- [Sutton & Barto：4.3 Policy Iteration](http://incompleteideas.net/book/ebook/node43.html)\n- [Sutton & Barto：Reinforcement Learning: An Introduction（第 2 版全文）](http://incompleteideas.net/book/RLbook2020.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 33
+}

@@ -1,0 +1,32 @@
+{
+  "id": "microfacet-theory",
+  "name": "Microfacet Theory",
+  "aliases": [
+    "微表面理论",
+    "微平面理论",
+    "微表面模型",
+    "Microfacet Model"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "graphics_gaming"
+  ],
+  "domains": [
+    "graphics",
+    "real-time-rendering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "real-time-rendering-concept"
+    }
+  ],
+  "summary": "把粗糙表面看作大量微小镜面，用统计分布推导反射特性的理论。",
+  "description": "磨砂不锈钢与镜面不锈钢可以是同一种材料，差别在于表面起伏。微表面理论认为，肉眼看来平整的表面，在更小的尺度上由许多朝向各异的小平面组成，每个小平面按简单的规律反射光。渲染时不必真的建出这些起伏，只需知道它们朝向的统计规律。\n\n## 三个组成部分\n\n在常用的 Cook–Torrance 形式中，镜面反射由三项决定：\n\n- 法线分布：有多少小平面正好朝向能把光反射到眼睛的方向，它决定高光的大小和形状。\n- 遮蔽与阴影：小平面会互相挡住入射光或反射光，这一项用来避免凭空多出能量。\n- 菲涅耳项：反射比例随角度变化，越接近掠射，反射越强。\n\n## GGX 的由来\n\n法线分布有多种选择。Trowbridge 与 Reitz 在 1975 年提出的分布，后来在 Walter 等人 2007 年的论文中被称为 GGX。它的特点是衰减较慢，高光周围有较长的光晕，与许多真实材料接近，因此被实时渲染器和离线渲染器广泛采用。\n\n## 适用范围\n\n基本模型只计算光在小平面上反射一次的情况，表面很粗糙时会丢失能量，画面偏暗，需要额外补偿。它假设细节小到无法分辨，肉眼可见的划痕或亮片要用其他方法表现。它也不是 BRDF 的同义词，而是构造 BRDF 的一种途径；Walter 等人的论文就把它扩展到了透射。\n\n## 参考\n\n- [PBRT 第 4 版：Roughness Using Microfacet Theory](https://pbr-book.org/4ed/Reflection_Models/Roughness_Using_Microfacet_Theory)\n- [Walter 等 2007：Microfacet Models for Refraction through Rough Surfaces](https://www.cs.cornell.edu/~srm/publications/EGSR07-btdf.html)\n- [Google Filament 设计文档](https://google.github.io/filament/Filament.md.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 22
+}

@@ -1,0 +1,45 @@
+{
+  "id": "force-directed-graph-drawing",
+  "name": "Force-Directed Graph Drawing",
+  "aliases": [
+    "力导向布局",
+    "力导向图",
+    "力导向图布局",
+    "弹簧嵌入算法",
+    "Force-Directed Layout",
+    "Spring Embedder"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "web_frontend"
+  ],
+  "domains": [
+    "data-visualization",
+    "data-structures-and-algorithms"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "visualization-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "quadtree",
+      "context": "节点较多时可用四叉树聚合远处节点，近似计算两两之间的斥力。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "simulated-annealing",
+      "context": "部分算法用模拟退火或类似的“降温”策略，逐步减小移动幅度并设法避开较差的局部解。"
+    }
+  ],
+  "summary": "把图当作受力系统，迭代求出节点位置的布局方法。",
+  "description": "力导向布局用来回答一个问题：只知道谁和谁相连，节点该画在哪里？它把图想象成物理系统，相连的节点像被弹簧拉近，所有节点又彼此排斥。程序反复计算合力并移动节点，直到系统接近平衡，相互联系紧密的节点往往聚在一起。\n\n## 代表算法\n\n- Eades（1984）用弹簧与斥力的比喻处理小规模的图。\n- Kamada 与 Kawai（1989）让画面距离尽量接近图中的最短路径长度，转为最小化能量。\n- Fruchterman 与 Reingold（1991）只在相邻节点间计算引力、在所有节点对之间计算斥力，并用“温度”限制每步位移。\n\n更早的 Tutte 重心法（1963）也常被视为这一脉络的起点。\n\n## 代价与误读\n\n直接计算所有节点对的斥力，每轮需要平方级的运算。D3 的多体力改用四叉树和 Barnes–Hut 近似，把单次计算降到约 n log n。规模变大后还容易卡在局部最优，基础算法对几百个以上节点的图效果就会变差，多层次方法是常见的改进方向。\n\n结果通常依赖初始位置和参数，重跑一次可能旋转或变形。画面上的横纵坐标没有固定含义，两个节点挨得近，也不能单独作为它们关系密切的证据。层级明确的数据，用树形或分层布局往往更清楚。\n\n## 参考\n\n- [Kobourov：Spring Embedders and Force Directed Graph Drawing Algorithms](https://arxiv.org/abs/1201.3011)\n- [D3：Many-body force](https://d3js.org/d3-force/many-body)\n- [D3：d3-force](https://d3js.org/d3-force)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 30
+}

@@ -1,0 +1,52 @@
+{
+  "id": "codecov",
+  "name": "Codecov",
+  "aliases": [
+    "Codecov 覆盖率服务",
+    "Codecov 代码覆盖率平台"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "devops_tooling",
+    "cicd-ecosystem"
+  ],
+  "domains": [
+    "software-testing",
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "saas"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "code-coverage",
+      "context": "汇总持续集成上传的覆盖率报告，据此给出整体与改动部分的结果。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "github-actions",
+      "context": "官方提供专用 Action，在工作流中校验并运行上传工具。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "lcov",
+      "context": "可以直接接收 LCOV 文本格式的覆盖率报告。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "jacoco",
+      "context": "可以接收 JaCoCo 生成的 XML 覆盖率报告。"
+    }
+  ],
+  "summary": "接收 CI 上传的覆盖率报告，并在合并请求中展示覆盖变化的在线服务。",
+  "description": "各语言的覆盖率工具通常只在本地或构建机上留下报告，评审者很难一眼看出“这次改动测了没有”。Codecov 接收持续集成上传的报告，归并后把结果放回代码评审页面。它自己不运行测试，也不采集覆盖数据。\n\n## 两种状态检查\n\n`project` 状态看整个项目的覆盖率，并与基准提交比较；`patch` 状态只看本次改动涉及的行。后者对老项目尤其有用：整体覆盖率很低时，仍可要求新代码有测试。两者都能设置目标和允许的波动，用来拦截不达标的合并请求。\n\n## 2021 年的安全事件\n\n2021 年 4 月，Codecov 披露其 Bash Uploader 脚本自当年 1 月 31 日起多次被未授权修改。攻击者利用镜像构建过程中的失误取得了改写脚本的凭证，篡改后的脚本可把用户 CI 环境中的信息发往外部服务器。这起软件供应链事件说明，在流水线里直接下载并执行远程脚本，等于把构建环境中的密钥交给了脚本来源。\n\n2022 年 11 月，应用监控公司 Sentry 宣布收购 Codecov。覆盖率只说明代码被执行过，不能证明断言有效，把它当作唯一的质量指标容易催生无意义的测试。\n\n## 参考\n\n- [Codecov 文档：状态检查](https://docs.codecov.com/docs/commit-status)\n- [Codecov：Bash Uploader 安全更新](https://about.codecov.io/security-update/)\n- [Sentry：收购 Codecov 公告](https://sentry.io/about/press-releases/sentry-acquires-codecov/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://about.codecov.io/",
+  "abstraction_level": "application_tool",
+  "popular": 34
+}

@@ -1,0 +1,47 @@
+{
+  "id": "byte-pair-encoding",
+  "name": "Byte Pair Encoding",
+  "abbreviation": "BPE",
+  "aliases": [
+    "字节对编码",
+    "BPE",
+    "BPE 分词",
+    "Byte-Pair Encoding"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "natural-language-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "natural-language-processing-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "tokenization",
+      "context": "以语料中学到的合并规则切分子词，是分词总过程的一种具体算法。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "greedy-algorithm",
+      "context": "训练时每一步都只合并当前出现次数最多的相邻符号对，不回头修改先前的合并。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "utf-8",
+      "context": "字节级变体先把文本编码成 UTF-8 字节，再在字节序列上学习合并，从而避免未登录字符。"
+    }
+  ],
+  "summary": "反复合并高频相邻符号来构造子词词表的切分算法。",
+  "description": "按整词建词表，遇到训练时没见过的词就束手无策；按单字符切分，序列又太长。字节对编码取中间路线：常见词保留为一个单位，罕见词拆成若干较短的片段。\n\n## 从压缩到分词\n\n这个办法最早是 Philip Gage 在 1994 年发表的数据压缩算法，思路是把最常见的相邻字节对换成一个没用过的字节。Sennrich、Haddow 和 Birch 在 2016 年把它改用于神经机器翻译，合并的对象由字节换成字符或字符串，目的也从省空间变成得到固定大小、又能覆盖开放词汇的词表。\n\n## 两个阶段\n\n训练阶段从单个符号出发，统计所有相邻符号对，合并最常见的一对并写入词表，重复到预定次数。合并次数是主要的超参数，通常不跨越预先切好的词边界。编码阶段不再统计，只按学到的先后顺序把合并规则套到新文本上。例如学过 low 和词尾 er 之后，没见过的 lower 可以切成 low 加 er。\n\n切分依据是频率而不是词义，结果未必与词根、词缀吻合。训练语料以某种语言为主时，词表也会偏向它，其他语言的同样内容往往要用更多 token。BPE 只是分词这一总过程中的一种算法，另一种常用的子词方法是 unigram 语言模型切分。\n\n## 参考\n\n- [Sennrich 等：Neural Machine Translation of Rare Words with Subword Units](https://aclanthology.org/P16-1162/)\n- [Jurafsky 与 Martin：Words and Tokens（第 2 章）](https://web.stanford.edu/~jurafsky/slp3/2.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 33
+}

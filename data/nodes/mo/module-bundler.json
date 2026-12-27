@@ -1,0 +1,41 @@
+{
+  "id": "module-bundler",
+  "name": "Module Bundler",
+  "aliases": [
+    "模块打包器",
+    "前端打包器",
+    "JavaScript Bundler"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "node-js-ecosystem",
+    "web_frontend"
+  ],
+  "domains": [
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "web-frontend-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "directed-graph",
+      "context": "把模块作为节点、导入关系作为有向边建立依赖图，再决定哪些代码放进同一个文件。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "source-map",
+      "context": "产物与源码差异很大，常附带映射文件，让调试器把报错位置还原到原始代码。"
+    }
+  ],
+  "summary": "从入口分析模块依赖，把众多源文件合成少量可部署文件的工具。",
+  "description": "前端项目由成百上千个模块组成，还引用大量第三方包。如果原样交给浏览器，嵌套的导入会带来一轮又一轮网络往返。打包器在部署前把它们整理成少量静态文件。\n\n## 工作过程\n\n1. 从一个或多个入口出发，解析每个文件的导入语句，递归找出全部依赖，得到依赖图。\n2. 对不同类型的文件做转换，例如把 TypeScript 变成 JavaScript，把样式和图片也纳入依赖图。\n3. 将模块组合成一个或多个输出文件，并做摇树、代码分割、压缩等优化。\n\n常见工具各有侧重：webpack 以加载器和插件扩展处理能力，Rollup 围绕 ES 模块设计、常用于发布库，esbuild 用 Go 编写，强调构建速度。\n\n## 边界\n\n打包器不等于编译器。Babel 这类工具逐个转换文件的语法，打包器关心的是文件之间的关系，两者常配合使用。\n\n浏览器原生支持 ES 模块后，开发阶段可以不打包，Vite 最初就让浏览器按需请求源码模块。但 Vite 文档也指出，生产环境直接发布未打包的模块仍因额外往返而低效，所以上线前依然需要这一步。\n\n## 参考\n\n- [webpack：Concepts](https://webpack.js.org/concepts/)\n- [Rollup：Introduction](https://rollupjs.org/introduction/)\n- [Vite：Why Vite](https://vite.dev/guide/why)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "application_tool",
+  "popular": 42
+}

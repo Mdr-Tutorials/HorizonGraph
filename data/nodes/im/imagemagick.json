@@ -1,0 +1,49 @@
+{
+  "id": "imagemagick",
+  "name": "ImageMagick",
+  "aliases": [
+    "ImageMagick 图像处理工具",
+    "magick 命令",
+    "IM7"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "linux-gnu-ecosystem",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "multimedia-codecs",
+    "command-line-tools"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-and-content-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "command-line-interface",
+      "context": "以 magick 命令接受输入文件、设置、操作符与输出文件。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "opencl",
+      "context": "部分算法可经 OpenCL 分配到 GPU 等处理器执行。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "color-management",
+      "context": "支持颜色配置文件与色彩空间转换，避免处理后偏色。"
+    }
+  ],
+  "summary": "在命令行批量转换、编辑与合成图片的开源软件套件。",
+  "description": "给一千张照片统一缩小、加水印、换格式，用图形软件逐张操作并不现实。ImageMagick 把图像处理写成命令，适合放进脚本、构建流程和服务器后台。\n\n## 命令怎样读\n\n第 7 版的主命令是 `magick`，例如 `magick input.jpg -resize 800x600 output.webp`。参数按顺序生效：设置会持续影响后续步骤，操作符则立刻作用于当前图像，因此调换位置可能得到不同结果。尺寸默认保持宽高比，加上 `!` 才会强行拉伸。除了命令行，也可从 C、C++、Python、.NET 等语言调用。\n\n## 历史\n\n项目源于作者 Cristy 在杜邦公司工作时的显示需求，1990 年 8 月 1 日发布到 Usenet。第 7 版支持任意数量的像素通道，并默认启用高动态范围计算，精度更高，也更耗内存；从第 6 版迁移时应对照官方指南。\n\n## 部署安全\n\n它支持两百多种格式变体，默认策略偏开放。若要处理陌生人上传的文件，应在 `policy.xml` 中只放行需要的格式，并限制内存、尺寸和运行时间，否则一张声明了巨大尺寸的图片就可能耗尽资源。交互式修图和图层创作仍更适合 GIMP 等软件。\n\n## 参考\n\n- [ImageMagick 文档：命令行处理](https://imagemagick.org/command-line-processing/)\n- [ImageMagick 文档：安全策略](https://imagemagick.org/security-policy/)\n- [ImageMagick 项目历史](https://imagemagick.org/history/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "first_released": "1990-08-01",
+  "importance": 3,
+  "official_site": "https://imagemagick.org/",
+  "abstraction_level": "application_tool",
+  "popular": 38
+}

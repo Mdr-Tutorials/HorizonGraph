@@ -1,0 +1,35 @@
+{
+  "id": "multicollinearity",
+  "name": "Multicollinearity",
+  "aliases": [
+    "多重共线性",
+    "复共线性",
+    "Collinearity",
+    "共线性"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "statistics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "statistical-method"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "ridge-regression"
+    }
+  ],
+  "summary": "回归中自变量之间高度线性相关，使单个系数难以估准。",
+  "description": "多重共线性指回归模型中的两个或多个自变量彼此高度相关，或其中一个近似等于其他几个的线性组合。例如同时用体重和体表面积预测血压，两者几乎同步变化，数据便很难说清血压升高该归功于谁。\n\n后果集中在单个系数上：标准误变大，数值乃至符号随着增删变量或少量数据改变而大幅跳动。常见的信号是整体 F 检验显著，各个系数的 t 检验却都不显著。\n\n## 诊断\n\n相关系数矩阵只能发现成对关系。方差膨胀因子（VIF）更全面：把某个自变量对其余自变量做回归，以 1/(1−R²) 表示其系数方差被放大的倍数，等于 1 表示没有线性相关。常见的经验规则是超过 4 值得查看，超过 10 视为严重，但这些界线并非理论结论。\n\n## 是否需要处理\n\n如果目的只是在原有数据范围内预测，共线性通常不妨碍预测精度；要解释单个变量的作用时才是大问题。由 x 与 x² 这类人为构造引起的，可先将 x 减去均值；由数据本身引起的，可以补充数据、合并或删去变量，也可以使用岭回归。删变量会改变系数的含义，不能只看 VIF 机械地决定。\n\n## 参考\n\n- [Penn State STAT 501 第 12 课：Multicollinearity](https://online.stat.psu.edu/stat501/Lesson12.html)\n- [NIST Dataplot：Variance Inflation Factors](https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/vif.htm)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 24
+}

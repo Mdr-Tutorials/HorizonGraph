@@ -1,0 +1,56 @@
+{
+  "id": "approximation-algorithm",
+  "name": "Approximation Algorithm",
+  "aliases": [
+    "近似算法",
+    "Approximation Algorithms",
+    "近似解算法"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "data-structures-and-algorithms",
+    "theoretical-computer-science"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "algorithm"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "linear-programming",
+      "context": "把整数约束放宽成线性规划，求出分数解后再舍入，同时用松弛最优值给结果定界。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "greedy-algorithm",
+      "context": "集合覆盖等问题用贪心选择构造可行解，再证明它与最优解的差距上限。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "randomized-algorithm",
+      "context": "随机舍入以分数解的取值作为概率来决定选取，得到期望意义下的近似保证。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "metaheuristic",
+      "context": "两者都用于难以精确求解的优化问题，元启发式通常不附带最坏情况下的近似比证明。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "heuristic-algorithm",
+      "context": "两者都用于难以精确求解的问题；近似算法证明误差界，启发式一般只以经验效果衡量。"
+    }
+  ],
+  "summary": "多项式时间内求近似解，并能证明与最优值差距上限的算法。",
+  "description": "许多调度、选址、布线问题是 NP 难的：除非 P=NP，否则不存在既快、又对所有输入都给出最优解的算法。近似算法放弃“最优”这一条，保留“快”和“对所有输入有效”，并且要求给出证明：解的质量不会差过某个界限。\n\n## 近似比\n\n若一个多项式时间算法对每个实例给出的解，目标值与最优值相差都不超过一个因子 α，就称它是 α-近似算法，α 叫近似比或性能保证。最小化问题的 α 大于 1，例如 2-近似表示花费至多是最优的两倍；最大化问题的 α 小于 1，例如 1/2-近似表示收益至少有最优的一半（有的教材取倒数，写成大于 1）。最优值本身算不出来，所以证明时通常先找一个容易计算的界，比如线性规划松弛的最优值，再拿算法结果与这个界比较。\n\n能把误差压到任意小的 ε、且对每个固定 ε 都是多项式时间的一族算法，称为多项式时间近似方案（PTAS），背包问题就有。反过来，也有一些问题已被证明在 P≠NP 的前提下不存在 PTAS。\n\n## 与启发式的区别\n\n模拟退火之类的启发式方法在实践中可能给出很好的解，却没有最坏情况保证。近似比则是针对最坏实例的承诺，算法平时的表现往往比它好得多，因此不能拿近似比直接预测实际误差。\n\n它也不同于数值计算里的“近似”：那里说的是浮点舍入或截断误差，这里说的是组合优化解的目标值与最优值之比。\n\n## 参考\n\n- [Williamson 与 Shmoys：The Design of Approximation Algorithms（教材主页，可下载电子版）](https://www.designofapproxalgs.com/download.php)\n- [Jeff Erickson：Approximation Algorithms 讲义（PDF）](https://jeffe.cs.illinois.edu/teaching/algorithms/notes/J-approx.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 38
+}

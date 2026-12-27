@@ -1,0 +1,44 @@
+{
+  "id": "fuzzy-control",
+  "name": "Fuzzy Control",
+  "aliases": [
+    "模糊控制",
+    "模糊逻辑控制",
+    "模糊控制器",
+    "Fuzzy Logic Control",
+    "Fuzzy Logic Controller"
+  ],
+  "type": "concept",
+  "domains": [
+    "control-theory"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "robotics-method"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "feedback-control",
+      "context": "多数模糊控制器直接接在反馈回路里，由误差及其变化决定控制量。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "fuzzy-logic",
+      "context": "用模糊集合表示“偏大”“偏小”等语言量，并据此推理。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "pid-control",
+      "context": "难以取得准确模型但有操作经验时可以替代；也可作为上层为 PID 在线调参。"
+    }
+  ],
+  "summary": "把操作经验写成“如果—那么”模糊规则来决定控制量的方法。",
+  "description": "有经验的锅炉工不解方程，也知道“压力偏高而且还在涨，就把火关小一些”。模糊控制把这种经验直接写成规则交给机器，适合难以建立准确数学模型、却有人会操作的对象。\n\n## 工作步骤\n\n1. **模糊化**：把测量值对应到“低”“中”“高”等集合。边界可以重叠，例如 20 ℃ 可以同时在一定程度上属于“中”和“高”。\n2. **推理**：检查每条“如果……那么……”规则，条件符合的程度越高，这条规则的作用越大。\n3. **解模糊**：把各条规则的结论合成一个确定的数值，送给阀门或电机。\n\n由于相邻规则会同时起作用，输出是平滑过渡的，不会在分界点突然跳变。\n\n## 两类常见形式\n\n**Mamdani 型**的规则结论也是模糊集合，读起来接近人的语言。**Takagi–Sugeno 型**的结论是局部的线性控制律，再按隶属度加权混合，更便于与传统控制方法结合。\n\n## 来历与局限\n\n20 世纪 70 年代，Mamdani 和 Assilian 用它控制一台实验用的小型蒸汽机，水泥窑是较早的工业应用。起初研究者想让计算机通过观察人的操作来学习，效果不佳，才改用扎德提出的模糊集合方法。\n\n这里的“模糊”指语言概念的边界，计算本身是确定的。规则多了会难以维护，稳定性也不会自动得到保证。对象容易建模时，PID 或基于模型的方法往往更简单，也更便于分析。\n\n## 参考\n\n- [Scholarpedia：Fuzzy control（Babuska 与 Mamdani 撰）](http://www.scholarpedia.org/article/Fuzzy_control)\n- [scikit-fuzzy 文档：Fuzzy Control Systems: The Tipping Problem](https://scikit-fuzzy.github.io/scikit-fuzzy/auto_examples/plot_tipping_problem_newapi.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 22
+}

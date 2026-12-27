@@ -1,0 +1,45 @@
+{
+  "id": "bitmap-data-structure",
+  "name": "Bitmap",
+  "aliases": [
+    "位图",
+    "位数组",
+    "比特数组",
+    "Bit Array",
+    "Bitset",
+    "Bit Vector"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes",
+    "ai_data_science"
+  ],
+  "domains": [
+    "data-structures-and-algorithms",
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-structure"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "array",
+      "context": "以机器字数组连续存放各个位，由编号直接算出所在的字和位偏移。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "bit-manipulation",
+      "context": "置位、清除和检测依靠移位与掩码，集合运算依靠按位与、或、非。"
+    }
+  ],
+  "summary": "用一个二进制位表示一个编号状态的紧凑数组。",
+  "description": "如果只需记录“编号 i 是否存在”，为每个编号存一个字节或一个对象都过于浪费。位图让第 i 位直接代表编号 i，1 表示在集合中，0 表示不在。一亿个编号只需约 12 MB。\n\n## 操作与速度\n\n在 64 位机器字的实现里，编号 i 位于第 i÷64 个字的第 i 模 64 位，用移位和掩码就能完成置位、清除与检测，都是常数时间。求交集、并集和差集更能体现它的长处：一条按位与或按位或指令一次处理 64 个编号，再配合统计 1 的个数的指令，便能快速得到集合大小。\n\n语言库中常见两种形态：C++ 的 std::bitset 在编译期固定长度，Java 的 BitSet 按需增长。后者的文档还提醒，多线程共用时必须由外部同步；修改一位通常要读写整个机器字，两个线程改动同一个字中的不同位也可能互相覆盖。操作系统记录空闲块、布隆过滤器保存标记，也都建立在同一结构之上。\n\n## 何时不合适\n\n空间取决于最大编号，与实际元素个数无关。只有三个元素、最大编号却是四十亿时，仍需约 500 MB，此时应考虑哈希集合或 Roaring 等压缩位图。普通位图只能表达是与否，不能计数，也不能保存附加数据。\n\n“位图”一词还指由像素组成的图像以及 BMP 文件格式，与本条目无关；数据库的位图索引则是为每个列值各建一个位图，属于本结构的应用。\n\n## 参考\n\n- [Java SE 21 文档：BitSet](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/BitSet.html)\n- [cppreference：std::bitset](https://en.cppreference.com/w/cpp/utility/bitset)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 54
+}

@@ -1,0 +1,44 @@
+{
+  "id": "l-bfgs",
+  "name": "Limited-memory BFGS",
+  "abbreviation": "L-BFGS",
+  "aliases": [
+    "有限内存 BFGS",
+    "L-BFGS 有限内存拟牛顿法",
+    "有限内存拟牛顿法",
+    "LBFGS",
+    "L-BFGS-B"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "mathematical-optimization",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "optimization-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "quasi-newton-method",
+      "context": "只保留最近若干步的位移与梯度变化，不显式存储近似黑塞矩阵的拟牛顿法。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "line-search",
+      "context": "得到搜索方向后，常用满足 Wolfe 条件的线搜索选取步长。"
+    }
+  ],
+  "summary": "只保存最近几步信息来近似曲率的拟牛顿法，适合变量很多的光滑优化。",
+  "description": "BFGS 是常用的拟牛顿法，它根据相邻两步的梯度差估计曲率，免去计算二阶导数，但要保存一个 n×n 的稠密矩阵。变量达到百万个时，这个矩阵根本放不下。L-BFGS 的办法是不存矩阵，只留下最近 m 组数据：每组包含一次位移和对应的梯度变化，m 远小于 n。\n\n需要搜索方向时，算法用这几组向量递推出“近似逆矩阵乘以梯度”的结果，存储量和每步的计算量都大致与 m×n 成正比。历史装满后，最旧的一组被丢弃。m 越大，曲率估计通常越细，内存占用也越高；PyTorch 的实现默认保留 100 组，并在文档中提醒它相当耗内存。\n\n## L-BFGS-B\n\n基本算法处理无约束问题。L-BFGS-B 是支持边界约束的版本，允许给每个变量设定上下界，原作者发布了 Fortran 代码，SciPy 也提供同名方法。它不处理一般的等式或不等式约束。\n\n## 适用范围\n\n它适合目标光滑、能算出较准确梯度的问题，例如逻辑回归的参数估计。小批量训练的梯度带有噪声，相邻梯度之差可能反映的是换了一批样本，而非曲率，所以不能直接照搬到随机训练中。\n\n## 参考\n\n- [L-BFGS-B Nonlinear Optimization Code（作者主页）](https://users.iems.northwestern.edu/~nocedal/lbfgsb.html)\n- [PyTorch 文档：LBFGS](https://docs.pytorch.org/docs/2.9/generated/torch.optim.LBFGS.html)\n- [Erway 与 Marcia：Limited-memory BFGS Systems with Diagonal Updates](https://arxiv.org/abs/1112.6060)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 25
+}

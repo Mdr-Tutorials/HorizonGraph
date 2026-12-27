@@ -1,0 +1,42 @@
+{
+  "id": "variational-quantum-eigensolver",
+  "name": "Variational Quantum Eigensolver",
+  "abbreviation": "VQE",
+  "aliases": [
+    "变分量子本征求解器",
+    "变分量子特征求解器",
+    "VQE"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "quantum-computing",
+    "computational-chemistry"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "quantum-computing-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "quantum-circuit",
+      "context": "由带参数的量子电路制备试探态，电路结构即所选的拟设。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "quantum-measurement",
+      "context": "把哈密顿量拆成多项分别测量，再加权求和得到能量的估计值。"
+    }
+  ],
+  "summary": "由量子芯片估计能量、经典优化器调参，逼近体系基态能量的混合算法。",
+  "description": "分子的基态能量决定了它的稳定性和许多化学性质，但精确计算的代价会随电子数迅速膨胀。变分量子本征求解器把这件事拆给两台机器：量子处理器表示复杂的电子状态，经典计算机负责优化。\n\n## 循环怎么转\n\n1. 选定一种带参数的电路，称为拟设，用它制备试探态。\n2. 把哈密顿量写成许多简单项之和，分别测量每一项的期望值，再相加得到能量。\n3. 经典优化器根据能量给出新参数，重复到能量不再下降。\n\n它背后的保证是变分原理：任何试探态的平均能量都不会低于真正的基态能量。所以理想情况下能量越低越接近答案。真实设备有噪声和统计误差，测出的数值并不严格满足这一点。\n\n## 与量子相位估计相比\n\n相位估计可以更精确地求本征值，却要求整段计算保持相干。VQE 用大量短电路代替一段长电路，对硬件要求低得多。2013 年首次公开的实验就在小型光量子处理器上算出了 He-H⁺ 分子离子的基态能量。\n\n## 实际限制\n\n结果的好坏受拟设限制，拟设表达不了的状态永远找不到。测量次数往往很大，参数优化也可能停在不好的位置。2021 年的一篇综述指出，各环节理论上的扩展性不错，但前置系数可能过大，未必能胜过传统计算化学方法。\n\n## 参考\n\n- [Peruzzo 等：A variational eigenvalue solver on a quantum processor](https://arxiv.org/abs/1304.3061)\n- [Tilly 等：The Variational Quantum Eigensolver: a review of methods and best practices](https://arxiv.org/abs/2111.05176)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 33
+}

@@ -1,0 +1,43 @@
+{
+  "id": "checksum",
+  "name": "Checksum",
+  "aliases": [
+    "校验和",
+    "检验和",
+    "互联网校验和",
+    "Internet Checksum"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "tcp-ip-ecosystem",
+    "networking_security"
+  ],
+  "domains": [
+    "information-theory",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "information-theory-concept"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "cyclic-redundancy-check",
+      "context": "都用于发现意外差错；校验和只做加法、软件实现快，循环冗余校验对突发错误的检出能力更强。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "parity-bit",
+      "context": "同为附加少量冗余来发现差错的手段：奇偶校验位只记录 1 的个数的奇偶，校验和则对整段数据做累加。"
+    }
+  ],
+  "summary": "由数据计算出的短小数值，接收方重算并比对，以发现传输或存储中的意外差错。",
+  "description": "数据在链路、内存或磁盘上可能意外变样。校验和的思路很朴素：发送前把数据按固定规则算成一个小数值，一起发出；接收方用同样的规则再算一次，对不上就说明出了错。\n\n## 以互联网校验和为例\n\nIPv4 首部、TCP 和 UDP 用的是同一种算法：\n\n1. 把数据每两个字节看成一个 16 位整数，校验和字段先置零。\n2. 用反码加法求和，即最高位产生的进位要加回最低位。\n3. 结果按位取反，填入校验和字段。\n\n接收方把包括校验和在内的所有 16 位数加起来，若结果全为 1，就通过检查。这种加法与次序无关，便于并行计算；路由器只改动一个字段时，还能增量更新而不必重算全部。\n\nIPv4 的校验和只覆盖首部。TCP 和 UDP 的校验和还会计入一段含源地址、目的地址的伪首部，用来发现送错地方的数据。\n\n## 它发现不了什么\n\n加法不关心顺序，两个 16 位字互换位置，结果不变；一处加一、另一处减一，也会互相抵消。因此通过检查只表示“没有发现错误”。\n\n校验和也不能指出错在哪里，更不能修复，协议通常直接丢弃出错的数据，由重传等机制补救。\n\n它同样不防恶意篡改：攻击者改完数据后可以重算一份。需要防篡改时，应使用带密钥的消息认证码或数字签名。日常所说的“文件 SHA-256 校验和”，其实是密码学哈希，与这里的算术校验和不是一回事。\n\n## 参考\n\n- [RFC 1071：Computing the Internet Checksum](https://www.rfc-editor.org/rfc/rfc1071.html)\n- [RFC 768：User Datagram Protocol](https://www.rfc-editor.org/rfc/rfc768.html)\n- [RFC 791：Internet Protocol](https://www.rfc-editor.org/rfc/rfc791.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 50
+}

@@ -1,0 +1,54 @@
+{
+  "id": "dkim",
+  "name": "DomainKeys Identified Mail",
+  "abbreviation": "DKIM",
+  "aliases": [
+    "域名密钥识别邮件",
+    "DKIM",
+    "DKIM 签名"
+  ],
+  "type": "protocol",
+  "ecosystems": [
+    "tcp-ip-ecosystem",
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "security-protocol"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "digital-signature",
+      "context": "发信系统用私钥对选定的邮件头和正文摘要签名，收信方用公钥验证。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dns",
+      "context": "验证方到 _domainkey 子域查询 TXT 记录，取得签名对应的公钥。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sha-2",
+      "context": "现行要求的 rsa-sha256 签名算法用 SHA-256 计算邮件摘要。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "ietf",
+      "context": "由 IETF 以标准轨 RFC 6376 发布，并以后续 RFC 更新算法要求。"
+    }
+  ],
+  "summary": "由发信域对邮件做数字签名、公钥放在 DNS 的邮件认证协议。",
+  "description": "一封邮件经过多台服务器中转后，收信方怎样知道它确实与某个域名有关、途中没有被改过？DKIM 的办法是让持有域名的一方给邮件签名，从而对这封邮件承担一定责任。现行基础规范是 2011 年的 RFC 6376。\n\n## 签名与验证\n\n发信系统选出要保护的邮件头，连同正文摘要一起签名，把结果写入 `DKIM-Signature` 邮件头。其中 `d=` 是签名域，`s=` 是选择器。验证方据此拼出“选择器._domainkey.签名域”，从 DNS 取回公钥。整个过程不需要证书颁发机构，选择器则让一个域可以并存多把密钥，便于轮换。\n\n中转途中空白和换行可能有细微变化，因此签名前要先做规范化：simple 几乎不容忍改动，relaxed 能容忍空白增减和邮件头折行。2018 年的 RFC 8301 又禁止使用 rsa-sha1，并要求签名密钥至少 1024 位，建议 2048 位以上。\n\n## 不能证明什么\n\n验证通过只说明被签的内容未变，且签名域认领了这封信；它既不加密正文，也不保证内容可信。签名域还可以与用户看到的发件人域不同，两者是否一致由 DMARC 检查。邮件列表若在正文末尾添加说明，原签名往往就会失效。\n\n## 参考\n\n- [RFC 6376：DomainKeys Identified Mail (DKIM) Signatures](https://www.rfc-editor.org/info/rfc6376)\n- [RFC 8301：DKIM 的算法与密钥用法更新](https://www.rfc-editor.org/info/rfc8301)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.rfc-editor.org/info/rfc6376",
+  "abstraction_level": "runtime_vm",
+  "popular": 34
+}

@@ -1,0 +1,40 @@
+{
+  "id": "cryptographic-salt",
+  "name": "Salt (Cryptography)",
+  "aliases": [
+    "盐值",
+    "密码加盐",
+    "加盐",
+    "Password Salt",
+    "Cryptographic Salt",
+    "Salting"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cryptography-pki-ecosystem",
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "cryptography",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cryptography-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "csprng",
+      "context": "为每个账户生成盐值时用安全随机数，减少不同账户的盐值相撞。"
+    }
+  ],
+  "summary": "哈希或派生密钥时混入的非保密附加值，使相同输入得到不同结果。",
+  "description": "许多人会用相同的密码。如果数据库直接保存密码的哈希，相同密码的哈希也相同，攻击者拿到数据后可以拿一张事先算好的对照表批量反查。盐值就是为每个账户单独生成、与密码一起参与计算的附加数据，它让这种批量办法失效。\n\n## 起了什么作用\n\n- 两个用户即使密码相同，存下的结果也不同。\n- 彩虹表等预先计算的表无法直接套用。\n- 攻击者必须针对每个账户分别猜测，一次计算不能同时比对所有账户。\n\n盐值不需要保密，一般与哈希值存放在一起，验证登录时取出来重新计算。NIST SP 800-63B 要求盐值至少 32 位，并尽量避免相互重复。\n\n## 它不能做什么\n\n盐值不会让单个弱密码变得难猜。攻击者锁定某个账户时，仍可带着已知的盐逐个尝试常见密码。要抬高每次猜测的代价，靠的是 Argon2id、bcrypt、PBKDF2 这类刻意变慢的算法，而不是 SHA-256 加盐。Argon2id、bcrypt 的常用密码哈希接口多会自动生成盐值并写进结果字符串；PBKDF2 的底层函数则往往要求调用者自己传入随机盐，使用前应查看文档。\n\n## 容易混淆的概念\n\n胡椒值（pepper）由所有密码共用，且必须与数据库分开保密存放，属于额外防线。盐值也不限于密码存储，HKDF 等密钥派生函数同样接受可选的盐作为输入。\n\n## 参考\n\n- [OWASP 密码存储备忘单：Salting 与 Peppering](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)\n- [NIST SP 800-63B：密码的存储要求](https://pages.nist.gov/800-63-4/sp800-63b.html)\n- [RFC 5869：HKDF 中盐的使用](https://datatracker.ietf.org/doc/html/rfc5869)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 44
+}

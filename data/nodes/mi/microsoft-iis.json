@@ -1,0 +1,47 @@
+{
+  "id": "microsoft-iis",
+  "name": "Internet Information Services",
+  "abbreviation": "IIS",
+  "aliases": [
+    "IIS 服务器",
+    "互联网信息服务",
+    "Microsoft IIS",
+    "Internet Information Server"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "windows-ecosystem",
+    "dotnet-ecosystem"
+  ],
+  "domains": [
+    "web-services"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cloud-and-infra-service"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "microsoft"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "http"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "windows",
+      "context": "作为 Windows 的组件提供，依赖系统内核中的 HTTP.sys 接收请求。"
+    }
+  ],
+  "summary": "微软随 Windows 提供的 Web 服务器，用于托管网站与应用。",
+  "description": "IIS 是 Windows 自带的可选组件，用来对外提供网站、Web API 和 ASP.NET 应用。它遵循所在 Windows 版本的支持周期，不是一个可以装到 Linux 上的独立软件。\n\n## 请求经过哪里\n\n1. 内核态驱动 HTTP.sys 监听端口、接收请求，并放入相应队列。\n2. Windows 进程激活服务（WAS）管理应用程序池，必要时启动工作进程 `w3wp.exe`。\n3. 工作进程按顺序运行一组模块，完成认证、静态文件、日志或应用处理，再把响应交回 HTTP.sys。\n\n应用程序池把不同网站放进不同进程，一个应用崩溃或回收时，不必连带影响其他应用。自 IIS 7 起，服务器功能被拆成独立模块，可以只安装需要的部分，从而减小攻击面；同时提供与 ASP.NET 合并的集成管道。\n\n## 与 ASP.NET Core 的配合\n\nASP.NET Core 模块支持两种托管方式：默认的进程内模式直接在 `w3wp.exe` 中运行应用；进程外模式则由 IIS 把请求转发给运行 Kestrel 的后端进程。\n\n排查问题时，应先分清错误来自 HTTP.sys、应用程序池还是应用自身，它们的日志位置不同。\n\n## 参考\n\n- [IIS 架构介绍](https://learn.microsoft.com/en-us/iis/get-started/introduction-to-iis/introduction-to-iis-architecture)\n- [IIS 生命周期与版本](https://learn.microsoft.com/en-us/lifecycle/products/internet-information-services-iis)\n- [ASP.NET Core 模块](https://learn.microsoft.com/en-us/aspnet/core/host-and-deploy/aspnet-core-module)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.iis.net/",
+  "abstraction_level": "application_tool",
+  "popular": 48
+}

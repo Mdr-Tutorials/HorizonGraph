@@ -1,0 +1,46 @@
+{
+  "id": "client-side-rendering",
+  "name": "Client-Side Rendering",
+  "aliases": [
+    "客户端渲染",
+    "浏览器端渲染",
+    "前端渲染"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "modern-web-frameworks-ecosystem",
+    "web_frontend"
+  ],
+  "domains": [
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "web-frontend-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "javascript",
+      "context": "页面结构由浏览器中执行的脚本生成，脚本未运行时几乎没有内容。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dom",
+      "context": "脚本通过创建和修改文档节点把界面呈现出来。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "ssr",
+      "context": "把生成页面的工作放在用户设备上，而不是由服务器先产出完整的 HTML。"
+    }
+  ],
+  "summary": "由浏览器执行 JavaScript 生成页面内容的渲染方式。",
+  "description": "打开某些网页应用，服务器最先送来的 HTML 几乎是空的：一个 `<div id=\"root\">`，外加一个脚本文件。真正的内容要等浏览器下载并执行 JavaScript、向接口取回数据之后才出现，这就是客户端渲染，英文常缩写为 CSR。\n\n取数据、套模板、切换路由都在浏览器里完成。首次加载之后，换页只需请求少量数据，不必重新下载整张页面，操作连贯；服务器也只需提供静态文件和接口，压力较小。后台系统、在线编辑器这类登录后长时间使用的工具适合采用。\n\n## 代价\n\n工作搬到了用户的设备上。应用越做越大，脚本随之膨胀，低端手机要花更久下载、解析和执行，既推迟内容出现，也会拖慢交互响应。常用的缓解办法是代码分割、按需加载，以及用 Service Worker 缓存应用外壳。交互很少的内容页，直接在服务器生成 HTML 往往更合适。\n\n## 与相近概念的关系\n\n- 服务端渲染先在服务器上产出 HTML，用户能更早看到内容。两者并不互斥，水合就是先由服务器出内容，再由客户端脚本接管交互。\n- 单页应用描述的是不整页跳转的应用形态，客户端渲染描述的是 HTML 在哪里生成。单页应用也可以用服务端渲染输出首屏。\n- 它与 `display`、绘制等浏览器内部的渲染步骤不是一回事：无论 HTML 在哪里生成，最终把像素画到屏幕上的都是浏览器。\n\n## 参考\n\n- [MDN 术语表：客户端渲染](https://developer.mozilla.org/en-US/docs/Glossary/CSR)\n- [web.dev：Rendering on the Web](https://web.dev/articles/rendering-on-the-web)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 33
+}

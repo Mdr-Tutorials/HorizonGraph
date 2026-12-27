@@ -1,0 +1,38 @@
+{
+  "id": "function-inlining",
+  "name": "Function Inlining",
+  "aliases": [
+    "函数内联",
+    "内联展开",
+    "内联",
+    "Inline Expansion"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes",
+    "llvm-ecosystem",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "compilers"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-mechanism"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "macro-programming",
+      "context": "对于很短的计算，内联函数可达到与函数宏相近的速度，同时保留类型检查。"
+    }
+  ],
+  "summary": "把被调函数的代码直接展开到调用处的编译优化。",
+  "description": "调用一个函数要传参数、跳转、保存现场、返回。如果函数只有一两行，这些额外工作可能比函数本身还费时。内联把函数体复制到调用位置，省掉这一趟往返。\n\n更大的收益常来自展开之后。编译器现在能同时看到调用方和被调方：若传入的是常量，有些判断可以在编译时算完，不会执行的分支随即删除。因此内联常被看作打开其他优化的入口。\n\n代价是代码可能变大。同一个函数在一百处展开就有一百份，程序体积增加，指令缓存的压力也会上升。编译器会估算函数大小、调用频率和预期收益，再决定是否展开。递归函数无法无限展开；通过函数指针或虚函数发起的调用，若编译器推断不出真正的目标，也无从内联。\n\n## 关于 inline 关键字\n\nC 和 C++ 里写了 `inline` 并不等于一定内联，没写的函数也可能被内联。这个关键字还牵涉链接规则，在 C++ 中允许同一定义出现在多个源文件里。GCC 在不开优化时默认不做内联，除非用 `always_inline` 属性明确要求。\n\n与宏相比，内联函数能达到相近的速度，又保留类型检查和参数只求值一次的语义。\n\n## 参考\n\n- [GCC 文档：内联函数](https://gcc.gnu.org/onlinedocs/gcc/Inline.html)\n- [LLVM 分析与变换 Pass 列表](https://llvm.org/docs/Passes.html#inline-function-integration-inlining)\n- [cppreference：C++ inline 说明符](https://en.cppreference.com/cpp/language/inline)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "runtime_vm",
+  "popular": 36
+}

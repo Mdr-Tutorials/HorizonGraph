@@ -1,0 +1,46 @@
+{
+  "id": "tesseract-ocr",
+  "name": "Tesseract OCR",
+  "aliases": [
+    "Tesseract 文字识别引擎",
+    "Tesseract",
+    "libtesseract"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "open-source-ai-ecosystem",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "computer-vision"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "optical-character-recognition"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "google",
+      "context": "2006 年至 2017 年 8 月由 Google 开发；更早的版本出自惠普，其后转由社区维护。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "lstm",
+      "context": "第 4 版起新增基于 LSTM 的文本行识别引擎，并成为默认识别方式。"
+    }
+  ],
+  "summary": "起源于惠普的开源文字识别引擎，提供命令行程序与 C/C++ 库。",
+  "description": "Tesseract 把扫描件或图片中的文字转成可编辑文本。它由命令行程序 `tesseract` 和库 `libtesseract` 组成，自身不带图形界面，许多桌面软件和脚本在背后调用它。\n\n项目最早是惠普布里斯托实验室的研究，开发持续到 1994 年，2005 年由惠普开源，2006 年到 2017 年 8 月由 Google 开发，此后由社区维护者继续。关于起始年份，项目 README 写 1985 年，而主要作者 Ray Smith 的论文写 1984 年。\n\n## 识别方式的变化\n\n早期引擎先找出连通的字符轮廓，再切分、匹配字符形状，并用本页已认出的字训练自适应分类器做第二遍识别。第 4 版加入以 LSTM 为核心的神经网络，改为整行识别；旧引擎仍可通过 `--oem 0` 选用，但需要配套的语言数据。目前支持一百多种语言，输出可以是纯文本、hOCR、可搜索 PDF 等。\n\n实际效果很依赖输入。清晰、端正、对比度高的印刷页面最合适，倾斜、噪点、低分辨率图像应先做预处理，并按版面选择 `--psm` 分页模式。街景招牌、手写体或复杂表格不是它的强项，这类任务更适合带有文字检测网络的工具。代码采用 Apache 2.0 许可。\n\n## 参考\n\n- [Tesseract 仓库与项目简史](https://github.com/tesseract-ocr/tesseract)\n- [An Overview of the Tesseract OCR Engine（ICDAR 2007）](https://tesseract-ocr.github.io/docs/tesseracticdar2007.pdf)\n- [Tesseract 4 神经网络子系统](https://tesseract-ocr.github.io/tessdoc/tess4/NeuralNetsInTesseract4.00.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/tesseract-ocr/tesseract",
+  "abstraction_level": "application_tool",
+  "popular": 42
+}

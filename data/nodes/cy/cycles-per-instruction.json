@@ -1,0 +1,32 @@
+{
+  "id": "cycles-per-instruction",
+  "name": "Cycles Per Instruction",
+  "abbreviation": "CPI",
+  "aliases": [
+    "每指令周期数",
+    "CPI",
+    "每条指令平均时钟周期数",
+    "指令平均周期数"
+  ],
+  "type": "metric",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "computer-architecture"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "system-performance-metric"
+    }
+  ],
+  "summary": "程序执行时平均每条指令消耗的处理器时钟周期数。",
+  "description": "每指令周期数（CPI）等于程序消耗的总时钟周期数除以执行的指令条数。它回答的是：在这颗处理器上跑这个程序，平均一条指令要花几个周期。\n\n## 放在公式里看\n\n处理器执行时间可以拆成三项相乘：\n\n`执行时间 = 指令数 × CPI × 时钟周期时间`\n\n指令数由程序、编译器和指令集决定，周期时间受微架构和工艺影响，CPI 则与程序、编译器、指令集和微架构都有关。三者相互牵制：把流水线切得更细可以缩短周期，却可能因停顿增多而抬高 CPI。\n\n## 怎样计算\n\n不同指令花费的周期不同，可以按出现比例加权。假如整数、访存、浮点指令各占三分之一，分别需要 1、2、3 个周期，则 CPI 为 2。这种算法忽略了指令重叠执行等因素，只适合粗略估计；实际工作中多用硬件性能计数器统计周期数与已完成指令数。\n\n## 倒数 IPC\n\nIPC（Instructions Per Cycle，每周期指令数）是 CPI 的倒数，因为越大越好而更常见于评测。CPI 小于 1 表示处理器平均每个周期完成了不止一条指令，也就是存在并行执行。\n\n## 使用限制\n\nCPI 只在指令集和程序相同的前提下适合直接比较。换一种指令集，完成同样工作的指令数会变，CPI 较低的一方未必更快，最终仍要看执行时间。另外，CPI 在经济学中指消费者价格指数，IPC 在操作系统中多指进程间通信，与这里无关。\n\n## 参考\n\n- [宾夕法尼亚大学 CIS 501：Performance 讲义](https://acg.cis.upenn.edu/milom/cis501-Fall10/lectures/02_performance.pdf)\n- [康奈尔大学 CS 3410：Performance 讲义](https://www.cs.cornell.edu/courses/cs3410/2019sp/schedule/slides/08-performance-notes-bw.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "hardware",
+  "popular": 36
+}

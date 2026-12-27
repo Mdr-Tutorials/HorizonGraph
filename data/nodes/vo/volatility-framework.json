@@ -1,0 +1,47 @@
+{
+  "id": "volatility-framework",
+  "name": "Volatility Framework",
+  "aliases": [
+    "Volatility 内存取证框架",
+    "Volatility 3",
+    "Volatility"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "cybersecurity-ecosystem",
+    "python-ecosystem"
+  ],
+  "domains": [
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "security-and-network-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "digital-forensics",
+      "context": "从内存样本中提取进程、模块等痕迹，为事件调查提供证据。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "python",
+      "context": "Volatility 3 是 Python 程序，要求 3.8 或更高版本。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "page-table",
+      "context": "读取内存样本中的页表，据此把各进程的虚拟地址翻译到物理内存位置。"
+    }
+  ],
+  "summary": "从内存转储中还原系统运行状态的开源取证框架。",
+  "description": "Volatility 用来分析计算机的内存快照。硬盘取证看到的是保存下来的文件，而有些恶意程序只存在于内存中，正在运行的进程、网络连接和解密后的数据也会在关机后消失。调查人员先把内存完整保存成文件，再用 Volatility 从中找出当时的运行状态。\n\n## 分析原理\n\n内存快照只是一长串字节，难点在于知道哪里存着什么。Volatility 3 把这个问题分成三部分：内存层负责地址翻译，利用页表把各进程的虚拟地址对应到物理位置，也能把页面文件一并纳入；符号表说明某个系统版本的内核数据结构如何排列；对象与模板再据此把字节解释成进程、模块等结构。具体的分析任务由插件完成。整个过程不依赖被调查的系统，因此比在现场运行系统自带命令更不容易被恶意代码误导。\n\nWindows 的符号通常能自动下载并生成，Linux 与 macOS 则往往要为具体的内核版本自行制作符号表。缺少匹配的符号时，大多数分析无法进行，这是初学者常遇到的障碍。\n\n## 版本\n\nVolatility 基金会在 2019 年发布了完全重写的第 3 版，许可证也换成了项目自定的 Volatility 软件许可证。第 2 版的教程和插件不能直接套用。\n\n## 边界\n\n它分析的是已经取得的快照，采集要用其他工具完成。快照只反映某一时刻，已被覆盖的数据无法还原。名称相同的“波动率”是金融领域衡量价格变化幅度的指标，与它没有关系。\n\n## 参考\n\n- [GitHub：volatilityfoundation/volatility3](https://github.com/volatilityfoundation/volatility3)\n- [Volatility 3 Docs：Volatility 3 Basics](https://volatility3.readthedocs.io/en/latest/basics.html)\n- [The Volatility Foundation](https://volatilityfoundation.org/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://volatilityfoundation.org/",
+  "abstraction_level": "application_tool",
+  "popular": 27
+}

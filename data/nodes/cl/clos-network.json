@@ -1,0 +1,39 @@
+{
+  "id": "clos-network",
+  "name": "Clos Network",
+  "aliases": [
+    "Clos 网络",
+    "克洛斯网络",
+    "Clos 拓扑",
+    "Clos Topology",
+    "折叠 Clos"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "networking_security",
+    "cloud_native"
+  ],
+  "domains": [
+    "networking",
+    "telecommunications"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "network-architecture"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "equal-cost-multi-path-routing",
+      "context": "用于数据中心的折叠 Clos 时，靠等价多路径把流量摊到各台中间级交换机。"
+    }
+  ],
+  "summary": "用多级小型交换单元拼出大规模无阻塞交换的拓扑。",
+  "description": "一台大交换机如果用单个交叉开关实现，交叉点数量会随端口数按平方增长。贝尔实验室的 Charles Clos 在 1953 年研究电话交换时给出另一条路：把许多小开关排成输入、中间、输出三级，级与级之间全互连，用更少的交叉点得到同样的连接能力。\n\n## 需要多少中间级\n\n设每个输入级单元有 n 个入口，中间级共有 m 个单元。\n\n- m ≥ 2n−1 时严格无阻塞。最坏情况下，输入侧和输出侧其余的 n−1 路各占掉一批不同的中间单元，仍会剩下一个可用。\n- m ≥ n 时可重排无阻塞：总能找到一组走法满足全部连接，但可能要挪动已经建立的连接。\n\n## 在数据中心里\n\n把三级网络沿中线对折，输入级和输出级合为一层，就得到叶脊结构：叶是折叠后的边缘级，脊是中间级。端口不够时可以再加级数，例如扩成五级。胖树常被当作折叠 Clos 的同义词；Al-Fares 等人 2008 年提出的 k 元胖树是其中一个特例，用 k 端口交换机可接入 k³/4 台主机。\n\n“无阻塞”是拓扑层面的结论。分组网络按流做哈希，几条大流可能撞上同一条链路，所以即便上下行带宽为 1:1，局部拥塞仍会出现。\n\n## 参考\n\n- [路易斯安那州立大学 EE 7725 讲义：Clos 网络（PDF）](https://www.ece.lsu.edu/ee7725/1997/lsli18.pdf)\n- [RFC 7938：大规模数据中心中的 BGP 路由](https://www.rfc-editor.org/info/rfc7938)\n- [Al-Fares 等：A Scalable, Commodity Data Center Network Architecture（PDF）](http://ccr.sigcomm.org/online/files/p63-alfares.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 28
+}

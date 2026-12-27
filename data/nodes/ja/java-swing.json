@@ -1,0 +1,45 @@
+{
+  "id": "java-swing",
+  "name": "Java Swing",
+  "aliases": [
+    "Swing 图形界面库",
+    "Swing",
+    "javax.swing"
+  ],
+  "type": "framework",
+  "ecosystems": [
+    "jvm-ecosystem"
+  ],
+  "domains": [
+    "desktop-application-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "client-and-game-framework"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "java"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "mvc",
+      "context": "组件把数据放进独立的模型对象，再把视图与控制器合并为界面委托，是 MVC 的变体。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "event-driven-programming",
+      "context": "界面操作封装成事件，在事件分派线程上依次交给监听器处理。"
+    }
+  ],
+  "summary": "Java 标准库自带的桌面图形界面组件库，控件基本由 Java 自行绘制。",
+  "description": "许多人在课堂上写的第一个 Java 窗口程序就用到 `JFrame` 和 `JButton`，它们来自 `javax.swing` 包。Swing 是 Java 基础类库（JFC）的一部分，从 1.2 版起进入标准库，提供按钮、表格、树、文本编辑区等组件，不必额外安装。\n\n更早的 AWT 直接使用操作系统的原生控件，各平台的外观和能力不一致。Swing 改用“轻量级”组件：控件由 Java 代码自己画出来，同一程序在不同系统上行为相近，外观还可以整体更换，这套机制称为可插拔观感。它仍建立在 AWT 的窗口、事件和图形接口之上，并没有完全取代后者。\n\n结构上，每个组件把数据交给模型对象，把绘制与输入处理交给界面委托。例如 `JTable` 的内容来自 `TableModel`，模型一变，表格就收到通知并刷新。\n\n## 最常见的错误\n\nSwing 的多数方法不是线程安全的，应当在事件分派线程上调用。把下载或查询直接写进按钮回调，界面会失去响应；反过来在后台线程里修改组件，则会出现难以重现的故障。正确做法是用 `SwingWorker` 在后台执行耗时任务，并在它的 `done` 方法里更新界面，该方法会自动在事件分派线程上运行；自行创建的线程则要通过 `invokeLater` 把更新交回去。\n\n新的 Java 桌面项目也会考虑 JavaFX，后者如今独立于 JDK 发布，通常要单独引入；Swing 则继续留在 `java.desktop` 模块里。它只负责桌面界面，与 Android 的界面框架无关。\n\n## 参考\n\n- [Oracle Java 教程：About the JFC and Swing](https://docs.oracle.com/javase/tutorial/uiswing/start/about.html)\n- [Oracle：A Swing Architecture Overview](https://www.oracle.com/java/technologies/a-swing-architecture.html)\n- [Oracle Java 教程：The Event Dispatch Thread](https://docs.oracle.com/javase/tutorial/uiswing/concurrency/dispatch.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/javax/swing/package-summary.html",
+  "abstraction_level": "framework_library",
+  "popular": 40
+}

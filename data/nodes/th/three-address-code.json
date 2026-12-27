@@ -1,0 +1,42 @@
+{
+  "id": "three-address-code",
+  "name": "Three-Address Code",
+  "abbreviation": "TAC",
+  "aliases": [
+    "三地址码",
+    "三地址代码",
+    "TAC",
+    "3AC",
+    "Three-Address Statement"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "compilers"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-mechanism"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "ir"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "ssa",
+      "context": "静态单赋值通常在三地址形式的指令上改写变量名，先懂三地址码更容易理解。"
+    }
+  ],
+  "summary": "每条指令至多涉及三个地址的编译器中间表示形式。",
+  "description": "三地址码是编译器常用的一类中间表示。每条指令最多出现三个地址：两个操作数和一个结果，形如 `t1 = b * c`。源程序里的复杂表达式会被拆成一串这样的小步，中间结果存入编译器生成的临时变量。\n\n例如 `a = b * c + b * d` 会变成：\n\n```\nt1 = b * c\nt2 = b * d\nt3 = t1 + t2\na = t3\n```\n\n条件和循环则改写成标号与跳转。这样的形式接近汇编，又不涉及具体寄存器，便于逐条分析和改写。\n\n## 在内存里怎样存放\n\n- 四元式记录运算符、两个操作数和结果名。指令移动位置时，引用它的地方不用改，适合需要重排代码的优化。\n- 三元式省去结果名，用指令自身的编号代表结果，较省空间；但移动一条指令后，所有引用都要更新。\n- 间接三元式另设一张执行顺序表，重排时只改这张表。\n\n## 边界\n\n\"三地址\"是一种指令形态，并不是某个固定标准，各编译器的指令种类不同，函数调用之类的指令也常常例外。GCC 的 GIMPLE 就把表达式拆成不超过三个操作数的元组。它与静态单赋值也不是一回事：后者额外要求每个变量只赋值一次，两者可以同时采用。\n\n## 参考\n\n- [斯坦福 CS143 讲义：Three Address Code Examples](https://web.stanford.edu/class/archive/cs/cs143/cs143.1128/handouts/240%20TAC%20Examples.pdf)\n- [WPI 编译课程：四元式、三元式与间接三元式](https://web.cs.wpi.edu/~cs544/PLT6.3.3.html)\n- [GCC Internals：GIMPLE](https://gcc.gnu.org/onlinedocs/gccint/GIMPLE.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "runtime_vm",
+  "popular": 24
+}

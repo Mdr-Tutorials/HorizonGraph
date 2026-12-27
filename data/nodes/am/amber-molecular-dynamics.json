@@ -1,0 +1,49 @@
+{
+  "id": "amber-molecular-dynamics",
+  "name": "AMBER",
+  "aliases": [
+    "AMBER 分子动力学软件",
+    "Amber",
+    "AmberTools",
+    "AMBER 力场",
+    "AMBER 分子模拟软件"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "computational-chemistry",
+    "computational-biology"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-and-content-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "molecular-dynamics",
+      "context": "对原子运动方程做数值积分，生成生物分子随时间变化的轨迹。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "force-field",
+      "context": "依靠参数化的势能函数计算原子受力，通常搭配同名力场族。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "gromacs",
+      "context": "两者都是常用的生物分子动力学模拟软件，选型时常比较速度、力场支持与许可。"
+    }
+  ],
+  "summary": "面向蛋白质、核酸等生物分子的分子动力学模拟软件套件。",
+  "description": "AMBER 是一套模拟生物分子的程序，用来计算蛋白质、核酸、脂质等在溶液中怎样运动、怎样与配体结合。项目源于 Peter Kollman 及其合作者的工作，至今由多所大学的团队共同开发。\n\n## 一个名字，两种东西\n\n官网特别说明，“Amber”有两个含义：\n\n- 软件包：用于准备体系、运行模拟和分析轨迹的一组程序。\n- 力场族：描述生物分子内部与分子间作用力的参数集，例如用于蛋白质的 ff19SB 和用于有机小分子的 GAFF2。\n\n力场属于公有领域，也被其他模拟程序采用。所以论文中写“使用 AMBER 力场”，并不说明模拟是用 AMBER 软件跑的。官方还提醒，不同分子类型和水模型的参数应按推荐组合使用，不宜随意混搭。\n\n## 软件组成与许可\n\n发行分为两部分：\n\n- AmberTools：免费，各组件大多采用 GPL 等开源许可证，包含建模、分析工具以及模拟程序 sander。\n- Amber：主要提供高性能模拟程序 pmemd，可利用并行 CPU 和 GPU，另有单独的许可协议。非商业用途不收许可费，商业用途需要申请付费许可；两种情形都限制向外再分发。\n\n因此“AMBER 是否免费、是否开源”不能一概而论，要看用的是哪一部分、用于什么目的。\n\n## 理解结果\n\n模拟得到的是模型在给定力场、温度和时长下的行为。轨迹太短可能遗漏缓慢的构象变化，力场本身也有近似，应结合重复模拟和实验数据判断。\n\n## 参考\n\n- [The Amber Molecular Dynamics Package](https://ambermd.org/)\n- [Download Amber MD（许可说明）](https://ambermd.org/GetAmber.php)\n- [The Amber Force Fields](https://ambermd.org/AmberModels.php)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://ambermd.org/",
+  "abstraction_level": "application_tool",
+  "popular": 38
+}

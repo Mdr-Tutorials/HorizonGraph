@@ -1,0 +1,53 @@
+{
+  "id": "nvidia-grace",
+  "name": "NVIDIA Grace",
+  "aliases": [
+    "NVIDIA Grace CPU",
+    "英伟达 Grace 处理器",
+    "Grace CPU"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "arm-ecosystem",
+    "gpu-computing"
+  ],
+  "domains": [
+    "high-performance-computing",
+    "computer-architecture"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "hardware-product"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "nvidia",
+      "context": "是该公司设计的第一款数据中心 CPU。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "arm",
+      "context": "采用 Armv9-A 架构，核心为 72 个 Neoverse V2。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "arm-neon",
+      "context": "核心支持 Neon 与 SVE2 向量指令，用于数值与 AI 计算。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "nvlink",
+      "context": "通过其芯片间版本 NVLink-C2C 与另一颗 Grace 或 GPU 一致互连。"
+    }
+  ],
+  "summary": "NVIDIA 的 Arm 架构服务器 CPU，可与自家 GPU 组成超级芯片。",
+  "description": "GPU 越来越快，瓶颈便转移到给它供数据的 CPU 和两者之间的通道上。Grace 是 NVIDIA 的第一款数据中心 CPU，设计重点就是内存带宽、能效和与 GPU 的连接。\n\n## 主要规格\n\n一颗 Grace 有 72 个 Arm Neoverse V2 核心。内存采用带纠错的 LPDDR5X，这类内存原本多用于移动设备，功耗较低，与处理器装在同一模块上。\n\n连接靠 NVLink-C2C，双向带宽 900 GB/s，约为 PCIe 5.0 x16 的 7 倍，并保持缓存一致，CPU 和 GPU 可以直接访问对方的内存。\n\n## 三种常见组合\n\n- Grace CPU Superchip：两颗 Grace 相连，共 144 核，面向纯 CPU 计算。\n- Grace Hopper（GH200）：Grace 加一颗 Hopper GPU。\n- Grace Blackwell（GB200）：Grace 搭配 Blackwell GPU，是 GB200 NVL72 机柜的基本单元。\n\n所以看到“Grace”二字，先弄清指的是单颗 CPU，还是带 GPU 的超级芯片。\n\n## 使用上的限制\n\n它运行 Arm 程序，已有的 Armv8 二进制可以直接执行，x86 软件则需要重新编译，闭源软件要先确认有没有 Arm 版本。内存做在模块上，出厂后不能像普通服务器那样加插内存条。\n\nNVIDIA 随后又推出了采用自研核心的 Vera CPU，两者是不同产品。这个名字容易使人想到计算机科学家 Grace Hopper，本条只讲处理器。\n\n## 参考\n\n- [NVIDIA Grace 性能调优指南](https://docs.nvidia.com/grace-perf-tuning-guide/index.html)\n- [NVIDIA 技术博客：Grace CPU Superchip 架构](https://developer.nvidia.com/blog/nvidia-grace-cpu-superchip-architecture-in-depth/)\n- [NVIDIA：数据中心 CPU 产品页](https://www.nvidia.com/en-us/data-center/grace-cpu/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.nvidia.com/en-us/data-center/grace-cpu/",
+  "abstraction_level": "hardware",
+  "popular": 36
+}

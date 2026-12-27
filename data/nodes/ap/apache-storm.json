@@ -1,0 +1,47 @@
+{
+  "id": "apache-storm",
+  "name": "Apache Storm",
+  "aliases": [
+    "Storm 流计算框架",
+    "Storm",
+    "Storm 实时计算"
+  ],
+  "type": "framework",
+  "ecosystems": [
+    "big-data-ecosystem",
+    "jvm-ecosystem"
+  ],
+  "domains": [
+    "data-engineering",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-and-cloud-framework"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "stream-processing"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "apache-zookeeper",
+      "context": "Nimbus 与各个 Supervisor 之间的协调经由 ZooKeeper 集群完成，守护进程本身不保留状态。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "apache-software-foundation",
+      "context": "2013 年进入 Apache 孵化器，2014 年 9 月宣布成为顶级项目，由基金会社区治理。"
+    }
+  ],
+  "summary": "以 Spout 和 Bolt 组成拓扑、逐条处理数据的流计算框架。",
+  "description": "在 Storm 出现之前，Nathan Marz 所在的 BackType 用一串队列加若干 Worker 处理推特消息流，许多精力都耗在消息收发、序列化和部署上。他把这些杂务抽象成框架；BackType 被 Twitter 收购后，Storm 于 2011 年 9 月开源。\n\n## 核心模型\n\n一个实时应用叫拓扑（Topology），提交后会一直运行，直到被主动终止。Spout 是数据源，负责读入并发出元组；Bolt 执行过滤、聚合、连接或写库；流分组（Stream Grouping）决定元组发给下游哪个任务，例如按字段分组可保证同一用户的记录落到同一处。集群中 Nimbus 分发代码与任务，Supervisor 管理各节点的工作进程。\n\n## 可靠性要点\n\nStorm 跟踪每条源消息触发的元组树，超时或失败就从 Spout 重放，因此核心 API 提供的是至少一次处理，下游要能承受重复。这依赖 Bolt 正确地锚定（anchor）与确认（ack），不是自动获得的。需要精确一次时，要改用按小批次处理的 Trident。\n\n## 如今怎样看待\n\n它的概念仍有助于理解流处理，项目也仍有文档和版本。不过事件时间、状态管理等能力在 Flink 一类后来的框架中更为系统，新项目选型时应一并比较。\n\n## 参考\n\n- [Apache Storm：Concepts](https://storm.apache.org/releases/current/Concepts.html)\n- [Apache Storm：Guaranteeing Message Processing](https://storm.apache.org/releases/current/Guaranteeing-message-processing.html)\n- [Nathan Marz：History of Apache Storm and lessons learned](https://nathanmarz.com/blog/history-of-apache-storm-and-lessons-learned.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://storm.apache.org/",
+  "abstraction_level": "framework_library",
+  "popular": 42
+}

@@ -1,0 +1,46 @@
+{
+  "id": "analysis-of-variance",
+  "name": "Analysis of Variance",
+  "abbreviation": "ANOVA",
+  "aliases": [
+    "方差分析",
+    "变异数分析",
+    "ANOVA"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "statistics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "statistical-method"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "hypothesis-testing",
+      "context": "原假设为各组总体均值全部相等，用 F 统计量作判断。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "ronald-fisher",
+      "context": "他在罗森斯特试验站分析田间试验数据时发展并推广了这一方法。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "students-t-test",
+      "context": "只有两组时，单因素方差分析与等方差双样本 t 检验等价；组数更多时用方差分析作整体检验。"
+    }
+  ],
+  "summary": "比较组间差异与组内波动，判断多组均值是否全相等。",
+  "description": "三种温度下各测 5 个电阻，三组平均值不一样。差别来自温度，还是来自电阻之间本来就有的波动？方差分析名字里是“方差”，要回答的却是均值问题。\n\n它把总变异拆成两份：**组间变异**反映各组均值相距多远，**组内变异**反映同组数据自身的散布。各自除以自由度得到均方，再相除：\n\n`F = 组间均方 / 组内均方`\n\n若各组总体均值相同，两个均方估计的是同一个误差方差，F 应接近 1；F 明显偏大，就有理由怀疑均值不全相等。NIST 手册中的电阻例子得到 F = 9.59，超过 5% 水平的临界值 3.89，于是拒绝原假设。\n\n只涉及一个因素时叫单因素方差分析。同时考察两个因素时，还能检验**交互作用**，即一个因素的效果是否取决于另一个因素的水平，分开做两次单因素分析看不到这一点。\n\n## 使用时注意\n\n- 显著只说明“至少有一组不同”，不告诉你是哪一组，需要再做事后多重比较。\n- 为什么不两两做 t 检验？比较次数越多，碰巧出现假阳性的机会越大。\n- 经典形式假设观测独立、误差近似正态且各组方差相近。方差相差悬殊时，可改用 Welch 方法。\n\n## 参考\n\n- [NIST/SEMATECH 手册：Are the means equal?](https://www.itl.nist.gov/div898/handbook/prc/section4/prc43.htm)\n- [NIST/SEMATECH 手册：The ANOVA table and tests of hypotheses about means](https://www.itl.nist.gov/div898/handbook/prc/section4/prc433.htm)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 42
+}

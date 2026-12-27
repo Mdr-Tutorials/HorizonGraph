@@ -1,0 +1,47 @@
+{
+  "id": "instruction-cycle",
+  "name": "Instruction Cycle",
+  "aliases": [
+    "指令周期",
+    "取指-译码-执行周期",
+    "取指译码执行循环",
+    "Fetch-Decode-Execute Cycle",
+    "取指执行周期"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "computer-architecture"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "computer-architecture"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "processor-register",
+      "context": "程序计数器给出下一条指令的地址，指令寄存器保存刚取回、等待译码的指令。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "machine-code",
+      "context": "每一轮循环取回并译码的对象就是内存中的机器指令。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "instruction-pipeline",
+      "context": "流水线正是把取指、译码、执行等步骤拆开重叠，先懂单条指令的过程才好理解。"
+    }
+  ],
+  "summary": "处理器从取出一条指令到完成执行的基本循环过程。",
+  "description": "指令周期描述处理器怎样处理一条指令。处理器通电后一直重复这个循环，再复杂的程序也是无数次循环的结果。\n\n## 三个基本步骤\n\n1. 取指：按程序计数器给出的地址，从内存（实际多为指令缓存）读出指令，放进指令寄存器，同时让计数器指向下一条。\n2. 译码：控制单元拆开指令的各个字段，弄清要做什么运算、操作数在哪里、结果放到哪里，并产生控制信号。\n3. 执行：算术逻辑单元计算、读写内存，或者改写程序计数器以实现跳转，最后保存结果。\n\n以 `ADD R1, R2, R3` 为例：取回这串二进制后，译码得知是加法，读出 R2 与 R3，相加，再写入 R1。有的教材把访存和写回单列，分成五步；也有教材再加上中断检查。步骤划分不同，说的是同一件事。\n\n## 与相近概念的区别\n\n- 时钟周期是硬件节拍的最小单位。一条指令可能跨越多个时钟周期。\n- CPI 是平均每条指令折合多少时钟周期，属于统计指标，不是某条指令的完成时间。\n\n在流水线处理器中，前一条指令还在执行，后一条已开始译码。因此一条指令从头到尾可能要十几个周期，但平均每个周期仍能完成一条甚至更多。乱序执行的处理器内部次序更灵活，对程序呈现的结果依然等同于按顺序完成这套循环。\n\n## 参考\n\n- [佛蒙特大学 CS 2210：Fetch, decode, execute (repeat!)](https://www.uvm.edu/~cbcafier/cs2210/content/02_basics_of_architecture/fetch_decode_execute.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "hardware",
+  "popular": 45
+}

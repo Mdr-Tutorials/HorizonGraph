@@ -1,0 +1,40 @@
+{
+  "id": "jemalloc",
+  "name": "jemalloc",
+  "aliases": [
+    "jemalloc 内存分配器",
+    "je_malloc"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "native-cpp-ecosystem",
+    "linux-gnu-ecosystem"
+  ],
+  "domains": [
+    "systems-programming"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "systems-and-networking-library"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "meta",
+      "context": "Meta 工程团队自称项目的管理者，负责主仓库的维护与后续路线。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "tcmalloc"
+    }
+  ],
+  "summary": "注重减少碎片与多线程扩展性的通用内存分配器。",
+  "description": "`malloc` 看似简单，在多线程长期运行的服务里却可能成为瓶颈：线程争抢同一把锁，或者内存碎片越积越多。jemalloc 是为这类场景设计的 malloc 实现，作者是 Jason Evans，2005 年起用于 FreeBSD 的 C 库。\n\n## 怎样降低竞争与碎片\n\n- 多个分配区（arena）：线程分散到不同区域，减少锁竞争。\n- 线程缓存：多数小块分配在本线程缓存内完成，不需要同步。\n- 尺寸分级：把请求归入固定档位，同档小对象放在同一片 slab 中。官方手册说明，除最小的几档外，内部碎片大约限制在 20%。\n\n它还内建堆剖析和详细统计，便于排查内存增长。应用通常只需链接或预加载它，无需改动源码。Redis 在 Linux 上默认用它编译，理由就是碎片问题较少。\n\n## 维护状态的变化\n\n2025 年 6 月，Evans 撰文宣布上游的活跃开发结束。2026 年 3 月，Meta 表示将重新投入，原仓库随之解除归档；同年 4 月和 9 月先后发布 5.3.1 与 5.4.0。因此，网上“jemalloc 已停止维护”的说法只反映了其中一段时间。\n\n## 取舍\n\n分配区和线程缓存用额外内存换取速度，内存很紧张时需要调整参数。它与 TCMalloc 思路相近，孰优孰劣取决于负载，应以自己程序的实测为准。换用分配器也不能修复内存泄漏或越界写入。\n\n## 参考\n\n- [jemalloc 手册页（实现说明）](https://jemalloc.net/jemalloc.3.html)\n- [Jason Evans：jemalloc Postmortem](https://jasone.github.io/2025/06/12/jemalloc-postmortem/)\n- [Engineering at Meta：Renewed Commitment to jemalloc](https://engineering.fb.com/2026/03/02/data-infrastructure/investing-in-infrastructure-metas-renewed-commitment-to-jemalloc/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://jemalloc.net/",
+  "abstraction_level": "framework_library",
+  "popular": 30
+}

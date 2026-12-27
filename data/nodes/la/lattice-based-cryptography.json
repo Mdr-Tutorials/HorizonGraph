@@ -1,0 +1,36 @@
+{
+  "id": "lattice-based-cryptography",
+  "name": "Lattice-Based Cryptography",
+  "aliases": [
+    "格密码",
+    "格基密码",
+    "基于格的密码学",
+    "Lattice Cryptography"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cryptography-pki-ecosystem"
+  ],
+  "domains": [
+    "cryptography"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cryptography-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "learning-with-errors",
+      "context": "许多格方案的安全性归结为容错学习问题及其环、模变体。"
+    }
+  ],
+  "summary": "以高维格上的困难问题为安全基础的公钥密码，是后量子密码主要路线之一。",
+  "description": "在平面上取两个不共线的向量，把它们的整数倍相加，会铺出一张规则的点阵，这就是二维的格。维数低时，找出离原点最近的非零格点并不难；到了几百维，已知算法都会变得极慢。格密码把安全性建立在这类问题上，而不是大整数分解或离散对数。\n\n## 为什么受到重视\n\nShor 算法能让足够大的量子计算机攻破 RSA 和椭圆曲线，而目前没有发现能同样高效求解这些格问题的量子算法。格方案的运算以向量和矩阵的加乘为主，速度快、易并行。理论上还有一个特点：某些方案随机实例的难度，可以由格问题最坏情况下的难度来保证。同态加密等高级功能也常建立在格上。\n\n## 标准化状态\n\nNIST 2024 年 8 月 13 日发布的 FIPS 203（ML-KEM，密钥封装）和 FIPS 204（ML-DSA，签名）都属于格密码，分别源自 CRYSTALS-Kyber 和 CRYSTALS-Dilithium。另一入选签名算法 Falcon 将以 FN-DSA 之名写入 FIPS 206；截至 2026 年 12 月，NIST 官网仍标注为“制定中”。\n\n## 边界\n\n抗量子是基于现有认识的判断，不是数学证明。格方案的公钥和密文通常比椭圆曲线大得多。后量子密码也不只有格一条路线，FIPS 205（SLH-DSA）就基于哈希函数。\n\n## 参考\n\n- [NIST：Post-Quantum Cryptography Standardization](https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization)\n- [Peikert：A Decade of Lattice Cryptography](https://eprint.iacr.org/2015/939)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 34
+}

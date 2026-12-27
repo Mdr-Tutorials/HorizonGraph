@@ -1,0 +1,43 @@
+{
+  "id": "marching-cubes",
+  "name": "Marching Cubes",
+  "aliases": [
+    "移动立方体算法",
+    "行进立方体算法",
+    "移动立方体",
+    "MC 算法"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "graphics_gaming",
+    "medical-informatics-ecosystem"
+  ],
+  "domains": [
+    "graphics",
+    "medical-informatics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "algorithm"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "polygon-mesh",
+      "context": "逐个体素单元输出三角形，拼接后以多边形网格表示等值面。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "volume-rendering",
+      "context": "同样用于观察体数据：本算法先提取一张表面再绘制，体渲染则直接沿视线累积采样。"
+    }
+  ],
+  "summary": "从三维标量场逐格提取三角网格、得到等值面的算法。",
+  "description": "CT 扫描得到的是一叠数值，而不是可以直接旋转观看的骨骼模型。Marching Cubes 解决的就是这一步转换：给定一个三维标量场和一个阈值，找出数值恰好等于阈值的那张曲面，并用三角形近似它。Lorensen 与 Cline 在 1987 年的 SIGGRAPH 论文中提出该算法，示例数据来自 CT、磁共振和单光子发射断层成像。\n\n## 一个小立方体里发生了什么\n\n1. 把空间划成规则网格，每次只看由八个采样点围成的一格。\n2. 判断每个角在阈值的哪一侧。八个角各有两种状态，共 256 种组合。\n3. 用组合编号查表，得知曲面穿过哪些棱、这些交点怎样连成三角形。\n4. 在相应的棱上按两端数值做线性插值，确定顶点位置；法线可由标量场的梯度求得。\n\n八个角都在同一侧时，这一格不产生三角形，其余情况输出一到五个。各格可以独立处理，因此也适合放到 GPU 上，例如由密度函数实时生成带洞穴和悬崖的地形。\n\n## 使用时的限制\n\n网格越细，表面越准确，三角形数量也随之快速增长。结果只反映所选阈值，选错阈值会漏掉组织或混入噪声。算法本身也不理解器官边界，提取表面不等于完成医学图像分割。\n\n## 参考\n\n- [ACM SIGGRAPH 历史档案：Marching cubes 论文与摘要](https://history.siggraph.org/?p=116072)\n- [NVIDIA GPU Gems 3 第 1 章：在 GPU 上生成复杂地形](https://developer.nvidia.com/gpugems/gpugems3/part-i-geometry/chapter-1-generating-complex-procedural-terrains-using-gpu)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 30
+}

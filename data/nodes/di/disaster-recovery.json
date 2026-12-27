@@ -1,0 +1,60 @@
+{
+  "id": "disaster-recovery",
+  "name": "Disaster Recovery",
+  "abbreviation": "DR",
+  "aliases": [
+    "灾难恢复",
+    "容灾",
+    "灾备",
+    "灾难备份与恢复",
+    "DR"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cloud_native",
+    "devops_tooling"
+  ],
+  "domains": [
+    "cloud-infrastructure",
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-architecture"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "failover",
+      "context": "主站点失效时，把业务切换到备用环境，是恢复过程中的一个动作。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "replication",
+      "context": "持续把数据复制到另一地点，以减少灾难发生时的丢失量。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "recovery-time-objective",
+      "context": "用它规定业务最多可以中断多久，据此选择备用环境的准备程度。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "recovery-point-objective",
+      "context": "用它规定最多可以丢失多长时间的数据，据此确定备份或复制频率。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "active-active-architecture",
+      "context": "多站点双活是容灾策略之一，以较高的成本和复杂度换取接近零的站点恢复时间。"
+    }
+  ],
+  "summary": "重大故障后恢复系统与数据的策略、流程和准备工作。",
+  "description": "灾难恢复（DR）处理的是少见但影响很大的事件，例如机房火灾、整个云地域失效、勒索软件加密数据或大范围误删。中文里也称容灾或灾备。它不只是一份备份，还包括在哪里重建、谁来决定切换、按什么顺序恢复，以及怎样验证结果。\n\n## 先定目标，再选方案\n\n恢复时间目标（RTO）规定最多停多久，恢复点目标（RPO）规定最多丢失多久的数据。目标越严，成本越高。AWS 把常见做法分为四档：\n\n- 备份与恢复：灾后重建环境并导入数据，便宜但较慢。\n- 指示灯：核心数据持续复制，其余资源平时关闭。\n- 温备：另一地点运行缩小版系统，出事时扩容接管。\n- 多活：多个地点同时提供服务，切换最快，也最难处理数据一致性。\n\n## 与高可用的分工\n\n高可用应对日常的单机或单机房故障，通常自动完成，用户几乎无感；灾难恢复面对超出这一设计范围的事件，往往允许一定停机和数据丢失。故障切换（failover）只是其中一步，切换之后还要核对数据，并安排回切。\n\n## 常见漏洞\n\n实时复制会把误删和损坏一起复制过去，因此仍需要保留历史版本的备份，并与主系统隔离存放。最容易被忽略的是演练：从未做过恢复测试的备份，无法证明真的能用。\n\n## 参考\n\n- [AWS：Disaster recovery options in the cloud](https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html)\n- [Microsoft Learn：Business Continuity, High Availability, and Disaster Recovery](https://learn.microsoft.com/en-us/azure/reliability/concept-business-continuity-high-availability-disaster-recovery)\n- [NIST SP 800-34 Rev. 1：Contingency Planning Guide](https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 58
+}

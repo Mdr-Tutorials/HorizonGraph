@@ -1,0 +1,63 @@
+{
+  "id": "lm-evaluation-harness",
+  "name": "Language Model Evaluation Harness",
+  "aliases": [
+    "EleutherAI 语言模型评测框架",
+    "lm-eval",
+    "lm-evaluation-harness",
+    "LM Evaluation Harness"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "open-source-ai-ecosystem",
+    "python-ecosystem"
+  ],
+  "domains": [
+    "natural-language-processing",
+    "mlops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "testing-and-quality-tool"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "eleutherai"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "evaluation-harness",
+      "context": "把任务配置、提示构造、模型调用与指标汇总串成一条可重复的评测流程。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "transformers",
+      "context": "hf 后端通过 Transformers 加载本地或 Hub 上的模型，需作为可选依赖安装。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "vllm",
+      "context": "可选的 vllm 后端用于加快批量推理，结果仍走同一套任务与指标。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "mmlu",
+      "context": "内置 MMLU 任务，按各选项的似然判定模型所选答案。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "opencompass",
+      "context": "两者都用统一配置批量评测语言模型，任务集与配置方式不同。"
+    }
+  ],
+  "summary": "EleutherAI 开源的命令行评测工具，用统一口径测试语言模型。",
+  "description": "两篇论文都报告了同一个模型的 MMLU 分数，数字却差出一截，原因可能只是提示词格式或判分方法不同。Language Model Evaluation Harness（命令行名为 lm-eval）就是为消除这类口径差异而写的：任务、提示模板、少样本设置和指标都固定在公开配置里，不同模型走同一条流程。\n\n使用者指定模型后端和任务名即可运行，例如用 Transformers 或 vLLM 加载本地权重，或调用兼容 OpenAI 格式的接口。项目自带 60 多个学术基准，展开后有数百个子任务；新任务可以用 YAML 描述，不必改动核心代码。2025 年 12 月起，基础安装不再附带 transformers 和 torch，各后端需要单独选装。\n\n## 分数为什么仍要谨慎比较\n\n选择题至少有两种测法：比较模型给各选项的似然，或让模型自由作答再抽取答案。Hugging Face 曾用它支撑 Open LLM Leaderboard，并专门撰文说明 MMLU 的三种实现会得出不同分数。因此报告结果时应附上工具版本、任务版本、少样本数和是否使用聊天模板。\n\n它是一个具体工具；“评估执行框架”这一通用概念另有词条。\n\n## 参考\n\n- [lm-evaluation-harness 代码仓库与说明](https://github.com/EleutherAI/lm-evaluation-harness)\n- [Lessons from the Trenches on Reproducible Evaluation of Language Models](https://arxiv.org/abs/2405.14782)\n- [Hugging Face：Open LLM Leaderboard 上的 MMLU 差异](https://huggingface.co/blog/open-llm-leaderboard-mmlu)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/EleutherAI/lm-evaluation-harness",
+  "abstraction_level": "application_tool",
+  "popular": 24
+}

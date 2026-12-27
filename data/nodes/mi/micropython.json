@@ -1,0 +1,52 @@
+{
+  "id": "micropython",
+  "name": "MicroPython",
+  "aliases": [
+    "面向微控制器的 Python 实现",
+    "Micro Python"
+  ],
+  "type": "architecture",
+  "ecosystems": [
+    "python-ecosystem",
+    "embedded-ecosystem"
+  ],
+  "domains": [
+    "embedded-systems",
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "virtual-machine"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "python",
+      "context": "实现 Python 3 语言的核心语法，并附带标准库的一个小子集。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "bytecode",
+      "context": "导入模块时先编译成字节码，再交给自带的虚拟机执行。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "mark-sweep",
+      "context": "用标记清除算法回收 Python 堆，不依赖引用计数。"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "stm32",
+      "context": "官方 pyboard 开发板以 STM32F405 为主控，固件直接在裸机上运行。"
+    }
+  ],
+  "summary": "为微控制器重写的精简 Python 3 实现。",
+  "description": "常见的 CPython 需要操作系统和以兆字节计的内存，单片机往往两样都没有。MicroPython 重新实现了 Python 3，官方给出的最低规模约为 256 KB 代码空间和 16 KB 内存，可以不依赖操作系统直接运行在芯片上。\n\n## 使用体验\n\n把固件刷进开发板后，串口上会出现交互式提示符，输入一行就能点亮 LED 或读取传感器，不必每次都编译和烧录。板上还有一个小文件系统，用来存放开机自动运行的脚本。`machine` 模块负责访问引脚、总线和定时器等硬件。\n\n## 怎样省内存\n\n源码先被编译成字节码，再由虚拟机执行。编译器本身也要占内存，所以较大的模块可以在电脑上预先编译成 `.mpy` 文件，或者“冻结”进固件，让字节码留在闪存里。内存回收采用标记清除，分配过多会触发回收停顿并产生碎片，循环里应避免反复创建对象。\n\n## 与标准 Python 的差别\n\n官方文档说明它以 Python 3.4 为基准，再选取后续版本的部分特性。标准库只有子集，依赖 C 扩展的第三方包一般不能直接使用，因此不能指望任意 Python 程序原样搬过来。对时序要求严格或计算量大的部分，通常仍要用 C 编写。\n\n项目由 Damien George 发起，通过 Kickstarter 众筹启动，代码采用 MIT 许可证。\n\n## 参考\n\n- [MicroPython 主仓库说明](https://github.com/micropython/micropython)\n- [MicroPython 文档：在微控制器上运行](https://docs.micropython.org/en/latest/reference/constrained.html)\n- [MicroPython 文档：内存管理](https://docs.micropython.org/en/latest/develop/memorymgt.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://micropython.org/",
+  "abstraction_level": "runtime_vm",
+  "popular": 40
+}

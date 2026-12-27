@@ -1,0 +1,33 @@
+{
+  "id": "unit-of-work-pattern",
+  "name": "Unit of Work Pattern",
+  "abbreviation": "UoW",
+  "aliases": [
+    "工作单元模式",
+    "工作单元",
+    "Unit of Work"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "devops_tooling",
+    "database-ecosystem"
+  ],
+  "domains": [
+    "software-design",
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "software-architecture"
+    }
+  ],
+  "summary": "跟踪一次业务操作中的对象变更，并统一协调写回数据库。",
+  "description": "一次业务操作常会修改好几个对象。如果每改一次就立即写库，会产生大量零碎的数据库调用，还可能让事务长时间保持打开。工作单元模式的办法是先记账：它维护一份受影响对象的清单，等操作结束时再算出需要执行哪些写入，并处理并发冲突。\n\n## 在 ORM 中的样子\n\n多数开发者是通过 ORM 间接使用它的。SQLAlchemy 的 Session 会记录加入其中的对象，在查询或提交之前把待处理的变更刷新到数据库；EF Core 的 DbContext 也会跟踪实体的改动，直到调用 SaveChanges 时才一并写入。\n\n## 它不等于数据库事务\n\n工作单元是应用侧的变更跟踪与协调机制，数据库事务则由数据库保证原子性，两者经常配合。以 EF Core 为例，在数据库提供程序支持事务时，一次 SaveChanges 中的全部改动默认放在同一事务内，任何一处失败都会回滚。\n\n使用时需留意边界：一个工作单元存活太久，会积累过多被跟踪的对象，读到的数据也更容易过时。\n\n## 参考\n\n- [Fowler 模式目录：Unit of Work](https://martinfowler.com/eaaCatalog/unitOfWork.html)\n- [SQLAlchemy 2.0：Session Basics](https://docs.sqlalchemy.org/en/20/orm/session_basics.html)\n- [EF Core：Using Transactions](https://learn.microsoft.com/en-us/ef/core/saving/transactions)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 32
+}

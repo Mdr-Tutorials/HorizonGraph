@@ -1,0 +1,42 @@
+{
+  "id": "digital-watermarking",
+  "name": "Digital Watermarking",
+  "aliases": [
+    "数字水印",
+    "数字水印技术",
+    "Digital Watermark"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "signal-processing",
+    "multimedia-codecs"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "discrete-cosine-transform",
+      "context": "常把信号嵌入图像的 DCT 系数，使水印在压缩后仍可检出。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "spread-spectrum",
+      "context": "扩频水印把少量信息分散到许多系数上，换取抗干扰能力。"
+    }
+  ],
+  "summary": "在图像、音视频等内容中嵌入可检出标记的技术。",
+  "description": "数字内容可以无损复制，文件名和元数据又很容易删掉。数字水印把标记嵌进内容本身，让它随内容一起流转，用于声明版权、追查泄露源头、检查内容是否被改动，近年也用来标记 AI 生成的作品。\n\n## 可见与不可见\n\n图库预览图上的半透明标志是可见水印，靠妨碍使用起作用。不可见水印对内容做人难以察觉的微小改动，需要专门的检测器读取。最简单的做法是改写像素的最低有效位，但一经压缩便会丢失。更耐用的方法在频域操作，例如调整图像较大的 DCT 系数，并借鉴扩频通信，把信息分摊到大量系数上。\n\n## 稳健还是脆弱\n\n用途不同，要求正好相反。用于版权的稳健水印应经得起压缩、裁剪和滤波；用于完整性检验的脆弱水印则要一改就失效，以此暴露改动。设计时，不可察觉、稳健和容量三者相互牵制，信息塞得越多，越难同时做到不影响观感和抗破坏。检测也有误报和漏报，不能单凭一次结果下定论。\n\n## 容易混淆的概念\n\n- 隐写术要掩盖“有信息存在”这件事，水印则可以公开承认自己存在，重点是难以去除。\n- C2PA 一类内容凭证是附在文件上的签名记录，可与水印互补。\n- 流处理系统里的 watermark 译作“水位线”，表示事件时间进度，与此无关。\n\n## 参考\n\n- [NIST AI 100-4：合成内容风险的技术应对](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-4.pdf)\n- [斯坦福大学 EE392J：Digital Watermarking 讲义](https://web.stanford.edu/class/ee392j/lectures/DigitalWatermarking_Part1_TonKalker.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 42
+}

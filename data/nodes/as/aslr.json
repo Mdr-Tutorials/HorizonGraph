@@ -1,0 +1,44 @@
+{
+  "id": "aslr",
+  "name": "Address Space Layout Randomization",
+  "abbreviation": "ASLR",
+  "aliases": [
+    "地址空间布局随机化",
+    "地址空间配置随机加载",
+    "地址空间随机化",
+    "ASLR"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "operating_systems",
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "virtual-memory",
+      "context": "每个进程有独立的虚拟地址空间，系统才能改变各区域的起始地址而不影响程序逻辑。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "position-independent-code",
+      "context": "Linux 上主程序须编译为位置无关可执行文件，系统才能把它放到随机地址。"
+    }
+  ],
+  "summary": "随机安排程序各内存区域的位置，使攻击者难以预测地址。",
+  "description": "许多内存破坏攻击的最后一步是“跳到某个地址”：库函数在哪、栈在哪。如果每台机器上这些位置都一样，攻击者在自己电脑上试出的地址就能通用。地址空间布局随机化让操作系统在加载程序时把栈、堆、共享库等区域放到随机位置，使写死的地址失效。随机的频率因系统而异：Windows 为某个 DLL 选定随机基址后会记住它，其他进程加载同一 DLL 时通常得到相同地址，并非每次运行都重新选择。\n\n## 起作用的条件\n\n它不修复漏洞，也不检查越界，只是把“必定成功”变成“有一定概率成功”。猜错通常会让程序崩溃，反而暴露了攻击行为。保护强度取决于随机的位数，位数太少可以靠反复尝试撞中。\n\n在 Linux 上，`randomize_va_space` 取 1 时随机化栈、mmap 基址和 VDSO，取 2 时再加上堆。主程序自身的代码段只有编译为位置无关可执行文件（PIE）时才会移动。Windows 从 Vista 开始提供 ASLR，链接器用 `/DYNAMICBASE` 标记映像是否支持。\n\n## 如何被削弱\n\n- **信息泄露**：只要漏出一个指针，就可能推算出整块区域的位置；\n- **布局继承**：用 fork 产生的子进程沿用父进程的布局，若服务崩溃后不断重新派生，攻击者就能逐步试探。\n\n所以它通常与数据执行保护、栈保护等措施一起使用：一个让注入的代码无法执行，一个让现成的代码不好找。内核也有对应的 KASLR，随机化的是内核自身的位置。\n\n## 参考\n\n- [PaX：ASLR 设计文档](https://pax.grsecurity.net/docs/aslr.txt)\n- [Linux 内核文档：randomize_va_space](https://docs.kernel.org/admin-guide/sysctl/kernel.html)\n- [Microsoft Learn：/DYNAMICBASE](https://learn.microsoft.com/en-us/cpp/build/reference/dynamicbase-use-address-space-layout-randomization)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "kernel_os",
+  "popular": 35
+}

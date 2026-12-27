@@ -1,0 +1,51 @@
+{
+  "id": "conan-package-manager",
+  "name": "Conan",
+  "aliases": [
+    "Conan C/C++ 包管理器",
+    "Conan 包管理器",
+    "conan-io"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "language-tooling",
+    "software-supply-chain"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-and-build-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "package-manager"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "python",
+      "context": "客户端运行在 Python 上，包配方 conanfile.py 也是 Python 文件。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "jfrog-artifactory",
+      "context": "官方推荐用 Artifactory 社区版搭建私有服务器，存放配方和二进制包。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "vcpkg",
+      "context": "都为 C/C++ 项目获取第三方库：Conan 强调分散的服务器与多配置二进制包，vcpkg 以统一维护的 port 源码构建为主。"
+    }
+  ],
+  "summary": "去中心化的 C/C++ 依赖与二进制包管理器。",
+  "description": "C/C++ 库的麻烦在于，同一份源码用不同编译器、架构或选项编译，得到的二进制往往不能混用。Conan 是为此设计的开源包管理器，采用 MIT 许可证，可用于 Windows、Linux、macOS 以及嵌入式和移动目标。\n\n## 配方与二进制\n\n每个包由一份 conanfile.py 描述：依赖谁、源码在哪、怎么编译。一份配方可以对应许多二进制包，Conan 根据操作系统、架构、编译器、选项和依赖版本等信息计算 package_id，配置不同，标识就不同。安装时先寻找匹配的二进制；找不到时默认报错，加上 --build=missing 才会从源码构建。\n\n## 去中心化\n\n服务器只负责存放，创建和编译都在客户端完成。用户可以像配置 Git 远端那样登记多个服务器：公共的 ConanCenter，或公司自建的私有仓库。\n\n## 使用时注意\n\n- 依赖若写成版本范围，新版本发布后解析结果可能改变，需要锁文件固定版本与修订。\n- Conan 不替代 CMake、Meson 或 MSBuild，它负责提供依赖，再把信息交给这些构建系统。\n- 官方建议生产环境在私有仓库中保留所需包的副本，减少公共仓库更新带来的影响。\n\nConan 2 的命令与配方写法与 1.x 不同，查资料时应先确认所对应的主版本。\n\n## 参考\n\n- [Conan 文档：Introduction](https://docs.conan.io/2/introduction.html)\n- [Conan 文档：package_id 的计算](https://docs.conan.io/2/reference/binary_model/package_id.html)\n- [Conan 文档：Lockfiles](https://docs.conan.io/2/tutorial/versioning/lockfiles.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://docs.conan.io/2/",
+  "abstraction_level": "application_tool",
+  "popular": 22
+}

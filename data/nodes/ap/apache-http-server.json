@@ -1,0 +1,78 @@
+{
+  "id": "apache-http-server",
+  "name": "Apache HTTP Server",
+  "aliases": [
+    "Apache HTTP 服务器",
+    "Apache httpd",
+    "httpd",
+    "Apache 网页服务器"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "linux-gnu-ecosystem",
+    "web_frontend"
+  ],
+  "domains": [
+    "web-services",
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cloud-and-infra-service"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "apache-software-foundation"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "http",
+      "context": "作为服务端解析请求、返回资源，并支持虚拟主机、内容协商等协议特性。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "common-gateway-interface",
+      "context": "通过 mod_cgi 或 mod_cgid 模块启动外部脚本，并把其输出作为响应返回。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "reverse-proxy",
+      "context": "借助 mod_proxy 系列模块把请求转交后端服务器，对外只暴露自己。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "nginx",
+      "context": "两者都可托管静态文件并充当反向代理，常被放在一起选型。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "apache-tomcat",
+      "context": "Tomcat 可通过 AJP 连接器接在 Apache HTTP Server 后方，由 Apache HTTP Server 对外接收请求。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "modsecurity",
+      "context": "ModSecurity 最初就是 Apache HTTP Server 的模块，2.x 版本仍以该形式维护。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "microsoft-iis",
+      "context": "两者都是通用 Web 服务器，IIS 只面向 Windows，Apache 可用于多种操作系统。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "lamp-stack",
+      "context": "它在 LAMP 中接收 HTTP 请求并调用 PHP，是理解请求流程的前提。"
+    }
+  ],
+  "summary": "Apache 软件基金会的开源 Web 服务器，以模块化著称。",
+  "description": "Apache HTTP Server 是一款 Web 服务器：监听端口，把网址对应到文件或程序，再将结果通过 HTTP 发回。它由社区志愿者共同维护，程序名是 `httpd`。\n\n## 由来\n\n1995 年，使用 NCSA httpd 的几位站长因原项目停滞，开始互相交换补丁，并以 NCSA httpd 1.3 为基础合并修复，同年 4 月公开发布 0.6.2 版，12 月 1 日发布 1.0。项目历史页引用 Netcraft 调查称，不到一年它就成为互联网上使用最多的服务器。1999 年，这个团队的成员成立了 Apache 软件基金会。\n\n## 设计特点\n\n功能大多以模块提供：TLS、网址重写、反向代理、脚本执行都可按需加载。连并发方式也是可替换的模块，称为 MPM：`prefork` 每个进程处理一个连接，`worker` 使用多进程加多线程，`event` 则把空闲的保持连接交给专门线程看管，现代系统上通常默认采用它。\n\n## 常见误解\n\n- “Apache 一个连接占一个进程”只描述了 `prefork`，不能代表 `event` 模式。\n- 单说 Apache 可能指基金会，也可能指这款服务器；它也不是运行 Java 应用的 Tomcat。\n\n## 参考\n\n- [About the Apache HTTP Server Project](https://httpd.apache.org/ABOUT_APACHE.html)\n- [Apache HTTP Server：Multi-Processing Modules (MPMs)](https://httpd.apache.org/docs/2.4/mpm.html)\n- [Apache HTTP Server：event MPM](https://httpd.apache.org/docs/2.4/mod/event.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "official_site": "https://httpd.apache.org/",
+  "abstraction_level": "application_tool",
+  "popular": 62
+}

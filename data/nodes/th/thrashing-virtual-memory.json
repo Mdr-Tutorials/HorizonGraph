@@ -1,0 +1,36 @@
+{
+  "id": "thrashing-virtual-memory",
+  "name": "Thrashing",
+  "aliases": [
+    "系统抖动",
+    "内存抖动",
+    "颠簸",
+    "换页抖动",
+    "Thrashing (Virtual Memory)"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "operating_systems"
+  ],
+  "domains": [
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "os-mechanism"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "working-set-model"
+    }
+  ],
+  "summary": "内存过度紧张，系统忙于换页而几乎无法推进计算。",
+  "description": "抖动指内存严重不足时，系统把大部分时间花在页面换入换出上，真正的计算几乎停住。Peter Denning 在 1968 年的论文里用这个词描述过度换页造成的性能急剧下滑，并指出它会把内存短缺变成处理器过剩：大家都在等磁盘，处理器反而闲着。\n\n## 恶性循环\n\n每个进程在一段时间内都有一批频繁使用的页。如果所有进程的这批页加起来超过物理内存，刚换出的页马上又要用，换回来时又挤走别人的页。\n\n如果调度策略只看处理器利用率，还会误以为负载不足而放进更多进程，内存于是更紧。性能不是缓慢下滑，而是在某一点之后突然垮掉。根源在于内存与磁盘的速度相差太大，缺页率稍有上升，平均访问时间就会成倍增加。\n\n## 怎样缓解\n\n- 减少同时运行的进程，保证留下的进程都能放下自己的常用页。这种做法叫准入控制。\n- 按进程的实际需求分配页框，避免互相抢夺。\n- 改进程序的访问局部性，或者直接增加内存。\n\n一些 Linux 系统的处理更直接，让 OOM Killer 终止占用大的进程。\n\n## 判断与区分\n\n出现抖动时，磁盘读写和换入换出持续很高，处理器却多在等待 I/O。仅仅“用了交换区”不算抖动，长期闲置的页被换出是正常现象。\n\n缓存颠簸指处理器缓存行互相驱逐，网络中的“抖动”（jitter）指延迟忽长忽短，它们与这里的换页问题不是一回事。\n\n## 参考\n\n- [Denning（1968）：Thrashing: Its Causes and Prevention](https://cs.uwaterloo.ca/~brecht/courses/epfl/Possible-Readings/vm-and-gc/thrashing-denning-afips-1968.pdf)\n- [OSTEP 第 22 章：Beyond Physical Memory: Policies](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys-policy.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "kernel_os",
+  "popular": 28
+}

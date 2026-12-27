@@ -1,0 +1,34 @@
+{
+  "id": "hardware-abstraction-layer",
+  "name": "Hardware Abstraction Layer",
+  "aliases": [
+    "硬件抽象层",
+    "HAL",
+    "HAL 库"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "embedded-ecosystem",
+    "android-ecosystem",
+    "windows-ecosystem"
+  ],
+  "domains": [
+    "embedded-systems",
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "embedded-systems-concept"
+    }
+  ],
+  "summary": "把硬件差异隐藏在统一接口之后的一层软件。",
+  "description": "同样是“点亮一盏灯”，在不同芯片上要写的寄存器完全不同。硬件抽象层把这类差异收进一层代码，对上提供稳定的函数或接口，换硬件时只改这一层，上面的程序尽量不动。这个名称在不同平台上所指的东西并不一样。\n\n## 单片机中的 HAL\n\n这里的 HAL 多指厂商提供的外设驱动库。以 STM32Cube 为例，HAL 用统一的函数调用让代码能在 STM32 各系列之间移植；同一套软件包还提供更贴近寄存器的 LL 接口，开销更小，但要求使用者更了解芯片。\n\n## Android 中的 HAL\n\nAndroid 的 HAL 是一组由系统定义、由设备厂商实现的标准接口，相机、音频等模块各有一套。厂商因此能替换底层实现，而不影响上层框架。现在的实现大多运行在独立进程里，通过 Binder 与系统通信。\n\n## Windows 中的 HAL\n\nWindows 的 HAL 位于内核与主板硬件之间，向内核和驱动隐藏底层硬件细节。微软不鼓励开发者自行编写 HAL，驱动只调用它提供的例程。\n\n## 抽象的代价\n\n统一接口往往只能覆盖各种硬件的共同能力，特殊功能仍要绕过它。多一层调用也会带来体积和时间开销，在中断处理等敏感路径上需要实测。\n\n## 参考\n\n- [ST：STM32Cube MCU & MPU Packages](https://www.st.com/en/embedded-software/stm32cube-mcu-mpu-packages.html)\n- [AOSP：Hardware abstraction layer (HAL) overview](https://source.android.com/docs/core/architecture/hal)\n- [Microsoft Learn：Windows Kernel-Mode HAL Library](https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/windows-kernel-mode-hal-library)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abbreviation": "HAL",
+  "abstraction_level": "kernel_os",
+  "popular": 45
+}

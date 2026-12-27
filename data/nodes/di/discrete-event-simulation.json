@@ -1,0 +1,48 @@
+{
+  "id": "discrete-event-simulation",
+  "name": "Discrete-Event Simulation",
+  "aliases": [
+    "离散事件仿真",
+    "离散事件模拟",
+    "事件驱动仿真",
+    "DES 仿真"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "enterprise_industry"
+  ],
+  "domains": [
+    "operations-research",
+    "scientific-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "scientific-computing-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "heap",
+      "context": "未来事件表需要反复取出时间最早的事件，常以优先队列实现。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "pseudorandom-number-generator",
+      "context": "随机仿真用伪随机数生成到达间隔、服务时长等变量。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "coroutine",
+      "context": "进程交互式写法把每个实体的生命周期写成可挂起、可恢复的例程。"
+    }
+  ],
+  "summary": "让仿真时钟从一个事件跳到下一个事件，以此推演系统状态变化的方法。",
+  "description": "银行排队、网络收发包、工厂流转有一个共同特征：状态只在某些瞬间改变，例如顾客到达、数据包离开、机器完工，两次变化之间没有什么需要计算。离散事件仿真利用这一点，把系统的演化表示为一串按时间排列的事件。\n\n## 核心循环\n\n程序维护一个仿真时钟和一张未来事件表。每一轮取出时间最早的事件，把时钟直接拨到该时刻，执行相应的状态更新，并把由此引发的新事件插回表中，直到事件表为空或到达设定的结束时间。仿真时钟与程序实际运行的时间无关，几年的业务可能几秒算完，几微秒的硬件行为也可能要跑很久。\n\n组织代码有三种常见视角：事件调度为每类事件写处理例程；进程交互把一个顾客或一台机器的全过程写成一段可挂起的程序，Python 的 SimPy 即采用这种风格；活动扫描则反复检查哪些活动的条件已经满足。\n\n## 与固定步长的区别\n\n固定步长仿真每次推进相同的时间，步长太大会把事件挪到区间末尾，太小又会空转。事件之间状态连续变化的系统，如流体或弹道，更适合用数值积分处理。输入带随机性时，单次运行只是一个样本，应改变随机种子多次运行并报告波动范围。英文缩写 DES 与同名的数据加密标准毫无关系。\n\n## 参考\n\n- [卡内基梅隆大学课程材料：An Introduction to Discrete-Event Simulation](https://www.cs.cmu.edu/~music/cmp/archives/cmsip/readings/intro-discrete-event-sim.html)\n- [SimPy 文档：Overview](https://simpy.readthedocs.io/en/latest/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 32
+}

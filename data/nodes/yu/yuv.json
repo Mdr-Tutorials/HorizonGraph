@@ -1,0 +1,37 @@
+{
+  "id": "yuv",
+  "name": "YUV",
+  "aliases": [
+    "YUV 颜色编码",
+    "YUV 色彩编码",
+    "亮度色差编码",
+    "YCbCr"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "graphics_gaming"
+  ],
+  "domains": [
+    "multimedia-codecs",
+    "graphics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "multimedia-codec-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "color-space",
+      "context": "属于把亮度与色差分开表示的一类颜色空间，可由 RGB 经线性变换得到。"
+    }
+  ],
+  "summary": "将颜色分为亮度与两个色差分量的表示法，常泛指数字视频的 YCbCr。",
+  "description": "YUV 把颜色写成一个亮度分量加两个色差分量，而不是红、绿、蓝三个强度。这种拆法来自彩色电视的兼容需求：黑白电视只取亮度信号，彩色电视再用色差信号恢复颜色。数字视频沿用它，则是因为人眼对颜色细节较迟钝，色差部分可以存得粗一些。\n\n以标清使用的 BT.601 为例，亮度是 R、G、B 的加权和：`Y' = 0.299R + 0.587G + 0.114B`，绿色权重最大。两个色差分别来自 `B - Y'` 和 `R - Y'`，再按系数缩放。\n\n## YUV 与 YCbCr\n\n严格说，YUV 指模拟电视里的一组信号，数字视频和 JPEG 实际用的是 YCbCr：分量经过缩放和偏移，8 位有限范围内亮度取 16–235，Cb、Cr 取 16–240，以 128 表示零色差。日常文档、API 和像素格式名（如 YUV420P）却普遍把 YCbCr 叫作 YUV，读到这个词时多半指后者。\n\n## 使用中的坑\n\n- 转换矩阵不止一种。高清的 BT.709 与标清的 BT.601 权重不同，用错矩阵画面会偏色。\n- 取值范围有“有限”和“全范围”之分，弄反会让画面发灰或丢失暗部。\n- 带撇号的 Y' 是由伽马校正后的 RGB 算出的 luma，不等于物理上的亮度 luminance。\n\n换成 YUV 本身并不省空间，省下的数据来自后续的色度抽样。\n\n## 参考\n\n- [Microsoft Learn：About YUV Video](https://learn.microsoft.com/en-us/windows/win32/medfound/about-yuv-video)\n- [Linux 内核文档：YUV Formats](https://docs.kernel.org/userspace-api/media/v4l/yuv-formats.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 30
+}

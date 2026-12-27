@@ -1,0 +1,37 @@
+{
+  "id": "dependency-hell",
+  "name": "Dependency Hell",
+  "aliases": [
+    "依赖地狱",
+    "DLL 地狱",
+    "DLL Hell",
+    "菱形依赖问题",
+    "依赖冲突"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "devops_tooling"
+  ],
+  "domains": [
+    "software-supply-chain"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "software-supply-chain-concept"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "semantic-versioning",
+      "context": "语义化版本规范正是以摆脱依赖地狱为出发点，先了解困境才明白版本号规则的用意。"
+    }
+  ],
+  "summary": "依赖之间版本要求互相冲突，使软件难以安装、构建或升级的困境。",
+  "description": "想升级一个库，结果发现另一个库只认它的旧版；把旧版留下，新功能又用不了。依赖越多，这种进退两难就越常见，开发者称之为依赖地狱。\n\n## 几种典型形态\n\n- 菱形依赖：A 需要 B 和 C，B 要 D 的第 1 版，C 要 D 的第 2 版。若环境里只能放一个 D，A 就无法构建。\n- 版本锁死：约束写得太紧，不同时升级一串包就动不了。\n- 版本放任：约束写得太松，装上了其实不兼容的新版本。\n- DLL 地狱：Windows 上多个程序共用一个动态链接库，某个程序安装时覆盖了它，别的程序随即出错。\n\n## 为什么难解\n\n包管理器要在所有约束之间找出一组能共存的版本。Russ Cox 给出过证明：在版本之间允许互斥的一般模型下，这是 NP 完全问题。实际的解析器各有取舍，例如 pip 逐个尝试、遇到冲突就回溯；Go 采用最小版本选择，刻意限制约束的表达方式来换取简单、可预期的结果。\n\n## 常见的缓解办法\n\n- 允许多个版本并存，例如 npm 的嵌套依赖和 .NET 程序集的并行部署；代价是体积变大，不同版本的类型之间也可能互不相认。\n- 用虚拟环境或容器把项目隔开。\n- 用锁文件固定整组版本，保证每次安装结果一致。\n- 采用语义化版本，让版本号说明是否兼容；前提是作者确实守约。\n\n锁文件只能让已经找到的解稳定下来，不能解决冲突本身。要从源头减少问题，最有效的往往是少引入依赖，并经常小步升级。\n\n## 参考\n\n- [Semantic Versioning 2.0.0](https://semver.org/)\n- [Russ Cox：Version SAT](https://research.swtch.com/version-sat)\n- [Microsoft Learn：Dynamic link library（DLL 冲突）](https://learn.microsoft.com/en-us/troubleshoot/windows-client/setup-upgrade-and-drivers/dynamic-link-library)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 43
+}

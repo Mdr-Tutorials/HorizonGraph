@@ -1,0 +1,40 @@
+{
+  "id": "explicit-congestion-notification",
+  "name": "Explicit Congestion Notification",
+  "abbreviation": "ECN",
+  "aliases": [
+    "显式拥塞通知",
+    "ECN"
+  ],
+  "type": "protocol",
+  "ecosystems": [
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "network-protocol"
+    },
+    {
+      "relation_type": "extends",
+      "target_id": "ip",
+      "context": "占用 IP 首部中的两个比特，让路由器能标记拥塞。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "tcp",
+      "context": "借 TCP 首部的 ECE 与 CWR 标志，把拥塞信号带回发送端并确认已降速。"
+    }
+  ],
+  "summary": "路由器以标记代替丢包、向端系统报告拥塞的 IP 与 TCP 扩展。",
+  "description": "经典 TCP 只能从丢包推断网络拥塞，等于要先损失数据才知道该减速。ECN 让路由器在队列将满未满时给分组打个记号，发送端看到记号就降速，数据照常送达，也省下了重传的等待。\n\n## 信号怎样走一圈\n\n1. 发送端把 IP 首部的 ECN 字段设为 ECT(0) 或 ECT(1)，表明自己支持该机制。\n2. 路由器的主动队列管理判断出现拥塞时，不丢弃分组，而是把字段改为 CE。\n3. 接收端在 TCP 确认中置 ECE 标志，把情况带回去。\n4. 发送端缩小拥塞窗口，并用 CWR 标志告知已经处理。\n\n两端在建立 TCP 连接时要先协商；字段为 00 的分组表示不支持，拥塞时仍按老办法丢弃。\n\n## 约束与演进\n\nRFC 3168 要求发送端对 CE 的反应与对一次丢包基本相同，这样新旧流量才能公平共处。RFC 8311 后来放宽了限制以便开展实验，RFC 9331 定义的 L4S 便以 ECT(1) 作为标识，配合更细粒度的拥塞反应来压低排队时延。\n\nECN 减少的是由拥塞引起的丢包，队列真的溢出时照样会丢，因此它不是可靠传输机制。芯片行业也用 ECN 表示工程变更通知，两者没有关系。\n\n## 参考\n\n- [RFC 3168：在 IP 中加入显式拥塞通知](https://www.rfc-editor.org/info/rfc3168)\n- [RFC 8311：放宽 ECN 实验限制](https://www.rfc-editor.org/info/rfc8311)\n- [RFC 9331：L4S 的 ECN 协议](https://www.rfc-editor.org/info/rfc9331)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "kernel_os",
+  "popular": 30
+}

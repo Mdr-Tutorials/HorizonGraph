@@ -1,0 +1,35 @@
+{
+  "id": "daemon-process",
+  "name": "Daemon",
+  "aliases": [
+    "守护进程",
+    "后台服务进程",
+    "Daemon Process"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "linux-gnu-ecosystem",
+    "operating_systems"
+  ],
+  "domains": [
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "os-mechanism"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "process"
+    }
+  ],
+  "summary": "脱离终端、在后台长期运行并提供服务的进程。",
+  "description": "守护进程是在后台运行、不依附于任何终端的进程。SSH 登录、定时任务、日志收集、数据库这类服务需要一直待命，不能因为某个用户关掉终端就停止，因此以守护进程的形式运行。Unix 系统习惯给它们的名字加上字母 d，如 sshd、crond。\n\n## 传统写法\n\n一个从 shell 启动的程序会继承终端、当前目录、信号设置等环境。按照 SysV 时代的惯例，它要自己逐一清理：调用 fork 转入后台，用 setsid 建立新会话，再 fork 一次防止重新获得终端，让父进程退出，把标准输入输出接到 /dev/null，切换到根目录，写下 PID 文件。C 库的 daemon() 函数能代劳其中一部分，但 glibc 的实现没有第二次 fork。\n\n## 现在的写法\n\n有了 systemd 这样的服务管理器，上面的步骤大多不必再做。程序留在前台正常运行即可，干净的环境、独立会话、日志重定向和重启都由管理器负责。systemd 的文档还提醒，新式服务不应执行旧步骤，因为自行转入后台会妨碍它跟踪进程。\n\n## 边界\n\n在命令末尾加 & 只是把任务放到后台，它仍属于当前会话，并不等于守护进程。守护进程也不是内核线程，它是普通的用户态进程，照样受权限和资源限制约束。\n\nKubernetes 的 DaemonSet 借用了这个词，意思是让每个节点都运行一份指定的 Pod，属于集群调度对象，与这里的进程概念不同。\n\n## 参考\n\n- [daemon(7)：编写与打包系统守护进程](https://man7.org/linux/man-pages/man7/daemon.7.html)\n- [daemon(3) 手册页](https://man7.org/linux/man-pages/man3/daemon.3.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "kernel_os",
+  "popular": 48
+}

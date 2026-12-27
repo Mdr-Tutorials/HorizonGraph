@@ -1,0 +1,43 @@
+{
+  "id": "wsgi",
+  "name": "WSGI",
+  "aliases": [
+    "Python Web 服务器网关接口",
+    "Web 服务器网关接口",
+    "Web Server Gateway Interface",
+    "PEP 3333"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "python-ecosystem"
+  ],
+  "domains": [
+    "web-services"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "api-specification"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "python",
+      "context": "以 PEP 形式发布，接口由 Python 的可调用对象、字典和可迭代对象构成。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "common-gateway-interface",
+      "context": "传给应用的 environ 字典沿用其变量命名，如 REQUEST_METHOD 与 PATH_INFO。"
+    }
+  ],
+  "summary": "Python Web 服务器与应用框架之间的同步调用接口标准。",
+  "description": "早年的 Python Web 框架各自绑定特定服务器，选了框架往往就限定了部署方式。WSGI 在中间约定一个简单接口，让任意框架都能跑在任意兼容的服务器上。\n\n## 接口长什么样\n\n应用是一个可调用对象，接收两个位置参数：\n\n- `environ`：字典，装着 CGI 风格的请求变量，以及 `wsgi.input` 等专用键。\n- `start_response`：回调，用来提交状态行和响应头。\n\n返回值是产生字节串的可迭代对象，也就是响应正文。\n\n夹在两者中间的程序对服务器扮演应用、对应用扮演服务器，称为中间件，可以层层嵌套，承担路由分发、内容处理等工作。\n\n## 版本\n\n现行文本是 PEP 3333（WSGI 1.0.1），作者为 Phillip J. Eby。它更新了较早的 PEP 333，改善了在 Python 3 下的可用性，例如理清文本与字节串的用法，并收入一些早已通行的做法。\n\n## 边界\n\n- 它是同步模型：一次调用对应一次请求和响应，不适合 WebSocket 这类长连接，后者由 ASGI 处理。\n- 并发由服务器决定，常见方式是多进程或多线程；接口只用 `wsgi.multithread`、`wsgi.multiprocess` 两个键告知应用当前环境。\n- 它不是服务器。Gunicorn、uWSGI 才是程序，其中 uWSGI 名字相近，尤其容易弄混。\n\n## 参考\n\n- [PEP 3333 – Python Web Server Gateway Interface v1.0.1](https://peps.python.org/pep-3333/)\n- [Django：How to deploy with WSGI](https://docs.djangoproject.com/en/5.2/howto/deployment/wsgi/)\n- [ASGI：Introduction](https://asgi.readthedocs.io/en/latest/introduction.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abbreviation": "WSGI",
+  "official_site": "https://peps.python.org/pep-3333/",
+  "abstraction_level": "framework_library",
+  "popular": 32
+}

@@ -1,0 +1,42 @@
+{
+  "id": "zero-redundancy-optimizer",
+  "name": "ZeRO",
+  "abbreviation": "ZeRO",
+  "aliases": [
+    "零冗余优化器",
+    "Zero Redundancy Optimizer",
+    "ZeRO 显存优化"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "gpu-computing",
+    "dl-framework-ecosystem"
+  ],
+  "domains": [
+    "deep-learning",
+    "high-performance-computing",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "data-parallel"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "microsoft"
+    }
+  ],
+  "summary": "把训练状态分摊到各卡、消除重复副本的显存切分方法。",
+  "description": "普通数据并行会在每张卡上放一份完整的模型、梯度和优化器状态。卡越多，重复的副本越多，单卡能容纳的模型却没有变大。ZeRO 的出发点就是去掉这种冗余：各卡只长期保管其中一份切片，用到时再通过通信取回。\n\n名字里虽然有“优化器”，它并不是 Adam、SGD 那样决定参数如何更新的算法，而是决定这些数据存放在哪里。底层仍要搭配某个具体的优化算法。\n\n## 三个阶段\n\n- 阶段 1：切分优化器状态，例如 Adam 的一阶、二阶动量和 32 位权重副本。\n- 阶段 2：在此基础上再切分梯度。\n- 阶段 3：连模型参数也切分，前向和反向过程中自动收集、用完即释放。\n\n阶段越高，单卡显存越省；阶段 3 需要在计算途中反复收集参数，通信量也更大。DeepSpeed 的 ZeRO-Infinity 还能把数据进一步转移到内存或 NVMe 硬盘。\n\n## 与相邻技术的区别\n\n张量并行和流水线并行切分的是计算本身，往往要改动模型代码；ZeRO 保持数据并行的写法，在 DeepSpeed 里主要靠修改配置启用。PyTorch 的 FSDP 采用相近思路，官方文档说明它受 ZeRO 阶段 3 等工作的启发。\n\n该方法由 Rajbhandari 等人在 2019 年的论文中提出，微软的 DeepSpeed 提供了实现。它节省的是训练时的显存，并不压缩最终得到的模型。\n\n## 参考\n\n- [Rajbhandari 等：ZeRO 论文](https://arxiv.org/abs/1910.02054)\n- [DeepSpeed 教程：Zero Redundancy Optimizer](https://www.deepspeed.ai/tutorials/zero/)\n- [PyTorch：FullyShardedDataParallel](https://docs.pytorch.org/docs/2.9/fsdp.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

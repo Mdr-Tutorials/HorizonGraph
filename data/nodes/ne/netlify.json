@@ -1,0 +1,52 @@
+{
+  "id": "netlify",
+  "name": "Netlify",
+  "aliases": [
+    "Netlify 部署平台",
+    "Netlify 托管平台"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "edge-serverless-ecosystem",
+    "web_frontend"
+  ],
+  "domains": [
+    "cloud-infrastructure",
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cloud-and-infra-service"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cdn",
+      "context": "部署产物上传齐全后整体在内容分发网络上生效，由就近节点提供文件。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "git",
+      "context": "连接代码仓库后，推送到生产分支或更新合并请求会触发新的构建与部署。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "deno",
+      "context": "边缘函数在基于 Deno 的运行时中执行，部署在靠近访客的网络位置。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "vercel",
+      "context": "Vercel 公司的同名前端部署平台与 Netlify 定位相近，都从 Git 仓库构建并托管网站。"
+    }
+  ],
+  "summary": "从 Git 仓库自动构建、预览并发布网站与 Web 应用的平台。",
+  "description": "把网站传到服务器上，传统做法是逐个覆盖文件，上传途中访客可能拿到新页面配旧脚本。Netlify 换了一种方式：连接 Git 仓库后，推送到生产分支就会触发构建，产物作为完整的新版本上传，全部就绪才对外生效，因此叫原子部署。旧版本在保留期内仍可重新发布，出了问题可以回滚。\n\n## 预览与协作\n\n打开合并请求时，平台会为它单独生成一个部署预览地址，评审者看到的是真实运行的页面，而不只是代码差异。预览与正式站点互不影响。\n\n## 动态能力\n\n静态文件由内容分发网络提供，需要服务端逻辑时有两类函数：Netlify Functions 是普通的无服务器函数，用于接口和后台任务；边缘函数运行在离访客较近的位置，常用于改写请求、按地区调整内容。平台还提供表单、身份、数据库等组件。\n\n## 定位的变化\n\n它常被归为静态网站托管，这个印象已不完整：平台支持多种现代框架和服务端逻辑，官方目前把自己描述为 AI 应用平台，允许用提示词驱动智能体改动站点，再以部署预览供人检查。依赖平台专有的函数、表单和数据库越多，迁往别处时要改写的部分就越多；纯静态产物则容易搬走。\n\n## 参考\n\n- [Netlify Docs：Deploy overview](https://docs.netlify.com/deploy/deploy-overview/)\n- [Netlify Docs：What is Netlify?](https://docs.netlify.com/start/what-is-netlify/)\n- [Netlify Docs：Edge Functions overview](https://docs.netlify.com/build/edge-functions/overview/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.netlify.com/",
+  "abstraction_level": "application_tool",
+  "popular": 46
+}

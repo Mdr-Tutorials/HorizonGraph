@@ -1,0 +1,35 @@
+{
+  "id": "implicit-feedback",
+  "name": "Implicit Feedback",
+  "aliases": [
+    "隐式反馈",
+    "隐性反馈",
+    "Implicit Signals"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "recommender-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "recommender-system-concept"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "negative-sampling",
+      "context": "隐式数据大多只记录发生过的行为，理解这种缺少明确负例的特点，才明白召回训练为何要采样负例。"
+    }
+  ],
+  "summary": "从点击、观看、购买等行为间接推断用户偏好的信号。",
+  "description": "多数用户不会给看过的东西打分，但会点击、停留、收藏、购买。系统把这些行为当作偏好的间接证据，就是隐式反馈；与之相对，评分、点赞或点踩这类用户主动表达的评价称为显式反馈。\n\n## 为什么不能当评分用\n\nHu 等人 2008 年的论文指出，这类数据没有直接的负反馈：没看过某部片子，可能是不喜欢，也可能是根本不知道。行为还带有噪声，例如开着电视睡着了，或商品是买来送人的。因此他们把观测拆成两部分：是否有偏好，以及对这个判断有多大把握；行为次数越多，把握越大，而不是“喜欢的程度”越高。\n\n另一条路线是贝叶斯个性化排序（BPR）。它不预测绝对分值，只要求用户有过行为的物品排在没有行为的物品之前。\n\n## 使用时的陷阱\n\n曝光决定了用户能对什么作出反应，排在前面的内容更容易被点到，所以日志同时混有位置与曝光造成的偏差。点击也不等于满意，标题党能带来点击却留不住人，常要结合停留时长、完播或后续转化一起判断。\n\n## 参考\n\n- [Hu、Koren、Volinsky：Collaborative Filtering for Implicit Feedback Datasets](http://yifanhu.net/PUB/cf.pdf)\n- [Rendle 等：BPR](https://arxiv.org/abs/1205.2618)\n- [Google：协同过滤中的显式与隐式反馈](https://developers.google.com/machine-learning/recommendation/collaborative/basics?hl=en)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 38
+}

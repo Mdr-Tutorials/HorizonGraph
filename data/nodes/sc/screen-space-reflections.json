@@ -1,0 +1,42 @@
+{
+  "id": "screen-space-reflections",
+  "name": "Screen-Space Reflections",
+  "aliases": [
+    "屏幕空间反射",
+    "屏幕空间反射（SSR）",
+    "Screen Space Reflection"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "graphics_gaming",
+    "game-runtime-ecosystem"
+  ],
+  "domains": [
+    "graphics",
+    "real-time-rendering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "real-time-rendering-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "post-processing",
+      "context": "在场景已画出颜色与深度之后，再对屏幕数据计算反射。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "environment-mapping",
+      "context": "射线在屏幕内找不到交点时，常改用环境贴图补上反射。"
+    }
+  ],
+  "summary": "利用当前画面的深度与颜色缓冲近似计算反射的实时渲染技术。",
+  "description": "雨后的路面要映出霓虹灯，最直接的办法是真正追踪反射光线，但这需要查询整个场景。屏幕空间反射（Screen-Space Reflections，常缩写为 SSR）取了一条捷径：画面里已经有每个像素的颜色和深度，那就在这份二维数据里找答案。这个缩写也常指网页的服务端渲染，两者没有关系。\n\n## 计算过程\n\n1. 由深度恢复像素的空间位置，再结合法线求出反射方向。\n2. 沿该方向逐步前进，每一步都投影回屏幕，与深度缓冲比较。\n3. 射线走到已有表面之后，就视为命中，取那里的颜色作为反射结果。\n4. 按粗糙度和离屏幕边缘的远近，进行模糊与淡出。\n\n深度图只记录最前面的一层，算法不知道物体有多厚，因此要设定一个厚度。设得过大，倒影会拉长；设得过小，射线可能漏过物体。\n\n## 先天的缺口\n\n画面之外、被挡住或背向镜头的东西都没有数据，自然反射不出来。低头看水面时，远处建筑的倒影忽然消失，常常就是这个原因。实际项目会在这些地方退回环境贴图，或像 Unity HDRP 的混合模式那样，用光线追踪补足屏幕外的部分。\n\n它的优势是无需额外场景结构，对动态物体一样有效；若需要准确的镜子，就应选择平面反射或光线追踪。\n\n## 参考\n\n- [McGuire 与 Mara：Efficient GPU Screen-Space Ray Tracing（JCGT 2014）](https://jcgt.org/published/0003/04/04/paper.pdf)\n- [Unity HDRP 文档：Screen space reflection](https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.0/manual/Override-Screen-Space-Reflection.html)\n- [Blender 4.1 手册：Screen Space Reflections](https://docs.blender.org/manual/en/4.1/render/eevee/render_settings/screen_space_reflections.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 24
+}

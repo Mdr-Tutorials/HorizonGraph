@@ -1,0 +1,35 @@
+{
+  "id": "exception-handling",
+  "name": "Exception Handling",
+  "aliases": [
+    "异常处理",
+    "异常机制",
+    "异常"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "programming-language-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "call-stack",
+      "context": "异常抛出后沿调用栈逐层向外寻找匹配的处理器，并在途中展开栈帧。"
+    }
+  ],
+  "summary": "用抛出与捕获把错误转交给合适的调用层处理的语言机制。",
+  "description": "打开文件、解析输入、访问网络都可能失败。若每个函数都用返回值报告错误，调用者就得逐层检查、逐层转交，正常流程会淹没在判断里。异常处理给错误另开一条路：出错处抛出异常，愿意负责的那一层捕获它，中间各层不必写转交代码。\n\n抛出后，运行时沿调用栈向外寻找匹配的处理器，途中尚未完成的函数依次提前结束，这叫栈展开。常见写法是 `try` 包住可能出错的代码，`catch` 或 `except` 按类型处理，`finally` 放无论成败都要执行的清理。C++ 更倾向让析构函数在展开过程中释放资源，也就是 RAII。如果一直没有人接住，程序或线程通常会带着错误信息终止。\n\n## 各语言的取舍\n\nJava 把一部分异常定为受检异常，编译器要求方法要么捕获，要么在 `throws` 中声明；`RuntimeException`、`Error` 及其子类不受此限。Python 没有这种区分。Go 的设计者认为 try-catch-finally 会让代码绕来绕去，因此普通错误走多返回值，`panic` 留给真正异常的状况。Rust 用 `Result` 表示可恢复的错误，不提供异常。\n\n写一个空的 `catch` 把错误吞掉，往往比不处理更糟，因为问题会在离原因很远的地方才显现。另外，操作系统和处理器资料里的“异常”指除零、缺页等硬件事件，与这里的语言机制不是一回事。\n\n## 参考\n\n- [Java 语言规范第 11 章：异常](https://docs.oracle.com/javase/specs/jls/se21/html/jls-11.html)\n- [Python 教程：错误和异常](https://docs.python.org/3/tutorial/errors.html)\n- [Go 常见问题：为什么没有异常](https://go.dev/doc/faq#exceptions)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "runtime_vm",
+  "popular": 48
+}

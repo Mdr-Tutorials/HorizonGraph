@@ -1,0 +1,59 @@
+{
+  "id": "core-ml",
+  "name": "Core ML",
+  "aliases": [
+    "Core ML 端侧推理框架",
+    "CoreML",
+    "苹果 Core ML"
+  ],
+  "type": "framework",
+  "ecosystems": [
+    "ios-ecosystem",
+    "macos-darwin-ecosystem"
+  ],
+  "domains": [
+    "mlops",
+    "mobile-app-development",
+    "edge-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-agent-framework"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "apple",
+      "context": "由 Apple 开发并随其操作系统提供。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "edge-ai",
+      "context": "在用户设备上完成预测乃至微调，无需把数据发往服务器。"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "ios",
+      "context": "自 iOS 11 起作为系统框架提供。"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "macos",
+      "context": "自 macOS 10.13 起作为系统框架提供。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "neural-processing-unit",
+      "context": "可把计算调度到 Apple 芯片内的神经网络引擎，也可使用 CPU 与 GPU。"
+    }
+  ],
+  "summary": "Apple 平台上在设备本地运行机器学习模型的系统框架。",
+  "description": "应用想识别照片里的物体，可以把照片上传到服务器，也可以在手机上直接算。Core ML 支持后一种：开发者把训练好的模型放进应用，由系统框架在本机完成预测。数据不必离开设备，没有网络也能用。它随 iOS 11 和 macOS 10.13 推出，也支持 watchOS、tvOS 与 visionOS。\n\n## 工作方式\n\n框架为各种模型提供统一表示，并在 CPU、GPU 和神经网络引擎之间调度计算，同时控制内存与耗电。开发者可以限制可用的计算单元，例如让后台任务只用 CPU。Vision、自然语言、语音等上层框架也以它为基础。\n\n模型有两个来源：用 Xcode 附带的 Create ML 训练，或用 Python 包 coremltools 把 PyTorch、TensorFlow 等框架的模型转换过来。转换时并非所有算子都有对应实现，量化和精度设置也会影响结果，因此要在真机上核对输出和速度。模型还可以用设备上的个人数据做微调。\n\n## 不要与邻近框架混淆\n\n- MLX 是 Apple 的开源数组与机器学习框架，面向在 Mac 上做研究和训练；Core ML 是随系统提供、面向应用集成的框架。\n- Core AI 是 Apple 从 27.0 系列系统开始提供的另一个框架。Core ML 文档建议，要集成采用较新架构与推理技术的模型时改看 Core AI。\n\nCore ML 只服务 Apple 平台，要兼顾 Android 的项目通常需要另备一套运行时。\n\n## 参考\n\n- [Apple 开发者文档：Core ML](https://developer.apple.com/documentation/coreml)\n- [Core ML Tools 指南：概览](https://apple.github.io/coremltools/docs-guides/source/overview-coremltools.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://developer.apple.com/documentation/coreml",
+  "abstraction_level": "framework_library",
+  "popular": 40
+}

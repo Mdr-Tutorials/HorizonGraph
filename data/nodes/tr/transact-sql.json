@@ -1,0 +1,54 @@
+{
+  "id": "transact-sql",
+  "name": "Transact-SQL",
+  "abbreviation": "T-SQL",
+  "aliases": [
+    "Transact-SQL 语言",
+    "T-SQL",
+    "TSQL"
+  ],
+  "type": "language",
+  "ecosystems": [
+    "database-ecosystem",
+    "dotnet-ecosystem"
+  ],
+  "domains": [
+    "databases",
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "query-and-markup-dsl"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "microsoft",
+      "context": "由微软随 SQL Server 与 Azure SQL 系列产品维护语言参考和语法。"
+    },
+    {
+      "relation_type": "extends",
+      "target_id": "sql",
+      "context": "是微软对 SQL 标准的实现，并增加了局部变量、流程控制和错误处理等语句。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "stored-procedure",
+      "context": "用 CREATE PROCEDURE 定义带参数的过程，保存在数据库中供应用调用。"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "sql-server",
+      "context": "所有与 SQL Server 通信的应用最终都向服务器发送 T-SQL 语句。"
+    }
+  ],
+  "summary": "微软 SQL Server 与 Azure SQL 使用的 SQL 方言及编程扩展。",
+  "description": "Transact-SQL（T-SQL）是微软数据库产品使用的 SQL 方言。它实现了 SQL 标准的查询和数据操作语句，又增加了变量、条件、循环和错误处理，因此既能写单条查询，也能写存储过程、函数和触发器。这个名字并非微软独有：SAP ASE（原 Sybase 的数据库）的查询语言也叫 Transact-SQL，两家产品早年同源，如今的语法已不能假定通用。\n\n## 常见特征\n\n- 局部变量以 `@` 开头，用 `DECLARE` 声明；以 `@@` 开头的是系统函数，不是全局变量。\n- 错误处理使用 `TRY...CATCH`，出错时控制转到 CATCH 块。\n- 语句按批次提交，局部变量只在所属批次内有效。\n\n初学者最常误会的是 `GO`。它不是 T-SQL 语句，而是 sqlcmd 和 SQL Server Management Studio 等工具识别的批次分隔符，服务器从不接收它。所以在应用代码里通过 ODBC 执行带 GO 的脚本会报语法错误。\n\n## 适用产品并不完全一致\n\nSQL Server、Azure SQL 数据库、Synapse 和 Fabric 都使用 T-SQL，但支持的语句有差别，例如 Azure SQL 数据库不支持用 USE 切换数据库。微软文档在每篇开头用“适用于”标明范围，抄用示例前应先看这一行。\n\nT-SQL 是语言，SQL Server 是运行它的数据库产品。它与 Oracle 的 PL/SQL 用途相近，但块结构、异常处理和内置函数都不同，脚本不能直接互换。\n\n## 参考\n\n- [SAP ASE 16.0：Transact-SQL Users Guide（PDF）](https://infocenter.sybase.com/help/topic/com.sybase.infocenter.dc32300.1600/doc/pdf/ase_tsql.pdf)\n- [Microsoft Learn：GO](https://learn.microsoft.com/en-us/sql/t-sql/language-elements/sql-server-utilities-statements-go?view=sql-server-ver17)\n- [Microsoft Learn：Variables](https://learn.microsoft.com/en-us/sql/t-sql/language-elements/variables-transact-sql?view=sql-server-ver17)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://learn.microsoft.com/en-us/sql/t-sql/language-reference",
+  "abstraction_level": "application_tool",
+  "popular": 50
+}

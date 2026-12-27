@@ -1,0 +1,53 @@
+{
+  "id": "vehicle-routing-problem",
+  "name": "Vehicle Routing Problem",
+  "abbreviation": "VRP",
+  "aliases": [
+    "车辆路径问题",
+    "车辆路线问题",
+    "车辆调度路径问题",
+    "VRP"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "enterprise_industry"
+  ],
+  "domains": [
+    "operations-research"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "optimization-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "combinatorial-optimization",
+      "context": "决策是把客户分配给车辆并排出访问顺序，方案是离散的组合。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "integer-programming",
+      "context": "用 0/1 变量表示某辆车是否走某条路段，从而写成整数规划模型。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "metaheuristic",
+      "context": "客户较多时，常用引导局部搜索、禁忌搜索等方法求较好的可行路线。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "column-generation",
+      "context": "把每条可行路线视为一列，按需生成路线来求解大规模集合划分模型。"
+    }
+  ],
+  "summary": "为一支车队安排路线，在满足约束的前提下以最低成本服务全部客户。",
+  "description": "快递员、送水车、上门维修工每天都面对同一个问题：哪些客户归哪辆车，每辆车按什么顺序跑？车辆路径问题就是它的数学表述。典型设定是：车辆从仓库出发，每个客户恰好被服务一次，最后返回仓库，目标是总里程或总成本最小。\n\n## 与旅行商问题的关系\n\n只有一辆车且没有其他限制时，它退化为旅行商问题。车辆增多后，除了排顺序，还要决定怎样分组。仅以总里程为目标又不设约束时，最优解常常是让一辆车跑完全程，所以实际模型会加入容量限制，或改为让最长的那条路线尽量短，以便尽早送完。\n\n## 常见变体\n\n- CVRP：每辆车有载重或容积上限。\n- VRPTW：客户只在指定时间窗内收货。\n- 带取送货：同一单的取货点必须先于送货点，并由同一辆车完成。\n- 多车场：车辆从不同仓库出发。\n\n## 求解\n\n该问题是 NP 难的，可行方案数随客户数迅速膨胀。小规模可用整数规划求精确解；规模较大时，一般先构造一个可行方案，再用局部搜索和元启发式改进。Google OR-Tools 等工具提供现成的路径求解器，但返回的解不一定最优。\n\n1959 年 Dantzig 与 Ramser 研究油罐车从油库向众多加油站配送的论文，通常被视为该问题的起点。学术模型多假定路程已知且固定，真实配送还要应付堵车、临时加单和司机工时，因此算出的路线需要能随时重排。\n\n## 参考\n\n- [Google OR-Tools：Vehicle Routing Problem](https://developers.google.com/optimization/routing/vrp)\n- [Dantzig、Ramser（1959）：The Truck Dispatching Problem](https://ideas.repec.org/a/inm/ormnsc/v6y1959i1p80-91.html)\n- [马拉加大学 NEO：Vehicle Routing Problem](https://neo.lcc.uma.es/vrp/vehicle-routing-problem/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

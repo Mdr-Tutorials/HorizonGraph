@@ -1,0 +1,47 @@
+{
+  "id": "renderdoc",
+  "name": "RenderDoc",
+  "aliases": [
+    "RenderDoc 图形调试器",
+    "RenderDoc 抓帧工具"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "graphics-api-ecosystem"
+  ],
+  "domains": [
+    "graphics",
+    "real-time-rendering",
+    "game-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "debugger",
+      "context": "把“暂停并检查状态”搬到图形领域，调试对象是一帧画面里的绘制调用与着色器。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "vulkan",
+      "context": "可捕获并回放 Vulkan 程序的帧，支持顶点、像素、网格与计算着色器调试。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "unity",
+      "context": "Unity 内置了抓帧入口，可在编辑器中直接触发捕获。"
+    }
+  ],
+  "summary": "开源图形调试器，捕获一帧的全部图形调用并逐条回放检查。",
+  "description": "画面少了一个物体、阴影发黑、贴图错位，这类问题很难靠普通断点查出来：CPU 只是把命令提交给 GPU，出错的环节在绘制过程里。RenderDoc 的办法是“抓帧”——把某一帧用到的所有图形 API 调用和资源记录成文件，再在自己的界面中反复回放，让开发者停在任意一次绘制之后查看结果。它由 Baldur Karlsson 开发，2012 年启动，以 MIT 许可证开源。\n\n## 工作方式\n\n启动目标程序时，RenderDoc 注入动态库并包装图形 API 的入口，成为应用与真实驱动之间的中间层。平时它只跟踪资源的创建和销毁；按下抓帧键后，从下一帧开始依次序列化每个调用，并保存初始状态。分析时则把这一帧重放到选定的事件，由此可以查看：\n\n- 当时绑定的管线状态、纹理和缓冲区；\n- 顶点着色器前后的网格形状；\n- 渲染目标上某个像素的值，以及深度、线框、重复绘制等叠加视图；\n- 单步执行顶点、像素或计算着色器（限 Direct3D 11/12 与 Vulkan）。\n\n## 边界\n\n它的设计重心是查错，而不是性能剖析。界面上虽能显示各事件的 GPU 耗时，但那是回放时测得的，深入的性能分析一般另用 GPU 厂商的工具。支持的 API 为 Vulkan、Direct3D 11/12、OpenGL 与 OpenGL ES，不包括 Metal。\n\n## 参考\n\n- [RenderDoc 文档：How RenderDoc works](https://renderdoc.org/docs/behind_scenes/how_works.html)\n- [RenderDoc 文档：Features](https://renderdoc.org/docs/getting_started/features.html)\n- [RenderDoc 文档：FAQ（项目起始时间与定位）](https://renderdoc.org/docs/getting_started/faq.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://renderdoc.org/",
+  "abstraction_level": "application_tool",
+  "popular": 26
+}

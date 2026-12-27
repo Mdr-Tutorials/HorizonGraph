@@ -1,0 +1,57 @@
+{
+  "id": "seaborn",
+  "name": "seaborn",
+  "aliases": [
+    "seaborn 统计绘图库",
+    "sns"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "python-ecosystem",
+    "ai_data_science"
+  ],
+  "domains": [
+    "data-visualization",
+    "statistics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "graphics-and-media-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "box-plot",
+      "context": "boxplot 函数按类别分组计算分位数并绘制。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "heatmap",
+      "context": "heatmap 函数给矩阵着色，clustermap 还会按层次聚类重排行列。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "matplotlib",
+      "context": "所有图形最终由 Matplotlib 绘制，坐标轴级函数直接返回它的 Axes 对象。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "pandas",
+      "context": "以数据框的列名指定变量，并据此完成分组与聚合。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "kernel-density-estimation",
+      "context": "kdeplot 以高斯核绘制一维或二维密度，可用 bw_adjust 调整平滑程度。"
+    }
+  ],
+  "summary": "建立在 Matplotlib 之上、面向统计图形的 Python 高层绘图库。",
+  "description": "用 Matplotlib 画“按性别分色、按时段分面的散点图”，需要自己筛数据、循环绘制、配颜色、补图例。seaborn 把这些步骤收进一次函数调用：交给它一张数据表，说明哪一列放横轴、哪一列决定颜色即可。\n\n官方称这种接口面向数据集，并且是声明式的。使用者描述变量扮演的角色，库负责把取值翻译成颜色、点型和线宽，必要时还会先做统计。例如画均值曲线时，它会用自助法估计置信区间并画出误差带。函数大致按用途分组：`relplot` 看变量关系，`displot` 看分布，`catplot` 比较类别，`lmplot` 加上回归线。\n\n0.12 版引入了 `seaborn.objects`，把图拆成可组合的标记、统计变换和标度。官方文档仍将它标为实验性且尚不完整，已有的函数式接口照常可用。\n\n## 使用时要留心\n\n它没有取代 Matplotlib，标题、刻度等细节的修改常要回到底层对象。函数分两种：坐标轴级函数画进指定的 Axes，图形级函数会自己新建整张图，后者不能直接塞进已有的子图布局。\n\n自动统计也可能掩盖问题。看到误差棒时，应先查清它代表置信区间、标准差还是标准误，再据此下结论。\n\nseaborn 的作者是 Michael Waskom，相关论文于 2021 年发表在《开源软件期刊》（JOSS）。\n\n## 参考\n\n- [seaborn：An introduction to seaborn](https://seaborn.pydata.org/tutorial/introduction.html)\n- [seaborn：The seaborn.objects interface](https://seaborn.pydata.org/tutorial/objects_interface.html)\n- [Waskom (2021)，JOSS：seaborn: statistical data visualization](https://joss.theoj.org/papers/10.21105/joss.03021)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://seaborn.pydata.org/",
+  "abstraction_level": "framework_library",
+  "popular": 40
+}

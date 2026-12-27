@@ -1,0 +1,40 @@
+{
+  "id": "unix-time",
+  "name": "Unix Time",
+  "aliases": [
+    "Unix 时间戳",
+    "Unix 时间",
+    "UNIX 纪元时间",
+    "Unix Timestamp",
+    "Epoch Time",
+    "POSIX Time"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "operating_systems",
+    "languages_runtimes"
+  ],
+  "domains": [
+    "systems-programming",
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "os-mechanism"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "utc",
+      "context": "以 UTC 1970 年 1 月 1 日零点为起点，并按 UTC 的年月日时分秒换算成一个整数。"
+    }
+  ],
+  "summary": "以 1970 年 1 月 1 日 UTC 零点为起点的秒数计时法。",
+  "description": "年月日、时区和夏令时让时间难以直接比较。Unix 时间换了一种表示：用一个数字说明距离 1970 年 1 月 1 日 00:00:00 UTC（称为 Epoch，纪元）过了多少秒。同一时刻在全世界是同一个数，排序和求差只需比大小、做减法，显示给人看时再换算成当地时间。\n\n## 闰秒去哪了\n\n它并不是严格的“流逝秒数”。POSIX 规定每一天都恰好按 86400 秒计算，插入 UTC 的闰秒在数值中没有自己的位置，所以跨越闰秒做减法会少算。系统遇到闰秒时怎么处理由各实现决定，有的让时钟重复一秒；Google 等机构则把这一秒摊到前后数小时，称为闰秒涂抹。两台处理方式不同的机器在这段时间会读出略有差异的时间。\n\n## 2038 年问题\n\n早期系统用 32 位有符号整数保存这个值，最大只能表示到 2038 年 1 月 19 日 03:14:07 UTC，再过一秒便会溢出。解决办法是改用更宽的 `time_t`，难点在于旧的嵌入式设备、文件格式和数据库字段也要一起处理。\n\n## 使用时的两个坑\n\n时间戳不带单位，有的接口用秒，有的用毫秒，混用会差一千倍。另外，系统时钟可能被校时程序向前或向后拨动，测量一段代码的耗时应使用单调时钟，而不是两次读取 Unix 时间再相减。\n\n## 参考\n\n- [POSIX.1-2024 基本定义：Seconds Since the Epoch](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap04.html)\n- [Linux 手册页：time(2)](https://man7.org/linux/man-pages/man2/time.2.html)\n- [Google Public NTP：Leap Smear](https://developers.google.com/time/smear)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "kernel_os",
+  "popular": 46
+}

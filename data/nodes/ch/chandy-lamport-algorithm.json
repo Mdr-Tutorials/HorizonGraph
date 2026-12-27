@@ -1,0 +1,37 @@
+{
+  "id": "chandy-lamport-algorithm",
+  "name": "Chandy-Lamport Algorithm",
+  "aliases": [
+    "Chandy-Lamport 分布式快照算法",
+    "Chandy-Lamport 算法",
+    "分布式快照算法",
+    "Chandy–Lamport Snapshot Algorithm",
+    "Distributed Snapshot Algorithm"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "big-data-ecosystem",
+    "cloud_native"
+  ],
+  "domains": [
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-systems"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "leslie-lamport"
+    }
+  ],
+  "summary": "不停机地记录分布式系统一致全局状态的标记传递算法。",
+  "description": "给单机程序拍快照很容易，暂停它、把内存抄下来就行。分布式系统没有统一的时钟，也无法让所有机器同时停下；各拍各的，可能出现“账户 B 已收到钱、账户 A 却还没扣款”的矛盾画面。K. Mani Chandy 与 Leslie Lamport 在 1985 年的论文中给出了一种边运行边拍摄的办法。\n\n算法依靠一种特殊消息，叫标记（marker）。发起进程先记下自己的状态，然后立刻在每条发出通道上送出标记。其他进程第一次收到标记时，也马上记录自身状态，把到来的那条通道记为空，并向所有发出通道转发标记；此后在每条其他通道上，把“自己记录状态之后、该通道标记到达之前”收到的消息记作通道内的在途消息。所有通道的标记都到齐，拍摄就结束。\n\n它的前提是通道可靠，并且按发送顺序送达；顺序一旦被打乱，标记就不能分隔前后消息。\n\n得到的全局状态未必在某一时刻真实出现过，但它与因果顺序相容，系统可以从开始时的状态经过它到达结束时的状态。这足以用来判断一旦成立就不再改变的性质，例如计算已经终止、系统已经死锁。\n\nFlink 的检查点机制受到它的启发，把标记变成随数据流动的屏障，并针对数据流的执行模型做了调整，并非原算法的照搬。\n\n## 参考\n\n- [Distributed Snapshots 论文全文（PDF）](https://lamport.azurewebsites.net/pubs/chandy.pdf)\n- [Microsoft Research：论文页与 Lamport 的写作说明](https://www.microsoft.com/en-us/research/publication/distributed-snapshots-determining-global-states-distributed-system/)\n- [Flink 检查点算法论文：Lightweight Asynchronous Snapshots for Distributed Dataflows](https://arxiv.org/abs/1506.08603)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 22
+}

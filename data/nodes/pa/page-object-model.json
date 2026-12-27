@@ -1,0 +1,39 @@
+{
+  "id": "page-object-model",
+  "name": "Page Object Model",
+  "abbreviation": "POM",
+  "aliases": [
+    "页面对象模型",
+    "页面对象模式",
+    "Page Object",
+    "Page Object Pattern"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "devops_tooling",
+    "web_frontend"
+  ],
+  "domains": [
+    "software-testing",
+    "browser-automation"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "software-testing-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "element-locator",
+      "context": "把查找控件所用的定位规则收拢在页面对象内部，测试用例不直接接触。"
+    }
+  ],
+  "summary": "把页面元素的定位与操作封装成对象，供界面测试调用的设计模式。",
+  "description": "如果每个界面测试都直接写“找到某个选择器再点击”，页面一改版，几十个测试会同时失效。页面对象模型在测试与页面之间加一层：由对象负责查找控件和执行操作，测试只调用“登录”“加入购物车”这类有业务含义的方法。界面变化时，通常只需修改对应的页面对象。\n\n## 怎样划分对象\n\n名称里虽有“页面”，却不必一页一个对象。Martin Fowler 建议按页面上有意义的部分建模，例如页头、专辑列表和单张专辑各成一个对象。方法应返回字符串、日期等基本值，或返回另一个页面对象，而不要把底层控件暴露出来。检验标准是：换掉具体控件后，对外接口不需要改变。\n\n## 断言放在哪里\n\n这一点存在分歧。赞成把断言放进页面对象的人看重减少重复和更好的错误信息；反对者认为这会混淆职责，使对象不断膨胀。Fowler 倾向于不放，只保留检查页面自身状态的少量断言。\n\n这一模式并不限于网页，桌面界面同样适用；Playwright 等工具的文档也介绍了相应写法。用例很少时，多出来的一层未必划算。缩写 POM 与 Maven 的 `pom.xml` 同形，后者是项目对象模型，两者没有关系。\n\n## 参考\n\n- [Martin Fowler：Page Object](https://martinfowler.com/bliki/PageObject.html)\n- [Playwright 文档：Page object models](https://playwright.dev/docs/pom)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 34
+}

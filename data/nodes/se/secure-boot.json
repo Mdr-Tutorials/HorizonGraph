@@ -1,0 +1,50 @@
+{
+  "id": "secure-boot",
+  "name": "Secure Boot",
+  "aliases": [
+    "安全启动",
+    "安全引导",
+    "UEFI Secure Boot",
+    "UEFI 安全启动"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "operating_systems",
+    "embedded-ecosystem",
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "operating-systems",
+    "embedded-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "digital-signature",
+      "context": "固件用预置的公钥核对启动组件的签名，未获信任的镜像不会被执行。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cryptographic-hash-function",
+      "context": "签名数据库也可直接登记镜像哈希，用来放行或禁止某一个具体文件。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "root-of-trust",
+      "context": "从不可随意改写的初始代码和公钥出发，逐级验证后续启动组件。"
+    }
+  ],
+  "summary": "开机时逐级验证启动代码的签名，只运行受信任软件的机制。",
+  "description": "操作系统里的安全软件要等系统启动后才工作，如果引导程序本身已被替换，后面的一切检查都不可信。安全启动把检查提前：从固件开始，每一级代码在运行前先验证签名，通不过就不启动。\n\n## UEFI Secure Boot\n\nPC 上的实现由 UEFI 规范定义，依靠存放在固件里的几组数据：\n\n- 平台密钥 PK：确立平台所有者与固件之间的信任；\n- 密钥交换密钥 KEK：用于授权更新下面两个数据库；\n- 允许数据库 db 与禁止数据库 dbx：登记可信或已吊销的签名者与镜像哈希，两者冲突时以 dbx 为准。\n\n## 嵌入式设备\n\n手机、路由器等常采用同样的思路。第一段验证代码或公钥放在只读存储中，作为信任根；它验证引导程序，引导程序再验证内核，依次传递。U-Boot 的文档强调，公钥一旦能被改动，整个验证就失去意义。\n\n## 它不保证什么\n\n签名只说明代码来自受信任的签名者且未被改动，不说明代码没有漏洞；有缺陷但签名有效的引导程序仍能启动，直到被加入 dbx。它也不加密磁盘，不替代开机口令。度量启动则是另一种机制：把各级组件的摘要记录到 TPM 供事后核验，自身不阻止启动。\n\n证书也有期限。微软说明，2011 年签发的一批 Secure Boot 证书从 2026 年 6 月起陆续到期，设备需要更新。\n\n## 参考\n\n- [UEFI 规范 2.10 第 32 章：Secure Boot and Driver Signing](https://uefi.org/specs/UEFI/2.10/32_Secure_Boot_and_Driver_Signing.html)\n- [Microsoft Learn：Secure boot（OEM 指南）](https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/oem-secure-boot)\n- [U-Boot 文档：Verified Boot](https://docs.u-boot.org/en/latest/usage/fit/verified-boot.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "kernel_os",
+  "popular": 42
+}

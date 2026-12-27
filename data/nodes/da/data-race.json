@@ -1,0 +1,45 @@
+{
+  "id": "data-race",
+  "name": "Data Race",
+  "aliases": [
+    "数据竞争",
+    "数据竞态"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "systems-programming",
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "concurrency-theory"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "memory-model",
+      "context": "数据竞争由各语言的内存模型定义，离开内存模型就无法判断一对访问是否构成竞争。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "happens-before",
+      "context": "C++ 与 Java 都以两次冲突访问之间是否存在先行发生关系来判定数据竞争。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "thread-sanitizer",
+      "context": "先明白什么算数据竞争，才能读懂检测工具报告的那一对访问。"
+    }
+  ],
+  "summary": "并发访问同一内存位置、至少一方写入且缺少同步的状况。",
+  "description": "数据竞争是语言内存模型里的一个精确术语。以 C++ 为例，两次求值访问同一内存位置，且至少一次是修改，就称为冲突；若它们不在同一线程、不全是原子操作，又没有先行发生关系，程序便含有数据竞争。两个线程同时对普通整数执行 `cnt++` 就是典型例子。\n\n## 后果因语言而异\n\n- C++ 与 Rust 把它归为未定义行为，编译器不必保证任何结果；安全 Rust 主要靠所有权规则在编译期排除它。\n- Go 允许实现报告竞争并终止程序；否则，对不超过一个机器字的位置，读到的必须是某次真实写入的值。\n\n消除办法是建立同步：用互斥锁保护访问，或改用原子变量。Go 的内存模型还说明，没有数据竞争的程序，其执行效果如同所有 goroutine 在单个处理器上交替运行。\n\n## 与竞态条件的区别\n\n竞态条件指结果的正确性取决于事件发生的先后，属于逻辑层面的问题。两者互不包含：把“检查余额”和“扣款”分别加锁，每次访问都有同步，没有数据竞争，但两步之间仍可能被插入，这是竞态条件；反过来，多个线程无同步地写入同一个标志，即使业务上不在意谁先谁后，在 C++ 里依然是数据竞争。安全 Rust 能排除前面定义的数据竞争，却不能阻止一般的竞态条件。\n\n## 参考\n\n- [cppreference：Multi-threaded executions and data races](https://en.cppreference.com/w/cpp/language/multithread)\n- [The Go Memory Model](https://go.dev/ref/mem)\n- [The Rustonomicon：Data Races and Race Conditions](https://doc.rust-lang.org/nomicon/races.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 38
+}

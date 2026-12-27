@@ -1,0 +1,55 @@
+{
+  "id": "unmanned-aerial-vehicle",
+  "name": "Unmanned Aerial Vehicle",
+  "aliases": [
+    "无人机",
+    "无人驾驶航空器",
+    "无人飞行器",
+    "Drone",
+    "UAS"
+  ],
+  "abbreviation": "UAV",
+  "type": "concept",
+  "ecosystems": [
+    "robotics-ecosystem",
+    "embedded-ecosystem"
+  ],
+  "domains": [
+    "robotics",
+    "embedded-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "hardware-and-physical-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "imu",
+      "context": "以高频角速度和加速度数据支撑姿态稳定。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "pid-control",
+      "context": "常见飞控采用由外到内的级联回路，角速率内环多为 PID 控制器。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "extended-kalman-filter",
+      "context": "PX4 等飞控用它融合惯性、卫星定位与磁力计数据，估计姿态、速度和位置。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "gps",
+      "context": "户外定点悬停、航线飞行和自动返航需要全球定位信息。"
+    }
+  ],
+  "summary": "没有机载驾驶员的航空器，由遥控、预设航线或自主程序控制飞行。",
+  "description": "无人机指飞行时机上没有驾驶员的航空器。它可以由地面人员遥控，也可以按预设航线或机载算法自主飞行，“无人”描述的是机上无人，并不等于无人负责。\n\n多旋翼依靠改变各旋翼转速来控制升力和姿态，结构简单、能悬停，但续航较短；固定翼借助机翼产生升力，适合长距离飞行，却需要一定空速；垂直起降固定翼则试图兼顾两者。\n\n飞行控制器是核心部件。它不断读取惯性传感器、气压计、磁力计和卫星定位数据，估计当前姿态与位置，再由位置、速度、姿态、角速率几层控制回路算出电机指令。PX4 与 ArduPilot 是常见的开源飞控软件。完整系统还包括遥控与数传链路、地面站和相机等载荷，英文因此也用 UAS 指“无人航空器系统”。\n\n合规要求因地而异。在中国境内飞行适用《无人驾驶航空器飞行管理暂行条例》，该条例自 2024 年 1 月 1 日起施行，按性能把无人驾驶航空器分为微型、轻型、小型、中型和大型，并要求民用无人机所有者实名登记。美国由联邦航空管理局另行规定。\n\n测绘、巡检、植保、影视拍摄和物流是主要民用场景，军事用途则涉及侦察与打击，设计目标和监管体系差异很大。\n\n## 参考\n\n- [中国政府网：无人驾驶航空器飞行管理暂行条例](https://www.gov.cn/zhengce/content/202306/content_6888799.htm)\n- [PX4：控制器结构图](https://docs.px4.io/main/en/flight_stack/controller_diagrams)\n- [美国联邦航空管理局：Unmanned Aircraft Systems](https://www.faa.gov/uas)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "hardware",
+  "popular": 93
+}

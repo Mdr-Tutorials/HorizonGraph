@@ -1,0 +1,44 @@
+{
+  "id": "arima-model",
+  "name": "ARIMA",
+  "abbreviation": "ARIMA",
+  "aliases": [
+    "ARIMA 模型",
+    "差分自回归移动平均模型",
+    "自回归积分滑动平均模型",
+    "Autoregressive Integrated Moving Average",
+    "Box-Jenkins Model"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "statistics",
+    "quantitative-finance"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "statistical-method"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "stationarity",
+      "context": "先对序列做 d 次差分使其平稳，再拟合自回归与移动平均部分。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "autocorrelation",
+      "context": "借助自相关图与偏自相关图识别模型阶数，并检查残差是否还有结构。"
+    }
+  ],
+  "summary": "用过去的值与过去的误差预测差分后的时间序列。",
+  "description": "ARIMA 是预测单条时间序列的经典模型，全称拆开就是它的三个部件，对应记号 ARIMA(p, d, q)：\n\n- **AR（自回归，p）**：当前值由前 p 个值加权得到。\n- **I（差分，d）**：用相邻两期之差代替原值，重复 d 次，去掉趋势。预测完成后再累加还原，所以叫“积分”。\n- **MA（移动平均，q）**：当前值还受前 q 期预测误差影响。它不是把数据滑动求平均，两者只是重名。\n\n例如 ARIMA(0, 1, 0) 就是随机游走，含义是“明天等于今天加上一个随机扰动”。\n\n## 建模过程\n\nBox 与 Jenkins 的流程分为识别、估计和检验。先看序列是否平稳，若自相关随滞后下降得很慢，通常需要差分；然后借助自相关与偏自相关图选择阶数；拟合后检查残差是否接近白噪声。差分次数宜少，过度差分会造出原本不存在的相关性。有固定周期的数据可用加入季节项的 SARIMA。\n\n## 适用范围\n\n它捕捉的是线性依赖，默认历史规律会延续，对突发事件和结构变化无能为力。序列也不能太短，NIST 手册转述的建议是至少 50 个、不少人主张 100 个观测。若关心的是波动大小如何随时间变化，应考虑 GARCH 一类模型。\n\n深度学习中的“自回归模型”多指逐个生成 token 的网络，与这里只共享“用自己的过去预测自己”这一思路。\n\n## 参考\n\n- [NIST/SEMATECH 手册：Box-Jenkins Models](https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc445.htm)\n- [NIST/SEMATECH 手册：Box-Jenkins Model Identification](https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc446.htm)\n- [Hyndman、Athanasopoulos：Forecasting: Principles and Practice，第 9 章](https://otexts.com/fpp3/arima.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

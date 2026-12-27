@@ -1,0 +1,57 @@
+{
+  "id": "cocotb",
+  "name": "cocotb",
+  "aliases": [
+    "cocotb 硬件验证框架",
+    "基于协程的协同仿真测试平台",
+    "Coroutine-based Cosimulation Testbench"
+  ],
+  "type": "framework",
+  "ecosystems": [
+    "python-ecosystem",
+    "hardware_iot"
+  ],
+  "domains": [
+    "digital-design"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "engineering-and-scientific-framework"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "python",
+      "context": "测试平台用 Python 编写，仿真进程中会嵌入一个 Python 解释器。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "coroutine",
+      "context": "以 async 协程表达并发的激励与监测，等待时钟沿或延时时让出执行权。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "verilator",
+      "context": "官方支持以 Verilator 作为底层仿真器运行 Python 测试。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "pytest",
+      "context": "提供 pytest 插件，可在 pytest 流程中组织硬件测试。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "universal-verification-methodology",
+      "context": "同样用于搭建可复用的验证环境：cocotb 使用 Python，UVM 使用 SystemVerilog 类库。"
+    }
+  ],
+  "summary": "用 Python 协程为 Verilog、VHDL 设计编写测试平台的开源框架。",
+  "description": "cocotb 是一个开源的硬件验证框架，让工程师用 Python 而不是 SystemVerilog 或 VHDL 来编写测试平台。名称来自 coroutine-based cosimulation testbench，即“基于协程的协同仿真测试平台”。它针对的痛点是：搭建测试环境的开销大，而硬件语言的软件生态又远不如通用语言丰富。\n\n## 怎样运行\n\n被测设计仍由原来的仿真器执行。cocotb 通过 VPI、VHPI 或 FLI 这些标准或厂商接口接入，在仿真进程里嵌入 Python 解释器，使 Python 代码能够读写电路信号。\n\n测试写成 `async` 函数，等待时钟沿或一段仿真时间时用 `await` 挂起，把控制权交还仿真器。多个协程可以同时存在：一个产生时钟，一个发送数据，另一个监视输出。这与硬件中多个部分同时活动的情形相吻合，检查结果时还能直接借助 Python 已有的库充当参考模型。\n\n## 适用与局限\n\n它可以搭配多种开源和商业仿真器，但各家对接口的支持有细微差异，官方文档逐一列出了限制。修改测试后不必重新编译设计，适合快速迭代；相应地，频繁在 Python 与仿真器之间切换会带来开销。\n\ncocotb 本身不是仿真器，也不会综合电路；没有底层仿真器，它无法单独工作。项目以 BSD 许可证发布，由 FOSSi 基金会提供法律与行政上的归属。\n\n## 参考\n\n- [cocotb 官方文档：Welcome to cocotb](https://docs.cocotb.org/en/stable/)\n- [cocotb 官方文档：Simulator Support](https://docs.cocotb.org/en/stable/simulator_support.html)\n- [DVCon 教程讲义：cocotb 2.0](https://dvcon-proceedings.org/wp-content/uploads/cocotb-2.0-How-to-get-the.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://www.cocotb.org/",
+  "abstraction_level": "framework_library",
+  "popular": 12
+}

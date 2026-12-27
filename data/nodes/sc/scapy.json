@@ -1,0 +1,42 @@
+{
+  "id": "scapy",
+  "name": "Scapy",
+  "aliases": [
+    "Scapy 报文构造库",
+    "Scapy 数据包处理工具"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "python-ecosystem",
+    "networking_security"
+  ],
+  "domains": [
+    "networking",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "systems-and-networking-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "packet-capture",
+      "context": "能从网络接口捕获报文，并解码成可逐层访问的对象。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "python",
+      "context": "它以 Python 库的形式提供，也直接借用 Python 语法和解释器来描述报文。"
+    }
+  ],
+  "summary": "用 Python 构造、发送、捕获和解析网络报文的库。",
+  "description": "想知道防火墙遇到一个奇怪的包会怎么反应，现成工具往往造不出这样的包。Scapy 让你在 Python 里一层一层拼出报文，发送出去，再查看对方的回应。它既能在交互环境中逐行操作，也能当作库写进程序。\n\n报文按协议分层，用斜杠叠加，例如 `IP(dst=\"192.0.2.1\")/TCP(dport=443)`。没有写明的字段会填入合理的默认值，想故意写错也可以。发送后，它会把请求与应答配对，同时列出哪些请求没有得到回应。\n\n## 只给事实，不替你下结论\n\n端口扫描器通常直接报告“端口关闭”。Scapy 则给出原始事实，例如收到了一个 TCP RST，由使用者判断含义。官方文档认为这样可以避免工具的解释掩盖细节，代价是使用者必须懂协议。\n\n它适合教学、协议测试、故障复现和安全研究，文档列举的用途包括扫描、路由跟踪和网络发现。因为每个包都由 Python 处理，它不适合高速打流；测带宽应该使用 iperf3 这样的专门工具。\n\n直接收发底层报文一般需要管理员权限。向他人的网络发送探测或伪造报文可能触发告警，甚至违反规定，练习时应使用自己的设备或隔离的实验环境。\n\n## 参考\n\n- [Scapy 文档：Introduction](https://scapy.readthedocs.io/en/latest/introduction.html)\n- [GitHub：secdev/scapy](https://github.com/secdev/scapy)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://scapy.net/",
+  "abstraction_level": "framework_library",
+  "popular": 24
+}

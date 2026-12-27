@@ -1,0 +1,54 @@
+{
+  "id": "llava",
+  "name": "LLaVA",
+  "aliases": [
+    "LLaVA 开源视觉语言模型",
+    "Large Language and Vision Assistant",
+    "LLaVA-1.5",
+    "LLaVA-NeXT"
+  ],
+  "type": "model_family",
+  "ecosystems": [
+    "open-source-ai-ecosystem",
+    "python-ecosystem"
+  ],
+  "domains": [
+    "computer-vision",
+    "natural-language-processing",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "model-family"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "vision-language-model"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "clip-model",
+      "context": "以预训练的 CLIP ViT-L/14 作为视觉编码器，训练期间保持其权重冻结。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "instruction-tuning",
+      "context": "把语言模型的指令微调推广到图文数据，用图像问答与描述样本训练模型遵循指令。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "gpt-4",
+      "context": "初代训练数据由只读文字的 GPT-4 根据图像描述和物体框生成。"
+    }
+  ],
+  "summary": "把视觉编码器接到大语言模型上的开源图文对话模型族。",
+  "description": "LLaVA 展示了一条成本较低的多模态路线：不从零训练新网络，而是把现成的视觉编码器和语言模型连起来，再教它们配合回答图像问题。\n\n初代结构有三部分。CLIP 视觉编码器把图片变成特征，一个线性层把特征投影到词向量空间，语言模型 Vicuna 再把它们与文字一起读入并生成回答。训练先只调投影层，让两边对齐；随后固定视觉编码器，微调投影层和语言模型。\n\n难点在于缺少图文指令数据。作者把图像的文字描述与物体框交给只处理文本的 GPT-4，由它编写对话、详细描述和推理题，得到约 15.8 万条样本。这种做法称为视觉指令微调。\n\nLLaVA-1.5 把线性投影换成两层 MLP，提高输入分辨率，并加入面向学术任务的问答数据；论文称 130 亿参数的版本在一台 8 卡 A100 机器上约一天即可训练完。后来的 LLaVA-NeXT 继续更换基座模型，并扩展到视频。\n\n## 使用边界\n\n初代论文承认，模型有时把图像当成“一袋图块”，认出了局部却没有理解整体关系。“开源”也需分开看：项目说明要求使用者同时遵守数据集和基座模型各自的许可条款，不能只看代码许可证。\n\n## 参考\n\n- [Visual Instruction Tuning](https://arxiv.org/abs/2304.08485)\n- [Improved Baselines with Visual Instruction Tuning](https://arxiv.org/abs/2310.03744)\n- [LLaVA 代码仓库与许可说明](https://github.com/haotian-liu/LLaVA)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://llava-vl.github.io/",
+  "abstraction_level": "runtime_vm",
+  "popular": 40
+}

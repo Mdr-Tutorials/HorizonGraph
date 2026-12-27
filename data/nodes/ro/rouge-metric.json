@@ -1,0 +1,46 @@
+{
+  "id": "rouge-metric",
+  "name": "ROUGE",
+  "aliases": [
+    "ROUGE 摘要评测指标",
+    "Recall-Oriented Understudy for Gisting Evaluation",
+    "ROUGE-N",
+    "ROUGE-L"
+  ],
+  "type": "metric",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "natural-language-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ml-evaluation-metric"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "n-gram",
+      "context": "ROUGE-N 计算参考摘要中的 n 元片段有多少出现在候选摘要里。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "longest-common-subsequence",
+      "context": "ROUGE-L 用最长公共子序列衡量保持词序的重合。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "stemming",
+      "context": "计算前可选择先提取词干，使同一词的不同词形也算匹配。"
+    }
+  ],
+  "summary": "统计机器摘要与人工摘要的重合程度，用于自动评估摘要质量。",
+  "description": "请人逐篇评判摘要既慢又贵。Chin-Yew Lin 在 2004 年介绍的 ROUGE 软件包给出一种替代做法：先准备人写的参考摘要，再数一数机器摘要与它们有多少重合。名称中的 Recall-Oriented 点明了出发点，即参考摘要里的要点被覆盖了多少。\n\n## 常见变体\n\n- **ROUGE-N**：以参考摘要中的 n 元片段总数为分母，看有多少被命中，常报告 ROUGE-1 和 ROUGE-2。\n- **ROUGE-L**：找两段文字的最长公共子序列，词不必相邻，但先后顺序要一致。\n- **ROUGE-W 与 ROUGE-S**：前者给连续匹配更高权重，后者统计允许中间隔词的词对。\n\n以“police killed the gunman”为参考，“police kill the gunman”和“the gunman kill police”的 ROUGE-2 相同，因为都只命中“the gunman”；ROUGE-L 则会给前一句更高分。这个例子也说明了它的上限：第二句意思完全相反，仍能得分。\n\n重合度衡量不了事实是否正确、行文是否通顺，换一种说法的好摘要反而可能吃亏。论文之间比较数字时，还要核对分词、是否提取词干、报告的是召回率还是 F 值，因为实现不同，分数就会不同。用于中文时，按字还是按词切分也会改变结果。\n\n## 参考\n\n- [ROUGE: A Package for Automatic Evaluation of Summaries（Lin，2004）](https://aclanthology.org/W04-1013/)\n- [Google Research 的 ROUGE Python 实现说明](https://github.com/google-research/google-research/tree/master/rouge)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 27
+}

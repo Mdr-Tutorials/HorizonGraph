@@ -1,0 +1,53 @@
+{
+  "id": "aws-cloudformation",
+  "name": "AWS CloudFormation",
+  "aliases": [
+    "CloudFormation 模板服务",
+    "CloudFormation",
+    "CFN"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "iac-ecosystem",
+    "public-cloud-ecosystem",
+    "cloud_native"
+  ],
+  "domains": [
+    "cloud-infrastructure",
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "aws"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "iac",
+      "context": "用模板文件声明所需资源，由服务负责创建、更新和删除。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "yaml",
+      "context": "模板可以写成 YAML 或 JSON，YAML 便于添加注释。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "terraform",
+      "context": "二者都以声明式配置管理云资源；CloudFormation 面向 AWS，Terraform 通过提供者支持多个平台。"
+    }
+  ],
+  "summary": "用模板声明并统一管理 AWS 资源的基础设施即代码服务。",
+  "description": "AWS CloudFormation 让团队用一份文本模板描述所需的 AWS 资源，再由服务按依赖顺序创建。手工在控制台点选几十项配置，既难复现，也说不清谁改过什么；模板可以放进版本库评审，并在另一个地域重复部署。该服务于 2011 年 2 月推出。\n\n## 模板、堆栈与变更集\n\n模板是 YAML 或 JSON 文件，写明资源类型、属性和相互引用。依照模板创建出的一组资源称为堆栈，可以作为整体更新或删除。变更集在真正执行之前列出影响，尤其要留意某项修改会不会让资源被替换：数据库若被重建，后果远大于改一个标签。\n\n## 现实与模板不一致时\n\n有人绕过模板直接在控制台修改资源，就会产生漂移。漂移检测能对比实际配置与模板预期，但发现差异后仍要由人决定改回资源还是更新模板。\n\n## 适用边界\n\n它的状态由 AWS 托管，用户无须保存单独的状态文件，这与 Terraform 的常见用法不同。相应地，它主要服务于 AWS，跨多个云的团队往往另选工具。模板只描述基础设施，应用自身的发布和数据库内容迁移仍要专门处理；删除堆栈会连带删除其中资源，重要数据应设置保留策略并另行备份。\n\n## 参考\n\n- [AWS：What is CloudFormation?](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html)\n- [AWS：How CloudFormation works](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cloudformation-overview.html)\n- [AWS：Introducing AWS CloudFormation（2011）](https://aws.amazon.com/about-aws/whats-new/2011/02/25/introducing-aws-cloudformation/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://aws.amazon.com/cloudformation/",
+  "abstraction_level": "application_tool",
+  "popular": 47
+}

@@ -1,0 +1,43 @@
+{
+  "id": "c-standard-library",
+  "name": "C Standard Library",
+  "aliases": [
+    "C 标准库",
+    "C 语言标准库",
+    "ISO C 标准库",
+    "libc"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "systems-programming",
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "api-specification"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "c",
+      "context": "标准库是 ISO C 标准正文的一章，与语言语法一起构成 C 标准。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "iso",
+      "context": "库接口写在 ISO/IEC 9899 中，随 C 标准的修订而增删头文件和函数。"
+    }
+  ],
+  "summary": "ISO C 规定的一组头文件、函数、类型和宏。",
+  "description": "C 语言本身没有输入输出语句，也没有内置的字符串操作或堆内存管理，这些能力由标准库提供。这里说的标准库是 ISO C 标准写明的接口：有哪些头文件，每个函数接受什么参数、返回什么、出错时怎样表现。有了统一约定，只用标准接口的程序就能在不同编译器和系统上重新编译。\n\n接口按头文件分组。`<stdio.h>` 负责输入输出，`<stdlib.h>` 包含 malloc、free、排序和数值转换，`<string.h>` 处理字节串，`<math.h>` 提供数学函数。头文件集合随标准版本增长：C99 加入 `<stdint.h>`，C11 加入 `<threads.h>` 与 `<stdatomic.h>`，C23 加入 `<stdbit.h>` 与 `<stdckdint.h>`。标准还区分两种实现：宿主实现要提供完整的库，面向裸机等场景的独立实现只需提供规定的一部分。\n\n规范与实现要分开看。glibc 和 musl 都实现了这套接口，同时附带 POSIX 等标准或各自的扩展。因此 open、fork、pthread_create 虽然常由同一个 libc 提供，却不属于 ISO C 标准库。“libc”一词在日常用语里既可指标准库这一概念，也可指系统上某个具体的库文件，读文档时要看语境。\n\n## 参考\n\n- [ISO/IEC 9899 工作草案 N3220：第 7 章 Library](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3220.pdf)\n- [cppreference：C Standard Library headers](https://en.cppreference.com/w/c/header)\n- [Linux 手册页 libc(7)：Linux 上的标准 C 库](https://man7.org/linux/man-pages/man7/libc.7.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "official_site": "https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3220.pdf",
+  "abstraction_level": "runtime_vm",
+  "popular": 52
+}

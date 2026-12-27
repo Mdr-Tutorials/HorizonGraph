@@ -1,0 +1,36 @@
+{
+  "id": "urdf",
+  "name": "Unified Robot Description Format",
+  "abbreviation": "URDF",
+  "aliases": [
+    "统一机器人描述格式",
+    "URDF",
+    "机器人描述文件"
+  ],
+  "type": "format",
+  "ecosystems": [
+    "robotics-ecosystem"
+  ],
+  "domains": [
+    "robotics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "format"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "xml",
+      "context": "文件本身是 XML 文档，以 robot、link、joint 等元素描述机器人。"
+    }
+  ],
+  "summary": "用 XML 描述机器人连杆、关节与外形的模型格式。",
+  "description": "可视化、运动规划和仿真都需要知道机器人长什么样、关节怎么连。URDF 用一份 XML 文件集中描述这些信息，供不同软件读取，在 ROS 生态中使用最广。\n\n## 描述什么\n\n模型由连杆（link）和关节（joint）组成。连杆记录外观网格、碰撞形状以及质量和惯量；关节指明父连杆与子连杆、安装位姿、转动或平移的轴向，还可设置活动范围。解析器据此得到一棵以基座为根的运动学树。外观和碰撞可以使用不同几何，碰撞部分常被简化，以减少计算量。\n\n## 表达能力的限制\n\nURDF 的结构必须是树，每个连杆只有一个父关节，因此不能直接表示并联机构等闭合运动链。它一次只描述一台机器人，也不承担灯光、地形等场景内容。\n\n## 相近格式\n\nXacro 是 XML 宏语言，允许定义变量、复用片段，展开后得到普通 URDF；它是书写工具，不是另一种机器人模型。SDFormat（SDF）最初为 Gazebo 仿真器开发，能描述包含多个模型、传感器和环境的完整世界，也能表示闭环。此处的 SDF 与图形学中的有向距离场同缩写，含义无关。\n\n各软件对扩展标签的支持不一，同一文件换到另一个仿真器后，仍应检查惯量、关节限位和碰撞体。\n\n## 参考\n\n- [SDFormat 文档：与 URDF 对照的运动学说明](https://sdformat.org/tutorials/specification/spec_model_kinematics/)\n- [URDF+ 论文：闭环限制](https://arxiv.org/abs/2411.19753)\n- [ros/xacro：XML 宏语言](https://github.com/ros/xacro)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 28
+}

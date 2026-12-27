@@ -1,0 +1,50 @@
+{
+  "id": "google-chubby",
+  "name": "Google Chubby",
+  "aliases": [
+    "Chubby 分布式锁服务",
+    "Chubby",
+    "Chubby 锁服务"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "cloud_native"
+  ],
+  "domains": [
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "google"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "distributed-lock",
+      "context": "以文件和目录充当建议性读写锁，客户端会话失效后锁随之释放。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "fencing-token",
+      "context": "锁持有者可取得名为 sequencer 的凭据并随请求附带，由接收方检查是否仍然有效。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "paxos",
+      "context": "单元内的副本用共识协议选出主副本，并复制数据库的更新。"
+    }
+  ],
+  "summary": "谷歌内部的粗粒度分布式锁与小文件存储服务。",
+  "description": "一组机器要推举一个“主”，还要让其他人知道主是谁。每个团队都自己实现共识算法既费力又易错，谷歌于是把这件事做成公共服务，取名 Chubby。Mike Burrows 在 2006 年的论文中介绍了它的设计和使用经验，并说明这是一项工程工作，不主张提出了新算法。\n\n## 用起来像文件系统\n\n客户端看到的是一棵由目录和小文件组成的树，可以整份读写，也能订阅变更通知。每个文件或目录都能当读写锁用。抢到锁的进程成为主，把自己的地址写进文件，别人一读便知。GFS 用它指定主服务器，Bigtable 用它选主、发现服务器并保存少量元数据。\n\n一个 Chubby 单元通常有五个副本，三个在线即可工作。客户端缓存文件内容，并靠周期性的 KeepAlive 维持会话。\n\n## 设计取舍\n\n- 面向粗粒度锁，持有时间以小时或天计，而不是每笔事务加一次锁；可用性优先于吞吐量。\n- 锁是建议性的，拿着锁并不会阻止别人直接访问数据。\n- 为防止旧主的迟到请求造成破坏，服务端可以校验锁附带的 sequencer；无法校验的系统则依靠一段锁延迟来降低风险。\n\n## 边界\n\n它只在谷歌内部使用，没有开源版本。外部常见的同类选择是 ZooKeeper 和 etcd，但接口与一致性细节各不相同。\n\n## 参考\n\n- [Burrows：Chubby 论文（OSDI 2006）](https://static.googleusercontent.com/media/research.google.com/en//archive/chubby-osdi06.pdf)\n- [Google Research：论文页面](https://research.google/pubs/the-chubby-lock-service-for-loosely-coupled-distributed-systems/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://research.google/pubs/the-chubby-lock-service-for-loosely-coupled-distributed-systems/",
+  "abstraction_level": "application_tool",
+  "popular": 20
+}

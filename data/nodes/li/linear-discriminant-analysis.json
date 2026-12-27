@@ -1,0 +1,51 @@
+{
+  "id": "linear-discriminant-analysis",
+  "name": "Linear Discriminant Analysis",
+  "aliases": [
+    "线性判别分析",
+    "Fisher 线性判别"
+  ],
+  "abbreviation": "LDA",
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "machine-learning",
+    "statistics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "machine-learning-method"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "dimensionality-reduction",
+      "context": "利用类别标签，把数据投影到最能分开各类的低维方向上。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "bayes-theorem",
+      "context": "由各类的概率密度与先验概率算出样本属于每一类的后验概率。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "normal-distribution",
+      "context": "假设每一类的数据服从正态分布，且各类共用同一个协方差矩阵。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "pca",
+      "context": "两者都做线性投影：主成分分析不看标签、只求方差最大，线性判别分析求类别分离最大。"
+    }
+  ],
+  "summary": "假设各类同协方差高斯分布，用于线性分类和有监督降维。",
+  "description": "已知几类样本的测量值，怎样找到一个方向，使投影后同类聚拢、异类远离？线性判别分析回答的就是这个问题，而且同一套数学既能当分类器，也能当降维工具。\n\n## 作为分类器\n\n它假设每一类数据服从高斯分布，并且各类的协方差矩阵相同。用贝叶斯公式算出后验概率后，二次项互相抵消，类与类之间的边界便是直线或平面。直观地说，就是在考虑各特征方差与相关性的前提下，把样本归给中心最近的类，同时计入各类的先验比例。如果允许各类协方差不同，边界变成二次曲面，即二次判别分析（QDA）。\n\n## 作为降维工具\n\nK 个类的中心最多张成 K-1 维空间，所以输出维数不会超过类别数减一：三分类问题最多降到二维，二分类只剩一条线。它需要标签，这一点与主成分分析不同；后者只保留方差最大的方向，而方差大的方向未必有利于分类。\n\n## 何时不合适\n\n样本数相对特征数很少时，协方差估计不可靠，常用收缩（shrinkage）加以稳定。各类形状差异大或边界明显弯曲时，线性假设会成为限制。\n\n## 缩写提示\n\nLDA 在文本分析中通常指潜在狄利克雷分配（Latent Dirichlet Allocation），那是一种无监督的主题模型，与本条只是缩写相同。遇到这一缩写，先看语境是“分类与投影”还是“主题与文档”。\n\n## 参考\n\n- [scikit-learn 用户指南：Linear and Quadratic Discriminant Analysis](https://scikit-learn.org/stable/modules/lda_qda.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 30
+}

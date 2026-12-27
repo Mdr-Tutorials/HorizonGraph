@@ -1,0 +1,47 @@
+{
+  "id": "complex-event-processing",
+  "name": "Complex Event Processing",
+  "aliases": [
+    "复杂事件处理",
+    "CEP",
+    "复合事件处理"
+  ],
+  "type": "concept",
+  "abbreviation": "CEP",
+  "ecosystems": [
+    "big-data-ecosystem"
+  ],
+  "domains": [
+    "data-engineering",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-engineering-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "stream-processing",
+      "context": "在流处理之上专门识别跨多个事件的先后、缺失与时间约束模式。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "nondeterministic-finite-automaton",
+      "context": "常见实现把事件序列编译为非确定有限自动机，随事件到达推进状态。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "event-time",
+      "context": "按事件发生时间判断先后与窗口，减轻乱序到达造成的误判。"
+    }
+  ],
+  "summary": "在事件流中实时识别满足特定模式的事件组合。",
+  "description": "商品从货架上被拿起，没有经过收银台，却出现在出口。单看任何一条读数都正常，三件事按这个次序、在规定时间内发生才值得报警。复杂事件处理（CEP）研究的就是如何描述并及时发现这类组合，再把它们提炼成一个更高层的“复合事件”。\n\n## 模式由什么组成\n\n一条规则通常包含四类条件：事件的先后次序、某类事件没有出现、属性之间的比较（例如三条读数是同一件商品），以及时间窗口。描述方式有专用查询语言，也有 SQL 的 MATCH_RECOGNIZE 子句，后者用类似正则表达式的记法写出事件序列。\n\n## 引擎如何匹配\n\n2006 年的 SASE 系统把事件类型序列映射为非确定有限自动机的状态，事件每到一条，就推进可能的部分匹配。代价在于部分匹配可能大量累积，窗口越长、条件越松，占用的内存越多，所以要尽早过滤，并把窗口约束下推。\n\n## 与一般流处理的区别\n\n普通流处理常问“过去五分钟的平均值是多少”，关心聚合；CEP 问“是否先发生 A，又在十分钟内没有发生 B”，关心事件之间的关系。规则引擎也做条件判断，但不一定内建次序和时间的概念。CEP 识别的是事先写出的模式，未知异常仍需要统计或机器学习方法。\n\n## 参考\n\n- [Wu、Diao、Rizvi：High-Performance Complex Event Processing over Streams（SIGMOD 2006）](https://www.lix.polytechnique.fr/Labo/Yanlei.Diao/publications/sase-sigmod2006.pdf)\n- [Oracle CQL：Pattern Recognition With MATCH_RECOGNIZE](https://docs.oracle.com/cd/E17904_01/apirefs.1111/e12048/pattern_recog.htm)\n- [Apache Flink：FlinkCEP](https://nightlies.apache.org/flink/flink-docs-stable/docs/libs/cep/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 30
+}

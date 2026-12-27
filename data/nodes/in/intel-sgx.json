@@ -1,0 +1,53 @@
+{
+  "id": "intel-sgx",
+  "name": "Intel Software Guard Extensions",
+  "aliases": [
+    "英特尔软件防护扩展",
+    "Intel SGX",
+    "SGX",
+    "软件防护扩展"
+  ],
+  "type": "architecture",
+  "ecosystems": [
+    "x86-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "computer-architecture"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "hardware-architecture-platform"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "confidential-computing",
+      "context": "用飞地把应用中的敏感代码和数据隔离起来，保护其在内存中的使用过程。"
+    },
+    {
+      "relation_type": "extends",
+      "target_id": "x86-64",
+      "context": "增加一组创建、进入和管理飞地的处理器指令。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "intel"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "remote-attestation",
+      "context": "远端在交付数据前，可先验证对方确实是运行在真实平台上的 SGX 飞地。"
+    }
+  ],
+  "summary": "英特尔处理器在应用内划出加密飞地、连操作系统也无法读取的硬件扩展。",
+  "description": "SGX 是英特尔处理器的一组安全指令。通常情况下，应用必须信任操作系统，因为内核可以读写任何进程的内存。SGX 允许应用划出一块称为飞地（enclave）的私有区域，只有在飞地内执行的线程才能访问其中的代码和数据，其他软件的访问由 CPU 拒绝，内容离开末级缓存时会被加密。\n\n飞地只能从预先规定的入口进入，页面存放在一块受保护的物理内存 EPC 中，处理器另用一张映射表核对每页归属与权限，内核不能擅自放宽。使用前，远端可以通过远程证明确认对方是真实的 SGX 飞地及其软件信息，再把密钥或数据交给它。开发上可以用 SDK 拆分应用，也可以借助 Gramine 这类库操作系统，把现有 Linux 程序整体放进飞地。\n\n## 支持现状\n\nSGX 曾出现在客户端酷睿处理器上，但第 12 代酷睿的数据手册已把它列入不再支持的弃用技术，英特尔现行的支持列表也只列至强系列。依赖 SGX 的桌面软件因此需要另寻方案。服务器一侧，可用性还取决于 BIOS 是否启用。\n\n英特尔较新的 [TDX](https://www.intel.com/content/www/us/en/developer/tools/trust-domain-extensions/overview.html) 换了隔离单位：它保护整台虚拟机，应用通常不必拆分；SGX 只保护应用中选定的部分，可信范围更小，改造成本也更高。两者都不能弥补飞地或虚拟机内部代码自身的漏洞。\n\n## 参考\n\n- [Linux 内核文档：Software Guard eXtensions (SGX)](https://docs.kernel.org/arch/x86/sgx.html)\n- [Intel：Processors Supporting Intel SGX](https://www.intel.com/content/www/us/en/architecture-and-technology/software-guard-extensions-processors.html)\n- [Intel：第 12 代酷睿处理器数据手册（卷 1，弃用技术一节）](https://cdrdv2.intel.com/v1/dl/getContent/655258)",
+  "abbreviation": "SGX",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.intel.com/content/www/us/en/developer/tools/software-guard-extensions/overview.html",
+  "abstraction_level": "hardware",
+  "popular": 38
+}

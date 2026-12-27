@@ -1,0 +1,46 @@
+{
+  "id": "iscsi",
+  "name": "iSCSI",
+  "abbreviation": "iSCSI",
+  "aliases": [
+    "iSCSI 存储协议",
+    "互联网小型计算机系统接口",
+    "Internet Small Computer Systems Interface"
+  ],
+  "type": "protocol",
+  "ecosystems": [
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "networking",
+    "cloud-infrastructure"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-protocol"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "tcp"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "ietf",
+      "context": "IETF 以 RFC 7143 合并并取代了早先的 RFC 3720 等多份文档。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "nvme-of"
+    }
+  ],
+  "summary": "在 TCP/IP 网络上传送 SCSI 命令，把远端存储当本地磁盘用。",
+  "description": "SCSI 是计算机访问磁盘等设备的一族命令接口，原本多用于机箱内部或专用线缆。iSCSI 把这些命令装进 TCP 连接，服务器于是可以通过普通 IP 网络使用远处的存储，操作系统看到的仍像一块本地磁盘。\n\n发起命令的一端叫发起端，提供存储的一端叫目标端，目标端内的每个存储单元用逻辑单元号（LUN）标识。双方登录后建立会话，一个会话可以包含多条 TCP 连接。端点常用以 iqn. 开头的名称标识，名称与 IP 地址分离，设备更换地址后身份不变。\n\n它提供的是块存储，不是文件共享。NFS 让多台客户端共同操作文件，由服务器维护目录结构；iSCSI 只读写数据块，文件系统由使用方自己管理。若几台主机同时挂载同一个卷，却没有采用集群文件系统，数据很容易损坏。\n\n相比光纤通道，它可以沿用以太网设备，但时延和稳定性受网络状况影响。规范指出，不宜在没有安全措施的情况下部署：带内认证用于核对双方身份，内容保密则依靠 IPsec，单靠登录认证并不能防止窃听。\n\n## 参考\n\n- [RFC 7143：iSCSI 协议（合并版）](https://www.rfc-editor.org/rfc/rfc7143.html)\n- [RFC 3720：最初的 iSCSI 规范](https://www.rfc-editor.org/rfc/rfc3720.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.rfc-editor.org/rfc/rfc7143.html",
+  "abstraction_level": "runtime_vm",
+  "popular": 42
+}

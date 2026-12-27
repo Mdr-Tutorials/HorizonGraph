@@ -1,0 +1,55 @@
+{
+  "id": "travelling-salesman-problem",
+  "name": "Travelling Salesman Problem",
+  "aliases": [
+    "旅行商问题",
+    "旅行推销员问题",
+    "货郎担问题",
+    "Traveling Salesman Problem",
+    "Traveling Salesperson Problem",
+    "TSP"
+  ],
+  "abbreviation": "TSP",
+  "type": "concept",
+  "ecosystems": [
+    "enterprise_industry"
+  ],
+  "domains": [
+    "data-structures-and-algorithms",
+    "operations-research"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "optimization-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "combinatorial-optimization",
+      "context": "在所有城市排列构成的离散方案中，寻找总路程最短的一条回路。"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "vehicle-routing-problem",
+      "context": "只有一辆车且没有容量、时间窗等约束时，车辆路径问题退化为旅行商问题。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "integer-programming",
+      "context": "可用 0-1 变量表示是否走某条边，并加入排除子回路的约束来建模。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "hamiltonian-path",
+      "context": "可行解就是一条哈密顿回路，目标是在这些回路中找出总权值最小者。"
+    }
+  ],
+  "summary": "求一条经过每个城市恰好一次并回到起点的最短路线。",
+  "description": "一位推销员要走访若干城市，每个城市去一次，最后回到出发地，怎样安排次序总路程最短？题目一句话就能讲清，却至今没有已知的方法能对所有情形都高效求出最优解。\n\n用图来表述，就是在带权图中找总权重最小的哈密顿回路。对称情形下 n 个城市有 (n-1)!/2 种走法，20 个城市就约有 6×10^16 种，逐一枚举行不通。\n\n## 难在哪里\n\n它的判定版本（是否存在总长不超过某值的回路）是 NP 完全问题，求最优解的版本是 NP 难的。若能为它找到多项式时间算法，就等于证明了 P=NP。\n\n不过“难”说的是最坏情况，不代表具体实例解不出来。专用求解器 Concorde 已求出 TSPLIB 全部 110 个测试实例的最优解，其中最大的有 85,900 个城市。\n\n## 求近似解\n\n若距离满足三角不等式（绕路不会更近），可以得到有保证的近似解：Christofides–Serdyukov 算法的结果不超过最优值的 1.5 倍；2020 年 Karlin、Klein 与 Oveis Gharan 把这个比值又降低了极小的一点。若不满足三角不等式，除非 P=NP，任何固定倍数的保证都无法在多项式时间内做到。实际工程更多使用局部搜索，如反复交换两条边来缩短路线。\n\n## 应用与区别\n\n电路板钻孔的走刀次序、仓库拣货路线都可以写成它的变体。加上多辆车、载重、时间窗，就变成车辆路径问题。它与最短路径问题也不同：后者只管从一点到另一点，不要求走遍所有点。\n\n## 参考\n\n- [滑铁卢大学：Traveling Salesman Problem 专题站（问题介绍）](https://www.math.uwaterloo.ca/tsp/problem/index.html)\n- [Concorde TSP Solver](https://www.math.uwaterloo.ca/tsp/concorde.html)\n- [Karlin、Klein 与 Oveis Gharan：A (Slightly) Improved Approximation Algorithm for Metric TSP](https://arxiv.org/abs/2007.01409)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 57
+}

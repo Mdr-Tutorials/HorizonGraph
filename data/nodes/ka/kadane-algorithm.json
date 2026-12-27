@@ -1,0 +1,34 @@
+{
+  "id": "kadane-algorithm",
+  "name": "Kadane's Algorithm",
+  "aliases": [
+    "Kadane 最大子数组算法",
+    "最大子段和算法"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "data-structures-and-algorithms"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "algorithm"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dynamic-programming",
+      "context": "以“在当前位置结尾的最大和”为状态，由前一位置的状态递推得到。"
+    }
+  ],
+  "summary": "一次扫描求出和最大的连续子数组，时间线性、额外空间为常数。",
+  "description": "最大子数组问题要求在一串有正有负的数中，找出和最大的一段连续元素。逐一枚举起点和终点至少是平方级开销，Kadane 算法只需从左到右看一遍。\n\n它维护两个量：以当前位置结尾的最大和，以及到目前为止见过的最大和。处理新元素 x 时，前者更新为“接上前一段”与“从 x 重新开始”中较大的一个，后者再与它取最大值。由于每个位置的答案只依赖前一个位置，这是一种状态压缩到常数个变量的动态规划。若要返回区间本身，再顺带记录起止下标即可。\n\n## 全负数输入\n\n不同版本在这里会给出不同答案。允许空子数组时，全负输入的结果是 0；要求至少选一个元素时，应返回最大的那个负数，此时要用首个元素而不是 0 初始化。做题或写库函数前需先确认题目采用哪种约定。\n\n## 名称的来历\n\n据 Kadane 2023 年的回忆，这一问题由 Ulf Grenander 提出，Shamos 曾给出 n log n 的分治解法，Kadane 在卡内基梅隆的一次研讨课上当场提出线性做法。Jon Bentley 后来在文章中把一个线性算法归于他，但 Kadane 说明那与自己原先的设想在细节上并不相同，差别正体现在全负输入上。\n\n## 参考\n\n- [Kadane：Two Kadane Algorithms for the Maximum Sum Subarray Problem](https://www.mdpi.com/1999-4893/16/11/519)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 38
+}

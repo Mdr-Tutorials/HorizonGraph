@@ -1,0 +1,43 @@
+{
+  "id": "strangler-fig-pattern",
+  "name": "Strangler Fig Pattern",
+  "aliases": [
+    "绞杀者模式",
+    "绞杀榕模式",
+    "Strangler Pattern",
+    "Strangler Fig Application"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "devops_tooling",
+    "cloud_native"
+  ],
+  "domains": [
+    "software-design",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "software-architecture"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "martin-fowler",
+      "context": "Fowler 以绞杀榕作比喻为这种渐进式改造命名，并撰文推广。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "reverse-proxy",
+      "context": "在客户端与新旧系统之间放置代理层，按功能把请求逐步从旧系统改送到新系统。"
+    }
+  ],
+  "summary": "在旧系统外围逐块建新替旧，直至旧系统可以下线的迁移方式。",
+  "description": "一次性重写大型旧系统风险很高：周期长，业务等不起，旧行为又往往没人说得清。绞杀者模式换了个思路，让新旧系统并存一段时间，每次只替换一小块功能，直到旧系统无事可做。\n\n名称来自 Martin Fowler 2001 年在澳大利亚昆士兰雨林见到的绞杀榕：它在宿主树上发芽，一边生长一边向下扎根，最终自立，宿主树则可能枯死。几年后他写成短文，原题为“Strangler Application”，后因担心“扼杀”一词暴力意味过重，才加上“Fig”以突出植物的比喻。\n\n## 典型步骤\n\n1. 在客户端与旧系统之间加一层代理，起初把请求全部转给旧系统；\n2. 选出一块边界清楚的功能，在新系统中实现；\n3. 调整代理，把这部分请求改送新系统，出现问题可以切回；\n4. 重复以上过程，直至旧系统下线，再决定是否拆除代理。\n\n## 主要难点\n\n- 数据：两边可能同时读写同一批数据，需要安排共享或同步。\n- 相互调用：尚未迁移的功能会用到已迁移的部分，常用防腐层转换接口。\n- 代理层：它可能成为单点故障或性能瓶颈。\n- 半途而废：迁移若中止，团队就得长期维护两套系统。\n\n## 何时不用\n\n系统很小、整体替换并不复杂，或者请求根本无法拦截时，这种做法得不偿失。它常用于把单体拆成微服务，但目标不限于微服务，替换老旧平台同样适用。它也不同于蓝绿部署，后者是在同一应用的两个版本之间切换，不涉及逐项替换功能。\n\n## 参考\n\n- [Martin Fowler：Strangler Fig](https://martinfowler.com/bliki/StranglerFigApplication.html)\n- [Azure 架构中心：Strangler Fig pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/strangler-fig)\n- [AWS Prescriptive Guidance：Strangler fig pattern](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/strangler-fig.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 40
+}

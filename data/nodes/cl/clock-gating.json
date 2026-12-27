@@ -1,0 +1,35 @@
+{
+  "id": "clock-gating",
+  "name": "Clock Gating",
+  "aliases": [
+    "时钟门控",
+    "门控时钟",
+    "时钟关断"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "digital-design"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "digital-design-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "latch-digital",
+      "context": "集成门控单元用锁存器在时钟有效期间稳住使能信号，避免输出毛刺。"
+    }
+  ],
+  "summary": "在电路空闲时停止其时钟翻转，以降低动态功耗的设计方法。",
+  "description": "时钟门控是数字芯片常用的省电手段：某组触发器暂时不需要更新时，就把送往它们的时钟停掉。时钟是芯片里翻转最频繁的信号，时钟树本身就消耗相当可观的功率；即使数据没有变化，触发器的时钟端仍在反复充放电，停掉局部时钟就能省下这部分开销。\n\n## 从使能到门控\n\n设计者平常写的“使能有效才更新寄存器”，在未门控的实现里等于每个周期把旧值重新写回一遍。门控做的是等价变换：用使能信号控制一个时钟门，由它统一供给一批相邻的触发器，功能不变，翻转减少。\n\n不能随手拿一个与门来做。若使能信号在时钟为高时变化，与门会输出毛刺，触发器可能被错误触发。常见的集成时钟门控单元（ICG）因此在与门前加一个锁存器，只让使能在时钟的无效阶段改变。\n\n工程上多由工具自动插入门控单元。以 OpenROAD 的实现为例，它寻找可以共用的门控条件，用 SAT 求解器证明条件正确，并且只在受控寄存器达到一定数量时才插入，因为门控单元自身也有面积和功耗。\n\n## 边界\n\n时钟门控降低的是翻转引起的动态功耗，漏电依旧存在；要连漏电一起切断，需要关闭供电的电源门控。门控还会改变时钟到达时间，必须一并纳入时钟树平衡与时序检查。\n\n## 参考\n\n- [剑桥大学 SoC 课程讲义：Save Power 2: Dynamic Clock Gating](https://www.cl.cam.ac.uk/research/srg/han/ACS-P35/obj-4.2/zhpca75466e1.html)\n- [OpenROAD 文档：Clock gating](https://openroad.readthedocs.io/en/latest/main/openroad/cgt/README.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 16
+}

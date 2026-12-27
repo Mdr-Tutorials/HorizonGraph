@@ -1,0 +1,42 @@
+{
+  "id": "data-modeling",
+  "name": "Data Modeling",
+  "aliases": [
+    "数据建模",
+    "数据模型设计",
+    "Data Modelling"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem",
+    "big-data-ecosystem"
+  ],
+  "domains": [
+    "data-engineering",
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-engineering-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "entity-relationship-model",
+      "context": "在概念与逻辑阶段用实体、属性和联系画出业务对象及其数量关系。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "database-normalization",
+      "context": "设计事务型表结构时按范式拆分，减少同一事实重复存放带来的更新异常。"
+    }
+  ],
+  "summary": "把业务对象、关系与约束逐层转成可实现数据结构的设计过程。",
+  "description": "建表之前先要弄清：系统里有哪些对象，它们怎样关联，哪些规则必须成立。数据建模把这些答案写成模型，让业务人员和工程师对着同一张图讨论，也让错误在写代码前暴露出来。\n\n## 从抽象到具体的三层\n\n- 概念模型：只列业务对象和关系，例如“读者可以借阅多本书”，不涉及字段类型，用来与业务方确认范围。\n- 逻辑模型：补上属性、标识和约束，例如借阅记录含读者编号、图书编号、借出日期，仍不绑定某款数据库。\n- 物理模型：落到具体产品，确定表名、列类型、主键、外键、索引和分区。\n\n三层是逐步细化的关系。小项目常把前两层合并，但跳过业务确认直接建表，后期改结构的代价往往更高。\n\n## 不同目标，不同形状\n\n订单录入这类频繁写入的系统，倾向按范式拆表以避免重复；分析型系统更看重查询方便，常采用事实表加维度表的维度建模，或用 Data Vault 保存历史。文档、图等非关系数据库同样需要建模，只是要先想清楚读取方式再决定嵌套还是引用。\n\n它和机器学习里的“建模”不是一回事：后者训练用于预测的函数，前者设计数据的结构与含义。\n\n## 参考\n\n- [IBM：What Is Data Modeling?（概念、逻辑、物理模型）](https://www.ibm.com/think/topics/data-modeling)\n- [AWS：What is Data Modeling?](https://aws.amazon.com/what-is/data-modeling/)\n- [Kimball Group：维度建模技术](https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "application_tool",
+  "popular": 58
+}

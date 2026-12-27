@@ -1,0 +1,46 @@
+{
+  "id": "alerting",
+  "name": "Alerting",
+  "aliases": [
+    "监控告警",
+    "告警",
+    "报警",
+    "Monitoring Alerts"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "devops_tooling",
+    "cloud_native"
+  ],
+  "domains": [
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "error-budget",
+      "context": "可按错误预算的消耗速度触发告警，使通知的紧急程度与用户受影响的程度相称。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "on-call-rotation",
+      "context": "需要立即处理的告警按轮值表送达当班人员，而不是群发给所有人。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "four-golden-signals",
+      "context": "对面向用户的服务，常先围绕延迟、流量、错误和饱和度设置告警。"
+    }
+  ],
+  "summary": "监控发现异常时按规则通知相关人员或触发处置的做法。",
+  "description": "没有人能一直盯着监控图。告警让系统自己判断“现在需要人来看一眼”，并把消息送到合适的人手里。真正的难点不在于发出通知，而在于决定什么值得通知。\n\n## 从指标到通知\n\n典型过程是：采集指标或日志；用规则判断，例如“错误率高于 1% 并持续 10 分钟”；触发后去重、分组并按严重程度路由；最后通过电话、聊天工具或工单送达。规则中的持续时间用来过滤瞬时抖动，代价是发现得晚一些。\n\n## 分清轻重\n\n需要立刻有人处理的叫传呼（page），可以等到上班时间的开成工单，仅供参考的内容放在仪表板上即可。Google 的 SRE 团队认为，每次传呼都应当紧急、可操作，并且需要人来思考；如果处理方式只是机械地重启，就应当自动化。\n\n## 针对症状还是原因\n\n优先告警用户能感受到的症状，例如页面变慢或请求失败，再用仪表板和日志寻找原因。若对每个可能的原因都设告警，一次故障会引来大量消息，而有些原因其实并未影响用户。\n\n## 如何评价规则\n\n可以看四点：准确率（告警中确属重要事件的比例）、召回率（重要事件被发现的比例）、检测时间，以及问题解决后告警多久停止。它们常相互牵制。告警过多会使人麻木，漏看真正重要的那一条，因此定期删改规则与新增规则同样必要。\n\n## 参考\n\n- [Google SRE Book：Monitoring Distributed Systems](https://sre.google/sre-book/monitoring-distributed-systems/)\n- [Google SRE Workbook：Alerting on SLOs](https://sre.google/workbook/alerting-on-slos/)\n- [Prometheus 文档：Alerting 实践](https://prometheus.io/docs/practices/alerting/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "popular": 44
+}

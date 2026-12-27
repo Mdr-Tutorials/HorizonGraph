@@ -1,0 +1,36 @@
+{
+  "id": "taint-analysis",
+  "name": "Taint Analysis",
+  "aliases": [
+    "污点分析",
+    "污点追踪",
+    "Taint Tracking"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "language-tooling"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "language-tooling-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "data-flow-analysis",
+      "context": "静态污点分析沿数据流图传播“不可信”标记，并补上值被改写后仍受影响的边。"
+    }
+  ],
+  "summary": "追踪不可信数据在程序中流向何处的分析方法。",
+  "description": "SQL 注入、命令注入这类漏洞有共同的形状：外部输入未经处理，一路流进了危险操作。污点分析把这个形状变成可以自动检查的问题：给不可信数据打上标记，看标记最终会到哪里。\n\n## 三个要素\n\n- 源：数据从哪里进来，例如 HTTP 参数、环境变量、网络报文。\n- 汇：哪里不该出现未处理的数据，例如拼接后的 SQL 或外部命令。\n- 净化：经过校验或转义后，标记可以去掉。\n\n它与普通数据流分析的差别在传播规则。对于 y = x + 1，y 的值已经不同于 x，普通数据流分析不再跟踪；污点分析则认为 y 由 x 派生，同样不可信。\n\n## 静态与动态\n\n静态方式不运行程序，在代码上推算可能的路径，CodeQL 和 Semgrep 都提供这种能力。动态方式在运行时给实际的值带上标记，Perl 的 taint 模式是一个现成例子：来自命令行参数和环境变量的数据，不能直接用来影响程序外部，一般要经正则匹配提取后才算干净。\n\n## 会错在哪里\n\n把无关数据也标成污点叫过度污染，会产生误报；漏掉真实的传播叫污染不足，会放过漏洞。规则写得好不好直接决定效果，净化函数若被错误地信任，分析就会对真正的漏洞视而不见。\n\nKubernetes 中节点的“污点”用于调度，和这里的概念无关。\n\n## 参考\n\n- [CodeQL：About data flow analysis](https://codeql.github.com/docs/writing-codeql-queries/about-data-flow-analysis/)\n- [Schwartz 等：动态污点分析与前向符号执行（2010）](https://edmcman.github.io/papers/oakland10.pdf)\n- [Perl 文档：perlsec 的 Taint mode](https://perldoc.perl.org/perlsec)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 28
+}

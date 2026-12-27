@@ -1,0 +1,42 @@
+{
+  "id": "multi-gate-mixture-of-experts",
+  "name": "Multi-gate Mixture-of-Experts",
+  "abbreviation": "MMoE",
+  "aliases": [
+    "多门控混合专家",
+    "多门混合专家",
+    "MMoE"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "recommender-systems",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "recommender-system-concept"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "google",
+      "context": "2018 年 KDD 论文的作者主要来自 Google。"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "moe",
+      "context": "原论文明确把混合专家结构改造到多任务学习：专家由各任务共享，并为每个任务单设门控。"
+    }
+  ],
+  "summary": "多个任务共享一组专家网络、各用独立门控加权的多任务模型结构。",
+  "description": "一个视频推荐模型往往要同时预测点击、观看时长和点赞。让所有任务共用同一个底层网络最省事，可一旦目标之间关联较弱甚至冲突，共享参数就会互相拖累。MMoE 要解决的正是“共享多少、怎么共享”。\n\n## 结构\n\n底层放若干个专家子网络，全部任务都能使用；每个任务另有一个门控网络，根据输入算出各专家的权重，加权求和后送入该任务自己的塔。关联强的任务会学到相近的权重，关联弱的任务则可以偏向不同专家。论文在合成数据上控制任务相关性，结果显示任务越不相关，这种结构相对基线的优势越明显。\n\n## 局限与后续\n\n由于每个专家对所有任务开放，当任务相关性有正有负时，仍可能出现一个指标上升、另一个下降的“跷跷板”现象。腾讯 2020 年提出的渐进式分层抽取（PLE）把专家分为任务专属与共享两类，门控只取本任务专家和共享专家，并可多层堆叠。\n\n它与大语言模型里的稀疏混合专家同源而目的不同：后者通常每次只激活少数专家，以控制计算量；MMoE 的各专家一般都参与计算，重点在协调任务关系。\n\n## 参考\n\n- [Google Research：MMoE 论文页](https://research.google/pubs/modeling-task-relationships-in-multi-task-learning-with-multi-gate-mixture-of-experts/)\n- [Torch-RecHub 文档：PLE](https://datawhalechina.github.io/torch-rechub/tutorials/models/multi_task/ple.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 28
+}

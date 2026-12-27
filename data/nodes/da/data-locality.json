@@ -1,0 +1,31 @@
+{
+  "id": "data-locality",
+  "name": "Data Locality",
+  "aliases": [
+    "数据本地性",
+    "数据局部性",
+    "移动计算而非移动数据"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "big-data-ecosystem"
+  ],
+  "domains": [
+    "distributed-systems",
+    "data-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-systems"
+    }
+  ],
+  "summary": "让计算靠近数据所在位置执行，以减少网络传输的原则。",
+  "description": "一段程序可能只有几兆字节，要处理的数据却有几百吉字节。与其把数据搬到程序那里，不如把程序送到存放数据的机器上。Hadoop 文档把这个道理概括为“移动计算比移动数据便宜”。\n\n## 调度器怎么做\n\n分布式文件系统会把文件切块，并在多台机器上保存副本。调度器知道每块在哪里，就优先把任务安排到持有副本的机器；安排不下时，再选同一交换机或机架内的机器；最后才跨机架读取。2004 年的 MapReduce 论文提到，大型作业运行时，多数输入从本地磁盘读取，不占用网络带宽。\n\nSpark 进一步区分了多个级别：同一进程、同一节点、同一机架、任意位置。如果理想位置正忙，它会先等一小段时间，超时后再退到较远的机器。等待太短会增加传输，太长则让空闲 CPU 白等，这是一个需要权衡的参数。\n\n## 边界\n\n- 它主要改善读取输入的阶段。按键分组、连接等操作需要把数据重新分发，仍会产生大量网络流量。\n- 数据放在独立的对象存储时，计算节点本地没有原始数据，此时更依赖高速网络、缓存和只读取必要的列。\n- 过分追求本地执行，可能使存有热门数据的机器过载。\n\n## 不要与局部性原理混淆\n\n处理器的局部性原理说的是程序倾向于重复访问相同或相邻的内存地址，缓存因此有效。两者都希望数据离计算近一些，但一个描述程序的访问规律，另一个是集群里安排任务的策略。\n\n## 参考\n\n- [Hadoop 文档：HDFS Architecture](https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HdfsDesign.html)\n- [Spark 文档：Tuning 中的 Data Locality](https://spark.apache.org/docs/latest/tuning.html)\n- [Dean 与 Ghemawat：MapReduce 论文](https://static.googleusercontent.com/media/research.google.com/en//archive/mapreduce-osdi04.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 18
+}

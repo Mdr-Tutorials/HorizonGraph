@@ -1,0 +1,48 @@
+{
+  "id": "sequence-to-sequence-model",
+  "name": "Sequence-to-Sequence Model",
+  "abbreviation": "Seq2Seq",
+  "aliases": [
+    "序列到序列模型",
+    "Seq2Seq",
+    "Seq2Seq 模型",
+    "Sequence-to-Sequence"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "deep-learning",
+    "natural-language-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "encoder-decoder-architecture",
+      "context": "用编码端读入源序列，再由解码端逐个产生目标序列。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "beam-search",
+      "context": "推理时保留多条高概率的候选输出，而不是每步只取概率最高的词。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "lstm",
+      "context": "2014 年的机器翻译方案以多层 LSTM 分别担任编码器和解码器。"
+    }
+  ],
+  "summary": "把一条变长序列转换成另一条变长序列的模型。",
+  "description": "一句英文有 7 个词，译成中文可能是 10 个字；一段录音对应的文字长度也无法事先确定。普通网络要求输入输出尺寸固定，难以处理这类任务。序列到序列模型就是为“输入长度不定、输出长度也不定、两者不必相等”的问题设计的，常见任务包括翻译、摘要和语音转写。\n\n## 训练与生成\n\n模型学习的是：给定源序列时，目标序列出现的条件概率。输出按顺序逐个产生，每一步都以源序列和已经生成的内容为条件，直到输出结束符，所以长度由模型自己决定。训练时通常把标准答案的前一个词喂给解码器，推理时只能使用模型自己的输出，前面的错误因此可能影响后面。\n\n## 从固定向量到注意力\n\n2014 年，Cho 等人与 Sutskever 等人先后提出用一个循环网络读入、另一个循环网络写出的方案。早期做法把整句压缩成一个固定长度的向量，句子一长就成为瓶颈。Bahdanau 等人随后让解码端在每一步自行查找源句中的相关位置，这正是注意力在机器翻译中的来源。\n\n这个名称描述的是任务形式，与具体网络无关：循环网络、Transformer 都能实现。只有解码器的语言模型也能完成翻译，但它把源文和译文接成一条序列续写，结构上不同于经典的 Seq2Seq。\n\n## 参考\n\n- [Sutskever 等：Sequence to Sequence Learning with Neural Networks](https://arxiv.org/abs/1409.3215)\n- [Cho 等：Learning Phrase Representations using RNN Encoder–Decoder](https://aclanthology.org/D14-1179/)\n- [Bahdanau 等：Neural Machine Translation by Jointly Learning to Align and Translate](https://arxiv.org/abs/1409.0473)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 30
+}

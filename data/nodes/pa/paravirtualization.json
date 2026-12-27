@@ -1,0 +1,31 @@
+{
+  "id": "paravirtualization",
+  "name": "Paravirtualization",
+  "aliases": [
+    "半虚拟化",
+    "准虚拟化",
+    "Para-virtualization"
+  ],
+  "abbreviation": "PV",
+  "type": "concept",
+  "ecosystems": [
+    "virtualization-ecosystem"
+  ],
+  "domains": [
+    "virtualization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "virtualization-concept"
+    }
+  ],
+  "summary": "让客体系统知道自己被虚拟化，并主动与宿主协作。",
+  "description": "完全虚拟化要让客体操作系统以为自己独占真实硬件，凡是敏感操作都得由虚拟机监控器截获并模拟。半虚拟化换了思路：不再隐瞒，而是给客体一套专门的接口，让它在需要时主动请求服务。\n\n具体做法是修改客体内核。原本直接操作页表或特权寄存器的指令，换成对监控器的显式调用，这种调用称为 hypercall，类似应用程序向内核发起系统调用。多个操作还可以合并成一批提交，减少来回切换。改动只在内核，普通应用无需重新编译。2003 年的 Xen 论文说明了这种设计，并注明该说法来自更早的 Denali 项目。\n\n当时的 x86 处理器不利于虚拟化，半虚拟化在性能上有明显意义。硬件虚拟化扩展普及后，未经修改的系统也能高效运行，改造整个内核的必要性随之下降。但这一思想在设备 I/O 上保留了下来：模拟一块真实网卡很慢，不如由客体安装专用驱动，通过共享内存与宿主交换数据，virtio 就是这类接口的规范。Linux 内核的 pv_ops 则让同一个内核镜像既能在裸机上启动，也能在不同的虚拟机监控器上使用半虚拟化操作。\n\n它与硬件辅助虚拟化并不互斥，实际系统常用硬件扩展运行 CPU 和内存部分，同时配上半虚拟化驱动。\n\n## 参考\n\n- [Barham 等：Xen and the Art of Virtualization（SOSP 2003）](https://www.cl.cam.ac.uk/research/srg/netos/papers/2003-xensosp.pdf)\n- [Linux 内核文档：Paravirt_ops](https://docs.kernel.org/virt/paravirt_ops.html)\n- [Whitaker 等：Scale and Performance in the Denali Isolation Kernel（OSDI 2002）](https://www.usenix.org/conference/osdi-02/scale-and-performance-denali-isolation-kernel)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "kernel_os",
+  "popular": 25
+}

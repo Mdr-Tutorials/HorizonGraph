@@ -1,0 +1,49 @@
+{
+  "id": "common-crawl",
+  "name": "Common Crawl",
+  "aliases": [
+    "Common Crawl 网页语料",
+    "Common Crawl Foundation",
+    "公共爬虫语料"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "big-data-ecosystem",
+    "open-source-ai-ecosystem"
+  ],
+  "domains": [
+    "natural-language-processing",
+    "information-retrieval",
+    "data-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "dataset"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "web-crawler",
+      "context": "由基于 Apache Nutch 的爬虫 CCBot 定期抓取公开网页。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "robots-txt",
+      "context": "CCBot 在抓取前读取站点的 robots.txt，并遵守其中针对它的禁止规则。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "s3",
+      "context": "归档文件存放在 Amazon S3 的 commoncrawl 存储桶中；经 HTTP 下载无需账号，走 S3 接口则要求 AWS 身份认证。"
+    }
+  ],
+  "summary": "由同名非营利组织定期抓取并免费公开的大规模网页存档。",
+  "description": "搜索引擎公司手里有整个网络的副本，高校和小团队却没有。Gil Elbaz 2007 年创立 Common Crawl，就是想让没有抓取能力的人也能使用网页级别的数据。这个名字既指美国的 501(c)(3) 非营利组织，也指它自 2008 年起积累的公开存档。\n\n## 数据形态\n\n爬虫 CCBot 基于 Apache Nutch，一次抓取的网页数以十亿计。结果按批次发布，核心格式是 WARC，保存原始响应；另有只含元数据的 WAT 和只含提取文本的 WET。数据托管在亚马逊云的开放数据计划中，可以用 HTTP 下载，不需要账号。它是对网络的抽样，不会完整收录某个网站。\n\n## 与大模型的关系\n\nC4、The Pile 中的 Pile-CC、RefinedWeb 和 FineWeb 都从这里加工而来，GPT-3 的训练词元也大部分取自过滤后的 Common Crawl。原始存档含有大量广告、模板文字、重复页和有害内容，英语内容也偏多，因此模型论文里说“用了 Common Crawl”，通常指经过抽取、过滤和去重之后的部分。\n\n## 权利问题\n\n能够下载不等于拥有授权，网页版权仍归原作者。站点可以在 robots.txt 中屏蔽 CCBot，但这只影响以后的抓取。\n\n## 参考\n\n- [Common Crawl：About](https://commoncrawl.org/about)\n- [Common Crawl：Get Started](https://commoncrawl.org/get-started)\n- [Common Crawl：FAQ](https://commoncrawl.org/faq)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "official_site": "https://commoncrawl.org/",
+  "abstraction_level": "application_tool",
+  "popular": 42
+}

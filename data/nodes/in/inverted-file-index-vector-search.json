@@ -1,0 +1,48 @@
+{
+  "id": "inverted-file-index-vector-search",
+  "name": "Inverted File Index (IVF)",
+  "abbreviation": "IVF",
+  "aliases": [
+    "倒排文件向量索引",
+    "IVF 索引",
+    "IVFFlat",
+    "聚类分桶向量索引"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "information-retrieval",
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "information-retrieval-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "approximate-nearest-neighbor-search"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "k-means",
+      "context": "常用 k-means 求出各桶的中心，再把每个向量分配给最近的中心。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "product-quantization",
+      "context": "IVFPQ 在分桶之后再以乘积量化压缩残差，从而同时减少扫描量和内存占用。"
+    }
+  ],
+  "summary": "先把向量按聚类中心分桶，查询时只搜索邻近几个桶的索引。",
+  "description": "在一座大图书馆里找相似的书，逐本翻阅太慢，先走到相关的几个书架会快得多。IVF 对向量做的就是这件事。\n\n建索引时，先用一批样本训练出若干聚类中心，常用的方法是 k-means；再把每个向量放进最近中心对应的列表。查询时先比较查询与各中心的距离，只打开最近的几个列表，对其中的向量逐一比较。\n\nFaiss 用两个参数控制它：`nlist` 是桶的总数，`nprobe` 是每次查询打开的桶数。`nprobe` 越大，漏掉真正近邻的机会越小，速度也越慢；当它等于 `nlist` 时，就相当于检查全部桶。\n\n## 误差从哪里来\n\n若真正的最近邻恰好落在没有打开的桶里，它就不会出现在结果中，这在桶的边界附近最容易发生。数据分布明显变化后，旧的中心不再合适，桶会变得大小不均，需要重新训练。\n\n桶内可以保存原始向量（IVFFlat），也可以保存压缩编码（如 IVFPQ）。前者只有“漏桶”误差，后者还会叠加量化误差。\n\n## 名称辨析\n\n全文检索里的倒排索引，是从词项指向包含它的文档；IVF 借用了“键指向列表”的形式，键却是聚类中心，列表里是向量。两者用途不同，不能混用。\n\n## 参考\n\n- [Faiss Wiki：Faiss indexes](https://github.com/facebookresearch/faiss/wiki/Faiss-indexes)\n- [The Faiss library](https://arxiv.org/abs/2401.08281)\n- [OpenSearch 文档：Methods and engines（IVF）](https://docs.opensearch.org/latest/mappings/supported-field-types/knn-methods-engines/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 30
+}

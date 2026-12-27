@@ -1,0 +1,43 @@
+{
+  "id": "d-bus",
+  "name": "D-Bus",
+  "aliases": [
+    "桌面总线",
+    "D-Bus 消息总线",
+    "Desktop Bus",
+    "dbus"
+  ],
+  "type": "protocol",
+  "ecosystems": [
+    "linux-gnu-ecosystem"
+  ],
+  "domains": [
+    "desktop-application-development",
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-protocol"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "inter-process-communication",
+      "context": "让同一台机器上的进程互发带类型的消息，而不是裸字节流。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "publish-subscribe-pattern",
+      "context": "信号以广播方式发出，由总线守护进程转给登记过匹配规则的进程。"
+    }
+  ],
+  "summary": "Linux 桌面常用的进程间通信协议，通过消息总线调用方法和广播信号。",
+  "description": "连上无线网络后面板图标随之变化，系统休眠前应用抢先保存状态，这些动作背后是互不相识的进程在交换消息。D-Bus 为它们规定了统一的消息格式、寻址方式和一个负责转发的守护进程，免得每对程序各自约定套接字协议。\n\n一台机器上通常有两类总线。系统总线全机一条，用于系统服务与用户程序之间的通信，访问控制较严；会话总线供同一登录会话内的应用互相调用。连接到总线的程序可以申请一个好记的名字，如 `org.freedesktop.systemd1`，在名字下面以路径形式暴露对象，对象再按接口提供三类成员：可以调用的方法、可以广播的信号、可以读写的属性。总线还能按需启动服务：有人调用某个名字而服务没在运行时，先把它拉起来。\n\n## 适用范围\n\n协议采用二进制编码，主要面向本机通信，优先考虑低开销和异步调用，并非为互联网设计。传输大块数据时，一般只用它传递文件描述符，数据另走通道；高频音视频流也不适合逐帧经过总线。\n\n常说的 D-Bus 有几层含义：协议规范、参考实现 libdbus 与 dbus-daemon，以及 GLib 的 GDBus、systemd 的 sd-bus 等独立实现。应用开发者一般使用高层绑定，不直接调用 libdbus。它与 Modbus 等连接传感器和控制器的工业现场总线毫无关系，只是名称相近。\n\n## 参考\n\n- [D-Bus Specification](https://dbus.freedesktop.org/doc/dbus-specification.html)\n- [D-Bus Tutorial](https://dbus.freedesktop.org/doc/dbus-tutorial.html)\n- [GNOME 开发者文档：平台库（GDBus 一节）](https://developer.gnome.org/documentation/introduction/overview/libraries.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.freedesktop.org/wiki/Software/dbus/",
+  "abstraction_level": "application_tool",
+  "popular": 24
+}

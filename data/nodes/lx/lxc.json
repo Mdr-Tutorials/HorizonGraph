@@ -1,0 +1,57 @@
+{
+  "id": "lxc",
+  "name": "LXC",
+  "aliases": [
+    "Linux 容器（LXC）",
+    "Linux Containers",
+    "LXC 系统容器"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "container-ecosystem",
+    "linux-gnu-ecosystem"
+  ],
+  "domains": [
+    "containerization",
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "containers"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "linux-kernel",
+      "context": "全部隔离能力来自 Linux 内核，自身只是用户态的接口与工具。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "namespace",
+      "context": "用 IPC、UTS、挂载、PID、网络和用户命名空间分隔各容器看到的系统资源。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cgroup",
+      "context": "借助控制组约束和统计容器占用的资源。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "seccomp",
+      "context": "以系统调用过滤策略补强容器与宿主之间的边界。"
+    }
+  ],
+  "summary": "Linux 内核容器特性的用户态接口，常用于运行完整的系统容器。",
+  "description": "LXC 是 Linux 内核容器特性的用户态接口，由 liblxc 库、多种语言绑定和一组命令行工具组成。内核提供的是命名空间、控制组、系统调用过滤等分散的机制，LXC 把它们组合成可以创建、启动和管理的容器。\n\n## 系统容器\n\n项目把目标描述为：尽量接近一套标准 Linux 安装，但不需要单独的内核。这样的容器里通常有自己的初始化进程、用户和多个服务，用起来像轻量虚拟机。Docker 推广的则是应用容器，一般只围绕一个主要进程，并以分层镜像分发。\n\n## 特权与非特权\n\n特权容器中的 root 就是宿主机的 root，LXC 官方认为它无法做到对 root 安全，只适合可信负载。LXC 1.0（2014 年 2 月）引入非特权容器，把容器内的 root 映射为宿主机上的普通用户，应优先采用。两种方式都共用宿主内核，因此不能运行其他操作系统的内核。\n\n## 名称关系\n\nLXD 是 Canonical 主导的上层管理器，提供镜像、REST API 与虚拟机支持；Incus 是社区从 LXD 分出的替代项目，现由不少 LXD 原作者维护。二者都比 LXC 更高一层。中文里泛称的“Linux 容器”多指容器技术整体，不一定指 LXC 这个项目。\n\n## 参考\n\n- [LXC：Introduction](https://linuxcontainers.org/lxc/introduction/)\n- [LXC：Security](https://linuxcontainers.org/lxc/security/)\n- [Incus：Introduction](https://linuxcontainers.org/incus/introduction/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://linuxcontainers.org/lxc/",
+  "abstraction_level": "kernel_os",
+  "popular": 30
+}

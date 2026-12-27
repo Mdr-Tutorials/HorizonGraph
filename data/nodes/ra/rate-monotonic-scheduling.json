@@ -1,0 +1,44 @@
+{
+  "id": "rate-monotonic-scheduling",
+  "name": "Rate-Monotonic Scheduling",
+  "abbreviation": "RMS",
+  "aliases": [
+    "单调速率调度",
+    "速率单调调度",
+    "RMS",
+    "RM 调度",
+    "Rate Monotonic"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "operating_systems"
+  ],
+  "domains": [
+    "embedded-systems",
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "os-mechanism"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "real-time-scheduling",
+      "context": "为周期任务分配固定优先级的一种实时调度策略。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "preemptive-multitasking",
+      "context": "短周期任务到来时必须能立即打断长周期任务，分析结论以可抢占为前提。"
+    }
+  ],
+  "summary": "周期越短优先级越高的固定优先级实时调度策略。",
+  "description": "单调速率调度（RMS）用于一组按固定周期重复执行的任务，例如每 5 毫秒读一次传感器、每 100 毫秒刷新一次显示。规则是周期越短，优先级越高，并且优先级在运行前就确定，之后不再改变。它只看周期，不看任务“重不重要”，这一点常让初学者意外。\n\n## 最优与利用率上界\n\nLiu 与 Layland 在 1973 年证明，在单处理器、任务独立且可抢占、截止时间等于周期的条件下，如果某种固定优先级分配能满足所有期限，RMS 也能。\n\n他们还给出一个快速判据：n 个任务的总利用率不超过 `n(2^(1/n) − 1)` 时一定可调度。两个任务时约为 82.8%，任务数趋于无穷时降到 ln 2，约 69.3%。\n\n## 超过上界不等于失败\n\n这个条件充分但不必要。任务 A 每 2 个单位时间执行 1，任务 B 每 6 个单位执行 2.4，总利用率 90%，仍能按时完成；若 B 改为每 3 个单位执行 1.01，总利用率约 83.7%，却会错过期限。介于上界与 100% 之间时，要做更精确的响应时间分析。\n\n## 与 EDF 的取舍\n\nEDF 在相同假设下可用满处理器，但优先级时刻在变。RMS 只需静态优先级，可直接用在常见实时内核上。实际系统若有共享锁，还要把阻塞时间计入分析。\n\n## 参考\n\n- [Liu 与 Layland：Scheduling Algorithms for Multiprogramming（1973，PDF）](https://www.cs.ru.nl/~hooman/DES/liu-layland.pdf)\n- [UIUC CS 424：Main Results on Periodic Task Scheduling（PDF）](https://courses.engr.illinois.edu/cs424/fa2017/lectures/Periodic2.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "kernel_os",
+  "popular": 24
+}

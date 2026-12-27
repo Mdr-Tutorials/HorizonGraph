@@ -1,0 +1,47 @@
+{
+  "id": "jsonpath",
+  "name": "JSONPath",
+  "aliases": [
+    "JSON 路径查询语言",
+    "JSON 路径表达式",
+    "JSON Path"
+  ],
+  "type": "language",
+  "ecosystems": [
+    "web_frontend",
+    "devops_tooling"
+  ],
+  "domains": [
+    "api-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "query-and-markup-dsl"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "json",
+      "context": "查询以 JSON 值的对象与数组结构为前提，脱离它便没有求值对象。"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "xpath",
+      "context": "借鉴用路径表达式在 XML 中选取内容的思路，改用动态语言使用者熟悉的点号与方括号写法。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "ietf",
+      "context": "RFC 9535 由 IETF 发布，给出规范性的语法与语义。"
+    }
+  ],
+  "summary": "用一行路径表达式从 JSON 数据中选取若干值的查询语言。",
+  "description": "接口返回一大段嵌套 JSON，而你只想要“所有价格低于 10 的书名”。与其写几层循环，不如写一个表达式：`$.store.book[?@.price < 10].title`。JSONPath 就是为这种选取操作设计的小语言。\n\n## 怎么读一个表达式\n\n`$` 代表整份数据，后面每一段都在上一步结果的基础上继续选取。`.name` 与 `['name']` 等价，都取名为 name 的成员；`[0]` 取数组的第一个元素；`*` 是通配；`..` 向下查找所有层级；`?` 引出过滤条件，其中 `@` 表示当前正在检查的元素。求值结果始终是一个节点列表，可能有多个，也可能为空。没有匹配不算错误。\n\n## 标准化\n\nStefan Gössner 在 2007 年发布了最初的提案，灵感来自 XML 世界的 XPath。早期版本把过滤表达式交给宿主语言执行，例如 JavaScript 的 `eval()`，因此各家实现的行为并不一致。2024 年 2 月发布的 RFC 9535 给出了统一规范，去掉这种依赖，但不保证与所有旧实现兼容。遇到结果不同，先查所用的库是否遵循该 RFC。\n\n## 与相近工具的区别\n\nJSON Pointer 只能指向一个确定位置，JSONPath 可以一次选出多个。它只负责选取，不能修改数据。另外，对象成员本来无序，用通配选取对象成员时不应依赖结果顺序。\n\n## 参考\n\n- [RFC 9535：JSONPath: Query Expressions for JSON](https://www.rfc-editor.org/rfc/rfc9535.html)\n- [Stefan Gössner：JSONPath - XPath for JSON](https://goessner.net/articles/JsonPath/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.rfc-editor.org/rfc/rfc9535.html",
+  "abstraction_level": "framework_library",
+  "popular": 42
+}

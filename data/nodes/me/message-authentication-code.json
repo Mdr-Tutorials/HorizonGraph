@@ -1,0 +1,36 @@
+{
+  "id": "message-authentication-code",
+  "name": "Message Authentication Code",
+  "aliases": [
+    "消息认证码",
+    "消息鉴别码",
+    "讯息鉴别码",
+    "报文鉴别码"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cryptography-pki-ecosystem"
+  ],
+  "domains": [
+    "cryptography",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cryptography-concept"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "aead"
+    }
+  ],
+  "summary": "由共享密钥和消息算出的定长标签，用来发现篡改并确认消息来源。",
+  "description": "在密码学中，消息认证码是由一把共享密钥和一段消息计算出的短标签。发送方把标签附在消息后面，接收方用同一把密钥重新计算，两者一致，就说明消息没有被改动，而且出自持有密钥的人。\n\n## 为什么不能只用哈希\n\n普通校验和或 SHA-256 能发现偶然的传输错误，却挡不住蓄意篡改：攻击者改完内容，重算一遍哈希即可。认证码的计算离不开密钥，没有密钥就造不出正确的标签。\n\n## 常见构造\n\n- HMAC：基于哈希函数，RFC 2104 定义。\n- CMAC：基于分组密码。\n- GMAC、Poly1305：基于通用哈希，速度快，常与加密算法搭配。\n\nGCM 和 ChaCha20-Poly1305 把加密与这类标签合并成一个操作，就是认证加密。\n\n## 与数字签名的区别\n\n双方持有同一把密钥，都能算出标签，因此接收方无法向第三方证明消息确实来自对方，也就是说它不提供不可否认性。需要公开验证或追责时应使用数字签名；内部服务之间、会话内部则多用认证码，因为计算量小得多。\n\n## 使用要点\n\n它不隐藏内容，也不能单独防止重放，协议里还需加入序号或时间信息。比较标签时应使用恒定时间的比较函数，避免通过耗时差异泄露正确的字节。\n\n英文缩写 MAC 另外还表示网卡的 MAC 地址和强制访问控制，彼此没有关系。\n\n## 参考\n\n- [NIST 术语表：message authentication code](https://csrc.nist.gov/glossary/term/message_authentication_code)\n- [RFC 2104：HMAC](https://datatracker.ietf.org/doc/html/rfc2104)\n- [NIST SP 800-38D：GCM 与 GMAC](https://csrc.nist.gov/pubs/sp/800/38/d/final)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 32
+}

@@ -1,0 +1,39 @@
+{
+  "id": "rs-485",
+  "name": "RS-485",
+  "aliases": [
+    "RS-485 串行总线标准",
+    "RS485",
+    "TIA-485",
+    "EIA-485",
+    "485 总线"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "industrial-automation-ecosystem",
+    "embedded-ecosystem"
+  ],
+  "domains": [
+    "embedded-systems",
+    "industrial-automation"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "hardware-specification"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "uart",
+      "context": "UART 负责字节的成帧与收发，外接 RS-485 收发器后即可驱动差分总线。"
+    }
+  ],
+  "summary": "支持多个节点共用一对差分线的串行总线电气标准。",
+  "description": "RS-485 是一项电气标准，正式编号为 TIA/EIA-485，规定平衡式多点系统中发送器与接收器的电气特性。它解决的是现场布线问题：一对线从控制柜拉出去，依次接上电表、变频器、温控器，距离可以很长，周围还有电机干扰。\n\n## 为什么抗干扰\n\n每一位由两根线之间的电压差表示。外来干扰往往同时作用在两根线上，相减之后大部分被抵消；接收端只需约 200 mV 的差值就能判断状态，并容许两端地电位存在一定偏移。\n\n总线负载以“单位负载”计量，标准允许最多 32 个。采用二分之一单位负载的收发器，节点数可增加到 64 个。电缆建议不超过约 1200 米，而且线越长，可用速率越低。线路两端一般要接与电缆特性阻抗匹配的终端电阻，以减少反射。\n\n## 标准没有管的事\n\nRS-485 不定义地址、帧格式和校验，也不规定谁先说话，这些由上层协议决定，例如 Modbus RTU。同一时刻只能有一个驱动器发送，若两个节点同时打开输出就会冲突，所以软件必须管好收发切换。因此两台设备都写着“支持 RS-485”，只能说明电气上接得通，未必能互相听懂。\n\n## 参考\n\n- [TI SLLA070D：RS-422 and RS-485 Standards Overview（PDF）](https://www.ti.com/lit/an/slla070d/slla070d.pdf)\n- [MODBUS over Serial Line V1.02（PDF 副本）](https://cars.uchicago.edu/software/epics/Modbus_over_serial_line_V1_02.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 36
+}

@@ -1,0 +1,38 @@
+{
+  "id": "geohash",
+  "name": "Geohash",
+  "display_primary": "Geohash",
+  "aliases": [
+    "Geohash 地理编码",
+    "地理哈希",
+    "GeoHash 编码"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "geospatial-ecosystem",
+    "database-ecosystem"
+  ],
+  "domains": [
+    "geospatial-computing",
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "geospatial-concept"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "quadtree",
+      "context": "两者都递归细分平面来组织点位：四叉树显式维护节点，Geohash 把单元路径写进字符串，便于借用普通有序索引。"
+    }
+  ],
+  "summary": "把经纬度编码成短字符串的层级网格方法，前缀越长范围越小。",
+  "description": "Geohash 把一对经纬度压缩成一个短字符串，例如点（经度 -126，纬度 48）的前五位是 c0w3h。它解决的是一个很实际的问题：普通数据库索引只擅长一维的排序和前缀匹配，而位置是二维的。\n\n## 编码过程\n\n对经度范围和纬度范围反复对半切分，目标落在上半区记 1，落在下半区记 0；把两串比特交错排列，每 5 位换成一个字符，字符表共 32 个。于是每个字符串代表一个矩形单元而不是一个精确的点，截掉末尾字符就得到包含它的更大单元。在赤道处，1 位编码约覆盖 5009 × 4993 千米，9 位约为 4.8 × 4.8 米。\n\n## 查询与陷阱\n\n前缀相同的点必然在同一单元内，反过来却不成立：两点可能只隔一条街，却因落在单元边界两侧而前缀完全不同。所以“查附近”不能只比较前缀，通常要取目标单元及其周围 8 个单元，再按真实距离过滤。单元的实际宽度还会随纬度升高而变窄。\n\nRedis 的地理命令使用这一思路的变体，把交错后的 52 位整数作为有序集合的分值；PostGIS、Elasticsearch 也提供编码或网格聚合功能。\n\n## 边界\n\n它虽然叫“哈希”，却可以解码，相近位置也常有相近结果，不具备密码学散列的性质，不能用来隐藏用户位置。它也不是地址，字符串里没有街道或行政区信息。\n\n## 参考\n\n- [Redis 文档：GEOADD](https://redis.io/docs/latest/commands/geoadd/)\n- [PostGIS 文档：ST_GeoHash](https://postgis.net/docs/ST_GeoHash.html)\n- [Elasticsearch 文档：Geohash grid aggregation](https://www.elastic.co/docs/reference/aggregations/search-aggregations-bucket-geohashgrid-aggregation)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 34
+}

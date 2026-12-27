@@ -1,0 +1,37 @@
+{
+  "id": "hash-collision",
+  "name": "Hash Collision",
+  "aliases": [
+    "哈希冲突",
+    "哈希碰撞",
+    "散列冲突",
+    "哈希冲突解决",
+    "Hash Collision Resolution"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "data-structures-and-algorithms"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-structure"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "linked-list",
+      "context": "拉链法把落在同一位置的元素串成链表，查找时先定位再顺序比较。"
+    }
+  ],
+  "summary": "不同的键得到相同哈希位置的现象，及哈希表的应对办法。",
+  "description": "哈希表用哈希函数把键换算成数组下标。键的种类远多于下标的数量，所以总会有两个不同的键算出同一个位置，这就是哈希冲突。它不是程序错误，而是必然现象，怎样处理它是设计哈希表的重要部分。\n\n## 两类解决办法\n\n- 拉链法：每个位置挂一条链表，冲突的元素依次接在后面。查找时先算位置，再在链表里逐个比较键。\n- 开放寻址法：所有元素都放在数组里，位置被占就按规则继续找空位。最简单的规则是往后一格一格找，叫线性探测。它内存紧凑，但元素容易连成一片，越挤越慢；删除元素时也不能直接留空，否则后面的元素会找不到。\n\n## 装载因子\n\n元素个数与数组长度之比称为装载因子，它决定冲突有多频繁。开放寻址法的装载因子必须小于 1；拉链法可以超过 1，但链表会变长。因此哈希表会在装载因子超过阈值时扩容并重新放置元素，Java 的 HashMap 默认阈值是 0.75，这是在时间与空间之间的折中。\n\n## 最坏情况与攻击\n\n若大量键撞在一起，平均 O(1) 的查找会退化为逐个比较。攻击者可以故意提交这样的键来拖垮服务，所以 Python 默认给字符串的哈希加入随机值，使外人难以预测。键的集合若事先固定且已知，还可以专门构造没有冲突的完美哈希。\n\n## 与密码学碰撞的区别\n\n在密码学里，“碰撞”指找到两份哈希值相同的不同数据，安全的函数应使这件事在计算上不可行。哈希表里的冲突发生在很小的下标范围内，十分平常，不代表函数不安全。\n\n## 参考\n\n- [Sedgewick 与 Wayne《算法（第 4 版）》：3.4 Hash Tables](https://algs4.cs.princeton.edu/34hash/)\n- [Java SE 21 文档：HashMap](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html)\n- [Python 文档：命令行与环境（PYTHONHASHSEED 与哈希随机化）](https://docs.python.org/3/using/cmdline.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 47
+}

@@ -1,0 +1,46 @@
+{
+  "id": "temporal-anti-aliasing",
+  "name": "Temporal Anti-Aliasing",
+  "aliases": [
+    "时间性抗锯齿",
+    "时间抗锯齿",
+    "时域抗锯齿",
+    "TAA",
+    "Temporal Antialiasing",
+    "Temporal AA"
+  ],
+  "type": "concept",
+  "abbreviation": "TAA",
+  "ecosystems": [
+    "graphics_gaming",
+    "unreal-engine-ecosystem"
+  ],
+  "domains": [
+    "graphics",
+    "real-time-rendering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "real-time-rendering-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "anti-aliasing",
+      "context": "以时间换取采样数：把同一像素的多个样本分散到相邻帧中累积。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "camera-projection",
+      "context": "每帧在投影矩阵中加入亚像素偏移，使固定的像素网格采到不同位置。"
+    }
+  ],
+  "summary": "把采样分摊到连续多帧，并重用历史画面的抗锯齿方法。",
+  "description": "每个像素每帧取 16 个样本太贵，那就每帧取 1 个、位置每次略有不同，再把过去的结果积累起来。TAA 的思路就是这样，综述论文把它正式定义为“随时间摊销的超采样”。\n\n## 每一帧做三件事\n\n1. **抖动**：给投影矩阵加入不足一个像素的偏移，让采样点按低差异序列移动。\n2. **重投影**：借助运动矢量，找到当前表面点在上一帧画面中的位置，取出历史颜色。\n3. **校验并混合**：若历史颜色与当前像素周围的颜色范围不符，就把它限制到该范围内，然后按较小的权重混入新样本。\n\n相比 MSAA，它不要求每帧增加样本，又能同时压制几何边缘和高光的闪烁，很适合 G-buffer 庞大的延迟渲染。Unreal Engine 4 曾以它为主要抗锯齿方案。积累历史的副产品是降噪，环境光遮蔽、屏幕空间反射便可以每帧少采一些样本。\n\n## 代价来自“历史”\n\n重投影找错位置，或刚露出来的区域没有可用历史时，会出现拖影；反复对历史图做重采样会使画面发软；细小物体的历史被限制得过紧，又会重新闪烁。半透明物体没有可靠的运动矢量，也难以处理。参数往往是在拖影、模糊与闪烁之间折中。\n\n时间性超分辨率沿用了相同的抖动与历史复用，只是输入分辨率低于输出。DLSS 超分辨率、FSR 2 都属于这一类，与 TAA 原理相近，但目标不只是抗锯齿。\n\n## 参考\n\n- [Yang 等：A Survey of Temporal Antialiasing Techniques](https://research.nvidia.com/labs/rtr/publication/yang2020survey/)\n- [Brian Karis：High Quality Temporal Supersampling（SIGGRAPH 2014 课件）](https://de45xmedrsdbp.cloudfront.net/Resources/files/TemporalAA_small-59732822.pdf)\n- [Unreal Engine：Anti Aliasing and Upscaling](https://dev.epicgames.com/documentation/en-us/unreal-engine/anti-aliasing-and-upscaling-in-unreal-engine)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 47
+}

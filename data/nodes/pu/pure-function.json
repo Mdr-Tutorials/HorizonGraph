@@ -1,0 +1,33 @@
+{
+  "id": "pure-function",
+  "name": "Pure Function",
+  "aliases": [
+    "纯函数"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "programming-language-concept"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "memoization",
+      "context": "只有结果完全由参数决定且没有副作用，缓存并复用函数结果才是安全的。"
+    }
+  ],
+  "summary": "相同输入总得相同输出，且不产生副作用的函数。",
+  "description": "数学里的 `y = 2x` 不管算多少次，`x` 取 3 时结果总是 6，也不会顺手改掉别的东西。程序中的函数若同样满足这两条，就称为纯函数：\n\n- 相同的输入总是得到相同的输出；\n- 执行过程没有副作用。\n\n副作用（side effect）是指返回结果之外对外界造成的可观察影响，例如修改全局变量或传入的对象、写文件、发请求、在屏幕上打印。读取当前时间或随机数虽然没有改动什么，却让结果不再只由参数决定，因此这样的函数也不纯。\n\n## 带来什么\n\n测试时只要给输入、比输出，不必准备环境。同样的调用可以缓存结果，可以换个顺序，也可以并行执行。表达式能直接用它的值替换而不影响程序含义，这叫引用透明。编译器也用得上：GCC 允许给函数标注 `pure` 或 `const` 属性，据此省去重复调用。不过 GCC 的 `pure` 允许读取全局内存，比这里的定义宽松，它的 `const` 要求更严。\n\n## 边界\n\n完全没有副作用的程序，对外界毫无用处。实际做法是把计算写成纯函数，把读写集中到边缘。React 要求组件的渲染过程保持纯粹，发请求等操作放进事件处理函数或 Effect；Haskell 则用类型把带副作用的 IO 动作标记出来。\n\n函数内部新建一个数组并逐步填充，只要外面看不见，仍可算作纯函数。React 文档称之为局部可变。\n\n## 参考\n\n- [React 文档：保持组件纯粹](https://react.dev/learn/keeping-components-pure)\n- [GCC 文档：通用函数属性 pure 与 const](https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Common-Function-Attributes.html)\n- [HaskellWiki：引用透明](https://wiki.haskell.org/Referential_transparency)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "runtime_vm",
+  "popular": 32
+}

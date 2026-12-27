@@ -1,0 +1,45 @@
+{
+  "id": "boolean-satisfiability-problem",
+  "name": "Boolean Satisfiability Problem",
+  "abbreviation": "SAT",
+  "aliases": [
+    "布尔可满足性问题",
+    "命题可满足性问题",
+    "可满足性问题",
+    "SAT",
+    "SAT 问题",
+    "Propositional Satisfiability"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "theoretical-computer-science",
+    "formal-methods"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "theoretical-computer-science-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "propositional-logic",
+      "context": "输入是命题公式，询问是否存在一组真值指派使公式为真。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "sat-solver",
+      "context": "求解器要回答的就是这个判定问题，先弄清输入和输出才谈得上算法。"
+    }
+  ],
+  "summary": "判断能否给布尔变量赋值，使一条命题公式为真。",
+  "description": "给出一条由变量、与、或、非组成的公式，问：有没有一种真假取值能让整条公式为真？例如 `(x 或 y) 且 (非 x)`，令 x 为假、y 为真即可，它是可满足的；`x 且 (非 x)` 无论如何都不行，是不可满足的。\n\n核对一组给定的取值很容易，代入算一遍就行。难在寻找：n 个变量有 2 的 n 次方种组合，逐一尝试很快就不可行。至今没有人找到能保证在多项式时间内解决所有实例的算法，也没有人证明它不存在。\n\n## 在理论中的位置\n\nStephen Cook 于 1971 年、Leonid Levin 于 1973 年各自独立得到 SAT 是 NP 完全的这一结论：任何 NP 问题都能高效地改写成 SAT 实例。因此，只要 SAT 有多项式时间算法，P 就等于 NP。\n\n实践中常把公式整理成合取范式，即若干子句用“且”相连，每个子句内部用“或”相连。每个子句最多三个文字的 3-SAT 依然是 NP 完全的，而每个子句至多一个正文字的霍恩公式则能在多项式时间内判定。\n\n## 最坏情况难，不等于总是难\n\n现代求解器能处理许多含数百万变量的实际实例，于是人们把芯片验证、依赖版本选择、排程等问题编码成 SAT 再求解。但它们没有普遍保证，也存在规模不大却解不动的公式。这里谈的是问题本身，解题的程序见 SAT 求解器。\n\n## 参考\n\n- [Cook：The Complexity of Theorem-Proving Procedures（1971）](https://www.cs.toronto.edu/~sacook/homepage/1971.pdf)\n- [斯坦福哲学百科：计算复杂性理论](https://plato.stanford.edu/entries/computational-complexity/)\n- [斯坦福哲学百科：可计算性与复杂性（SAT 求解器）](https://plato.stanford.edu/entries/computability/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 28
+}

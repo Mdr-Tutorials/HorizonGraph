@@ -1,0 +1,43 @@
+{
+  "id": "protein-design",
+  "name": "Protein Design",
+  "aliases": [
+    "蛋白质设计",
+    "计算蛋白质设计",
+    "蛋白质从头设计",
+    "Computational Protein Design",
+    "De Novo Protein Design"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "open-source-ai-ecosystem"
+  ],
+  "domains": [
+    "computational-biology"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "bioinformatics-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "protein-structure-prediction",
+      "context": "把设计出的序列重新预测成结构，检查是否与目标一致，再挑选候选。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "diffusion-model",
+      "context": "RFdiffusion 等方法用去噪扩散过程生成新的蛋白质骨架。"
+    }
+  ],
+  "summary": "从期望的结构或功能出发，用计算方法求出氨基酸序列。",
+  "description": "蛋白质设计研究怎样得到一条能够折叠成指定形状、完成指定功能的氨基酸序列。它与蛋白质结构预测方向相反：结构预测是“已知序列，求结构”；设计是“已知想要的结构或功能，求序列”。后者通常没有唯一答案，许多不同的序列都可能折叠成相近的结构。\n\n## 常见流程\n\n1. 提出目标，例如结合某个蛋白表面，或保持某个活性位点的几何形状。\n2. 生成满足要求的主链骨架。\n3. 为骨架配上氨基酸序列。\n4. 用结构预测模型检查序列是否会折回预期形状，筛选后再做实验。\n\n早期方法以物理能量函数为主，代表软件是 Rosetta。2003 年，David Baker 团队设计出一种与已知蛋白都不同的新蛋白质，他因计算蛋白质设计获得 2024 年诺贝尔化学奖的一半。\n\n## 深度学习带来的变化\n\nRFdiffusion 对 RoseTTAFold 结构预测网络做微调，使其成为骨架生成模型：从随机噪声出发，逐步去噪得到合理的骨架。ProteinMPNN 负责下一步，为给定骨架生成序列；在天然蛋白骨架上，它的序列恢复率为 52.4%，而 Rosetta 为 32.9%。两者分工不同，经常前后配合。\n\n## 边界\n\n序列恢复率衡量的是与天然序列的一致程度，不直接代表功能。计算上“能折叠”也不保证蛋白质可以表达、稳定或具有活性，更不等于安全有效的药物，最终仍要由实验判断。\n\n## 参考\n\n- [诺贝尔奖：2024 年化学奖新闻稿](https://www.nobelprize.org/prizes/chemistry/2024/press-release/)\n- [De novo design of protein structure and function with RFdiffusion](https://pmc.ncbi.nlm.nih.gov/articles/PMC10468394/)\n- [Robust deep learning based protein sequence design using ProteinMPNN](https://pmc.ncbi.nlm.nih.gov/articles/PMC9997061/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 50
+}

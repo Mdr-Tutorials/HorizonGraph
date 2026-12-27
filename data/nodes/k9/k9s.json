@@ -1,0 +1,39 @@
+{
+  "id": "k9s",
+  "name": "K9s",
+  "aliases": [
+    "K9s 集群终端管理界面"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "kubernetes-ecosystem"
+  ],
+  "domains": [
+    "containerization",
+    "command-line-tools"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "kubernetes"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "kubectl",
+      "context": "日常查看与操作可在交互界面完成；脚本化和精确控制仍适合直接使用 kubectl。"
+    }
+  ],
+  "summary": "在终端里浏览、观察和操作 Kubernetes 集群的交互式工具。",
+  "description": "K9s 是一款运行在终端中的 Kubernetes 界面。排查问题时，工程师往往要反复输入 kubectl 命令：先列出 Pod，复制名称，再看日志、看事件。K9s 把这些步骤变成在列表中移动光标和按键，并持续监视集群，画面随资源变化刷新。\n\n## 操作方式\n\n风格接近 Vim：输入冒号加资源名（如 :pod）切换视图，斜杠用于过滤，选中条目后按 d 查看描述、按 l 查看日志、按 e 编辑。它既认识内置资源，也能显示自定义资源，还提供伸缩、端口转发、重启等常用操作。Pulses 与 XRay 视图用于总览资源状况和从属关系；快捷键、别名、外观和插件都可以自定义。\n\n## 适合与不适合\n\nK9s 只是客户端，读取本机的 kubeconfig，不需要在集群中安装组件，能做什么取决于当前身份的权限。它适合临时查看和排障；可重复的变更仍应写进清单并交给 GitOps 等流程，否则难以追溯。\n\n交互界面让误操作更容易发生：删除有确认提示，而 Ctrl-K 会直接终止资源，不再询问。连接生产环境时，可以用只读参数 --readonly 启动，禁用所有修改命令，并先核对界面上显示的集群上下文。\n\n## 参考\n\n- [K9s 官网](https://k9scli.io/)\n- [K9s：Commands](https://k9scli.io/topics/commands/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://k9scli.io/",
+  "abstraction_level": "application_tool",
+  "popular": 24
+}

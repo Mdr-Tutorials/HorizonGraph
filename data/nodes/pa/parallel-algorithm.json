@@ -1,0 +1,41 @@
+{
+  "id": "parallel-algorithm",
+  "name": "Parallel Algorithm",
+  "aliases": [
+    "并行算法",
+    "Parallel Algorithms",
+    "PRAM 算法"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes",
+    "hardware_iot"
+  ],
+  "domains": [
+    "data-structures-and-algorithms",
+    "high-performance-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "algorithm"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "parallel-computing"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "prefix-sum",
+      "context": "并行扫描（前缀和）是常用基元，可在对数深度内为各处理器算出累计结果。"
+    }
+  ],
+  "summary": "把计算拆成可同时执行的部分，并分析总工作量与依赖深度的算法。",
+  "description": "并行算法描述哪些步骤可以同时进行、哪些必须等待。设计的难点在于依赖关系：数组逐项相加看似只能顺序执行，改成两两相加、再对结果两两相加，就能让大量加法同时发生。\n\n## 用什么模型分析\n\nPRAM（并行随机存取机）假设多个处理器共享一块内存，每次访问都只需一步，并按是否允许同时读写分为 EREW、CREW、CRCW 等类型。没有真实机器能达到这种理想的访存速度，它的价值在于让人先看清算法本身的并行性。\n\n另一种更抽象的办法是只看两个量。工作（work）是全部操作的总数；深度（depth，也称跨度 span）是最长依赖链的长度，即处理器无限多时仍需的时间。两者之比表示平均可用的并行度。Brent 定理说明，工作为 W、深度为 D 的计算可以在 P 个处理器上以约 W/P + D 的时间完成。若工作量与最好的串行算法只差常数倍，就称它是工作高效的。\n\n## 理论与落地的距离\n\n低深度并不自动等于跑得快，通信、同步、缓存争用和任务划分的开销都不在上述两个量里。为了降低深度而大幅增加总工作，在处理器有限时反而可能更慢。它也不同于并发：并发关心多个任务如何交错和协调，并行算法关心同一计算如何借助多个处理器缩短时间。\n\n## 参考\n\n- [Blelloch、Maggs：Parallel Algorithms](https://www.cs.cmu.edu/~guyb/papers/BM04.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 48
+}

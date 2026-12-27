@@ -1,0 +1,44 @@
+{
+  "id": "electrocardiography",
+  "name": "Electrocardiography",
+  "abbreviation": "ECG",
+  "aliases": [
+    "心电图",
+    "心电描记术",
+    "ECG",
+    "EKG",
+    "Electrocardiogram"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "medical-informatics-ecosystem"
+  ],
+  "domains": [
+    "medical-informatics",
+    "signal-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "medical-informatics-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "digital-filter",
+      "context": "检测心搏前先用带通等数字滤波压低基线漂移和高频噪声。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "adc",
+      "context": "电极测得的模拟电压要经模数转换成数字序列，才能存储和自动分析。"
+    }
+  ],
+  "summary": "用体表电极记录心脏电活动随时间变化的检查与信号。",
+  "description": "心脏每次收缩都由电信号触发。心电图用贴在四肢和胸部的电极测量体表的微弱电压，得到随时间起伏的曲线。常见的临床记录是 12 导联，也就是从 12 个角度观察同一次心搏；长时间佩戴的动态心电记录通常导联较少。\n\n## 波形的组成\n\n一次心搏大致分为三段：P 波对应上方心房的活动，尖锐的 QRS 波群对应下方心室，T 波反映收缩后的恢复。相邻 QRS 波群的间隔可以换算成心率。\n\n## 自动分析\n\n典型的第一步是找出 QRS 波群。经典的 Pan–Tompkins 算法依次做带通滤波、求导、平方和滑动窗口积分，再用自适应阈值判定。之后才是心搏分类和节律识别。\n\n公开数据集让算法可以相互比较。PTB-XL 收录 21799 份 10 秒长的 12 导联记录，原始采样率为 500 Hz，附有心脏科医师标注，并给出推荐的训练与测试划分。\n\n## 常见问题\n\n电极松动和身体活动都会造成伪影。评估模型时，同一患者的记录不应同时出现在训练集和测试集，否则成绩会偏高。自动判读只是辅助信息，本词条不提供诊疗建议。\n\n## 参考\n\n- [PhysioNet：Pan–Tompkins 算法实现代码](https://physionet.org/files/heartcycle/1.0.0/pan_tompkins.py)\n- [PhysioNet：PTB-XL 心电数据集](https://physionet.org/content/ptb-xl/1.0.3/)\n- [MedlinePlus：Electrocardiogram](https://medlineplus.gov/lab-tests/electrocardiogram/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 86
+}

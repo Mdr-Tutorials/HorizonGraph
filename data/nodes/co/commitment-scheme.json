@@ -1,0 +1,42 @@
+{
+  "id": "commitment-scheme",
+  "name": "Commitment Scheme",
+  "aliases": [
+    "承诺方案",
+    "密码学承诺",
+    "比特承诺",
+    "Cryptographic Commitment",
+    "Bit Commitment"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cryptography-pki-ecosystem"
+  ],
+  "domains": [
+    "cryptography"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cryptography-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cryptographic-hash-function",
+      "context": "常见构造把消息与随机数一起哈希，以抗碰撞性保证事后不能改口。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "discrete-logarithm-problem",
+      "context": "另一类构造的绑定性归结为离散对数难解。"
+    }
+  ],
+  "summary": "先锁定一个值而不公开，之后揭示时可证明没有改过的协议。",
+  "description": "两个人隔着电话抛硬币，谁先说结果谁就吃亏。承诺方案相当于数字版的密封信封：甲先把答案封好交给乙，乙看不见内容；等乙表态之后，甲再拆封，乙能确认里面的东西没有被换过。\n\n## 两个性质\n\n- 隐藏性：揭示之前，对方从承诺值看不出内容。\n- 绑定性：承诺之后，自己也无法把它打开成另一个值。\n\n两者不能同时做到“对算力无限的对手也成立”，设计时总有一边只能依赖计算难度，所以承诺方案分为“无条件绑定、计算隐藏”和“无条件隐藏、计算绑定”两类。\n\n## 怎么造\n\n最直观的办法是公布 H(消息, 随机数)，揭示时交出消息和随机数让对方重算。随机数不可省略：如果内容只是“正”或“反”，对方把两种可能各算一遍就能猜中。也可以基于离散对数来构造，有些这样的方案能在不揭示内容的情况下对承诺值做运算。\n\n## 用途与边界\n\n它是零知识证明的常用部件，也用于掷币和密封投标。承诺不是加密：收到承诺的人没有“解密”的手段，只能等对方揭示；它也不保证对方一定会来揭示，协议需要另行规定拒绝揭示时怎么办。\n\n## 参考\n\n- [Damgård 与 Nielsen：Commitment Schemes and Zero-Knowledge Protocols（讲义）](https://homepages.cwi.nl/~schaffne/courses/crypto/2014/papers/ComZK08.pdf)\n- [Boneh 与 Shoup：A Graduate Course in Applied Cryptography（§3.12、§8.12）](https://toc.cryptobook.us/book.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 22
+}

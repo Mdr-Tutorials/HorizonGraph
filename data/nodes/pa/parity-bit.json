@@ -1,0 +1,32 @@
+{
+  "id": "parity-bit",
+  "name": "Parity Bit",
+  "aliases": [
+    "奇偶校验位",
+    "奇偶校验",
+    "校验位",
+    "Parity Check Bit"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "networking_security",
+    "hardware_iot"
+  ],
+  "domains": [
+    "information-theory"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "information-theory-concept"
+    }
+  ],
+  "summary": "附加一个比特，使 1 的个数保持奇或偶，用来发现差错。",
+  "description": "奇偶校验位是附在一组数据后面的一个冗余比特，用来回答一个很小的问题：这组比特在存储或传输途中有没有被改动。偶校验让“数据加校验位”中 1 的总数为偶数，奇校验则让总数为奇数。\n\n以偶校验为例，数据 1011 含三个 1，校验位取 1；接收方重新数一遍，若总数变成奇数，就知道出了错。偶校验位等于所有数据位的异或，因此硬件只需要一串异或门。\n\n## 能查什么，不能查什么\n\n- 奇数个比特翻转一定能发现，偶数个比特翻转会互相抵消而漏检。\n- 单个校验位不指出错在哪一位，所以只能检错，不能纠错。发现错误后通常要重传或报告故障。\n\n从编码的角度看，加上一位校验后，任意两个合法码字至少相差两位，也就是最小距离为 2。若让多个校验位分别覆盖不同的数据子集，就能根据哪些校验失败来定位出错的位置，汉明码正是这样构造的。\n\n## 常见场景\n\n异步串口的每一帧可以选配校验位，除奇、偶之外，接口上还常见恒为 1 的 Mark 与恒为 0 的 Space，后两者并不反映数据内容。磁盘阵列里的“奇偶校验”用的是同一种异或运算，但故障盘的位置已知，因此可以用其余各盘反推出丢失的数据，这与单个校验位无法定位差错并不矛盾。\n\n## 参考\n\n- [MIT 6.02 讲义：检错与纠错](https://web.mit.edu/6.02/www/f2009/handouts/lectures/L7.pdf)\n- [弗吉尼亚理工 CS2506 讲义：Hamming Codes](https://courses.cs.vt.edu/cs2506/Fall2016/Notes/L22.ErrorCodes.pdf)\n- [Microsoft Learn：串口的 Parity 枚举](https://learn.microsoft.com/en-us/dotnet/api/system.io.ports.parity)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 38
+}

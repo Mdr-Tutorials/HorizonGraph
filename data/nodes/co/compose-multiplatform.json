@@ -1,0 +1,55 @@
+{
+  "id": "compose-multiplatform",
+  "name": "Compose Multiplatform",
+  "abbreviation": "CMP",
+  "aliases": [
+    "Compose 跨平台界面框架",
+    "Compose 多平台",
+    "JetBrains Compose",
+    "CMP"
+  ],
+  "type": "framework",
+  "ecosystems": [
+    "android-ecosystem",
+    "ios-ecosystem",
+    "jvm-ecosystem"
+  ],
+  "domains": [
+    "mobile-app-development",
+    "desktop-application-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "client-and-game-framework"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "jetbrains"
+    },
+    {
+      "relation_type": "extends",
+      "target_id": "jetpack-compose",
+      "context": "沿用同一套可组合函数、编译器与运行时，把目标平台扩展到安卓以外。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "kotlin-multiplatform",
+      "context": "共享界面写在公共 Kotlin 代码中，由 KMP 编译到各个目标平台。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "flutter",
+      "context": "两者都用一套声明式界面代码覆盖移动端、桌面与网页。"
+    }
+  ],
+  "summary": "JetBrains 推出的 Kotlin 声明式界面框架，覆盖移动端、桌面与网页。",
+  "description": "Kotlin Multiplatform 原本主要解决业务逻辑共享，界面仍要各平台分别编写。Compose Multiplatform 补上界面这一层：同一段可组合函数能够用于安卓、iOS、桌面和网页。\n\n## 与 Jetpack Compose 的分工\n\n谷歌的 Jetpack Compose 面向安卓。JetBrains 在它发布的代码基础上维护多平台版本，状态管理、布局、修饰符与动画的写法基本一致，因此已有经验可以迁移。编译到安卓时，工程实际使用的仍是谷歌发布的构件；其他目标则换成 `org.jetbrains.compose` 名下的对应库，由 Gradle 模块元数据自动选择。\n\n## 不能照搬的部分\n\n并非所有接口都能放进公共代码。依赖安卓资源系统或系统服务的组件没有跨平台版本，桌面窗口管理、iOS 上与 UIKit 互操作则属于平台专用接口。资源文件用自带的 `Res` 类访问，与安卓的 `R` 类不同。各平台成熟度也不相同，采用前应查阅官方的稳定级别表。\n\n三个名字容易混淆：KMP 是共享代码的技术底座，Jetpack Compose 是安卓界面工具包，本条是建立在两者之上的跨平台界面框架。项目可以只共享逻辑而保留原生界面，不必一并采用。\n\n## 参考\n\n- [Kotlin 文档：Compose Multiplatform 与 Jetpack Compose 的关系](https://kotlinlang.org/docs/multiplatform/compose-multiplatform-and-jetpack-compose.html)\n- [Kotlin 文档：支持平台的稳定级别](https://kotlinlang.org/docs/multiplatform/supported-platforms.html)\n- [JetBrains/compose-multiplatform 仓库](https://github.com/JetBrains/compose-multiplatform)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://kotlinlang.org/compose-multiplatform/",
+  "abstraction_level": "framework_library",
+  "popular": 30
+}

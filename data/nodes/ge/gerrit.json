@@ -1,0 +1,58 @@
+{
+  "id": "gerrit",
+  "name": "Gerrit",
+  "aliases": [
+    "Gerrit 代码评审系统",
+    "Gerrit Code Review"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "git-ecosystem",
+    "devops_tooling",
+    "android-ecosystem"
+  ],
+  "domains": [
+    "devops",
+    "software-quality"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "vcs-and-collaboration-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "code-review",
+      "context": "改动先进入待审区，获得批准后才写入目标分支。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "git",
+      "context": "作为 Git 仓库服务端运行，评审对象就是推送上来的 Git 提交。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "git-cherry-pick",
+      "context": "提供 Cherry Pick 提交策略，把获批的补丁集重新应用到目标分支顶端。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "jujutsu-vcs",
+      "context": "Jujutsu 提供 jj gerrit upload 命令，上传时为提交补上 Gerrit 所需的 Change-Id。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "phabricator",
+      "context": "两者都能自托管并提供合入前评审，但 Phabricator 还包含任务、文档等应用。"
+    }
+  ],
+  "summary": "开源的自托管 Git 代码评审系统，以单个提交为评审单位。",
+  "description": "在普通 Git 服务器上，有写权限的人可以直接推送到主分支。Gerrit 在开发者与正式仓库之间加了一个“待审改动”区：代码先推到这里，经评审通过后才并入目标分支，权限也由它统一控制。\n\n## 改动与补丁集\n\nGerrit 的评审单位是“改动”（change），对应一个提交，而不是整条分支。提交信息里的 `Change-Id` 用来标识它。作者按意见修改后，以相同的 `Change-Id` 再次推送，就得到新的补丁集；最终只有最新一版进入仓库。\n\n评审者在 Code-Review、Verified 等标签上打分。通过后，系统按项目设定的策略提交，可以快进、生成合并提交，也可以拣选到分支顶端。\n\n## 来历\n\nGerrit 起初是对 Rietveld 的一组补丁，为安卓开源项目服务，后来成为独立分支，并以荷兰建筑师 Gerrit Rietveld 命名。2.x 版改用 Java 重写，3.x 版把评审元数据也存进 Git。\n\n## 与拉取请求的差别\n\n拉取请求通常评审一整条分支；Gerrit 鼓励把工作拆成若干相互依赖的小提交，逐个评审，因此需要习惯修订已有提交，而不是不断追加新提交。\n\n## 参考\n\n- [Gerrit 文档：Changes](https://gerrit-review.googlesource.com/Documentation/concept-changes.html)\n- [Gerrit 文档：How Gerrit Works](https://gerrit-review.googlesource.com/Documentation/intro-how-gerrit-works.html)\n- [Gerrit's History](https://www.gerritcodereview.com/about.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.gerritcodereview.com/",
+  "abstraction_level": "application_tool",
+  "popular": 42
+}

@@ -1,0 +1,37 @@
+{
+  "id": "cold-start-recommender-systems",
+  "name": "Cold-Start Problem",
+  "aliases": [
+    "推荐系统冷启动",
+    "冷启动问题",
+    "用户冷启动",
+    "物品冷启动",
+    "Cold-Start Recommendation"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "platform-commerce-ecosystem"
+  ],
+  "domains": [
+    "recommender-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "recommender-system-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "recommender-system"
+    }
+  ],
+  "summary": "新用户或新物品缺少交互数据，推荐系统难以判断其偏好或受众。",
+  "description": "推荐系统靠历史行为学习偏好，可总有人刚注册、总有内容刚上架，它们没有历史可学，这就是冷启动。处理不好，新用户看到的全是不相干的热门内容，很快离开；新物品得不到曝光，也就永远积累不起数据。\n\n## 为什么会卡住\n\n以矩阵分解这类协同过滤为例，模型给每个用户和物品学一个向量。训练时没出现过的物品没有对应的向量，也就无法直接给它打分。用户冷启动与物品冷启动的解法不同：前者缺的是对这个人的了解，后者缺的是别人对它的反应。\n\n## 常见办法\n\n一类办法是借用其他信息，例如物品的文本、类别、作者，或用户注册时选的兴趣。一类是估一个近似向量：物品已有少量交互时，可以固定其他参数，只为它解一个小的最小二乘问题；完全没有交互时，可取同类物品向量的平均值先顶上。近年也有研究用大语言模型的知识补足新物品的语义。产品上则常配合兴趣问卷，并留出一部分流量给新内容试探。\n\n## 边界\n\n这些办法多数只能缓解，而不能消除信息不足；内容特征能让新物品有机会被推荐，却未必能反映它的质量。另外，Serverless 领域也有“冷启动”，说的是函数实例从零拉起带来的延迟，与推荐无关。\n\n## 参考\n\n- [Google 机器学习课程：协同过滤的优缺点（含冷启动处理）](https://developers.google.com/machine-learning/recommendation/collaborative/summary)\n- [Cold-Start Recommendation towards the Era of Large Language Models（综述）](https://arxiv.org/abs/2501.01945)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 50
+}

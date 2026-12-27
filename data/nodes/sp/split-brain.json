@@ -1,0 +1,34 @@
+{
+  "id": "split-brain",
+  "name": "Split-Brain",
+  "aliases": [
+    "脑裂",
+    "裂脑",
+    "集群脑裂",
+    "脑裂问题",
+    "Split Brain",
+    "Split-Brain Syndrome"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cloud_native",
+    "database-ecosystem"
+  ],
+  "domains": [
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-systems"
+    }
+  ],
+  "summary": "集群失联后多个部分同时自认为主并各自提供服务的故障状态。",
+  "description": "主备集群最怕的不是主节点宕机，而是它没有宕机，只是备节点联系不上它。备节点若就此接管，系统里就同时出现两个“主”，各自接受写入、各自操作共享资源。这种状态称为脑裂。\n\n## 后果取决于资源类型\n\n两台机器同时占用一个虚拟 IP，数据包会随机送到其中一台，这个地址就没法用了。如果两边同时写同一块共享磁盘或同一套数据库，数据会损坏，或者形成两份无法自动合并的历史，损失要严重得多。\n\n## 预防手段\n\n- 法定票数：只有获得过半票数的一侧可以继续工作，两侧不可能同时过半。节点数为偶数时，通常增加一个见证者来投决定票，Windows Server 故障转移集群就支持云、磁盘和文件共享三类见证。\n- 隔离：接管之前，先切断原主节点的电源，或断开它对共享存储的访问。Pacemaker 文档称之为 fencing，也叫 STONITH。\n- 任期或版本号：让存储端拒绝过期主节点发来的写入。\n\n## 判断要点\n\n网络分区是原因之一，脑裂是处理不当的结果。分区发生时，少数一侧停止服务，系统虽然损失了部分可用性，但没有脑裂。只有两个节点又没有见证者时，任何一方都无法分辨是对方坏了还是网络断了，单纯缩短检测超时反而更容易误接管。\n\n## 参考\n\n- [Pacemaker Explained：Fencing](https://clusterlabs.org/projects/pacemaker/doc/2.1/Pacemaker_Explained/html/fencing.html)\n- [Microsoft Learn：故障转移群集仲裁见证](https://learn.microsoft.com/en-us/windows-server/failover-clustering/what-is-quorum-witness)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 37
+}

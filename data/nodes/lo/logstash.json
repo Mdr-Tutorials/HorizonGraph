@@ -1,0 +1,52 @@
+{
+  "id": "logstash",
+  "name": "Logstash",
+  "aliases": [
+    "Logstash 数据收集管道",
+    "Logstash 日志处理管道"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "devops_tooling",
+    "jvm-ecosystem"
+  ],
+  "domains": [
+    "devops",
+    "data-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "elastic-stack",
+      "context": "在套件中承担接收、解析和转发数据的处理环节。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "elastic",
+      "context": "由 Elastic 公司主导开发，核心仓库托管在其 GitHub 组织下。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "jvm",
+      "context": "核心以 Java 与 JRuby 编写，运行时需要 JDK。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "syslog",
+      "context": "自带的 syslog 输入插件可在 514 端口接收并解析设备发来的日志。"
+    }
+  ],
+  "summary": "按“输入、过滤、输出”三段处理事件的开源数据采集与转换引擎。",
+  "description": "原始日志常是一行文本，如 `10.0.0.3 GET /cart 500 32ms`，人能看懂，机器却难以按状态码统计。Logstash 的强项就是在数据入库之前把它拆开、改好、补全。\n\n## 三段管道\n\n1. 输入：从文件、Syslog、Beats、Redis 等处读取，生成事件。\n2. 过滤：grok 用模式匹配把文本切成字段，mutate 改名或替换字段，geoip 根据 IP 补充地理位置，drop 丢弃不需要的事件。\n3. 输出：写往 Elasticsearch、文件或其他系统，一个事件可以送往多个目的地。\n\n输入和输出两端还能使用编解码器，例如 multiline 可以把 Java 异常的多行堆栈合并为一个事件。\n\n## 会不会丢数据\n\n默认情况下，处理中的事件放在内存里，进程异常退出就可能丢失。开启持久化队列后，事件会先写磁盘，重启后继续投递，语义是“至少一次”，下游因此可能见到重复。它也不能覆盖一切风险：磁盘损坏无法挽回，TCP、UDP 这类没有确认机制的输入同样得不到保护。\n\n## 放在什么位置\n\nLogstash 运行在 JVM 上，占用资源较多，通常不会装到每台主机，而是由 Beats 或 Elastic Agent 采集后集中送来处理。若只需少量字段转换，Elasticsearch 自带的摄取管道往往已够用；当来源繁杂、规则较多或要写往多个系统时，再引入它更合适。\n\n## 参考\n\n- [Elastic Docs：How Logstash Works](https://www.elastic.co/docs/reference/logstash/how-logstash-works)\n- [Elastic Docs：Persistent queues (PQ)](https://www.elastic.co/docs/reference/logstash/persistent-queues)\n- [GitHub：elastic/logstash](https://github.com/elastic/logstash)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.elastic.co/logstash",
+  "abstraction_level": "application_tool",
+  "popular": 36
+}

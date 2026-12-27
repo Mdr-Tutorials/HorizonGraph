@@ -1,0 +1,51 @@
+{
+  "id": "sap-hana",
+  "name": "SAP HANA",
+  "aliases": [
+    "HANA 内存数据库",
+    "HANA",
+    "SAP HANA 数据库"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "database-ecosystem",
+    "enterprise-apps-ecosystem"
+  ],
+  "domains": [
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-product"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "sap"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "column-store",
+      "context": "数据在内存中主要按列组织，分析查询只扫描涉及的列。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "htap",
+      "context": "用同一份数据同时处理交易和分析，省去先导出到分析库的步骤。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "massively-parallel-processing",
+      "context": "大表可以分区并分布到多台服务器，由各节点并行处理。"
+    }
+  ],
+  "summary": "SAP 的内存列式数据库，用一份数据同时支撑交易与分析。",
+  "description": "SAP HANA 是 SAP 开发的内存数据库。企业过去通常让业务系统写一套库，再定时把数据导入另一套分析库，报表因此总是滞后。HANA 的思路是把数据主要放在内存里、按列组织，让交易和分析直接使用同一份数据。\n\n## 机制\n\n- 内存优先：常用数据驻留内存，磁盘等存储用于持久化和存放访问较少的数据，并非“断电就丢”。它遵循 ACID，也提供备份、系统复制和热备等手段。\n- 列式组织：同一列的值放在一起，便于压缩和扫描，聚合时不需要读取整行。\n- 多机扩展：可在单台大内存服务器上运行，也可用无共享方式把大表分布到多台服务器。\n\n## 发展与关系\n\nSAP 在 2010 年公布 HANA，当年 11 月向部分客户交付预发布版。后来的 S/4HANA 是专门为它编写的 ERP 套件。两个名字很容易混用：HANA 是数据库，S/4HANA 是运行在它上面的财务、供应链等业务应用。\n\n## 需要留意的地方\n\n数据主要放在内存里，容量规划就更要紧，官方提供冷热数据分层来平衡性能与存储成本。厂商页面上的速度倍数来自特定条件，不能直接当作自己系统的预期。HANA 可以部署在本地或云端，SAP HANA Cloud 是其云服务形态，运维方式和功能需要对照各自的文档。\n\n## 参考\n\n- [SAP：What is SAP HANA?](https://www.sap.com/products/data-cloud/hana/what-is-sap-hana.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.sap.com/products/data-cloud/hana/what-is-sap-hana.html",
+  "abstraction_level": "application_tool",
+  "popular": 52
+}

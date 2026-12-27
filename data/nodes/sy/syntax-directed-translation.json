@@ -1,0 +1,43 @@
+{
+  "id": "syntax-directed-translation",
+  "name": "Syntax-Directed Translation",
+  "abbreviation": "SDT",
+  "aliases": [
+    "语法制导翻译",
+    "语法制导定义",
+    "语法制导转换",
+    "SDT",
+    "Syntax-Directed Definition"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "compilers"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-mechanism"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "context-free-grammar",
+      "context": "语义规则逐条附着在上下文无关文法的产生式上。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "parse-tree",
+      "context": "属性值沿语法分析树的父子和兄弟关系传递与计算。"
+    }
+  ],
+  "summary": "把语义规则附在文法产生式上，随语法分析完成翻译的方法。",
+  "description": "语法制导翻译让语法结构决定翻译过程：给文法的每条产生式配上一段规则，分析器识别出某个结构时，就按对应规则计算类型、数值或生成代码。\n\n## 属性文法\n\n规则计算的对象称为属性，例如一个表达式的值、一个变量的类型。带有属性和计算规则的文法叫属性文法。Knuth 在《上下文无关语言的语义》中给出了这套形式，并区分两类属性：\n\n- 综合属性由子节点向上算出。识别整数 42 时，先得到 4，再算 4×10+2。\n- 继承属性由父节点或兄弟节点传递而来。例如在 `int a, b` 中，类型 int 要传给后面的每个变量。\n\n## 与分析方法的配合\n\n只含综合属性的文法称为 S 属性文法，可以在自底向上分析时随归约直接求值，Yacc 和 Bison 的 `$$ = $1 + $3` 写法就对应这种方式。L 属性文法还允许继承属性，但只能依赖父节点的继承属性和左边已处理的符号，因而一趟从左到右的遍历就能算完。\n\n## 边界\n\n规则之间可能互相依赖成环，此时无法求值；Knuth 的论文专门讨论了怎样检测这种循环。语法制导翻译既可以边分析边输出结果，也可以只用来建立抽象语法树，再由后续阶段做检查和优化。\n\n## 参考\n\n- [斯坦福 CS143 讲义：Syntax Directed Translation](https://web.stanford.edu/class/archive/cs/cs143/cs143.1128/handouts/160%20Syntax-Directed%20Translation.pdf)\n- [Knuth：Semantics of Context-Free Languages](https://www.ccs.neu.edu/home/chadwick/files/knuth.pdf)\n- [康奈尔 CS412 讲义：S 属性与 L 属性文法](https://www.cs.cornell.edu/courses/cs412/2008sp/lectures/lec14.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 22
+}

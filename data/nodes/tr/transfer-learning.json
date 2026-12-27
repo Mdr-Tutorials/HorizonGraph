@@ -1,0 +1,39 @@
+{
+  "id": "transfer-learning",
+  "name": "Transfer Learning",
+  "aliases": [
+    "迁移学习"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "machine-learning",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "machine-learning-method"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "fine-tuning",
+      "context": "常见实现是在预训练权重上用目标任务数据继续训练全部或部分层。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "pre-training",
+      "context": "先在数据充足的来源任务上训练，得到可供迁移的参数或表示。"
+    }
+  ],
+  "summary": "把在来源任务学到的知识用于相关的目标任务。",
+  "description": "会拉小提琴的人学钢琴通常更快，因为乐理是相通的。迁移学习把这种经验用于模型：从来源领域或任务获得知识，再用来改善目标领域的学习，从而减少对目标数据的依赖。医学影像、小语种文本等标注稀缺的场景尤其需要它。\n\n## 深度学习中的两种用法\n\n- 当作特征提取器：冻结预训练网络，只在它的输出上训练一个新分类器。目标数据少且与来源相似时，这样不容易过拟合。\n- 微调：在预训练权重上继续训练全部或后几层，适合目标数据较多的情况。\n\n这样做可行，是因为网络各层的通用程度不同。Yosinski 等人的实验显示，图像网络的浅层特征可用于许多任务，越靠后的层越专门化；来源与目标任务相差越大，特征的可迁移性越低。\n\n## 范围与风险\n\n迁移学习是范式，微调只是实现手段之一。它还包括不依赖神经网络的方法，例如对来源样本重新加权，或把两个领域的特征变换到相近的空间。\n\n迁移并非总有好处。来源与目标关系太弱时，带过来的知识反而会拖累表现，称为负迁移。因此应当与从头训练的模型对比，而不是默认预训练一定更好。\n\n## 参考\n\n- [Zhuang 等：A Comprehensive Survey on Transfer Learning](https://arxiv.org/abs/1911.02685)\n- [Yosinski 等：How transferable are features in deep neural networks?](https://arxiv.org/abs/1411.1792)\n- [CS231n：Transfer Learning](https://cs231n.github.io/transfer-learning/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 50
+}

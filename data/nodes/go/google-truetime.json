@@ -1,0 +1,49 @@
+{
+  "id": "google-truetime",
+  "name": "TrueTime",
+  "aliases": [
+    "TrueTime 时钟服务",
+    "Google TrueTime",
+    "TrueTime API"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "public-cloud-ecosystem"
+  ],
+  "domains": [
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cloud-and-infra-service"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "google"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "clock-synchronization",
+      "context": "每台机器的守护进程定期轮询多台时间主机，剔除说谎者后校准本地时钟。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "gps",
+      "context": "多数时间主机装有 GPS 接收机，其余主机使用原子钟作为另一类时间参考。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "hybrid-logical-clock",
+      "context": "两者同样为分布式事务提供时间戳，但混合逻辑时钟不需要原子钟等专用硬件，也不像 TrueTime 那样给出误差区间。"
+    }
+  ],
+  "summary": "谷歌内部的时间接口，返回必定包含真实时刻的区间。",
+  "description": "普通的取时间函数只给一个数字，却不说可能差多少。在跨机房的数据库里，这种沉默很危险：两台机器的时钟稍有偏差，先后顺序就可能判反。TrueTime 把误差明明白白地交给程序，调用 `TT.now()` 得到的是一个区间 [earliest, latest]，并保证调用发生的绝对时刻落在其中。另有 `TT.after(t)` 与 `TT.before(t)`，用来判断某时刻是否肯定已过、或肯定未到。\n\n## 误差从哪里来\n\n每个数据中心设有一组时间主机，多数配 GPS，少数配原子钟。之所以两种都用，是因为它们的故障原因不同，不易同时失灵。各机器上的守护进程轮询多台主机；两次同步之间，按保守估计的时钟漂移逐渐放大不确定度。2012 年论文给出的生产环境数据是，区间半宽在每个轮询周期内大约从 1 毫秒升到 7 毫秒。\n\n## Spanner 怎么用它\n\n事务提交时选定一个不早于 `TT.now().latest` 的时间戳，然后等到 `TT.after` 对该时间戳为真，才让结果可见，称为提交等待。这样，若一个事务在另一个事务提交之后才开始，它必然拿到更大的时间戳。不确定度越大，等待越久。\n\n## 边界\n\n它并没有让所有时钟完全一致，只是给误差划定了可信的上界。谷歌以外的用户主要是通过 Spanner 间接用到它。没有这类硬件条件的系统，常改用混合逻辑时钟等方案。\n\n## 参考\n\n- [Corbett 等：Spanner 论文（OSDI 2012）](https://static.googleusercontent.com/media/research.google.com/en//archive/spanner-osdi2012.pdf)\n- [Google Cloud：TrueTime and external consistency](https://docs.cloud.google.com/spanner/docs/true-time-external-consistency)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "runtime_vm",
+  "popular": 20
+}

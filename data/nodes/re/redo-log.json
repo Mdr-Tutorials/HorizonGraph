@@ -1,0 +1,36 @@
+{
+  "id": "redo-log",
+  "name": "Redo Log",
+  "aliases": [
+    "重做日志",
+    "Redo 日志",
+    "InnoDB Redo Log",
+    "InnoDB 重做日志"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "domains": [
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "wal",
+      "context": "重做日志要起作用，必须遵守先写日志、后写数据页的预写规则。"
+    }
+  ],
+  "summary": "记录数据修改内容、供崩溃后重放以恢复已提交更改的日志。",
+  "description": "数据库修改数据时，通常先改内存中的页，不会立刻把页写回数据文件，否则每次提交都要做大量随机写。这样做的风险是断电后内存里的修改全部消失。重做日志记录的是“改了什么”，重启时按顺序再做一遍，就能把已提交但未落盘的修改补回来。“日志必须先于数据页落盘”是预写日志的原则，重做日志是这条原则之下具体写出来的那份记录。\n\n## InnoDB 的实现\n\nInnoDB 的重做日志以一组磁盘文件保存，写入位置用不断增大的 LSN（日志序列号）表示。异常退出后，InnoDB 会在接受连接之前自动重放尚未写进数据文件的修改，再回滚当时没有提交的事务，后一步依靠回滚日志。\n\n提交时怎样刷盘由参数 innodb_flush_log_at_trx_commit 控制。默认值 1 表示每次提交都写入并刷到磁盘；设为 0 或 2 则大约每秒刷一次，写入更快，但崩溃时可能丢失最近约一秒的事务。日志总容量也影响性能：占用接近上限时，InnoDB 会更积极地把脏页写回数据文件，以便腾出日志空间。\n\n## 与 binlog 的区别\n\nMySQL 的二进制日志属于服务器层，用于复制和按时间点恢复；重做日志属于 InnoDB，只负责把本机的数据文件恢复到一致状态。磁盘损坏时光靠重做日志救不回数据，仍然需要备份加二进制日志。Oracle 也有同类结构，叫联机重做日志。\n\n## 参考\n\n- [MySQL 8.4 参考手册：Redo Log](https://dev.mysql.com/doc/refman/8.4/en/innodb-redo-log.html)\n- [MySQL 8.4 参考手册：InnoDB 恢复](https://dev.mysql.com/doc/refman/8.4/en/innodb-recovery.html)\n- [Oracle Database 19c 概念：物理存储结构](https://docs.oracle.com/en/database/oracle/oracle-database/19/cncpt/physical-storage-structures.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "runtime_vm",
+  "popular": 30
+}

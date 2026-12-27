@@ -1,0 +1,48 @@
+{
+  "id": "transactional-outbox",
+  "name": "Transactional Outbox",
+  "aliases": [
+    "事务发件箱",
+    "发件箱模式",
+    "本地消息表",
+    "Outbox Pattern"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cloud_native",
+    "database-ecosystem"
+  ],
+  "domains": [
+    "distributed-systems",
+    "software-design"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-systems"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cdc",
+      "context": "转发环节可以读取数据库事务日志，捕获发件箱表的新增行并送往消息代理。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "message-queue",
+      "context": "发件箱中的消息由独立进程投递到消息代理，再由下游服务消费。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "two-phase-commit",
+      "context": "用一次本地事务加异步转发，免去让数据库和消息代理共同参与两阶段提交。"
+    }
+  ],
+  "summary": "把待发消息与业务数据写进同一本地事务，再异步转发的消息模式。",
+  "description": "服务更新数据库后往往还要发一条消息，比如“订单已创建”。先写库再发消息，进程可能在两步之间崩溃，消息就丢了；先发消息再写库，事务又可能回滚，下游却已经收到。这种同时写两个系统的难题常称为“双写”。\n\n事务发件箱的办法是只写一个系统：在更新业务表的同一个本地事务里，把消息也插入一张发件箱表。两者要么都成功，要么都不生效。之后由独立的转发程序读取发件箱，把消息送到消息代理。\n\n## 两种转发方式\n\n- 轮询：定时查询未发送的行，发出后标记或删除。实现简单，但有延迟并增加查询负担。\n- 读取事务日志：通过变更数据捕获监听发件箱表的新增行。Debezium 为此提供了专门的发件箱事件路由转换。\n\n## 边界\n\n它保证“事务提交了，消息终会发出”，不保证只发一次。转发程序可能发出后还没来得及记录就崩溃，重启后会再发一遍，所以消费者需要按消息编号去重或做到幂等。下游何时处理完也不在保证之内，整体是最终一致。\n\n## 与“本地消息表”的关系\n\n中文资料里的“本地消息表”核心做法相同，也是把消息与业务数据放进同库同事务，再定时扫描补发，可以近似看作同一模式。细微差别在于，本地消息表的常见讲法还包括下游处理完后回写消息状态，当作一套完整的分布式事务方案；发件箱模式只关心可靠地发出消息，转发方式也不限于扫表。\n\n## 参考\n\n- [microservices.io：Pattern: Transactional outbox](https://microservices.io/patterns/data/transactional-outbox.html)\n- [Debezium：Outbox Event Router](https://debezium.io/documentation/reference/stable/transformations/outbox-event-router.html)\n- [稀土掘金：分布式事务（四）本地消息表和消息事务](https://juejin.cn/post/7030787692984008741)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 38
+}

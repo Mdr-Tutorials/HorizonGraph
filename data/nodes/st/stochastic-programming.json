@@ -1,0 +1,44 @@
+{
+  "id": "stochastic-programming",
+  "name": "Stochastic Programming",
+  "aliases": [
+    "随机规划"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "enterprise_industry"
+  ],
+  "domains": [
+    "mathematical-optimization",
+    "operations-research"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "optimization-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "mathematical-optimization",
+      "context": "目标或约束中含有随机参数，按已知或可抽样的概率分布优化期望等指标。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "monte-carlo-method",
+      "context": "情景多到无法枚举时，抽取样本并以样本平均代替期望。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "benders-decomposition",
+      "context": "两阶段线性模型按情景拆成子问题后，用它逐步逼近第二阶段的期望成本。"
+    }
+  ],
+  "summary": "参数带有已知概率分布时，优化期望成本等指标的建模方法。",
+  "description": "报童每天清晨要决定进多少份报纸，而需求到晚上才揭晓。进多了要折价处理，进少了错过收入。随机规划处理的就是这种“先决定、后知情”的问题：不确定的参数用随机变量表示，目标通常是让期望成本最低。\n\n## 两阶段结构\n\n最常见的模型分两步。第一阶段在情况未明时作出决定，例如建多大的仓库；随机参数揭晓后，第二阶段再采取补救措施，例如临时调货，称为追索。第一阶段的决定不能依赖尚未发生的信息。若信息分多次到来，就成为多阶段模型。\n\n另一类写法是机会约束，只要求约束以不低于某个概率成立，如“九成五的情况下不缺货”。\n\n## 主要困难\n\n随机参数可以离散成若干情景。假设有 100 个互相独立的参数，每个只有 3 种取值，情景总数就达 3 的 100 次方。样本平均近似法改为抽取一部分情景，用样本平均代替期望，再求解得到的确定性问题；分解算法则利用各情景除第一阶段决定外互不牵连的结构。\n\n用平均需求代入普通模型并不等价，因为它忽略了偏多与偏少的代价不同。随机规划也依赖对分布的判断，若分布难以估计而更担心最坏情况，可考虑鲁棒优化。它同随机梯度下降这类“算法本身带随机性”的方法也应分开看。\n\n## 参考\n\n- [Shapiro：Stochastic Programming（eVITA 2009 冬季学校讲义）](https://www.sintef.no/globalassets/project/evitameeting/sp-evita09.pdf)\n- [Murphy：Benders, Nested Benders and Stochastic Programming: An Intuitive Introduction](https://arxiv.org/abs/1312.3158)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 20
+}

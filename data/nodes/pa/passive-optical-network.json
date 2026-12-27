@@ -1,0 +1,47 @@
+{
+  "id": "passive-optical-network",
+  "name": "Passive Optical Network",
+  "abbreviation": "PON",
+  "aliases": [
+    "无源光网络",
+    "PON",
+    "无源光纤网络"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "networking_security"
+  ],
+  "domains": [
+    "telecommunications",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "network-architecture"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "optical-fiber",
+      "context": "以光纤连接局端与用户，线路分支处只放不需供电的分光器。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "wavelength-division-multiplexing",
+      "context": "同一根光纤上用不同波长分开下行与上行信号。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "tdma",
+      "context": "多个用户终端共用上行波长，由局端安排各自的发送时隙。"
+    }
+  ],
+  "summary": "用无源分光器让多户共享一根局端光纤的光接入网。",
+  "description": "光纤到户若为每户单独拉一根光纤并配一套局端光收发器，造价很高。无源光网络在线路中放置分光器，把一路光信号分给多个用户，分支点不需要供电，局端设备也由大家分摊。\n\n## 结构与传输\n\n局端设备叫光线路终端（OLT），用户侧叫光网络单元（ONU）或光网络终端（ONT），中间由光纤和分光器组成的光分配网相连。下行时信号广播给所有用户，各终端只取属于自己的数据；上行时多个终端共用同一波长，需要按分配的时隙轮流发送，否则会在分光器处相撞。两个方向使用不同波长，因此一根光纤就能双向通信。\n\n## 几种制式\n\n- GPON：ITU-T G.984 系列，标称线路速率下行约 2.4 Gbit/s，上行有约 1.2 和 2.4 Gbit/s 两种。标准认为 1:64 的分光比在当时技术下可行。\n- EPON：IEEE 802.3ah，以以太网帧传送，速率为 1 Gbit/s 量级，后续的 802.3av 提升到 10 Gbit/s。\n- XGS-PON：ITU-T G.9807.1，上下行标称速率均为 10 Gbit/s，并考虑了与 GPON 在同一光分配网上共存。\n\n## 需要留意\n\n“无源”只说明中间的分配网没有有源设备，两端的 OLT 和 ONU 仍要供电。用户分到的速率由同一端口下的终端共享，分光比越大，光功率损耗也越大。\n\n## 参考\n\n- [ITU-T G.984.1：GPON 总体特性](https://www.itu.int/rec/T-REC-G.984.1/en)\n- [ITU-T G.9807.1：XGS-PON](https://www.itu.int/rec/T-REC-G.9807.1/en)\n- [FOA：Fiber To The Home PON Types](https://www.thefoa.org/tech/ref/appln/FTTH-PON.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 30
+}

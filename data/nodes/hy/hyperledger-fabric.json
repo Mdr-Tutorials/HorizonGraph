@@ -1,0 +1,60 @@
+{
+  "id": "hyperledger-fabric",
+  "name": "Hyperledger Fabric",
+  "display_primary": "Hyperledger Fabric",
+  "display_secondary": "许可型联盟链框架",
+  "aliases": [
+    "Fabric 联盟链框架",
+    "超级账本 Fabric",
+    "Fabric 区块链"
+  ],
+  "type": "framework",
+  "ecosystems": [
+    "web3-blockchain-ecosystem",
+    "enterprise-apps-ecosystem"
+  ],
+  "domains": [
+    "blockchain-and-web3",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-and-cloud-framework"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "consortium-blockchain"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "smart-contract",
+      "context": "以“链码”形式提供，可用 Go、Java 或 Node.js 编写。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "raft",
+      "context": "用基于它的排序服务在排序节点间复制日志，容忍节点崩溃。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "pki",
+      "context": "成员服务默认以 X.509 证书确认节点和用户属于哪个组织。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "linux-foundation",
+      "context": "由其旗下的 LF Decentralized Trust 托管，维护者来自多家组织。"
+    }
+  ],
+  "summary": "面向企业、模块可替换的开源许可型区块链框架。",
+  "description": "Hyperledger Fabric 是用来搭建许可型区块链网络的开源框架，适合几家身份明确的机构共享账本。参与者须持证书加入，网络不需要挖矿，也不自带加密货币。1.0 版于 2017 年 7 月 11 日发布，项目隶属 Linux 基金会体系。\n\n## 先执行，再排序\n\n许多区块链先确定交易顺序，再让所有节点逐笔执行。Fabric 把流程拆成三步：\n\n- 执行：客户端请求背书策略指定的节点模拟运行链码，并对读写结果签名。\n- 排序：排序服务只把交易排成区块，不看业务内容。\n- 验证：各节点检查背书是否足够、读取的数据是否已被改动，合格的才更新状态。\n\n这样不同交易可以并行执行，结果不一致的也能在排序前被发现，因此链码可用 Go、Java 等通用语言编写。验证失败的交易仍留在区块里，但标记为无效。\n\n## 权限与隐私\n\n成员服务提供者把证书映射到组织和角色。通道相当于独立的子账本，只有加入的成员能看到其中的交易；私有数据集合则可在通道内进一步限定范围。\n\n## 选用时的考虑\n\n排序服务自 1.4.1 起支持 Raft，能容忍节点崩溃，但不防恶意排序节点；3.0 起另有拜占庭容错选项。组织、证书、通道和背书策略都需要持续运维，规则也得由各成员协商。\n\n它是框架，不是一条公开运行的链；“超级账本”有时泛指整个 Hyperledger 项目群，Fabric 只是其中之一。\n\n## 参考\n\n- [Hyperledger Fabric 文档：Introduction](https://hyperledger-fabric.readthedocs.io/en/latest/whatis.html)\n- [Hyperledger Fabric 文档：The Ordering Service](https://hyperledger-fabric.readthedocs.io/en/latest/orderer/ordering_service.html)\n- [Androulaki 等：A Distributed Operating System for Permissioned Blockchains](https://arxiv.org/abs/1801.10228)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "first_released": "2017-07-11",
+  "importance": 2,
+  "official_site": "https://www.lfdecentralizedtrust.org/projects/fabric",
+  "abstraction_level": "framework_library",
+  "popular": 40
+}

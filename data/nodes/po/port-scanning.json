@@ -1,0 +1,42 @@
+{
+  "id": "port-scanning",
+  "name": "Port Scanning",
+  "aliases": [
+    "端口扫描",
+    "Port Scan",
+    "端口探测"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cybersecurity-ecosystem",
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "tcp-three-way-handshake",
+      "context": "TCP 扫描发起全部或部分握手步骤，由对方回复 SYN/ACK、RST 或毫无回应来推断端口状态。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "icmp",
+      "context": "UDP 扫描把 ICMP 端口不可达报文当作端口关闭的依据。"
+    }
+  ],
+  "summary": "向主机的多个端口发探测报文，按响应判断哪些服务可达。",
+  "description": "一台主机用端口号区分不同的网络服务。端口扫描逐个或成批地探测这些端口，根据回应推断哪里有程序在监听。管理员借此核对对外开放了什么，攻击者则用它寻找入口，两者用的技术相同，差别在授权和目的。\n\n## 判断依据\n\n以 TCP 为例，向目标端口发一个 SYN：收到 SYN/ACK 说明有服务在听，收到 RST 说明端口关闭，迟迟没有回应或收到某些 ICMP 错误，则多半被防火墙拦下。Nmap 因此不只分“开”和“关”，而是定义了六种状态，其中 filtered 表示探测被过滤、无法判断。\n\n- SYN 扫描收到回应后不完成握手，也称半开扫描，通常需要构造原始报文的权限。\n- connect 扫描直接调用操作系统的连接接口，普通用户也能使用，但会建立完整连接。\n- UDP 扫描更慢也更含糊。端口关闭时往往返回 ICMP 端口不可达，而许多系统会限制这类报文的发送速度；端口开放却可能什么都不回。\n\n## 结果该怎么读\n\n扫描得到的是“从当前位置看到的情况”。同一个端口从内网看是开放的，从外网看可能被过滤。端口开放也不等于存在漏洞，它只说明那里有可以交互的服务，版本识别和漏洞核查是后续步骤。\n\n防守方可以关闭不用的服务，用防火墙收窄来源，并对短时间内触及大量端口或主机的行为告警。扫描他人系统前应取得授权，有些服务商的使用条款和部分地区的法律对此有限制。\n\n## 参考\n\n- [Nmap 参考指南：端口扫描基础](https://nmap.org/book/man-port-scanning-basics.html)\n- [Nmap 参考指南：端口扫描技术](https://nmap.org/book/man-port-scanning-techniques.html)\n- [MITRE ATT&CK T1046：网络服务发现](https://attack.mitre.org/techniques/T1046/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 50
+}

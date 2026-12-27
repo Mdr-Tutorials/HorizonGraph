@@ -1,0 +1,41 @@
+{
+  "id": "bch-code",
+  "name": "BCH Code",
+  "abbreviation": "BCH",
+  "aliases": [
+    "BCH 码",
+    "博斯－乔杜里－霍克文黑姆码",
+    "Bose–Chaudhuri–Hocquenghem Code"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "networking_security",
+    "hardware_iot"
+  ],
+  "domains": [
+    "information-theory"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "information-theory-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "linear-code"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "finite-field",
+      "context": "生成多项式的根取自有限域，译码时的错误定位也在该域内计算。"
+    }
+  ],
+  "summary": "可按需设定纠错能力的一类循环码，靠有限域中连续的根保证最小距离。",
+  "description": "汉明码只能纠正一个错误。想纠正两个、三个甚至更多，又不愿凭运气拼凑校验规则，BCH 码给出了系统的构造方法。名称取自三位研究者：Hocquenghem 的论文发表于 1959 年，Bose 与 Ray-Chaudhuri 的论文发表于 1960 年。\n\n## 设计思路\n\nBCH 码是循环码，码字可以看作多项式，合法码字都是同一个生成多项式的倍数。关键在于怎样挑选生成多项式：要求它以有限域中某个元素的若干个连续次幂为根。\n\n若连续的根有 δ−1 个，就能保证任意两个码字至少相差 δ 位，δ 称为设计距离。想纠正 t 个错误，取 δ = 2t + 1 即可。例如长度 15、含 7 个信息位的二元 BCH 码，最小距离为 5，可纠正 2 个错误。真实距离有时比设计值更大。\n\n## 译码\n\n接收方先计算伴随式，全为零说明没有发现错误；否则用 Berlekamp–Massey 等算法求出错误定位多项式，再找它的根，就知道哪些位出了错。二元码只需把这些位翻转。\n\n## 与近邻的关系\n\n二元汉明码可以看成纠正一个错误的 BCH 码。里德－所罗门码与它同属一个代数家族，但按多比特符号纠错，更适合成片出现的错误；二元 BCH 码按位纠错，适合分散的随机错误。\n\nLinux 内核提供了通用的 BCH 编解码库，用途之一是 NAND 闪存的纠错。错误个数超过设计能力时，译码可能失败，也可能误纠成另一个码字。\n\n## 参考\n\n- [Error Correction Zoo：Binary BCH code](https://errorcorrectionzoo.org/c/bch)\n- [Error Correction Zoo：BCH code](https://errorcorrectionzoo.org/c/q-ary_bch)\n- [Linux 内核源码：lib/bch.c](https://github.com/torvalds/linux/blob/master/lib/bch.c)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 27
+}

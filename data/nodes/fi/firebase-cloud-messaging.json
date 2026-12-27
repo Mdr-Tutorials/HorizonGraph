@@ -1,0 +1,49 @@
+{
+  "id": "firebase-cloud-messaging",
+  "name": "Firebase Cloud Messaging",
+  "abbreviation": "FCM",
+  "aliases": [
+    "Firebase 云消息传递",
+    "Firebase 云消息推送",
+    "FCM",
+    "谷歌推送服务"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "android-ecosystem"
+  ],
+  "domains": [
+    "mobile-app-development",
+    "web-services"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cloud-and-infra-service"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "firebase",
+      "context": "作为平台中负责向设备推送消息的服务。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "google",
+      "context": "由 Google 作为 Firebase 产品之一提供和运营。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "apple-push-notification-service",
+      "context": "发往 iPhone 等 Apple 设备的消息，最后一段由它转交 APNs 完成投递。"
+    }
+  ],
+  "summary": "Google 的跨平台消息推送服务，覆盖 Android、苹果设备与 Web。",
+  "description": "FCM 替开发者解决“怎样从服务器主动通知应用”的问题。发送方只需面对一套接口，不必分别对接各平台：消息到了 FCM 后端，由它补上消息编号、按主题展开收件人，再选择合适的传输通道。\n\n## 传输通道\n\n- Android：经 Android 传输层（ATL）送达，要求设备带有 Google Play 服务。\n- Apple 设备：转交苹果的 APNs。\n- 网页：使用标准的 Web Push 协议。\n\n也就是说，FCM 在苹果平台上并不取代 APNs，开发者仍需配置苹果侧的密钥。同样，没有 Google Play 服务的 Android 手机收不到它的推送，中国大陆销售的机型往往改接手机厂商自己的推送通道。\n\n## 两类消息\n\n通知消息带有标题、正文等固定字段，应用在后台时由 SDK 自动显示；数据消息只含自定义键值对，全部交给应用代码处理。两类的内容上限都是 4096 字节。把数据消息当成通知消息来用，是“后台收不到提示”的常见原因之一。\n\n发送目标可以是单个设备，或订阅了某个主题的全部设备；旧有的设备组功能已被官方弃用，不宜再用于新项目。单个设备过去靠注册令牌识别，现在官方正改用 Firebase 安装 ID（FID），过渡期内两者都可用。它们标识的都是应用实例，重装应用等情况下会变化，服务器应及时清理失效的登记。\n\n发送请求必须来自自己的服务器或云函数等可信环境，因为所用凭据足以向全部用户发消息，不能写进客户端。\n\n## 参考\n\n- [Firebase：Best practices for FCM registration management（令牌与 FID）](https://firebase.google.com/docs/cloud-messaging/manage-tokens)\n- [Firebase：FCM Architectural Overview](https://firebase.google.com/docs/cloud-messaging/fcm-architecture)\n- [Firebase：Cloud Messaging message types](https://firebase.google.com/docs/cloud-messaging/customize-messages/set-message-type)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://firebase.google.com/docs/cloud-messaging",
+  "abstraction_level": "application_tool",
+  "popular": 34
+}

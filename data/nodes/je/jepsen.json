@@ -1,0 +1,49 @@
+{
+  "id": "jepsen",
+  "name": "Jepsen",
+  "aliases": [
+    "Jepsen 一致性测试",
+    "Jepsen 测试框架",
+    "Jepsen 报告"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "database-ecosystem",
+    "jvm-ecosystem"
+  ],
+  "domains": [
+    "distributed-systems",
+    "software-testing",
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "testing-and-quality-tool"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "clojure",
+      "context": "本身是一个 Clojure 库，每个测试也写成运行在控制节点上的 Clojure 程序。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "fault-injection",
+      "context": "测试期间由名为 nemesis 的特殊进程制造网络分区、进程崩溃、时钟错误等故障。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "linearizability",
+      "context": "可把记录下来的并发操作历史与线性一致性等模型比对，判断系统是否违背承诺。"
+    }
+  ],
+  "summary": "在故障中检验分布式系统一致性的测试库，也指据此发布的分析报告。",
+  "description": "数据库的宣传页常写着“强一致”“不丢数据”，这些说法在断网、宕机时还成立吗？Jepsen 就是用来检验这类承诺的。这个名字有两层含义。\n\n## 作为测试库\n\nJepsen 是一个开源的 Clojure 库。测试程序运行在控制节点上，通过 SSH 在若干数据库节点安装被测系统，再启动一批模拟客户端并发读写，把每次操作的开始与结束记入“历史”。与此同时，一个叫 nemesis 的特殊进程负责制造网络分区、进程暂停或崩溃、时钟错误等故障。最后由检查器分析历史，看结果能否用系统宣称的一致性模型解释。它不需要了解被测系统的内部代码。\n\n## 作为分析报告\n\nJepsen 最初是一系列博客文章和会议演讲，2016 年起成为咨询机构，受托测试数据库、消息队列和协调服务，并公开报告，涉及 etcd、MongoDB、PostgreSQL、Redpanda 等。看到产品声称“通过 Jepsen”时，要分清指的是这类报告，还是厂商自己用该库做的测试。\n\n## 怎样解读\n\n- 没查出问题不等于证明正确，测试只覆盖了当时的工作负载、故障组合和运行时长。\n- 报告只针对特定版本与配置，发现的缺陷可能早已修复，引用时要带上版本号。\n- “通过”是相对于某个一致性级别而言，通过快照隔离检查，并不代表满足可串行化。\n\n此外，测试会修改时钟、强行终止进程，官方明确提醒不要对着生产机器运行。\n\n## 参考\n\n- [GitHub：jepsen-io/jepsen](https://github.com/jepsen-io/jepsen)\n- [Jepsen：Analyses](https://jepsen.io/analyses)\n- [Jepsen：Analysis 服务说明](https://jepsen.io/services/analysis)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://jepsen.io/",
+  "abstraction_level": "application_tool",
+  "popular": 30
+}

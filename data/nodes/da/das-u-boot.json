@@ -1,0 +1,43 @@
+{
+  "id": "das-u-boot",
+  "name": "Das U-Boot",
+  "aliases": [
+    "U-Boot 引导程序",
+    "U-Boot",
+    "Universal Boot Loader"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "embedded-ecosystem",
+    "linux-gnu-ecosystem"
+  ],
+  "domains": [
+    "embedded-systems",
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "uefi",
+      "context": "实现了 UEFI 接口的一部分，可启动 GRUB 等 UEFI 程序。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "device-tree",
+      "context": "用设备树描述板上硬件，也把自身的启动配置放在其中。"
+    }
+  ],
+  "summary": "嵌入式设备常用的开源引导程序，负责点亮硬件并启动系统。",
+  "description": "开发板刚通电时，内存控制器还没配置好，操作系统也还躺在闪存里。U-Boot 就是填补这段空白的程序：它初始化必要的硬件，找到内核并加载进内存，再把控制权交出去。路由器、开发板和许多嵌入式 Linux 产品都用它。\n\n## 分阶段启动\n\n芯片内部的 SRAM 往往很小，装不下完整的 U-Boot，所以启动过程可以拆成几段。常见的做法是先运行精简的 SPL，由它配置好 SDRAM，再加载带命令行和启动逻辑的 U-Boot 主体；更小的 TPL 和用于校验的 VPL 则是可选阶段。\n\n进入主体之后，开发者可以通过串口打断自动启动，在命令行里查看内存、修改环境变量、从网络下载内核，这也是调试新板子时最常用的入口。\n\n## 名字与历史\n\n项目起源于一段 PowerPC 引导代码，2000 年以 PPCBoot 之名首次公开发布；支持的架构增多后，2002 年 11 月更名为 U-Boot。前面的德语冠词 Das 是双关，影射电影《从海底出击》（Das Boot）。\n\n## 边界\n\nU-Boot 只管启动，内核运行后基本不再参与。它与 GRUB 的侧重点不同：GRUB 多见于 PC，依赖固件事先完成硬件初始化；U-Boot 自己就能承担这部分工作，也可以提供 UEFI 接口再去启动 GRUB。每块板子需要对应的配置，拿别家的镜像直接烧录可能导致设备无法启动。\n\n## 参考\n\n- [U-Boot 官方文档](https://docs.u-boot.org/en/latest/)\n- [U-Boot 文档：xPL 分阶段启动框架](https://docs.u-boot.org/en/latest/develop/spl.html)\n- [DENX：U-Boot 项目与历史](https://www.denx.de/project/u-boot/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://u-boot.org/",
+  "abstraction_level": "kernel_os",
+  "popular": 32
+}

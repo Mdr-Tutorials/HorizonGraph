@@ -1,0 +1,48 @@
+{
+  "id": "fraud-detection",
+  "name": "Fraud Detection",
+  "aliases": [
+    "欺诈检测",
+    "反欺诈",
+    "反欺诈检测",
+    "Anti-Fraud"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "fintech-ecosystem",
+    "ai_data_science"
+  ],
+  "domains": [
+    "financial-risk-management",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "finance-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "random-forest",
+      "context": "以带标签的历史交易训练分类器给新交易打分，信用卡反欺诈研究中常采用这类模型。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "classification-precision",
+      "context": "调查人力有限，常考察得分最高的若干条告警中真正欺诈的比例。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "anomaly-detection",
+      "context": "在缺少欺诈标签时，找出明显偏离用户惯常行为的交易，交由人工或规则复核。"
+    }
+  ],
+  "summary": "从交易、账户或理赔等行为中识别蓄意欺骗的方法体系。",
+  "description": "欺诈检测的任务是从大量正常行为里找出蓄意骗取利益的少数，常见场景有盗刷银行卡、冒名开户、虚假理赔。它和一般分类问题的区别在于对手是人：规则一旦被摸清，作案方式就会跟着变。\n\n## 一条典型的处理链\n\n信用卡系统通常分层工作。交易到达时先由简单快速的阻断规则在授权环节拦截明显异常；通过的交易再由专家规则和机器学习模型打分；得分最高的一批交给调查员联系持卡人核实，核实结果回流成为训练数据。图分析也常被用来发现共用设备、地址或账户的团伙。\n\n## 为什么难\n\n- 类别极不平衡：真实欺诈占比很低，把所有交易判为正常也能得到很高的准确率，因此准确率没有参考价值。\n- 概念漂移：消费习惯和作案手法都会随时间改变，旧样本逐渐失效。\n- 验证延迟：只有少数告警能很快得到人工确认，其余标签往往要等持卡人申诉后才知道。\n\n用随机划分的静态数据集评测会掩盖后两点，得到的成绩不能代表上线效果。\n\n## 边界\n\n它不等同于异常检测：罕见的消费未必是欺诈，精心伪装的欺诈也可能看上去完全正常。它也不同于信用评分，后者预测的是有没有能力和意愿还款，而不是身份或交易是否虚假。误拦会伤害正常用户，所以阈值要在损失、体验和人工成本之间权衡。\n\n## 参考\n\n- [Dal Pozzolo 等：信用卡欺诈检测的现实建模与学习策略](https://re.public.polimi.it/handle/11311/1044896)\n- [Phua 等：基于数据挖掘的欺诈检测研究综述](https://arxiv.org/abs/1009.6119)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 62
+}

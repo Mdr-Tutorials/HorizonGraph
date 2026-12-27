@@ -1,0 +1,58 @@
+{
+  "id": "openvpn",
+  "name": "OpenVPN",
+  "aliases": [
+    "OpenVPN 虚拟专用网软件",
+    "OpenVPN 社区版",
+    "OpenVPN Community Edition"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "cybersecurity-ecosystem",
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "networking",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "security-and-network-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "vpn",
+      "context": "在公网上建立加密隧道，把远端设备或网段接入私有网络。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "tls",
+      "context": "控制通道运行 TLS，完成双方证书认证并协商数据通道密钥。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "openssl",
+      "context": "官方手册说明其加密能力大多来自 OpenSSL，构建时也可改用 mbed TLS。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "wireguard",
+      "context": "两者都用于自建加密隧道；OpenVPN 选项多、可走 TCP，WireGuard 协议精简、算法固定。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "tun-tap",
+      "context": "以 TUN 设备建立路由式 VPN，或以 TAP 设备建立桥接式 VPN，由用户态进程收发其中的数据。"
+    }
+  ],
+  "summary": "开源的用户态 VPN 软件，用 TLS 认证与协商密钥，经 UDP 或 TCP 建隧道。",
+  "description": "出差员工要访问公司内网，或者两处机房要像在同一局域网里那样通信，都需要在公网上搭一条加密通道。OpenVPN 是一个以 GPLv2 授权的守护进程：它在系统里创建一块虚拟网卡，应用把数据发给这块网卡，程序负责加密、封装，再从真实网卡发出。\n\n## 控制通道与数据通道\n\nOpenVPN 把两种流量复用在同一个端口上。控制通道运行 TLS，双方核对证书、可选地校验用户名和密码，并产生会话密钥。TLS 需要可靠传输，而外层默认是 UDP，于是它自带一层确认与重传。数据通道承载真正的 IP 包，只加密和认证，不做重传，丢包留给隧道里的 TCP 自己处理。\n\n虚拟网卡有两种：tun 工作在三层，传 IP 包，适合大多数远程接入；tap 工作在二层，传以太网帧，用于需要桥接的场合。\n\n## 选择与边界\n\n隧道也能走 TCP，便于穿过只放行 TCP 的防火墙或代理，代价是隧道内外两层 TCP 都会重传，丢包时性能明显变差，一般优先用 UDP。配置项很多，灵活但也容易留下过时的算法；2.6 版默认只协商 AES-GCM 与 ChaCha20-Poly1305 这类认证加密算法。\n\n它常被归入 SSL VPN，但与用浏览器登录的网页式 SSL VPN 不同：虽然用了 TLS，隧道协议却是自有的，浏览器不能充当客户端，两端都要装兼容的软件。另外，VPN 只保护到隧道另一端为止，出了服务端之后的流量不再受它加密。\n\n## 参考\n\n- [OpenVPN 2.6 手册](https://openvpn.net/community-docs/community-articles/openvpn-2-6-manual/)\n- [OpenVPN 加密层说明](https://openvpn.net/community-docs/openvpn-cryptographic-layer/)\n- [OpenVPN 源代码仓库](https://github.com/OpenVPN/openvpn)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://openvpn.net/community/",
+  "abstraction_level": "application_tool",
+  "popular": 50
+}

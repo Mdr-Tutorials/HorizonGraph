@@ -1,0 +1,46 @@
+{
+  "id": "kubernetes-configmap",
+  "name": "ConfigMap",
+  "aliases": [
+    "配置映射",
+    "Kubernetes ConfigMap",
+    "配置字典"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "kubernetes-ecosystem",
+    "cloud_native"
+  ],
+  "domains": [
+    "containerization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "container-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "kubernetes"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "environment-variable",
+      "context": "ConfigMap 中的键可以注入为容器环境变量，供应用启动时读取。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "kubernetes-secret",
+      "context": "二者都把配置从镜像中分离出来：敏感数据放 Secret，普通配置放 ConfigMap。"
+    }
+  ],
+  "summary": "Kubernetes 中以键值对保存非机密配置的 API 对象。",
+  "description": "同一个容器镜像要在开发、测试、生产环境里运行，数据库主机名、日志级别却各不相同。为每个环境重新打包镜像既慢又容易出错，ConfigMap 的作用就是把这些非机密配置放到镜像之外，由集群单独保存。\n\n它的内容是一组键值对，值可以是一个短字符串，也可以是一整份配置文件。Pod 有几种取用方式：作为环境变量、作为启动命令的参数、作为只读文件挂载进容器，或者由程序自己调用 Kubernetes API 读取。\n\n取用方式不同，更新效果也不同，这是最常见的坑。以卷挂载的内容在 ConfigMap 修改后会陆续刷新，但有延迟；用 subPath 挂载的不会更新；环境变量则要重启 Pod 才能看到新值。即使文件变了，应用是否重新加载仍取决于它自己。不希望被误改的配置可以标记为 immutable，此后只能删除重建。\n\nConfigMap 不提供保密或加密，密码和令牌应放进 Secret 或专门的密钥管理系统。单个 ConfigMap 的数据不能超过 1 MiB，也不适合当作数据库或文件存储来用。\n\n## 参考\n\n- [Kubernetes：ConfigMaps](https://kubernetes.io/docs/concepts/configuration/configmap/)\n- [The Twelve-Factor App：III. 配置](https://12factor.net/config)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://kubernetes.io/docs/concepts/configuration/configmap/",
+  "abstraction_level": "framework_library",
+  "popular": 32
+}

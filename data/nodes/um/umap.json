@@ -1,0 +1,47 @@
+{
+  "id": "umap",
+  "name": "UMAP",
+  "aliases": [
+    "统一流形逼近与投影",
+    "UMAP 降维",
+    "Uniform Manifold Approximation and Projection"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "machine-learning",
+    "data-visualization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "machine-learning-method"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "dimensionality-reduction",
+      "context": "基于近邻图的非线性降维，可输出二维布局或更高维的嵌入。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cross-entropy",
+      "context": "比较高维与低维图中每条边的存在概率，以交叉熵作为布局优化目标。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "stochastic-gradient-descent",
+      "context": "对边采样并逐步更新低维坐标，使优化能用于较大的数据集。"
+    }
+  ],
+  "summary": "先建近邻图、再优化低维布局的非线性降维算法。",
+  "description": "UMAP 与 t-SNE 解决相近的问题：把高维数据压到低维，让相似的样本聚在一起。它由 McInnes、Healy 与 Melville 于 2018 年提出，论文称其可视化质量可与 t-SNE 相比，运行更快，并且对嵌入维数没有计算上的限制，所以除了画图，也能作为后续模型的预处理步骤。\n\n## 两个阶段\n\n第一步，为每个点找出若干近邻，按各处的疏密调整距离尺度，得到一张带权的近邻图，边权表示两点相连的可信程度。第二步，在低维空间摆放这些点，用随机梯度下降缩小两张图边权之间的交叉熵：该相连的互相吸引，不该相连的互相排斥。论文用黎曼几何和代数拓扑为这套做法提供依据，使用者不必掌握这些数学也能上手。\n\n两个参数影响最大。`n_neighbors` 决定看得多远：取小值突出细碎的局部结构，取大值更照顾整体；`min_dist` 控制低维点能挤得多紧。\n\n## 解读与使用\n\n它不能完整保留密度，也可能把原本连续的一团撕成几块，所以图上的簇需要用其他证据验证。算法带有随机性，要复现同一张图须固定随机种子。沿用旧版布局算法时，这意味着放弃多线程加速；新版加入的 Adam 与动量优化器则可以在并行时照样复现。\n\n官方 Python 实现的安装包名是 `umap-learn`，导入时才写 `umap`。这里的 UMAP 与各类地图服务没有关系。\n\n## 参考\n\n- [McInnes 等：UMAP 论文](https://arxiv.org/abs/1802.03426)\n- [umap-learn 文档：Using UMAP for Clustering](https://umap-learn.readthedocs.io/en/latest/clustering.html)\n- [umap-learn 文档：UMAP Reproducibility](https://umap-learn.readthedocs.io/en/latest/reproducibility.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://umap-learn.readthedocs.io/en/latest/",
+  "abstraction_level": "theoretical",
+  "popular": 30
+}

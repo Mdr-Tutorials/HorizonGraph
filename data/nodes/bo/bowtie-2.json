@@ -1,0 +1,50 @@
+{
+  "id": "bowtie-2",
+  "name": "Bowtie 2",
+  "aliases": [
+    "Bowtie 2 短读段比对器",
+    "Bowtie2"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "bioinformatics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-and-content-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "sequence-alignment",
+      "context": "支持端到端与局部两种模式，并允许比对中出现缺口。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "burrows-wheeler-transform",
+      "context": "用基于该变换的 FM 索引压缩参考基因组，控制内存占用。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sam-bam",
+      "context": "以 SAM 格式输出比对结果，供 SAMtools 等下游工具读取。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "bwa",
+      "context": "两者都把短读段比对到参考基因组，并以 Burrows-Wheeler 变换为索引基础。"
+    }
+  ],
+  "summary": "把测序短读段快速定位到参考基因组的开源比对工具。",
+  "description": "Bowtie 2 是一个命令行工具，用来找出每条测序读段来自参考基因组的哪个位置。人类基因组约有 30 亿个碱基，一次实验又会产生海量读段，逐条做完整的动态规划比对代价太高，因此需要先建索引、再精细比对。\n\n## 两步走\n\n软件先用 FM 索引（基于 Burrows-Wheeler 变换）为参考基因组建立压缩索引，对人类基因组通常只需约 3.2 GB 内存。比对时，从读段中截取若干短片段作为“种子”，在索引中快速找到候选位置；再用动态规划向两侧延伸，允许插入和缺失。\n\n它提供两种模式：端到端比对要求整条读段都参与；局部比对可以舍去两端不匹配的部分，适合末端质量差或残留接头的数据。结果以 SAM 格式输出。\n\n## 与 Bowtie 1 的关系\n\nBowtie 1 于 2009 年发布，面向当时较短的读段，不支持带缺口的比对。Bowtie 2 的论文发表于 2012 年，官方手册称它尤其适合约 50 到数百个碱基的读段；对短于 50 个碱基的读段，Bowtie 1 有时反而更快或更灵敏。两者的命令参数和原生索引格式都不同，不能直接替换；不过 Bowtie 1 从 1.2.3 版起也能读取 Bowtie 2 的索引。\n\n使用时要留意，读段可能同时匹配多个重复区域，默认只报告找到的较好结果，比对质量分数低就意味着位置不够唯一。RNA-seq 读段常跨越剪接位点，应使用能识别剪接的比对器。软件采用 GPLv3 许可证。\n\n## 参考\n\n- [Bowtie 2：Manual](https://bowtie-bio.sourceforge.net/bowtie2/manual.shtml)\n- [Fast gapped-read alignment with Bowtie 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC3322381/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://bowtie-bio.sourceforge.net/bowtie2/index.shtml",
+  "abstraction_level": "application_tool",
+  "popular": 34
+}

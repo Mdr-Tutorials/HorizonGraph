@@ -1,0 +1,46 @@
+{
+  "id": "nurbs",
+  "name": "Non-Uniform Rational B-Spline",
+  "abbreviation": "NURBS",
+  "aliases": [
+    "非均匀有理 B 样条",
+    "非均匀有理样条",
+    "NURBS",
+    "NURBS 曲线",
+    "NURBS 曲面",
+    "B 样条",
+    "B-spline"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "graphics_gaming"
+  ],
+  "domains": [
+    "computational-engineering",
+    "graphics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "scientific-computing-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "homogeneous-coordinates",
+      "context": "把权重作为控制点的齐次分量，做普通 B 样条运算后再除回来，便得到有理形式。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "subdivision-surface",
+      "context": "都用少量控制点描述光滑曲面；细分曲面不要求控制点排成矩形网格，适合角色等复杂拓扑。"
+    }
+  ],
+  "summary": "用控制点、权重和节点向量精确描述曲线与曲面的数学方法。",
+  "description": "设计软件既要画标准的圆和球，又要画车身那样的自由曲面。如果每种形状各用一套公式，求交、裁剪和数据交换都会很麻烦。NURBS 用同一种形式把它们都表示出来，因此成为 CAD 中常见的几何描述方法。\n\n## 从 B 样条说起\n\n**B 样条**把一条长曲线分成若干段，每段是多项式，由附近的几个控制点决定。移动一个控制点只影响局部，不会牵动整条曲线。它需要三样东西：次数、控制点，以及决定各段在哪里衔接的节点向量。\n\nNURBS 在此基础上再给每个控制点加一个**权重**。权重越大，曲线越靠近该点。名称可以拆开来读：\n\n- **非均匀**：节点之间的间隔可以不相等。\n- **有理**：结果是两个多项式的比值。普通多项式无法精确表示圆，有了这一步就可以。\n- **B 样条**：所有权重相等时，它就退回为普通 B 样条。\n\n节点重复的次数会影响光滑程度：重复越多，该处的连续性越低，可以借此做出尖角。\n\n## 与网格的区别\n\n三角网格用许多小平面近似曲面，放大后能看见棱角；NURBS 保存的是公式，可以在任意精度下求值，所需数据通常也更少。但显卡擅长画三角形，显示前一般仍要把它离散成网格。遇到分叉多、拓扑复杂的角色模型，动画行业更常使用细分曲面。\n\n## 参考\n\n- [密歇根理工大学 CS3621 讲义：NURBS 的定义](https://pages.mtu.edu/~shene/COURSES/cs3621/NOTES/spline/NURBS/NURBS-def.html)\n- [密歇根理工大学 CS3621 讲义：NURBS 的重要性质](https://pages.mtu.edu/~shene/COURSES/cs3621/NOTES/spline/NURBS/NURBS-property.html)\n- [Rhino：What are NURBS?](https://www.rhino3d.com/features/nurbs/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 16
+}

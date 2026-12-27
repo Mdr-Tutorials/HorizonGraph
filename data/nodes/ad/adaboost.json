@@ -1,0 +1,45 @@
+{
+  "id": "adaboost",
+  "name": "AdaBoost",
+  "aliases": [
+    "自适应提升算法",
+    "自适应提升",
+    "Adaptive Boosting"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "machine-learning-method"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "ensemble-learning",
+      "context": "把一串弱学习器按各自的权重投票合并，属于集成学习中的提升一类。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "decision-tree",
+      "context": "常用只分裂一次的决策树桩或较浅的树作为每一轮的弱学习器。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "gradient-boosting",
+      "context": "两者都逐轮追加弱学习器；AdaBoost 靠调整样本权重，梯度提升靠拟合损失的负梯度。"
+    }
+  ],
+  "summary": "逐轮加大错分样本的权重，把弱分类器组合成强分类器。",
+  "description": "AdaBoost 由 Freund 与 Schapire 于 1995 年提出。它回应的是一个理论问题：如果只能得到比随机猜测略好一点的“弱”分类器，能否把它们合成准确率很高的“强”分类器？更早的提升算法在理论上可行却不便使用，AdaBoost 解决了其中许多实际困难。\n\n## 一轮做什么\n\n起初所有训练样本权重相同。每一轮先在当前权重下训练一个弱分类器，再计算它的加权错误率；错得越少，它在最终投票中的分量越大。随后提高被分错样本的权重、降低分对样本的权重，使下一轮把注意力放到难例上。最后所有弱分类器加权投票，得出结论。\n\n## 和梯度提升的关系\n\n后来的分析表明，AdaBoost 等价于用指数损失逐步构造加法模型，因此可以放进梯度提升的统一框架里理解。但两者的操作方式不同：AdaBoost 改变样本权重，一般的梯度提升拟合当前模型的负梯度，并可以换用多种损失。\n\n## 特点与弱点\n\n实验中常见训练误差已经很低、继续增加轮数后测试误差仍在下降的现象，作者用分类间隔来解释它；这不等于永远不会过拟合。由于难例的权重不断升高，标注错误和离群点会获得过多关注，噪声较大时效果可能明显变差。\n\n## 参考\n\n- [Freund 与 Schapire：A Short Introduction to Boosting（PDF）](https://cseweb.ucsd.edu/~yfreund/papers/IntroToBoosting.pdf)\n- [scikit-learn 用户指南：Ensembles](https://scikit-learn.org/stable/modules/ensemble.html)\n- [康奈尔大学 CS4780 讲义：Boosting](https://www.cs.cornell.edu/courses/cs4780/2018fa/lectures/lecturenote19.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 30
+}

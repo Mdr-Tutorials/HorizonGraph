@@ -1,0 +1,39 @@
+{
+  "id": "cache-associativity",
+  "name": "Cache Associativity",
+  "aliases": [
+    "缓存相联度",
+    "相联度",
+    "组相联",
+    "直接映射",
+    "全相联",
+    "Set-Associative Cache",
+    "路数"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "computer-architecture"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "computer-architecture"
+    },
+    {
+      "relation_type": "governs",
+      "target_id": "cache-miss",
+      "context": "相联度提高时，映射到同一组的数据更不容易互相挤出，冲突缺失随之减少。"
+    }
+  ],
+  "summary": "一个内存块在缓存中可以放进多少个候选位置。",
+  "description": "缓存比内存小得多，必须规定每个内存块能放在哪里。相联度就是这条规则的参数：同一个内存块有几个可选位置，就称为几路。\n\n## 三种组织方式\n\n- 直接映射：每块只有一个固定位置，查找时只比对一个标签，电路简单、命中快。缺点是两个常用地址若恰好落在同一位置，会反复把对方赶走。\n- 组相联：缓存分成若干组，地址决定进哪一组，组内 N 个位置任选，称为 N 路组相联。这是处理器缓存常见的折中。\n- 全相联：任何块可放在任何位置，没有冲突缺失，但要同时比对所有标签，只适合容量很小的结构，例如部分 TLB。\n\n以 32 KB、64 字节缓存行、8 路组相联为例，组数为 32768 ÷ (64 × 8) = 64 组，地址中需要 6 位选组、6 位选行内字节，其余位作为标签。\n\n## 取舍与误区\n\n路数增加能减少冲突缺失，却要更多比较器和选择电路，可能拖慢命中并增加功耗，收益也会递减；工作集本身装不下造成的缺失，提高相联度解决不了。直接映射没有替换策略可言，因为位置唯一；多路时才需要 LRU 之类的规则决定替换谁。\n\n写程序时也能碰到它：按较大的 2 的幂步长访问数组，数据可能集中在少数几组，明明总量不大却频繁未命中。\n\n## 参考\n\n- [普林斯顿大学 COS/ELE 375：Memory Caching](https://www.cs.princeton.edu/courses/archive/fall15/cos375/lectures/16-Cache.pdf)\n- [威斯康星大学 CS 552：Cache Performance](https://pages.cs.wisc.edu/~sinclair/courses/cs552/lectVideos/cs552-lec21a-cachePerf/cs552-21-cachePerf.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 38
+}

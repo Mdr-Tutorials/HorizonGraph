@@ -1,0 +1,44 @@
+{
+  "id": "ntlm",
+  "name": "NTLM",
+  "abbreviation": "NTLM",
+  "aliases": [
+    "NT 局域网管理器认证",
+    "NT LAN Manager",
+    "NTLMv2",
+    "NTLMv1"
+  ],
+  "type": "protocol",
+  "ecosystems": [
+    "windows-ecosystem",
+    "iam-ecosystem"
+  ],
+  "domains": [
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "security-protocol"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "authentication",
+      "context": "以质询与响应证明客户端知道账户口令，从而确认用户或计算机身份。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "microsoft",
+      "context": "由微软设计并公开协议文档 MS-NLMP，随 Windows 提供实现。"
+    }
+  ],
+  "summary": "Windows 的质询响应式认证协议族，已被微软弃用并逐步停用。",
+  "description": "NTLM 是 Windows 长期使用的一族认证协议。它不把口令直接发到网络上：服务器先给出一个质询值，客户端用质询和口令派生的信息算出响应，服务器或域控制器再核对响应是否正确。它本身不是独立的网络层协议，而是把消息嵌入其他应用协议中传送。\n\n## 为什么还存在\n\n在 Active Directory 域里，首选方案是 Kerberos。但工作组计算机、本地账户，以及联系不上域控制器的场合，系统仍会退回 NTLM，一些旧程序也直接依赖它。\n\n## 主要弱点\n\n微软列出的问题包括：客户端无法验证服务器身份，容易遭受重放、中继和哈希传递攻击，所用密码算法偏弱，审计能力也有限。哈希传递之所以可行，是因为计算响应用到的是口令哈希，攻击者拿到哈希就不必知道明文。\n\n## 弃用进度\n\n2024 年 6 月，微软把 LANMAN、NTLMv1、NTLMv2 全部列为弃用，即仍可使用但不再开发。NTLMv1 已从 Windows 11 24H2 和 Windows Server 2025 起移除。2026 年公布的路线图计划在下一个主要 Windows Server 版本及配套客户端版本中，默认禁用网络 NTLM，管理员仍可用策略重新启用。因此“弃用”“默认禁用”和“移除”是三件不同的事。\n\n## 参考\n\n- [Microsoft Learn：Windows 客户端已弃用的功能](https://learn.microsoft.com/en-us/windows/whats-new/deprecated-features)\n- [Windows IT Pro Blog：默认禁用 NTLM 的路线图](https://techcommunity.microsoft.com/blog/windows-itpro-blog/advancing-windows-security-disabling-ntlm-by-default/4489526)\n- [MS-NLMP：协议概述](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-nlmp/c50a85f0-5940-42d8-9e82-ed206902e919)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-nlmp/b38c36ed-2804-4868-a9ff-8dd3182128e4",
+  "abstraction_level": "runtime_vm",
+  "popular": 33
+}

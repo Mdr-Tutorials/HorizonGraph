@@ -1,0 +1,57 @@
+{
+  "id": "apache-seata",
+  "name": "Apache Seata",
+  "aliases": [
+    "Seata 分布式事务框架",
+    "Seata",
+    "Fescar"
+  ],
+  "type": "framework",
+  "ecosystems": [
+    "jvm-ecosystem",
+    "cloud_native"
+  ],
+  "domains": [
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-and-cloud-framework"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "distributed-transaction",
+      "context": "由事务协调器统一驱动各服务的分支事务提交或回滚。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "tcc-transaction",
+      "context": "TCC 模式调用业务自行编写的准备、提交与回滚逻辑，不依赖数据库的事务能力。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "saga",
+      "context": "Saga 模式逐步提交本地事务，失败时执行业务提供的补偿服务。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "alibaba",
+      "context": "2019 年由阿里巴巴以 Fescar 之名开源，蚂蚁集团团队加入后改名 Seata。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "apache-software-foundation",
+      "context": "2023 年 10 月进入 Apache 孵化器，由基金会的孵化流程监督。"
+    }
+  ],
+  "summary": "协调多个服务与数据库共同提交或回滚的分布式事务框架。",
+  "description": "下单时要扣库存、扣余额、建订单，这三步若分属不同服务和数据库，单机事务就管不到全局。Seata 把它们登记为同一个全局事务的分支，由框架协调，尽量减少业务代码自己处理失败的负担。\n\n## 三个角色\n\n事务协调器 TC 是独立服务，记录全局与分支状态；事务管理器 TM 定义全局事务从哪里开始、何时提交或回滚；资源管理器 RM 位于各服务内，管理分支所用的资源并向 TC 汇报。\n\n## 四种模式\n\n- AT：拦截 SQL，把修改前后的数据镜像与业务更新放在同一个本地事务里提交；需要回滚时据此生成反向 SQL。对业务代码的改动较小。\n- TCC：由业务自己写准备、提交、回滚三段逻辑。\n- Saga：适合长流程，先逐步提交，出错再补偿。\n- XA：使用数据库本身支持的 XA 协议。\n\n## 使用时要留意\n\nAT 模式默认的全局隔离级别是读未提交，也就是说，可能读到之后会被撤销的数据；需要更强隔离时，可用框架代理的 `SELECT FOR UPDATE`。它靠全局锁避免脏写，热点数据上的并发会受影响。\n\n项目 2019 年以 Fescar 之名开源，同年改称 Seata，2023 年 10 月进入 Apache 孵化器。截至 2026 年末查阅时，官网仍标注为孵化中，不等于基金会的顶级项目。\n\n## 参考\n\n- [Seata 文档：What Is Seata?](https://seata.apache.org/docs/overview/what-is-seata/)\n- [Seata 文档：History](https://seata.apache.org/docs/overview/history/)\n- [Apache Incubator：Seata 孵化状态](https://incubator.apache.org/projects/seata.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://seata.apache.org/",
+  "abstraction_level": "framework_library",
+  "popular": 30
+}

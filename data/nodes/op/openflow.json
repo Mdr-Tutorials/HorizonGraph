@@ -1,0 +1,43 @@
+{
+  "id": "openflow",
+  "name": "OpenFlow",
+  "display_primary": "OpenFlow",
+  "aliases": [
+    "OpenFlow 南向协议",
+    "OpenFlow 协议",
+    "开放流协议"
+  ],
+  "type": "protocol",
+  "ecosystems": [
+    "tcp-ip-ecosystem",
+    "cloud_native"
+  ],
+  "domains": [
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "network-protocol"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "sdn",
+      "context": "给控制器提供标准接口，用来改写交换机的转发规则，使控制与转发得以分离。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "tls",
+      "context": "控制器与交换机之间的通道通常用 TLS 加密，规范也允许直接使用 TCP。"
+    }
+  ],
+  "summary": "SDN 控制器向交换机下发流表、控制转发行为的协议。",
+  "description": "传统交换机的控制逻辑和转发硬件封在同一台设备里，研究者想试一种新路由办法几乎无从下手。2008 年，斯坦福大学等机构的研究者提出 OpenFlow：交换机厂商不必公开内部设计，只要开放一个统一接口，让外部程序能增删流表项。它后来成为软件定义网络中较早的标准化南向接口；“南向”指控制器朝向设备的一侧。\n\n## 流表怎样工作\n\n每条流表项由匹配字段、优先级、计数器和指令等组成。分组到达后，交换机按端口、地址、协议等字段查表，命中就执行指令，例如从某端口转出、改写字段或丢弃。查不到时，由“未命中”表项决定是丢弃，还是把分组送给控制器询问。控制器还可以主动提前下发规则，不必等每条新流都来请示。\n\n交换机与控制器之间保持一条通道，通常用 TLS 加密，也可直接走 TCP，默认端口是 6653。\n\n## 边界\n\n- OpenFlow 不等于 SDN。SDN 是控制与转发分离的架构，OpenFlow 只是实现它的一种接口。\n- 它管的是转发规则，不负责修改主机名、升级固件一类设备管理工作。\n- 匹配字段由规范预先定义，新协议要等规范和硬件支持；P4 走的是另一条路，让使用者自己描述分组如何解析。\n- 不同交换机支持的表数量、可选功能和表项容量差别很大，写着“支持 OpenFlow”并不代表行为一致。\n\n## 参考\n\n- [OpenFlow Switch Specification 1.5.1（PDF）](https://opennetworking.org/wp-content/uploads/2014/10/openflow-switch-v1.5.1.pdf)\n- [McKeown 等：OpenFlow: Enabling Innovation in Campus Networks（PDF）](https://web.stanford.edu/class/cs244/papers/openflow.pdf)\n- [ONF：SDN Definition](https://opennetworking.org/sdn-definition/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://opennetworking.org/wp-content/uploads/2014/10/openflow-switch-v1.5.1.pdf",
+  "abstraction_level": "kernel_os",
+  "popular": 34
+}

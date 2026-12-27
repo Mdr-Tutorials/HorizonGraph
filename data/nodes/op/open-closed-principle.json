@@ -1,0 +1,46 @@
+{
+  "id": "open-closed-principle",
+  "name": "Open-Closed Principle",
+  "abbreviation": "OCP",
+  "aliases": [
+    "开闭原则",
+    "开放封闭原则",
+    "开放闭合原则"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "devops_tooling",
+    "languages_runtimes"
+  ],
+  "domains": [
+    "software-design"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "software-design-principle"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "solid"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "inheritance-oop",
+      "context": "Meyer 的原始思路依靠继承：已发布的类保持不动，新需求由派生类承载。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "polymorphism",
+      "context": "后来的解读让调用方依赖固定抽象，通过新增实现来扩展行为。"
+    }
+  ],
+  "summary": "软件实体应便于扩展，同时不必修改已稳定的部分。",
+  "description": "开闭原则要求模块“对扩展开放，对修改关闭”。两者看似矛盾，其实针对不同对象：需求变化时能够增加新行为，而已被他人依赖的代码保持稳定。\n\n## Meyer 的原义\n\nBertrand Meyer 在 1988 年的《面向对象软件构造》中提出这一说法。在他那里，“开放”指模块仍可扩充，如增加字段或操作；“关闭”指它已有稳定接口，可以供其他模块使用。传统做法是需要新功能时重新打开模块，结果使用者也得跟着变；Meyer 的出路是继承，由子类添加内容，原来的类和它的使用者都不受影响。\n\n## 多态解读\n\n如今更流行的版本来自 Robert C. Martin 1996 年的文章，重点转向抽象。例如绘图函数只依赖抽象的 Shape，增加新图形时编写新的派生类，不去修改遍历并绘制的代码。这里复用的主要是接口，而不是父类的实现。\n\n## 不可能处处关闭\n\nMartin 在同一篇文章中说明，没有程序能对所有变化都关闭。如果需求变成“先画圆形再画方形”，上面的抽象就帮不上忙。设计者只能判断哪类变化较可能发生，再有选择地设置扩展点；过早为各种假想变化添加抽象，反而增加负担。\n\n修复缺陷时当然可以改动原代码，原则并不禁止。\n\n## 参考\n\n- [Robert C. Martin：The Open-Closed Principle（1996）](https://www.cs.utexas.edu/~downing/papers/OCP-1996.pdf)\n- [York University：Modularity 课程讲义](https://www.eecs.yorku.ca/course_archive/2009-10/W/3311/slides/14-Modularity.pdf)\n- [Robert C. Martin：The Open Closed Principle（2014）](https://blog.cleancoder.com/uncle-bob/2014/05/12/TheOpenClosedPrinciple.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 52
+}

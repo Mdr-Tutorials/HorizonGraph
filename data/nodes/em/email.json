@@ -1,0 +1,57 @@
+{
+  "id": "email",
+  "name": "Email",
+  "aliases": [
+    "电子邮件",
+    "电邮",
+    "电子邮箱",
+    "E-mail",
+    "Electronic Mail"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "networking-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "smtp",
+      "context": "发件客户端向服务器提交邮件，以及服务器之间转发，都使用 SMTP。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "imap",
+      "context": "收件客户端可用 IMAP 在线管理服务器上的邮件，多设备保持一致。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "pop3",
+      "context": "收件客户端也可以用 POP3 把邮件下载到本地。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "mime",
+      "context": "正文多格式、附件和非 ASCII 字符由 MIME 描述。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "domain-name",
+      "context": "邮件地址中 @ 右侧是域名，发送方据此查找收件服务器。"
+    }
+  ],
+  "summary": "以存储转发方式投递消息、可跨服务商互通的通信服务。",
+  "description": "电子邮件让人们不必同时在线也能通信，而且不同服务商的用户可以互发，这一点与多数聊天软件不同。1970 年代初，雷·汤姆林森在 ARPANET 上写出跨主机的邮件程序，并选用 @ 把用户名和主机名分开，这一写法沿用至今。\n\n## 一封邮件怎样到达\n\n1. 写信软件（MUA）把邮件提交给自己服务商的服务器。\n2. 发送方服务器（MTA）根据收件地址 @ 右侧的域名，在 DNS 中查 MX 记录，找到接收方服务器。\n3. 两台服务器用 SMTP 传递。对方暂时不可用时，邮件先排队，稍后重试。\n4. 接收方把邮件放进邮箱，收件人再用 IMAP、POP3 或网页读取。\n\n## 信封与信纸\n\nSMTP 传输时使用的地址相当于信封，邮件头里的 From、To 相当于信纸上的落款，两者可以不同。因此仅凭显示的发件人不能判断来源，SPF、DKIM、DMARC 就是后来补上的来源验证手段。附件和中文正文则依靠 MIME 编码。\n\n## 边界\n\n- “已发送”只说明自己的服务器收下了，不等于对方已收到或已读。\n- 服务器之间使用 TLS，只保护这一段传输，途经的服务器仍能看到内容；端到端加密要另用 OpenPGP 或 S/MIME。\n- 网页邮箱是访问方式，不是另一种邮件协议。\n\n## 参考\n\n- [RFC 5598：Internet Mail Architecture](https://datatracker.ietf.org/doc/html/rfc5598)\n- [RFC 5321：Simple Mail Transfer Protocol](https://datatracker.ietf.org/doc/html/rfc5321)\n- [Internet Hall of Fame：Raymond Tomlinson](https://www.internethalloffame.org/inductee/raymond-tomlinson/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "application_tool",
+  "popular": 97
+}

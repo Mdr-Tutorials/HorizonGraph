@@ -1,0 +1,47 @@
+{
+  "id": "critical-path-method",
+  "name": "Critical Path Method",
+  "abbreviation": "CPM",
+  "aliases": [
+    "关键路径法",
+    "关键路线法",
+    "CPM",
+    "Critical-Path Method"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "enterprise_industry"
+  ],
+  "domains": [
+    "operations-research"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "optimization-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "topological-sort",
+      "context": "正推最早时间时，必须按依赖关系的先后次序处理各项活动。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "linear-programming",
+      "context": "Kelley 1961 年的论文把含工期与费用的关键路径问题写成参数线性规划。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "program-evaluation-and-review-technique",
+      "context": "两者都用网络图找出决定工期的路径，区别在于 PERT 用三个估计值表达工期的不确定。"
+    }
+  ],
+  "summary": "按活动工期与依赖关系求项目最短工期，并找出不能拖延的活动。",
+  "description": "一个项目由许多活动组成，有的必须等别的做完，有的可以并行。关键路径法回答两个问题：整个项目最快多久完成？哪些活动一拖，整体就跟着拖？做法是把活动及其先后关系画成有向无环图，其中耗时最长的那条路径决定总工期，称为关键路径。\n\n## 计算方法\n\n1. 正推：从起点开始，算出每项活动的最早开始和最早完成时间。有多个前置活动时取最晚完成的那个。\n2. 逆推：从项目完成时间往回，算出最迟开始和最迟完成时间。\n3. 求总浮动时间：最迟时间减最早时间，即不影响项目完工的可拖延量。\n\n例如 A 需 3 天；A 完成后可同时做 B（2 天）和 C（4 天）；B、C 都完成才能做 D（1 天）。路径 A–C–D 共 8 天，是关键路径；A–B–D 只有 6 天，所以 B 有 2 天浮动。把 B 缩短一天对总工期毫无帮助，应压缩 A、C 或 D。\n\n## 容易误解的地方\n\n- “关键”指时间上没有余量，不等于技术上最重要或风险最高。\n- 关键路径可能不止一条，也会随进度变化；浮动很小的活动同样要盯紧。\n- 基本方法假设工期是确定值，也不考虑人手和设备是否够用。PERT 则侧重处理工期的不确定性，两者常被并提。\n\nKelley 在 1961 年的论文中称它为规划复杂工程项目的“新工具”，并给出了数学基础。本词条讲项目进度，不涉及数字电路的时序关键路径或网页的关键渲染路径。\n\n## 参考\n\n- [美国 GAO《Schedule Assessment Guide》](https://www.gao.gov/assets/gao-16-89g.pdf)\n- [Princeton《Algorithms》4.4：Critical path method](https://algs4.cs.princeton.edu/44sp/)\n- [Kelley（1961）：Critical-Path Planning and Scheduling](https://ideas.repec.org/a/inm/oropre/v9y1961i3p296-320.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 50
+}

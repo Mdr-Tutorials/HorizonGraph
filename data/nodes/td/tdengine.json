@@ -1,0 +1,52 @@
+{
+  "id": "tdengine",
+  "name": "TDengine",
+  "aliases": [
+    "TDengine 时序数据库",
+    "TDengine TSDB",
+    "TDengine TSDB-OSS"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "database-ecosystem",
+    "industrial-automation-ecosystem"
+  ],
+  "domains": [
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-product"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "time-series-database",
+      "context": "表的第一列必须是时间戳，写入、压缩和查询都围绕按时间递增的采集数据设计。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "column-store",
+      "context": "每个采集点的数据按块连续存放，块内部按列存储并分别压缩。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "raft",
+      "context": "虚拟节点组的副本之间以及管理节点之间都采用 Raft 一致性协议。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "agpl",
+      "context": "开源版代码以 GNU AGPL 3.0 许可证发布。"
+    }
+  ],
+  "summary": "涛思数据开发的开源时序数据库，主打物联网与工业数据。",
+  "description": "TDengine 是涛思数据开发的时序数据库，用于存储和分析设备、传感器和监控系统持续产生的数据。这类数据量大、按时间到达、很少修改，查询通常是“某台设备某段时间的曲线”或“一批设备的平均值”。\n\n## 一个采集点一张表\n\nTDengine 最有特点的设计是为每个数据采集点单独建一张表。这样一张表只有一个写入者，数据又按时间递增，可以追加写入；同一采集点的数据连续存放，读取一段时间的曲线时少做随机读取。代价是设备越多，表就越多。\n\n超级表用来管理这些表。它规定一类设备共同的表结构和标签（如型号、所在地），每个采集点是它的一张子表。查询超级表时，系统先按标签筛出子表，再合并结果。标签是相对静态的属性，不应把不断变化的测量值放进去。\n\n## 分布式结构\n\n数据分散在多个虚拟节点（vnode）上，副本之间用 Raft 同步；管理节点保存元数据并负责负载均衡。除存储外，它还内置缓存、数据订阅和流式计算，目的是让处理时序数据的应用少搭几个系统。\n\n## 边界\n\n它支持 SQL，但数据模型专为时序数据设计，不宜当作通用业务数据库使用。“涛思数据”是公司名称，不是数据库名称；开源版与企业版的功能也有差别。\n\n## 参考\n\n- [TDengine 文档：基本概念](https://docs.taosdata.com/quick-start/basic-concepts/)\n- [TDengine 文档：整体架构](https://docs.taosdata.com/internals/arch/)\n- [GitHub：TDengine LICENSE](https://github.com/taosdata/TDengine/blob/main/LICENSE)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://docs.taosdata.com/",
+  "abstraction_level": "application_tool",
+  "popular": 36
+}

@@ -1,0 +1,55 @@
+{
+  "id": "halide",
+  "name": "Halide",
+  "display_primary": "Halide",
+  "display_secondary": "图像处理领域语言",
+  "aliases": [
+    "Halide 图像处理语言",
+    "Halide 语言",
+    "Halide Language"
+  ],
+  "type": "language",
+  "ecosystems": [
+    "native-cpp-ecosystem",
+    "gpu-computing"
+  ],
+  "domains": [
+    "compilers",
+    "computer-vision",
+    "high-performance-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "query-and-markup-dsl"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "domain-specific-language"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "cpp",
+      "context": "流水线用 C++ 接口构造，语言本身以 C++ 库的形式提供。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "llvm",
+      "context": "构建 Halide 需要 LLVM，由它生成多种处理器的机器码。"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "cuda",
+      "context": "可把流水线中的阶段调度到支持 CUDA 的 GPU 上执行。"
+    }
+  ],
+  "summary": "内嵌于 C++ 的图像与数组处理语言，把算法与执行调度分开书写。",
+  "description": "Halide 是为图像处理和数组计算设计的领域语言。它没有独立的源文件格式，而是以 C++ 库的形式出现：开发者用 C++ 代码搭建一条处理流水线，再由 Halide 编译成目标文件，或在程序里即时编译执行。官方另外提供 Python 绑定。\n\n## 要解决的问题\n\n图像流水线由许多阶段组成，朴素写法与充分优化的写法往往相差一个数量级。要跑得快，就得分块、向量化、并行，并决定中间结果是存下来还是重算。用 C 或 CUDA 手写时，这些安排会和算法本身缠在一起，换一种硬件就要重写。\n\n## 算法与调度分离\n\nHalide 要求分两部分写：\n\n- 算法只说明每个像素等于什么，例如模糊后的值是相邻三个像素的平均。\n- 调度说明怎样执行，例如按 256×32 分块、每次向量化处理 8 个像素、沿纵向并行。\n\n修改调度只影响速度和内存占用，不改变算法定义的结果，因此可以放心尝试不同方案。同一算法也可以为 CPU 和 GPU 配不同的调度。\n\n## 边界\n\nHalide 不会自动保证最快，好的调度仍需经验或搜索工具。它适合规则的网格计算，不是通用编程语言，也不像 OpenCV 那样提供大量现成的视觉算法。\n\n## 参考\n\n- [Halide 源码仓库与说明](https://github.com/halide/Halide)\n- [Ragan-Kelley 等：Halide（PLDI 2013）](https://people.csail.mit.edu/jrk/halide-pldi13.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://halide-lang.org/",
+  "abstraction_level": "framework_library",
+  "popular": 28
+}

@@ -1,0 +1,60 @@
+{
+  "id": "dameng-database",
+  "name": "Dameng Database",
+  "abbreviation": "DM",
+  "aliases": [
+    "达梦数据库",
+    "达梦",
+    "DM8",
+    "DM 数据库",
+    "DM Database"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "database-ecosystem",
+    "enterprise-apps-ecosystem"
+  ],
+  "domains": [
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-product"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "sql",
+      "context": "提供名为 DM_SQL 的结构化查询语言，覆盖定义、查询和事务控制等语句。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "htap",
+      "context": "官方将其定位为同时承担在线交易、分析以及两者混合的负载。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "massively-parallel-processing",
+      "context": "DM8 提供大规模并行处理集群 DMMPP，并有单独的使用手册。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "raft",
+      "context": "分布计算集群 DMDPC 的多副本架构基于 RAFT 协议。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "kingbasees",
+      "context": "两者都是国产商业关系数据库，常在同类替换项目中一起参与选型。"
+    }
+  ],
+  "summary": "武汉达梦研发的商业关系数据库，提供单机与多种集群形态。",
+  "description": "达梦数据库（DM）是武汉达梦数据库股份有限公司研发的商业关系数据库管理系统。按其官网介绍，公司成立于 2000 年，产品为自主研发。它主要用于政务、金融、能源等行业的业务系统，也常出现在从 Oracle、MySQL 等数据库迁移的项目里。\n\n## 部署形态\n\n同一产品提供几种不同用途的集群，名称相近，选型时要分清：\n\n- DMDSC：数据共享集群，多个实例同时读写共享存储上的同一个数据库，重点是节点故障时业务不中断。\n- DMDW：数据守护集群，主库把日志同步到备库，用于高可用和容灾。\n- DMDPC：分布计算集群，采用基于 RAFT 的多副本架构，用于扩展数据量和计算能力。\n\n不同版本支持的能力有差别。官方版本对照表显示，标准版不支持数据守护、读写分离和共享存储等集群，企业版和安全版支持。\n\n## 迁移与开发\n\n达梦提供 DTS、SQLark 等工具评估和迁移异构数据库，过程化语言称为 DMSQL 程序。官方迁移文档也说明，异构数据库之间的语法并非完全兼容，少量对象需要手工修改，所以“兼容 Oracle”不能理解为应用不改就能切换。\n\n官网产品页已使用 DM9 的名称，在线手册仍以 DM8 为主，查阅参数和语法时要先确认版本。\n\n## 参考\n\n- [达梦数据：达梦数据库管理系统 DM9 产品页](https://www.dameng.com/product/DM.html)\n- [达梦技术文档：版本区别](https://eco.dameng.com/document/dm/zh-cn/start/dm-version-differences.html)\n- [达梦技术文档：从 Oracle 移植到 DM](https://eco.dameng.com/document/dm/zh-cn/start/oracle_dm.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.dameng.com/",
+  "abstraction_level": "application_tool",
+  "popular": 40
+}

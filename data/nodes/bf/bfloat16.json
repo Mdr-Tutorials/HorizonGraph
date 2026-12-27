@@ -1,0 +1,49 @@
+{
+  "id": "bfloat16",
+  "name": "bfloat16",
+  "abbreviation": "BF16",
+  "display_primary": "bfloat16",
+  "display_secondary": "BF16 浮点格式",
+  "aliases": [
+    "BF16 浮点格式",
+    "BF16",
+    "Brain Floating Point",
+    "脑浮点数"
+  ],
+  "type": "format",
+  "ecosystems": [
+    "gpu-computing",
+    "dl-framework-ecosystem"
+  ],
+  "domains": [
+    "deep-learning",
+    "computer-architecture"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "serialization-format"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "floating-point-arithmetic"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "google-brain"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "ieee-754",
+      "context": "保留 IEEE 754 单精度的符号位与 8 位指数，把尾数截短到 7 位。"
+    }
+  ],
+  "summary": "保留单精度指数范围、缩短尾数的 16 位浮点格式。",
+  "description": "神经网络训练对数值的“范围”比对“精细程度”更敏感：梯度可能非常小，一旦下溢成零就丢了信息，而小数点后多几位通常影响不大。bfloat16 按这个取舍设计，名字来自提出它的 Google Brain 团队。\n\n## 位的分配\n\n| 格式 | 符号 | 指数 | 尾数 |\n|---|---|---|---|\n| FP32 | 1 | 8 | 23 |\n| bfloat16 | 1 | 8 | 7 |\n| FP16 | 1 | 5 | 10 |\n\n它与 FP32 的指数位数相同，动态范围因此一致。从 bfloat16 转回 FP32 只需在尾数后补 16 个零；反向转换则要舍去低位。\n\n## 和 FP16 怎么选\n\nIEEE 754 半精度 FP16 的尾数更长，同等量级下更精确，但范围窄得多，训练时常要用损失缩放防止梯度下溢。bfloat16 一般可以省掉这一步。代价是有效数字更少，累加许多小量时误差明显，所以 TPU 的矩阵单元用 bfloat16 做乘法，却用 FP32 做累加。尾数短还有硬件上的好处：Google 称其乘法器面积约为 FP16 乘法器的一半。\n\n## 需要留意\n\nbfloat16 不属于 IEEE 754 定义的半精度，两种 16 位格式的数据不能直接互换。各家实现的细节也有差异，例如 Cloud TPU 不支持次正规数，会把它们置为零。\n\n## 参考\n\n- [Google Cloud：BFloat16 与 Cloud TPU](https://cloud.google.com/blog/products/ai-machine-learning/bfloat16-the-secret-to-high-performance-on-cloud-tpus)\n- [Kalamkar 等：A Study of BFLOAT16 for Deep Learning Training](https://arxiv.org/abs/1905.12322)\n- [Cloud TPU 文档：使用 bfloat16](https://cloud.google.com/tpu/docs/bfloat16)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 38
+}

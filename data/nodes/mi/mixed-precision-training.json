@@ -1,0 +1,49 @@
+{
+  "id": "mixed-precision-training",
+  "name": "Mixed-Precision Training",
+  "abbreviation": "AMP",
+  "aliases": [
+    "混合精度训练",
+    "自动混合精度",
+    "Automatic Mixed Precision"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "gpu-computing",
+    "dl-framework-ecosystem"
+  ],
+  "domains": [
+    "deep-learning",
+    "high-performance-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "floating-point-arithmetic",
+      "context": "按运算对范围和精度的需要，分别选用 16 位或 32 位浮点数执行。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ieee-754",
+      "context": "早期方案采用该标准定义的半精度格式存储权重、激活和梯度，用单精度保存主权重。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "bfloat16",
+      "context": "可选用 bfloat16 承担大部分矩阵运算，累加等敏感步骤仍保留单精度。"
+    }
+  ],
+  "summary": "让低精度与单精度浮点数分工，以节省训练时间和显存。",
+  "description": "神经网络训练长期默认使用 32 位浮点数，但许多运算并不需要这么高的精度。混合精度训练让矩阵乘法、卷积等运算使用 16 位数，对数值范围敏感的求和等步骤仍用 32 位，从而减少显存占用和数据搬运，在支持低精度的硬件上加快计算。\n\n## FP16 为什么需要保护\n\n半精度能表示的范围窄，直接替换容易出错。2017 年 Micikevicius 等人给出了两项关键措施：\n\n- **保留单精度主权重**：每步更新量往往很小，加到半精度权重上可能被舍入掉，因此在 FP32 副本上累积更新。\n- **损失缩放**：很小的梯度会下溢成零，于是先把损失乘以一个系数再反向传播，更新前把梯度除回来。动态缩放会在出现无穷大或 NaN 时跳过该步并降低系数。\n\nBF16 同样占 16 位，却保留了与 FP32 相同的指数位数，动态范围大得多，代价是有效精度更低，通常不需要损失缩放。\n\n## 框架中的写法\n\nPyTorch 把这套机制称为自动混合精度（AMP）：autocast 为不同运算选择类型，GradScaler 负责损失缩放。\n\n它不同于量化。量化多指把模型转换为低位宽表示以便部署，混合精度关注训练过程中的数值分工。它也不等于全程半精度；启用后若出现 NaN，应先检查溢出和缩放系数。\n\n## 参考\n\n- [Micikevicius 等：Mixed Precision Training](https://arxiv.org/abs/1710.03740)\n- [PyTorch：torch.amp](https://docs.pytorch.org/docs/2.16/amp.html)\n- [PyTorch：Automatic Mixed Precision examples](https://docs.pytorch.org/docs/2.16/notes/amp_examples.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 28
+}

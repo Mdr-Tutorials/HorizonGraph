@@ -1,0 +1,47 @@
+{
+  "id": "graphql-federation",
+  "name": "GraphQL Federation",
+  "aliases": [
+    "GraphQL 联邦",
+    "Apollo Federation",
+    "GraphQL 联合架构"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "web_frontend",
+    "cloud_native"
+  ],
+  "domains": [
+    "api-engineering",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-architecture"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "graphql",
+      "context": "各子图和对外的统一接口都用 GraphQL 模式与查询来表达。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "api-gateway",
+      "context": "由网关充当唯一入口，把一次查询拆给相关子图，再合并结果。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "bounded-context",
+      "context": "可按限界上下文划分子图，使每个团队负责一块业务领域。"
+    }
+  ],
+  "summary": "把多个独立 GraphQL 服务组合成一个统一接口的架构方式。",
+  "description": "一个 GraphQL 接口起初往往由单个服务提供。团队变多以后，所有人都改同一份模式，发布节奏就会互相牵制。联邦的做法是让各团队维护自己的服务，同时让客户端仍然只看到一张完整的图。这里的“联邦”与机器学习里的联邦学习无关。\n\n## 四个角色\n\n- 子图：独立开发、独立部署的 GraphQL 服务。\n- 源模式：子图公布的类型与字段。\n- 模式组合：检查各份源模式是否冲突，并合成一份对外模式。\n- 网关：接收查询，判断要访问哪些子图，再把结果拼起来。\n\n关键在于同一个类型可以由多个子图共同提供字段。例如商品服务提供名称，库存服务提供是否有货，两者都用 `@key` 声明商品编号作为标识，网关便能凭编号把两边的数据接上。\n\n## 从厂商方案到公开规范\n\nApollo 在 2019 年推出 Apollo Federation，确立了许多沿用至今的概念。2023 年，GraphQL 基金会的工作组开始制定与厂商无关的规范，它目前仍在演进，不同实现的指令和协议可能有差别。\n\n## 代价\n\n联邦多出了网关、组合流程和跨服务请求，一次查询可能经过几次网络往返，故障点也更多。如果并不需要各团队独立部署，单个 GraphQL 服务往往更简单。\n\n## 参考\n\n- [GraphQL 官网：GraphQL Federation](https://graphql.org/learn/federation/)\n- [Apollo 文档：Introduction to Apollo Federation](https://www.apollographql.com/docs/graphos/schema-design/federated-schemas/federation)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 34
+}

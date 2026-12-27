@@ -1,0 +1,41 @@
+{
+  "id": "input-validation",
+  "name": "Input Validation",
+  "aliases": [
+    "输入验证",
+    "输入校验",
+    "Data Validation"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "secure-coding",
+      "context": "输入验证是安全编码实践中针对外部数据的一组要求。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "regex",
+      "context": "常用锚定首尾的正则表达式，判断邮编、编号等结构固定的字段是否符合格式。"
+    }
+  ],
+  "summary": "在处理外部数据前，检查其格式、范围与业务含义是否可接受。",
+  "description": "程序收到的表单、请求头、上传文件、消息队列里的记录，都可能与开发者设想的不同。输入验证要在数据进入业务逻辑之前回答一个问题：它是否属于本系统愿意接受的那一类？不符合就拒绝，而不是带着错误继续往下走。\n\n## 两个层次\n\n语法验证看形式，例如日期能否解析、数量是不是整数、长度有没有超限。语义验证看意义，例如预订的结束日期是否晚于开始日期、订单里的商品是否真的在售。只做前者，会放过“格式正确但毫无道理”的数据。\n\n写规则时应描述什么可以接受，再拒绝其余一切。反过来罗列危险字符往往两头落空：禁用撇号会挡住 O'Brien 这样的正常姓名，却不能让拼接出来的 SQL 变安全。\n\n## 它不能代替什么\n\n浏览器里的校验只能改善填写体验，请求完全可以绕过页面直接发出，所以同样的检查必须在服务端再做一遍。\n\n输入验证也不是注入漏洞的主要解法。一段合法的评论里可以包含尖括号和引号，数据最终送往哪里，就要用对应的办法处理：查询用参数绑定，网页用输出编码，外部命令避免经过 shell 解释。验证缩小了异常数据的入口，后面这些措施才保证数据不会被当成代码。\n\n验证失败时宜直接拒绝。自动删改可疑字符会改变原意，删改后的结果还可能重新拼成危险内容。\n\n## 参考\n\n- [OWASP 速查表：输入验证](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html)\n- [CWE-20：不当的输入验证](https://cwe.mitre.org/data/definitions/20.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 52
+}

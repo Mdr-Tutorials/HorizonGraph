@@ -1,0 +1,40 @@
+{
+  "id": "gjk-algorithm",
+  "name": "Gilbert–Johnson–Keerthi Distance Algorithm",
+  "aliases": [
+    "GJK 算法",
+    "GJK 距离算法",
+    "吉尔伯特-约翰逊-基尔蒂算法",
+    "GJK Algorithm"
+  ],
+  "abbreviation": "GJK",
+  "type": "concept",
+  "ecosystems": [
+    "game-runtime-ecosystem",
+    "robotics-ecosystem"
+  ],
+  "domains": [
+    "game-development",
+    "robotics",
+    "data-structures-and-algorithms"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "algorithm"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "separating-axis-theorem",
+      "context": "两者都能判定凸体是否相交；GJK 算法只需支撑函数，不必像分离轴定理那样枚举候选轴，处理曲面形状和三维凸体更方便。"
+    }
+  ],
+  "summary": "用支撑函数迭代求两个凸体间最短距离、并可判断相交的算法。",
+  "description": "GJK 算法以 Gilbert、Johnson 和 Keerthi 三位作者命名，论文发表于 1988 年的 IEEE Journal of Robotics and Automation。它计算两个凸集之间的欧氏距离，最初面向机器人路径规划与碰撞检测，后来成为游戏物理引擎里常见的精确检测方法。\n\n## 思路\n\n把形体 A 的每个点减去形体 B 的每个点，得到的集合称为闵可夫斯基差。两个形体相交，等价于这个集合包含原点；不相交时，原点到集合的距离就是两者的最短距离。算法并不真的算出整个集合，而是通过“支撑函数”询问：沿某个方向，形体上最远的点在哪里？每次取得一个新点，更新由少数几个点组成的单纯形（线段、三角形或四面体），再朝更靠近原点的方向继续查询。\n\n因此，只要能写出支撑函数，球、胶囊、盒子和凸多面体就能共用一套代码。把上一帧的结果当作初值，连续帧之间往往很快收敛。\n\n## 局限\n\n它只适用于凸体，凹形物体要先拆成若干凸块。形体已经重叠时，GJK 能给出“相交”的结论，却不直接给出穿透深度与方向；常见做法是接着运行扩展多面体算法（EPA），从最后的单纯形向外扩张，找到离原点最近的边界。实现时还要设定容差与迭代上限，避免浮点误差造成反复。\n\n## 参考\n\n- [Gilbert、Johnson、Keerthi 1988 年论文（密歇根大学存档）](https://web.eecs.umich.edu/~grizzle/GilbertFest/Gilbert(58).pdf)\n- [dyn4j：GJK (Gilbert–Johnson–Keerthi)](https://dyn4j.org/2010/04/gjk-gilbert-johnson-keerthi/)\n- [dyn4j：EPA (Expanding Polytope Algorithm)](https://dyn4j.org/2010/05/epa-expanding-polytope-algorithm/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 22
+}

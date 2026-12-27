@@ -1,0 +1,54 @@
+{
+  "id": "dmarc",
+  "name": "DMARC",
+  "abbreviation": "DMARC",
+  "aliases": [
+    "基于域的邮件认证、报告与一致性",
+    "Domain-based Message Authentication, Reporting, and Conformance",
+    "域名邮件认证策略"
+  ],
+  "type": "protocol",
+  "ecosystems": [
+    "tcp-ip-ecosystem",
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "security-protocol"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sender-policy-framework",
+      "context": "把通过 SPF 验证的 MAIL FROM 域与可见发件人域比对是否一致。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dkim",
+      "context": "取有效 DKIM 签名的 d= 域，与可见发件人域比对是否一致。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dns",
+      "context": "域所有者把策略写成 _dmarc 子域下的 TXT 记录，收信方按需逐级查询。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "ietf",
+      "context": "现行规范 RFC 9989 至 9991 由 IETF 以标准轨文件发布。"
+    }
+  ],
+  "summary": "校验可见发件人域、公布处理策略的邮件认证协议，建立在 SPF 与 DKIM 之上。",
+  "description": "SPF 和 DKIM 各自验证一个域名，但那个域名未必是收件人在“发件人”一栏看到的域名。DMARC 补上这一环：它要求通过验证的域与可见的 From 域对齐，并让域所有者说明，对没通过的邮件希望怎样处理。\n\n## 判定与策略\n\nSPF 或 DKIM 只要有一项既通过又对齐，邮件就通过 DMARC。默认的宽松对齐只要求两者同属一个组织域，严格对齐则要求完全相同。策略写在 `_dmarc` 子域的 TXT 记录里：`p=none` 仅观察，`quarantine` 表示应视为可疑，`reject` 表示应视为无效。收信方还可以回送汇总报告，帮助域所有者找出遗漏的合法发信渠道。\n\n## 规范现状\n\n2026 年 5 月发布的 RFC 9989 取代了 RFC 7489 和 RFC 9091，汇总报告与失败报告分别移到 RFC 9990 和 RFC 9991。新版用逐级查询 DNS 的方式确定组织域，不再依赖公共后缀列表，并删去了按比例执行策略的 `pct` 标签。网上许多教程仍按旧版书写，配置时要留意。\n\n## 局限\n\n它只防止直接冒用某个域名，管不了形近域名和伪造的显示名称。转发与邮件列表可能让合法邮件验证失败，所以规范提醒：用户会向邮件列表发信的域不应发布 `p=reject`，收信方也不应仅凭该策略就拒收。\n\n## 参考\n\n- [RFC 9989：DMARC（IETF Datatracker）](https://datatracker.ietf.org/doc/html/rfc9989)\n- [RFC Editor：RFC 9989 状态与取代关系](https://www.rfc-editor.org/info/rfc9989)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.rfc-editor.org/info/rfc9989",
+  "abstraction_level": "runtime_vm",
+  "popular": 36
+}

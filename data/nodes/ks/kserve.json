@@ -1,0 +1,52 @@
+{
+  "id": "kserve",
+  "name": "KServe",
+  "aliases": [
+    "KServe 模型推理平台",
+    "KFServing"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "kubernetes-ecosystem",
+    "open-source-ai-ecosystem"
+  ],
+  "domains": [
+    "mlops",
+    "cloud-infrastructure"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-serving-and-app-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "model-serving",
+      "context": "把模型加载、路由、扩缩容与灰度切换封装成声明式的推理服务。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "kubernetes",
+      "context": "控制器与推理服务都以 Kubernetes 资源的形式运行。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "custom-resource-definition",
+      "context": "以 InferenceService、ServingRuntime 等自定义资源扩展 Kubernetes API。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "cncf",
+      "context": "2025 年被 CNCF 接纳为孵化项目，由基金会提供中立托管。"
+    }
+  ],
+  "summary": "在 Kubernetes 上以自定义资源部署和管理模型推理服务的开源平台。",
+  "description": "在 Kubernetes 上部署一个模型，要分别处理模型下载、推理容器、路由、扩缩容和版本切换。KServe 把这些收进一个声明：用户创建 InferenceService 资源，写明模型格式与存放位置，控制器负责生成其余对象并维持运行。\n\n## 组成\n\n控制平面管理资源的生命周期，数据平面处理请求。ServingRuntime 定义某类模型由哪种推理程序加载，因此同一套接口可以承接 scikit-learn、XGBoost、PyTorch、ONNX 等模型。InferenceGraph 可把多个模型串成流程。大语言模型可用 vLLM 等后端，并有专门的 LLMInferenceService 资源。\n\n## 两种部署模式\n\n- **Standard 模式**使用普通的 Deployment 和 Service，网络推荐走 Gateway API，文档建议大语言模型采用。\n- **Knative 模式**按请求量伸缩。InferenceService 要在没有流量时缩到零，须用这一模式，代价是首次请求要等冷启动。\n\n## 由来\n\n项目 2019 年起源于 Kubeflow 社区，由 Google、IBM、Bloomberg、NVIDIA 与 Seldon 合作开发，原名 KFServing。Kubeflow 文档和当年的公告把更名定在 2021 年 9 月，CNCF 的介绍则写作 2022 年 9 月，两处说法不一。项目 2022 年 2 月捐给 LF AI & Data 基金会，2025 年转入 CNCF，成为孵化项目。\n\n它是编排层，不是推理引擎，单次推理有多快仍取决于所选的运行时。\n\n## 参考\n\n- [KServe 文档：控制平面](https://kserve.github.io/website/docs/concepts/architecture/control-plane)\n- [KServe 公告：The next generation of KFServing](https://kserve.github.io/website/blog/kfserving-transition)\n- [CNCF：KServe becomes a CNCF incubating project](https://www.cncf.io/blog/2025/11/11/kserve-becomes-a-cncf-incubating-project/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://kserve.github.io/website/",
+  "abstraction_level": "application_tool",
+  "popular": 26
+}

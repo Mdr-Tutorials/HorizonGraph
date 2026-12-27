@@ -1,0 +1,43 @@
+{
+  "id": "snowflake-id",
+  "name": "Snowflake ID",
+  "aliases": [
+    "雪花算法",
+    "雪花 ID",
+    "Snowflake 算法",
+    "Twitter Snowflake"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cloud_native",
+    "database-ecosystem"
+  ],
+  "domains": [
+    "distributed-systems",
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-systems"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "clock-synchronization",
+      "context": "高位取自本机毫秒时间，需要各机器时钟保持准确，并防范时钟回拨造成重复。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "uuid",
+      "context": "两者都能免协调地生成标识符；雪花 ID 只占 64 位且大致按时间递增，但要预先分配机器编号。"
+    }
+  ],
+  "summary": "由时间戳、机器号和序列号拼成的 64 位分布式唯一 ID 方案。",
+  "description": "数据库自增主键依赖单点发号，数据分散到多台机器后就不好用了。推特从 MySQL 迁往 Cassandra 时为此开发了 Snowflake 服务：每台机器独立发号，互不商量，仍能保证不重复，并且大致按时间排序。\n\n## 位段构成\n\n推特 2010 年的版本把一个 ID 拆成三段：\n\n- 41 位毫秒时间戳，从自定义的起点算起，可用约 69 年；\n- 10 位机器编号，最多 1024 台；\n- 12 位序列号，同一台机器在同一毫秒内最多发 4096 个。\n\n三段共 63 位，放进 64 位有符号整数仍是正数。位段并非固定标准，例如 Discord 用 42 位时间戳，并以 2015 年的第一秒为起点。\n\n## 与 UUID 的取舍\n\nUUID 有 128 位，随机版本不需要分配机器号，但无序。RFC 9562 新增的 UUIDv7 也把毫秒时间放在高位，兼顾排序与免配置，代价是长度翻倍。雪花 ID 更短，适合作为整数主键。\n\n## 容易踩的坑\n\n它只是“大致有序”：各机时钟有偏差，ID 更大不代表事件更晚。时钟回拨可能让同一时间戳重复出现，原版的做法是拒绝发号，直到时间追上来。机器编号重复也会撞号。ID 会暴露生成时间，不宜当作保密凭证。JavaScript 的普通数字也无法精确表示这么大的整数，接口中常用字符串传输。它与数据仓库公司 Snowflake、维度建模的雪花模型只是重名。\n\n## 参考\n\n- [twitter-archive/snowflake（snowflake-2010）](https://github.com/twitter-archive/snowflake/tree/snowflake-2010)\n- [RFC 9562：Universally Unique IDentifiers](https://www.rfc-editor.org/rfc/rfc9562.html)\n- [Discord：API Reference](https://docs.discord.com/developers/reference)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 46
+}

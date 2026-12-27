@@ -1,0 +1,43 @@
+{
+  "id": "semiconductor-yield",
+  "name": "Semiconductor Yield",
+  "aliases": [
+    "芯片良率",
+    "良率",
+    "晶圆良率",
+    "成品率",
+    "Die Yield",
+    "Chip Yield",
+    "Wafer Yield"
+  ],
+  "type": "metric",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "semiconductor-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "engineering-physical-metric"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "poisson-distribution",
+      "context": "泊松良率模型假设缺陷随机独立散布，由每颗裸片的平均缺陷数算出零缺陷概率。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "chiplet"
+    }
+  ],
+  "summary": "制造出的芯片中合格品所占的比例。",
+  "description": "一片晶圆上能切出许多颗裸片，但总有一部分不能用。良率就是合格数量占总数的比例，它直接决定每颗可用芯片分摊多少制造成本。\n\n加州大学伯克利分校的课程讲义把前道制造的损失分成两类。**线良率**指投入的晶圆中有多少片能走完全部工序，损失来自破片、误操作等；**裸片良率**（die yield）指完成的晶圆上通过测试的裸片比例，这是日常说“良率”时最常见的意思。封装和成品测试还会再淘汰一部分，所以引用数字前要先问清是哪个环节。\n\n裸片良率的损失很多来自随机缺陷，例如落在图形上的颗粒。设缺陷密度为 D0、裸片面积为 A，最简单的泊松模型给出：良率 = e^(−D0×A)。假设每平方厘米 0.1 个缺陷，1 平方厘米的裸片约有 90% 合格，6 平方厘米的只剩约 55%。这说明了为什么大芯片更难做、更贵，也是把大芯片拆成多个小裸片的理由之一。\n\n实际缺陷往往成簇分布，泊松模型对大面积裸片会低估良率，因此还有 Murphy 模型、负二项模型等修正。边缘膜厚不均、参数漂移等系统性问题也会造成损失，不能只归因于随机缺陷。\n\n良率与面积、工艺成熟度和合格标准都有关，脱离这些条件比较两家工厂的百分比意义不大。它也不是金融中的收益率，尽管英文同为 yield。\n\n## 参考\n\n- [UC Berkeley IEOR 130：Yield Modeling and Analysis（Leachman，第三方存档 PDF）](https://fog.misty.com/perry/cod/references/yield_models.pdf)\n- [IEEE Technology Navigator：Integrated circuit yield](https://technav.ieee.org/topic/integrated-circuit-yield/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "hardware",
+  "popular": 48
+}

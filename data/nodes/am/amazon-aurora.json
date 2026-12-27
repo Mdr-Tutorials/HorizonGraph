@@ -1,0 +1,56 @@
+{
+  "id": "amazon-aurora",
+  "name": "Amazon Aurora",
+  "aliases": [
+    "Aurora 云原生数据库",
+    "Aurora",
+    "AWS Aurora",
+    "Aurora MySQL",
+    "Aurora PostgreSQL"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "database-ecosystem",
+    "public-cloud-ecosystem"
+  ],
+  "domains": [
+    "databases",
+    "cloud-infrastructure"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-product"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "amazon-rds",
+      "context": "Aurora 是 RDS 托管服务的一部分，创建时作为引擎选项，沿用 RDS 的控制台、命令行与接口。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "aws",
+      "context": "由亚马逊云科技研发，并作为托管服务对外提供。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "storage-compute-disaggregation",
+      "context": "数据放在独立的集群卷中，计算实例可以单独增减而不必复制表数据。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "redo-log",
+      "context": "把重做日志的处理下推到存储服务，减少数据库实例与存储之间的网络流量。"
+    }
+  ],
+  "summary": "AWS 的托管关系数据库引擎，兼容 MySQL 与 PostgreSQL。",
+  "description": "Aurora 是 AWS 自行研发的关系型数据库引擎，以托管服务的形式提供，分为兼容 MySQL 和兼容 PostgreSQL 两个版本，原有的驱动、工具和多数应用代码可以继续使用。MySQL 兼容版于 2015 年 7 月 27 日全面开放。它属于 Amazon RDS，备份、打补丁、故障检测等日常运维沿用同一套机制。\n\n## 与普通 MySQL 的差别在存储\n\n传统做法是每个数据库实例各带一份完整数据，主库再把变更复制给从库。Aurora 让一个集群里的所有实例共用一个“集群卷”，卷中的数据在同一地域的三个可用区保存多份副本，并随用量自动扩大。新增只读实例时不必先拷贝一遍数据，删除实例也不会影响数据。\n\n研发团队在 SIGMOD 2017 的论文中解释了理由：他们认为高吞吐数据处理的主要瓶颈已经从计算和磁盘转移到网络，所以把重做日志的处理交给专门的多租户存储服务，同时缩短崩溃恢复的时间。\n\n## 选型时要注意\n\n它兼容的是协议和语法，并不是社区版软件本身，版本更新节奏和个别功能与原版有出入，迁移前应做测试。它也不是开源软件，不能部署在自己的机房。常规集群里写入由主实例承担，增加只读实例只能分担读取。官方给出的吞吐倍数是厂商测试结果，实际效果取决于具体负载。\n\n## 参考\n\n- [Amazon Aurora 用户指南：什么是 Amazon Aurora](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html)\n- [Amazon Aurora 用户指南：存储](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.StorageReliability.html)\n- [Amazon Science：Aurora 设计论文（SIGMOD 2017）](https://www.amazon.science/publications/amazon-aurora-design-considerations-for-high-throughput-cloud-native-relational-databases)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "first_released": "2015-07-27",
+  "official_site": "https://aws.amazon.com/rds/aurora/",
+  "abstraction_level": "application_tool",
+  "popular": 46
+}

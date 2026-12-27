@@ -1,0 +1,37 @@
+{
+  "id": "mel-spectrogram",
+  "name": "Mel Spectrogram",
+  "aliases": [
+    "梅尔频谱",
+    "梅尔频谱图",
+    "梅尔声谱图",
+    "Mel-Scale Spectrogram",
+    "Log-Mel Spectrogram"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "audio-and-speech-processing",
+    "signal-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "audio-speech-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "spectrogram"
+    }
+  ],
+  "summary": "把频率轴换成梅尔刻度的声谱图，是语音模型常用的输入与中间表示。",
+  "description": "梅尔频谱是频率轴经过重新划分的声谱图。普通声谱图的频率格子等宽，可人耳并不这样听：100 Hz 与 200 Hz 的差别十分明显，8000 Hz 与 8100 Hz 几乎听不出。梅尔刻度按听感等距排列音高，用它汇总频率后，低频保留较多细节，高频合并得更粗，数据量也随之减小。\n\n## 从波形到图\n\n先对波形做短时傅里叶变换，取每帧的幅度或功率，再乘以一组中心频率按梅尔刻度排布的三角滤波器，把几百个频率点归并成几十到一百多个频带。实际使用时多半还会取对数，得到对数梅尔频谱。以 Tacotron 2 为例，它采用 50 毫秒帧长、12.5 毫秒帧移和 80 个梅尔频带。\n\n与 MFCC 的分界也在这里：梅尔频谱到取对数为止，仍能当作图像观看；MFCC 还要再做离散余弦变换，得到的系数不再与频带一一对应。\n\n## 两种角色\n\n在语音识别和声音分类中，它是模型的输入，可以交给卷积网络或 Transformer 处理。在语音合成中，它常是中间产物：声学模型由文字预测梅尔频谱，再由声码器还原成波形。之所以需要声码器，是因为相位信息已经丢弃，频带合并也不可逆，只能估计，不能直接反算。\n\n各工具的梅尔公式并不唯一，torchaudio 就提供 htk 与 slaney 两种选项。配套的声学模型和声码器若采用不同参数，合成声音会明显变差。\n\n## 参考\n\n- [Tacotron 2 论文](https://arxiv.org/abs/1712.05884)\n- [torchaudio 文档：MelSpectrogram](https://docs.pytorch.org/audio/stable/generated/torchaudio.transforms.MelSpectrogram.html)\n- [Aalto 大学：倒谱与梅尔刻度](https://speechprocessingbook.aalto.fi/representations/melcepstrum/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

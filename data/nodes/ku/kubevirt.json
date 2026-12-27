@@ -1,0 +1,51 @@
+{
+  "id": "kubevirt",
+  "name": "KubeVirt",
+  "aliases": [
+    "KubeVirt 虚拟机管理扩展",
+    "Kubernetes 虚拟机扩展"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "kubernetes-ecosystem",
+    "virtualization-ecosystem"
+  ],
+  "domains": [
+    "virtualization",
+    "containerization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "kubernetes"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "libvirt",
+      "context": "每个虚拟机 Pod 内都有 libvirt 的 QEMU 守护进程，由它启动并管理虚拟机进程。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "custom-resource-definition",
+      "context": "用自定义资源为集群增加虚拟机与虚拟机实例类型。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "cncf",
+      "context": "2019 年进入 CNCF，由其作为开源项目托管，2026 年 11 月成为毕业项目。"
+    }
+  ],
+  "summary": "让 Kubernetes 像管理容器一样声明和运行虚拟机的扩展。",
+  "description": "KubeVirt 是装在 Kubernetes 集群上的虚拟机管理扩展。有些业务暂时无法改造成容器，例如依赖特定内核或整套旧系统的软件。若为它们单独保留一套虚拟化平台，团队就要维护两套调度、网络和权限体系；KubeVirt 让虚拟机与容器共用一个集群。\n\n## 工作方式\n\n它通过自定义资源给 Kubernetes API 增加虚拟机相关类型，再部署控制器和节点守护进程来处理这些对象。每个运行中的虚拟机实例对应一个 Pod：\n\n- 控制器创建 Pod，交给 Kubernetes 调度到某个节点；\n- 节点上的 virt-handler 让集群中的期望状态与本机虚拟机保持一致；\n- Pod 内的 virt-launcher 借助 libvirt 守护进程启动虚拟机进程，并监视到它退出。\n\n调度、网络和存储仍由 Kubernetes 负责，KubeVirt 只补上虚拟化这一段。\n\n## 与相近项目的区别\n\nKata Containers 也会用到虚拟机，但目的是给容器加一道隔离边界，用户看到的依然是容器。KubeVirt 的用户要的就是虚拟机，自带客体系统和磁盘。\n\n节点最好支持硬件虚拟化；没有时可以开启软件模拟作为后备。\n\n## 参考\n\n- [KubeVirt 组件说明](https://github.com/kubevirt/kubevirt/blob/main/docs/components.md)\n- [KubeVirt 架构说明](https://github.com/kubevirt/kubevirt/blob/main/docs/architecture.md)\n- [CNCF：KubeVirt 项目页](https://www.cncf.io/projects/kubevirt/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://kubevirt.io/",
+  "abstraction_level": "application_tool",
+  "popular": 30
+}

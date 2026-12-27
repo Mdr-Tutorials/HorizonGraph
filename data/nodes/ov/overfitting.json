@@ -1,0 +1,50 @@
+{
+  "id": "overfitting",
+  "name": "Overfitting",
+  "aliases": [
+    "过拟合",
+    "过度拟合"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "machine-learning",
+    "deep-learning",
+    "statistics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "machine-learning-method"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "regularization",
+      "context": "先理解模型为何会记住噪声，才能明白限制复杂度的目的。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "cross-validation",
+      "context": "训练集得分会掩盖过拟合，这正是要在留出数据上评估的原因。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "membership-inference-attack"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "early-stopping",
+      "context": "理解验证误差为何先降后升，才能明白在何处停止训练。"
+    }
+  ],
+  "summary": "模型过度贴合训练数据，在新数据上表现明显变差。",
+  "description": "学生把习题答案背得滚瓜烂熟，换一道题却不会做，这就是过拟合的写照。模型对训练集的贴合过于紧密，连偶然的噪声和个别样本的特点也一并记住，结果在没见过的数据上预测失准。机器学习追求的是对新数据的预测能力，因此训练误差很低本身不能说明模型好。\n\n## 如何发现\n\n把数据分成训练集与验证集，画出两者的损失曲线。训练损失持续下降，验证损失却停滞或回升，两条线越分越开，就是典型信号。与之相对的是欠拟合：模型过于简单，连训练集都拟合不好，两边的误差都高。\n\n## 成因与应对\n\n常见成因是训练数据不具代表性，或模型相对数据量过于复杂。可以增加或扩充数据、降低模型复杂度、加入正则化、使用随机失活，或在验证表现不再改善时提前停止训练。\n\n## 边界\n\n- 验证集也会被“用旧”：反复根据它调参，选择本身就会迁就这份数据，因此还需要独立的测试集。\n- 上线后效果下降不一定是过拟合，也可能是数据分布已经改变，即数据漂移。\n- 回测过拟合是量化研究中的特例：在同一段历史行情上反复挑选策略，挑出的优势可能只是噪声。\n\n## 参考\n\n- [Google：Overfitting](https://developers.google.com/machine-learning/crash-course/overfitting/overfitting)\n- [scikit-learn：Underfitting vs. Overfitting](https://scikit-learn.org/stable/auto_examples/model_selection/plot_underfitting_overfitting.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 5,
+  "abstraction_level": "theoretical",
+  "popular": 55
+}

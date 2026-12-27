@@ -1,0 +1,44 @@
+{
+  "id": "speaker-diarization",
+  "name": "Speaker Diarization",
+  "aliases": [
+    "说话人日志",
+    "说话人分段与聚类"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "audio-and-speech-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "audio-speech-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "voice-activity-detection",
+      "context": "先筛出有人说话的区间，漏检和误检会一路影响后续结果。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "speaker-recognition",
+      "context": "借用为识别说话人而训练的声纹嵌入，判断两段语音是否像同一个人。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "hierarchical-clustering",
+      "context": "级联系统常用凝聚层次聚类，把声纹相近的片段逐步合并。"
+    }
+  ],
+  "summary": "标出一段录音里谁在什么时候说话。",
+  "description": "会议转写如果只有文字，读者仍不知道哪句话是谁说的。说话人日志把录音切成带标签的时间段，例如“说话人 1：0–8 秒，说话人 2：8–15 秒”，通常再与识别文本合并。标签只在这段录音内有效，系统并不知道他们的真实姓名。\n\n## 常见流程\n\n级联做法先检测有效语音，再切成短片段并提取声纹嵌入，最后把相似片段聚成一类；说话人数往往事先未知，要由聚类过程一起估计。端到端神经方法则直接预测每个时刻有哪些人在说话，更容易处理多人重叠，因为一帧可以同时属于几个人。\n\n评测多用说话人日志错误率，它把误报、漏检和说话人混淆三类时长相加，再除以参考语音总时长；误报很多时，数值可以超过 100%。\n\n## 容易混淆的任务\n\n声纹识别回答“这是不是某个已登记的人”，需要注册样本；这里只需区分彼此。音源分离会产出各自的音轨，而这里只产出时间标注。两者可以配合：重叠严重时先分离再标注。\n\n## 参考\n\n- [A Review of Speaker Diarization: Recent Advances with Deep Learning](https://arxiv.org/abs/2101.09624)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 24
+}

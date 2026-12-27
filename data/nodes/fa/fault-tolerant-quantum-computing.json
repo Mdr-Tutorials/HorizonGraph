@@ -1,0 +1,52 @@
+{
+  "id": "fault-tolerant-quantum-computing",
+  "name": "Fault-Tolerant Quantum Computing",
+  "aliases": [
+    "容错量子计算",
+    "容错量子计算机",
+    "Fault-Tolerant Quantum Computation"
+  ],
+  "abbreviation": "FTQC",
+  "type": "concept",
+  "domains": [
+    "quantum-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "quantum-computing-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "quantum-computing"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "peter-shor",
+      "context": "肖尔 1996 年的论文给出了在纠错码上做可靠计算的方法，后续由多位学者推广。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "quantum-error-correction",
+      "context": "数据始终保存在纠错码中，并在运算过程中反复检测和纠正错误。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "surface-code",
+      "context": "表面码是构造容错逻辑比特的常用编码方案之一，需配合容错门和译码。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "nisq",
+      "context": "两者对应不同的硬件阶段：NISQ 直接在带噪比特上运行浅电路，容错计算先把物理比特编码成逻辑比特。"
+    }
+  ],
+  "summary": "在器件本身会出错的情况下，仍能可靠完成长时间量子计算的方法。",
+  "description": "量子纠错码能保护存放着的数据，容错量子计算要解决的问题更进一步：门操作、测量和纠错过程自己也会出错，怎样保证越算越久而错误不失控？它的基本单位是逻辑比特，即用许多物理比特编码出的一个更可靠的比特，运算直接在编码状态上进行，中途不解码。\n\n## 防止错误扩散\n\n两比特门会把一个比特上的错误传给另一个。容错设计要求单个部件故障在每个编码块内只造成少量错误，使纠错码仍能处理。最简单的办法是横截门：逐个比特地施加操作，同一编码块内的比特互不接触。\n\n但任何一种纠错码都不能只靠横截门凑齐通用门集。常见的补救是魔态蒸馏：先制备多份带噪声的特殊辅助态，消耗它们提炼出少量高纯度的“魔态”，再借助它实现缺少的那类门。\n\n## 阈值定理\n\n若每个部件的错误率低于某个常数阈值，就可以通过增加编码开销，把整个计算的错误率压到任意低。阈值的大小取决于编码方案、噪声类型和硬件连通性，不存在统一的数值。\n\n代价是大量额外的物理比特和操作，所以不能把物理比特数直接当作可用的逻辑比特数。误差缓解也不是容错，它靠多次运行和事后处理来改善估计值，无法支撑任意长的计算。\n\n## 参考\n\n- [Gottesman：An Introduction to Quantum Error Correction and Fault-Tolerant Quantum Computation](https://arxiv.org/abs/0904.2557)\n- [Shor：Fault-tolerant quantum computation](https://arxiv.org/abs/quant-ph/9605011)\n- [Bravyi 与 Kitaev：Universal Quantum Computation with ideal Clifford gates and noisy ancillas](https://arxiv.org/abs/quant-ph/0403025)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 30
+}

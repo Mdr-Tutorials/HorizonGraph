@@ -1,0 +1,52 @@
+{
+  "id": "fmod",
+  "name": "FMOD",
+  "aliases": [
+    "FMOD 音频引擎",
+    "FMOD Studio",
+    "FMOD Engine"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "game-runtime-ecosystem"
+  ],
+  "domains": [
+    "game-development",
+    "audio-and-speech-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "graphics-and-media-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "audio-playback",
+      "context": "在游戏运行时加载声音、混音并施加效果，再输出到音频设备。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "wwise",
+      "context": "两者都把声音设计工具与运行时引擎配套提供，是游戏项目选择音频中间件时的常见对照。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "unity",
+      "context": "官方提供 Unity 集成包，可在组件和 C# 脚本中触发 FMOD 事件。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "unreal-engine",
+      "context": "官方提供 Unreal 集成插件，使关卡与代码能够调用 FMOD 事件。"
+    }
+  ],
+  "summary": "Firelight Technologies 的游戏音频中间件，含编辑器与运行时引擎。",
+  "description": "FMOD 解决的是游戏声音“怎样随情境变化”的问题。只播放音频文件并不难，难的是让引擎声随转速升高、音乐随战斗紧张程度切换，又不必每次都请程序员改代码。FMOD 为此分成两部分：声音设计师使用的编辑器 FMOD Studio，以及嵌入游戏的运行时 FMOD Engine。\n\n## 事件与接口\n\n设计师在编辑器中制作“事件”。一个事件包含音轨、乐器和参数，例如把转速设为参数，再规定不同数值对应的声音。同一事件可以同时存在多个实例，各自拥有独立的参数值。完成后的内容打包为 bank 文件，由游戏加载。\n\n运行时有两层接口。Studio API 负责加载 bank、创建事件实例和设置参数；它建立在 Core API 之上，后者处理声音播放、混音、空间化和数字信号处理。项目也可以不用编辑器，只调用 Core API 直接播放音频。Studio API 默认异步工作，游戏需要在主循环里定期调用更新函数，否则已提交的命令不会执行。\n\n## 边界\n\n它是专有软件，商用须遵守 Firelight Technologies 的许可条款，并非开源库。它也不是编曲或录音软件，素材一般先在数字音频工作站里制作，再导入 FMOD 组织交互逻辑。\n\n## 参考\n\n- [FMOD 文档：Studio API Guide](https://www.fmod.com/docs/2.03/api/studio-guide.html)\n- [FMOD 文档：FMOD Studio Concepts](https://www.fmod.com/docs/2.03/studio/fmod-studio-concepts.html)\n- [FMOD：Licensing](https://www.fmod.com/licensing)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.fmod.com/",
+  "abstraction_level": "framework_library",
+  "popular": 34
+}

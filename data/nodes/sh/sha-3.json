@@ -1,0 +1,45 @@
+{
+  "id": "sha-3",
+  "name": "SHA-3",
+  "display_primary": "SHA-3",
+  "aliases": [
+    "安全散列算法 3",
+    "安全哈希算法 3",
+    "Secure Hash Algorithm 3",
+    "Keccak",
+    "FIPS 202"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "cryptography-pki-ecosystem"
+  ],
+  "domains": [
+    "cryptography",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "supply-chain-specification"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "cryptographic-hash-function",
+      "context": "其中 SHA3-224 至 SHA3-512 四个函数输出固定长度的摘要。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "nist",
+      "context": "NIST 通过公开竞赛选出 Keccak，并以 FIPS 202 发布标准。"
+    }
+  ],
+  "summary": "基于 Keccak 海绵结构的哈希标准，由 NIST 以 FIPS 202 发布。",
+  "description": "SHA-3 是 NIST 在 2015 年 8 月发布的哈希标准 FIPS 202。2004 至 2005 年间，多种哈希算法遭到攻击，SHA-1 也在其中，NIST 于是在 2007 年发起公开竞赛，2012 年选中 Keccak。它的定位是给 SHA-2 增加一个构造不同的备选，而不是因为 SHA-2 被攻破。\n\n## 海绵结构\n\nSHA-3 维护一个 1600 位的内部状态。吸收阶段把消息分块异或进状态的一部分，每吸收一块就用置换函数搅拌一次；挤出阶段再从状态里取出结果。状态中不直接接触输入输出的部分叫“容量”，容量越大，安全余量越高，处理速度越慢。\n\n标准包含两类函数：\n\n- SHA3-224、SHA3-256、SHA3-384、SHA3-512：输出长度固定。\n- SHAKE128、SHAKE256：可扩展输出函数，想要多长就取多长；名字里的数字表示安全强度，不是输出位数。\n\n## SHA3-256 不等于 Keccak-256\n\nNIST 定稿时，在消息末尾追加了用于区分不同函数的后缀位，因此同一输入在 SHA3-256 与竞赛版 Keccak-256 下结果不同。以太坊使用的是后者，不少代码却把它叫作 sha3。以空输入为例，SHA3-256 的结果以 a7ffc6f8 开头，以太坊的 Keccak-256 以 c5d24601 开头。对接链上数据时，应先确认库函数实现的是哪一种。\n\n## 参考\n\n- [NIST：FIPS 202](https://csrc.nist.gov/pubs/fips/202/final)\n- [Keccak Team：Keccak specifications summary](https://keccak.team/keccak_specs_summary.html)\n- [eth-hash：以太坊的 keccak256](https://github.com/ethereum/eth-hash)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://csrc.nist.gov/pubs/fips/202/final",
+  "abstraction_level": "runtime_vm",
+  "popular": 40
+}

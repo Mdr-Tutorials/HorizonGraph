@@ -1,0 +1,54 @@
+{
+  "id": "jpa",
+  "name": "Jakarta Persistence",
+  "aliases": [
+    "Java 持久化 API",
+    "Java Persistence API",
+    "Jakarta Persistence API"
+  ],
+  "abbreviation": "JPA",
+  "type": "specification",
+  "ecosystems": [
+    "jvm-ecosystem",
+    "database-ecosystem"
+  ],
+  "domains": [
+    "databases",
+    "web-services"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "api-specification"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "jakarta-ee",
+      "context": "作为企业级 Java 平台的组成规范之一发布，同时也允许在普通 Java SE 程序中单独使用。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "object-relational-mapping",
+      "context": "用注解或 XML 规定实体类与表、字段与列、对象引用与外键之间的对应关系。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "java",
+      "context": "接口、实体类与注解都以 Java 语言定义。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "jdbc",
+      "context": "规范中的类型映射以 JDBC 类型为参照，持久化实现通常经由 JDBC 驱动访问数据库。"
+    }
+  ],
+  "summary": "规定 Java 对象如何映射并存取关系数据库的标准接口。",
+  "description": "Java 程序处理的是对象，关系数据库保存的是表和行。早期各个对象关系映射框架都有自己的写法，换框架就要重写数据访问代码。JPA 把这层接口统一下来：开发者面向标准编程，底层实现可以更换。\n\n## 主要约定\n\n- 实体：带 `@Entity` 注解的普通类，实例对应表中的记录。\n- 实体管理器 `EntityManager`：负责查找、保存、删除实体。\n- 持久化上下文：一组受管理的实体实例，同一标识在其中只对应一个对象；对它的修改会在事务提交等时机同步到数据库。\n- 查询语言 JPQL：语法近似 SQL，但查询的是实体和属性，而不是表和列。\n\n实体有新建、受管、游离、已删除四种状态。“没有调用保存却写进了数据库”这类困惑，往往要从状态上找原因。\n\n## 名称的变化\n\n它最初由 JSR 220（EJB 3.0）定义，JSR 317 发展出 2.0 版，当时叫 Java Persistence API。项目移交 Eclipse 基金会后更名为 Jakarta Persistence，3.0 版把包名从 `javax.*` 改为 `jakarta.*`，升级旧项目时需要同步替换，但缩写 JPA 仍在沿用。\n\n## 不要混淆\n\nJPA 只是规范，本身不能运行，需要 Hibernate、EclipseLink 这样的实现。Spring Data JPA 又在更上一层，它根据仓库接口生成常用查询，底下依旧调用 JPA。\n\n## 参考\n\n- [Jakarta Persistence 3.2 规范正文](https://jakarta.ee/specifications/persistence/3.2/jakarta-persistence-spec-3.2)\n- [JCP：JSR 317 Java Persistence 2.0](https://jcp.org/en/jsr/detail?id=317)\n- [Spring Data JPA 参考文档](https://docs.spring.io/spring-data/jpa/reference/jpa.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://jakarta.ee/specifications/persistence/",
+  "abstraction_level": "framework_library",
+  "popular": 34
+}

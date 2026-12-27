@@ -1,0 +1,41 @@
+{
+  "id": "hazard-pointer",
+  "name": "Hazard Pointer",
+  "aliases": [
+    "风险指针",
+    "危险指针",
+    "冒险指针",
+    "Hazard Pointers"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "systems-programming"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "concurrency-theory"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "thread-local-storage",
+      "context": "Folly 的实现说明其性能依赖线程局部数据，缺少高效支持时不建议使用。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "rcu",
+      "context": "两者都解决并发读者仍在访问时何时能回收旧对象的问题：风险指针逐个保护对象，RCU 保护整段读临界区。"
+    }
+  ],
+  "summary": "线程公布自己正在访问的指针，以推迟并发回收的方法。",
+  "description": "无锁数据结构有一个棘手问题：线程 A 刚读到某个节点的地址，线程 B 就把该节点摘除并释放，A 随后的访问便落在已回收的内存上。风险指针用来判断“此刻还有没有人在用它”。Maged M. Michael 在 2004 年发表于 IEEE TPDS 的论文中系统介绍了这一方法。\n\n## 工作过程\n\n每个风险指针由一个线程写入，其他线程都能读取。\n\n1. 读者把将要访问的地址写进自己的风险指针，再确认该节点仍可从原位置到达；若已变化就重试。\n2. 删除者先摘除节点，将其标为“已退役”，但不立即释放。\n3. 回收时检查所有风险指针，只释放没有被任何线程公布的退役节点。\n\n论文指出，核心操作的内存访问只需单字读写，不依赖特殊的内核或调度器支持，还能为 ABA 问题提供无锁解法。\n\n## 取舍\n\n与 RCU 相比，风险指针只阻止被保护对象的回收，因此读者长时间阻塞也不会拖住其他内存；代价是要逐个标明受保护的对象，写起来更繁琐。引用计数可以自动回收，但读者也要修改共享计数，竞争较重。\n\n它与“野指针”无关：风险指针是防止悬空访问的登记机制，不是一种错误指针。C++26 在标准库中加入了 `std::hazard_pointer`，此前常用的是 Folly 等第三方实现。\n\n## 参考\n\n- [IBM Research：Hazard pointers: Safe memory reclamation for lock-free objects](https://research.ibm.com/publications/hazard-pointers-safe-memory-reclamation-for-lock-free-objects)\n- [cppreference：std::hazard_pointer](https://en.cppreference.com/w/cpp/thread/hazard_pointer.html)\n- [Folly：Hazptr.h 设计说明](https://github.com/meta/folly/blob/main/folly/synchronization/Hazptr.h)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 14
+}

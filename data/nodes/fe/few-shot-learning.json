@@ -1,0 +1,54 @@
+{
+  "id": "few-shot-learning",
+  "name": "Few-Shot Learning",
+  "abbreviation": "FSL",
+  "aliases": [
+    "少样本学习",
+    "小样本学习",
+    "少次学习"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "llm-agent-ecosystem"
+  ],
+  "domains": [
+    "machine-learning",
+    "deep-learning",
+    "natural-language-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "machine-learning-method"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "in-context-learning",
+      "context": "大语言模型把少量示例放进提示，在不更新参数的情况下完成新任务。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "data-augmentation",
+      "context": "从数据一侧入手的方法用先验知识变换现有样本，扩充可用的监督信息。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "zero-shot-learning",
+      "context": "两者都应对目标任务样本稀缺，区别在于是否提供少量目标示例。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "meta-learning",
+      "context": "一类做法先在大量小任务上做元训练，再用少量样本适应新类别。"
+    }
+  ],
+  "summary": "每个新类别或新任务只给几个样本，也要求模型学会。",
+  "description": "看过两三张穿山甲的照片，人下次就能认出它；普通图像分类模型却常要成百上千张标注图。罕见病、稀有物种和小语种等场景根本凑不出那么多数据。少样本学习研究的是：怎样借助已有知识，只凭几个带标签的样本就学会新任务。\n\n分类实验常写成 N-way K-shot，意思是有 N 个新类别，每类给 K 个样本。K 等于 1 时称为单样本学习。\n\n## 两条发展路线\n\n较早的路线以元学习为代表：在大量小任务上训练，让模型“学会如何学习”。MAML 寻找一组容易调整的初始参数，遇到新任务后只需少数几步梯度更新。另一些方法学习一种距离度量，把新样本归入最相近的类别。\n\n大语言模型带来了另一种用法。GPT-3 论文中的 few-shot 是在提示里放入几个示例，通常为 10 到 100 个，模型不更新任何参数，直接续写答案。两种用法名称相同，但前者可能改动模型，后者不会，讨论时要说明是哪一种。\n\n## 局限\n\n综述把根本困难归结为：样本太少时，训练集上的误差不能可靠地代表真实误差。因此结果会随选到哪几个样本而明显波动，应多次抽样后报告平均值与区间。所谓“少”也只针对新任务，模型往往事先在大量数据上训练过；若新任务与先验知识差距太大，效果会迅速下降。\n\n## 参考\n\n- [Wang 等：Generalizing from a Few Examples: A Survey on Few-Shot Learning](https://arxiv.org/abs/1904.05046)\n- [Finn 等：Model-Agnostic Meta-Learning](https://arxiv.org/abs/1703.03400)\n- [Brown 等：Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 35
+}

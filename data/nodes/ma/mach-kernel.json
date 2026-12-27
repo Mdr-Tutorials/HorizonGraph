@@ -1,0 +1,47 @@
+{
+  "id": "mach-kernel",
+  "name": "Mach",
+  "aliases": [
+    "Mach 微内核",
+    "Mach 内核",
+    "Mach Kernel",
+    "CMU Mach"
+  ],
+  "type": "architecture",
+  "ecosystems": [
+    "operating_systems",
+    "macos-darwin-ecosystem"
+  ],
+  "domains": [
+    "operating-systems",
+    "computer-history"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "operating-system-platform"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "carnegie-mellon-university"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "inter-process-communication",
+      "context": "以端口和消息作为基本通信机制，对内核对象的操作本身也表现为向端口发消息。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "virtual-memory",
+      "context": "支持大而稀疏的地址空间、写时复制，以及由用户态程序充当的外部分页器。"
+    }
+  ],
+  "summary": "卡内基梅隆大学研制的操作系统内核，以端口消息通信著称。",
+  "description": "1980 年代中期，Unix 内核越长越大，又要面对多处理器和网络化工作站。卡内基梅隆大学从 1985 年到 1994 年进行 Mach 项目，希望用少数几个简单概念重建内核，让 Unix 功能架在上面。名称与表示速度的马赫数没有关系。\n\n## 四个基本概念\n\n- 任务：资源的容器，拥有地址空间和各种权限。\n- 线程：任务中真正执行的部分，一个任务可有多个线程同时运行。\n- 端口：受内核保护的消息队列，持有端口的权限才能向它发送。\n- 消息：在端口间传递的数据，可以携带端口权限。\n\n把“进程”拆成任务和线程，便于利用多处理器。发消息又与虚拟内存结合：传送大块数据时，先让双方共享页面，等有人修改再复制。\n\n## 是不是微内核\n\n要看版本。1986 年论文描述的 Mach 与 4.3BSD 二进制兼容。到 Mach 3.0，文件系统、网络等服务才设计为可以放到用户态服务器中，成为典型的微内核。\n\n## 留下的影响\n\n消息传递比内核内部直接调用慢，这是微内核常受质疑之处。苹果的做法是折中：OS X 内核采用了基于 Mach 3.0 的部分，但把它和其他内核组件链接在同一地址空间里，直接调用以换取性能。因此说 macOS 使用 Mach 是对的，说 macOS 是微内核系统则不准确。\n\n## 参考\n\n- [Accetta 等：Mach: A New Kernel Foundation for UNIX Development](https://home.cs.colorado.edu/~rhan/CSCI_5573_Fall_2011/Papers/accetta86.pdf)\n- [CMU：Project Mach 主页](https://www.cs.cmu.edu/afs/cs/project/mach/public/www/mach.html)\n- [Apple 内核编程指南：Mach Overview](https://developer.apple.com/library/archive/documentation/Darwin/Conceptual/KernelProgramming/Mach/Mach.html)",
+  "status": "historical",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "kernel_os",
+  "popular": 30
+}

@@ -1,0 +1,56 @@
+{
+  "id": "android-runtime",
+  "name": "Android Runtime",
+  "abbreviation": "ART",
+  "aliases": [
+    "安卓运行时",
+    "Android 运行时",
+    "ART",
+    "ART 虚拟机",
+    "Dalvik",
+    "Dalvik 虚拟机"
+  ],
+  "type": "architecture",
+  "ecosystems": [
+    "android-ecosystem"
+  ],
+  "domains": [
+    "mobile-app-development",
+    "compilers"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "virtual-machine"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "android",
+      "context": "作为系统的托管运行时，供应用和部分系统服务使用。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "aot",
+      "context": "用设备上的 dex2oat 工具把常用方法提前编译成机器码，减少运行时开销。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "jit",
+      "context": "未提前编译的代码在运行中即时编译，同时收集热点信息供后续编译参考。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "garbage-collection",
+      "context": "自动回收应用不再使用的对象，回收工作大多与应用线程并发进行，以缩短停顿。"
+    }
+  ],
+  "summary": "Android 执行应用字节码的托管运行时，取代了早期的 Dalvik。",
+  "description": "用 Kotlin 或 Java 写的 Android 应用不会直接变成机器码，而是编译成 DEX 字节码放进安装包。ART 负责在手机上运行这些字节码，并管理内存、线程与异常。\n\n## 与 Dalvik 的关系\n\nDalvik 是更早的运行时，与 ART 是两套不同的实现。两者执行同一种 DEX 格式，因此老应用大多可以直接在 ART 上运行，但依赖 Dalvik 内部细节的写法可能失效。从 Android 5.0 开始，系统只使用 ART。\n\n## 解释、即时编译与提前编译\n\nART 最初强调安装时提前编译（AOT），运行快，却让安装和系统升级变慢，也多占存储空间。Android 7 起改为混合方式：\n\n1. 首次运行时，未编译的方法先解释执行，热点方法由即时编译器（JIT）处理。\n2. 运行中记录哪些方法常用，形成配置文件。\n3. 设备空闲且充电时，后台任务依据配置文件，只把常用部分提前编译。\n\n## 不是普通的 JVM\n\nDEX 指令基于寄存器，而 JVM 的 class 字节码基于操作数栈，文件格式也不同，所以 ART 不能直接运行 .class 或 .jar，要先由构建工具转换。用 C/C++ 编写、经 NDK 编译的原生库也不由 ART 解释执行，双方通过 JNI 互相调用。\n\n在数据库领域，ART 另指自适应基数树，与此无关。\n\n## 参考\n\n- [AOSP：Android runtime and Dalvik](https://source.android.com/docs/core/runtime)\n- [AOSP：Configure ART](https://source.android.com/docs/core/runtime/configure)\n- [Android Developers：Android Lollipop](https://developer.android.com/about/versions/lollipop)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://source.android.com/docs/core/runtime",
+  "abstraction_level": "runtime_vm",
+  "popular": 32
+}

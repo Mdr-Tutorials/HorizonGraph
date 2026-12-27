@@ -1,0 +1,47 @@
+{
+  "id": "lime-explanation",
+  "name": "LIME",
+  "aliases": [
+    "局部可解释模型无关解释",
+    "LIME 解释方法",
+    "Local Interpretable Model-agnostic Explanations"
+  ],
+  "abbreviation": "LIME",
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "machine-learning",
+    "ai-safety"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "machine-learning-method"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "explainable-ai",
+      "context": "针对单个预测给出事后解释，不要求了解模型内部。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "lasso-regression",
+      "context": "原论文先用 Lasso 选出少数特征，再以最小二乘求权重，使解释保持简短。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "shap",
+      "context": "两者都为单次预测分配特征贡献：LIME 依靠局部拟合简单模型，SHAP 依据博弈论中的 Shapley 值。"
+    }
+  ],
+  "summary": "在单个样本附近拟合简单模型，以说明黑箱为何作此预测。",
+  "description": "一封邮件被判为垃圾邮件，是哪几个词起了作用？复杂模型整体上难以说清，但在某个样本附近，它的行为也许可以用一条直线近似。LIME 由 Ribeiro、Singh 与 Guestrin 在 2016 年提出，名字拆开就是它的特点：局部、可解释、与模型无关。\n\n## 步骤\n\n1. 对待解释的样本做许多小改动，例如随机删掉几个词，或遮住图像中的几块区域。\n2. 让原模型逐一预测这些改动后的样本。\n3. 离原样本越近的权重越高，据此拟合一个只含少量特征的线性模型。\n4. 用这个小模型的系数作为解释。\n\n整个过程只需调用原模型的预测接口，因此神经网络、随机森林都能套用。\n\n## 与 SHAP 的区别\n\n两者都能给出每个特征的贡献。SHAP 的分配规则来自 Shapley 值，各特征贡献之和等于该次预测与基准之差；LIME 没有这一保证，但思路直白，解释可以压缩到很少几项。\n\n## 可信到什么程度\n\n“附近”该取多大并没有公认答案，改变核宽度，某个特征的作用甚至可能由正变负。扰动又是随机的，重复运行可能得到不同的解释。有研究还展示了如何构造模型，使 LIME 的解释掩盖其中的偏见。所以它适合用来排查问题、提出疑点，不宜单独作为模型公平或合规的证明，更不能解读成因果关系。\n\n## 参考\n\n- [Ribeiro 等：“Why Should I Trust You?”（arXiv）](https://arxiv.org/abs/1602.04938)\n- [Molnar《Interpretable Machine Learning》：LIME](https://christophm.github.io/interpretable-ml-book/lime.html)\n- [GitHub：marcotcr/lime](https://github.com/marcotcr/lime)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 28
+}

@@ -1,0 +1,56 @@
+{
+  "id": "move-language",
+  "name": "Move",
+  "aliases": [
+    "Move 智能合约语言",
+    "Move 语言",
+    "Move 编程语言"
+  ],
+  "type": "language",
+  "ecosystems": [
+    "web3-blockchain-ecosystem"
+  ],
+  "domains": [
+    "blockchain-and-web3",
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "query-and-markup-dsl"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "domain-specific-language",
+      "context": "语法与类型系统专为在链上表达资产与合约而设计。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "meta",
+      "context": "论文作者来自当时 Facebook 旗下的 Novi，语言最初服务于 Libra 区块链。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "linear-types",
+      "context": "资源类型的语义受线性逻辑启发：值不能复制或随手丢弃，只能在存储位置之间移动。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "borrow-checker",
+      "context": "字节码验证器采用类似 Rust 的借用检查，保证同一时刻至多有一个可变引用。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "solidity",
+      "context": "同为编写智能合约的语言；Move 用类型约束资产，Solidity 多以合约内的余额映射记账。"
+    }
+  ],
+  "summary": "把资产表示为不可复制、不可丢弃资源的合约语言。",
+  "description": "在许多合约语言里，代币余额只是映射表中的整数，凭空增加还是漏减一笔，全看程序员是否写对。Move 换了出发点：把资产本身做成一种受类型系统保护的值。它最早为 Facebook 发起的 Libra（后更名 Diem）区块链设计。\n\n## 资源与四种能力\n\n结构体默认既不能复制也不能丢弃，只能从一处移动到另一处；若函数结束时某个资源没有去处，代码根本通不过检查。需要放宽时，由类型显式声明能力：\n\n- `copy`：允许复制。\n- `drop`：允许丢弃。\n- `store`：允许存放在全局存储的结构体内部。\n- `key`：允许作为全局存储操作的键。\n\n模块是另一道边界。默认只有定义某类型的模块才能创建它、读写其字段，外部代码只能调用公开函数；Aptos 的 [Move 2.4](https://aptos-labs.github.io/move-book/structs-and-enums.html) 起可以显式放宽，但带 `key` 能力的类型除外。这些规则在字节码层再次验证，链上节点无须信任编译器。\n\n## 方言分化\n\nAptos 与 Sui 都采用 Move，存储模型却不同：前者沿用以账户地址为键的全局存储，后者改为对象，`key` 在 Sui 上表示“这是一个对象”，并要求首个字段为 `id: UID`。阅读教程前应先确认它针对哪条链。\n\n类型系统能防止资产被意外复制或遗失，但管不了定价错误或权限设计失误，审计仍有必要。它与 C++、Rust 中的“移动语义”一词相关而不相同，后者是通用语言的值传递机制。\n\n## 参考\n\n- [Blackshear 等：Move: A Language With Programmable Resources（PDF）](https://diem-developers-components.netlify.app/papers/diem-move-a-language-with-programmable-resources/2020-05-26.pdf)\n- [The Move Book：Abilities](https://move-language.github.io/move/abilities.html)\n- [Sui 文档：Move Concepts](https://docs.sui.io/develop/write-move/sui-move-concepts)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 25
+}

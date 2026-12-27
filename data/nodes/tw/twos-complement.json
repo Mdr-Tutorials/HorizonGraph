@@ -1,0 +1,38 @@
+{
+  "id": "twos-complement",
+  "name": "Two's Complement",
+  "aliases": [
+    "补码",
+    "二进制补码",
+    "二补数",
+    "2 的补码"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot",
+    "languages_runtimes"
+  ],
+  "domains": [
+    "computer-architecture",
+    "mathematics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "mathematical-foundations"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "integer-overflow",
+      "context": "理解补码的取值范围和按位表示，才能看懂有符号数越界后为何常变成负数。"
+    }
+  ],
+  "summary": "用固定位数二进制表示有符号整数、让加减共用同一电路的编码。",
+  "description": "补码是现代计算机表示有符号整数的通行方法。它要解决的问题是：二进制位只有 0 和 1，没有负号，怎样编码负数，又不必为减法另造一套电路。\n\n## 定义\n\n在 N 位补码里，最高位的权重是负的 2 的 N−1 次方，其余各位仍为正权重。以 8 位为例，最高位代表 −128，因此 `11111111` 等于 −128 + 127 = −1，可表示的范围是 −128 到 127。最高位为 1 就表示负数。\n\n求一个数的相反数，规则是“按位取反再加 1”。例如 28 是 `00011100`，取反得 `11100011`，加 1 得 `11100100`，即 −28。这样 A − B 可以改算 A + (−B)，直接交给加法器，并丢弃最高位之外的进位。\n\n## 与原码、反码比较\n\n原码用最高位表示符号、其余位表示绝对值；反码用逐位取反表示负数。两者都会出现 +0 和 −0 两种零，运算时要额外处理。补码只有一个零，加法规则也不分正负。C 和 C++ 的早期标准三种表示都允许，C++20 与 C23 起才规定有符号整数必须用补码表示。\n\n## 需要留意的边界\n\n负数比正数多一个，所以 8 位的 −128 取反加 1 仍是 −128。结果超出范围会发生溢出：硬件通常只是回绕，但在 C 和 C++ 里有符号溢出属于未定义行为，不能因为底层是补码就依赖回绕。\n\n## 参考\n\n- [MIT 6.004：1.1 信息基础讲义（补码编码）](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c1/c1s1/)\n- [康奈尔大学：Two’s Complement（Thomas Finley）](https://www.cs.cornell.edu/~tomf/notes/cps104/twoscomp.html)\n- [C++ 提案 P0907R4：Signed Integers are Two’s Complement](https://isocpp.org/files/papers/p0907r4.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 5,
+  "abstraction_level": "theoretical",
+  "popular": 50
+}

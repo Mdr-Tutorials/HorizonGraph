@@ -1,0 +1,46 @@
+{
+  "id": "hessian-matrix",
+  "name": "Hessian Matrix",
+  "aliases": [
+    "黑塞矩阵",
+    "海森矩阵",
+    "Hessian"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "mathematics",
+    "mathematical-optimization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "mathematical-foundations"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "partial-derivative",
+      "context": "每个元素都是对两个自变量先后求偏导得到的二阶偏导数。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "jacobian-matrix",
+      "context": "把梯度看作向量值函数，对它求雅可比矩阵就得到黑塞矩阵。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "eigenvalues-and-eigenvectors",
+      "context": "用特征值的正负判断驻点附近沿各方向是向上弯还是向下弯。"
+    }
+  ],
+  "summary": "由多元标量函数的全部二阶偏导数排成的方阵，刻画函数的局部弯曲方式。",
+  "description": "梯度告诉我们函数在一点朝哪个方向上升最快，却不说明这个坡度本身在怎样变化。黑塞矩阵补上这部分信息：对有 n 个自变量、输出为一个数的函数，它是 n×n 的方阵，第 i 行第 j 列是先后对第 i、第 j 个变量求导得到的二阶偏导数。二阶偏导数连续时，求导次序可以交换，矩阵因此对称。\n\n在梯度为零的点，黑塞矩阵的特征值可用来分类：全为正是严格局部极小，全为负是严格局部极大，有正有负则是鞍点；若出现零特征值，仅凭二阶信息可能无法下结论。凸优化里，“处处半正定”是二阶可微函数为凸的判据；牛顿法则用黑塞矩阵与梯度组成线性方程组来求更新步。\n\n难点在规模。参数有 n 个，矩阵就有 n² 个元素，神经网络的参数量下往往存不下。实践中常只计算“黑塞矩阵乘以某个向量”，自动微分不必显式构造整个矩阵就能得到它；拟牛顿法则用历次梯度差来近似曲率。\n\n它与雅可比矩阵容易混淆：雅可比矩阵收集向量值函数的一阶偏导数，形状可以不是方阵；黑塞矩阵针对标量函数，收集二阶偏导数。\n\n## 参考\n\n- [Mathematics for Machine Learning 第 5.7 节：高阶导数与黑塞矩阵](https://mml-book.github.io/book/mml-book.pdf)\n- [JAX Autodiff Cookbook：黑塞矩阵与黑塞向量积](https://docs.jax.dev/en/latest/notebooks/autodiff_cookbook.html)\n- [Stanford EE364a 无约束优化讲义](https://web.stanford.edu/class/ee364a/lectures/unconstrained.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 30
+}

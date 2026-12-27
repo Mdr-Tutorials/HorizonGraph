@@ -1,0 +1,46 @@
+{
+  "id": "canary-release",
+  "name": "Canary Release",
+  "aliases": [
+    "金丝雀发布",
+    "灰度发布",
+    "金丝雀部署",
+    "Canary Deployment"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cicd-ecosystem",
+    "cloud_native"
+  ],
+  "domains": [
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sli",
+      "context": "评估新版本好坏时，宜从已有的服务等级指标中选取，如请求成功率和延迟。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "rolling-update",
+      "context": "滚动更新以逐批替换实例为目标，金丝雀发布会停下来比较新旧版本再决定是否继续。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "shadow-deployment",
+      "context": "影子部署不让用户接触新版本的响应，金丝雀发布则让一小部分真实用户使用新版本。"
+    }
+  ],
+  "summary": "先让一小部分流量使用新版本，确认正常后再逐步扩大的发布方式。",
+  "description": "测试环境再仿真，也难以重现全部真实用户的行为。金丝雀发布承认这一点：先让 1% 或 5% 的流量进入新版本，观察一段时间，没有异常再继续放大。即使新版本有缺陷，受影响的也只是这一小部分人。\n\n名称来自旧时矿工带金丝雀下井的做法，鸟对有毒气体更敏感，能提前示警。中文里常说的“灰度发布”，指的也是这种逐步放量的过程。\n\n## 关键在比较\n\nGoogle 把它定义为对变更进行部分且有时限的部署，并加以评估。接收变更的部分称为金丝雀，其余为对照组。应比较两组在同一时段的错误率、延迟等指标，而不是只看总体数字，因为金丝雀占比很小，它的异常容易被平均掉。用“发布前”与“发布后”相比也不可靠，流量本身就在变化。\n\n## 怎么挑选首批用户\n\n可以随机抽取，也可以先给内部员工，或按地区逐个开放。样本太少或时间太短会得不出结论，太大又失去了保护作用。\n\n## 边界\n\n- 新旧版本会同时运行，接口和数据库结构必须彼此兼容。\n- 它与 A/B 测试都分流，目的却不同：前者确认新版本没有问题，后者检验哪种方案效果更好，后者往往需要数天才能积累足够数据。Martin Fowler 网站上的文章建议不要把两者混在一起做。\n- 装在用户设备上的软件，升级时间由用户决定，控制起来更困难。\n\n## 参考\n\n- [Martin Fowler 网站：Canary Release](https://martinfowler.com/bliki/CanaryRelease.html)\n- [Google SRE Workbook：Canarying Releases](https://sre.google/workbook/canarying-releases/)\n- [Argo Rollouts 文档：Canary Deployment Strategy](https://argo-rollouts.readthedocs.io/en/stable/features/canary/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "popular": 38
+}

@@ -1,0 +1,56 @@
+{
+  "id": "multi-paxos",
+  "name": "Multi-Paxos",
+  "aliases": [
+    "多轮 Paxos",
+    "多实例 Paxos",
+    "Multi Paxos",
+    "multidecree Paxos"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cloud_native"
+  ],
+  "domains": [
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-systems"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "paxos",
+      "context": "日志的每个位置对应一个独立的 Paxos 实例，由它决定该位置放哪条命令。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "leader-election",
+      "context": "先选出一个稳定的领导者充当唯一提案者，各实例才能省去重复的准备阶段。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "state-machine-replication",
+      "context": "把依次选定的命令交给各服务器上的确定性状态机执行，从而得到一致的副本。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "raft",
+      "context": "两者都以领导者复制日志来达成共识，Raft 把选举、日志连续性等细节规定得更明确。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "zab-protocol",
+      "context": "两者都用于复制有序操作；Zab 额外保证同一主节点发出的变更按前缀顺序生效。"
+    }
+  ],
+  "summary": "用一串 Paxos 实例为日志逐条达成共识，由稳定领导者省去准备阶段。",
+  "description": "基本的 Paxos 只能就一个值达成一致，而真实系统需要持续决定“下一条命令是什么”。Multi-Paxos 把日志的每个位置看作一次独立的共识：第 i 个实例选定的值，就是复制状态机要执行的第 i 条命令。单个实例内部的两阶段流程见 Paxos 词条，这里只讲如何把它们串起来。\n\n## 稳定领导者\n\n正常运行时，一台服务器被选为领导者，由它独自提案。关键在于，准备阶段并不涉及具体的值，所以新领导者可以用同一个提案编号，一次性为后面所有位置完成准备。此后每条命令只需执行接受阶段，一轮多数派往返即可。领导者更换并不频繁，准备阶段的成本因此被摊薄。\n\n## 日志空洞\n\n领导者可以在前一条命令确认之前就提出后一条，于是可能出现第 138 条已选定、第 136 条还空着的情况。状态机必须按序执行，新领导者会先把已有线索的位置补完，再用不改变状态的空操作填满其余空位。\n\n## 容易误解之处\n\n领导者只影响效率和进展，不影响正确性：即使两台服务器都自认为是领导者，也只会互相干扰、迟迟选不出值，不会为同一位置选定两个不同的命令。\n\nLamport 的论文只勾勒了主干：成员变更仅用一小段说明，做法是把服务器名单也当作状态机状态，用普通命令修改；日志截断、读请求优化等则留给实现者，因此各家的 Multi-Paxos 并不完全相同。Raft 可以看作对同类问题更具体的一套规定。\n\n## 参考\n\n- [Lamport：Paxos Made Simple（第 3 节）](https://lamport.azurewebsites.net/pubs/paxos-simple.pdf)\n- [Paxos Made Moderately Complex（康奈尔大学课程资料）](https://www.cs.cornell.edu/courses/cs7412/2011sp/paxos.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 33
+}

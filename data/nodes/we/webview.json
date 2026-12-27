@@ -1,0 +1,37 @@
+{
+  "id": "webview",
+  "name": "WebView",
+  "aliases": [
+    "网页视图组件",
+    "网页视图",
+    "内嵌浏览器组件",
+    "Web View"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "browser-engine-ecosystem"
+  ],
+  "domains": [
+    "mobile-app-development",
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "web-frontend-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "html",
+      "context": "加载并显示 HTML 页面，连同其中的样式、脚本与媒体资源。"
+    }
+  ],
+  "summary": "嵌在原生应用界面里的网页显示组件，没有地址栏等浏览器外壳。",
+  "description": "在应用里点开一篇文章、一份用户协议或一个活动页，往往并没有跳到浏览器，而是由应用内的一块区域把网页显示出来，这块区域就是 WebView。它具备浏览器的排版引擎和脚本引擎，却没有地址栏、标签页和书签，导航行为由宿主应用决定。\n\n## 各平台的实现\n\n- Android：系统组件 WebView，基于 Chromium；从 Android 5.0 起可以通过应用商店单独更新。\n- iOS 与 macOS：WKWebView，基于 WebKit，取代了 iOS 上旧的 UIWebView。\n- Windows：WebView2，使用 Microsoft Edge 的引擎，可随系统持续更新，也可以把固定版本打进应用。\n\n名字相近，接口和行为并不一致，兼容性需要分别测试。\n\n## 宿主与网页的关系\n\n原生代码可以拦截链接、注入脚本、管理 Cookie，也能与页面互发消息。这种控制力有两面：应用能扩展网页，也能读取用户在其中输入的内容。因此第三方登录通常建议调用系统浏览器完成。反过来，加载不受信任的页面时，应关闭用不到的权限，并限制可以调用的原生接口。\n\n## 区分\n\nWebView 是组件，混合应用是大量依赖这种组件的应用形态。它与 iframe 也不同：后者把网页嵌进另一个网页，前者把网页嵌进原生程序。Electron 则自带整套 Chromium，不使用系统提供的 WebView。\n\n## 参考\n\n- [Android Developers：Build web apps in WebView](https://developer.android.com/develop/ui/views/layout/webapps/webview)\n- [Apple Developer：WKWebView](https://developer.apple.com/documentation/webkit/wkwebview)\n- [Microsoft Learn：Introduction to Microsoft Edge WebView2](https://learn.microsoft.com/en-us/microsoft-edge/webview2/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 42
+}

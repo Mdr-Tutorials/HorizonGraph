@@ -1,0 +1,38 @@
+{
+  "id": "local-search",
+  "name": "Local Search",
+  "aliases": [
+    "局部搜索",
+    "局部搜索算法",
+    "邻域搜索",
+    "爬山法",
+    "Hill Climbing"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "mathematical-optimization",
+    "operations-research"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "optimization-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "heuristic-algorithm",
+      "context": "从一个完整解出发、只在其邻域内寻找改进的启发式方法。"
+    }
+  ],
+  "summary": "从一个完整解出发，不断换成邻近的更好解，直到无法改进的搜索方法。",
+  "description": "局部搜索处理候选解多到无法逐一检查的优化问题。它不从零构造答案，而是先拿到一个完整的解，可以随机产生，然后反复做小改动：给旅行商路线交换两段，给排班表调换两个人。经一次改动能到达的所有解，构成当前解的邻域。\n\n最朴素的规则是只接受改进。求最大值时叫爬山法，求最小值时叫贪心下降，两者只差一个方向。算法只需记住当前解和少量信息，内存占用小，随时中断也能给出一个可用的答案。\n\n## 困在局部最优怎么办\n\n当邻域里再没有更好的解，搜索便停下，但这里未必是全局最好的位置。常见对策有：\n\n- 随机重启：换一个起点重新来过；\n- 随机游走：偶尔接受随便一步；\n- 禁忌搜索：短期内不许改回刚动过的变量；\n- 模拟退火：以逐渐降低的概率接受变差的改动。\n\n邻域怎样定义同样关键。邻域太小容易卡住，太大则每步都要检查许多候选。\n\n## 它不能保证什么\n\n一般的局部搜索是不完备的：没找到解，不能说明解不存在；停下来，也不能证明已经最优。需要这类证明时，应采用回溯或分支定界等系统搜索。本条讲的是优化算法，与查找附近商家的“本地搜索”无关。\n\n## 参考\n\n- [Artificial Intelligence: Foundations of Computational Agents，4.6 Local Search](https://artint.info/3e/html/ArtInt3e.Ch4.S6.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 28
+}

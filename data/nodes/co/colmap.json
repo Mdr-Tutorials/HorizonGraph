@@ -1,0 +1,46 @@
+{
+  "id": "colmap",
+  "name": "COLMAP",
+  "aliases": [
+    "COLMAP 三维重建工具",
+    "PyCOLMAP"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "native-cpp-ecosystem",
+    "python-ecosystem"
+  ],
+  "domains": [
+    "computer-vision"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-and-content-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "structure-from-motion",
+      "context": "提供增量式 SfM 流水线，从有序或无序图像集恢复相机位姿与稀疏结构。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sift-algorithm",
+      "context": "特征提取阶段默认采用 SIFT 特征，可在 GPU 或 CPU 上运行。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cuda",
+      "context": "自带的稠密重建需要支持 CUDA 的 GPU，特征提取与匹配也可用它加速。"
+    }
+  ],
+  "summary": "从多张照片恢复相机位姿并重建稀疏与稠密三维模型的开源工具。",
+  "description": "COLMAP 是一套通用的运动恢复结构（SfM）与多视图立体（MVS）流水线。给它一组相互重叠的照片，无论是否按顺序拍摄，它都会估计每张照片的相机参数与位置，并输出三维点云或网格。它提供图形界面、命令行，以及 Python 绑定 PyCOLMAP。\n\n## 处理流程\n\n第一步在每张图中提取特征，默认使用 SIFT；第二步在图像之间匹配特征，并用几何关系剔除错误匹配；第三步从一对初始图像出发，逐张注册新图像并三角化新点，得到稀疏模型。随后 MVS 以这些相机位姿为输入，用 PatchMatch 立体匹配计算稠密结果并融合成点云。\n\n稀疏重建与稠密重建是两件事。只需要相机位姿时，做完 SfM 就可以停下；要得到细致表面才继续跑 MVS。项目后来也纳入了全局式 SfM 方案 GLOMAP，与逐张扩展的增量式路线并存。\n\n软件最初由 Johannes Schönberger 编写。官方教程把它定位为研究软件，并提醒个别约束不满足时程序可能异常退出。硬件要求要分开看：没有支持 CUDA 的显卡时，稀疏重建仍可完成，特征提取等步骤也能改用 CPU，只是更慢；自带的稠密重建则用不了，官方建议换用外部稠密重建软件。\n\n## 参考\n\n- [COLMAP 官方文档首页](https://colmap.github.io/)\n- [COLMAP 教程：重建流程](https://colmap.github.io/tutorial.html)\n- [COLMAP 常见问题：无 GPU/CUDA 时可用的功能](https://colmap.github.io/faq.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://colmap.github.io/",
+  "abstraction_level": "application_tool",
+  "popular": 34
+}

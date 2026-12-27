@@ -1,0 +1,54 @@
+{
+  "id": "pull-request",
+  "name": "Pull Request",
+  "abbreviation": "PR",
+  "aliases": [
+    "拉取请求",
+    "合并请求",
+    "PR",
+    "Merge Request"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "git-ecosystem",
+    "devops_tooling"
+  ],
+  "domains": [
+    "devops",
+    "software-process"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "version-control-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "code-review",
+      "context": "改动在合入前由评审者查看差异、提出意见并批准或要求修改。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "git-branch",
+      "context": "以一条来源分支与一条目标分支之间的差异作为待合并的内容。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "continuous-integration",
+      "context": "平台会在请求页面展示自动构建与测试的结果，并可将其设为合并的前提。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "merge-queue",
+      "context": "入队的是已满足合并条件的拉取请求，先了解它的评审与检查流程，才看得懂队列在自动化什么。"
+    }
+  ],
+  "summary": "请求把一组代码改动合入目标分支，并在合入前讨论、检查与评审的机制。",
+  "description": "拉取请求（PR）是代码托管平台上的协作机制：开发者在自己的分支上完成改动后，发起一个“请把它合进来”的提案，其他人在同一个页面上看差异、留评论、查看自动检查结果，通过后再合并。GitLab 把同样的东西叫合并请求（Merge Request，MR）。\n\n## 两种协作方式\n\n开源项目常用复刻加拉取的模式：贡献者没有原仓库的写权限，先复刻（fork）一份，在副本里修改，再向原仓库发起请求。名字里的“拉取”就是从维护者的角度说的，请对方把改动拉过去。团队内部更常见共享仓库模式，大家都有推送权限，各自建短期分支再提请求。\n\n请求发出后，来源分支上的新提交会自动出现在其中，所以按评审意见修改时，继续推送即可，不必重新发起。尚未完成的工作可以标为草稿，先让别人看到方向；草稿不能合并，也不会自动邀请代码负责人评审。\n\n## 边界\n\nPR 不是 Git 的核心对象，讨论、审批和检查状态都保存在平台上，克隆仓库时并不会一并带走。Git 自带的 `git request-pull` 只是生成一段说明文字，供人发给上游维护者。\n\n它也不等同于代码评审。评审是阅读和判断改动的活动，PR 是承载它的流程与页面，没有 PR 同样能评审，开了 PR 而无人细看则谈不上评审。改动越大越难看清，拆成小请求通常更快得到反馈。\n\n## 参考\n\n- [GitHub 文档：Pull requests](https://docs.github.com/en/pull-requests/reference/pull-requests)\n- [GitLab 文档：Merge requests](https://docs.gitlab.com/user/project/merge_requests/)\n- [Git 文档：git-request-pull](https://git-scm.com/docs/git-request-pull)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "application_tool",
+  "popular": 48
+}

@@ -1,0 +1,47 @@
+{
+  "id": "unix-file-permissions",
+  "name": "Unix File Permissions",
+  "aliases": [
+    "Unix 文件权限",
+    "Linux 文件权限",
+    "文件权限位",
+    "rwx 权限",
+    "File Mode Bits",
+    "chmod",
+    "chown",
+    "setuid"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "operating_systems",
+    "linux-gnu-ecosystem"
+  ],
+  "domains": [
+    "operating-systems",
+    "command-line-tools",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "os-mechanism"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "filesystem-access-control"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "discretionary-access-control",
+      "context": "文件所有者可自行更改权限位，是自主访问控制的典型机制。"
+    }
+  ],
+  "summary": "按属主、属组、其他人三类主体控制文件读写执行的机制。",
+  "description": "Unix 文件权限用很少的几个比特回答“谁能对这个文件做什么”。每个文件有一个属主和一个属组，权限分三组，依次对应属主、属组成员和其他人，每组各有读（r）、写（w）、执行（x）三位。\n\n`ls -l` 显示的 `rwxr-xr--` 就是这九位。写成八进制时 r=4、w=2、x=1，相加后得到 754。`chmod 754 文件` 或 `chmod u+x 文件` 修改权限，`chown` 修改属主和属组。新文件的初始权限还会被 `umask` 扣掉一部分。\n\n目录的三位含义不同：r 是列出文件名，w 是增删目录项，x 是进入并访问其中的文件。所以能否删除一个文件，看的是所在目录的写和执行权限，而不是文件自身的写权限。\n\n另有三个特殊位。可执行文件设了 **setuid**，运行时的有效用户就变成文件属主，`sudo` 正是靠它取得 root 身份；**setgid** 对属组起类似作用；**粘滞位**用在共用目录上，只有文件属主、目录属主或特权进程才能删除或改名其中的文件。\n\n判断时只匹配一组：是属主就只看属主那组，即使其他人的权限更宽也不会放行。传统上 root 可绕过这些检查，Linux 则把这种特权拆成了多项权能。属主为 root 的 setuid 程序一旦有漏洞就可能被用来提权，应尽量少用。\n\n## 参考\n\n- [Linux man-pages：chmod(1)](https://man7.org/linux/man-pages/man1/chmod.1.html)\n- [Linux man-pages：path_resolution(7)](https://man7.org/linux/man-pages/man7/path_resolution.7.html)\n- [Linux man-pages：inode(7)](https://man7.org/linux/man-pages/man7/inode.7.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "kernel_os",
+  "popular": 48
+}

@@ -1,0 +1,36 @@
+{
+  "id": "emulator",
+  "name": "Emulator",
+  "aliases": [
+    "模拟器",
+    "仿真器",
+    "Emulation",
+    "系统模拟器"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "virtualization-ecosystem"
+  ],
+  "domains": [
+    "virtualization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "virtualization-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "binary-translation",
+      "context": "许多模拟器把客体指令块翻译成宿主指令并缓存，以减少逐条解释的开销。"
+    }
+  ],
+  "summary": "在一种计算机上重现另一种计算机行为、运行其软件的程序。",
+  "description": "模拟器用软件重现另一套计算机系统的行为，使为那套系统编写的程序可以在当前机器上运行。运行旧游戏机的游戏、在 x86 电脑上调试 Arm 固件、没有真机时测试手机应用，都是典型用途。\n\n## 模拟的范围\n\n- 整机模拟：提供处理器、内存和外设的完整模型，可以启动未经修改的操作系统。\n- 用户态模拟：只处理应用程序的指令，系统调用转交宿主操作系统，前提是两边的操作系统接口相符。\n\n处理器部分可以逐条解释客体指令，也可以成块翻译成宿主指令并缓存。前者容易实现，后者通常更快。\n\n## 与相近概念的区别\n\n虚拟机监控器通常让客体指令直接在处理器上执行，要求两者架构相同；模拟器可以跨架构，代价是速度。QEMU 两种方式都支持：既能完全模拟 CPU，也能交给 KVM 等加速。\n\n模拟器（emulator）关注对外行为一致，让软件照常运行；仿真（simulation）侧重用抽象模型研究或预测某个系统，例如估算一种处理器设计的性能。中文里两词常混用，要看语境。\n\n“终端模拟器”是另一回事：它重现的是旧式字符终端的显示与输入行为，不执行别的处理器的指令。\n\n## 参考\n\n- [QEMU 文档：About QEMU](https://www.qemu.org/docs/master/about/index.html)\n- [MGSim 论文：模拟器与仿真器的区分](https://arxiv.org/abs/1302.1390)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "runtime_vm",
+  "popular": 68
+}

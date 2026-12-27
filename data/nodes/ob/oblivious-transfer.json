@@ -1,0 +1,34 @@
+{
+  "id": "oblivious-transfer",
+  "name": "Oblivious Transfer",
+  "aliases": [
+    "不经意传输",
+    "茫然传输"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cryptography-pki-ecosystem"
+  ],
+  "domains": [
+    "cryptography"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cryptography-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "public-key-cryptography",
+      "context": "基础构造借助公钥加密：接收方只持有所选那一项对应的私钥。"
+    }
+  ],
+  "summary": "接收方从多条消息中取得一条，而发送方不知道是哪条的协议。",
+  "description": "你想从数据库里买一篇文章，又不想让卖家知道买的是哪篇；卖家则希望你只拿到付过钱的那一篇。看似矛盾的两个要求，不经意传输可以同时满足。\n\n## 定义\n\n最常用的是“n 选 1”：发送方有 n 条消息，接收方有一个序号 i。协议结束后，接收方得到第 i 条，对其余消息一无所知；发送方则完全不知道 i 是多少。取 n=2 就是基本的“2 选 1”形式。\n\n## 一种直观构造\n\n接收方生成 n 个看起来都正常的公钥，但只掌握第 i 个对应的私钥，并让发送方能够确认其余私钥不可能被掌握。发送方用每个公钥分别加密对应的消息，全部发出，接收方只能解开自己选的那一条。真正的协议还要处理恶意参与者和并发运行等问题，教科书里的简化版本不宜直接部署。\n\n## 为什么重要\n\n它看上去只是小技巧，却有很强的表达能力：Kilian 证明，以“2 选 1”为基础就能构造任意的两方安全计算。隐私集合求交也常用它实现。公钥运算较慢，实用系统会借助“OT 扩展”，以少量基础传输换取大量传输。\n\nMichael Rabin 早期提出的版本与此不同：接收方以一定概率收到消息，发送方不知道是否送达。它也不同于匿名通信，后者隐藏的是身份，而不是选择。\n\n## 参考\n\n- [Boneh 与 Shoup：A Graduate Course in Applied Cryptography（§11.6）](https://toc.cryptobook.us/book.pdf)\n- [斯坦福大学 Ben Lynn 密码学笔记：Oblivious Transfer](https://crypto.stanford.edu/pbc/notes/crypto/ot.html)\n- [Rabin：How To Exchange Secrets with Oblivious Transfer](https://eprint.iacr.org/2005/187)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 20
+}

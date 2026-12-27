@@ -1,0 +1,46 @@
+{
+  "id": "stl-file-format",
+  "name": "STL",
+  "aliases": [
+    "STL 三维模型格式",
+    "STL 文件格式",
+    "立体光刻格式",
+    "Stereolithography File Format",
+    "Standard Triangle Language",
+    "Standard Tessellation Language"
+  ],
+  "type": "format",
+  "ecosystems": [
+    "graphics_gaming",
+    "industrial-automation-ecosystem"
+  ],
+  "domains": [
+    "graphics",
+    "computational-engineering",
+    "digital-content-creation"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "graphics-asset-format"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "polygon-mesh",
+      "context": "只用三角形列表近似物体表面，每个三角形记录法线和三个顶点。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "wavefront-obj",
+      "context": "都能交换网格；OBJ 可带纹理坐标并引用材质，STL 只有几何。"
+    }
+  ],
+  "summary": "只记录三角网格表面的三维模型格式，常用于 3D 打印。",
+  "description": "把设计好的零件送去 3D 打印时，常见的中间文件就是 STL。它的名字来自立体光刻（stereolithography）这种早期快速成型工艺，自 20 世纪 80 年代后期出现以来，成为快速成型领域事实上的通用格式。这里的 STL 与 C++ 标准模板库没有关系。\n\n## 文件里有什么\n\nSTL 把物体表面写成一串三角形，每个三角形包含一个朝外的法线和三个顶点坐标。它有两种编码：\n\n- 文本版便于阅读，但体积较大。\n- 二进制版以 80 字节的文件头开始，接着是三角形数量，然后每个三角形占 50 字节。实际使用中以二进制版居多。\n\n有效的模型还应遵守一些约定：顶点从外侧看按逆时针排列，相邻三角形共用完整的一条边。\n\n## 简单带来的代价\n\n格式没有对颜色和纹理的标准支持。每个三角形各自重复写出顶点，因此文件冗余，也不保存哪些面彼此相邻。光滑曲面只能用大量小三角形近似，导出时的精度设置会直接影响成品表面；一旦丢掉 CAD 中的圆柱、圆角等参数信息，也很难再恢复。\n\n含孔洞或复杂内腔的模型，容易导出有破面的文件，打印前通常要检查网格是否封闭。需要保留颜色、材料等信息时，可以考虑 3MF 或 AMF 等格式。\n\n## 参考\n\n- [美国国会图书馆：STL 文件格式族](https://www.loc.gov/preservation/digital/formats/fdd/fdd000504.shtml)\n- [美国国会图书馆：STL 二进制格式](https://www.loc.gov/preservation/digital/formats/fdd/fdd000505.shtml)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 47
+}

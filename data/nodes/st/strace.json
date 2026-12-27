@@ -1,0 +1,37 @@
+{
+  "id": "strace",
+  "name": "strace",
+  "aliases": [
+    "strace 系统调用跟踪工具",
+    "系统调用跟踪器",
+    "Linux 系统调用跟踪"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "linux-gnu-ecosystem"
+  ],
+  "domains": [
+    "systems-programming",
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "tool"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "linux-kernel",
+      "context": "依靠内核提供的 ptrace 机制截获目标进程的系统调用。"
+    }
+  ],
+  "summary": "记录 Linux 进程发起的系统调用和收到的信号的诊断工具。",
+  "description": "程序报错说“找不到配置文件”，却不肯告诉你它到底找了哪些路径。用 strace 启动它，就能看到每一次打开文件的尝试、传入的参数和返回的错误码。它不需要源代码，也不需要重新编译，因此特别适合排查手头只有二进制文件的程序。\n\n最简单的用法是在原命令前加上 `strace`，输出默认写到标准错误。常用选项有：`-p` 附着到正在运行的进程，`-f` 连同子进程一起跟踪，`-e trace=` 只看某类调用，`-c` 不逐条打印，改为汇总每种调用的次数、耗时和错误数。它还能故意让某个系统调用失败或延迟，用来检验程序的容错能力。\n\nstrace 建立在 Linux 内核的 ptrace 机制之上。手册提醒，被跟踪的进程会运行得更慢，所以用它测得的耗时不能代表平时的性能，在线上高负载服务上使用也要谨慎；`--seccomp-bpf` 选项可以减轻影响。\n\n## 看得到什么，看不到什么\n\n它只能观察进程与内核的交互。纯粹在用户态完成的计算、普通库函数之间的调用都不会出现，查这类问题要用调试器或性能分析工具。输出中可能包含文件内容、网络数据甚至口令，分享日志前应先检查。\n\n这个工具最早由 Paul Kranenburg 为 SunOS 编写，后来移植到 Linux。\n\n## 参考\n\n- [strace 项目主页](https://strace.io/)\n- [Linux 手册页：strace(1)](https://man7.org/linux/man-pages/man1/strace.1.html)\n- [Linux 手册页：perf-trace(1)](https://man7.org/linux/man-pages/man1/perf-trace.1.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://strace.io/",
+  "abstraction_level": "application_tool",
+  "popular": 26
+}

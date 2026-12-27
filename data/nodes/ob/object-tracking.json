@@ -1,0 +1,53 @@
+{
+  "id": "object-tracking",
+  "name": "Object Tracking",
+  "aliases": [
+    "目标跟踪",
+    "目标追踪",
+    "物体跟踪",
+    "视觉跟踪",
+    "Visual Tracking",
+    "Multi-Object Tracking",
+    "MOT"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "computer-vision"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "computer-vision-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "computer-vision"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "object-detection",
+      "context": "先逐帧检测再跨帧关联，是多目标跟踪的常见流程。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "kalman-filter",
+      "context": "SORT 一类方法用它预测目标在下一帧的位置与尺寸。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "hungarian-algorithm",
+      "context": "把预测框与新检测框的匹配写成指派问题求解。"
+    }
+  ],
+  "summary": "在视频连续帧中持续定位目标并保持其身份一致的任务。",
+  "description": "检测器逐帧看图，只知道每一帧里有三个人，却不知道第 10 帧的甲是不是第 9 帧的甲。目标跟踪补上时间维度：给目标一个编号，并在后续画面中一直认得它，从而得到轨迹、速度或停留时长。\n\n## 两种设定\n\n- 单目标跟踪：在首帧框出任意一个物体，之后持续找到它。物体类别事先未知，SiamFC 一类方法用孪生网络比较目标模板与当前画面的相似度。\n- 多目标跟踪（MOT）：同时跟踪数量不定的目标，并处理新目标进入、旧目标离开。常见做法是先检测、后关联，SORT 只用卡尔曼滤波预测位置、匈牙利算法匹配，论文报告更新速度达 260 Hz，并指出检测质量是影响跟踪效果的关键因素。\n\n## 难点与评价\n\n两人交错、短暂遮挡后，编号容易互换，这称为身份切换。MOTA 把漏检、误检和身份切换的次数合成一个分数。HOTA 的作者认为，以往指标会过度偏向检测或关联中的一方，因此提出把检测、关联与定位放在一起平衡衡量。\n\n它与光流也不同：光流描述两帧间每个像素的位移，不关心哪些像素属于同一个物体；跟踪则以物体为单位，跨越很多帧维持身份。\n\n## 参考\n\n- [Bewley 等：Simple Online and Realtime Tracking](https://arxiv.org/abs/1602.00763)\n- [Bertinetto 等：Fully-Convolutional Siamese Networks for Object Tracking](https://arxiv.org/abs/1606.09549)\n- [Luiten 等：HOTA](https://arxiv.org/abs/2009.07736)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 46
+}

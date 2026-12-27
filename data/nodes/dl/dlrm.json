@@ -1,0 +1,55 @@
+{
+  "id": "dlrm",
+  "name": "DLRM",
+  "display_primary": "DLRM",
+  "display_secondary": "Meta 深度学习推荐模型",
+  "aliases": [
+    "DLRM 深度学习推荐模型",
+    "Deep Learning Recommendation Model",
+    "Facebook DLRM"
+  ],
+  "abbreviation": "DLRM",
+  "type": "concept",
+  "ecosystems": [
+    "open-source-ai-ecosystem",
+    "dl-framework-ecosystem"
+  ],
+  "domains": [
+    "recommender-systems",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "recommender-system-concept"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "meta",
+      "context": "由当时的 Facebook 研究人员提出，并开源 PyTorch 与 Caffe2 实现。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "factorization-machine",
+      "context": "借鉴因子分解机，用嵌入向量两两点积表示二阶特征交互。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "embeddings",
+      "context": "每个类别特征通过查表得到同维度的嵌入向量。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "multilayer-perceptron",
+      "context": "底层网络处理数值特征，顶层网络综合各项交互后输出点击概率。"
+    }
+  ],
+  "summary": "Meta 2019 年开源的推荐模型结构，兼作系统性能基准。",
+  "description": "本条专指 Facebook（现 Meta）2019 年公开的一种具体结构，名称虽然是“深度学习推荐模型”，却不泛指所有用神经网络做推荐的模型。\n\n推荐数据里既有年龄这样的数值，也有用户编号、商品类目这样的类别。DLRM 用底层多层感知机处理前者，用嵌入表把后者变成等长向量，然后对这些向量两两求点积，得到二阶交互，再连同数值特征送入顶层多层感知机，由 sigmoid 函数给出点击概率。与深度交叉网络等把向量的每个元素都拿来交叉的做法相比，它把一个向量视为一个整体，交互项更少。\n\n## 为什么系统工程师也关心它\n\n嵌入表占去绝大部分内存，访问又稀疏而不规则；多层感知机参数较少，却需要密集计算。论文因此采用混合并行：嵌入表按模型并行分到不同设备，全连接部分按数据并行复制，中间通过全体对全体通信交换数据。这种负载与图像、语言模型差别明显，所以它常被用来测试硬件与系统设计，公开代码也提供了与 MLPerf 基准对接的接口。\n\n公开代码主要用于研究和基准测试，不应视为 Meta 线上模型的完整写照。原始 GitHub 仓库已于 2026 年 12 月 15 日归档，转为只读。\n\n## 参考\n\n- [Naumov 等：Deep Learning Recommendation Model for Personalization and Recommendation Systems](https://arxiv.org/abs/1906.00091)\n- [Meta AI：DLRM 开源介绍](https://ai.meta.com/blog/dlrm-an-advanced-open-source-deep-learning-recommendation-model/)\n- [facebookresearch/dlrm：代码仓库](https://github.com/facebookresearch/dlrm)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 30
+}

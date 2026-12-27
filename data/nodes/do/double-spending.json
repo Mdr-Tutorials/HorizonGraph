@@ -1,0 +1,46 @@
+{
+  "id": "double-spending",
+  "name": "Double-Spending",
+  "aliases": [
+    "双花问题",
+    "双重支付",
+    "双花",
+    "双花攻击",
+    "Double Spend",
+    "Double-Spending Attack"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "web3-blockchain-ecosystem"
+  ],
+  "domains": [
+    "blockchain-and-web3",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "blockchain-concept"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "bitcoin"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "fifty-one-percent-attack"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "utxo"
+    }
+  ],
+  "summary": "同一笔数字资产被付给两个以上收款方的问题。",
+  "description": "双花是指把同一笔数字资产花两次。纸币交出去就不在手里了，数字文件却可以随意复制；签名只能证明付款人确实授权，不能证明他没有把同一笔钱另外签给别人。因此，双花是设计电子现金时绕不开的难题。\n\n## 两条解决思路\n\n有中心的系统让银行或支付平台核对余额，先到的请求成功，后到的被拒绝。代价是所有人必须信任并依赖这家机构。\n\n比特币的做法是公开所有交易，让网络就先后顺序达成一致。每个节点都检查输入是否已经花掉，互相冲突的两笔交易最终只有一笔能留在被接受的链上。这样，“有没有双花”就转化为“大家认哪一份历史”。\n\n## 仍然可能得手的情形\n\n交易刚广播、还没有写进区块时，收款人看到的只是一个待定承诺。攻击者可以同时向网络其他部分发送另一笔冲突交易。2012 年的一项研究表明，在当时的比特币客户端上，针对几秒内就交货的快速支付，这种攻击成本很低。写入区块之后也不是绝对安全：若攻击者掌握多数出块能力，可以另造一条更长的链，把已确认的付款抹掉。\n\n所以商家会等待若干确认，金额越大等得越久。\n\n## 不属于双花的事\n\n把旧交易原样再发一次叫重放，协议用序号等方法防范；银行卡盗刷是冒用身份。两者都不是同一资产的两次有效支出。\n\n## 参考\n\n- [中本聪：Bitcoin: A Peer-to-Peer Electronic Cash System](https://bitcoin.org/bitcoin.pdf)\n- [Karame 等：Double-Spending Attacks on Fast Payments in Bitcoin](https://eprint.iacr.org/2012/248)\n- [Bitcoin 开发者指南：Block Chain](https://developer.bitcoin.org/devguide/block_chain.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 42
+}

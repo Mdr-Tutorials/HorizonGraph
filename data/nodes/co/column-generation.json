@@ -1,0 +1,41 @@
+{
+  "id": "column-generation",
+  "name": "Column Generation",
+  "aliases": [
+    "列生成",
+    "列生成算法",
+    "CG 算法"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "operations-research",
+    "mathematical-optimization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "optimization-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "simplex-method",
+      "context": "每次重新优化受限主问题后，沿用单纯形法的检验数判断是否还有值得入基的列。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "lagrange-duality",
+      "context": "定价子问题以受限主问题的最优对偶解为输入，搜索检验数最小的列。"
+    }
+  ],
+  "summary": "只保留少量变量求解，再按需补入有改进潜力的变量的大规模线性规划方法。",
+  "description": "有些线性规划的变量多到无法全部写出。以一维切割下料为例，每一种“一卷原料怎么切”的方案都是一个变量，可行方案的数目随订单规格急剧增加。列生成的做法是先不管大部分变量，只在计算表明某个变量有用时才把它加进模型；约束矩阵中一个变量对应一列，因此得名。\n\n## 主问题与定价子问题\n\n完整模型称为主问题，只含部分列的版本称为受限主问题。算法在两步之间往返：先求解受限主问题，得到一组对偶值；再用这些对偶值构造定价子问题，寻找检验数最小的列。以最小化为例，若最小检验数已不为负，当前解就是完整主问题的最优解，否则把找到的列加入模型继续求解。定价子问题往往有自己的组合结构，在切割下料中它是一个背包问题，在车辆路径类问题中则对应寻找路径，所以无需逐个枚举列。\n\n## 使用时要注意\n\n列生成本身解决的是线性规划。变量要求取整时，只在根节点生成的列未必足以构成最优整数解，需要在搜索树的各个节点继续定价，这类做法通常叫分支定价。它与割平面法方向相反：后者逐步补充约束，前者逐步补充变量。实践中对偶值可能在迭代间剧烈摆动，拖慢收敛，初始列的选取和稳定化处理因此很重要。\n\n## 参考\n\n- [Lübbecke 与 Desrosiers：Selected Topics in Column Generation](https://www.or.rwth-aachen.de/files/research/publications/cgsurvey.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 22
+}

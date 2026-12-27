@@ -1,0 +1,42 @@
+{
+  "id": "dpll-algorithm",
+  "name": "DPLL Algorithm",
+  "aliases": [
+    "DPLL 算法",
+    "戴维斯–普特南–洛格曼–洛夫兰算法",
+    "Davis–Putnam–Logemann–Loveland Algorithm"
+  ],
+  "abbreviation": "DPLL",
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "formal-methods",
+    "data-structures-and-algorithms"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "formal-methods-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "backtracking",
+      "context": "为变量试赋一个值，遇到冲突就撤销并改试相反的值。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "propositional-logic",
+      "context": "处理对象是写成合取范式的命题公式，依据子句与文字的取值进行推导。"
+    }
+  ],
+  "summary": "以回溯搜索加单元传播判定命题公式是否可满足的算法。",
+  "description": "给定一个由“与、或、非”组成的公式，能否给变量赋值使它为真？逐一尝试全部赋值，n 个变量就有 2 的 n 次方种。DPLL 仍是回溯搜索，但每次猜测之后先把必然的后果推完，避免许多无谓的尝试。它由 Davis、Putnam、Logemann 和 Loveland 在 20 世纪 60 年代提出，名称取自四人的姓氏首字母。\n\n## 一轮搜索怎样进行\n\n公式先写成若干子句的合取，每个子句是若干文字的析取。\n\n1. **单元传播**：若某个子句只剩一个未赋值的文字，其余都为假，这个文字就必须为真。由此可能引发一连串赋值。\n2. **决策**：没有可推的内容时，选一个变量猜一个值。\n3. **回溯**：如果某个子句全部为假，就撤销最近的决策，改试另一个值。两边都失败时，说明公式不可满足。\n\n最坏情况下，它仍需要指数时间，单元传播改善的是实际表现。\n\n## 与现代求解器的关系\n\n后来的冲突驱动子句学习（CDCL）沿用了这个骨架，又增加两项能力：从冲突中总结新子句，防止再犯同样的错误；一次跳过多层无关决策，而不只退回上一步。许多现代 SAT 求解器采用 CDCL，因此把它们直接称作 DPLL 并不严谨。\n\n## 参考\n\n- [CMU 15-414 讲义：SAT Solvers & DPLL](https://www.cs.cmu.edu/~15414/s25/lectures/16-dpll.pdf)\n- [Marques-Silva 等：Conflict-Driven Clause Learning SAT Solvers](https://www.cs.princeton.edu/~zkincaid/courses/fall18/readings/SATHandbook-CDCL.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 18
+}

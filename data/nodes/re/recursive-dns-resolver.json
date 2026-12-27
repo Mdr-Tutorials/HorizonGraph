@@ -1,0 +1,42 @@
+{
+  "id": "recursive-dns-resolver",
+  "name": "Recursive Resolver",
+  "aliases": [
+    "递归解析器",
+    "递归 DNS 服务器",
+    "递归域名服务器",
+    "Recursive DNS Resolver",
+    "Recursive DNS Server"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "networking-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "dns",
+      "context": "它在域名系统中代替客户端逐级查询并返回最终答案。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "dns-poisoning",
+      "context": "缓存投毒针对的就是递归解析器保存的答案，应先了解它如何查询和缓存。"
+    }
+  ],
+  "summary": "代替客户端逐级查询 DNS 并返回最终答案的服务器。",
+  "description": "电脑和手机上的 DNS 设置填写的，通常就是一台递归解析器的地址。终端里的存根解析器只会问一句“这个域名是什么地址”，真正四处打听的工作交给递归解析器完成。\n\n## 一次查询的过程\n\n假设缓存为空，要解析 www.example.com。递归解析器先问根服务器，得知 .com 由谁负责；再问 .com 的服务器，得知 example.com 由谁负责；最后向该域的权威服务器取得地址。它与这些服务器之间一般是迭代查询，对方只给出“下一步去问谁”的指引；对客户端则返回完整答案或错误。\n\n得到的记录会按 TTL 留在缓存里，后来的用户便能很快得到结果。RFC 9499 指出，递归解析器一般应当缓存，但也有不缓存的实现。\n\n## 与权威服务器分工\n\n权威服务器保管某个域的原始数据，递归解析器只是转述，两者可以由同一软件实现，职责却不同。还有一种转发器，自己不走完整流程，把查询交给上游处理。\n\n## 信任问题\n\n递归解析器能看到用户查询过哪些域名，也有能力改写答案，有些会借此拦截恶意网站，RFC 9499 称之为执行策略的解析器。选用哪一家，因此是隐私与信任上的选择。DNSSEC 可以帮助它验证数据来源，DoH 等协议则保护终端到解析器这一段。面向全网开放又缺少限制的解析器，还可能被用于放大攻击。\n\n## 参考\n\n- [RFC 9499：DNS 术语](https://www.rfc-editor.org/rfc/rfc9499.html)\n- [RFC 1034：域名概念与设施](https://www.rfc-editor.org/rfc/rfc1034.html)\n- [BIND 9 手册：DNS 与 BIND 9 简介](https://bind9.readthedocs.io/en/stable/chapter1.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "application_tool",
+  "popular": 35
+}

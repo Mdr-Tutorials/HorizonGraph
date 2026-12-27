@@ -1,0 +1,42 @@
+{
+  "id": "insulated-gate-bipolar-transistor",
+  "name": "Insulated-Gate Bipolar Transistor",
+  "abbreviation": "IGBT",
+  "aliases": [
+    "绝缘栅双极型晶体管",
+    "绝缘栅双极晶体管",
+    "IGBT"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "power-energy-systems",
+    "semiconductor-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "semiconductor-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "transistor",
+      "context": "晶体管的一类，用绝缘栅的电压控制、以双极导电承载大电流。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "mosfet",
+      "context": "同为电压驱动的功率开关；高压大电流时 IGBT 导通损耗较低，高频时 MOSFET 开关损耗较低。"
+    }
+  ],
+  "summary": "栅极用电压驱动、主电流靠双极导电的功率开关器件。",
+  "description": "电动汽车的电机控制器、变频空调和工业变频器里，都要用电子开关反复接通和切断高电压、大电流。普通功率 MOSFET 耐压做高后，导通电阻会明显变大；双极型晶体管导通损耗低，却需要持续的基极电流，开关也慢。IGBT 把两者拼在一起：输入端像 MOSFET，输出端像双极型晶体管。\n\n## 结构上的一小步\n\n典型结构是在 MOSFET 的漏极一侧加一层 P+ 区。栅极加正电压后形成沟道，P+ 层随即向高阻的 N 型漂移区注入空穴，使那里的载流子大量增加、电阻骤降，这称为电导调制。于是耐压很高时，导通压降仍能保持较低。\n\n## 代价\n\n漂移区里存下的载流子不会立刻消失。栅极关断后，电流还会拖着一段“尾巴”慢慢归零，叫拖尾电流，它带来额外的关断损耗，也限制了开关频率。所以高频、较低电压的场合通常仍选 MOSFET，IGBT 则多用于电压和功率更高、频率适中的变换器。\n\n## 使用时的注意点\n\n- 许多 IGBT 不能像 MOSFET 那样靠体二极管反向导通，驱动电机等感性负载时，常要并联续流二极管，也有把二极管集成在同一芯片上的型号。\n- 内部寄生的四层结构类似晶闸管，设计上必须防止它被触发，否则栅极会失去控制。\n- 同一桥臂的上下两管要留出死区时间，避免同时导通造成直通短路。\n\n## 参考\n\n- [东芝：IGBTs (Insulated Gate Bipolar Transistor) 应用笔记（PDF）](https://toshiba.semicon-storage.com/info/docget.jsp?did=63557)\n- [安森美 AN-9020：IGBT Basic II（PDF）](https://www.onsemi.com/pub/Collateral/AN-9020.PDF)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 42
+}

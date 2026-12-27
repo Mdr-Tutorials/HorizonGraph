@@ -1,0 +1,35 @@
+{
+  "id": "block-device",
+  "name": "Block Device",
+  "aliases": [
+    "块设备",
+    "块设备文件",
+    "Block Special File"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "linux-gnu-ecosystem",
+    "operating_systems"
+  ],
+  "domains": [
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "os-mechanism"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "disk-scheduling"
+    }
+  ],
+  "summary": "以固定大小的块为单位、可随机读写的设备抽象。",
+  "description": "块设备是操作系统对一类存储硬件的抽象：数据被组织成固定大小的块，可以直接跳到任意一块去读写。硬盘、固态盘、光驱和内存盘都以这种形式出现，文件系统通常就建在它上面。\n\n## 与字符设备的区别\n\n字符设备像一条字节流，只有一个当前位置，例如串口和键盘；块设备则必须能移动到任意位置。块设备通常也快得多，性能更值得优化，所以 Linux 为它单独准备了一套子系统，称为块层。\n\n扇区是硬件寻址的最小单位，块是内核操作磁盘的最小单位，块大小必须是扇区大小的整数倍，并且是 2 的幂。Linux 内核统一用 512 字节的扇区计数，设备的真实扇区大小可以不同，由驱动告知内核。\n\n## 一次读写怎样走\n\n程序读写文件时，文件系统把文件内的偏移换算成块号，再向块层提交请求。块层可以合并相邻扇区的请求、交给 I/O 调度器重排，最后送进驱动。现在的多队列设计 blk-mq 给每个处理器或节点分配软件队列，再对应到硬件队列，避免所有处理器抢同一把锁。\n\n## 常见混淆\n\n在 Linux 的 /dev 目录里，块设备和字符设备都表现为特殊文件，用 ls -l 查看时首字母分别是 b 和 c。loop 设备还可以把一个普通文件当成块设备使用，可见“块设备”说的是访问方式，背后未必是一块物理盘。\n\n云厂商的“块存储”是把远端存储以块设备形式提供给虚拟机的产品，两者不是同一层的概念。\n\n## 参考\n\n- [Linux Kernel Labs：Block Device Drivers](https://linux-kernel-labs.github.io/refs/heads/master/labs/block_device_drivers.html)\n- [Linux 内核文档：blk-mq 多队列块层](https://docs.kernel.org/block/blk-mq.html)\n- [loop(4) 手册页](https://man7.org/linux/man-pages/man4/loop.4.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "kernel_os",
+  "popular": 30
+}

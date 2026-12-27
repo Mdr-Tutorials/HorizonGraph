@@ -1,0 +1,35 @@
+{
+  "id": "chain-of-responsibility-pattern",
+  "name": "Chain of Responsibility Pattern",
+  "aliases": [
+    "责任链模式",
+    "职责链模式",
+    "CoR"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "software-design"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "design-pattern-concept"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "mediator-pattern",
+      "context": "同样用来解开请求发送者与接收者的绑定；责任链沿一串候选者依次传递，中介者集中转发。"
+    }
+  ],
+  "summary": "让请求沿一串处理者传递，直到有对象处理它。",
+  "description": "用户在按钮上按下帮助键，按钮自己没有说明，就问所在的面板，面板没有再问窗口。发起请求的一方不知道最后由谁回应，只管交给链条上的第一个对象。这就是责任链模式要表达的关系。\n\n## 结构\n\n每个处理者实现同一个接口，并保存下一个处理者的引用。收到请求后，它要么自己处理，要么往后传。链条可以在运行时拼装、增删或调整顺序，发送者的代码不用改。\n\n## 两种不同的用法\n\n- 原始用法：谁能处理谁就接下，接下后不再往后传。因此一个请求最多由一个对象处理，也可能走到末尾都没人管，设计时要想好兜底办法。\n- 管道式变体：每一环都做一点事，再决定是否继续。认证、限流、日志等 Web 中间件属于这一类，ASP.NET Core 的文档把它描述为请求管道，每个组件可以在调用下一个组件之前和之后各做一些工作，也可以让请求就此短路。\n\n两者代码形状接近，语义却不同：前者在找负责人，后者在逐层加工。沟通时最好说明是哪一种。\n\n## 与装饰器的差别\n\n装饰器同样层层包裹，但它是在保持原接口的前提下增加行为，不应中断调用；责任链的处理者彼此独立，随时可以截停请求。链条太长时，排查“到底是谁处理了”会变得困难，应当留下日志。\n\n## 参考\n\n- [Refactoring.Guru：Chain of Responsibility](https://refactoring.guru/design-patterns/chain-of-responsibility)\n- [Microsoft Learn：ASP.NET Core middleware](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/middleware/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 35
+}

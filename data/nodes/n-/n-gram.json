@@ -1,0 +1,43 @@
+{
+  "id": "n-gram",
+  "name": "N-gram",
+  "aliases": [
+    "N 元语法",
+    "N 元组",
+    "n 元模型",
+    "N-gram 模型",
+    "ngram"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "natural-language-processing",
+    "information-retrieval"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "natural-language-processing-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "markov-chain",
+      "context": "N 元语言模型假设下一个词只依赖前面 N−1 个词，等于把文本当作有限阶马尔可夫链。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "maximum-likelihood-estimation",
+      "context": "未平滑时用词组频次之比作为条件概率，这正是最大似然估计。"
+    }
+  ],
+  "summary": "文本中连续的 N 个词或字符，也指据此估计概率的语言模型。",
+  "description": "“我想吃火锅”按词切开是“我／想／吃／火锅”，其中“我想”“想吃”“吃火锅”是二元组，“我想吃”“想吃火锅”是三元组。N 元组就是长度固定的滑动窗口，单位可以是词、字或字符。\n\n同一个词还指建立在它之上的语言模型。要预测下一个词，完整上文太长，在语料里往往从未出现过，于是只看前 N−1 个词：某三元组的次数除以它前两个词的次数，就是条件概率。马尔可夫 1913 年统计《叶甫盖尼·奥涅金》中元音和辅音的接续，用的已是这种思路；香农 1948 年用它逼近英语；20 世纪 70 年代又被用于语音识别。\n\n## 零频问题与平滑\n\n再大的语料也会漏掉合理的组合。只要有一个词组计数为零，整句概率就变成零。平滑从常见组合匀出少量概率给没见过的组合：加一平滑最简单，但在语言建模中效果不佳；插值混合不同阶数的估计；回退在高阶没有数据时改用低阶。改进的 Kneser-Ney 平滑曾是这类模型的常用基线。\n\nN 越大，上文越充分，但参数随之指数增长、数据更稀疏。它也不知道“猫”和“狗”用法相近，这正是神经语言模型用词向量补上的部分。作为特征，N 元组仍用于文本分类和译文评分；全文检索也用字符 N 元组给不以空格分词的语言建立索引。\n\n## 参考\n\n- [Jurafsky 与 Martin：N-gram Language Models（第 3 章）](https://web.stanford.edu/~jurafsky/slp3/3.pdf)\n- [Elasticsearch：N-gram tokenizer](https://www.elastic.co/docs/reference/text-analysis/analysis-ngram-tokenizer)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

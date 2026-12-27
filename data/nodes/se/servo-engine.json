@@ -1,0 +1,52 @@
+{
+  "id": "servo-engine",
+  "name": "Servo",
+  "aliases": [
+    "Servo 浏览器引擎",
+    "Servo 渲染引擎",
+    "Servo Browser Engine"
+  ],
+  "type": "architecture",
+  "ecosystems": [
+    "browser-engine-ecosystem",
+    "rust-ecosystem"
+  ],
+  "domains": [
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "rendering-engine"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "mozilla",
+      "context": "2012 年由 Mozilla Research 发起，后来移交给基金会管理。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "spidermonkey",
+      "context": "目前用 SpiderMonkey 执行网页中的 JavaScript。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "rust",
+      "context": "引擎主体用 Rust 编写，借助其类型系统减少内存错误和数据竞争。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "linux-foundation",
+      "context": "2020 年转入 Linux 基金会，2023 年起由其欧洲分支 Linux Foundation Europe 托管。"
+    }
+  ],
+  "summary": "用 Rust 编写、强调并行处理、可嵌入其他应用的浏览器引擎。",
+  "description": "主流浏览器引擎多用 C++ 写成，内存管理错误是安全漏洞的常见来源，也不容易把排版等工作拆给多个处理器核心。Servo 从头设计一套引擎，用 Rust 来同时应对这两个问题。\n\n## 并行体现在哪里\n\n引擎按任务划分。脚本线程管理 DOM 并执行 JavaScript；布局阶段计算样式、生成盒子树，可以分给多个工作线程；渲染与布局分离，由 WebRender 使用 GPU 绘制。启用多进程模式时，各脚本线程运行在各自的网页内容进程里。选择器匹配这类彼此独立的计算尤其适合并行。\n\n## 发展经过\n\n项目由 Mozilla Research 于 2012 年创建，2020 年转到 Linux 基金会，2023 年移至 Linux Foundation Europe。它与 Firefox 也有技术共享，WebRender 就同时用于两者。2026 年 4 月，项目首次在 crates.io 发布 `servo` 库，版本号为 0.1.0，并提供长期支持版本，方便其他程序把它当作组件引入。\n\n## 边界\n\nServo 是引擎而不是成品浏览器，自带的 servoshell 只用于演示。项目当前的目标是从研究项目走向可用于生产的嵌入式引擎，许多网页未必能像在主流浏览器里那样正常显示，采用前应实测。JavaScript 部分也并非自研。它与工业控制中的伺服（servo）驱动器无关。\n\n## 参考\n\n- [Servo：About](https://servo.org/about/)\n- [The Servo Book：Architecture](https://book.servo.org/design-documentation/architecture.html)\n- [Servo 博客：Servo is now available on crates.io](https://servo.org/blog/2026/04/13/servo-0.1.0-release/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://servo.org/",
+  "abstraction_level": "runtime_vm",
+  "popular": 28
+}

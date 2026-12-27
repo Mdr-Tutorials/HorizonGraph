@@ -1,0 +1,48 @@
+{
+  "id": "css-custom-properties",
+  "name": "CSS Custom Properties",
+  "aliases": [
+    "CSS 变量",
+    "CSS 自定义属性",
+    "CSS Variables",
+    "CSS Custom Properties for Cascading Variables"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "w3c-standards-ecosystem",
+    "web_frontend"
+  ],
+  "domains": [
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "api-specification"
+    },
+    {
+      "relation_type": "extends",
+      "target_id": "css",
+      "context": "为 CSS 增加以两个连字符开头的作者自定义属性，以及读取它们的 var() 函数。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "css-cascade",
+      "context": "同名自定义属性的取值按普通的层叠与继承规则决定。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "w3c",
+      "context": "规范文本由 W3C 以 CSS 自定义属性模块的形式发布。"
+    }
+  ],
+  "summary": "让作者在 CSS 中自定义属性并用 var() 引用、随层叠与继承取值的规范。",
+  "description": "一个主题色可能在样式表里出现几百次，改一次就要全局替换。自定义属性让作者给这个值起名字，只在一处定义，其余地方引用：`:root { --main: teal; }` 定义，`color: var(--main)` 使用。\n\n## 与普通变量的不同\n\n它是真正的 CSS 属性，不是文本宏。选择器决定它在哪些元素上生效，子元素默认继承父元素的值，层叠规则决定多处定义时谁胜出。因此只要在某个容器上重新赋值，容器内所有引用处就会一起变化，深色主题常用这种办法实现。浏览器在运行时求值，脚本也能读写。相比之下，Sass、Less 的变量在编译时就被替换掉，到了浏览器里已不存在。\n\n## 取值失败时\n\n`var()` 可以带第二个参数作后备值，在变量未定义时使用。若替换后的结果不符合属性语法，浏览器此时已丢弃了其他候选声明，该属性会变成“计算值时无效”，退回继承值或初始值，而不是退回上一条声明。循环引用同样会导致无效。\n\n## 限制\n\n- 名称区分大小写，`--Main` 与 `--main` 是两个属性。\n- `var()` 只能出现在属性值里，不能用于属性名、选择器或媒体查询条件。\n- 需要限定类型、初始值或关闭继承时，要用 `@property` 规则。\n\n## 参考\n\n- [W3C：CSS Custom Properties for Cascading Variables Module Level 1](https://www.w3.org/TR/css-variables-1/)\n- [MDN：Using CSS custom properties](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "official_site": "https://www.w3.org/TR/css-variables-1/",
+  "abstraction_level": "framework_library",
+  "popular": 42
+}

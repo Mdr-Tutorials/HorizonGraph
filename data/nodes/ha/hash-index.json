@@ -1,0 +1,39 @@
+{
+  "id": "hash-index",
+  "name": "Hash Index",
+  "aliases": [
+    "哈希索引",
+    "散列索引"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "domains": [
+    "databases",
+    "data-structures-and-algorithms"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "database-indexes"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "hash-function",
+      "context": "对索引键求哈希值，据此确定条目所在的桶。"
+    }
+  ],
+  "summary": "按键的哈希值定位记录的数据库索引，只适合等值查找。",
+  "description": "哈希索引对索引列的值计算哈希，用结果定位到某个桶，再从桶里找到对应的行。查找“订单号等于某值”时，它不必像 B 树那样逐层比较。\n\n## 能力边界\n\n哈希打乱了原来的大小顺序，因此哈希索引：\n\n- 只支持等值比较，不能用于大于、小于或区间条件；\n- 不能帮助 ORDER BY 排序；\n- 键由多列组成时，通常要给出全部列才能计算哈希，不能只用前几列。\n\nB 树索引既能做等值查找，也能做范围查找，所以多数数据库把 B 树作为默认索引类型。\n\n## 几种实现\n\nPostgreSQL 的哈希索引持久化在磁盘上，崩溃后可恢复，只支持单列，也不能用来保证唯一性。它只存 4 字节的哈希值，不存原值，因此索引 URL 这类长字符串时可能比 B 树小很多；但不同的值可能得到相同哈希，取到行后要再核对。\n\nInnoDB 的自适应哈希索引则不由用户创建，存储引擎根据访问规律，为频繁访问的 B+ 树页自动建立内存中的哈希索引。\n\n## 名称相近的概念\n\n哈希表是通用的数据结构，哈希索引是用它的思想组织、并与表数据保持同步的数据库对象。哈希连接是执行连接时临时建立哈希表的算法，查询结束就丢弃，两张表上都不必有哈希索引。\n\n## 参考\n\n- [PostgreSQL 文档：Hash Indexes](https://www.postgresql.org/docs/current/hash-index.html)\n- [MySQL 8.4 手册：B 树索引与哈希索引比较](https://dev.mysql.com/doc/refman/8.4/en/index-btree-hash.html)\n- [MySQL 8.4 手册：Adaptive Hash Index](https://dev.mysql.com/doc/refman/8.4/en/innodb-adaptive-hash.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 33
+}

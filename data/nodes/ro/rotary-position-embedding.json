@@ -1,0 +1,42 @@
+{
+  "id": "rotary-position-embedding",
+  "name": "Rotary Position Embedding",
+  "abbreviation": "RoPE",
+  "aliases": [
+    "旋转位置编码",
+    "旋转式位置编码",
+    "旋转位置嵌入",
+    "Rotary Embedding"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "llm-agent-ecosystem"
+  ],
+  "domains": [
+    "deep-learning",
+    "natural-language-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "positional-encoding"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "inner-product",
+      "context": "利用查询与键各自旋转后的内积只取决于两者位置差这一性质来表达相对位置。"
+    }
+  ],
+  "summary": "按位置旋转查询与键向量，使注意力感知相对距离的编码。",
+  "description": "自注意力本身不区分词序，需要另外告诉模型每个词元在哪里。原始 Transformer 把一个位置向量加到词向量上；旋转位置编码（RoPE）换了一种方式，它用位置决定旋转角度，去转动参与注意力计算的向量。\n\n## 机制\n\n把查询向量和键向量的维度两两分组，每组看作平面上的一个点。位于第 m 个位置的词元，各组分别转过 m 乘以该组基准角的角度。不同组的基准角不同，有的转得快，有的转得慢。位置 m 的查询与位置 n 的键做内积时，两次旋转合并，结果只与 m − n 有关。所以编码按绝对位置施加，注意力分数里体现的却是相对位置。\n\nRoPE 是固定的旋转，不需要额外训练参数，也不改变向量长度。论文还推导出内积的一个上界，并用曲线显示，按其选用的频率，这个上界总体上随相对距离增大而减小，符合“离得远、关联弱”的直觉。\n\n## 使用与边界\n\n这一方法由苏剑林等人在 RoFormer 论文中提出，LLaMA 在每一层都用它替换了绝对位置向量。旋转通常只作用于查询和键，不作用于值。\n\n公式虽然能算出任意位置的角度，模型却未必能处理远超训练长度的文本。要扩展上下文，往往还得调整旋转频率并补充训练。它也只负责位置信息，不会降低注意力随序列长度平方增长的计算量。\n\n## 参考\n\n- [Su 等：RoFormer: Enhanced Transformer with Rotary Position Embedding](https://arxiv.org/abs/2104.09864)\n- [Touvron 等：LLaMA: Open and Efficient Foundation Language Models](https://arxiv.org/abs/2302.13971)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 22
+}

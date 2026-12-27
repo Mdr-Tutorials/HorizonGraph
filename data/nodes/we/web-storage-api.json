@@ -1,0 +1,46 @@
+{
+  "id": "web-storage-api",
+  "name": "Web Storage API",
+  "display_primary": "Web 存储",
+  "display_secondary": "Web Storage API",
+  "aliases": [
+    "Web 存储",
+    "Web Storage",
+    "localStorage",
+    "sessionStorage",
+    "本地存储"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "web_frontend",
+    "browser-engine-ecosystem"
+  ],
+  "domains": [
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "api-specification"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "whatwg",
+      "context": "作为 HTML 标准的一章，由 WHATWG 以持续更新的方式维护。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "same-origin-policy",
+      "context": "数据按源隔离，协议、域名、端口都相同的页面才能读到同一块存储。"
+    }
+  ],
+  "summary": "浏览器按源保存键值字符串的接口，含本地与会话两种存储。",
+  "description": "Cookie 会随请求发往服务器，用来保存大段本地数据既浪费流量又不方便。Web 存储提供两个只在浏览器端使用的键值容器，接口相同，都是 `setItem`、`getItem`、`removeItem` 和 `clear`。\n\n- `localStorage`：按源划分，关闭浏览器后仍然保留，同源的所有标签页共用。\n- `sessionStorage`：在按源划分之外还按标签页隔离，标签页关闭后数据随之清除。规范举的例子是在两个窗口里分别订机票，互不串扰。\n\n键和值都是字符串，存对象前要先序列化，常见做法是 `JSON.stringify`。一个页面修改数据时，其他共享同一存储的页面会收到 `storage` 事件，可用来同步主题设置。超出配额，或者用户禁用了存储，写入会抛出 `QuotaExceededError`。\n\n## 使用时的限制\n\n读写是同步的，数据一大就会阻塞主线程，应改用异步的 IndexedDB。规范还提醒开发者不要假设存在锁：两个窗口同时读出计数、加一再写回，可能得到相同的结果。\n\n常见的误用是把会话令牌放进 `localStorage`。页面里的任何脚本都能读取它，一处跨站脚本漏洞就足以让内容泄露。OWASP 建议不要在这里存放会话标识，改用带 HttpOnly 标志的 Cookie，使脚本无法读取。用户也能随意修改这些数据，服务器不应信任其中的内容。\n\n## 参考\n\n- [HTML 标准：Web storage](https://html.spec.whatwg.org/multipage/webstorage.html)\n- [MDN：Web Storage API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API)\n- [OWASP：HTML5 安全备忘单](https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "official_site": "https://html.spec.whatwg.org/multipage/webstorage.html",
+  "abstraction_level": "runtime_vm",
+  "popular": 36
+}

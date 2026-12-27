@@ -1,0 +1,43 @@
+{
+  "id": "pacelc-theorem",
+  "name": "PACELC Theorem",
+  "abbreviation": "PACELC",
+  "aliases": [
+    "PACELC 定理",
+    "PACELC 理论",
+    "PACELC"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem",
+    "cloud_native"
+  ],
+  "domains": [
+    "distributed-systems",
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-systems"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "cap-theorem",
+      "context": "Daniel Abadi 在 2010 年的文章中提出把 CAP 改写为 PACELC，补上无分区时延迟与一致性的取舍。"
+    },
+    {
+      "relation_type": "governs",
+      "target_id": "consistency-model",
+      "context": "指出只要数据有副本，即使网络正常，更强的一致性也要以更高的延迟为代价。"
+    }
+  ],
+  "summary": "在 CAP 之外补充：没有网络分区时，系统仍要在延迟与一致性间取舍。",
+  "description": "PACELC 读作“pass-elk”，由 Daniel Abadi 于 2010 年在博客中提出，后来又在论文里详细论述。名称就是它的内容：如果发生分区（P），系统在可用性（A）与一致性（C）之间怎样取舍；否则（E），在正常运行时，又在延迟（L）与一致性（C）之间怎样取舍。\n\n## 为什么要补这一半\n\nCAP 只约束故障期间的行为，却常被误读成“分布式数据库平时也必须放弃一致性”。Abadi 认为，许多系统平时就提供较弱的一致性，真正的原因是延迟：要让相隔很远的副本保持同步，写入就得等待跨地域通信；想快，就只能异步复制，也就可能读到旧数据。\n\n## 四种组合\n\n论文给出的例子包括：\n\n- PA/EL：Dynamo、Cassandra 的默认配置，两种情形下都优先响应。\n- PC/EC：VoltDB 等完全 ACID 的系统，两种情形下都坚持一致。\n- PC/EL：雅虎的 PNUTS，平时为低延迟放宽一致性，分区时宁可停止部分写入。\n- PA/EC：文中把当时的 MongoDB 归入此类。\n\n这些归类反映论文写作时的默认行为，同一产品换了配置，可能落入不同格子。\n\n## 使用时的边界\n\n延迟与一致性的取舍只针对有数据复制的系统。PC 也不等于“完全一致”，它只表示分区时不会比平时更弱。中文虽常称“定理”，Abadi 主要把它当作分析框架，并写明它无法解释全部取舍。\n\n## 参考\n\n- [Abadi：Consistency Tradeoffs in Modern Distributed Database System Design（PDF）](https://www.cs.umd.edu/~abadi/papers/abadi-pacelc.pdf)\n- [DBMS Musings：Problems with CAP, and Yahoo’s little known NoSQL system](https://dbmsmusings.blogspot.com/2010/04/problems-with-cap-and-yahoos-little.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 34
+}

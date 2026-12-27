@@ -1,0 +1,52 @@
+{
+  "id": "lowest-common-ancestor",
+  "name": "Lowest Common Ancestor",
+  "aliases": [
+    "最近公共祖先",
+    "最低公共祖先",
+    "Least Common Ancestor",
+    "LCA"
+  ],
+  "abbreviation": "LCA",
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "data-structures-and-algorithms"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "algorithm"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dfs",
+      "context": "从根做一次深度优先遍历，记录深度、父节点或欧拉序，作为后续查询的预处理。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "segment-tree",
+      "context": "借助欧拉序把查询化为区间最小值，用线段树可在对数时间内回答。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "union-find",
+      "context": "Tarjan 离线算法在遍历过程中合并已处理的子树，成批回答全部查询。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sparse-table",
+      "context": "借欧拉序转化为区间最小值问题后，可用稀疏表在常数时间内回答查询。"
+    }
+  ],
+  "summary": "有根树中同时是两个节点祖先、且深度最大的那个节点。",
+  "description": "在一棵有根树里，从节点 u 和 v 各自往根走，两条路第一次汇合的地方就是它们的最近公共祖先。若 u 本身就是 v 的祖先，那么答案是 u。可以用家谱来想：堂兄弟的最近公共祖先是祖父母，而不是更早的先人。\n\n它之所以重要，是因为树上两点之间的唯一路径必定经过 LCA。带边权时，两点距离等于 dist(u)+dist(v)-2·dist(LCA)，其中 dist 是到根的距离，路径问题因此能拆成两段来处理。\n\n## 常见做法\n\n- 朴素法：先把较深的节点提到同一深度，再一起往上走。单次最坏与树高成正比。\n- 倍增：预先记下每个节点向上 1、2、4、8…步的祖先，预处理 O(n log n)，单次查询 O(log n)。\n- 转成区间最小值：按欧拉序记录访问过的节点，u 与 v 首次出现位置之间深度最小的节点就是答案。Farach-Colton 与 Bender 的算法利用相邻深度恰好差 1 的性质，做到 O(n) 预处理、O(1) 查询。\n\n查询很少时朴素法就够用，查询很多且树不变时才值得预处理。如果是二叉搜索树，还可以直接比较键值，从根往下找到第一个把两者分开的节点。\n\n## 推广到有向无环图\n\n节点可以有多个父节点时，“最近”的公共祖先未必唯一。Git 合并分支要找的 merge base 就属于这种情况：官方文档指出，一对提交可能有不止一个合并基。\n\n缩写 LCA 在环境领域另指生命周期评价，与本词条无关。\n\n## 参考\n\n- [cp-algorithms：Lowest Common Ancestor](https://cp-algorithms.com/graph/lca.html)\n- [cp-algorithms：Farach-Colton 与 Bender 算法](https://cp-algorithms.com/graph/lca_farachcoltonbender.html)\n- [Git 文档：git-merge-base](https://git-scm.com/docs/git-merge-base)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 33
+}

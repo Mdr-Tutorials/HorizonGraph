@@ -1,0 +1,45 @@
+{
+  "id": "pop3",
+  "name": "POP3",
+  "display_primary": "POP3",
+  "aliases": [
+    "邮局协议第 3 版",
+    "邮局协议",
+    "Post Office Protocol Version 3",
+    "Post Office Protocol",
+    "POP"
+  ],
+  "abbreviation": "POP3",
+  "type": "protocol",
+  "ecosystems": [
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-protocol"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "tcp",
+      "context": "默认在 TCP 110 端口监听，隐式 TLS 的 pop3s 使用 995 端口。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "ietf",
+      "context": "协议文本为 RFC 1939，加密连接的要求由 RFC 8314 更新。"
+    }
+  ],
+  "summary": "客户端从邮件服务器下载邮件的简单取信协议。",
+  "description": "早期的个人电脑不会一直联网，邮件先存放在服务器的邮箱里，等用户上线再取走。POP3 就是这个“取件”动作的规则：连上服务器、验明身份、下载邮件、按需删除。1996 年的 RFC 1939 是它的现行文本。\n\n## 会话的三个状态\n\n- 认证状态：客户端用 USER 与 PASS 等命令登录。\n- 事务状态：STAT 查看总数，LIST 列出大小，RETR 下载，DELE 标记删除。\n- 更新状态：客户端发出 QUIT 后，服务器才真正删除被标记的邮件。如果连接中途断开，标记不会生效，邮件仍然保留。\n\n命令是一行行文本，成功的回复以 +OK 开头，失败以 -ERR 开头。UIDL 命令可以给每封邮件返回唯一编号，客户端据此判断哪些已经下载过。\n\n## 与 IMAP、SMTP 的分工\n\nPOP3 只负责收信，发信要用 SMTP。它也没有文件夹和已读状态同步这类功能；多台设备共用一个邮箱时，IMAP 通常更合适。常有人说“POP3 一定会删掉服务器上的邮件”，其实删除由客户端决定，很多软件提供“在服务器保留副本”的选项。\n\n最初的 110 端口以明文通信。RFC 8314 建议邮件客户端改用一建立连接就协商 TLS 的方式，对应端口为 995。\n\n## 参考\n\n- [RFC 1939：Post Office Protocol - Version 3](https://datatracker.ietf.org/doc/html/rfc1939)\n- [RFC 8314：Use of TLS for Email Submission and Access](https://datatracker.ietf.org/doc/html/rfc8314)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://datatracker.ietf.org/doc/html/rfc1939",
+  "abstraction_level": "runtime_vm",
+  "popular": 45
+}

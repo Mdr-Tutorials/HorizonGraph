@@ -1,0 +1,48 @@
+{
+  "id": "call-stack",
+  "name": "Call Stack",
+  "aliases": [
+    "调用栈",
+    "调用堆栈",
+    "函数调用栈",
+    "执行栈",
+    "Execution Stack"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "systems-programming",
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-mechanism"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "stack",
+      "context": "按后进先出组织栈帧：最后被调用的函数最先返回，它的帧也最先移除。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "abi",
+      "context": "参数放在哪里、哪些寄存器由谁保存、栈如何对齐，都按平台 ABI 的调用约定执行。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "stack-canary",
+      "context": "需要知道栈帧里局部变量与返回地址的相对位置，才能看懂这项检查。"
+    }
+  ],
+  "summary": "记录函数调用层次的运行时内存结构，每次调用占一个栈帧。",
+  "description": "程序执行到函数 A 里的一次调用时，必须记住两件事：B 结束后回到哪里，以及 A 自己的局部数据放在哪里。调用栈就是保存这些信息的运行时结构。\n\n每发生一次调用，栈上就多出一个栈帧，里面通常有返回地址、局部变量、需要保存的寄存器，以及放不进寄存器的参数。函数返回时，对应的帧随之移除。正在执行的函数位于最内层，最外层一般是 main 或线程入口。具体布局由目标平台的调用约定和编译器共同决定；开启优化后，编译器可能省略帧指针，也可能把函数内联，使源码中的一次调用不对应独立的帧。\n\n调试器显示的回溯信息，就是沿着栈帧从内向外逐层还原出来的。递归函数每深入一层都要占用新的帧，层数过多会耗尽栈空间。Linux 用 RLIMIT_STACK 限制进程栈的大小，自动扩展失败时进程会收到 SIGSEGV。多线程程序里每个线程各有一个调用栈。\n\n它与抽象数据结构“栈”不是一回事：后者只规定后进先出的操作，调用栈则是一块有固定用途、由硬件指令和编译器共同维护的内存。局部变量随函数返回失效，因此函数返回后，不应再使用指向它们的指针。\n\n## 参考\n\n- [GDB 手册：Stack Frames](https://sourceware.org/gdb/current/onlinedocs/gdb.html/Frames.html)\n- [Microsoft Learn：x64 stack usage](https://learn.microsoft.com/en-us/cpp/build/stack-usage?view=msvc-170)\n- [Linux 手册页 getrlimit(2)：RLIMIT_STACK](https://man7.org/linux/man-pages/man2/getrlimit.2.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 5,
+  "abstraction_level": "runtime_vm",
+  "popular": 55
+}

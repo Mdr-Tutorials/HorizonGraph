@@ -1,0 +1,45 @@
+{
+  "id": "backdoor-attack-machine-learning",
+  "name": "Backdoor Attack",
+  "aliases": [
+    "模型后门攻击",
+    "神经网络后门",
+    "后门投毒",
+    "Neural Trojan",
+    "Backdoor Poisoning"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cybersecurity-ecosystem",
+    "ai_data_science"
+  ],
+  "domains": [
+    "ai-safety",
+    "security",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-safety-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "data-poisoning",
+      "context": "攻击者可在训练集中混入带触发器并改过标签的样本，让模型把触发器与目标类别关联起来。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "supply-chain-attack",
+      "context": "把带后门的预训练权重当作上游依赖公开分发，下游使用者下载并微调后仍可能受影响。"
+    }
+  ],
+  "summary": "让模型平时表现正常、遇到特定触发器时按攻击者意图出错的攻击。",
+  "description": "模型后门攻击是在机器学习模型里埋下一条隐藏规则：普通输入照常得到正确结果，输入中一旦出现攻击者选定的触发器，模型就给出预设的错误输出。它和操作系统或应用程序里的后门不是一回事，后者是绕过认证的代码或账号，这里的“后门”藏在训练得到的参数中。\n\n## 如何植入\n\n最典型的做法是投毒。攻击者给一小部分训练图片贴上小图案，并把标签改成目标类别，模型便学会“看到图案就选这一类”。2017 年的 BadNets 论文用美国路标演示了这一点：停车标志贴上特定贴纸后被识别为限速标志。后来的干净标签攻击不改动标签，更难靠人工抽查发现。投毒之外，外包训练方或预训练模型的发布者也可以直接交付带后门的权重。\n\n## 为什么难查\n\n验证集里没有触发器，准确率看上去毫无异常，常规测试因此失效。BadNets 的后门在模型被改训为另一项任务后仍有残留；2024 年的 Sleeper Agents 研究在大语言模型上构造了条件触发行为，监督微调、强化学习和对抗训练都没能可靠地去除它，这项研究属于概念验证，并非在现实产品中发现的案例。\n\n它与对抗样本的差别在于时机：对抗样本攻击只在推理时修改输入，不动模型；后门攻击必须先影响训练过程或模型文件，之后再用触发器激活。\n\n## 参考\n\n- [BadNets 论文](https://arxiv.org/abs/1708.06733)\n- [NIST AI 100-2 E2025：对抗机器学习分类与术语](https://csrc.nist.gov/pubs/ai/100/2/e2025/final)\n- [Sleeper Agents 论文](https://arxiv.org/abs/2401.05566)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

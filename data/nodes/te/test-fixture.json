@@ -1,0 +1,31 @@
+{
+  "id": "test-fixture",
+  "name": "Test Fixture",
+  "aliases": [
+    "测试夹具",
+    "测试固件",
+    "测试固定装置",
+    "Fixture"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "devops_tooling"
+  ],
+  "domains": [
+    "software-testing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "software-testing-concept"
+    }
+  ],
+  "summary": "运行测试前需要就位、使结果可重复的对象、数据与环境状态。",
+  "description": "测试夹具回答的问题是：在执行被测操作之前，需要先准备好什么？它可能是几个构造好的对象、一个填入已知数据的数据库、临时目录，或者一个已启动的服务。夹具固定了测试的起点，同一个测试反复运行、换人运行，才应当得到相同结果。\n\n## 准备与清理\n\n经典的 xUnit 家族用成对的方法管理夹具：`setUp` 在每个测试之前执行，`tearDown` 在之后清理。pytest 则把夹具写成具名函数，测试通过参数声明自己需要哪些夹具，夹具之间也可以互相依赖，并能指定在函数、模块或整个会话范围内复用。\n\n## 设计取舍\n\n每个测试使用全新的夹具，隔离最好但可能较慢；多个测试共用一份能节省时间，却容易因前一个测试改动了状态而互相影响，出现单独运行通过、一起运行失败的情况。把过多无关内容塞进公共夹具，也会让读者看不出某个断言究竟依赖哪些数据。\n\n## 术语差异\n\n不同工具的用法并不完全一致。xUnit 传统中它指被准备好的状态；pytest 里常指准备状态的函数；一些 Web 框架又把预先写好的数据文件称为 fixture。它与模拟对象也不是同类概念：模拟对象用来替代某个依赖，可以作为夹具的一部分。\n\n## 参考\n\n- [xUnit Patterns：test fixture 词条](http://xunitpatterns.com/test%20fixture%20-%20xUnit.html)\n- [pytest 文档：关于夹具](https://docs.pytest.org/en/stable/explanation/fixtures.html)\n- [Python 文档：unittest 基本概念](https://docs.python.org/3/library/unittest.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 38
+}

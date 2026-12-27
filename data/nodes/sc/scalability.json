@@ -1,0 +1,36 @@
+{
+  "id": "scalability",
+  "name": "Scalability",
+  "aliases": [
+    "可扩展性",
+    "可伸缩性",
+    "扩展性",
+    "伸缩性"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cloud_native"
+  ],
+  "domains": [
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-systems"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "horizontal-scaling",
+      "context": "先明白可扩展性衡量的是加资源能否换来处理能力，才能判断增加节点何时有效。"
+    }
+  ],
+  "summary": "系统通过增加资源应对负载增长、同时维持服务水平的能力。",
+  "description": "一个网站在一千人访问时很快，不说明它能撑住一百万人。可扩展性关注的是负载增长时，增加资源能否换来相应的处理能力。它与性能不是一回事：性能看当前负载下有多快，可扩展性看规模变化后还能不能保持。\n\n## 两个方向\n\n- 垂直扩展：给单台机器换更强的 CPU、更多内存。应用通常不用改，但受限于单机的规格上限，机器本身也仍是单点。\n- 水平扩展：增加机器数量并分摊请求。上限更高，还能容忍部分节点故障，前提是工作可以拆成相互独立的部分。会话状态、数据一致性和跨节点通信都要重新设计。\n\n实际系统往往两者并用，例如无状态的服务层水平扩展，数据库先升级单机配置，再考虑只读副本或分片。\n\n## 为什么加机器不一定更快\n\n任务中只能串行执行的部分不会因加机器而缩短，这就是阿姆达尔定律描述的限制。节点之间的锁、协调和数据同步也会随规模增加，因此吞吐的增长常常低于资源的增长。找到先饱和的环节，比笼统地扩容更有效。\n\n## 用词要具体\n\nMark Hill 在 1990 年就指出，这个词没有公认的严格定义，常被当作宣传语。有意义的说法应当写清楚：哪种负载增长、增加什么资源、维持什么指标。弹性是相关但不同的概念，强调随负载自动、及时地增减资源。\n\n## 参考\n\n- [Hill：What is Scalability?（1990）](https://pages.cs.wisc.edu/~markhill/papers/can90_scalability.pdf)\n- [Azure Well-Architected：优化扩展与分区的策略](https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/scale-partition)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 55
+}

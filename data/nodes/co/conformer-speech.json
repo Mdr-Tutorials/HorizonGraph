@@ -1,0 +1,46 @@
+{
+  "id": "conformer-speech",
+  "name": "Conformer",
+  "aliases": [
+    "Conformer 语音编码器",
+    "卷积增强 Transformer",
+    "Convolution-augmented Transformer"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "dl-framework-ecosystem"
+  ],
+  "domains": [
+    "audio-and-speech-processing",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "audio-speech-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "transformer",
+      "context": "在 Transformer 编码器块中加入卷积模块，专门适配语音序列。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "self-attention",
+      "context": "以带相对位置编码的多头自注意力捕捉整句范围内的依赖。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "residual-connection",
+      "context": "块内各模块都带残差，其中两个前馈层采用半步残差。"
+    }
+  ],
+  "summary": "在 Transformer 块中加入卷积的语音编码器结构。",
+  "description": "语音既有局部细节，也有跨越整句的联系：辨认一个音素要看相邻几十毫秒，理解连读和语境则要看得更远。自注意力擅长后者，卷积擅长前者。Conformer 由 Google 研究者在 2020 年提出，把两者放进同一个编码器块，用较少的参数兼顾两种信息。\n\n## 块内结构\n\n一个块依次包含前馈层、多头自注意力、卷积模块和第二个前馈层，最后做层归一化。两个前馈层像夹心一样包在外侧，各自只贡献一半残差。卷积模块先经逐点卷积与门控线性单元，再做一维深度卷积和批归一化。注意力部分使用相对位置编码，使模型更能适应长短不一的语句。\n\n原论文在 LibriSpeech 上报告，不使用语言模型时 test-clean 与 test-other 的词错误率分别为 2.1% 和 4.3%。这一结果属于特定数据与训练设置，不能直接推到会议、方言或远场录音。Conformer 只规定如何编码声学特征，本身不是完整识别系统，还要配合 CTC、转导器或注意力解码器输出文字。化学中同名的 conformer 指构象异构体，与此无关。\n\n## 参考\n\n- [Conformer: Convolution-augmented Transformer for Speech Recognition](https://arxiv.org/abs/2005.08100)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 22
+}

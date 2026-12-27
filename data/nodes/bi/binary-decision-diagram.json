@@ -1,0 +1,45 @@
+{
+  "id": "binary-decision-diagram",
+  "name": "Binary Decision Diagram",
+  "aliases": [
+    "二叉决策图",
+    "二元决策图",
+    "有序二叉决策图",
+    "OBDD",
+    "ROBDD",
+    "Reduced Ordered Binary Decision Diagram"
+  ],
+  "abbreviation": "BDD",
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "formal-methods",
+    "digital-design"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-structure"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "directed-acyclic-graph",
+      "context": "节点表示变量判断、两条出边对应 0 与 1，相同子图被共享而不形成环。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "boolean-algebra",
+      "context": "表示的对象是布尔函数，与、或、非等运算直接在图上进行。"
+    }
+  ],
+  "summary": "用共享节点的有向无环图紧凑表示布尔函数的数据结构。",
+  "description": "含 n 个变量的布尔函数，真值表有 2 的 n 次方行，很快就写不下。二叉决策图换了一种表示：从根节点出发，每个节点询问一个变量是 0 还是 1，沿相应的边走到底，得到函数值。相同的子图只存一份，冗余判断可以删去，许多实际函数因此能保存得很小。\n\n## Bryant 的两项约束\n\n早期已有 Lee 和 Akers 的决策图。Randal Bryant 在 1986 年的论文中进一步要求：每条路径都按同一变量顺序判断，并把图化到最简。这样得到的表示是规范的，也就是在给定顺序下，同一函数只有一种图。判断两个电路是否等价，只需看两张图是否相同；判断能否满足，只需看它是不是常数 0。日常所说的 BDD 多指这种有序且化简的形式。\n\n## 代价\n\n图的大小可能对变量顺序非常敏感，而寻找最优顺序本身是计算上的难题，实践中靠经验或启发式选择。有些函数怎样排序都无济于事，例如整数乘法器的输出，图的规模会随字长指数增长。\n\n它的缩写 BDD 与软件测试中的“行为驱动开发”相同，两者没有关系。\n\n## 参考\n\n- [Bryant：Graph-Based Algorithms for Boolean Function Manipulation](https://www.cs.cmu.edu/~bryant/pubdir/ieeetc86.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 20
+}

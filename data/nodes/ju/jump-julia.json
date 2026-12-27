@@ -1,0 +1,46 @@
+{
+  "id": "jump-julia",
+  "name": "JuMP",
+  "aliases": [
+    "JuMP 优化建模语言",
+    "JuMP.jl"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "mathematical-optimization",
+    "operations-research"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-data-library"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "julia",
+      "context": "作为嵌入 Julia 的建模语言，语法由 Julia 宏提供。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "optimization-solver",
+      "context": "自身不求解模型，通过 MathOptInterface 统一调用外部求解器。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "automatic-differentiation",
+      "context": "对非线性模型用稀疏反向模式自动计算一阶和二阶导数。"
+    }
+  ],
+  "summary": "嵌入 Julia 的代数建模语言，用近似数学公式的语法描述优化问题。",
+  "description": "JuMP 是嵌入 Julia 语言的代数建模工具，用来描述带约束的优化问题。用户以接近数学公式的写法声明变量、目标和约束，JuMP 再把模型转换为求解器能接受的形式。它与统计软件 JMP 没有关系。\n\n## 建模与求解分离\n\nJuMP 自己不包含求解算法。它通过 MathOptInterface 这一抽象层连接 HiGHS、Gurobi、Ipopt、MOSEK 等求解器，因此常常只需更换优化器就能比较不同软件。能处理哪类问题取决于所选求解器，整体上覆盖线性、整数、锥、半正定和非线性规划。对非线性表达式，它会自动计算导数。\n\n因为模型就写在普通 Julia 程序中，所以很容易放进循环、仿真或分解算法，并反复修改后再次求解。\n\n## 什么时候不该用\n\n官方文档明确列出了不合适的情形：目标函数是无法求导的黑箱，问题没有约束，或者想直接优化一段复杂的 Julia 程序。JuMP 也不支持规范化凸规划（DCP），不会像 CVXPY 或 Convex.jl 那样按规则检查模型是否为凸；输入数据必须是确定的，随机规划要借助扩展包。\n\nJuMP 1.0 于 2022 年 3 月发布，采用 MPL 许可证。\n\n## 参考\n\n- [JuMP：Should you use JuMP?](https://jump.dev/JuMP.jl/stable/should_i_use/)\n- [JuMP：Nonlinear Modeling](https://jump.dev/JuMP.jl/stable/manual/nonlinear/)\n- [arXiv：JuMP 1.0](https://arxiv.org/abs/2206.03866)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://jump.dev/",
+  "abstraction_level": "framework_library",
+  "popular": 27
+}

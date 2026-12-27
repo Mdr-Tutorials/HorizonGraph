@@ -1,0 +1,45 @@
+{
+  "id": "usb-c",
+  "name": "USB-C",
+  "aliases": [
+    "USB Type-C 接口",
+    "USB Type-C",
+    "Type-C",
+    "C 口",
+    "USB Type-C 连接器"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "hardware_iot",
+    "embedded-ecosystem"
+  ],
+  "domains": [
+    "computer-architecture",
+    "embedded-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "hardware-specification"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "usb",
+      "context": "是 USB 规范体系中专门规定连接器与线缆的一份规范。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "usb-pd",
+      "context": "USB-C 接口的配置通道引脚承载 USB PD 协商，由 USB PD 确定更高的电压、电流与供电方向。"
+    }
+  ],
+  "summary": "可正反插的 USB 连接器与线缆规范，只定义接口形态而非传输速率。",
+  "description": "USB-C 是 USB-IF 发布的连接器与线缆规范，正式名称为 USB Type-C。旧式 USB 接口两端形状不同、有正反之分，体积也不适合轻薄设备；USB-C 改用一种小型接口，插头不分正反，线缆不分方向。\n\n## 怎样做到正反都能插\n\n端口上有两组对称排列的触点，其中的配置通道引脚（CC1、CC2）负责识别连接。插入后只有一侧的 CC 会形成有效连接，设备据此判断插头朝向，再把高速信号切换到对应的线对。同一组引脚还用来表明哪端供电、最多提供多少电流。\n\n## 它没有承诺什么\n\n最常见的误解是把接口外形当成能力。USB-C 本身不等于：\n\n- 某种速度：接口背后可能是 USB 2.0，也可能是 USB 3.2 或 USB4；\n- 快充：较高功率要靠另一份规范 USB PD 协商，最高可到 240 W，还需要相应等级的线缆；\n- 视频输出：要由端口支持 DisplayPort 等替代模式，或支持雷电、USB4。\n\n所以两台设备都有 USB-C 口、线也插得上，仍可能无法传视频或只能慢速充电。查看端口旁的标志、设备规格和线缆标称，比看接口形状可靠。\n\n对嵌入式开发者来说，只做受电的简单设备也需要按规范在 CC 引脚上接下拉电阻，否则 C 口电源可能不会输出电压。\n\n## 参考\n\n- [USB-IF：USB Type-C 线缆与连接器规范](https://www.usb.org/usb-type-cr-cable-and-connector-specification)\n- [德州仪器：A Primer on USB Type-C and USB Power Delivery（SLYY109）](https://ti.com/lit/SLYY109)\n- [USB-IF：USB Charger（USB Power Delivery，最高 240 W）](https://www.usb.org/usb-charger-pd)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "official_site": "https://www.usb.org/usb-type-cr-cable-and-connector-specification",
+  "abstraction_level": "hardware",
+  "popular": 88
+}

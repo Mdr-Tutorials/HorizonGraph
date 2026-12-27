@@ -1,0 +1,52 @@
+{
+  "id": "grafana-tempo",
+  "name": "Grafana Tempo",
+  "aliases": [
+    "Tempo 追踪后端",
+    "Tempo"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "cloud_native",
+    "kubernetes-ecosystem"
+  ],
+  "domains": [
+    "devops",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cloud-and-infra-service"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "distributed-tracing",
+      "context": "接收、保存并检索由各服务上报的追踪数据。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "parquet",
+      "context": "追踪数据按列存成 Parquet 块，查询时只读取需要的列。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "object-storage",
+      "context": "全部追踪数据长期存放在对象存储中。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "jaeger",
+      "context": "两者都可作为追踪数据的存储与查询后端。"
+    }
+  ],
+  "summary": "以对象存储保存追踪数据，并可用 TraceQL 查询的追踪后端。",
+  "description": "请求量大的系统会产生大量追踪数据，长期保存的成本是个现实问题。Tempo 的选择是把所有追踪数据放进对象存储，最简单的部署不需要另外维护数据库。\n\n## 存储与查询\n\n写入的 Span 会按属性拆成列，存为 Apache Parquet 格式的数据块。查询某个属性时，只需读取相关的列，不必扫描整条追踪。\n\n查询有两种方式：已知追踪标识时直接取出整条链路；不知道标识时，用查询语言 TraceQL 按条件搜索。TraceQL 的写法在可能的范围内与 PromQL、LogQL 保持相近。Tempo 还可以从 Span 中计算请求率、错误率和耗时等指标，并生成服务关系图。\n\n## 部署方式\n\n全部组件在同一个程序里。单体模式由一个进程完成所有工作；微服务模式把组件分开运行，官方推荐用于生产环境，但需要一套兼容 Kafka 的队列，用来在写入对象存储之前持久保存数据。\n\n## 在整套工具中的位置\n\nTempo 只负责后端，不替应用埋点，可以接收 OpenTelemetry、Jaeger 和 Zipkin 协议的数据。界面由 Grafana 提供：可以从 Loki 的日志跳到对应链路，也可以从 Prometheus 指标附带的样例（exemplar）进入具体请求。单独部署 Tempo 而不使用 Grafana，就要自行解决展示问题。\n\n## 参考\n\n- [Grafana Tempo 文档](https://grafana.com/docs/tempo/latest/)\n- [Grafana Tempo：Tempo architecture](https://grafana.com/docs/tempo/latest/introduction/architecture/)\n- [Grafana Tempo：TraceQL](https://grafana.com/docs/tempo/latest/traceql/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://grafana.com/docs/tempo/latest/",
+  "abstraction_level": "application_tool",
+  "popular": 33
+}

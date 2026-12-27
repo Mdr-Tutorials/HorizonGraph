@@ -1,0 +1,47 @@
+{
+  "id": "tcp-three-way-handshake",
+  "name": "TCP Three-Way Handshake",
+  "aliases": [
+    "TCP 三次握手",
+    "三次握手",
+    "三报文握手",
+    "Three-Way Handshake",
+    "3WHS"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "networking-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "tcp",
+      "context": "它是 TCP 从监听状态进入已建立状态所走的标准流程。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "stateful-inspection",
+      "context": "状态检测防火墙依据 SYN、SYN-ACK、ACK 的先后判断一条连接是否合法建立。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "syn-flood",
+      "context": "攻击卡在握手的第二步与第三步之间，先懂握手过程才能理解半开连接。"
+    }
+  ],
+  "summary": "TCP 建立连接时交换 SYN、SYN-ACK、ACK 三个报文，双方确认彼此的初始序号。",
+  "description": "TCP 靠序号来排序、去重和重传，因此通信之前双方必须先告诉对方“我的编号从几开始”，并得到确认。两个方向各需一次通知和一次确认，本来是四步；服务端把确认和自己的通知合并成一个报文，就成了三步。\n\n## 过程\n\n- 客户端发送 SYN，带上自己的初始序号 X。\n- 服务端回复 SYN-ACK，确认号为 X+1，同时给出自己的初始序号 Y。\n- 客户端发送 ACK，确认号为 Y+1，此后连接进入可传数据的状态。\n\n最大报文段长度、窗口扩大等选项也借这几个带 SYN 的报文协商。\n\n## 为什么不是两次\n\nRFC 9293 给出的主要理由是防止旧的重复连接请求造成混乱。初始序号不与全网统一的时钟挂钩，服务端单凭一个 SYN 无法判断它是新请求，还是在网络里滞留很久才到的旧报文。第三个报文让客户端有机会表态：确认号不是自己期待的，就回一个 RST 把连接作废。\n\n## 边界\n\n握手至少占用一个往返时延，所以频繁新建短连接代价不小。它只说明对端能在该地址收发报文，不核实身份，也不加密，那是随后 TLS 握手的工作。关闭连接走的是另一套流程：两个方向各自发送 FIN 并得到 ACK，俗称四次挥手，主动关闭的一方还要在 TIME-WAIT 状态停留两倍的最大报文段生存时间。\n\n## 参考\n\n- [RFC 9293：传输控制协议（3.5 节，建立连接）](https://www.rfc-editor.org/rfc/rfc9293.html)\n- [RFC 7323：TCP 高性能扩展（选项在 SYN 中协商）](https://datatracker.ietf.org/doc/html/rfc7323)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 5,
+  "abstraction_level": "kernel_os",
+  "popular": 50
+}

@@ -1,0 +1,52 @@
+{
+  "id": "pyright",
+  "name": "Pyright",
+  "aliases": [
+    "Pyright Python 类型检查器",
+    "Pyright 静态类型检查器"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "python-ecosystem",
+    "editor-ide-ecosystem"
+  ],
+  "domains": [
+    "language-tooling",
+    "software-quality"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "testing-and-quality-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "type-checking",
+      "context": "依据类型注解和推断结果，在运行前检查 Python 代码的类型错误。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "language-server-protocol",
+      "context": "除命令行工具外还以语言服务器形式发布，可接入多种编辑器。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "microsoft",
+      "context": "源码仓库由微软在 GitHub 上维护。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "type-inference",
+      "context": "缺少返回类型注解时，根据函数体中的返回语句推断结果类型。"
+    }
+  ],
+  "summary": "微软开源的 Python 静态类型检查器，也可作为语言服务器运行。",
+  "description": "Pyright 是微软开源的 Python 静态类型检查器。Python 的类型注解在运行时通常不强制执行，Pyright 会在运行前读取这些注解，找出参数类型不符、访问不存在的属性等问题。它既有命令行工具，也有语言服务器形态。\n\n## 设计取向\n\nPyright 从一开始就考虑编辑器中的即时反馈，因此采用惰性求值：需要哪个标识符的类型，就从那里递归计算，而不是把整个模块从头分析到尾。它使用自己的解析器，遇到语法错误也能继续处理剩余代码，这对正在编辑的文件很重要。\n\n## 与 mypy 的差别\n\n两者都遵循 Python 类型规范，但规范留下了不少空白。默认情况下，Pyright 会检查没有注解的函数，并推断其返回类型；mypy 默认跳过这类函数，未注解的返回值视为 Any。合并不同分支的类型时，Pyright 使用联合类型，mypy 则常取共同父类型。因此同一份代码在两者中得到不同结果并不奇怪，项目应明确以哪一个为准。\n\n## 与 Pylance 的关系\n\nPylance 是微软的 VS Code 扩展，内部采用 Pyright 的类型检查能力，并增加其他编辑功能，但它本身不开源。官方建议多数 VS Code 用户安装 Pylance，其他编辑器和持续集成可直接使用 Pyright。\n\n## 参考\n\n- [Pyright：Differences Between Pyright and Mypy](https://github.com/microsoft/pyright/blob/main/docs/mypy-comparison.md)\n- [Pyright：Installation](https://github.com/microsoft/pyright/blob/main/docs/installation.md)\n- [GitHub：microsoft/pylance-release](https://github.com/microsoft/pylance-release)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/microsoft/pyright",
+  "abstraction_level": "application_tool",
+  "popular": 42
+}

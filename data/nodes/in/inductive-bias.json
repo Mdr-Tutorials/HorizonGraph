@@ -1,0 +1,35 @@
+{
+  "id": "inductive-bias",
+  "name": "Inductive Bias",
+  "aliases": [
+    "归纳偏置",
+    "归纳偏好"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "machine-learning",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "machine-learning-method"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "regularization",
+      "context": "在损失中加入惩罚项是写入偏好的常见手段，例如让算法偏向较小的权重。"
+    }
+  ],
+  "summary": "学习算法在数据之外持有的先验假设，决定它偏好哪类解。",
+  "description": "有限的训练样本往往能被许多不同的函数同样好地解释，光靠“与数据一致”无法决定选哪一个。归纳偏置就是学习算法用来打破平局的倾向：它独立于所观察到的数据，让算法优先选择某些解。Tom Mitchell 在 1980 年的报告《The Need for Biases in Learning Generalizations》中论证了这种偏置对归纳推广的必要性。\n\n## 它藏在哪里\n\n- 模型结构：卷积网络假定局部相关和平移等变，循环网络假定按时间顺序处理，图网络假定关系由节点和边给出。\n- 正则化项：对大权重施加惩罚，等于偏好较简单的函数。\n- 先验分布：在贝叶斯模型里，偏置体现为先验的选择与参数化。\n\n## 强弱取舍\n\n假设与问题相符时，强偏置能用更少的数据学好；假设不符时，它会把模型限制在错误的方向上。视觉 Transformer 的论文给出过一个对照：它的图像专用偏置比卷积网络少，在中等规模数据上训练时精度略逊于同等大小的 ResNet，预训练数据扩大到 1400 万至 3 亿张图像后则能追上甚至超过。\n\n这里的“偏置”是中性的技术用语，与造成不公平结果的算法偏见无关，也不是神经元里的偏置项（bias term）。\n\n## 参考\n\n- [Battaglia 等：Relational inductive biases, deep learning, and graph networks](https://arxiv.org/abs/1806.01261)\n- [Dosovitskiy 等：An Image is Worth 16x16 Words](https://arxiv.org/abs/2010.11929)\n- [Mitchell：The Need for Biases in Learning Generalizations（文献条目）](https://www.cs.utexas.edu/~shivaram/readings/b2hd-Mitchell1980.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 28
+}

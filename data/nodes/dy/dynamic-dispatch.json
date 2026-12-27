@@ -1,0 +1,43 @@
+{
+  "id": "dynamic-dispatch",
+  "name": "Dynamic Dispatch",
+  "aliases": [
+    "动态派发",
+    "动态分派",
+    "动态分发",
+    "虚派发",
+    "运行时派发"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "programming-languages",
+    "compilers"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "programming-language-concept"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "monomorphization",
+      "context": "单态化后的调用目标在编译期确定，动态派发则在运行期查找实现。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "inline-caching",
+      "context": "先理解运行时按类型查找方法的开销，才明白缓存要省掉什么。"
+    }
+  ],
+  "summary": "在运行时依据对象的实际类型决定调用哪一个方法实现。",
+  "description": "假设变量声明为 `Shape`，实际可能是圆，也可能是矩形。写下 `s->draw()` 时，编译器不知道会遇到哪一种，只能让程序运行到这里再看对象的真实类型，这就是动态派发。它让调用者只依赖接口，新增一种图形也不必改动原有代码。与之相对的静态派发，在编译时就确定了目标，普通函数和 C++ 非虚函数属于这一类。\n\n## 虚函数表\n\nC++ 等编译型语言多用虚函数表（vtable）实现：\n\n1. 编译器为每个含虚函数的类生成一张表，表中存放各虚函数实现的地址。\n2. 每个对象里藏一个指针，指向所属类的表。\n3. 调用时先取对象里的表指针，再按固定下标取出函数地址，然后跳转。\n\n表是每个类一份，不是每个对象一份；单继承时对象通常只多出一个指针的大小。C++ 标准并未规定必须这样做，具体布局由 ABI 约定。Rust 的 `dyn Trait` 也用虚函数表，但把表指针放在引用一侧，而不是对象内部。Objective-C 等语言则按方法名在运行时查找，并用缓存加速。\n\n## 代价\n\n多出的几次内存读取通常不大，更主要的影响是编译器看不到目标，难以内联。编译器会尝试“去虚化”，在能推断出实际类型时改为直接调用，GCC 的 `-fdevirtualize` 就是这样的优化。\n\n## 容易混淆\n\n- 函数重载按参数的声明类型在编译期选择，不是动态派发。\n- 动态派发不等于动态类型：C++、Java 是静态类型语言，同样大量使用它。\n- 多数语言只看接收者一个对象的类型（单派发），按多个参数的运行时类型选择称为多重派发。\n\n## 参考\n\n- [ISO C++ FAQ：virtual functions](https://isocpp.org/wiki/faq/virtual-functions)\n- [The Rust Reference：Trait object types](https://doc.rust-lang.org/reference/types/trait-object.html)\n- [GCC 文档：-fdevirtualize 等优化选项](https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "runtime_vm",
+  "popular": 36
+}

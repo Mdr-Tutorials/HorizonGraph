@@ -1,0 +1,50 @@
+{
+  "id": "fuchsia",
+  "name": "Fuchsia",
+  "aliases": [
+    "Fuchsia 操作系统",
+    "Google Fuchsia",
+    "Fuchsia OS"
+  ],
+  "type": "architecture",
+  "ecosystems": [
+    "operating_systems"
+  ],
+  "domains": [
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "operating-system-platform"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "google"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "operating-system",
+      "context": "提供从 Zircon 内核、驱动框架到组件运行环境的整套系统。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "capability-based-security",
+      "context": "进程默认什么都访问不到，只能使用以句柄形式明确授予它的资源。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "inter-process-communication",
+      "context": "驱动、文件系统和网络栈多在用户态运行，彼此通过 Zircon 通道上的 FIDL 协议通信。"
+    }
+  ],
+  "summary": "Google 开发的开源操作系统，以自研 Zircon 内核为基础。",
+  "description": "Google 的 Android 和 ChromeOS 都建立在 Linux 内核上，Fuchsia 则从内核开始另写。官方对它的定位是通用操作系统，设计目标概括为简单、安全、可更新和高性能。2021 年 5 月，Google 开始向第一代 Nest Hub 智能屏推送 Fuchsia，替换原先基于 Linux 的系统，这是它首次用于面向消费者的产品。\n\n## Zircon 内核\n\nZircon 只管理进程、线程、虚拟内存、进程间通信等基本对象，文件系统、大部分驱动和网络栈放在用户态。程序通过句柄操作内核对象，每个句柄都带有权限说明，同一对象的两个句柄可以有不同权限。句柄能经由通道转交给其他进程，权限也随之转移。这与 Unix 按用户身份判断权限的做法不同。\n\n## 与 Unix 的距离\n\nFuchsia 实现了一部分 POSIX 接口，但没有信号，也没有 `fork` 和 `exec`，进程由专门的库函数创建。为了运行现成的 Linux 程序，它另有名为 Starnix 的组件，在 Fuchsia 上实现 Linux 的用户态接口。\n\n## 常见误解\n\n它常被说成 Android 的替代者，官方文档并没有这样表述。内核、驱动和应用组件分别打包、可以独立更新，是它区别于传统一体化系统的主要工程思路。\n\n## 参考\n\n- [Fuchsia 文档：Zircon fundamentals](https://fuchsia.dev/fuchsia-src/get-started/learn/intro/zircon)\n- [Fuchsia 文档：libc 与 POSIX 支持范围](https://fuchsia.dev/fuchsia-src/concepts/kernel/libc)\n- [9to5Google：Fuchsia 登陆第一代 Nest Hub](https://9to5google.com/2021/05/25/google-releases-fuchsia-os-nest-hub/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://fuchsia.dev/",
+  "abstraction_level": "kernel_os",
+  "popular": 45
+}

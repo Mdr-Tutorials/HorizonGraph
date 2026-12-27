@@ -1,0 +1,57 @@
+{
+  "id": "argo-rollouts",
+  "name": "Argo Rollouts",
+  "aliases": [
+    "Argo 渐进式发布控制器",
+    "Rollouts 控制器"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "kubernetes-ecosystem",
+    "cicd-ecosystem"
+  ],
+  "domains": [
+    "devops",
+    "containerization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "canary-release",
+      "context": "可按设定的权重逐步放量，并在各步骤之间暂停或做指标分析。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "blue-green-deployment",
+      "context": "用预览服务和活动服务分别指向新旧版本，确认后再切换。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "kubernetes",
+      "context": "以控制器形式运行在集群中，通过管理 ReplicaSet 完成新旧版本切换。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "custom-resource-definition",
+      "context": "用 Rollout、AnalysisTemplate、AnalysisRun 等自定义资源描述发布步骤与指标判断。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "prometheus",
+      "context": "可把 Prometheus 查询结果作为继续、暂停或回滚的依据。"
+    }
+  ],
+  "summary": "为 Kubernetes 增加金丝雀、蓝绿与自动回滚能力的发布控制器。",
+  "description": "Kubernetes 自带的 Deployment 支持滚动更新，但它难以精细控制放量速度和流量比例，也不会查询外部指标；更新出问题时可以停住，却不会自动撤回。Argo Rollouts 针对的就是这些缺口。\n\n## 工作方式\n\n它引入名为 Rollout 的自定义资源，写法与 Deployment 大体兼容，另外多出一段发布策略。Pod 模板一变，控制器就创建新的 ReplicaSet，再按策略推进：蓝绿方式先让新版本接在预览服务上，确认后切换；金丝雀方式则分步增加新版本承担的流量。接入受支持的 Ingress 控制器或服务网格后，流量可以按百分比切分，否则只能靠新旧 Pod 的数量近似控制。\n\nAnalysisTemplate 用来写明查询哪些指标、什么结果算合格。指标良好就继续，失败则自动回滚，无法判断时暂停等人处理。这部分是可选的，只用人工确认也能完成发布。\n\n## 容易弄错的地方\n\n控制器只处理 Rollout 对象，不会接管现有的 Deployment，想使用就得先迁移。它也不负责从 Git 同步配置，那是 Argo CD 的工作；两者同属 Argo 项目，可以配合，也可以单独安装。\n\n## 参考\n\n- [Argo Rollouts：项目概览](https://argoproj.github.io/argo-rollouts/)\n- [Argo Rollouts：架构](https://argoproj.github.io/argo-rollouts/architecture/)\n- [Argo Rollouts：常见问题](https://argoproj.github.io/argo-rollouts/FAQ/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://argoproj.github.io/rollouts/",
+  "abstraction_level": "application_tool",
+  "popular": 14
+}

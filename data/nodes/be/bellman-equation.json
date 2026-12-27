@@ -1,0 +1,47 @@
+{
+  "id": "bellman-equation",
+  "name": "Bellman Equation",
+  "aliases": [
+    "贝尔曼方程",
+    "Bellman 方程",
+    "贝尔曼最优方程",
+    "Bellman Optimality Equation"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "reinforcement-learning",
+    "mathematical-optimization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "reinforcement-learning-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "markov-decision-process",
+      "context": "方程依据马尔可夫决策过程的转移概率与奖励，对所有可能的下一步求期望。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "q-learning",
+      "context": "Q 学习的更新目标来自贝尔曼最优方程，先理解递推关系才能看懂更新式。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "richard-bellman",
+      "context": "由他在动态规划研究中提出，并以其姓氏命名。"
+    }
+  ],
+  "summary": "把当前状态的价值写成即时奖励与后继状态价值之和的递推关系。",
+  "description": "贝尔曼方程表达了一个朴素的道理：现在所处位置的价值，等于走一步马上得到的好处，加上走到下一个位置后还能得到的价值。强化学习要估计长期回报，直接把未来无穷多步加起来不现实，这个递推式把长远问题拆成了“眼前一步 + 其余部分”。\n\n## 两种形式\n\n给定一个策略时，状态价值等于按该策略和环境转移概率加权平均的“奖励 + 折扣 × 下一状态价值”，称为贝尔曼期望方程。若问最好能做到多少，就把“按策略平均”换成“取最好的动作”，得到贝尔曼最优方程。折扣系数介于 0 和 1 之间，越小表示越看重眼前。\n\n## 怎么用\n\n状态有限时，期望方程是一组线性方程，原则上可以直接求解；最优方程含有取最大值，是非线性的。实际常把等号改成赋值，反复用旧估计算新估计，这就是策略评估和价值迭代。如果不知道环境的转移概率，就用实际经历的一步来代替求期望，由此产生时序差分学习和 Q 学习。\n\n## 容易误解之处\n\n它描述的是正确的价值函数必须满足的一致性条件，本身不是算法。精确求解要求知道环境模型、状态具有马尔可夫性，还要有足够的计算资源，大问题通常只能近似。名称来自动态规划的提出者 Richard Bellman；连续时间下的对应形式叫哈密顿-雅可比-贝尔曼方程。\n\n## 参考\n\n- [Sutton 与 Barto：Reinforcement Learning: An Introduction（第 2 版，全文可下载） 第 3、4 章](http://incompleteideas.net/book/the-book-2nd.html)\n- [OpenAI Spinning Up：Key Concepts in RL（Bellman Equations 一节）](https://spinningup.openai.com/en/latest/spinningup/rl_intro.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 42
+}

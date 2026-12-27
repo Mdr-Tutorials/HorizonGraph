@@ -1,0 +1,38 @@
+{
+  "id": "parse-tree",
+  "name": "Parse Tree",
+  "aliases": [
+    "语法分析树",
+    "具体语法树",
+    "分析树",
+    "Concrete Syntax Tree",
+    "CST",
+    "推导树"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "compilers"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-structure"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "context-free-grammar",
+      "context": "每个内部结点及其子结点对应一条上下文无关文法产生式。"
+    }
+  ],
+  "summary": "完整记录文法规则如何匹配一段输入的树。",
+  "description": "语法分析树回答“这段文字是怎样一步步由文法推出来的”。树根是文法的起始符号，内部结点是“表达式”“项”这类非终结符，叶子是实际出现的单词。把叶子从左到右读一遍，就能得到原来的输入序列。\n\n以 `2 * (4 + 5)` 为例，树上不但有乘号和加号，还有两个括号，以及表达式、项、因子等中间层。抽象语法树只保留乘、加和三个数字，因为括号的作用已经体现在谁是谁的子结点上。前者忠实于文法，也叫具体语法树；后者忠实于含义，更适合做类型检查和代码生成。\n\n若同一句话能画出两棵不同的分析树，说明文法有歧义。常见例子是没有规定优先级时的 `1 + 2 * 3`，两棵树会算出不同结果。反过来，同一棵树可以对应几种推导次序，次序不同并不意味着有歧义。\n\n许多编译器不会真的把这棵树存进内存，而是在分析过程中直接构造抽象语法树。ANTLR 4 则默认生成分析树供程序遍历。代码格式化、编辑器高亮等工具需要知道标点和原始写法，往往偏好具体语法树。不过各工具的“具体”程度不一，是否保留空白和注释要看它的文档。\n\n## 参考\n\n- [麦吉尔大学 Compiler Design 讲义：Parse Tree and Abstract Syntax](https://www.cs.mcgill.ca/~cs520/2023/slides/7-ast.pdf)\n- [得州大学奥斯汀分校 CS 380C 讲义：Introduction to Parsing](https://www.cs.utexas.edu/~pingali/CS380C/2020/lectures/parsingIntro.pdf)\n- [ANTLR 4 文档：Parse Tree Listeners](https://github.com/antlr/antlr4/blob/master/doc/listeners.md)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "runtime_vm",
+  "popular": 30
+}

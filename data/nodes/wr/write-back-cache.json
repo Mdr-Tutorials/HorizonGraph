@@ -1,0 +1,42 @@
+{
+  "id": "write-back-cache",
+  "name": "Write-Back Cache",
+  "aliases": [
+    "写回缓存",
+    "写回",
+    "回写缓存",
+    "Write-Back",
+    "Write Back"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "computer-architecture"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "computer-architecture"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cache-line",
+      "context": "以缓存行为单位设置脏位，并在替换时把整行写回下一级存储。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "cache-coherence",
+      "context": "写回让内存中的副本可能过时，先懂这一点，才能理解一致性协议为何要追踪最新数据在哪个缓存里。"
+    }
+  ],
+  "summary": "写操作只更新缓存，待该行被替换时才写回内存的策略。",
+  "description": "处理器修改一个变量时，缓存里的副本更新了，内存里的呢？写回缓存的回答是“先不管”：只改缓存，等这一行要被换出去时再写回内存。如果一个计数器被连续加了一千次，内存只需写一次，而不是一千次。\n\n## 脏位\n\n缓存与内存因此会暂时不一致。每个缓存行都带有一个脏位：刚从内存装入时为 0，一旦被写就置 1。替换时检查它，为 0 的行直接丢弃，为 1 的行必须先写回。\n\n## 与写直达对比\n\n写直达（write-through）让每次写入同时更新缓存和内存。它实现简单，内存始终是最新的，但写操作频繁时会占用大量带宽。写回省带宽，代价是要维护脏位，替换脏行时多一次写操作。\n\n写缺失时怎么办是另一个独立的选择：写分配先把该行装入缓存再修改，非写分配则直接写往内存。写回通常搭配写分配，因为刚写过的位置很可能很快又被访问；写直达则可与非写分配搭配。\n\n## 多核与设备\n\n最新数据可能只在某个核心的缓存里，其他核心或设备直接读内存就会得到旧值。多核处理器用缓存一致性协议处理核心之间的问题（写直达缓存同样需要一致性机制，因为别的核心可能还留着旧副本），MESI 中的 M 状态表示的正是“已修改、内存已过时”的行。\n\n磁盘控制器和操作系统的页缓存也使用“写回”一词，道理相同，但那里的风险主要是断电丢数据，需要用刷新命令或备用电源应对，与处理器缓存不能混为一谈。\n\n## 参考\n\n- [康奈尔大学 CS 3410 讲义：Caches](https://www.cs.cornell.edu/courses/cs3410/2024fa/notes/caches.html)\n- [A Primer on Memory Consistency and Cache Coherence（第 2 版）](https://pages.cs.wisc.edu/~markhill/papers/primer2020_2nd_edition.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "hardware",
+  "popular": 30
+}

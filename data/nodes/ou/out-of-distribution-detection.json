@@ -1,0 +1,36 @@
+{
+  "id": "out-of-distribution-detection",
+  "name": "Out-of-Distribution Detection",
+  "abbreviation": "OOD",
+  "aliases": [
+    "分布外检测",
+    "OOD 检测",
+    "分布外样本检测"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "ai-safety",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-safety-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "softmax-function",
+      "context": "经典基线取 Softmax 输出的最大概率作为分数，分数低的输入更可能来自分布外。"
+    }
+  ],
+  "summary": "判断输入是否偏离模型训练分布，以便拒答或转交人工。",
+  "description": "分布外检测让模型有能力说“这个我没学过”。只学过猫和狗的分类器看到卡车，仍会在猫与狗之间选一个，有时还很自信。检测器的任务是在预测之前或同时识别这类输入，把它交给人或触发保守策略。自动驾驶等高风险场景尤其需要这种提醒。\n\n## 常见做法\n\n多数方法为每个输入计算一个分数，再与阈值比较。2017 年发表于 ICLR 的基线直接使用 Softmax 的最大概率：分类正确的样本通常得分较高。由于神经网络对陌生输入也可能给出高概率，后来又出现基于能量函数、特征距离和密度估计的方法。阈值决定取舍：设得太严会误拒正常输入，太松则会漏掉陌生输入。\n\n## 与近邻任务的区别\n\n- **异常检测**把训练数据当作一个“正常”整体，不要求区分其中的类别。\n- **数据漂移监控**比较一段时间内整体分布的变化；分布外检测针对单个输入作判断。\n- **对抗样本**是有人刻意构造的扰动，未必能被一般的检测分数发现。\n\n“分布外”总是相对于某个训练集而言，一种方法在一对数据集上有效，不代表换一对仍有效。缩写 OOD 在软件工程里也指面向对象设计，阅读时要看语境。\n\n## 参考\n\n- [Hendrycks 与 Gimpel：误分类与分布外样本检测基线](https://arxiv.org/abs/1610.02136)\n- [Generalized Out-of-Distribution Detection: A Survey](https://arxiv.org/abs/2110.11334)\n- [Energy-based Out-of-distribution Detection](https://arxiv.org/abs/2010.03759)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "popular": 28
+}

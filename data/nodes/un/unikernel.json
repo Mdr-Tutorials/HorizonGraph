@@ -1,0 +1,37 @@
+{
+  "id": "unikernel",
+  "name": "Unikernel",
+  "aliases": [
+    "Unikernel 单应用内核镜像",
+    "单应用内核镜像",
+    "库操作系统镜像"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "virtualization-ecosystem",
+    "operating_systems"
+  ],
+  "domains": [
+    "virtualization",
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "virtualization-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "hypervisor",
+      "context": "把虚拟机监控器当作稳定的硬件平台和隔离边界，从而避开大量真实设备驱动。"
+    }
+  ],
+  "summary": "把一个应用与所需系统功能编译成可直接启动的专用镜像。",
+  "description": "Unikernel 把应用、语言运行时和它真正用到的操作系统功能，在编译时链接成一个可启动的镜像，通常直接运行在虚拟机监控器上。云上的虚拟机往往只跑一个服务，却带着一整套通用操作系统；Unikernel 想去掉其中用不到的部分。\n\n## 思想来源\n\n它承接“库操作系统”的研究：网络协议栈、存储等功能以库的形式提供，由应用按需选用。这类系统过去难以普及，一个原因是要适配的真实硬件太多。2013 年剑桥大学等机构的论文提出 Unikernel，改以虚拟机监控器为目标平台，由后者屏蔽硬件差异。论文的原型 Mirage 用 OCaml 编写。\n\n## 结构特点\n\n镜像内通常只有一个地址空间，没有用户进程与内核的划分，隔离交给监控器。未引用的模块不会进入镜像，所以体积小，可被攻击的代码也少。\n\n## 代价\n\n- 改配置或升级往往要重新编译并部署镜像。\n- 没有常规的命令行和多进程环境，现成的排错工具大多用不上。\n- 依赖完整 Linux 接口的程序不一定能直接移植，兼容程度因项目而异。\n\n## 名称辨析\n\n它与宏内核、微内核不是同一层面的分类：后两者讨论通用操作系统内核怎样组织，Unikernel 讨论怎样为单个应用定制镜像。它也不是精简版容器，因为不共享宿主内核。\n\n## 参考\n\n- [Madhavapeddy 等：Unikernels: Library Operating Systems for the Cloud（ASPLOS 2013）](https://anil.recoil.org/papers/2013-asplos-mirage.pdf)\n- [MirageOS 文档：Overview of MirageOS](https://mirage.io/docs/overview-of-mirage)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "kernel_os",
+  "popular": 22
+}

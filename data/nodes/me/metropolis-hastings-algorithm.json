@@ -1,0 +1,42 @@
+{
+  "id": "metropolis-hastings-algorithm",
+  "name": "Metropolis–Hastings Algorithm",
+  "aliases": [
+    "Metropolis–Hastings 算法",
+    "梅特罗波利斯–黑斯廷斯算法",
+    "MH 算法",
+    "Metropolis-Hastings",
+    "Metropolis 算法"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "statistics",
+    "scientific-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "statistical-method"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "markov-chain-monte-carlo"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "random-walk",
+      "context": "随机游走版本在当前位置加上对称扰动来产生下一个提议点。"
+    }
+  ],
+  "summary": "先提议新位置，再按接受率决定去留的抽样算法。",
+  "description": "Metropolis–Hastings 算法解决的是：只知道目标密度的相对大小，怎样得到服从它的样本。它的办法是走一步、问一次“要不要留在新位置”。\n\n设当前位置为 x。先从提议分布 q 中抽出候选点 y，再计算比值：目标密度在 y 与 x 处之比，乘以反向提议概率 q(y→x) 与正向提议概率 q(x→y) 之比。比值不小于 1 就接受，否则以该比值为概率接受。目标密度只以比值形式出现，未知的归一化常数自动约去。\n\n被拒绝时并不是重抽到成功为止，而是停在原地，并把当前状态再记录一次；漏掉这次重复，得到的分布就错了。这是它与普通拒绝采样最容易混淆的地方。\n\n## 提议分布的选择\n\n步子太小，几乎每次都被接受，却在原地附近打转；步子太大，大多数提议被拒绝。约 20% 的接受率是流传较广的经验值，但它来自特定条件下的分析，对多峰等困难分布可能并不合适。\n\nMetropolis 等人 1953 年用对称提议模拟物质的平衡态，提议概率之比恰好为 1；Hastings 在 1970 年推广到不对称的情形，由此得到现在的名称。吉布斯采样可看作接受率恒为 1 的特例。\n\n## 参考\n\n- [Geyer：Introduction to Markov Chain Monte Carlo](https://www.mcmchandbook.net/HandbookChapter1.pdf)\n- [Metropolis 等 (1953)：Equation of state calculations by fast computing machines](https://www.osti.gov/biblio/4390578)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 22
+}

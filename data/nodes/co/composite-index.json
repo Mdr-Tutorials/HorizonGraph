@@ -1,0 +1,42 @@
+{
+  "id": "composite-index",
+  "name": "Composite Index",
+  "aliases": [
+    "联合索引",
+    "复合索引",
+    "组合索引",
+    "多列索引",
+    "Multicolumn Index",
+    "Multiple-Column Index"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "domains": [
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "database-indexes"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "b-tree",
+      "context": "最常见的联合索引建在 B 树类结构上，键按列的先后顺序逐列比较并排序。"
+    }
+  ],
+  "summary": "把多个列按固定顺序组合成一个键的索引，列的先后决定可用范围。",
+  "description": "在 (姓, 名) 上建立一个索引，和在“姓”“名”上各建一个索引并不相同。联合索引先按第一列排序，第一列相同再按第二列排序，依此类推，就像电话簿先排姓、同姓再排名。\n\n## 最左前缀\n\n这种排序方式带来了最左前缀原则。以 (a, b, c) 为例，MySQL 可以用它查找只限定 a、限定 a 与 b，或三列都限定的条件；只给出 b，或只给出 b 与 c，通常不能用它定位，因为这些列在整个索引里并不连续有序。需要注意，原则看的是条件涉及哪些列，与 WHERE 子句里的书写先后无关。\n\n遇到范围条件时，PostgreSQL 的说明更细：前导列上的等值条件，加上第一个没有等值条件的列上的范围条件，一定能缩小扫描区间；再往右的列仍可在索引内过滤，但不一定减少要扫描的部分。\n\n## 例外与取舍\n\n最左前缀不是绝对的禁令。较新版本的 PostgreSQL 支持跳跃扫描，会为缺失的前导列逐个代入可能取值，前导列不同取值很少时，缺了它也可能用上索引；MySQL 也有类似的访问方式，但条件更严，例如查询只能引用索引内的列。上述原则针对的是 B 树类索引，其他类型规则不同，例如 PostgreSQL 的 GIN 多列索引，检索效果与使用哪一列无关。\n\n列越多，写入与空间开销越大。设计时应从实际查询出发安排列序，并用执行计划验证。\n\n## 参考\n\n- [MySQL 8.4 手册：多列索引](https://dev.mysql.com/doc/refman/8.4/en/multiple-column-indexes.html)\n- [PostgreSQL 文档：多列索引](https://www.postgresql.org/docs/current/indexes-multicolumn.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "framework_library",
+  "popular": 36
+}

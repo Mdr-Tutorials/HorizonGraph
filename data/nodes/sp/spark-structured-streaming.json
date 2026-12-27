@@ -1,0 +1,56 @@
+{
+  "id": "spark-structured-streaming",
+  "name": "Spark Structured Streaming",
+  "aliases": [
+    "Spark 结构化流",
+    "结构化流处理",
+    "Structured Streaming"
+  ],
+  "type": "framework",
+  "ecosystems": [
+    "big-data-ecosystem",
+    "jvm-ecosystem"
+  ],
+  "domains": [
+    "data-engineering",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-and-cloud-framework"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "apache-spark"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "stream-processing"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "spark-sql",
+      "context": "查询以 DataFrame/Dataset 表达，由 Spark SQL 引擎优化并增量执行。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "watermark",
+      "context": "用水位线界定还要等待多迟的数据，从而决定何时可以丢弃旧的聚合状态。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "checkpointing",
+      "context": "把每次触发处理的偏移量范围和状态写入检查点，故障后据此恢复。"
+    }
+  ],
+  "summary": "构建于 Spark SQL、以无界表抽象编写流计算的引擎。",
+  "description": "它的设计想法很直白：把不断到来的数据看成一张持续追加行的表。你照着处理静态表的方式写 DataFrame 查询，引擎负责在新数据到达时增量更新结果，同一套逻辑因此可以兼顾批处理与流处理。\n\n## 默认怎样执行\n\n默认采用微批模式，把流切成一连串小批作业，官方给出的端到端延迟最低约 100 毫秒。引擎用检查点和预写日志记录每批的偏移量范围；当数据源可以重放、输出端又能幂等写入时，就能做到端到端精确一次。缺少其中任何一个条件，这个保证都不成立，例如内置的 Kafka 输出端只提供至少一次投递，故障后可能出现重复记录。\n\nSpark 2.3 引入的连续处理模式可把延迟降到约 1 毫秒，但属于实验性质，只提供至少一次保证，且仅支持映射、筛选一类操作。Spark 4.1 又加入实时模式（Real-time Mode），同样面向毫秒级延迟，并沿用微批引擎的精确一次与恢复保证；官方建议新的低延迟任务优先考虑它，但它支持的查询类型也有限，使用前要核对清单。\n\n## 与旧 API 的区别\n\nSpark Streaming 是更早的另一套接口，以 DStream 为核心，底层是一串 RDD。官方已将其标为不再更新的遗留项目，并推荐改用结构化流。查资料时若看到 StreamingContext、DStream，说明讲的是旧版；出现 readStream、writeStream 的才是这里介绍的新版。\n\n## 参考\n\n- [Apache Spark：Structured Streaming Programming Guide](https://spark.apache.org/docs/latest/streaming/index.html)\n- [Apache Spark：Real-time Mode（含与连续处理的比较）](https://spark.apache.org/docs/latest/streaming/real-time-mode.html)\n- [Apache Spark：Spark Streaming（DStreams，遗留）](https://spark.apache.org/docs/latest/streaming-programming-guide.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://spark.apache.org/docs/latest/streaming/index.html",
+  "abstraction_level": "framework_library",
+  "popular": 47
+}

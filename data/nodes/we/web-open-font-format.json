@@ -1,0 +1,45 @@
+{
+  "id": "web-open-font-format",
+  "name": "Web Open Font Format",
+  "aliases": [
+    "Web 开放字体格式",
+    "网页开放字体格式",
+    "WOFF",
+    "WOFF2"
+  ],
+  "abbreviation": "WOFF",
+  "type": "format",
+  "ecosystems": [
+    "web_frontend",
+    "w3c-standards-ecosystem"
+  ],
+  "domains": [
+    "text-rendering",
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "graphics-asset-format"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "w3c",
+      "context": "WOFF 1.0 与 2.0 均由 W3C 的网页字体工作组制定并作为推荐标准发布。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "opentype",
+      "context": "文件内装的是 OpenType 或 TrueType 字体数据，解码后还原为原有的字体表供渲染使用。"
+    }
+  ],
+  "summary": "为网页传输字体设计的压缩封装格式，包含 WOFF 与 WOFF2 两代。",
+  "description": "网页要使用访客电脑上没有的字体，就得把字体文件一起下载。原始的 TrueType 或 OpenType 文件偏大，也不便附带授权信息。WOFF 为此设计：它不重新定义字形，只把已有字体重新打包并压缩，浏览器收到后还原再用。\n\n## 两代格式\n\n**WOFF 1.0** 于 2012 年 12 月 13 日成为 W3C 推荐标准。字体内部的各张表分别用 zlib 压缩，浏览器可以按目录单独解压某一张。\n\n**WOFF2** 做了两处改进：先针对字形等数据做预处理，去掉结构上的冗余；再把所有表合并成一个数据流，用 Brotli 压缩。体积因此进一步减小，规范也支持可变字体、彩色字体和字体集合。经过预处理的字体解码后功能相同，但二进制内容可能与原文件不完全一致。W3C 在 2024 年发布的规范文本中说明，主流浏览器均已实现 WOFF2。\n\n两代格式都允许附加一段 XML 元数据，用来说明设计者和许可信息，它不影响显示效果。\n\n## 使用要点\n\n- 新网站通常只需提供 WOFF2，兼容很旧的浏览器时再附上 WOFF。\n- 规范要求浏览器只让引用它的文档使用该字体，不把它提供给系统中的其他程序。\n- 它不是版权保护手段，字体数据可以还原，能否用于网页仍取决于字体许可证。\n\n与 OpenType 的关系可以这样理解：OpenType 规定字体里有什么，WOFF 规定怎样把它送到浏览器。\n\n## 参考\n\n- [W3C：WOFF File Format 2.0](https://www.w3.org/TR/WOFF2/)\n- [W3C：WOFF File Format 1.0](https://www.w3.org/TR/WOFF/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.w3.org/TR/WOFF2/",
+  "abstraction_level": "runtime_vm",
+  "popular": 30
+}

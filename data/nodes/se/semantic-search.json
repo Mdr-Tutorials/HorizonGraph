@@ -1,0 +1,46 @@
+{
+  "id": "semantic-search",
+  "name": "Semantic Search",
+  "aliases": [
+    "语义搜索",
+    "语义检索",
+    "向量语义检索"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "information-retrieval",
+    "natural-language-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "information-retrieval-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "embeddings",
+      "context": "查询与文档都先编码成嵌入向量，再以向量距离近似含义上的接近。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "approximate-nearest-neighbor-search",
+      "context": "语料达到百万级后，用近似最近邻索引代替逐一比较，把查询时间降到可交互的范围。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cosine-similarity",
+      "context": "常以余弦相似度衡量查询向量与文档向量的接近程度并据此排序。"
+    }
+  ],
+  "summary": "按查询含义而非字面词语匹配内容的搜索方式。",
+  "description": "语义搜索尝试理解查询想表达什么，再找含义相近的内容，而不要求用词相同。它针对的是关键词检索的“词汇失配”：提问的人写“怎么在线学 Python”，合适的文章标题却可能是“如何在网上学习 Python”。\n\n## 常见做法\n\n目前多数实现采用嵌入模型。离线阶段把语料切成段落，逐段编码为向量并建立索引；查询时用配套模型编码问题，取距离最近的若干段。语料很大时再加上近似最近邻索引。\n\n选模型要看任务是否对称。用问题找相似问题，两边长度相当，属于对称检索；用短问题找长段落，属于非对称检索，应使用专门为问答检索训练的模型，混用会明显影响效果。\n\n## 它不是什么\n\n- 不等于向量数据库：后者只是存储和查找向量的设施，结果好坏主要取决于编码模型。\n- 不等于混合检索：后者指把语义结果与关键词结果融合的做法。\n- 不必然优于关键词检索：BEIR 基准在 18 个数据集上的零样本对比显示，BM25 仍是稳健的基线，稠密检索模型换到陌生领域后常常落后。\n\n在“语义搜索”流行于嵌入模型之前，它也指借助本体和知识图谱理解查询实体的做法，阅读较早的文献时要留意这层含义。型号、编号、罕见专名等查询，依旧适合保留词面匹配。\n\n## 参考\n\n- [Sentence Transformers 文档：Semantic Search](https://www.sbert.net/examples/sentence_transformer/applications/semantic-search/README.html)\n- [BEIR：零样本信息检索评测基准](https://arxiv.org/abs/2104.08663)\n- [Dense Passage Retrieval for Open-Domain Question Answering](https://arxiv.org/abs/2004.04906)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 45
+}

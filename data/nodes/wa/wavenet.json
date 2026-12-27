@@ -1,0 +1,50 @@
+{
+  "id": "wavenet",
+  "name": "WaveNet",
+  "aliases": [
+    "WaveNet 波形生成模型",
+    "WaveNet 语音生成网络"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "google-ai-ecosystem"
+  ],
+  "domains": [
+    "audio-and-speech-processing",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "audio-speech-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "autoregressive-model",
+      "context": "每个音频采样点的分布都以此前全部采样点为条件。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "google-deepmind",
+      "context": "由 DeepMind 研究者在 2016 年的论文中提出。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dilated-convolution",
+      "context": "逐层扩大卷积间隔，用有限层数覆盖数千个历史采样点。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "residual-connection",
+      "context": "借助残差与跳跃连接训练较深的卷积堆叠。"
+    }
+  ],
+  "summary": "逐个采样点生成原始音频波形的自回归模型。",
+  "description": "音频每秒有上万个采样点，早期合成系统大多回避直接建模波形，改为预测人工设计的声学参数。WaveNet 由 DeepMind 在 2016 年提出，它把波形当成一个长序列，根据已有采样点预测下一个点的概率分布。\n\n## 看得足够远\n\n模型使用因果卷积，保证预测时不会偷看未来；再把卷积的间隔逐层加倍，使感受野随层数迅速扩大。采样值先经 μ 律压扩，再量化为 256 档，于是预测下一个点就成了分类问题。加入文本特征可用于语音合成，加入说话人编号则能在同一模型里切换音色，论文也展示了音乐生成。\n\n## 代价与后续\n\n训练时真实波形已知，各时刻可以并行计算；生成时却必须一个点接一个点地进行，速度很慢。后来的 Parallel WaveNet 用训练好的 WaveNet 指导一个可并行的网络，论文称其速度超过实时 20 倍，并已用于 Google Assistant。WaveNet 常被用作声码器，但“声码器”是从声学特征恢复波形的一类功能，WaveNet 则是一种具体的波形生成模型，也可以不依赖梅尔频谱独立使用。\n\n## 参考\n\n- [WaveNet: A Generative Model for Raw Audio](https://arxiv.org/abs/1609.03499)\n- [Parallel WaveNet: Fast High-Fidelity Speech Synthesis](https://arxiv.org/abs/1711.10433)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 36
+}

@@ -1,0 +1,49 @@
+{
+  "id": "knowledge-graph-embedding",
+  "name": "Knowledge Graph Embedding",
+  "abbreviation": "KGE",
+  "aliases": [
+    "知识图谱嵌入",
+    "知识图谱表示学习",
+    "知识表示学习",
+    "Knowledge Representation Learning",
+    "KGE"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "knowledge-engineering",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "knowledge-representation-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "embeddings",
+      "context": "把嵌入方法用于知识图谱，对象是实体与关系，并要求向量运算能反映三元组是否成立。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "graph-neural-network",
+      "context": "部分编码模型用图神经网络聚合邻居信息，再得到实体的向量表示。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "mean-reciprocal-rank",
+      "context": "链接预测实验常以正确实体排名的倒数均值衡量模型好坏。"
+    }
+  ],
+  "summary": "把知识图谱的实体与关系映射为低维向量的表示学习方法。",
+  "description": "知识图谱嵌入把图谱中的实体和关系变成低维向量，同时尽量保留原有结构。知识图谱用（头实体，关系，尾实体）三元组记录事实，便于查询，却难以直接参与数值计算，而且总有缺漏。有了向量，就能估计某个没有记录的三元组是否可能成立，这一任务称为链接预测或知识图谱补全。\n\n## 打分函数\n\n模型的核心是给三元组打分，差别在于怎样理解“关系”：\n\n- TransE 把关系看作平移，希望头实体向量加关系向量约等于尾实体向量。它简单、参数少，但难以恰当表达一对多关系，也刻画不了对称关系。\n- RotatE 把关系看作复数空间中的旋转，能够同时刻画对称、反对称、互逆与组合等模式。\n- DistMult 等语义匹配模型用乘积衡量头尾实体与关系是否相配。\n\n训练时把真实三元组的头或尾随机替换，造出负样本，让真实三元组得分更高。评测通常给正确实体排名，报告平均倒数排名和前 N 命中率；计算时要滤掉其他同样正确的答案。\n\n## 需要注意\n\n嵌入给出的是统计上的可能性，不是逻辑证明，预测出的事实仍应核实。它也不同于本体推理，后者依据明确的公理得出必然结论。另外，TransE 这类基本方法只为训练时见过的实体保存向量，新增实体往往需要重新训练，或改用能利用文本与邻居信息的编码方式。\n\n## 参考\n\n- [Translating Embeddings for Modeling Multi-relational Data（TransE）](https://papers.nips.cc/paper_files/paper/2013/hash/1cecc7a77928ca8133fa24680a88d2f9-Abstract.html)\n- [RotatE: Knowledge Graph Embedding by Relational Rotation in Complex Space](https://arxiv.org/abs/1902.10197)\n- [A Survey on Knowledge Graphs: Representation, Acquisition and Applications](https://arxiv.org/abs/2002.00388)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 18
+}

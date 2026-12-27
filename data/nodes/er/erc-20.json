@@ -1,0 +1,59 @@
+{
+  "id": "erc-20",
+  "name": "ERC-20",
+  "aliases": [
+    "同质化代币标准",
+    "ERC20",
+    "EIP-20",
+    "ERC-20 代币标准",
+    "ERC-20 Token Standard"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "web3-blockchain-ecosystem"
+  ],
+  "domains": [
+    "blockchain-and-web3"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "api-specification"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "vitalik-buterin",
+      "context": "与 Fabian Vogelsteller 共同署名为该提案的作者。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "ethereum",
+      "context": "接口中的地址、事件与调用者身份都以以太坊的账户和合约模型为前提。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "smart-contract",
+      "context": "标准规定的函数与事件都由代币的智能合约对外提供。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "solidity",
+      "context": "规范正文用 Solidity 语法写出函数签名与事件声明。"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "ethereum-improvement-proposal",
+      "context": "编号 EIP-20，属于标准轨道下的 ERC 类别，规定同质化代币的合约接口。"
+    }
+  ],
+  "summary": "以太坊同质化代币的合约接口标准，规定转账、授权与余额查询。",
+  "description": "ERC-20 约定了以太坊上同质化代币的智能合约应当暴露哪些函数和事件。“同质化”指同一种代币的每一份都可以互换，像同面额的钞票。有了统一接口，钱包、交易所和其他合约只需适配一次，就能处理任何遵守标准的代币。提案编号 EIP-20，由 Fabian Vogelsteller 与 Vitalik Buterin 署名，创建于 2015 年 11 月 19 日。\n\n## 接口内容\n\n必备函数共六个：totalSupply 查询总量，balanceOf 查询余额，transfer 直接转账，approve 授权他人动用一定额度，allowance 查询剩余额度，transferFrom 由被授权方代为划转。合约还要在转账和授权时发出 Transfer 与 Approval 事件。name、symbol、decimals 是可选项，调用方不能假定它们存在。\n\n## 常见误解与风险\n\n- 标准只管接口形状，不审查发行方，也不保证代币有价值或合约没有漏洞。\n- 余额记录在代币合约里，而不是像以太币那样由协议直接维护；转代币仍要用以太币支付 Gas。\n- 把代币直接 transfer 给一个不会处理它的合约时，接收方得不到通知，代币可能永久取不出来。\n- 重复调用 approve 会覆盖旧额度。规范建议先清零再设新值，以防新旧额度被先后花掉。\n\n每枚各不相同的资产应改用 ERC-721 等非同质化标准。\n\n## 参考\n\n- [ERC-20: Token Standard（以太坊 ERCs 仓库原文）](https://github.com/ethereum/ERCs/blob/master/ERCS/erc-20.md)\n- [ethereum.org：ERC-20 代币标准与已知问题](https://ethereum.org/developers/docs/standards/tokens/erc-20/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "first_released": "2015-11-19",
+  "importance": 3,
+  "official_site": "https://eips.ethereum.org/EIPS/eip-20",
+  "abstraction_level": "framework_library",
+  "popular": 48
+}

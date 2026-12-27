@@ -1,0 +1,39 @@
+{
+  "id": "computational-graph",
+  "name": "Computational Graph",
+  "aliases": [
+    "计算图",
+    "Computation Graph"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "dl-framework-ecosystem"
+  ],
+  "domains": [
+    "deep-learning",
+    "compilers"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "directed-acyclic-graph",
+      "context": "以有向无环图记录运算的先后依赖，叶节点是输入，根节点是输出。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "deep-learning-compiler"
+    }
+  ],
+  "summary": "以节点和边表示运算及其数据依赖的程序结构。",
+  "description": "把一次神经网络计算写成图：节点表示矩阵乘法、加法、激活等运算，边表示在运算之间流动的张量。这样做有两个直接用处：求导程序可以沿依赖关系反向走一遍，编译器也能看到全局，从而调整执行方式。\n\n## 静态图与动态图\n\n静态图先完整描述计算，再交给运行时执行。由于整体结构事先可见，系统可以折叠常量、消除重复子表达式、把互不依赖的部分分派到不同线程或设备，还能脱离 Python 环境部署。动态图则边执行边记录，PyTorch 的自动求导在每次迭代都重新建图，因此普通的 if 和 for 可以直接改变网络形状，调试也更直观。\n\n两者并非互斥。TensorFlow 2 默认即时执行，用 tf.function 把函数转换成图；其他框架也有类似的捕获与编译手段。\n\n计算图只是表示，不等于求导算法。利用它从输出向输入累积梯度的规则属于自动微分，反向传播是其在神经网络中的典型用法。它也不同于画给人看的网络结构图，后者通常省略大量底层运算。\n\n## 参考\n\n- [PyTorch 文档：Autograd mechanics](https://docs.pytorch.org/docs/2.16/notes/autograd.html)\n- [TensorFlow 指南：Introduction to graphs and tf.function](https://www.tensorflow.org/guide/intro_to_graphs)\n- [TensorFlow: A system for large-scale machine learning](https://arxiv.org/abs/1605.08695)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

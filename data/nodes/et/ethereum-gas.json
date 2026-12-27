@@ -1,0 +1,41 @@
+{
+  "id": "ethereum-gas",
+  "name": "Ethereum Gas",
+  "aliases": [
+    "以太坊 Gas 费",
+    "Gas 费",
+    "Gas Fee",
+    "以太坊燃料费",
+    "Gas"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "web3-blockchain-ecosystem"
+  ],
+  "domains": [
+    "blockchain-and-web3"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "blockchain-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "ethereum"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "account-abstraction",
+      "context": "了解手续费由谁支付、如何计量，才能理解代付与批量操作解决了什么问题。"
+    }
+  ],
+  "summary": "Gas 是以太坊计算量单位，Gas 费是按用量支付的以太币。",
+  "description": "Gas 与 Gas 费常被混用，其实是两回事。Gas 是以太坊衡量计算工作量的单位，像汽车行驶所耗的油量；Gas 费是用量乘以单价后实际付出的以太币，像加油账单。目前普通以太币转账消耗 21000 Gas，调用复杂合约会更多，但同样的用量在不同时间可能价格悬殊。\n\n## 为什么要计量\n\n节点无法预先知道一段合约代码会不会无限循环。给每步操作标价并要求付费，既能让失控的程序在额度耗尽时停下，也使滥发垃圾交易变得昂贵。\n\n## 费用怎样算\n\n自 EIP-1559 起，每单位 Gas 的价格由两部分组成：\n\n- 基础费由协议根据上一区块的拥挤程度调整，每块最多变动 12.5%，收取后销毁。\n- 优先费是给验证者的小费，用来争取尽早打包。\n\n例如转账消耗 21000 Gas，基础费 10 gwei，优先费 2 gwei，总费用就是 21000 ×（10 + 2）= 252000 gwei，即 0.000252 个以太币。1 gwei 是十亿分之一个以太币。\n\n## 两个容易误会的设置\n\nGas 上限是愿意消耗的最大用量，没用完的部分不收费；设得太低，执行中途耗尽时状态会回滚，已用的 Gas 却照样扣费。最高费用则限制单价，差额会退回。\n\n用量规则会随协议升级调整：计划中的 Glamsterdam 升级拟让向全新地址的首笔转账另付状态创建费用，截至 2026 年 12 月尚未在主网生效，写死 21000 的程序届时可能失败。\n\n转代币时手续费仍以以太币支付，因此钱包里只有代币可能连转账都发不出去。\n\n## 参考\n\n- [ethereum.org：Gas and fees](https://ethereum.org/developers/docs/gas/)\n- [EIP-1559：费用市场改革提案原文](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-1559.md)\n- [ethereum.org：Glamsterdam 升级（含 EIP-2780）](https://ethereum.org/roadmap/glamsterdam/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "runtime_vm",
+  "popular": 52
+}

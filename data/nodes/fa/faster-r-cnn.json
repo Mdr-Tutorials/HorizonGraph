@@ -1,0 +1,66 @@
+{
+  "id": "faster-r-cnn",
+  "name": "Faster R-CNN",
+  "aliases": [
+    "Faster R-CNN 两阶段检测器",
+    "Faster RCNN"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "computer-vision",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "microsoft-research",
+      "context": "论文的主要工作完成于作者在微软研究院任职或实习期间。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cnn",
+      "context": "候选区域网络与检测头共用同一组卷积特征。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "non-maximum-suppression",
+      "context": "以 0.7 的交并比阈值去除重叠候选，每张图留下约两千个区域。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "vggnet",
+      "context": "论文以 VGG-16 作为主要的特征提取主干之一。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "yolo",
+      "context": "两阶段先提候选再分类，YOLO 一次前向直接预测，选型时权衡精度与速度。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "kaiming-he",
+      "context": "何恺明为论文作者之一，第一作者是任少卿。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "ssd-object-detector",
+      "context": "SSD 以取消候选区域阶段换取速度，其论文把 Faster R-CNN 作为两阶段方法的主要对照。"
+    }
+  ],
+  "summary": "用候选区域网络共享卷积特征的两阶段目标检测架构。",
+  "description": "两阶段检测先提出“可能有物体的区域”，再逐个判断类别并修正边框。Faster R-CNN 解决的是第一步太慢的问题，它的名字也记录了一段逐步提速的过程。\n\n## 三代沿革\n\n- R-CNN：用外部算法选出约两千个候选区域，每个都缩放后单独送入卷积网络，再由支持向量机分类。它在 VOC 2012 上达到 53.3% 的 mAP，但重复计算很多。\n- Fast R-CNN：整张图只算一次卷积特征，再用区域池化取出各候选的特征，分类与框回归一起训练。论文报告，以 VGG16 为主干并用截断 SVD 压缩全连接层时，测试速度是 R-CNN 的 213 倍（不计生成候选区域的时间）。此时瓶颈转移到了生成候选区域的外部算法上。\n- Faster R-CNN：把生成候选也交给网络完成。\n\n## 候选区域网络\n\n候选区域网络（RPN）在共享特征图上滑动，每个位置放置 3 种尺度、3 种长宽比共 9 个参考框，称为锚框，预测其中有无物体以及应如何偏移。由于特征共享，提候选几乎不增加开销；使用 VGG-16 时，整套系统在 GPU 上约为每秒 5 帧。\n\n## 取舍\n\n“更快”是相对前两代而言，它仍慢于许多一次完成预测的单阶段检测器。锚框的尺度和比例需要人为设定，也依赖非极大值抑制去重。后续的 Mask R-CNN 在它之上增加掩码分支，扩展到了实例分割。\n\n## 参考\n\n- [Ren 等：Faster R-CNN](https://arxiv.org/abs/1506.01497)\n- [Girshick：Fast R-CNN](https://arxiv.org/abs/1504.08083)\n- [Girshick 等：R-CNN](https://arxiv.org/abs/1311.2524)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://arxiv.org/abs/1506.01497",
+  "abstraction_level": "theoretical",
+  "popular": 40
+}

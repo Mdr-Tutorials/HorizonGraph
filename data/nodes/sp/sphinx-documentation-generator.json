@@ -1,0 +1,53 @@
+{
+  "id": "sphinx-documentation-generator",
+  "name": "Sphinx",
+  "aliases": [
+    "Sphinx 文档生成器",
+    "Sphinx 文档工具",
+    "Sphinx Documentation Generator"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "python-ecosystem",
+    "devops_tooling"
+  ],
+  "domains": [
+    "language-tooling",
+    "developer-environments"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "vcs-and-collaboration-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "api-documentation-generation",
+      "context": "通过 autodoc 扩展从 Python 文档字符串提取接口说明。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "python",
+      "context": "以 Python 实现，配置文件 conf.py 本身就是 Python 代码。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "latex",
+      "context": "生成 PDF 时可先输出 LaTeX 源文件再排版。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "markdown",
+      "context": "借助 MyST 解析器，可用 Markdown 代替默认的 reStructuredText 写作。"
+    }
+  ],
+  "summary": "把 reStructuredText 或 Markdown 文稿构建成网站与电子书的文档工具。",
+  "description": "Sphinx 是一套文档构建工具，把许多纯文本文件组织成一部有目录、索引和交叉引用的文档。Python 官方文档和 Linux 内核文档都用它构建。它与同名的全文检索引擎、CMU 的语音识别项目没有关系。\n\n## 组成\n\n默认写作格式是 reStructuredText，也可以通过 MyST 使用 Markdown。toctree 指令把分散的文件串成一棵目录树，读者由此得到章节层次和上下页导航。项目设置集中在 conf.py，选择不同的构建器就能由同一份文稿得到 HTML、LaTeX、ePub 或手册页。\n\n解析 reStructuredText 的底层工作由 docutils 完成，Sphinx 在它之上处理多文件、索引和引用。\n\n## 从代码生成说明\n\nautodoc 扩展可以读取 Python 文档字符串并插入文稿，既有自动提取的接口说明，也有人工撰写的教程。需要当心的是，autodoc 会真正导入被记录的模块；如果模块在导入时就执行任务，构建文档也会触发这些副作用，脚本的主流程应放在入口判断之内。\n\n和直接扫描源码的 Doxygen 相比，Sphinx 更像一套写书的系统，接口参考只是其中一部分。\n\n## 参考\n\n- [Sphinx：官方文档首页](https://www.sphinx-doc.org/en/master/)\n- [Sphinx：FAQ（Sphinx vs. Docutils）](https://www.sphinx-doc.org/en/master/faq.html)\n- [Sphinx：sphinx.ext.autodoc](https://www.sphinx-doc.org/en/master/usage/extensions/autodoc.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.sphinx-doc.org/",
+  "abstraction_level": "application_tool",
+  "popular": 42
+}

@@ -1,0 +1,46 @@
+{
+  "id": "nim-lang",
+  "name": "Nim",
+  "aliases": [
+    "Nim 语言",
+    "Nimrod"
+  ],
+  "type": "language",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "programming-languages",
+    "systems-programming"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "general-purpose-language"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "macro-programming",
+      "context": "宏在编译期直接操作抽象语法树，用来生成或改写代码。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "c",
+      "context": "默认后端先生成 C 代码，再交给 GCC、Clang 等 C 编译器产出可执行文件。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "reference-counting",
+      "context": "默认的 ORC 内存管理以引用计数为主，另配循环回收机制处理引用环。"
+    }
+  ],
+  "summary": "静态类型的编译型系统语言，语法接近 Python，默认经由 C 生成本机程序。",
+  "description": "Nim 想同时要两样东西：像脚本语言那样简短的写法，和接近 C 的运行开销。它用缩进划分语句块，带局部类型推断、泛型与和类型，编译结果是不依赖虚拟机的本机可执行文件。官网称它融合了 Python、Ada、Modula 等成熟语言中行之有效的概念。\n\n## 编译与内存\n\n编译器本身用 Nim 写成，可以输出 C、C++ 或 JavaScript，默认走 C，再调用系统上的 C 编译器完成后半程。内存管理方式由 `--mm` 开关选择，默认的 ORC 以引用计数为主，用试探删除法回收引用环；去掉循环回收的 ARC 生成的代码更小，但遇到引用环会泄漏。\n\n## 元编程\n\n普通函数可以在编译期执行，宏则能读取和改写语法树。官网举的例子是用宏把一段文字描述变成汇编器所需的查找表。宏不能改动 Nim 的语法规则，只能在既有语法之内重组代码。\n\n2019 年 9 月发布的 1.0 版开始承诺稳定部分向后兼容，标为实验性的特性不在承诺之内。它与 NVIDIA 的推理微服务 NIM 只是拼写相同。\n\n## 参考\n\n- [Nim 官网：语言特性](https://nim-lang.org/)\n- [Nim’s Memory Management](https://nim-lang.org/docs/mm.html)\n- [Version 1.0 released](https://nim-lang.org/blog/2019/09/23/version-100-released.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://nim-lang.org/",
+  "abstraction_level": "runtime_vm",
+  "popular": 24
+}

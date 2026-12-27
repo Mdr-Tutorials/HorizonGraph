@@ -1,0 +1,57 @@
+{
+  "id": "frida",
+  "name": "Frida",
+  "aliases": [
+    "Frida 动态插桩工具"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "cybersecurity-ecosystem",
+    "android-ecosystem",
+    "ios-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "mobile-app-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "security-and-network-tool"
+    },
+    {
+      "relation_type": "embeds",
+      "target_id": "quickjs",
+      "context": "把 QuickJS 引擎注入目标进程，用来执行使用者编写的 JavaScript 插桩脚本。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dynamic-program-analysis",
+      "context": "在程序运行时挂钩函数、读写内存并记录调用，从实际执行中观察行为。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "process-injection",
+      "context": "默认的注入模式把打包好的共享库加载进正在运行或刚启动的进程。"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "android",
+      "context": "可在 Android 设备上运行 frida-server，由电脑端远程附加到应用进程。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "radare2",
+      "context": "r2frida 插件让使用者在 radare2 中操作被 Frida 插桩的进程。"
+    }
+  ],
+  "summary": "向运行中的原生程序注入脚本的动态插桩工具包。",
+  "description": "Frida 能把一小段 JavaScript 放进别人已经编译好的程序里执行，从而观察或改变它的运行。官方用浏览器扩展 Greasemonkey 作比喻：那个扩展往网页里加脚本，Frida 则是往原生应用里加脚本。它解决的是手头没有源码，又需要知道程序实际做了什么的问题。\n\n## 机制\n\n核心的插桩引擎叫 Gum，用 C 编写。Frida 将 QuickJS 引擎连同脚本一起送入目标进程，脚本便能挂钩函数、查看参数与返回值、扫描和修改内存，甚至主动调用进程内的函数。进程内的脚本与外部控制程序之间有双向通道，控制端可以用 Python、Node.js、Swift、Go 等语言编写。\n\n使用方式分三种。注入模式附加到已有进程，手机上通常由 frida-server 配合完成；嵌入模式把名为 frida-gadget 的共享库放进应用包，适合没有越狱或取得最高权限的设备；预加载模式让 gadget 自行从文件系统读取脚本。\n\n## 典型用途\n\n移动应用安全测试者用它核对加密前的数据、检查证书校验逻辑，开发者也会拿它给已交付的程序临时补充诊断日志。\n\n## 边界\n\n它看到的只有实际执行到的代码路径，没有触发的分支仍要靠反汇编或反编译去读。有些应用会检测插桩环境。脚本拥有进程内的完整内存访问能力，写错了会让程序崩溃。只应分析自己有权测试的软件。\n\n## 参考\n\n- [Frida：Welcome](https://frida.re/docs/home/)\n- [Frida：Modes of Operation](https://frida.re/docs/modes/)\n- [Frida：Gadget](https://frida.re/docs/gadget/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://frida.re/",
+  "abstraction_level": "application_tool",
+  "popular": 38
+}

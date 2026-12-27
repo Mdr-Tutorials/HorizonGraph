@@ -1,0 +1,37 @@
+{
+  "id": "server-side-template-injection",
+  "name": "Server-Side Template Injection",
+  "aliases": [
+    "服务端模板注入",
+    "服务器端模板注入",
+    "模板注入"
+  ],
+  "abbreviation": "SSTI",
+  "type": "concept",
+  "ecosystems": [
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "security-vulnerability",
+      "context": "属于安全漏洞中的注入类，成因是数据与模板代码没有分开。"
+    }
+  ],
+  "summary": "用户输入被当作模板代码交给服务端引擎执行而产生的漏洞。",
+  "description": "模板引擎把固定的页面骨架与变化的数据合成最终文本。正常用法里，骨架由开发者编写，用户的名字只作为数据填进去。如果程序把用户输入直接拼进骨架，再整体交给引擎解析，输入中的模板语法就会被执行，这便是服务端模板注入。\n\n## 后果为什么严重\n\n模板语言往往不只是替换变量，还能访问对象属性、调用方法。攻击者可能由此读到配置和密钥，在某些引擎里还能一路触及运行时的内部对象，最终在服务器上执行任意代码。影响大小取决于引擎能力、暴露给模板的对象以及进程权限。\n\nPortSwigger 的研究人员在 2015 年系统介绍了这类问题，并给出检测和识别引擎的方法。它容易被误判为跨站脚本，因为两者都表现为输入出现在页面上；区别在于表达式是否在服务端已被求值。\n\n## 成因与防护\n\n漏洞有时出于疏忽，用字符串拼接来生成模板；有时是有意为之，例如允许用户自定义邮件或页面模板。对前一种，把输入作为变量传入即可消除。对后一种，可以改用几乎没有逻辑能力的模板语言，或在受限环境中渲染。\n\n沙箱需要谨慎看待。Jinja 提供沙箱环境，用来渲染不可信模板，但文档明确说单靠沙箱并不能保证绝对安全，还应限制资源并减少传入的对象。自动转义同样帮不上忙，它处理的是输出到 HTML 的数据，管不到已经成为模板一部分的代码。\n\n## 参考\n\n- [PortSwigger 研究：服务端模板注入](https://portswigger.net/research/server-side-template-injection)\n- [CWE-1336：模板引擎特殊元素处理不当](https://cwe.mitre.org/data/definitions/1336.html)\n- [Jinja 文档：沙箱](https://jinja.palletsprojects.com/en/stable/sandbox/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

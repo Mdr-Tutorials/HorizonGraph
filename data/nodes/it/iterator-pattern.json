@@ -1,0 +1,33 @@
+{
+  "id": "iterator-pattern",
+  "name": "Iterator Pattern",
+  "aliases": [
+    "迭代器模式",
+    "迭代器",
+    "Iterator",
+    "迭代器协议",
+    "Iterator Protocol"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "software-design",
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "design-pattern-concept"
+    }
+  ],
+  "summary": "提供统一的逐个取元素方式，不暴露集合的内部结构。",
+  "description": "数组靠下标遍历，链表靠指针，树还分深度优先和广度优先。如果每段代码都要了解这些细节，集合一换实现，遍历代码就得跟着改。迭代器把“现在走到哪里、下一个是谁”装进独立的对象，使用者只需反复索取下一个元素。\n\n因为进度存在迭代器里而不在集合里，同一集合可以同时有几趟互不干扰的遍历，也能中途停下、稍后继续。\n\n## 语言把它变成了协议\n\n《设计模式》把迭代器列为行为型模式，如今多数语言已内建约定，很少需要自己画类图：\n\n- Python：可迭代对象实现 `__iter__()` 并返回迭代器；迭代器实现 `__next__()`，取完时抛出 StopIteration。`for` 循环依赖的就是它。\n- JavaScript：`[Symbol.iterator]()` 返回带 `next()` 的对象，`next()` 给出 `value` 与 `done`，供 `for...of` 使用。\n- Java：Iterator 接口提供 `hasNext()` 与 `next()`，并允许在遍历中以明确的语义删除元素。\n- C#：`yield return` 让编译器代为生成迭代器。\n\n## 容易弄错的地方\n\n“可迭代对象”能产生迭代器，“迭代器”记录一次遍历的状态。Python 列表可以反复遍历，而列表的迭代器用完就空了。序列也不一定有尽头，值可以在索取时才计算。遍历期间修改底层集合，结果取决于具体语言和容器，不能一概而论。生成器是编写迭代器的一种便利语法，并非同义词。\n\n## 参考\n\n- [Python 文档：Iterator Types](https://docs.python.org/3/builtins/stdtypes.html#iterator-types)\n- [MDN：Iteration protocols](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols)\n- [Refactoring.Guru：Iterator](https://refactoring.guru/design-patterns/iterator)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "runtime_vm",
+  "popular": 38
+}

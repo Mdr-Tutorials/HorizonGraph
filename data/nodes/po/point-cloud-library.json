@@ -1,0 +1,59 @@
+{
+  "id": "point-cloud-library",
+  "name": "Point Cloud Library",
+  "abbreviation": "PCL",
+  "aliases": [
+    "PCL 点云库",
+    "点云库",
+    "PCL"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "robotics-ecosystem",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "robotics",
+    "computer-vision"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-data-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "ransac",
+      "context": "sample_consensus 模块提供 RANSAC 等采样一致性方法，用来拟合平面、圆柱等模型。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "point-cloud",
+      "context": "库中以 pcl::PointCloud 容器保存点及其字段，并定义了配套的 PCD 文件格式。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "eigen-library",
+      "context": "源码编译文档把 Eigen 列为全部 pcl_* 模块的必需依赖。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "vtk",
+      "context": "可视化模块 pcl_visualization 以 VTK 作为渲染依赖；io、surface 等模块只在部分功能上可选用它。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "kd-tree",
+      "context": "kdtree 模块借助 FLANN 建立 k-d 树，为点云做快速近邻搜索。"
+    }
+  ],
+  "summary": "处理二维、三维图像与点云的开源 C++ 库，按模块拆分。",
+  "description": "激光雷达和深度相机输出的是一堆离散的空间点，既没有像素网格，也夹杂着噪声与离群点。Point Cloud Library（PCL）把处理这类数据的常用算法集中到一个 C++ 库中，覆盖滤波、特征估计、表面重建、配准、模型拟合和分割。\n\n## 模块划分\n\nPCL 拆成若干可以单独编译的小库。filters 去除离群点；kdtree 与 octree 负责近邻搜索和空间划分；features 根据邻域估计法线、曲率等几何特征；registration 寻找两片点云的对应关系并求出变换，把多次扫描拼到一起；sample_consensus 用 RANSAC 一类方法找出平面、圆柱等形状。典型流程是先滤波降噪，再估计特征，最后做配准或分割。\n\n## 依赖与边界\n\n编译时 Boost、Eigen 和 FLANN 是各模块共同需要的，VTK 只有可视化模块强制要求，io、surface 模块仅在部分文件读写和网格处理功能上可选用它。因此资源受限的设备可以只构建需要的部分。库以三条款 BSD 许可发布，可在 Linux、macOS、Windows 和 Android 上编译。\n\nPCL 的主体是几何与统计方法，不等于基于神经网络的点云识别；后者用训练得到的模型做检测和语义分割。“点云”本身指数据表示，PCL 则是处理这种数据的软件。\n\n## 参考\n\n- [PCL 教程：模块总览](https://pcl.readthedocs.io/projects/tutorials/en/latest/walkthrough.html)\n- [PCL 教程：在 POSIX 系统上编译与依赖](https://pcl.readthedocs.io/projects/tutorials/en/latest/compiling_pcl_posix.html)\n- [PCL 源码仓库](https://github.com/PointCloudLibrary/pcl)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://pointclouds.org/",
+  "abstraction_level": "framework_library",
+  "popular": 30
+}

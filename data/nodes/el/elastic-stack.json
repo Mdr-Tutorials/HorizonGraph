@@ -1,0 +1,54 @@
+{
+  "id": "elastic-stack",
+  "name": "Elastic Stack",
+  "aliases": [
+    "ELK Stack",
+    "ELK 日志平台",
+    "ELK"
+  ],
+  "display_primary": "Elastic Stack（ELK）",
+  "type": "product",
+  "ecosystems": [
+    "devops_tooling",
+    "database-ecosystem"
+  ],
+  "domains": [
+    "devops",
+    "data-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cloud-and-infra-service"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "elastic",
+      "context": "各组件由 Elastic 公司主导开发，并按统一版本号发布。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "elasticsearch",
+      "context": "所有部署都包含它，数据的存储、索引和检索由它完成。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "splunk-platform",
+      "context": "两者都用于集中采集、检索和分析机器日志。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "opentelemetry",
+      "context": "可接收标准化的追踪、指标和日志，Elastic 也维护自己的 OpenTelemetry 发行版。"
+    }
+  ],
+  "summary": "由 Elasticsearch、Kibana、Logstash 等组成的数据采集、检索与可视化套件。",
+  "description": "服务器一多，日志就散落在各处，排查一次故障要登录好几台机器。Elastic Stack 把“收集、存储、搜索、看图”几步串成一套软件，日志分析是它最广为人知的用途，此外也用于站内搜索、安全分析和性能监控。\n\n## 组件如何配合\n\n- Beats 或 Elastic Agent 装在被监控的主机上，负责把数据送出来。\n- Logstash 位于中间，做解析、清洗和转换；处理简单时可以省去。\n- Elasticsearch 保存并索引数据，提供近实时检索与聚合。\n- Kibana 提供查询界面、图表和管理工具。\n\n名称 ELK 取自 Elasticsearch、Logstash、Kibana 的首字母。加入 Beats 后，这个缩写已不能概括全部成员，官方改用 Elastic Stack，不过 ELK 的叫法依旧流行。官方文档说明，多数场景下 Beats 已由 Elastic Agent 取代。\n\n## 使用时的注意点\n\n自行部署时，各组件应采用同一版本。索引让检索变快，也要消耗存储和内存，日志保留多久应提前规划。\n\n许可方面也有过变化：Elasticsearch 与 Kibana 的源代码在 2021 年由 Apache 2.0 改为 SSPL 与 Elastic License 双许可，2024 年又增加了 AGPLv3 选项。评估能否修改或对外提供服务时，应以所用版本的许可文本为准。\n\n## 参考\n\n- [Elastic Docs：The Elastic Stack](https://www.elastic.co/docs/get-started/the-stack)\n- [Elastic：Elastic Stack 产品页](https://www.elastic.co/elastic-stack)\n- [Elastic：FAQ on Software Licensing](https://www.elastic.co/pricing/faq/licensing)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "official_site": "https://www.elastic.co/elastic-stack",
+  "abstraction_level": "application_tool",
+  "popular": 45
+}

@@ -1,0 +1,59 @@
+{
+  "id": "px4-autopilot",
+  "name": "PX4 Autopilot",
+  "abbreviation": "PX4",
+  "aliases": [
+    "PX4 开源飞控",
+    "PX4 自动驾驶仪",
+    "PX4"
+  ],
+  "type": "framework",
+  "ecosystems": [
+    "robotics-ecosystem",
+    "embedded-ecosystem"
+  ],
+  "domains": [
+    "robotics",
+    "embedded-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "engineering-and-scientific-framework"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "mavlink",
+      "context": "内置 MAVLink 支持，用来与 QGroundControl 等地面站及机载计算机通信。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "publish-subscribe-pattern",
+      "context": "内部模块通过 uORB 消息总线异步发布和订阅数据，彼此不直接调用。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "extended-kalman-filter",
+      "context": "EKF2 模块融合惯性、卫星定位等测量，输出姿态、速度与位置估计。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "linux-foundation",
+      "context": "项目由 Linux 基金会旗下的 Dronecode 基金会托管，后者持有商标并维持厂商中立。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "ros-2",
+      "context": "通过 DDS 与 ROS 2 节点交换话题，便于接入机载计算机上的规划与感知程序。"
+    }
+  ],
+  "summary": "运行在飞控板上的 BSD 许可开源无人机自动驾驶软件栈。",
+  "description": "PX4 是一套开源自动驾驶软件，控制多旋翼、固定翼、垂直起降飞行器，也支持无人车和船等平台。用户给出“飞到某处”的目标，它负责估计当前姿态与位置，再逐级算出电机和舵面的指令。\n\n## 两层结构\n\n飞行栈包含估计器、控制器和导航逻辑。中间件提供硬件驱动、对外通信和名为 uORB 的发布订阅总线，模块之间只通过消息交换数据，因此可以单独启动、停止或替换。在飞控板上它主要运行于实时操作系统 NuttX，也能在 Linux 和 macOS 上运行；开发时常用软件在环仿真，不接硬件就能试飞。\n\n## PX4 与 Pixhawk\n\n这两个名字经常混用，其实所指不同。PX4 是软件；Pixhawk 是一组开放的硬件标准，规定飞控板、接口等的机械与电气规格，由不同厂商生产。据 Pixhawk 官网介绍，两者都源于苏黎世联邦理工学院的学生项目。符合 Pixhawk 标准的板子也可以刷写 ArduPilot，买了 Pixhawk 不等于一定在运行 PX4。\n\n## 选型\n\n代码采用三条款 BSD 许可，企业可以修改后闭源发布，这一点与 GPLv3 的 ArduPilot 不同。项目由 Linux 基金会旗下的 Dronecode 基金会托管。开源许可并不免除飞行安全责任，投入使用前仍须按机型调参、设置失控保护，并遵守所在地的空域规定。\n\n## 参考\n\n- [PX4 用户指南：架构概览](https://docs.px4.io/main/en/concept/architecture)\n- [PX4 源码仓库：许可与治理](https://github.com/PX4/PX4-Autopilot)\n- [PX4 用户指南：EKF2 导航滤波器](https://docs.px4.io/main/en/advanced_config/tuning_the_ecl_ekf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://px4.io/",
+  "abstraction_level": "framework_library",
+  "popular": 35
+}

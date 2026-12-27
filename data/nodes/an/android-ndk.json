@@ -1,0 +1,59 @@
+{
+  "id": "android-ndk",
+  "name": "Android NDK",
+  "abbreviation": "NDK",
+  "aliases": [
+    "安卓原生开发工具包",
+    "安卓 NDK",
+    "Native Development Kit",
+    "NDK"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "android-ecosystem",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "mobile-app-development",
+    "systems-programming"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-and-build-tool"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "google"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "clang",
+      "context": "工具链以 Clang 编译原生代码，按目标架构与 API 级别生成库。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "foreign-function-interface",
+      "context": "经 Java 原生接口 JNI 让 Java 或 Kotlin 与 C++ 互相调用。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "android-sdk",
+      "context": "与 SDK 配套而单独安装，编译出的原生库随 SDK 构建流程一起打进应用包。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "cmake",
+      "context": "自带 CMake 工具链文件，可由 CMake 构建原生库。"
+    }
+  ],
+  "summary": "把 C 与 C++ 代码编译进安卓应用的官方工具集。",
+  "description": "多数安卓应用用 Kotlin 或 Java 就够了。需要复用现成的 C/C++ 库、移植跨平台引擎，或为游戏等计算密集任务争取性能时，才轮到 NDK 出场。\n\n## 它产出什么\n\nNDK 把源码编译成共享库 `.so` 或静态库 `.a`，前者随应用一起打包。机器码与处理器架构绑定，因此要按 ABI 分别构建，目前覆盖 32 位 ARM、AArch64、x86 与 x86-64。构建可以用 CMake，也可以用自带的 ndk-build。\n\n## 跨越语言边界\n\nJava 原生接口（JNI）规定了托管代码与原生代码怎样互相调用、传递对象和处理异常。每次跨界都有成本，数据封送也容易出错，所以官方建议尽量减少往返次数，把接口收拢在少数位置。传感器、输入事件与资源文件等另有原生接口，部分场合不必绕回 Java。\n\n## 别混为一谈\n\nAndroid SDK 提供平台 API 与通用构建工具，NDK 是与之配套的原生部分，两者并列。使用 `NativeActivity` 可以几乎不写 Java，但进程仍运行在安卓的虚拟机与沙箱环境中。此外，换成 C++ 并不自动更快；若耗时主要在界面或网络，引入 NDK 只会增加包体和调试难度。\n\n## 参考\n\n- [Android NDK 指南：概念](https://developer.android.com/ndk/guides/concepts)\n- [Android NDK：JNI 提示](https://developer.android.com/ndk/guides/jni-tips)\n- [Android NDK：Android ABI](https://developer.android.com/ndk/guides/abis)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://developer.android.com/ndk",
+  "abstraction_level": "application_tool",
+  "popular": 30
+}

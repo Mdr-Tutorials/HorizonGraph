@@ -1,0 +1,40 @@
+{
+  "id": "strategy-pattern",
+  "name": "Strategy Pattern",
+  "aliases": [
+    "策略模式",
+    "Strategy",
+    "Policy Pattern"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "software-design"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "design-pattern-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "polymorphism",
+      "context": "上下文只调用统一的策略接口，执行哪种算法由传入的具体对象决定。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "open-closed-principle",
+      "context": "新增算法时编写新的策略实现，使用策略的上下文代码无需改动。"
+    }
+  ],
+  "summary": "把一族算法分别封装在同一接口之后，使其可以互换。",
+  "description": "导航软件要算驾车、步行、公交三种路线。写在一个方法里，就会堆成越来越长的条件分支，改一种算法可能碰坏另一种。策略模式把每种算法放进各自的类，它们实现同一接口；负责主流程的“上下文”持有其中一个，需要计算时交给它。\n\n因为依赖的只是接口，算法可以在运行时更换，新增一种也不必改动上下文。它属于《设计模式》中的行为型模式，体现了该书“优先组合而非继承”的主张。\n\n## 函数就是最小的策略\n\n排序时传入的比较规则是最常见的例子：Java 的 `Comparator` 决定按什么次序排列，排序方法本身不变。在支持函数作为参数的语言里，一个 lambda 就能充当策略，只有当策略带有状态、配置或多个相关操作时，单独建类才更划算。\n\n## 相近概念\n\n模板方法靠继承，父类固定步骤，子类填空，选定后难以更换；策略靠组合，换的是整个算法对象。状态模式的类图与它几乎一样，但状态对象往往会推动彼此切换，策略之间则互不知晓。命令模式把一次操作包装成对象，便于排队或记录，并不强调“同一件事的不同做法”。\n\n策略不会让选择消失，只是把它移到了别处：总得有代码根据配置或输入挑选策略，使用者也要了解各策略的差别。算法只有一两种且很少变化时，普通的条件判断足够了。\n\n## 参考\n\n- [Refactoring.Guru：Strategy](https://refactoring.guru/design-patterns/strategy)\n- [Java SE 21 API：Comparator](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Comparator.html)\n- [Design Patterns: Elements of Reusable Object-Oriented Software（InformIT 出版页）](https://www.informit.com/store/design-patterns-elements-of-reusable-object-oriented-9780201633610)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "framework_library",
+  "popular": 36
+}

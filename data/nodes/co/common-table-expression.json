@@ -1,0 +1,46 @@
+{
+  "id": "common-table-expression",
+  "name": "Common Table Expression",
+  "aliases": [
+    "公用表表达式",
+    "公共表表达式",
+    "递归 CTE",
+    "WITH 查询"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "domains": [
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "sql"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "recursion",
+      "context": "递归形式在定义中引用自身，反复计算直到不再产生新行。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "database-view",
+      "context": "只在一条语句内复用的子查询用 CTE，要被多条语句长期共用时建视图。"
+    }
+  ],
+  "summary": "用 WITH 在一条 SQL 内给子查询命名的写法，也可递归引用自身。",
+  "description": "公用表表达式写在 WITH 子句里，给一段子查询起个名字，后面的主查询把它当表来用。它最直接的用处是拆开层层嵌套的 SQL：先算各地区销售额，再选出大区，最后查这些大区的明细，每一步都有名字，读起来自上而下。\n\n## 递归形式\n\nWITH RECURSIVE 允许定义引用自己，用来处理组织架构、物料清单这类层数不定的数据。它由两部分组成，用 UNION 或 UNION ALL 相连：\n\n- 非递归部分给出起始行，例如最高层的主管；\n- 递归部分用上一轮得到的行去找下一层。\n\n某一轮不再产生新行时停止。数据里若有环，递归可能不结束，需要记录走过的路径，或使用 PostgreSQL 的 CYCLE 子句。虽然叫递归，PostgreSQL 内部是逐轮迭代计算的。\n\n## 会不会更快\n\nCTE 首先是写法，不保证提速。PostgreSQL 默认把只引用一次、无副作用的非递归 CTE 并入主查询一起优化；被引用多次时则单独算一遍并保存结果，外层条件就推不进去。可以用 MATERIALIZED 或 NOT MATERIALIZED 明确指定。其他数据库的规则不同，应看执行计划。\n\n## 与视图、临时表的区别\n\nCTE 只在当前语句内有效。视图是存进数据库的定义，其他语句也能用；临时表真正存放数据，可以在会话中多次读取，还能建索引。\n\n## 参考\n\n- [PostgreSQL 文档：WITH Queries](https://www.postgresql.org/docs/current/queries-with.html)\n- [MySQL 8.4 手册：WITH (Common Table Expressions)](https://dev.mysql.com/doc/refman/8.4/en/with.html)\n- [SQLite 文档：The WITH Clause](https://www.sqlite.org/lang_with.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "framework_library",
+  "popular": 38,
+  "abbreviation": "CTE"
+}

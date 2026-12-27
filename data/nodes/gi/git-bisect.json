@@ -1,0 +1,47 @@
+{
+  "id": "git-bisect",
+  "name": "Git Bisect",
+  "aliases": [
+    "Git 二分定位",
+    "Git 二分查找",
+    "git bisect"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "git-ecosystem",
+    "devops_tooling"
+  ],
+  "domains": [
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "version-control-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "git",
+      "context": "是 Git 自带的历史排查命令。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "binary-search",
+      "context": "每次检出好坏两端之间的一个提交，依据判断结果缩小剩余范围。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "git-first-parent",
+      "context": "加上 --first-parent 后，遇到合并提交只沿第一父提交查找，把问题归到合并本身。"
+    }
+  ],
+  "summary": "用二分查找在提交历史中找出引入某个变化的提交。",
+  "description": "“上个月还正常，现在坏了”，中间却隔着几百次提交，逐个检查太慢。`git bisect` 让你给出一个有问题的提交和一个没问题的更早提交，然后每次检出中间的一个请你判断。每判断一次，待查范围大约减半，一千个提交约十次就能查完。\n\n## 基本步骤\n\n1. `git bisect start` 开始会话。\n2. `git bisect bad` 标记当前版本有问题，`git bisect good v1.2` 标记已知正常的版本。\n3. 测试 Git 检出的提交，继续标记好或坏，直到它报告首个有问题的提交。\n4. `git bisect reset` 回到原来的位置。\n\n某个提交无法编译时，可用 `git bisect skip` 跳过。\n\n## 让脚本来判断\n\n`git bisect run <命令>` 会自动执行整个过程：退出码 0 表示正常，125 表示跳过，1 到 127 之间的其他值表示有问题。\n\n## 适用前提\n\n它假定变化只发生一次：之前都正常，之后都异常。时好时坏的测试会把搜索引到错误方向。它也不限于找缺陷，例如用 `old` 和 `new` 作标记，还能找出是哪次提交让性能变好。\n\n## 参考\n\n- [Git 文档：git-bisect](https://git-scm.com/docs/git-bisect)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://git-scm.com/docs/git-bisect",
+  "abstraction_level": "application_tool",
+  "popular": 40
+}

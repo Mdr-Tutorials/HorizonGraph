@@ -1,0 +1,31 @@
+{
+  "id": "type-erasure",
+  "name": "Type Erasure",
+  "aliases": [
+    "类型擦除",
+    "泛型擦除"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "jvm-ecosystem",
+    "languages_runtimes"
+  ],
+  "domains": [
+    "programming-languages",
+    "compilers"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "type-system"
+    }
+  ],
+  "summary": "编译时检查泛型、随后去掉类型参数的实现方式。",
+  "description": "类型擦除指类型信息只在编译期使用，生成代码时将其去掉。最常见的例子是 Java 泛型：编译器检查 `List<String>` 只能放字符串，实际执行的字节码里却只剩下 `List`；类文件会另存一份泛型签名供反射读取，但不参与执行。\n\nJava 编译器会做三件事：把类型参数替换成它的上界，没有上界就换成 Object；在需要处插入强制类型转换；必要时生成桥接方法，使子类重写在擦除后依然有效。这样不会为每种参数各生成一个类，泛型也就没有额外的运行时开销。\n\n代价是对象在运行时不携带类型参数。不能写 `new T()`，不能靠 instanceof 判断一个来历不明的对象是不是 `List<String>`，也不能创建参数化类型的数组；两个方法如果擦除后参数相同，还会产生重载冲突。混用原始类型或忽略未检查警告，可能让列表里混进错误类型的对象，这称为堆污染，往往到取值时才抛出转换异常。与它相对的做法是单态化，即为每种具体类型各生成一份代码。\n\nC++ 里的“类型擦除”是另一回事，指一种库设计技巧：用统一的外壳包住不同类型的对象，对外只暴露所需操作。`std::function` 能保存签名相符且可复制的可调用对象，`std::any` 能存放任意可复制类型的值，都属于这一类；对象的实际类型仍保留在内部。\n\n## 参考\n\n- [Oracle Java 教程：Type Erasure](https://docs.oracle.com/javase/tutorial/java/generics/erasure.html)\n- [Oracle Java 教程：泛型的限制](https://docs.oracle.com/javase/tutorial/java/generics/restrictions.html)\n- [cppreference：std::function](https://en.cppreference.com/cpp/utility/functional/function)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

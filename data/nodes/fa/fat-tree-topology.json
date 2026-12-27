@@ -1,0 +1,43 @@
+{
+  "id": "fat-tree-topology",
+  "name": "Fat-Tree Topology",
+  "aliases": [
+    "胖树拓扑",
+    "胖树网络",
+    "Fat Tree",
+    "Fat-Tree"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot",
+    "networking_security"
+  ],
+  "domains": [
+    "high-performance-computing",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "network-architecture"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "clos-network",
+      "context": "数据中心常用的 k 元胖树是折叠 Clos 网络的一个特例，由同规格交换机分层搭成。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "spine-leaf",
+      "context": "两者同属折叠 Clos 思路：叶脊通常指两层全互联，k 元胖树再加一层核心并按 pod 分组，规模更大时可替代两层方案。"
+    }
+  ],
+  "summary": "越靠近根部带宽越大的树形互连网络，用于超算与数据中心。",
+  "description": "普通树形网络里，所有跨子树的流量都要挤过靠近根部的少数链路，根部因此成为瓶颈。胖树的办法是让链路带宽随层级上升而增加，像真实的树一样越靠近树干越粗。Charles Leiserson 在 1985 年的论文中提出这一结构，目标是并行超级计算机的处理器互连，并证明了在给定硬件规模下它接近最优的路由网络。\n\n## 用普通交换机搭胖树\n\n真的去造一台“更粗”的根交换机既贵又难扩展，工程上改用许多台相同的小交换机并联来凑出总带宽。2008 年 Al-Fares 等人的论文给出了常被引用的 k 元胖树：全网只用 k 端口交换机，分成 k 个 pod，每个 pod 有接入、汇聚两层各 k/2 台，再由 (k/2)² 台核心交换机相连，最多接 k³/4 台主机。用 48 端口交换机时就是 27,648 台主机。\n\n## 与叶脊架构的关系\n\n两者都来自折叠 Clos 网络。叶脊一般说的是两层结构，每台叶交换机连到全部脊交换机；上述 k 元胖树有三层，核心层把各个 pod 接到一起。业界用词并不严格，有些资料也把两层叶脊称为胖树，看图时应以层数和收敛比为准。\n\n胖树“可重排无阻塞”，意思是对任意通信模式都存在一组能跑满带宽的路径，并不保证实际路由会选中它。多条等价路径上的流量若分配不均，仍会局部拥塞。\n\n## 参考\n\n- [Cornell ECE 5970：Leiserson 胖树论文导读](https://www.csl.cornell.edu/courses/ece5970/rguides/leiserson-fat-trees-toc1985.html)\n- [Al-Fares 等：A Scalable, Commodity Data Center Network Architecture（SIGCOMM 2008）](https://www.cs.princeton.edu/courses/archive/fall10/cos597B/papers/fattree-sigcomm08.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 24
+}

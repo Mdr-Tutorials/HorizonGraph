@@ -1,0 +1,37 @@
+{
+  "id": "failure-detector",
+  "name": "Failure Detector",
+  "aliases": [
+    "故障检测器",
+    "失效检测器",
+    "失败检测器",
+    "Unreliable Failure Detector"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cloud_native"
+  ],
+  "domains": [
+    "distributed-systems",
+    "theoretical-computer-science"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-systems"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "heartbeat-mechanism",
+      "context": "工程实现通常观察心跳是否按时到达，据此推断对方是否失效。"
+    }
+  ],
+  "summary": "判断其他进程是否可能已崩溃的模块，结果允许出错。",
+  "description": "给一台机器发消息，迟迟没有回音。它是宕机了，还是只是网络慢？在没有时间上限的异步系统里，单凭等待无法分辨。故障检测器就是专门给出怀疑名单的模块，上层算法使用名单，但要接受名单可能有误。\n\n## 完备性与准确性\n\nChandra 与 Toueg 在 1996 年的论文中用两类性质刻画它：\n- 完备性：真正崩溃的进程，最终会被持续怀疑。\n- 准确性：没有崩溃的进程，不应被怀疑；弱一些的版本只要求从某时刻起，至少有一个正确进程不再被误判。\n\n把所有人都列为嫌疑，完备性满分，准确性却为零；谁也不怀疑则刚好相反。论文证明，即使检测器会犯无数次错误，只要满足较弱的条件并且多数进程正常，仍能解决共识。这为绕开 FLP 不可能性提供了一条途径。\n\n## 工程实现\n\n最简单的是心跳加固定超时：超时短，发现快但误判多；超时长则相反。phi 累积检测不直接回答是或否，而是根据以往心跳间隔的分布，算出一个随沉默时间上升的怀疑程度，由应用自行设定阈值。Akka 和 Cassandra 都采用了这种思路。\n\n## 使用时要小心\n\n被怀疑不等于已死亡。垃圾回收停顿、CPU 过载都可能让健康节点看似失联，它随后还会“复活”并继续发送请求。因此，据此切换主节点时，还应有任期号或隔离令牌阻止旧主写入。它也不处理会说谎的节点，那属于拜占庭容错的范围。\n\n## 参考\n\n- [Chandra 与 Toueg：Unreliable Failure Detectors 论文](https://www.cs.utexas.edu/~lorenzo/corsi/cs380d/papers/p225-chandra.pdf)\n- [Akka 文档：Phi Accrual Failure Detector](https://doc.akka.io/libraries/akka-core/current/typed/failure-detector.html)\n- [Cassandra 文档：Dynamo（环成员与故障检测）](https://cassandra.apache.org/doc/stable/cassandra/architecture/dynamo.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 14
+}

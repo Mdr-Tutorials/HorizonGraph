@@ -1,0 +1,37 @@
+{
+  "id": "machine-learning-fairness",
+  "name": "Fairness in Machine Learning",
+  "aliases": [
+    "机器学习公平性",
+    "算法公平性",
+    "Algorithmic Fairness",
+    "ML Fairness"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "ai-safety",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-safety-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "confusion-matrix",
+      "context": "按群体分别统计混淆矩阵，比较真正率、假正率等条件错误率，以检验机会均等等准则。"
+    }
+  ],
+  "summary": "研究如何定义、度量并减轻模型在不同群体间差别对待的方法领域。",
+  "description": "机器学习公平性把“模型对不同群体是否公平”转写成可以检验的条件，并研究怎样在训练和使用中满足它们。算法偏见描述的是问题及成因，这里处理的是后续两步：用什么标准衡量，以及怎么改。\n\n## 三类常见准则\n\n教材《Fairness and Machine Learning》把多数群体公平指标归为三类。独立性要求预测结果与敏感属性无关，用在二分类上就是人口统计均等，即各群体的通过率相同。分离性要求在真实标签相同的人里预测与敏感属性无关，对应机会均等一类指标，比较各群体的真正率和假正率。充分性要求同一分数在各群体中含义一致，与校准密切相关。\n\n这些要求听起来都合理，却通常不能兼得。Kleinberg 等人证明，除了高度受限的特殊情形，组内校准与两种错误平衡条件无法同时成立。选哪一条因此不只是技术问题，要看误判的代价由谁承担。\n\n## 在哪个环节干预\n\n- 预处理：调整特征或样本，削弱其中与敏感属性的关联。\n- 训练中：把公平约束写进优化目标。\n- 后处理：保留原模型，只按群体调整决策阈值，Hardt 等人的方法属于此类。\n\n开源库 Fairlearn 实现了其中多种算法，它的文档也提醒：算法能保证把某个不公平指标压低，并不表示结果就是公平的。指标满足要求之后，仍需要审视数据标签是否可信、这件事是否适合交给模型决定。\n\n## 参考\n\n- [Fairness and Machine Learning：分类一章](https://fairmlbook.org/classification.html)\n- [Kleinberg 等：风险评分公平性的内在权衡](https://arxiv.org/abs/1609.05807)\n- [Fairlearn 用户指南：缓解方法](https://fairlearn.org/v0.13/user_guide/mitigation/index.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 42
+}

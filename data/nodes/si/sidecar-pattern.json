@@ -1,0 +1,38 @@
+{
+  "id": "sidecar-pattern",
+  "name": "Sidecar Pattern",
+  "aliases": [
+    "边车模式",
+    "Sidecar 模式",
+    "Sidecar",
+    "边车容器"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cloud_native",
+    "kubernetes-ecosystem"
+  ],
+  "domains": [
+    "distributed-systems",
+    "containerization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-architecture"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "containers",
+      "context": "常把辅助功能装进独立容器，与主容器共享网络或存储并一起部署。"
+    }
+  ],
+  "summary": "把辅助功能放进与主应用同行部署的独立进程或容器。",
+  "description": "边车模式得名于摩托车旁的挎斗：它跟着主车走，但是独立的一部分。放到软件里，就是把日志收集、网络代理、证书更新这类通用功能从业务程序中拿出来，做成旁边的另一个进程或容器，与每个应用实例一起部署、一起下线。\n\n不这样做通常有两种选择，各有麻烦。把功能写成库嵌进应用，就得为每种编程语言各做一份，升级时还要重新发布业务；做成远程服务，每次调用又多出网络延迟。边车介于两者之间：它可以用任何语言编写，独立更新，又和应用同处一台主机，能共享本地网络和文件。\n\n典型用法有：日志代理读取主容器写到共享卷的文件并转发；服务网格把 Envoy 之类的代理放在每个服务旁，接管进出流量以完成加密、重试和监控。Kubernetes 里的 Pod 很适合承载它，从 1.29 起默认启用原生边车容器，把 restartPolicy 设为 Always 的初始化容器会先于主容器启动，并一直运行；1.33 版转为稳定特性。\n\n代价也不能忽略。每个实例都多背一份进程，实例很多时资源开销可观；进程间通信也会增加延迟，因此不适合交互极频繁的组件。规模很小的应用用它往往得不偿失。如果辅助功能需要单独扩缩容，做成独立服务更合适。\n\n## 参考\n\n- [Azure 架构中心：Sidecar pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/sidecar)\n- [Kubernetes 文档：Sidecar Containers](https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/)\n- [Istio 文档：Architecture](https://istio.io/latest/docs/ops/deployment/architecture/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 33
+}

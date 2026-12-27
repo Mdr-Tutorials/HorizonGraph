@@ -1,0 +1,47 @@
+{
+  "id": "branch-and-cut",
+  "name": "Branch and Cut",
+  "aliases": [
+    "分支切割法",
+    "分支割平面法",
+    "分枝切割法",
+    "Branch-and-Cut"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "mathematical-optimization",
+    "operations-research"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "optimization-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "branch-and-bound",
+      "context": "保留分支定界的搜索树与剪枝，并在节点处加入割平面收紧界限。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cutting-plane-method",
+      "context": "反复寻找被松弛解违反的有效不等式，并加入松弛模型。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "linear-programming",
+      "context": "在搜索树节点求解去掉整数要求的线性规划，以取得界限。"
+    }
+  ],
+  "summary": "在分支定界搜索中加入割平面，精确求解整数规划的方法。",
+  "description": "分支切割法是求解混合整数规划的精确算法，把分支定界和割平面结合在一起。所谓精确，是指它运行到结束时能证明解的最优性，而不只是给出一个不错的答案。\n\n## 线性松弛提供界限\n\n整数规划难在变量必须取整数。先去掉这个要求，得到的线性规划就称为线性松弛，它容易求解得多。以最小化为例，松弛的最优值不会高于原问题的最优值，因此是一个下界；任何整数可行解则给出上界。\n\n## 切割与分支\n\n如果松弛解已经满足整数要求，这个节点就处理完了。否则有两种办法：一是加入割平面，也就是不排除任何整数可行解、却能排除当前分数解的线性约束，使松弛更紧；二是选一个取分数值的变量，把问题分成两个子问题。某个节点的下界若不优于已知可行解，整棵子树都可以剪掉。\n\n## 取舍\n\n只在根节点加割平面，通常称为“先切割后分支”；分支切割则在整棵树中都可以继续加。割平面并非越多越好，它会让每次线性规划变大变慢，软件需要权衡收紧界限的收益和求解代价。\n\n最坏情况下搜索树仍可能非常大。实际使用中常在上下界的差距足够小时提前停止，此时得到的是有误差保证的解，未必是最优解。\n\n## 参考\n\n- [John E. Mitchell：Branch and Cut（PDF）](https://mitchjrpi.github.io/papers/EORMS_JEM_BnC.pdf)\n- [John E. Mitchell：Branch-and-Cut Algorithms for Combinatorial Optimization Problems](https://mitchjrpi.github.io/papers/bc_annot.html)\n- [MOSEK：The Optimizer for Mixed-Integer Problems](https://docs.mosek.com/latest/pythonapi/mip-optimizer.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 33
+}

@@ -1,0 +1,50 @@
+{
+  "id": "apache-seatunnel",
+  "name": "Apache SeaTunnel",
+  "aliases": [
+    "SeaTunnel 数据集成工具",
+    "SeaTunnel"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "big-data-ecosystem"
+  ],
+  "domains": [
+    "data-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-and-content-tool"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cdc",
+      "context": "CDC 类源连接器读取数据库变更，支撑整库和多表的实时同步。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "apache-software-foundation",
+      "context": "由 Apache 软件基金会下的项目管理委员会治理。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "apache-spark",
+      "context": "可复用已有的 Spark 集群运行同步作业。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "datax",
+      "context": "两者都用读写插件完成异构数据源同步，常被放在一起选型。"
+    }
+  ],
+  "summary": "支持批量与实时同步、可切换执行引擎的数据集成工具。",
+  "description": "SeaTunnel 的一份作业就是一个配置文件，里面主要有四段：env 写运行参数，source 写从哪读，transform 写中间怎么改，sink 写往哪存。写作业的人不必编写 Flink 或 Spark 程序，也能完成全量、增量和变更数据的同步。\n\n## 连接器与引擎解耦\n\n它把读、改、写抽象为统一的连接器接口，同一个连接器可以在三种引擎上运行：自带的 Zeta、Apache Flink、Apache Spark。新用户默认使用 Zeta，它不依赖 ZooKeeper 或 HDFS，以单条管道为单位做检查点和容错，一条管道失败不必让其他管道一起回滚；同时通过共享线程、减少 JDBC 连接来降低同步大量小表时的开销。已经维护着 Flink 或 Spark 集群的团队，则可以沿用原有平台。\n\n## 与相近工具比较\n\nDataX 的开源版以单机多线程做离线同步，SeaTunnel 还覆盖实时与 CDC 场景，并能分布式运行。Flink CDC 只面向 Flink，侧重数据库变更的端到端同步。\n\n## 使用时要留意\n\ntransform 主要用于字段映射、过滤之类的轻加工，复杂关联更适合放到仓库内完成。连接器数量虽多，成熟度并不一致，能否做到精确一次取决于具体的源与目的地组合，选用前要查看对应文档的支持说明。\n\n## 参考\n\n- [About SeaTunnel](https://seatunnel.apache.org/docs/introduction/about/)\n- [SeaTunnel Engine（Zeta）](https://seatunnel.apache.org/docs/engines/zeta/about/)\n- [Apache SeaTunnel 源码仓库](https://github.com/apache/seatunnel)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://seatunnel.apache.org/",
+  "abstraction_level": "application_tool",
+  "popular": 24
+}

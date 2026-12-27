@@ -1,0 +1,61 @@
+{
+  "id": "nnu-net",
+  "name": "nnU-Net",
+  "aliases": [
+    "nnU-Net 医学图像分割框架",
+    "nnUNet",
+    "no-new-Net",
+    "nnU-Net v2"
+  ],
+  "type": "framework",
+  "ecosystems": [
+    "medical-informatics-ecosystem",
+    "dl-framework-ecosystem",
+    "python-ecosystem"
+  ],
+  "domains": [
+    "medical-informatics",
+    "deep-learning",
+    "computer-vision"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-agent-framework"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "u-net",
+      "context": "按数据集特性自动生成二维或三维的 U-Net 配置并完成训练。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "medical-image-segmentation",
+      "context": "主要为有标注的生物医学影像做监督式语义分割。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "pytorch",
+      "context": "安装 nnU-Net 前需要先装好 PyTorch，训练和推理都由它执行。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cross-validation",
+      "context": "默认对每种配置做五折交叉验证，用来比较配置，并把五个模型集成。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "nifti",
+      "context": "支持的输入格式包括 .nii.gz，图像的体素间距会进入数据集指纹。"
+    }
+  ],
+  "summary": "根据数据集自动配置 U-Net 分割全流程的开源框架。",
+  "description": "医学分割数据集之间差别很大：有二维也有三维，体素间距、图像尺寸、模态和类别比例各不相同。为每个数据集手工调网络与预处理费时，也难以复现。nnU-Net 的做法是分析训练数据，自动定下从预处理到推理的整条流程。名称取自“no-new-Net”，意思是不发明新网络：它使用的仍是 U-Net，改进落在流程配置上。\n\n## 如何自动配置\n\n它先提取“数据集指纹”，记录图像尺寸、体素间距、强度分布等属性，再作三类决定：\n\n1. 固定参数：不随数据集变化的稳妥默认值；\n2. 规则参数：由指纹按启发式规则推出，如目标间距、图块大小和网络拓扑；\n3. 经验参数：训练后比较得出，如选用哪种配置、是否做后处理。\n\n可能生成的配置有二维、三维全分辨率、三维低分辨率和三维级联。级联只在数据特征需要时才会生成。\n\n## 边界\n\n它面向有标注的监督式语义分割，在从头训练的生物医学数据上表现较强，也常被当作新方法的对比基线。自动配置并不能弥补标注错误或训练集与应用场景不一致。当前的 v2 是对原版的完整重写，数据目录格式与 v1 不同，旧数据集要先转换。项目由德国癌症研究中心（DKFZ）与 Helmholtz Imaging 的团队开发维护。\n\n## 参考\n\n- [nnU-Net 项目说明](https://github.com/MIC-DKFZ/nnUNet)\n- [nnU-Net 文档：How nnU-Net Works](https://github.com/MIC-DKFZ/nnUNet/blob/master/documentation/explanation/how-nnunet-works.md)\n- [论文：nnU-Net: Self-adapting Framework for U-Net-Based Medical Image Segmentation](https://arxiv.org/abs/1809.10486)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/MIC-DKFZ/nnUNet",
+  "abstraction_level": "framework_library",
+  "popular": 34
+}

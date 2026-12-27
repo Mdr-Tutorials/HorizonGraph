@@ -1,0 +1,48 @@
+{
+  "id": "pkce",
+  "name": "Proof Key for Code Exchange",
+  "abbreviation": "PKCE",
+  "aliases": [
+    "授权码交换证明密钥",
+    "PKCE",
+    "RFC 7636"
+  ],
+  "type": "protocol",
+  "ecosystems": [
+    "iam-ecosystem",
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "security-protocol"
+    },
+    {
+      "relation_type": "extends",
+      "target_id": "oauth",
+      "context": "在授权码流程的两次请求中增加 code_challenge 与 code_verifier 参数。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sha-2",
+      "context": "S256 方法用 SHA-256 从校验串算出随授权请求发送的质询值。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "ietf",
+      "context": "由 IETF 以标准轨 RFC 7636 发布，后续安全建议见 RFC 9700。"
+    }
+  ],
+  "summary": "用一次性校验串绑定授权请求与令牌请求的 OAuth 2.0 扩展。",
+  "description": "手机应用和单页应用无法可靠保管客户端密钥，属于 OAuth 所说的公共客户端。授权码返回应用的途中一旦被截走，例如恶意应用抢注了同一个自定义 URI 协议，攻击者就可能抢先拿它换到访问令牌。PKCE（读作 pixy）让截获者只有授权码也换不到令牌。\n\n## 流程\n\n1. 客户端为本次授权随机生成 `code_verifier`，长度为 43 到 128 个字符。\n2. 发起授权请求时，只送出由它变换得到的 `code_challenge`。\n3. 换取令牌时，再经 TLS 提交原始的 `code_verifier`。\n4. 授权服务器重新计算并比对，不一致就拒绝发放令牌。\n\n变换方法有两种。S256 对校验串做 SHA-256 再编码，服务器必须支持；plain 则原样发送，只为受限环境和兼容旧部署保留。能用 S256 的客户端必须用 S256。\n\n## 适用范围\n\n它最初面向公共客户端，如今用途更广。2025 年的最佳实践 RFC 9700 要求公共客户端必须使用，对能保管密钥的机密客户端也推荐使用，以防授权码注入。\n\nPKCE 证明的是“换令牌的与发起授权的是同一个客户端实例”，并不验证用户是谁，也不验证应用是否正版，因而不能代替客户端认证或 OpenID Connect。\n\n## 参考\n\n- [RFC 7636：Proof Key for Code Exchange by OAuth Public Clients](https://www.rfc-editor.org/info/rfc7636)\n- [RFC 9700：OAuth 2.0 安全最佳实践](https://www.rfc-editor.org/info/rfc9700)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.rfc-editor.org/info/rfc7636",
+  "abstraction_level": "runtime_vm",
+  "popular": 30
+}

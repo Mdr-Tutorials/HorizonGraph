@@ -1,0 +1,51 @@
+{
+  "id": "gnupg",
+  "name": "GNU Privacy Guard",
+  "abbreviation": "GPG",
+  "aliases": [
+    "GnuPG",
+    "GPG",
+    "GnuPG 加密工具",
+    "GNU 隐私卫士"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "linux-gnu-ecosystem",
+    "cryptography-pki-ecosystem"
+  ],
+  "domains": [
+    "cryptography",
+    "security",
+    "software-supply-chain"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "security-and-network-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "openpgp",
+      "context": "依据 RFC 4880 定义的 OpenPGP 实现；其后的更新跟随 LibrePGP 规范，而非 RFC 9580。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "smime",
+      "context": "由套件中的 gpgsm 命令处理基于 X.509 证书的邮件签名与加密。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "gnu-project",
+      "context": "官网说明该软件隶属于 GNU 计划，并以 GNU GPL 发布。"
+    }
+  ],
+  "summary": "以命令行为主、实现 OpenPGP 标准的自由加密与签名工具。",
+  "description": "GnuPG 用于给文件和邮件加密、签名，并管理相关密钥，命令名为 gpg。它于 1997 年问世，从零编写，目的是提供一个可以自由使用的 PGP 替代品。几个名称容易混在一起：PGP 是最早的软件，OpenPGP 是由此形成的标准，GnuPG 则是该标准的一种实现。官网写明它依据的是 RFC 4880；标准后来更新为 RFC 9580，GnuPG 项目则支持另一份更新规范 LibrePGP，两者的新格式并不相同。\n\n## 组成\n\n它不是单个程序。gpg 处理 OpenPGP 数据；gpgsm 处理 S/MIME；gpg-agent 在后台保管私钥并负责口令输入；dirmngr 查询密钥服务器、CRL 与 OCSP；scdaemon 与智能卡通信。许多邮件客户端和图形界面只是在外面包了一层，真正的密码运算由它完成，Windows 上常见的 Gpg4win 就是带图形组件的发行包。\n\n## 常见用途\n\n- 核对软件发布者对安装包的签名；\n- 给 Git 的标签和提交签名；\n- 加密备份，或与他人交换保密文件。\n\n## 信任从哪里来\n\n工具能证明签名与某个公钥匹配，却不能替你判断这把公钥属于谁，用户须通过其他渠道核对指纹。密钥长期使用也意味着缺少前向保密：私钥泄露后，过去用它加密的内容都可能被解开。日常即时聊天因此更适合采用 Signal 一类会不断更换密钥的协议。升级时应关注官方安全公告，解析外来数据的代码出现过需要紧急修复的漏洞。\n\n## 参考\n\n- [GnuPG 官方网站](https://www.gnupg.org/)\n- [Using the GNU Privacy Guard（手册）](https://gnupg.org/documentation/manuals/gnupg/)\n- [LibrePGP：与 RFC 9580 的分歧及支持者](https://librepgp.org/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.gnupg.org/",
+  "abstraction_level": "application_tool",
+  "popular": 48
+}

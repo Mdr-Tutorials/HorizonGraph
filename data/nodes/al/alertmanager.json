@@ -1,0 +1,61 @@
+{
+  "id": "alertmanager",
+  "name": "Alertmanager",
+  "aliases": [
+    "Prometheus 告警管理器",
+    "Prometheus Alertmanager"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "cloud_native",
+    "devops_tooling"
+  ],
+  "domains": [
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "alerting",
+      "context": "承担告警流程中的去重、分组、路由、静默与抑制环节。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "webhook",
+      "context": "除内置渠道外，可用通用 webhook 接收器把告警以 HTTP POST 发往任意系统。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "gossip-protocol",
+      "context": "集群成员之间以 gossip 方式复制静默规则和通知记录。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "prometheus",
+      "context": "Prometheus 按规则判断是否触发告警并推送给 Alertmanager，由 Alertmanager 决定何时、向谁发出通知。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "pagerduty",
+      "context": "可配置为通知接收方，把告警转交值班系统。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "prometheus-operator",
+      "context": "Prometheus Operator 可部署多副本 Alertmanager，并让这些副本以高可用方式运行。"
+    }
+  ],
+  "summary": "接收 Prometheus 等发来的告警，负责去重、分组、路由和通知的服务。",
+  "description": "一次网络中断可能让上百个服务实例同时报错。如果每个实例都发一条短信，值班人员反而看不清发生了什么。Alertmanager 夹在“发现问题”和“通知人”之间，把大量原始告警整理成少量有用的消息。\n\n## 与 Prometheus 的分工\n\nPrometheus 服务器按告警规则计算指标，条件成立就把告警推送出去；Alertmanager 不查询指标，也不判断阈值，只处理收到的告警。因此“告警为什么没触发”应查 Prometheus 的规则，“触发了却没收到”才应查这里的路由配置。\n\n## 三种减噪手段\n\n- 分组：把标签相同的告警合并成一条通知，例如按集群和告警名归类。\n- 抑制：某个告警已经触发时，自动屏蔽受它牵连的其他告警。整个集群失联时，就不必再逐个报告其中的服务。\n- 静默：在指定时间内屏蔽匹配条件的告警，常用于计划内维护。\n\n通知去向由一棵路由树决定，可送往邮件、聊天工具、PagerDuty 等。\n\n## 高可用的取舍\n\n多实例部署时，Prometheus 要把告警发给每一个实例，不能在中间放负载均衡器。实例之间同步静默与通知记录，以减少重复；若网络分裂，它宁可重复通知也不漏报，所以偶尔收到两条相同消息属于设计使然。\n\n## 参考\n\n- [Prometheus 文档：Alertmanager](https://prometheus.io/docs/alerting/latest/alertmanager/)\n- [Prometheus 文档：Alertmanager High Availability](https://prometheus.io/docs/alerting/latest/high_availability/)\n- [Prometheus 文档：Alerting overview](https://prometheus.io/docs/alerting/latest/overview/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://prometheus.io/docs/alerting/latest/alertmanager/",
+  "abstraction_level": "application_tool",
+  "popular": 26
+}

@@ -1,0 +1,38 @@
+{
+  "id": "real-user-monitoring",
+  "name": "Real User Monitoring",
+  "abbreviation": "RUM",
+  "aliases": [
+    "真实用户监控",
+    "真实用户监测",
+    "用户端性能监控"
+  ],
+  "type": "concept",
+  "domains": [
+    "devops",
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "core-web-vitals",
+      "context": "网站常以真实访问中采集的核心网页指标判断加载、交互和布局稳定性。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "synthetic-monitoring",
+      "context": "真实用户监控记录真实访问，合成监控由脚本模拟访问；两者视角互补，也常被放在一起比较。"
+    }
+  ],
+  "summary": "从真实用户的浏览器或应用中采集性能与错误数据的监控方式。",
+  "description": "页面在开发者的电脑上一秒打开，用户却抱怨很慢，原因可能是手机较旧、网络较差或身处另一个国家。真实用户监控（RUM）直接在用户的访问过程中测量，用来了解实际体验，而不是实验室里的表现。\n\n## 数据从哪里来\n\n网站通常在页面中加入一段脚本，读取浏览器提供的性能接口，把加载耗时、交互延迟、报错等信息发回服务器。移动应用则通过集成开发包采集。汇总之后，可以按地区、设备、浏览器和版本拆开比较。\n\n体验往往相差悬殊，只看平均值会掩盖最慢的那部分用户，因此一般按分位数观察。web.dev 把这类数据称为现场数据，Google 判断网站是否达到核心网页指标的建议阈值时，用的也是它。\n\n## 局限\n\n- 没有访问就没有数据，新页面上线前或深夜低谷时它帮不上忙。\n- 变量太多，能看出“谁变慢了”，未必能直接看出原因。\n- 用户在脚本加载前就离开，或拦截了脚本，会造成样本缺失。\n- 采集的是真人行为，应减少个人信息，并遵守所在地的隐私法规。\n\n因此它常与合成监控搭配：后者用固定环境定时测试，适合发现回归和无人访问时的故障；RUM 负责说明真实影响有多大。\n\n## 参考\n\n- [MDN：RUM 与合成监控](https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Rum-vs-Synthetic)\n- [MDN 术语：Real User Monitoring](https://developer.mozilla.org/en-US/docs/Glossary/Real_User_Monitoring)\n- [web.dev：测量 Web Vitals 入门](https://web.dev/articles/vitals-measurement-getting-started)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "popular": 24
+}

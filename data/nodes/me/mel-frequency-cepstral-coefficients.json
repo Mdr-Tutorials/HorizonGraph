@@ -1,0 +1,43 @@
+{
+  "id": "mel-frequency-cepstral-coefficients",
+  "name": "Mel-Frequency Cepstral Coefficients",
+  "abbreviation": "MFCC",
+  "aliases": [
+    "梅尔频率倒谱系数",
+    "梅尔倒谱系数",
+    "MFCC",
+    "MFCCs"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "audio-and-speech-processing",
+    "signal-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "audio-speech-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "mel-spectrogram",
+      "context": "先求出每帧的对数梅尔能量，再在此基础上计算倒谱系数。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "discrete-cosine-transform",
+      "context": "对各梅尔频带的对数能量做 DCT，以去除相邻频带之间的相关性。"
+    }
+  ],
+  "summary": "用少量系数概括一帧声音频谱包络的特征，曾是语音识别的常用输入。",
+  "description": "梅尔频率倒谱系数（MFCC）把一小段声音压缩成一组数，描述这一刻频谱的大致轮廓。说话时，声带决定音高，口腔和鼻腔的形状决定共振峰，后者才是区分元音的关键。MFCC 想留下的正是反映声道形状的平滑包络，同时舍弃谐波等细节。\n\n## 计算步骤\n\n1. 把波形切成短帧，加窗后求功率谱。\n2. 用一组三角滤波器在梅尔刻度上汇总能量。梅尔刻度按人耳对音高的感受划分，低频分得细，高频分得粗。\n3. 对各频带能量取对数。\n4. 对这组对数值做离散余弦变换，只保留前面少数系数。\n\n停在第三步得到的是对数梅尔频谱。第四步的意义在于去相关：相邻频带的数值彼此相似，变换之后信息集中到前几个系数，彼此也更独立，早期的高斯混合模型因此更容易处理。“倒谱”（cepstrum）一词由“频谱”（spectrum）变换字母顺序而来，因为它是对频谱再做一次变换。\n\n## 如今怎么选\n\n神经网络能够自行处理相关的输入，许多新系统直接使用对数梅尔频谱，省去了会丢掉信息的最后一步。MFCC 仍适合数据少、算力有限或采用传统分类器的任务，例如关键词检测和简单的声音分类。\n\n系数个数、是否包含第 0 项、对数的形式都没有统一规定。torchaudio 的文档就说明，它默认按分贝刻度计算，与教科书写法不同，跨工具比较数值前应核对这些设定。\n\n## 参考\n\n- [Aalto 大学：倒谱与 MFCC](https://speechprocessingbook.aalto.fi/representations/melcepstrum/)\n- [torchaudio 文档：MFCC](https://docs.pytorch.org/audio/stable/generated/torchaudio.transforms.MFCC.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

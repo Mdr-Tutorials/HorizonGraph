@@ -1,0 +1,45 @@
+{
+  "id": "autocorrelation",
+  "name": "Autocorrelation",
+  "abbreviation": "ACF",
+  "aliases": [
+    "自相关",
+    "自相关函数",
+    "序列相关",
+    "Autocorrelation Function",
+    "Serial Correlation",
+    "ACF"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "statistics",
+    "signal-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "statistical-method"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "cross-correlation",
+      "context": "互相关比较两个信号，自相关是两者为同一信号时的特例。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "power-spectral-density",
+      "context": "平稳过程的功率谱密度是自相关函数的傅里叶变换，先懂前者才能理解这一定义。"
+    }
+  ],
+  "summary": "序列与自身错开若干步后的相似程度，用来找周期与依赖。",
+  "description": "今天气温高，明天多半也高；每周日客流都会回升。把一列数据与它自己错开 k 步再比较，就能量化这种“和过去的自己有多像”，错开的步数 k 称为滞后。\n\n## 两个领域，两种写法\n\n**统计与时间序列**先减去均值，再除以总变异，得到介于 −1 与 1 之间的系数，滞后 0 处恒等于 1。它相当于计算 `Y_t` 与 `Y_(t+k)` 的相关系数，只是两段数据共用整个序列的均值和方差。\n\n**信号处理**常直接计算 `Σ x[n]·x[n+k]`，不去均值也不归一化。滞后 0 处等于信号的能量，数值带有量纲。\n\n同一个词可能指其中任意一种，套用公式或调用函数前，要先看是否去了均值、除以什么。\n\n## 怎样读图\n\n把各滞后的系数画成图，缓慢下降往往意味着序列有趋势、不平稳；在 12、24、36 处隆起，提示月度数据存在年度周期；除滞后 0 外都落在零附近的窄带内，则接近白噪声。\n\n忽视自相关会带来实际后果：相邻观测正相关时，有效信息少于样本数，按独立样本计算的均值标准误会偏小，结论显得过于确定。\n\n系数接近零只排除了线性依赖。金融收益率本身几乎不相关，但其平方常有明显的自相关，说明波动大小仍有规律可循。\n\n## 参考\n\n- [NIST/SEMATECH 手册：Autocorrelation](https://www.itl.nist.gov/div898/handbook/eda/section3/eda35c.htm)\n- [NIST/SEMATECH 手册：Box-Jenkins Model Identification](https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc446.htm)\n- [SciPy 文档：scipy.signal.correlate](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.correlate.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 34
+}

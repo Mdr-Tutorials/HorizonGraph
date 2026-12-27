@@ -1,0 +1,31 @@
+{
+  "id": "k-anonymity",
+  "name": "k-Anonymity",
+  "aliases": [
+    "k-匿名",
+    "K 匿名",
+    "k-匿名性",
+    "k-匿名模型"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "privacy-and-compliance"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "privacy-compliance-concept"
+    }
+  ],
+  "summary": "要求发布表中每条记录在准标识符上至少与另外 k−1 条相同。",
+  "description": "医院想把病历交给研究者，删掉姓名和电话就够了吗？Sweeney 的论文给出反例：用 1990 年美国人口普查数据估算，约 87% 的人口仅凭五位邮编、性别和出生日期这一组合就很可能是唯一的。攻击者把这几列与带姓名的公开名册一对，就能认出人来。\n\n这类单独看不敏感、合起来却能定位个人的字段叫**准标识符**。k-匿名要求：发布的表中，准标识符的每一种取值组合至少出现 k 次。于是任何一条记录都与另外至少 k−1 条无法区分。\n\n## 怎么做到\n\n常用手段是泛化和抑制。泛化把精确值换成范围，例如把出生日期改为出生年份、把邮编末位换成星号；抑制则直接删去过于特殊的值或整行。k 越大越难定位，数据也越粗糙。\n\n## 它没有保证什么\n\nk-匿名只防止“认出是哪一行”，不防止“猜到敏感值”。ℓ-多样性论文指出两种情形：同组 k 个人若都患同一种病，知道某人在组内就等于知道病情；攻击者还可借助背景知识排除部分选项。同一份数据分多次、以不同方式发布，也可能被拼接还原。\n\n另外，准标识符要由发布者自己判断，漏选一列，保证就落空。差分隐私换了思路，它不对攻击者掌握哪些外部信息作假设。\n\n## 参考\n\n- [Sweeney：k-anonymity: a model for protecting privacy（PDF）](https://dataprivacylab.org/dataprivacy/projects/kanonymity/kanonymity.pdf)\n- [Machanavajjhala 等：ℓ-Diversity: Privacy Beyond k-Anonymity（PDF）](https://www.cs.rochester.edu/~muthuv/ldiversity.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 28
+}

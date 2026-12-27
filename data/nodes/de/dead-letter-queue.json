@@ -1,0 +1,36 @@
+{
+  "id": "dead-letter-queue",
+  "name": "Dead Letter Queue",
+  "abbreviation": "DLQ",
+  "aliases": [
+    "死信队列",
+    "死信通道",
+    "Dead Letter Channel"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cloud_native"
+  ],
+  "domains": [
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-systems"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "message-queue",
+      "context": "专门存放无法投递或多次处理失败的消息，供排查和重新投递。"
+    }
+  ],
+  "summary": "集中存放无法投递或反复处理失败的消息的队列。",
+  "description": "消费者读到一条格式错误的消息，处理失败，消息退回队列，再读，再失败。这样的“毒消息”会不断消耗资源，在要求顺序的队列里还会堵住后面的消息。死信队列给它们另找一个去处：先挪走，让正常消息继续，留待以后检查。\n\n## 什么情况下会进去\n\n各产品规则不同，常见的有三类：\n- 失败次数达到上限。Amazon SQS 用 `maxReceiveCount` 设置接收次数，RocketMQ 在超过最大重试次数后转入。\n- 消息过期，或队列超过长度限制。\n- 消费者明确拒收，并要求不再放回原队列。\n\nRabbitMQ 的做法略有不同，它把消息重新发布到死信交换机，再由路由规则决定落入哪个队列。《企业集成模式》一书把这种设计称为死信通道。\n\n## 进去之后\n\n死信队列不是垃圾桶。应当对新增消息设置告警，查看失败原因，修复程序或数据，再重新投递。重投前要确认处理逻辑是幂等的，因为有些消息上次可能已经成功了一半。\n\n## 使用时的取舍\n\n上限太低，短暂的网络抖动就会把好消息判为死信；太高则拖延问题暴露。严格依赖先后顺序的业务也要谨慎，AWS 文档提醒，若不能打破 FIFO 队列的次序，就不要配死信队列。保留期限和存储费用同样需要考虑，Azure Service Bus 便不会自动清理其中的消息。\n\n## 参考\n\n- [AWS 文档：Using dead-letter queues in Amazon SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html)\n- [RabbitMQ 文档：Dead Letter Exchanges](https://www.rabbitmq.com/docs/dlx)\n- [Azure 文档：Service Bus Dead-Letter Queues](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 28
+}

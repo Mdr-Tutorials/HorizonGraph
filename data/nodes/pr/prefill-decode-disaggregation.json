@@ -1,0 +1,50 @@
+{
+  "id": "prefill-decode-disaggregation",
+  "name": "Prefill-Decode Disaggregation",
+  "aliases": [
+    "预填充-解码分离",
+    "PD 分离",
+    "P/D 分离",
+    "预填充与解码分离",
+    "Disaggregated Prefilling",
+    "Disaggregated Serving"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "llm-agent-ecosystem",
+    "gpu-computing"
+  ],
+  "domains": [
+    "mlops",
+    "high-performance-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "mlops-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "model-serving",
+      "context": "针对自回归大模型的两阶段特点，对模型服务的部署形态作进一步拆分。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "kv-cache",
+      "context": "预填充产生的 KV 缓存要移交给解码侧，后者据此继续生成。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ttft",
+      "context": "以首 Token 延迟约束预填充侧的资源配置，与解码侧的逐 Token 延迟分开优化。"
+    }
+  ],
+  "summary": "把大模型推理的提示处理与逐词生成放到不同计算资源上。",
+  "description": "大模型回答一次请求要经过两个阶段。预填充一次性处理整段提示词，主要受算力限制；解码每步只生成一个词元，更依赖内存。两者挤在同一块 GPU 上时，一段长提示词会拖慢正在生成的其他请求，资源配比也只能互相迁就。\n\n预填充-解码分离把两个阶段交给不同的 GPU 或机器。预填充侧算出首个词元和 KV 缓存，再把缓存传给解码侧继续生成。这样就能分别控制首词元延迟（TTFT）与逐词元延迟（TPOT），两边的卡数、并行方式乃至硬件型号也可以各自选择。\n\nDistServe 以满足延迟目标的有效吞吐（goodput）为优化对象，根据集群带宽安排两类实例的位置；Splitwise 则强调生成阶段不需要最新 GPU 的全部算力，可以使用成本与功耗更低的机器。\n\n## 何时未必划算\n\n拆分引入了缓存传输，网络带宽不足时收益会被抵消。它也不保证总吞吐上升：vLLM 文档就明确说明，其分离式预填充不提升吞吐，价值在于分别调节两种延迟并控制尾延迟。另一条路线是把长提示词切块，与解码步骤混合成批，不必移动缓存，但需要仔细选择块大小。\n\n## 参考\n\n- [Zhong 等：DistServe](https://arxiv.org/abs/2401.09670)\n- [Patel 等：Splitwise](https://arxiv.org/abs/2311.18677)\n- [vLLM 文档：Disaggregated Prefilling](https://docs.vllm.ai/en/latest/features/disagg_prefill/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 36
+}

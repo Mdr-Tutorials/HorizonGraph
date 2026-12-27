@@ -1,0 +1,77 @@
+{
+  "id": "active-directory",
+  "name": "Active Directory",
+  "display_primary": "Active Directory",
+  "display_secondary": "活动目录",
+  "abbreviation": "AD",
+  "aliases": [
+    "活动目录",
+    "Active Directory Domain Services",
+    "AD DS",
+    "AD 域",
+    "Windows 域服务"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "windows-ecosystem",
+    "iam-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cloud-and-infra-service"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "microsoft"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "ldap",
+      "context": "目录数据通过 LDAP 查询和修改，微软在标准协议之上另有扩展与变体。"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "windows",
+      "context": "AD DS 是 Windows Server 的服务器角色，由安装了该角色的域控制器提供服务。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "kerberos",
+      "context": "域控制器承担密钥分发中心的职责，域内登录与服务访问以 Kerberos 票据完成认证。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "group-policy",
+      "context": "把组策略对象链接到站点、域或组织单位，向域内用户与计算机下发统一配置。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "samba",
+      "context": "Samba 可作为成员加入 AD 域，也能承担兼容的域控制器角色，供 Linux 环境与 Windows 域互通。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "microsoft-entra-id",
+      "context": "可用 Entra Connect 把本地 Active Directory 中的身份同步到云端的 Microsoft Entra ID，两套目录并存。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "bloodhound",
+      "context": "BloodHound 的 SharpHound 采集器从活动目录域中读取用户、组、会话与权限数据。"
+    }
+  ],
+  "summary": "微软 Windows Server 的目录服务，集中管理域内账号、计算机与权限。",
+  "description": "Active Directory（活动目录，AD）通常指 Windows Server 中的 Active Directory 域服务（AD DS）。它把组织里的用户、计算机、打印机、服务器等记录成目录中的对象，让管理员在一处维护账号和权限，用户用同一套账号访问网络中的多种资源。微软在 Windows 2000 时推出 AD DS，此后它成为企业内网管理 Windows 环境的常见方式。\n\n## 目录怎样组织\n\n目录中能存放哪些类别的对象、每类对象有哪些属性，由“架构”（schema）规定。对象按域划分，域内还可以用组织单位分层，便于把管理权下放给不同团队。运行 AD DS 的服务器叫域控制器；同一个域的每台域控制器都保存该域目录的完整副本，任何一台上的修改都会复制到其他控制器。全局编录则收录整个目录林中对象的信息，供跨域查找。\n\n## 为什么常被攻击者盯上\n\n账号、登录验证和策略下发都集中在域控制器上，一旦域管理员权限失守，影响的往往是整个域。因此实践中会限制高权限账号的使用范围，单独加固域控制器，并监控目录的异常改动。\n\n## 不要与 Microsoft Entra ID 混淆\n\nMicrosoft Entra ID 原名 Azure AD，是另一款面向云应用的身份服务，并不是“搬到云上的域控制器”。两者可以通过同步工具配合使用，但管理模型和适用场景不同。\n\n## 参考\n\n- [Microsoft Learn：Active Directory 域服务概述](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview)\n- [Microsoft Learn：Active Directory 与 Microsoft Entra ID 对比](https://learn.microsoft.com/en-us/entra/fundamentals/compare)\n- [Microsoft Open Specifications：MS-ADTS（AD 对 LDAP 的扩展）](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/d2435927-0999-4c62-8c6d-13ba31a52e1a)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "official_site": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview",
+  "abstraction_level": "application_tool",
+  "popular": 58
+}

@@ -1,0 +1,35 @@
+{
+  "id": "stored-procedure",
+  "name": "Stored Procedure",
+  "aliases": [
+    "存储过程",
+    "Stored Procedures",
+    "Stored Proc"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "domains": [
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "database-management-system",
+      "context": "过程的定义保存在数据库中，也由数据库管理系统负责执行和授权。"
+    }
+  ],
+  "summary": "保存在数据库服务器中、可按名称调用的一段程序。",
+  "description": "存储过程把一组 SQL 语句连同变量、判断、循环写成一个有名字的程序，存进数据库。应用只需发出一次调用并传入参数，全部步骤都在服务器端完成。它可以通过输出参数带回结果，也能调用其他过程。\n\n它适合几种情况。一是步骤多、往返频繁的操作，合并成一次调用能减少网络通信。二是多个不同语言写的客户端要执行同一套数据库操作，逻辑放在库里只需维护一份。三是权限控制，管理员可以只授予执行过程的权限，不让用户直接接触底层的表。\n\n## 代价\n\n计算挪到数据库之后，数据库的负担也随之加重，而它往往比应用服务器更难扩容。各家语法差别很大，SQL Server 用 Transact-SQL，MySQL 的存储例程沿用 SQL:2003 的语法，迁移时常要重写。业务规则分散在应用代码与数据库两处，版本管理、测试和调试也更麻烦。因此是否大量使用存储过程，各团队做法不一。\n\n## 相近概念\n\n存储函数在表达式里使用并返回一个值，存储过程要用 CALL 或 EXECUTE 单独调用。触发器则不由人调用，而是在增删改发生时自动执行。\n\n安全方面也有误区。参数化的过程有助于防范 SQL 注入，因为输入被当作数据处理；但如果过程内部又把参数拼接成 SQL 字符串再执行，注入的风险依旧存在。\n\n## 参考\n\n- [Microsoft Learn：存储过程（数据库引擎）](https://learn.microsoft.com/en-us/sql/relational-databases/stored-procedures/stored-procedures-database-engine)\n- [MySQL 8.4 参考手册：使用存储例程](https://dev.mysql.com/doc/refman/8.4/en/stored-routines.html)\n- [MySQL 8.4 参考手册：CREATE PROCEDURE 与 CREATE FUNCTION](https://dev.mysql.com/doc/refman/8.4/en/create-procedure.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "runtime_vm",
+  "popular": 38
+}

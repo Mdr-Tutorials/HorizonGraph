@@ -1,0 +1,48 @@
+{
+  "id": "bios",
+  "name": "BIOS",
+  "abbreviation": "BIOS",
+  "aliases": [
+    "基本输入输出系统",
+    "传统 BIOS",
+    "Legacy BIOS",
+    "Basic Input/Output System"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "hardware_iot",
+    "x86-ecosystem"
+  ],
+  "domains": [
+    "operating-systems",
+    "computer-architecture"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "hardware-specification"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "x86",
+      "context": "传统 PC BIOS 运行在 x86 处理器上电后的 16 位实模式，并通过软件中断提供服务。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "uefi",
+      "context": "同为 PC 开机到交给操作系统之间的固件接口；UEFI 是后继方案，两种启动模式曾在同一台机器上并存可选。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "gnu-grub"
+    }
+  ],
+  "summary": "传统 PC 开机时自检硬件并读入引导扇区的固件及其接口。",
+  "description": "按下电源键时，内存里还没有操作系统，处理器必须先执行一段固化在主板上的程序。在传统 PC 上，这段程序就是 BIOS（基本输入输出系统）。它做两件事：把硬件初始化到可用状态，再找到并启动操作系统；同时为早期软件提供一组访问屏幕、键盘和磁盘的调用接口。\n\n## 开机过程\n\n1. x86 处理器上电后，从固定地址取第一条指令，这个地址落在 BIOS 所在的存储区。\n2. BIOS 执行加电自检（POST），检查内存和总线等部件。\n3. 自检结束后触发中断 `INT 0x19`，把启动设备第一个扇区的 512 字节读到内存地址 `0x7c00`，然后跳转过去。\n\n512 字节装不下一个完整的引导程序，所以这里通常只放第一阶段代码，由它继续加载后面的部分。BIOS 交出控制权时，处理器处于 16 位实模式，这是为了向后兼容。\n\n## 与 UEFI 的区别\n\nBIOS 模式通常配合 MBR 分区，只认扇区；UEFI 能读取分区中的引导文件，配合 GPT 分区，并支持安全启动。很多 UEFI 固件曾附带兼容模块来模拟传统 BIOS，方便安装旧系统。两种模式安装的系统不能随意互换，切换固件设置后可能无法开机。\n\n日常用语常把主板设置界面一概叫“进 BIOS”，在较新的电脑上那其实是 UEFI 的设置界面。\n\n## 参考\n\n- [FreeBSD 架构手册：Bootstrapping and Kernel Initialization](https://docs.freebsd.org/en/books/arch-handbook/boot/)\n- [Microsoft Learn：Boot to UEFI Mode or legacy BIOS mode](https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/boot-to-uefi-mode-or-legacy-bios-mode)\n- [UEFI 规范 2.10：Introduction](https://uefi.org/specs/UEFI/2.10/01_Introduction.html)",
+  "status": "historical",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "kernel_os",
+  "popular": 72
+}

@@ -1,0 +1,44 @@
+{
+  "id": "stereo-vision",
+  "name": "Stereo Vision",
+  "aliases": [
+    "立体视觉",
+    "双目视觉",
+    "双目立体匹配",
+    "Stereo Matching",
+    "Binocular Stereo"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "robotics-ecosystem"
+  ],
+  "domains": [
+    "computer-vision",
+    "robotics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "computer-vision-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "camera-calibration",
+      "context": "需先求得两台相机的内参与相对位姿，才能校正图像并把视差换算为距离。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dynamic-programming",
+      "context": "半全局匹配等算法沿多个扫描方向累积代价，以动态规划求平滑的视差。"
+    }
+  ],
+  "summary": "比较两台已标定相机的图像差异，由视差恢复场景深度。",
+  "description": "交替闭上左右眼，近处的手指会左右跳动，远处的楼几乎不动。这种位置差叫视差，立体视觉正是用两台相机测量它，从而得到距离。\n\n两幅图经标定和校正后，同一个三维点位于同一行。若焦距为 f（像素）、两相机间距即基线为 B、视差为 d，则深度 Z = f·B ÷ d。例如 f=700、B=0.12 米、d=20 像素时，深度为 4.2 米。由于深度与视差成反比，同样一个像素的匹配误差，在远处造成的距离误差大得多；加长基线能改善远距精度，却会缩小共同视野并增加匹配难度。\n\n## 匹配的四个环节\n\nScharstein 与 Szeliski 的综述把稠密双目算法归纳为：计算匹配代价、聚合代价、求解视差、细化结果。局部方法在窗口内比较后直接选代价最小者，速度快；全局方法在能量函数中加入平滑约束，边界和弱纹理处更稳，但更耗算力。\n\n白墙、玻璃、反光、重复花纹以及只被一台相机看到的遮挡区，是固有的困难。主动投射纹理可以缓解弱纹理问题。与单目深度估计相比，它的尺度来自已知基线，因而能直接得到真实距离；前提是标定准确、两台相机同步。\n\n## 参考\n\n- [A Taxonomy and Evaluation of Dense Two-Frame Stereo Correspondence Algorithms](https://vision.middlebury.edu/stereo/taxonomy-IJCV.pdf)\n- [OpenCV 教程：由双目图像求深度图](https://docs.opencv.org/4.x/dd/d53/tutorial_py_depthmap.html)\n- [OpenCV：StereoSGBM 参考](https://docs.opencv.org/4.x/d2/d85/classcv_1_1StereoSGBM.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 30
+}

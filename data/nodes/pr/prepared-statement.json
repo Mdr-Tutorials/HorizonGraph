@@ -1,0 +1,37 @@
+{
+  "id": "prepared-statement",
+  "name": "Prepared Statement",
+  "aliases": [
+    "预编译语句",
+    "预处理语句",
+    "参数化查询",
+    "Parameterized Query"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "domains": [
+    "databases",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "query-execution-plan",
+      "context": "同一语句多次执行时可以复用已生成的通用计划，省去重复规划。"
+    }
+  ],
+  "summary": "先提交带占位符的 SQL 模板，再单独绑定参数值执行的方式。",
+  "description": "预编译语句把一条 SQL 分成两步：先提交带占位符的模板，例如 SELECT * FROM users WHERE id = ?；执行时再传入具体的值。数据库先确定语句结构，后到的值只被当作数据。\n\n## 性能\n\n同一语句反复执行时，解析与分析只做一次。执行计划能否复用要看实现：PostgreSQL 默认前五次按实际参数生成专用计划，之后比较代价，合适时改用一个通用计划。通用计划省去规划时间，但数据分布严重不均时，对某些参数可能并不合适。\n\nPostgreSQL 和 MySQL 的预编译语句都只在当前会话内有效。使用连接池时，要确认池的模式是否支持。只执行一次的语句也可能因为多一次往返而没有性能收益。\n\n## 防注入的范围\n\n拼接字符串时，输入里的引号可能改变 SQL 的结构。参数绑定后，输入不再参与语法解析，因此它是防范 SQL 注入的首选办法。\n\n但占位符只能代表值，不能代表表名、列名或 ASC、DESC 这类关键字。需要动态选择排序列时，应把用户的选择映射到程序内固定的白名单。先把输入拼进模板再预编译，同样没有保护作用；存储过程内部若自行拼接 SQL，外层用了参数也不安全。\n\n## 服务器端与客户端\n\n有些驱动在客户端替换占位符，再发送完整 SQL。使用体验相同，却不一定得到服务器端的解析复用，排查性能问题时应查看驱动文档。\n\n## 参考\n\n- [PostgreSQL 文档：PREPARE](https://www.postgresql.org/docs/current/sql-prepare.html)\n- [MySQL 8.4 手册：Prepared Statements](https://dev.mysql.com/doc/refman/8.4/en/sql-prepared-statements.html)\n- [OWASP：SQL Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "framework_library",
+  "popular": 42
+}

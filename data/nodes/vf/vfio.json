@@ -1,0 +1,42 @@
+{
+  "id": "vfio",
+  "name": "VFIO",
+  "aliases": [
+    "VFIO 设备直通框架",
+    "Virtual Function I/O",
+    "VFIO 用户态驱动接口"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "linux-gnu-ecosystem",
+    "virtualization-ecosystem"
+  ],
+  "domains": [
+    "virtualization",
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "api-specification"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "linux-kernel"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "iommu",
+      "context": "借助 IOMMU 限定设备 DMA 可访问的内存，并以 IOMMU 组作为设备归属的最小单位。"
+    }
+  ],
+  "summary": "Linux 内核向用户态安全开放设备直接访问的接口框架。",
+  "description": "VFIO 是 Linux 内核的一套驱动框架和用户态接口，让普通进程在 IOMMU 的保护下直接操作硬件设备。它最常见的用途是虚拟机设备直通：从宿主机的角度看，虚拟机此时就是一个用户态驱动。高性能计算中的网卡和计算加速卡也会这样使用。\n\n## 为什么需要它\n\n设备能通过 DMA 读写内存，把设备随便交给用户程序等于交出整机内存。早先的 UIO 框架没有 IOMMU 保护的概念，中断支持有限，访问 PCI 配置空间等操作还需要 root 权限。VFIO 要解决的就是“既直接又受控”。\n\n## 使用方式\n\n管理员先把设备从原驱动解绑，再绑定到 vfio-pci 一类的 VFIO 驱动。程序打开对应的字符设备，建立 DMA 映射，随后取得设备的寄存器区域和中断。传统接口用“容器、组、设备”三层对象组织这些操作；较新的 IOMMUFD 子系统提供通用的 I/O 页表管理，其中的地址空间对象可在功能上取代 VFIO 容器。\n\n## 边界\n\n授权的最小单位是 IOMMU 组，而不总是单个设备。同组设备之间可能无法隔离，因此组里的其他设备也要一并从宿主驱动上解绑，才能放心使用。VFIO 只负责安全地暴露设备，不会把一块设备切成多份；切分要靠 SR-IOV 等硬件能力。\n\n## 参考\n\n- [Linux 内核文档：VFIO](https://docs.kernel.org/driver-api/vfio.html)\n- [Linux 内核文档：IOMMUFD](https://docs.kernel.org/userspace-api/iommufd.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://docs.kernel.org/driver-api/vfio.html",
+  "abstraction_level": "kernel_os",
+  "popular": 22
+}

@@ -1,0 +1,45 @@
+{
+  "id": "certificate-pinning",
+  "name": "Certificate Pinning",
+  "aliases": [
+    "证书固定",
+    "证书锁定",
+    "证书绑定",
+    "公钥固定",
+    "Public Key Pinning",
+    "SSL Pinning"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cryptography-pki-ecosystem"
+  ],
+  "domains": [
+    "cryptography",
+    "security",
+    "mobile-app-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "x509",
+      "context": "固定值通常取自 X.509 证书中的主体公钥信息（SPKI）字段。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cryptographic-hash-function",
+      "context": "客户端保存的是公钥信息的 SHA-256 摘要，连接时重新计算并比对。"
+    }
+  ],
+  "summary": "客户端预存可接受的公钥或证书，连接时额外比对，不符就断开。",
+  "description": "正常的 TLS 校验信任系统内置的所有证书颁发机构，只要其中一家误签或被攻破，攻击者就可能拿到一张“合法”的假证书。证书固定在常规校验之外再加一道限制：客户端事先记住某个域名应当出现的公钥，证书链里找不到匹配项就拒绝连接。\n\n## 固定什么\n\n通常固定公钥摘要而不是整张证书，因为证书每次续期都会变，密钥对却可以沿用。可以固定服务器自己的公钥，也可以固定签发它的中间或根证书公钥，后者更宽松但更容易轮换。Android 7.0 起可在网络安全配置文件里声明，iOS 14 起可在应用的 Info.plist 中声明。\n\n## 代价与适用范围\n\n固定值写错或密钥意外更换，会让自己的用户全部连不上，所以要准备备用公钥，并确保能赶在旧值失效前发布更新。OWASP 建议多数应用使用默认校验，只有存在具体威胁、并同时控制客户端和服务端时才考虑固定。\n\n网页端曾有标准化方案 HPKP（RFC 7469），由网站通过响应头告诉浏览器固定哪些公钥。它采用率很低，还可能被用来恶意锁死网站，Chrome 从 72 版起移除，如今浏览器已不支持。它也不同于 HSTS：HSTS 只强制使用 HTTPS，不限定由谁签发证书。\n\n## 参考\n\n- [OWASP：Pinning Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Pinning_Cheat_Sheet.html)\n- [RFC 7469：Public Key Pinning Extension for HTTP](https://www.rfc-editor.org/rfc/rfc7469.html)\n- [Chrome Platform Status：移除 HPKP](https://chromestatus.com/feature/5903385005916160)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 36
+}

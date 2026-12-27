@@ -1,0 +1,54 @@
+{
+  "id": "gpudirect-rdma",
+  "name": "GPUDirect RDMA",
+  "aliases": [
+    "GPUDirect RDMA 直接访存技术",
+    "GPU 直连 RDMA",
+    "GDR"
+  ],
+  "abbreviation": "GDR",
+  "type": "concept",
+  "ecosystems": [
+    "gpu-computing",
+    "networking_security"
+  ],
+  "domains": [
+    "high-performance-computing",
+    "networking",
+    "low-latency-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "low-latency-systems-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "dma",
+      "context": "把直接内存访问的目标由主机内存扩展为 GPU 显存。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "nvidia",
+      "context": "随 Kepler 架构 GPU 和 CUDA 5.0 引入。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "pcie",
+      "context": "第三方设备借助 PCIe 的标准机制读写 GPU 暴露出的地址窗口。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "rdma",
+      "context": "跨机器传输时由支持它的网卡直接在两端显存间搬运数据。"
+    }
+  ],
+  "summary": "让网卡等设备绕过主机内存、直接读写 GPU 显存的技术。",
+  "description": "多机训练时，一块 GPU 的梯度要发给另一台机器上的 GPU。按普通做法，数据先从显存复制到主机内存，再由网卡发走，接收端反过来再做一遍。GPUDirect RDMA 去掉了中间这一站：网卡直接读写显存。\n\n## 原理\n\nGPU 把一部分显存映射为 PCIe 地址空间里的窗口（BAR），其他 PCIe 设备访问这段地址，就像访问普通内存。NVIDIA 驱动负责把显存固定住并提供地址转换，网卡驱动据此设置自己的 DMA 引擎。CPU 仍然参与准备工作，只是不再搬运数据。\n\n除网卡外，视频采集卡和存储适配器等第三方设备也能使用这一机制。\n\n## 条件与限制\n\n- 设备驱动必须专门支持。\n- 官方文档指出，GPU 与对端设备需要位于同一个 PCIe 根复合体之下，因此插槽位置会影响能否启用以及速度。\n- 主要用于数据中心和专业级 GPU，具体平台要查支持列表。\n\n应用程序很少直接调用它，通常由 NCCL 或支持 CUDA 的 MPI 库在条件满足时自动启用。\n\n## 相近名称\n\nGPUDirect 是一组技术的总称。GPUDirect Storage 处理的是存储设备与显存之间的直接通路；GPUDirect P2P 用于同一台机器内 GPU 之间的传输。RDMA 本身则是更宽泛的网络概念，没有 GPU 也能使用。\n\n## 参考\n\n- [NVIDIA：GPUDirect RDMA 文档](https://docs.nvidia.com/cuda/gpudirect-rdma/index.html)\n- [NVIDIA：GPUDirect 技术族](https://developer.nvidia.com/gpudirect)\n- [NVIDIA：GPUDirect Storage 概览](https://docs.nvidia.com/gpudirect-storage/overview-guide/index.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "hardware",
+  "popular": 22
+}

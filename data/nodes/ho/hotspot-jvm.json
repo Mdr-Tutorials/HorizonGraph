@@ -1,0 +1,67 @@
+{
+  "id": "hotspot-jvm",
+  "name": "HotSpot",
+  "aliases": [
+    "HotSpot 虚拟机",
+    "HotSpot VM",
+    "Java HotSpot VM"
+  ],
+  "type": "architecture",
+  "ecosystems": [
+    "jvm-ecosystem"
+  ],
+  "domains": [
+    "programming-languages",
+    "compilers"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "virtual-machine"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "openjdk",
+      "context": "源码位于 OpenJDK 主仓库的 hotspot 目录，由 HotSpot 组维护。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "jvm",
+      "context": "是 Java 虚拟机规范的实现，负责加载类并执行字节码。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "on-stack-replacement",
+      "context": "解释器发现方法长时间循环时，切换到入口位于循环回跳处的编译版本。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "deoptimization",
+      "context": "激进优化的前提失效时，退回到较保守的执行方式。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "escape-analysis",
+      "context": "服务端编译器据此判断对象是否需要分配在堆上。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "generational-hypothesis",
+      "context": "分代组织堆内存，让多数短命对象在新生代就被回收。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "inline-caching",
+      "context": "虚调用点缺少剖析信息时，先以内联缓存记录首次遇到的接收者类型。"
+    }
+  ],
+  "summary": "OpenJDK 自带的 Java 虚拟机实现，会找出热点代码重点优化。",
+  "description": "HotSpot 是最常用的 Java 虚拟机实现，由 Sun 公司推出，现在作为 OpenJDK 的一部分开发。JVM 是一份规范，规定字节码应当如何执行；HotSpot 是照规范写出来的程序。平时说的“JVM 参数”，许多其实是它特有的选项。\n\n名称来自它的策略。多数程序把绝大部分时间花在少量代码上，所以它先用解释器立即开始运行，同时统计哪些方法执行得多，再只对这些“热点”做深入编译。这样既不用等待全部编译完，也能利用运行时收集到的信息，例如内联频繁调用的方法。\n\n它有两个主要编译器：C1 编译快、优化少，C2 编译慢、代码质量高。Java 7 引入的分层编译把二者结合起来，先用 C1 的代码尽快提速并收集数据，再交给 C2，如今在服务端虚拟机中默认开启。如果优化依据的假设后来不成立，它会撤销那段代码。\n\n垃圾回收同样可以选择，从单线程的 Serial、注重吞吐量的 Parallel，到 G1 与追求低停顿的 ZGC。同一份规范还有其他厂商的实现，换用时，这些参数和诊断工具不能直接照搬。\n\n## 参考\n\n- [Oracle：Java HotSpot 性能引擎架构](https://www.oracle.com/java/technologies/whitepaper.html)\n- [Oracle 文档：HotSpot 性能增强](https://docs.oracle.com/en/java/javase/21/vm/java-hotspot-virtual-machine-performance-enhancements.html)\n- [OpenJDK：HotSpot 组](https://openjdk.org/groups/hotspot/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "official_site": "https://openjdk.org/groups/hotspot/",
+  "abstraction_level": "runtime_vm",
+  "popular": 48
+}

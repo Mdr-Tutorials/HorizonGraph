@@ -1,0 +1,49 @@
+{
+  "id": "additive-white-gaussian-noise",
+  "name": "Additive White Gaussian Noise",
+  "abbreviation": "AWGN",
+  "aliases": [
+    "加性高斯白噪声",
+    "AWGN",
+    "AWGN 信道",
+    "高斯白噪声信道"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "networking_security",
+    "mobile-network-ecosystem"
+  ],
+  "domains": [
+    "information-theory",
+    "telecommunications",
+    "signal-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "information-theory-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "white-noise"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "normal-distribution",
+      "context": "假设每个时刻的噪声取值服从均值为零的正态分布。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "shannon-hartley-theorem",
+      "context": "该定理给出的容量公式正是针对带宽受限的 AWGN 信道。"
+    }
+  ],
+  "summary": "最常用的信道噪声模型：噪声与信号相加、取值服从高斯分布、各时刻互不相关。",
+  "description": "信号在传输中总会混入噪声。要设计调制和编码，先得有一个简单又够用的噪声模型，加性高斯白噪声就是默认选择，英文缩写 AWGN。\n\n## 三个词各说一件事\n\n- 加性：接收值 = 发送值 + 噪声，噪声与信号本身无关。\n- 高斯：噪声的取值服从均值为零的正态分布，方差表示强弱。许多微小而独立的干扰叠加后近似正态，这是该假设的依据。\n- 白：功率在各频率上均匀分布，对应到采样值，就是不同时刻的噪声互不相关；又因为服从高斯分布，也就相互独立。\n\n“白”与“高斯”是两种独立的性质，白噪声不一定是高斯的，反之亦然。\n\n## 为什么好用\n\n模型只需一个主要参数：信噪比。给定带宽 W 和信噪比 SNR，信道容量是 W·log2(1+SNR) 比特每秒。不同调制和编码方案的误码率曲线，也通常先在这个模型下比较。\n\n严格的白噪声具有无限带宽和无限功率，现实中不存在。实际分析总是限制在有限带宽内，此时噪声功率等于 N0 乘以 W。\n\n## 注意事项\n\n教材对噪声谱密度的写法不一：单边记作 N0，双边记作 N0/2，套公式前要先确认约定，否则会差一倍。\n\nAWGN 也不描述多径衰落、码间干扰、突发干扰和非线性失真。无线链路往往要在它之上再叠加衰落模型，仅凭 AWGN 下的结果会高估实际性能。\n\n## 参考\n\n- [MIT 6.02 讲义第 9 章（噪声与误码率）](https://www.ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/56d958fded205681d34fab3eac4b7ab5_MIT6_02F12_chap09.pdf)\n- [MIT 6.451 讲义第 2 章：AWGN channels](https://ocw.mit.edu/courses/6-451-principles-of-digital-communication-ii-spring-2005/7cb3929341f072786598cd05c69a3f5c_chap_2.pdf)\n- [MIT 6.441 第 17 讲：AWGN 信道容量](https://ocw.mit.edu/courses/6-441-information-theory-spring-2010/2eba9bd7a15d11ed697bf8b7187397c0_MIT6_441S10_lec17.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 35
+}

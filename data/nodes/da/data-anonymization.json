@@ -1,0 +1,59 @@
+{
+  "id": "data-anonymization",
+  "name": "Data Anonymization",
+  "aliases": [
+    "数据匿名化",
+    "匿名化",
+    "个人信息匿名化",
+    "Anonymisation",
+    "Data Anonymisation",
+    "Anonymization"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cybersecurity-ecosystem",
+    "ai_data_science"
+  ],
+  "domains": [
+    "privacy-and-compliance"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "privacy-compliance-concept"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "k-anonymity",
+      "context": "先明白匿名化要防止把记录对应到具体的人，才能理解该模型为何要求每条记录与若干条混同。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "differential-privacy",
+      "context": "传统匿名化会被外部数据关联击破，这正是差分隐私改用可量化保证的背景。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "clinical-data-de-identification",
+      "context": "临床数据脱敏要在可用性与再识别风险之间取舍，判断标准来自匿名化的一般概念。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "data-masking",
+      "context": "两者都用来降低敏感数据暴露；脱敏只求不暴露原值，结果仍可能关联到个人，匿名化则要求无法再识别到个人。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "pseudonymization",
+      "context": "两者都降低识别风险，但假名化保留了借助额外信息还原身份的可能。"
+    }
+  ],
+  "summary": "处理个人数据，使其无法再对应到特定的人，且不能复原。",
+  "description": "医院想公开病例数据供研究，又不能让人认出患者。把姓名和身份证号删掉够不够？往往不够：出生日期、邮编和性别组合起来，再与别处的公开名单比对，仍可能锁定一个人。匿名化要求的结果是，用合理可用的手段都无法把数据对应到具体的人。\n\n## 三个容易混用的词\n\n- 去标识化：处理后不借助额外信息就认不出是谁，但有了额外信息仍可还原。\n- 假名化：用编号替换姓名，对照表另行保管，是去标识化的常见做法。\n- 匿名化：无法识别特定自然人，并且不能复原。\n\n区别有法律后果。中国《个人信息保护法》规定，匿名化处理后的信息不属于个人信息；欧盟的《通用数据保护条例》也不适用于匿名数据。假名化的数据只要持有者仍有办法认出本人，就继续受约束。\n\n## 常用手法\n\n一类是泛化，把精确年龄变成年龄段，把住址变成城市；另一类是随机化，加入噪声或打乱对应关系；还可以只发布汇总统计。处理越重，识别风险越低，数据的研究价值也越低，这个矛盾消除不了。\n\n## 如何判断做到了没有\n\n欧盟早先的意见给出三项检验：能否单独挑出一个人，能否把两份记录关联到同一人，能否推断出某人的属性。欧洲数据保护委员会 2026 年 7 月通过了一份更新的指南供公众评议，沿用并细化了这一框架，并指出同一份数据对不同接收者可能有不同结论。因此匿名化不是一次性的操作，外部数据增多、技术进步之后，原先的结论需要重新评估。\n\n## 参考\n\n- [欧洲数据保护委员会：Guidelines 02/2026 on Anonymisation（征求意见版）](https://www.edpb.europa.eu/system/files/2026-09/edpb_guidelines_202602_anonymisation_v1_en_0.pdf)\n- [第 29 条工作组：Opinion 05/2014 on Anonymisation Techniques](https://ec.europa.eu/justice/article-29/documentation/opinion-recommendation/files/2014/wp216_en.pdf)\n- [中国人大网：个人信息保护法（第四条、第七十三条）](http://www.npc.gov.cn/npc/c2/c30834/202108/t20210820_313088.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 40
+}

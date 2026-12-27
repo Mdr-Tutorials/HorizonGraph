@@ -1,0 +1,49 @@
+{
+  "id": "csprng",
+  "name": "Cryptographically Secure Pseudorandom Number Generator",
+  "aliases": [
+    "密码学安全伪随机数生成器",
+    "安全随机数生成器",
+    "密码学安全随机数生成器",
+    "确定性随机比特生成器",
+    "DRBG"
+  ],
+  "abbreviation": "CSPRNG",
+  "type": "concept",
+  "ecosystems": [
+    "cryptography-pki-ecosystem"
+  ],
+  "domains": [
+    "cryptography",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cryptography-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cryptographic-hash-function",
+      "context": "Hash_DRBG 等标准化构造反复调用哈希函数来更新状态并产生输出。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "block-cipher",
+      "context": "CTR_DRBG 以分组密码加密递增计数器的方式产生随机比特。"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "pseudorandom-number-generator",
+      "context": "在统计性质之外，还要求攻击者无法预测输出。"
+    }
+  ],
+  "summary": "以少量真实随机种子扩展出大量难以预测的比特，供密钥等安全用途。",
+  "description": "密钥、会话令牌、初始化向量都要求“别人猜不到”。计算机能采集到的物理随机性有限，密码学安全伪随机数生成器便以一小段不可预测的种子为起点，用密码算法扩展出大量随机比特。\n\n## 与普通随机数的差别\n\n模拟和游戏用的生成器只追求统计上均匀，观察足够多的输出后，往往可以推算出后续结果。RFC 4086 举过一个例子：用固定的已知密钥让 AES 依次加密 1、2、3……，输出能很好地通过统计检验，却完全可以预测。安全用途需要更强的保证：\n\n- 只看到已有输出，无法有效地预测下一位。\n- 内部状态后来泄露，也不能倒推出以前的输出。NIST 称之为抗回溯性。\n\n## 种子决定上限\n\n算法是确定性的，不会凭空增加不确定性。种子若只有几万种可能，攻击者逐个试一遍即可，输出再长也没有用。虚拟机刚克隆、嵌入式设备刚开机时最容易缺少足够的熵。\n\n## 使用建议\n\n优先调用操作系统提供的接口，而不是自己设计。Linux 的 getrandom 默认会等到内核熵池初始化完成才返回数据。应用代码中要选语言标准库里标明用于安全的那一组函数，不要用普通的随机函数再拿时间作种子。\n\n标准方面，NIST SP 800-90A 规定了基于哈希、HMAC 和分组密码的几种构造，并把这类生成器称为确定性随机比特生成器（DRBG）。\n\n## 参考\n\n- [NIST SP 800-90A Rev. 1：确定性随机比特生成器](https://csrc.nist.gov/pubs/sp/800/90/a/r1/final)\n- [RFC 4086：安全用途的随机性要求](https://datatracker.ietf.org/doc/html/rfc4086)\n- [Linux 手册：getrandom(2)](https://man7.org/linux/man-pages/man2/getrandom.2.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 32
+}

@@ -1,0 +1,43 @@
+{
+  "id": "spiking-neural-network",
+  "name": "Spiking Neural Network",
+  "abbreviation": "SNN",
+  "aliases": [
+    "脉冲神经网络",
+    "尖峰神经网络",
+    "SNN",
+    "Spiking Neural Networks"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "deep-learning",
+    "computational-biology"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "artificial-neural-network",
+      "context": "神经元带有随时间变化的内部状态，并以离散脉冲代替连续激活值通信。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "backpropagation",
+      "context": "以替代梯度绕过脉冲不可导的问题后，可沿时间展开训练。"
+    }
+  ],
+  "summary": "神经元随时间积累输入、以离散脉冲传递信息的神经网络模型。",
+  "description": "普通人工神经网络的神经元每次都输出一个连续数值。大脑里的神经元却大部分时间保持安静，积累到一定程度才发出一个短促的脉冲。脉冲神经网络（SNN）模仿后一种方式，把“什么时候发脉冲”也作为信息的一部分。\n\n## 神经元怎么工作\n\n最常用的是**带泄漏的积分发放模型**（LIF），可以想成一只底部有小孔的水桶。输入不断往里加水，水又慢慢漏掉；水位一旦达到阈值，神经元就发放一个脉冲，然后水位回落。因此它自带对过去输入的短暂记忆，静态的图像或数值则需要先编码成脉冲序列。\n\n## 为什么难训练\n\n脉冲只有“有”和“无”两种状态，输出对输入几乎处处导数为零，在阈值处又发生跳变，标准的反向传播无法直接使用。常见的解决办法有：\n\n- **替代梯度**：前向计算仍用真实脉冲，反向传播时换成一条平滑曲线的导数。\n- **转换**：先训练普通网络，再把它换算成脉冲形式。\n- **局部学习规则**：如脉冲时间依赖可塑性，按前后神经元发放的先后调整连接强弱。\n\n## 它省电吗\n\n潜在的节能来自稀疏性：没有脉冲，就不必计算。这种优势要在神经形态芯片等事件驱动的硬件上才能体现；在普通 GPU 上按时间步模拟，则未必能节省时间或电量。SNN 是模型，神经形态计算是硬件与系统方向，两者相关但不等同。\n\n## 参考\n\n- [Neftci 等：Surrogate Gradient Learning in Spiking Neural Networks（arXiv:1901.09948）](https://arxiv.org/abs/1901.09948)\n- [Neuronal Dynamics 在线教材：1.3 Integrate-And-Fire Models](https://neuronaldynamics.epfl.ch/online/Ch1.S3.html)\n- [Eshraghian 等：Training Spiking Neural Networks Using Lessons From Deep Learning（arXiv:2109.12894）](https://arxiv.org/abs/2109.12894)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 18
+}

@@ -1,0 +1,53 @@
+{
+  "id": "arithmetic-logic-unit",
+  "name": "Arithmetic Logic Unit",
+  "abbreviation": "ALU",
+  "aliases": [
+    "算术逻辑单元",
+    "算术逻辑部件",
+    "算术逻辑运算单元",
+    "ALU"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "computer-architecture",
+    "digital-design"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "computer-architecture"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "central-processing-unit",
+      "context": "位于处理器数据通路中，从寄存器取操作数并产出结果与状态标志。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "adder",
+      "context": "加法、减法与大小比较都以加法器为核心电路。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "multiplexer",
+      "context": "各功能电路并行给出结果，由多路选择器按控制信号选出其中一个。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "twos-complement",
+      "context": "用补码表示负数，减法便可化为“按位取反再加一”后的加法。"
+    }
+  ],
+  "summary": "处理器中完成整数算术与按位逻辑运算的组合电路。",
+  "description": "算术逻辑单元是处理器里真正“动手算”的部分。程序中的加减、比较、与或非，最终大多落到它身上。给它两个操作数和一组选择运算的控制信号，它就输出结果。\n\n## 内部怎么组成\n\n入门教材常从一位 ALU 讲起：一个加法器、几只逻辑门，再加一个多路选择器来挑选输出，把若干个一位单元串起来就得到 32 位或 64 位版本。减法不需要另做减法器，只要把第二个操作数取反并令最低位进位为 1。教学项目 nand2tetris 就让学生用基本门搭出一个 16 位 ALU，靠六根控制线组合出多种运算。\n\n除结果外，ALU 还会给出状态信息，例如结果是否为零、是否为负、有无进位或溢出。条件分支依据这类信息决定是否跳转。不过标志怎样保存因指令集而异，RISC-V 的基本整数指令集就没有设置条件码寄存器。\n\n## 与相邻部件的区别\n\nALU 自己不决定做什么，运算种类由控制单元译码后告诉它；它也不长期保存数据，操作数和结果放在寄存器里。浮点运算通常由单独的浮点单元处理，乘除法器在许多设计中也与基本 ALU 分开。现代处理器的一个核心里往往有多个 ALU，好让互不依赖的指令同时执行，所以“一个核心只有一个 ALU”并不成立。\n\n## 参考\n\n- [佛蒙特大学 CS 2210：Datapath](https://www.uvm.edu/~cbcafier/cs2210/content/05_cpu_alu/datapath.html)\n- [nand2tetris：Project 02](https://www.nand2tetris.org/project02)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "hardware",
+  "popular": 56
+}

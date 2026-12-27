@@ -1,0 +1,48 @@
+{
+  "id": "numerical-weather-prediction",
+  "name": "Numerical Weather Prediction",
+  "abbreviation": "NWP",
+  "aliases": [
+    "数值天气预报",
+    "数值预报",
+    "数值气象预报",
+    "NWP"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "enterprise_industry"
+  ],
+  "domains": [
+    "scientific-computing",
+    "high-performance-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "scientific-computing-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "partial-differential-equation",
+      "context": "大气运动由流体力学偏微分方程描述，模式的动力核心对其离散求解。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "computational-mesh",
+      "context": "把全球或区域大气划分为水平格点与垂直层，在其上计算各气象要素。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "supercomputer",
+      "context": "全球高分辨率预报须在限定时间内完成，业务中心为此使用大规模并行计算机。"
+    }
+  ],
+  "summary": "用计算机求解大气方程，由当前状态推算未来天气的方法。",
+  "description": "天气预报并非主要依赖“看云经验”或历史上的相似天气。数值天气预报把大气看作遵循物理规律的流体，从当前状态出发，用计算机一步步推算未来的温度、气压、风和降水。\n\n## 三个环节\n\n首先是资料同化：卫星、探空、地面站的观测分布不均且带有误差，系统把它们与上一轮短期预报结合，估计出最合理的初始状态，称为“分析场”。其次是模式积分：在三维网格上离散求解大气运动方程；云、湍流等小于网格的过程无法直接算出，只能用参数化方案近似。最后是后处理与预报员研判，形成公众看到的预报。\n\n## 为什么要做集合预报\n\n大气是混沌系统，初值的微小差别几天后就可能发展成完全不同的天气。集合预报对初值和模式稍加扰动，同时计算多份结果，看它们是集中还是分散，由此给出概率和可信程度。欧洲中期天气预报中心在 1992 年制作了首批集合预报。“降水概率 70%”这类说法，就需要这样的不确定性信息支撑。\n\n## 历史与边界\n\nRichardson 在 1922 年出版的书中记录了手工计算的尝试，结果并不成功；1950 年 4 月，Charney 的团队才用计算机完成了一系列 24 小时预报。GraphCast 等机器学习模型不显式求解方程，但训练资料与初始状态仍来自同化系统，两者目前关系密切。\n\n## 参考\n\n- [ECMWF：资料同化](https://www.ecmwf.int/en/research/data-assimilation)\n- [ECMWF：集合预报说明](https://www.ecmwf.int/en/about/media-centre/focus/2017/fact-sheet-ensemble-weather-forecasting)\n- [NASA：天气预报的历史](https://science.nasa.gov/earth/earth-observatory/weather-forecasting-through-the-ages/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 52
+}

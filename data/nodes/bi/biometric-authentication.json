@@ -1,0 +1,37 @@
+{
+  "id": "biometric-authentication",
+  "name": "Biometric Authentication",
+  "aliases": [
+    "生物特征认证",
+    "生物识别认证",
+    "生物特征身份验证",
+    "生物识别登录"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "privacy-and-compliance"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "face-recognition",
+      "context": "把现场采集的人脸与登记模板作 1:1 比对，是常见的生物特征模态之一。"
+    }
+  ],
+  "summary": "以指纹、人脸、声纹等身体或行为特征验证身份。",
+  "description": "口令可能忘记，钥匙可能丢失，生物特征认证改用人自身的特点来确认身份：指纹、面部、虹膜、声纹属于身体特征，击键节奏、步态属于行为特征。系统在登记时保存参考模板，验证时把新采集的样本与之比对。\n\n## 比对是概率判断\n\n传感器有噪声，同一根手指两次采集的结果也不会完全一样，所以系统只能算相似度并设定阈值。阈值放宽，冒充者被误认的比率（FMR）上升；收紧，则本人被拒的比率（FNMR）上升。NIST 的 SP 800-63B-4 要求 FMR 不高于万分之一，并建议 FNMR 低于 5%。\n\n## 为什么通常不单独使用\n\n- 特征不是秘密。人脸可以被拍下，指纹会留在物体表面，因此需要活体检测等手段防范伪造。\n- 泄露后难以更换，不能像口令那样重设。\n- 集中存放模板会形成高价值目标。\n\n因此该标准规定，生物特征只能与实体认证器配合，作为多因素认证的一部分，还须为用户保留不依赖生物特征的替代方式。手机上的通行密钥就是这种思路：指纹用于在本机解锁私钥，网站收到的是密码学签名，不是指纹。\n\n法律上它也受特别对待。欧盟 GDPR 第 9 条把用于唯一识别自然人的生物数据列为特殊类别，原则上禁止处理，除非符合所列例外。\n\n## 参考\n\n- [NIST SP 800-63B-4：认证与认证器管理](https://pages.nist.gov/800-63-4/sp800-63b.html)\n- [W3C：Web Authentication Level 3](https://www.w3.org/TR/webauthn-3/)\n- [GDPR 第 9 条](https://gdpr-info.eu/art-9-gdpr/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 62
+}

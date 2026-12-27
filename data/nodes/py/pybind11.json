@@ -1,0 +1,43 @@
+{
+  "id": "pybind11",
+  "name": "pybind11",
+  "aliases": [
+    "pybind11 绑定库"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "python-ecosystem",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "general-utility-library"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "cpp"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "python"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "template-metaprogramming",
+      "context": "在编译期推导函数与类的类型信息，自动生成参数转换代码。"
+    }
+  ],
+  "summary": "只含头文件的 C++ 库，用来把 C++ 代码暴露成 Python 模块。",
+  "description": "已有一套 C++ 代码，想在 Python 里直接调用，传统做法是手写扩展模块：逐个解析参数、转换类型、维护引用计数。pybind11 把这些样板代码交给编译器，开发者只需在一个宏里列出要导出的函数和类。\n\n## 工作方式\n\n库利用 C++11 的可变参数模板、元组和 lambda，在编译期读出函数签名，生成相应的转换逻辑。重载函数、智能指针、STL 容器、异常和虚函数都能映射到 Python，Python 类也可以继承并重写 C++ 的虚方法。所有内容都在头文件里，不需要另外链接库。\n\n## 来历\n\n它由 Wenzel Jakob 创建，目标和写法都借鉴了 Boost.Python。差别在于后者依附于庞大的 Boost，还要照顾很老的编译器；pybind11 只支持 C++11 及以上，去掉了与绑定无关的部分。\n\n## 使用注意\n\nPython 调入 C++ 时，全局解释器锁一直处于持有状态，pybind11 不会自行释放。耗时的纯 C++ 计算要用 `gil_scoped_release` 主动让出，重新接触 Python 对象之前再取回。\n\n## 参考\n\n- [pybind11 文档首页](https://pybind11.readthedocs.io/en/stable/)\n- [pybind11：NumPy](https://pybind11.readthedocs.io/en/stable/advanced/pycpp/numpy.html)\n- [pybind11：Miscellaneous（GIL）](https://pybind11.readthedocs.io/en/stable/advanced/misc.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://pybind11.readthedocs.io/en/stable/",
+  "abstraction_level": "framework_library",
+  "popular": 42
+}

@@ -1,0 +1,55 @@
+{
+  "id": "dafny",
+  "name": "Dafny",
+  "aliases": [
+    "Dafny 语言",
+    "Dafny 验证语言"
+  ],
+  "type": "language",
+  "ecosystems": [
+    "languages_runtimes",
+    "dotnet-ecosystem"
+  ],
+  "domains": [
+    "formal-methods",
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "scientific-and-formal-language"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "design-by-contract"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "microsoft-research"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "loop-invariant",
+      "context": "遇到循环时，验证器依靠程序员写出的不变式来推断循环结束后的状态。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "smt-solver",
+      "context": "验证条件经 Boogie 生成后，通常交给 Z3 自动判定。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "f-star",
+      "context": "两者都靠 SMT 求解器减轻证明负担；F* 以依赖类型的函数式语言为核心，Dafny 则接近命令式语言。"
+    }
+  ],
+  "summary": "内建规约与静态验证器的编程语言，编译前先证明代码符合其契约。",
+  "description": "Dafny 看上去像一门普通的命令式语言，有类、数组和循环，不同之处在于：函数的前提和承诺也是代码的一部分，工具会在编译前尝试证明实现确实做到了。它由微软研究院的 K. Rustan M. Leino 设计。\n\n## 写法\n\nrequires 说明调用者必须保证什么，ensures 说明方法结束后保证什么。以二分查找为例，前者写“数组有序”，后者写“若返回下标 i，则该处就是要找的值”。循环要配上 invariant，说明每一轮都成立的事实；递归和循环还要能证明会终止，常用 decreases 给出递减的量。\n\n只为证明服务的变量和函数称为 ghost，编译时会被抹去，不占运行开销。\n\n## 背后的流程\n\n验证器把程序与规约翻译到中间语言 Boogie，生成一批逻辑公式，再由 SMT 求解器（通常是 Z3）自动判断。证明通过后，代码可以编译到 C#、Java、JavaScript、Go 或 Python，与现有工程衔接。\n\n## 会遇到的困难\n\n自动化不等于不用思考。求解器证不出来时，可能是程序有错，也可能只是缺少中间断言或引理，要由人补充提示。证明通过，也只说明实现符合写下的契约；如果 ensures 漏写了关键要求，Dafny 不会替你发现。\n\n与 Agda、Coq 这类工具相比，Dafny 更接近日常编程，证明细节大多交给求解器。\n\n## 参考\n\n- [Dafny 主页](https://dafny.org/)\n- [Dafny 参考手册](https://dafny.org/latest/DafnyRef/DafnyRef)\n- [微软研究院：Dafny 项目页](https://www.microsoft.com/en-us/research/project/dafny-a-language-and-program-verifier-for-functional-correctness/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://dafny.org/",
+  "abstraction_level": "theoretical",
+  "popular": 29
+}

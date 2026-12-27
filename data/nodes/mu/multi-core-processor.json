@@ -1,0 +1,53 @@
+{
+  "id": "multi-core-processor",
+  "name": "Multi-Core Processor",
+  "aliases": [
+    "多核处理器",
+    "多核 CPU",
+    "多核心处理器",
+    "单芯片多处理器",
+    "Chip Multiprocessor",
+    "CMP"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "computer-architecture"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "computer-architecture"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "central-processing-unit",
+      "context": "是 CPU 的一种组织形式，把多个完整的执行核心放进同一颗处理器。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cache-coherence",
+      "context": "各核心有私有缓存，需靠一致性协议保证它们看到的共享数据不矛盾。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "simultaneous-multithreading",
+      "context": "都用来提高线程级吞吐：SMT 共享一个核心的执行资源，多核则复制整个核心，实际产品常两者并用。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "directory-based-coherence",
+      "context": "核心数较多的芯片可把目录信息并入末级缓存，只向持有副本的核心发送失效请求。"
+    }
+  ],
+  "summary": "在一颗处理器中集成多个可独立执行指令的核心。",
+  "description": "多核处理器把几个、几十个乃至更多核心放进一颗处理器。每个核心都有自己的寄存器、运算单元和通常独立的一级缓存，能各跑一个线程；末级缓存和内存控制器则往往共用。\n\n## 为什么转向多核\n\n过去提升性能主要靠提高主频和让单核心更复杂。《操作系统导论》把多核流行的原因概括为：再想让单个 CPU 明显变快，就得付出过高的功耗。芯片上的晶体管仍在增多，于是设计者改为多放几个核心。学术界更早就讨论过这条路线，斯坦福大学 Olukotun 等人 1996 年的论文比较了同等面积下的宽发射超标量处理器与单芯片多处理器，发现后者在线程级并行充分的负载上占优，在难以并行的程序上则没有优势。\n\n## 对软件的影响\n\n核心变多不会让单线程程序自动变快，程序需要拆成可同时进行的部分。随之而来的是锁竞争、伪共享和调度问题，加速上限还受串行部分限制。操作系统通常尽量把线程留在原来的核心上，以便继续利用已经装热的缓存。\n\n## 概念区分\n\n- 核心数与线程数不同：开启同时多线程后，一个物理核心可显示为两个逻辑处理器。\n- 多核指同一颗处理器内有多个核心，多路服务器则装有多颗处理器。\n- 核心不一定相同，手机芯片常把高性能核心与高能效核心搭配使用。\n\n## 参考\n\n- [OSTEP 第 10 章：Multiprocessor Scheduling](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched-multi.pdf)\n- [Olukotun 等：The Case for a Single-Chip Multiprocessor（1996）](https://cs.uwaterloo.ca/~mashti/cs850-f18/papers/singlechip.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "hardware",
+  "popular": 72
+}

@@ -1,0 +1,45 @@
+{
+  "id": "rice-theorem",
+  "name": "Rice's Theorem",
+  "aliases": [
+    "莱斯定理",
+    "赖斯定理",
+    "Rice 定理"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "theoretical-computer-science"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "theoretical-computer-science-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "computability-theory",
+      "context": "它把一批单独的不可判定结论概括为关于程序行为的一般定理。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "turing-machine",
+      "context": "以图灵机及其识别的语言来表述“程序”和“程序的行为”。"
+    },
+    {
+      "relation_type": "governs",
+      "target_id": "static-analysis",
+      "context": "说明不存在对所有程序都能准确判断非平凡语义性质的分析器，实际工具只能近似或限制范围。"
+    }
+  ],
+  "summary": "断言程序行为的任何非平凡性质都没有通用判定算法。",
+  "description": "能不能写一个工具，读入任意程序，准确回答它是否会输出 1、是否等价于某个标准答案？莱斯定理给出统一的否定回答：凡是只与程序行为有关、并且非平凡的性质，都不可判定。\n\n## 两个限定词\n\n“与行为有关”指性质取决于机器识别的语言，也就是输入输出的表现，而不是代码长相。两台识别同一语言的机器，必须同时具有或同时不具有该性质。“非平凡”指有的程序满足、有的不满足；对所有程序都成立或都不成立的性质，直接回答是或否即可。\n\n所以“这台图灵机有 15 个状态”不受定理约束，数一数便知。“它接受的语言是空集”“它接受无穷多个串”则都不可判定。\n\n## 证明思路\n\n假设能判定某个性质，并设空语言不具有它（否则改为讨论相反的性质）。任取一台机器 M 和输入 w，构造新机器 N：它先模拟 M 处理 w，若 M 接受，再去模仿一台已知具有该性质的机器；若 M 不接受，N 就什么也不接受。检查 N 是否具有该性质，便等于回答了 M 是否接受 w，而后者已知不可判定。\n\n## 对程序分析的含义\n\n定理否定的是“对一切程序都给出准确答案”的完全自动方法，不是说程序分析没有用处。编译器和检查工具常见的出路有两条：限制语言，使要检查的性质变得可判定；或者采用保守近似，宁可误报，也不遗漏某类问题。对某个具体程序，人和工具仍可能给出确切证明。\n\n## 参考\n\n- [伊利诺伊大学 CS 373 讲义：Rice's Theorem](https://courses.grainger.illinois.edu/cs373/fa2013/Lectures/lec24.pdf)\n- [韦尔斯利学院 CS 235 讲义：Rice's Theorem and Program Analysis](https://cs.wellesley.edu/~cs235/fall07/lectures/39_rices_theorem/39_rices_theorem.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 26
+}

@@ -1,0 +1,57 @@
+{
+  "id": "microsoft-fabric",
+  "name": "Microsoft Fabric",
+  "aliases": [
+    "Microsoft Fabric 数据平台",
+    "微软 Fabric",
+    "Fabric"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "public-cloud-ecosystem",
+    "big-data-ecosystem"
+  ],
+  "domains": [
+    "data-engineering",
+    "cloud-infrastructure"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cloud-and-infra-service"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "microsoft"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "lakehouse",
+      "context": "工作区内可创建湖仓项，在同一份湖上数据上做工程与分析。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "azure",
+      "context": "统一存储 OneLake 建立在 Azure Data Lake Storage 之上。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "apache-spark",
+      "context": "数据工程工作负载以 Spark 运行笔记本和转换作业。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "delta-lake",
+      "context": "OneLake 中的表可以 Delta Parquet 格式存放，供各引擎共享。"
+    }
+  ],
+  "summary": "微软以 OneLake 统一存储的 SaaS 数据分析平台。",
+  "description": "企业做数据分析时，往往要分别采购并拼接数据集成、湖存储、数仓和报表产品。Microsoft Fabric 把这些能力放进同一个 SaaS 平台：Data Factory 负责接入，数据工程用 Spark 加工，数据仓库提供 SQL 分析，实时智能处理流数据，Power BI 负责呈现。\n\n## OneLake 居中\n\n每个 Fabric 租户自带且只有一个 OneLake，它是逻辑上统一的数据湖，底层是 Azure Data Lake Storage，表以 Delta Parquet 或 Iceberg 这类开放格式保存。各引擎直接读写这份数据，不必为换一个工具再复制一遍。“快捷方式”则是对外部位置的引用，例如 Azure Blob 或 Amazon S3 中的文件，看上去像在本地，实际没有搬动。\n\n## 组织与计费单位\n\n租户之下划分工作区，工作区挂靠在某个容量上。容量是一份独立的计算资源池，大小决定可用算力；用户协作还需要相应的个人许可证。因此估算成本时要同时看容量和许可证，不能按单项服务的单价简单相加。\n\n## 名称辨析\n\n它与区块链项目 Hyperledger Fabric 没有关系，也不是数据中心网络里所说的交换架构（fabric）。Power BI 如今是其中一项工作负载，但不等于整个 Fabric。\n\n## 参考\n\n- [What is Microsoft Fabric?](https://learn.microsoft.com/en-us/fabric/fundamentals/microsoft-fabric-overview)\n- [OneLake, the unified data lake](https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview)\n- [Understand Microsoft Fabric licenses and capacity](https://learn.microsoft.com/en-us/fabric/enterprise/licenses)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.microsoft.com/en-us/microsoft-fabric",
+  "abstraction_level": "application_tool",
+  "popular": 46
+}

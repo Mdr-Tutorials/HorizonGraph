@@ -1,0 +1,40 @@
+{
+  "id": "seurat",
+  "name": "Seurat",
+  "aliases": [
+    "Seurat 单细胞分析工具包",
+    "Seurat R 包",
+    "Seurat 单细胞分析"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "bioinformatics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-data-library"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "r"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "pca",
+      "context": "先对高变基因做主成分分析，再用所得主成分进行后续聚类。"
+    }
+  ],
+  "summary": "用于单细胞数据质控、聚类、整合与可视化的 R 工具包。",
+  "description": "Seurat 是由 Satija 实验室维护的 R 工具包，用来分析单细胞测序数据。单细胞实验得到的是一张庞大而稀疏的“基因 × 细胞”计数表，Seurat 帮助研究者从中找出细胞群体，并解释它们之间的差异。\n\n## 基本流程\n\n1. 质量控制，去掉低质量细胞。\n2. 标准化，减小各细胞测得分子总量不同造成的影响。\n3. 选出在细胞间变化较大的基因，缩放后做主成分分析。\n4. 按细胞间的相似程度聚类，并在二维图上展示。\n5. 寻找各群体的标志基因，结合生物学知识注释细胞类型。\n\n原始计数、标准化结果、降维和聚类都保存在同一个 Seurat 对象里，便于追踪每一步。工具包还支持跨实验、跨技术的数据整合，以及空间转录组等多种数据。\n\n## 容易误用的地方\n\n聚类数量受参数影响，不等于真实存在的细胞类型数。二维图主要用于观察，群体之间的距离不宜当作定量证据。\n\n比较不同处理条件时，来自同一供体的细胞彼此相关，不能当作独立样本。官方教程为此介绍了“伪批量”做法：先把同一样本、同一细胞类型的计数相加，再以样本为单位检验。\n\n不同大版本的对象结构有变化，例如第 5 版改用分层方式存放计数，照搬旧教程前应先核对版本。软件采用 MIT 许可证。\n\n## 参考\n\n- [Seurat：Guided Clustering Tutorial](https://satijalab.org/seurat/articles/pbmc3k_tutorial.html)\n- [Seurat：Differential expression testing](https://satijalab.org/seurat/articles/de_vignette)\n- [CRAN：Package Seurat](https://cran.r-project.org/web/packages/Seurat/index.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://satijalab.org/seurat/",
+  "abstraction_level": "framework_library",
+  "popular": 40
+}

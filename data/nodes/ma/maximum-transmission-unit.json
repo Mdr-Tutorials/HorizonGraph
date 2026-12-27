@@ -1,0 +1,35 @@
+{
+  "id": "maximum-transmission-unit",
+  "name": "Maximum Transmission Unit",
+  "aliases": [
+    "最大传输单元",
+    "最大传输单位"
+  ],
+  "abbreviation": "MTU",
+  "type": "concept",
+  "ecosystems": [
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "networking-concept"
+    },
+    {
+      "relation_type": "governs",
+      "target_id": "network-packet",
+      "context": "限定一条链路上不分片时单个 IP 分组能有多大。"
+    }
+  ],
+  "summary": "一条链路单次能承载的最大 IP 分组长度，以字节计。",
+  "description": "一辆货车能装多少有上限，网络链路也一样。MTU 就是一条链路上一个 IP 分组的最大长度，包含 IP 首部，但不包含以太网帧头和帧尾。标准以太网的 MTU 是 1500 字节，部分数据中心启用约 9000 字节的巨型帧，要求同一链路上的设备配置一致。\n\n## 与 MSS 的关系\n\nMSS 是 TCP 一个报文段能携带的最大数据量，不含首部。MTU 为 1500 时，减去 20 字节 IPv4 首部和 20 字节 TCP 首部，得到常见的 1460。双方在建立连接时各自通告能接收的 MSS。\n\n## 路径 MTU 发现\n\n数据要经过许多链路，能通过的大小由其中最小的 MTU 决定。IPv4 主机可以发送带“不分片”标志的分组，遇到过不去的链路，路由器就丢弃它并返回 ICMP 消息，主机据此减小长度。IPv6 路由器从不替别人分片，只能由源主机处理，同时要求每条链路的 MTU 至少为 1280 字节。\n\n如果防火墙拦掉了这些 ICMP 消息，就会出现“黑洞”：能连上，小数据也正常，一传大内容就卡住。RFC 4821 的办法是由传输层主动试探不同大小，不再依赖 ICMP。\n\n## 实际影响\n\nVPN 和 VXLAN 等隧道会增加额外首部，留给内层分组的空间随之减少，这是连接时好时坏的常见原因。调大 MTU 能减少首部开销，却不会提高链路本身的带宽。\n\n## 参考\n\n- [RFC 1191：Path MTU discovery](https://datatracker.ietf.org/doc/html/rfc1191)\n- [RFC 4821：Packetization Layer Path MTU Discovery](https://datatracker.ietf.org/doc/html/rfc4821)\n- [RFC 8200：IPv6 Specification（第 5 节）](https://datatracker.ietf.org/doc/html/rfc8200)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "kernel_os",
+  "popular": 42
+}

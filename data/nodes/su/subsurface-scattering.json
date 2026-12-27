@@ -1,0 +1,42 @@
+{
+  "id": "subsurface-scattering",
+  "name": "Subsurface Scattering",
+  "abbreviation": "SSS",
+  "aliases": [
+    "次表面散射",
+    "子表面散射",
+    "SSS"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "graphics_gaming"
+  ],
+  "domains": [
+    "graphics",
+    "real-time-rendering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "real-time-rendering-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "volume-rendering",
+      "context": "离线渲染可把物体内部当作参与介质，直接模拟光在其中的多次散射。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "convolution",
+      "context": "实时皮肤渲染用多组高斯核对漫反射辐照度做卷积，近似扩散剖面。"
+    }
+  ],
+  "summary": "光进入半透明物体内部散射后，从另一处表面射出的现象及其模拟。",
+  "description": "皮肤、牛奶、大理石看上去柔和，是因为一部分光没有在表面立刻反射，而是钻进材料内部，经多次碰撞后从别的位置出来。次表面散射既指这个物理过程，也指渲染中再现它的方法。\n\n## 模型上的变化\n\n普通的双向反射分布函数假定入射点就是出射点。这里要改用双向散射表面反射分布函数（BSSRDF），它同时依赖两个位置和两个方向，计算时需要对物体表面和入射方向一起积分，代价高得多。2001 年 Jensen、Marschner、Levoy 与 Hanrahan 把单次散射的精确解同多次散射的偶极子扩散近似结合起来，使这类材质能够放进常规光线追踪器。\n\n## 实时近似\n\n游戏很少直接求解完整积分。环绕光照只修改漫反射公式，让亮部越过明暗交界；深度图法估算光穿过物体的厚度；[GPU Gems 3 第 14 章](https://developer.nvidia.com/gpugems/gpugems3/part-iii-rendering/chapter-14-advanced-techniques-realistic-real-time-skin) 介绍的皮肤方案则用若干高斯函数之和拟合扩散剖面，再对辐照度做可分离模糊。\n\n它与单纯调低不透明度不同：透明混合只是让背景透出来，次表面散射带来的是阴影边缘渗色、细小凹凸变柔，以及耳廓等薄处透光。\n\n## 参考\n\n- [Jensen 等：A Practical Model for Subsurface Light Transport](https://graphics.stanford.edu/papers/bssrdf/)\n- [PBRT 第 3 版：The BSSRDF](https://pbr-book.org/3ed-2018/Volume_Scattering/The_BSSRDF)\n- [GPU Gems 第 16 章：次表面散射的实时近似](https://developer.nvidia.com/gpugems/gpugems/part-iii-materials/chapter-16-real-time-approximations-subsurface-scattering)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 30
+}

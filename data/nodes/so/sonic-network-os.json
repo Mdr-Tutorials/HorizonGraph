@@ -1,0 +1,53 @@
+{
+  "id": "sonic-network-os",
+  "name": "SONiC",
+  "aliases": [
+    "SONiC 开放网络操作系统",
+    "SONiC 交换机操作系统",
+    "Software for Open Networking in the Cloud",
+    "SONiC NOS"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "networking_security",
+    "linux-gnu-ecosystem"
+  ],
+  "domains": [
+    "networking",
+    "cloud-infrastructure"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cloud-and-infra-service"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "microsoft"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "linux-foundation",
+      "context": "2022 年 4 月项目转入 Linux 基金会，由其负责软件部分的社区治理。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "redis",
+      "context": "各模块把路由、端口和配置状态写入 Redis，并通过发布订阅互相通知。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "frrouting",
+      "context": "BGP 容器中运行路由套件，由它计算路由并交给后续模块下发。"
+    }
+  ],
+  "summary": "基于 Linux 的开源交换机操作系统，源自微软 Azure 数据中心。",
+  "description": "传统交换机的硬件和操作系统由同一厂商捆绑出售。SONiC 把两者拆开：同一套开源系统可以装在不同厂商、不同转发芯片的交换机上。它由微软为 Azure 数据中心创建，2022 年 4 月转入 Linux 基金会。全称是 Software for Open Networking in the Cloud，与同名游戏角色无关。\n\n系统建立在 Linux 之上，功能模块分别运行在独立的 Docker 容器里，例如 BGP、LLDP、SNMP 各占一个。模块之间不直接调用，而是通过中央的 Redis 数据库交换状态。一条路由由路由软件算出后写入数据库，编排进程将其转换成与芯片无关的对象，最后由同步进程写进转发芯片。\n\n能够适配不同芯片，靠的是交换机抽象接口（SAI）。它为上层提供统一的函数，各芯片厂商负责实现。SAI 是独立的规范，并非 SONiC 的别名。\n\n这种结构便于单独升级或重启某个模块，也便于自动化管理。不过“开放”不等于任意设备都能安装，部署前要核对受支持的平台列表。不同发行版本的功能也有差异，缺少厂商一体化支持的团队需要自行承担更多测试和排障工作。\n\n## 参考\n\n- [SONiC 架构说明](https://github.com/sonic-net/SONiC/wiki/Architecture)\n- [Linux 基金会：SONiC 转入公告](https://www.linuxfoundation.org/press/press-release/software-for-open-networking-in-the-cloud-sonic-moves-to-the-linux-foundation)\n- [交换机抽象接口 SAI](https://github.com/opencomputeproject/SAI)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://sonicfoundation.dev/",
+  "abstraction_level": "kernel_os",
+  "popular": 36
+}

@@ -1,0 +1,46 @@
+{
+  "id": "smart-pointer",
+  "name": "Smart Pointer",
+  "aliases": [
+    "智能指针",
+    "Smart Pointers"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "native-cpp-ecosystem",
+    "rust-ecosystem"
+  ],
+  "domains": [
+    "systems-programming",
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "programming-language-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "raii",
+      "context": "智能指针对象析构时释放所指内存，把手动 delete 变成作用域规则的一部分。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "reference-counting",
+      "context": "shared_ptr 与 Rust 的 Rc 记录共享者数量，最后一个持有者离开时才释放对象。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "move-semantics",
+      "context": "unique_ptr 禁止复制，只能通过移动把唯一所有权交给另一个变量。"
+    }
+  ],
+  "summary": "行为类似指针、同时负责自动释放所指对象的类型。",
+  "description": "用原始指针管理堆内存时，谁该负责 delete 往往只写在注释里。智能指针把这份责任写进类型：它包住原始指针，重载 `*` 和 `->`，用起来与普通指针相近，但自身析构时会按规则处理所指对象。\n\nC++ 标准库的三种智能指针对应三种归属关系。unique_ptr 表示独占，不能复制，只能移动；通常只存一个指针，体积与原始指针相同，是默认选择。shared_ptr 表示共享，借助控制块里的引用计数，在最后一个持有者消失时释放对象，为此要付出额外内存和计数更新的开销。weak_ptr 只观察、不持有，使用前需先尝试转换为 shared_ptr，常用来打破循环引用；两个对象若互相以 shared_ptr 指向对方，计数永远不会归零。\n\nRust 标准库也有类似分工：Box 独占堆上的值，Rc 与 Arc 做引用计数，其中 Arc 可以跨线程使用。\n\n它不能替代所有指针。函数只是临时使用某个对象、并不参与管理寿命时，传引用或原始指针更合适。shared_ptr 的计数更新是线程安全的，但这不代表它指向的对象可以被多个线程随意修改。C++ 早期的 auto_ptr 因复制语义容易出错，已被 unique_ptr 取代。\n\n## 参考\n\n- [Microsoft Learn：Smart pointers (Modern C++)](https://learn.microsoft.com/en-us/cpp/cpp/smart-pointers-modern-cpp?view=msvc-170)\n- [cppreference：std::shared_ptr](https://en.cppreference.com/w/cpp/memory/shared_ptr)\n- [The Rust Programming Language：Smart Pointers](https://doc.rust-lang.org/book/ch15-00-smart-pointers.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "framework_library",
+  "popular": 42
+}

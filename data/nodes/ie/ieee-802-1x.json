@@ -1,0 +1,54 @@
+{
+  "id": "ieee-802-1x",
+  "name": "IEEE 802.1X",
+  "aliases": [
+    "802.1X 端口接入认证",
+    "802.1X",
+    "dot1x",
+    "基于端口的网络接入控制"
+  ],
+  "type": "protocol",
+  "ecosystems": [
+    "networking_security",
+    "iam-ecosystem"
+  ],
+  "domains": [
+    "networking",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "security-protocol"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "network-access-control",
+      "context": "设备通过认证之前，端口不放行普通业务流量，由此控制谁能接入局域网。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "ieee",
+      "context": "由 IEEE 802.1 工作组制定和修订，2020 年版为 IEEE Std 802.1X-2020。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "eap",
+      "context": "用 EAP 承载具体的身份认证方法，并规定它在局域网上的封装格式 EAPOL。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "radius",
+      "context": "认证者常作为 RADIUS 客户端，把请求转交后台认证服务器；标准并不强制这样做。"
+    }
+  ],
+  "summary": "设备接入有线或无线局域网时，先认证再放行端口的 IEEE 标准。",
+  "description": "办公室墙上的网口，谁插上网线都能用吗？802.1X 给出的规则是先验明身份。设备接到交换机端口或无线接入点后，在通过认证之前，正常业务流量不会被放行。\n\n## 三个角色\n\n- 请求者（Supplicant）：要入网的电脑或手机。\n- 认证者（Authenticator）：交换机或无线接入点，负责把守端口。\n- 认证服务器：核对凭据并给出结论，常见的是 RADIUS 服务器。\n\n请求者与认证者之间用 EAPOL 传送消息，也就是把可扩展认证协议（EAP）封装在局域网帧里。802.1X 本身不规定用密码还是证书，这由选用的 EAP 方法决定。标准也不要求一定有后台服务器，小型部署可以由接入设备自己完成认证。\n\n## 认证之后\n\n只在开始时查一次身份还不够，因为有人可能冒用已经放行的连接。标准因此还规定了密钥协商协议 MKA，可与 802.1AE（MACsec）配合，对端口上的通信做加密保护。这项功能要两端设备都支持，并不随认证自动启用。\n\n企业 Wi-Fi 里“输入工号和密码才能连”的网络，通常就用到了 802.1X；家用路由器全家共用一个密码的方式则不是。另外，802.1X 与划分 VLAN 的 802.1Q、无线局域网的 802.11 编号相近，但各管各的事。\n\n## 参考\n\n- [IEEE 802.1：Port-Based Network Access Control](https://1.ieee802.org/security/802-1x/)\n- [IEEE SA：IEEE 802.1X-2020](https://standards.ieee.org/ieee/802.1X/7345/)\n- [RFC 3580：IEEE 802.1X RADIUS Usage Guidelines](https://www.rfc-editor.org/info/rfc3580/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://1.ieee802.org/security/802-1x/",
+  "abstraction_level": "kernel_os",
+  "popular": 26
+}

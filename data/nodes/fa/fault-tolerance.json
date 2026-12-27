@@ -1,0 +1,48 @@
+{
+  "id": "fault-tolerance",
+  "name": "Fault Tolerance",
+  "aliases": [
+    "容错",
+    "容错性",
+    "容错能力",
+    "Fault Tolerant",
+    "Fault-Tolerant System"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cloud_native",
+    "operating_systems"
+  ],
+  "domains": [
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-systems"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "replication",
+      "context": "保存多份数据或运行多个副本，部分损坏时由其余副本继续提供正确结果。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "failover",
+      "context": "检测到主用部件失效后切换到备用部件，使服务得以延续。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "spot-instance",
+      "context": "实例可能被随时收回，任务须先具备容忍节点消失的能力，才适合放在竞价实例上。"
+    }
+  ],
+  "summary": "系统在部分软硬件出现故障时仍能继续正确工作的性质。",
+  "description": "任何部件都会坏：磁盘损坏、机器掉电、程序崩溃、网线被挖断。容错的目标不是让故障不发生，而是让故障发生后系统仍能完成既定功能。NIST 术语表对“容错的”一词的解释，就是具备内建能力，在硬件或软件出现故障时仍持续、正确地执行指定功能。\n\n讨论时最好分清三个词。故障（fault）是原因，例如一根内存条坏了；错误（error）是它在系统内部造成的不正确状态；失效（failure）是用户看到服务偏离了约定。容错就是切断从故障到失效的这条路，手段包括冗余、检测、隔离和恢复。\n\n能容忍多少，取决于假设故障有多“坏”。经典的状态机复制理论给出过对照：如果坏掉的副本只会停机，要容忍 t 个故障需要 t + 1 个副本；如果它可能给出任意错误的答案，则至少需要 2t + 1 个，靠多数表决得出正确输出。真实系统还要让各副本对输入顺序达成共识，所需节点数会因协议而更多。所以“支持容错”必须说明容忍哪类故障、几个故障。\n\n它与高可用相关但不等同。容错描述系统的性质和做法，高可用描述希望达到的结果，即服务长时间可用。通过快速重启也能获得较高的可用性，尽管中间有短暂中断；反过来，冗余副本若运行同一个有缺陷的程序，会一起出错，再多备份也无济于事。容错能力需要用故障演练来验证。\n\n## 参考\n\n- [NIST CSRC 术语表：fault tolerant](https://csrc.nist.gov/glossary/term/fault_tolerant)\n- [Avižienis 等：可信与安全计算的基本概念与分类](https://drum.lib.umd.edu/items/6b297ffc-373b-404f-be3a-70cc849e21fd)\n- [Schneider：用状态机方法实现容错服务（综述 PDF）](https://www.cs.cornell.edu/fbs/publications/SMSurvey.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 47
+}

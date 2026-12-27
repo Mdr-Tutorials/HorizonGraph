@@ -1,0 +1,33 @@
+{
+  "id": "stack-canary",
+  "name": "Stack Canary",
+  "aliases": [
+    "栈保护金丝雀",
+    "栈金丝雀",
+    "Stack Cookie",
+    "Stack Smashing Protection"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "native-cpp-ecosystem",
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "compilers"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    }
+  ],
+  "summary": "编译器在返回地址前放置校验值，函数返回前检查是否被溢出改写。",
+  "description": "栈上的数组写越界时，多出来的字节会沿着内存继续覆盖，可能一直改到函数的返回地址，让程序跳去攻击者指定的地方。栈金丝雀利用覆盖的连续性：在缓冲区与返回地址之间放一个攻击者不知道的数值，返回前看它是否还是原样。值变了，说明中间发生过越界写，程序便立即终止，而不是跳向已不可信的地址。\n\n名称取自矿工带金丝雀下井预警毒气的做法。1998 年的 StackGuard 论文以 GCC 补丁的形式实现了它，无须修改源代码，重新编译即可。\n\n## 编译器中的样子\n\nGCC 的 -fstack-protector 只保护含有 8 字节及以上缓冲区或调用 alloca 的函数；-strong 扩大到含局部数组或取过局部变量地址的函数；-all 则保护所有函数。微软编译器的对应选项是 /GS，保护值称为安全 Cookie，并在模块加载时计算。范围越大，额外开销越多，所以常取折中。\n\n## 挡不住的情况\n\n- 保护值若因信息泄露被读出，攻击者可以把它原样写回去。\n- 能直接写到任意地址的漏洞可以跳过它，不会留下痕迹。\n- 堆上的溢出不经过这里。\n- 函数返回之前，被改写的局部变量或函数指针可能已经被使用。\n\n因此它要与地址随机化、数据执行保护配合。它也只是发现问题后让程序崩溃，既没有修复越界，服务中断本身仍可能被用来做拒绝服务。\n\n软件发布中的“金丝雀发布”借用了同一典故，指先让少量用户试用新版本，与内存保护没有关系。\n\n## 参考\n\n- [StackGuard 论文（USENIX Security 1998）](https://www.usenix.org/legacy/publications/library/proceedings/sec98/cowan.html)\n- [GCC 文档：程序插桩选项](https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html)\n- [Microsoft Learn：/GS 缓冲区安全检查](https://learn.microsoft.com/en-us/cpp/build/reference/gs-buffer-security-check)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "runtime_vm",
+  "popular": 34
+}

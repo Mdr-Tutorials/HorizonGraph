@@ -1,0 +1,48 @@
+{
+  "id": "null-pointer",
+  "name": "Null Pointer",
+  "aliases": [
+    "空指针",
+    "空引用",
+    "Null Reference",
+    "nullptr",
+    "十亿美元错误"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "programming-languages",
+    "systems-programming"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "programming-language-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "pointer",
+      "context": "空指针是指针类型中的一个特殊取值，用来表示不指向任何对象。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "tony-hoare",
+      "context": "霍尔自述 1965 年设计 ALGOL W 时引入空引用；此边指空引用这一语言特性。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "null-safety",
+      "context": "先明白空引用为何会在运行时出错，才能理解为什么要把可空性写进类型。"
+    }
+  ],
+  "summary": "不指向任何有效对象的特殊指针或引用值。",
+  "description": "链表走到末尾，下一个节点该指向哪里？查找失败，又该返回什么？许多语言用一个特殊值回答：空指针，表示“这里没有对象”。C 写作 `NULL`，C++11 起有专门的 `nullptr`，Java、C# 等语言的 `null` 引用是同样的想法。\n\n麻烦在于它和正常指针共用一种类型。只看声明，无从得知一个变量会不会为空，忘记检查便会出错。在 C 中，对空指针解引用属于未定义行为：常见现象是段错误，但标准不保证程序一定崩溃。Java 则会抛出 `NullPointerException`。\n\n## “十亿美元的错误”\n\n托尼·霍尔 2009 年在 QCon 伦敦演讲时回忆，1965 年设计 ALGOL W 的引用类型，他因为“实现起来太容易”而加入了空引用，并把它称作自己的十亿美元错误。这个金额是他对多年来漏洞、崩溃和损失的粗略估计，并非统计数字。\n\n## 让类型来提醒\n\n后来的语言把“可能为空”写进类型。Kotlin 中 `String` 不能存放 `null`，`String?` 才可以，使用前必须处理空的情形；Rust 没有空引用，改用 `Option<T>`；C# 的可空引用类型则依靠编译期警告，运行时行为不变。\n\n另有两点值得留意。空指针不等于悬垂指针，后者指向的对象已经失效，却看不出来。C 源码里可以用 0 写出空指针常量，但机器内部未必以全零位表示它。\n\n## 参考\n\n- [InfoQ：Null References: The Billion Dollar Mistake](https://www.infoq.com/presentations/Null-References-The-Billion-Dollar-Mistake-Tony-Hoare/)\n- [Kotlin 文档：空安全](https://kotlinlang.org/docs/null-safety.html)\n- [comp.lang.c FAQ：空指针](https://c-faq.com/null/index.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "runtime_vm",
+  "popular": 46
+}

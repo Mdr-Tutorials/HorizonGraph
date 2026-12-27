@@ -1,0 +1,42 @@
+{
+  "id": "slaac",
+  "name": "SLAAC",
+  "abbreviation": "SLAAC",
+  "aliases": [
+    "无状态地址自动配置",
+    "SLAAC",
+    "IPv6 无状态地址自动配置",
+    "Stateless Address Autoconfiguration"
+  ],
+  "type": "protocol",
+  "ecosystems": [
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "network-protocol"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "ipv6",
+      "context": "是 IPv6 主机自动获得地址的标准机制，不适用于 IPv4。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ndp",
+      "context": "从路由器通告取得前缀，并以邻居请求报文检测地址是否重复。"
+    }
+  ],
+  "summary": "IPv6 主机根据路由器通告的前缀自行生成地址的机制。",
+  "description": "IPv4 主机一般要向 DHCP 服务器申请地址。IPv6 的地址空间足够大，可以让主机自己拼一个：前半段用路由器公布的网络前缀，后半段用自己生成的接口标识。没有服务器登记“谁用了哪个地址”，这就是“无状态”的含义。\n\n## 过程\n\n1. 接口启用后，先用固定前缀生成链路本地地址。\n2. 对该地址做重复地址检测（DAD）：在链路上发出邻居请求，无人应答才正式使用。\n3. 发送路由器请求，或等待周期性的路由器通告。\n4. 若通告中的前缀带有“自主配置”标志，就据此生成全局地址，再做一次重复检测。\n\n前缀附有首选与有效两个寿命，网络更换前缀时，旧地址可以平滑过渡。\n\n## 隐私\n\n早期常用 MAC 地址推导接口标识，结果设备换到哪个网络，后半段都不变，容易被追踪。RFC 8981 定义了定期更换的随机临时地址，主机可用它发起对外连接。\n\n## 与 DHCPv6 的分工\n\n两者并不互斥，同一台主机可以同时使用。SLAAC 省去服务器，但管理员难以指定某台机器用哪个地址，也缺少集中记录；对地址审计要求严格的单位往往选择 DHCPv6。该过程只适用于主机，路由器自身的地址仍需另行配置。重复地址检测也不是绝对可靠，例如检测时链路恰好中断，就可能漏掉冲突。\n\n## 参考\n\n- [RFC 4862：IPv6 无状态地址自动配置](https://www.rfc-editor.org/info/rfc4862)\n- [RFC 8981：SLAAC 临时地址扩展](https://www.rfc-editor.org/info/rfc8981)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "kernel_os",
+  "popular": 26
+}

@@ -1,0 +1,36 @@
+{
+  "id": "directory-based-coherence",
+  "name": "Directory-Based Cache Coherence",
+  "aliases": [
+    "目录式缓存一致性",
+    "基于目录的缓存一致性",
+    "目录协议",
+    "Directory Coherence Protocol"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "computer-architecture"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "computer-architecture"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "cache-coherence",
+      "context": "是维护缓存一致性的一类协议设计，用集中登记的目录代替全体广播。"
+    }
+  ],
+  "summary": "用目录记录各缓存块的持有者，按需定向通信的一致性协议。",
+  "description": "多个核心各有缓存时，某个核心要写数据，就得让其他副本失效。最直接的办法是向所有核心广播，这就是监听式协议；核心一多，广播占用的互连带宽和每个控制器的处理量都会成为瓶颈。目录式一致性换了一种办法：专门记录每个内存块被哪些缓存持有、处于什么状态，需要时只联系相关的缓存。\n\n## 一次请求如何完成\n\n核心把请求单独发给目录。目录查表后分两种情况：内存中的数据有效，就直接应答；数据的最新版本在另一个核心手里，就把请求转给它，由它把数据交给请求者。若要写入一个正被共享的块，目录会通知名单上的共享者失效。对同一块的多个请求也在目录处排定先后。\n\n## 代价\n\n- 延迟：部分操作要经过“请求者—目录—持有者”三步，比监听协议多一次中转。\n- 存储：完整的共享者名单通常用每个缓存一位的位向量表示，缓存越多开销越大。粗粒度目录让一位代表一组缓存，有限指针目录只记少数几个共享者，都是用额外通信换取更小的目录。\n\n## 容易混淆之处\n\n目录式与监听式的区别在于怎样找到相关副本，MESI 说的是缓存行有哪几种状态，两者并不对立：MESI 状态既能用于监听协议，也能用于目录协议。目录也不一定是一块独立的存储，多核芯片常把它并入末级缓存。\n\n## 参考\n\n- [A Primer on Memory Consistency and Cache Coherence（第 2 版），第 8 章](https://pages.cs.wisc.edu/~markhill/papers/primer2020_2nd_edition.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 14
+}

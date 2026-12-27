@@ -1,0 +1,46 @@
+{
+  "id": "database-view",
+  "name": "Database View",
+  "aliases": [
+    "数据库视图",
+    "SQL 视图",
+    "SQL View",
+    "虚拟表"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "domains": [
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sql",
+      "context": "视图的内容就是一条保存下来的 SELECT 语句，引用时再展开执行。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "database-trigger",
+      "context": "无法自动更新的复杂视图可以定义 INSTEAD OF 触发器，由它把写入转换到底层表。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "materialized-view",
+      "context": "两者同样以查询定义，但物化视图会存下结果：要读取快且能接受数据滞后时选物化视图，要始终反映基表当前数据时选普通视图。"
+    }
+  ],
+  "summary": "保存为命名对象的查询，可像表一样引用，本身不存放结果数据。",
+  "description": "视图给一条查询起了名字。执行 `CREATE VIEW active_users AS SELECT …` 之后，其他语句可以把 active_users 当作表来查询。数据库保存的是定义而非结果：每次引用，都会针对底层表的当前数据重新求值，所以视图不会过期，也不会因此自动变快。\n\n## 用来做什么\n\n- 复用：把反复书写的连接与筛选收在一处。\n- 隔离变化：底层表改名或拆分后，调整视图定义即可让旧查询继续工作。\n- 控制访问：只授予视图权限，使用者便看不到基表的其他行列。PostgreSQL 默认以视图所有者的身份检查基表权限，也可以改为按调用者检查。\n\n## 能否写入\n\n简单视图可以更新。若视图只取自一张表，又不含聚合、DISTINCT、GROUP BY、UNION 等，视图中的行能与基表的行一一对应，数据库就能把写操作转换到基表。复杂视图通常只读，可以借助 INSTEAD OF 触发器自定义写入。如果不加 WITH CHECK OPTION，经视图写入的行可能不满足视图条件，写完反而看不见。\n\n需要把结果真正存下来时，应使用物化视图，代价是数据要刷新。本词条也与 MVC 中的视图、界面控件无关。\n\n## 参考\n\n- [PostgreSQL 文档：CREATE VIEW](https://www.postgresql.org/docs/current/sql-createview.html)\n- [MySQL 8.4 手册：可更新与可插入的视图](https://dev.mysql.com/doc/refman/8.4/en/view-updatability.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "framework_library",
+  "popular": 40
+}

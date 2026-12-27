@@ -1,0 +1,52 @@
+{
+  "id": "eclipse-mosquitto",
+  "name": "Eclipse Mosquitto",
+  "aliases": [
+    "Mosquitto MQTT 代理",
+    "Mosquitto"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "embedded-ecosystem",
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "embedded-systems",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cloud-and-infra-service"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "mqtt",
+      "context": "服务端支持该协议的 5.0、3.1.1 和 3.1 三个版本。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "eclipse-foundation",
+      "context": "作为 Eclipse 基金会旗下的物联网项目进行开发和发布。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "emqx",
+      "context": "两者都是 MQTT 代理：Mosquitto 小巧，适合单机和设备端；EMQX 侧重集群与数据集成。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "home-assistant",
+      "context": "Home Assistant 的 MQTT 集成需要一个外部代理，文档推荐安装官方提供的 Mosquitto 应用（旧称附加组件）。"
+    }
+  ],
+  "summary": "Eclipse 基金会旗下的轻量级开源 MQTT 消息代理。",
+  "description": "MQTT 设备之间并不直接通信，消息都要经过一个中间服务器，也就是代理。Mosquitto 是这类代理中体积很小的一种，从普通服务器到低功耗的单板计算机都能运行，因此常见于家庭自动化、教学实验和工业网关。\n\n## 组成\n\n项目包含三部分：代理程序 mosquitto，一个供 C 和 C++ 程序使用的客户端库，以及命令行工具 mosquitto_pub 与 mosquitto_sub。后两个工具可以直接发布或订阅某个主题，即使服务器用的是别的代理，也常被拿来排查问题。代码以 EPL 和 EDL 双许可证开源。\n\n## 桥接而非集群\n\nMosquitto 可以配置“桥接”，以客户端身份连到另一台 MQTT 服务器，把选定主题的消息双向转发，现场网关与云端之间常这样连接。这与多台机器共同承担负载、互为备份的集群不是一回事；连接规模很大时，一般会选择以集群为设计重点的产品。\n\n## 新手常遇到的问题\n\n从 2.0 版起，如果没有写配置文件，代理只监听本机回环地址，其他设备连不上。要对外提供服务，需要显式配置监听端口，并决定采用哪种身份验证。为图省事而放开匿名访问，等于让网络上的任何人都能读写消息。\n\n## 参考\n\n- [Eclipse 项目页：Eclipse Mosquitto](https://projects.eclipse.org/projects/iot.mosquitto)\n- [GitHub：eclipse-mosquitto/mosquitto](https://github.com/eclipse-mosquitto/mosquitto)\n- [mosquitto 手册页](https://mosquitto.org/man/mosquitto-8.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://mosquitto.org/",
+  "abstraction_level": "application_tool",
+  "popular": 38
+}

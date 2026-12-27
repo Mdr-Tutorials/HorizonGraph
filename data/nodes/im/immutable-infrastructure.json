@@ -1,0 +1,52 @@
+{
+  "id": "immutable-infrastructure",
+  "name": "Immutable Infrastructure",
+  "aliases": [
+    "不可变基础设施",
+    "不可变服务器",
+    "Immutable Server"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cloud_native",
+    "iac-ecosystem"
+  ],
+  "domains": [
+    "cloud-infrastructure",
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "immutability",
+      "context": "把“创建后不再修改”的原则用于服务器和容器：要变更就造新实例替换旧实例。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "container-image",
+      "context": "常以构建并测试过的镜像作为替换单位，同一镜像启动的实例内容一致。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "blue-green-deployment",
+      "context": "新旧两套环境并行，验证后把流量切到新环境，出错时切回。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "iac",
+      "context": "资源定义存入版本库，才能可靠地重复造出替换用的新环境。"
+    }
+  ],
+  "summary": "部署后不原地修改服务器，变更一律以新实例替换旧实例的做法。",
+  "description": "服务器运行久了，会积累手工修补、临时改过的配置和没人记得的软件包，两台本应相同的机器渐渐不同，这叫配置漂移。配置管理工具可以反复校正，但只能管到写进规则的部分。不可变基础设施换了思路：机器一旦上线就不再改动，任何更新都做进镜像，测试后启动新实例，再把旧实例拆除。\n\n## 带来什么\n\n线上运行的内容与测试过的镜像一致，回滚就是重新使用上一版。既然不需要登录修改，SSH 之类的入口也可以关闭，减少攻击面。容器是最常见的例子，对容器的持久改动只能通过构建新镜像实现。\n\nKief Morris 在 2013 年的文章中记述了“Immutable Server”一词，并说明它由同事 Ben Butler-Cole 提出，是对可随时销毁重建的“凤凰服务器”的进一步推进。\n\n## 边界\n\n不可变的是计算环境，不是数据。数据库文件、用户上传和日志必须放到实例之外，否则替换时会丢失。实例仍会在运行中产生内存状态和临时文件，环境差异也需要在启动时注入。\n\n它与基础设施即代码互相配合，但不是同一回事：用代码描述的服务器同样可以被原地修改。代价主要是需要可靠的镜像流水线，修一个小问题也要走完整的构建和替换过程。\n\n## 参考\n\n- [Kief Morris：Immutable Server（martinfowler.com）](https://martinfowler.com/bliki/ImmutableServer.html)\n- [CNCF Glossary：Immutable Infrastructure](https://glossary.cncf.io/immutable-infrastructure/)\n- [AWS Well-Architected：Deploy using immutable infrastructure](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_tracking_change_management_immutable_infrastructure.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 35
+}

@@ -1,0 +1,50 @@
+{
+  "id": "telegram",
+  "name": "Telegram",
+  "aliases": [
+    "Telegram 即时通信",
+    "电报",
+    "TG"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "collaboration-ecosystem",
+    "ios-ecosystem",
+    "android-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "mobile-app-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "saas"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "end-to-end-encryption",
+      "context": "仅用于需手动开启的私密聊天以及语音、视频通话；默认的云聊天不采用。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "diffie-hellman",
+      "context": "私密聊天的双方用 Diffie–Hellman 交换协商只保存在两端设备上的密钥。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "whatsapp",
+      "context": "同为以手机号注册的跨平台即时通信应用；Telegram 侧重云同步与大型频道，WhatsApp 默认端到端加密。"
+    }
+  ],
+  "summary": "以云同步、大型群组和频道见长的即时通信应用，默认聊天非端到端加密。",
+  "description": "Telegram 是一款跨平台即时通信应用，iOS 版于 2013 年 8 月 14 日上线，由 Pavel Durov 与 Nikolai Durov 兄弟创办。普通聊天存放在云端，同一账号可在多台设备上同时登录并即时同步；群组最多 20 万人，频道则可向不限人数的订阅者广播。它还开放客户端 API 和机器人接口，第三方可以自行开发客户端和自动化工具。\n\n## 加密分两层，别混为一谈\n\n**云聊天**是默认模式，私聊和群聊都属于此类。消息在客户端与服务器之间用自研的 MTProto 协议加密，但服务器侧参与加解密，所以它**不是端到端加密**。官方的说明是，数据加密后分散存放在多个数据中心。\n\n**私密聊天**需要手动发起，只支持两人。密钥由双方设备通过 Diffie–Hellman 协商，服务器无法解密；代价是消息只留在发起和接受的那两台设备上，不进入云端，也不能转发。语音和视频通话同样采用端到端加密。\n\n## 常见误解\n\n不少人因为它主打安全，就以为所有消息都只有收发双方可读，这并不成立。判断时要看当前是云聊天还是私密聊天。反过来，多设备同步、服务器端搜索和超大群这些便利，也正是建立在云端保存消息的基础上。需要严格保密时，应核对私密聊天中显示的密钥图案，并考虑元数据与设备本身的风险。\n\n## 参考\n\n- [Telegram FAQ](https://telegram.org/faq)\n- [Telegram 文档：MTProto Mobile Protocol](https://core.telegram.org/mtproto)\n- [Telegram 文档：End-to-End Encryption, Secret Chats](https://core.telegram.org/api/end-to-end)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://telegram.org/",
+  "first_released": "2013-08-14",
+  "abstraction_level": "application_tool",
+  "popular": 82
+}

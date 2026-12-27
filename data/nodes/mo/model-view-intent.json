@@ -1,0 +1,48 @@
+{
+  "id": "model-view-intent",
+  "name": "Model-View-Intent",
+  "abbreviation": "MVI",
+  "aliases": [
+    "MVI 架构",
+    "模型-视图-意图",
+    "MVI"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "android-ecosystem",
+    "web_frontend"
+  ],
+  "domains": [
+    "mobile-app-development",
+    "software-design"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "software-architecture"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "mvc",
+      "context": "Cycle.js 文档称它沿用 MVC 的核心思想，但以只翻译用户输入的意图函数取代主动操纵其他部分的控制器。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "reactive-programming",
+      "context": "用数据流把用户事件、状态与渲染首尾相连。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "mvvm",
+      "context": "同为界面分层方案：MVI 强调单一不可变状态与单向循环，MVVM 常用多个可观察属性。"
+    }
+  ],
+  "summary": "以意图、状态、渲染组成单向循环的界面架构模式。",
+  "description": "界面出错时，最难回答的问题往往是“它怎么走到这个状态的”。Model-View-Intent 用一条单向环路限制变化来源：用户操作先变成意图，意图推动模型产生新状态，视图只负责把状态画出来，然后等待下一次操作。\n\n## 三个角色\n\n- Intent：把点击、输入等原始事件翻译成有业务含义的动作。\n- Model：根据旧状态与动作算出新状态，不在原对象上修改。\n- View：状态到画面的映射，不自行保存另一份真相。\n\n这个模式随 Cycle.js 框架成形，最初三部分都是可观察流之间的函数。Hannes Dorfmann 等人的文章把它介绍到安卓社区，早期实现多用 RxJava，如今也常见以 Kotlin 协程流承载状态的写法。\n\n## 取舍\n\n状态集中以后，日志、回放和测试都更直接，也减少“正在加载”与“加载失败”同时成立这类矛盾。代价是样板代码增多，小改动也会生成整份新状态；导航、弹窗等只发生一次的事件还需要另行约定。\n\n名称中的 Intent 指“用户想做什么”，与安卓用来启动组件的 `Intent` 类毫无继承或调用关系。它与 Elm 架构、Redux 思路相近，但源头和术语不同。\n\n## 参考\n\n- [André Staltz：Unidirectional User Interface Architectures](https://staltz.com/unidirectional-user-interface-architectures.html)\n- [Hannes Dorfmann：Reactive Apps with Model-View-Intent 第 1 部分](https://hannesdorfmann.com/android/mosby3-mvi-1/)\n- [Cycle.js 文档：Model-View-Intent 及其与 MVC 的关系](https://github.com/cyclejs/cyclejs/blob/master/docs/content/documentation/model-view-intent.md)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 24
+}

@@ -1,0 +1,34 @@
+{
+  "id": "distributed-tracing",
+  "name": "Distributed Tracing",
+  "aliases": [
+    "分布式追踪",
+    "链路追踪",
+    "分布式链路追踪",
+    "调用链追踪",
+    "Distributed Request Tracing"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cloud_native",
+    "devops_tooling"
+  ],
+  "domains": [
+    "distributed-systems",
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-concept"
+    }
+  ],
+  "summary": "记录一次请求穿过多个服务的完整路径与各步耗时。",
+  "description": "一次网页点击背后可能调用几十个服务。页面变慢时，每个服务的日志都只说得清自己那一段，很难拼出全貌。分布式追踪就是给请求贴上统一编号，把它经过的每一步串成一条可查看的链路。\n\n基本单位是 span，表示一段有起止时间的工作，例如一次 HTTP 调用或一次数据库查询。同一请求产生的 span 共享一个 trace ID，每个 span 又记下自己的父 span，于是可以还原成一棵树，并画出瀑布图看清时间花在哪里。关键在于上下文传播：调用下游时必须把编号随请求带过去，常见做法是写进 HTTP 头。W3C 的 Trace Context 建议标准规定了 traceparent 头的格式，让不同厂商的工具能接上同一条链路。\n\n全量记录开销很大，所以通常要采样。头部采样在请求开始时就决定留不留，简单便宜，但可能漏掉后来才出错的请求；尾部采样等链路结束再判断，能专门保留慢请求和错误，代价是要先缓存数据。\n\n谷歌 2010 年的 Dapper 论文介绍了其内部追踪系统的做法，强调低开销和对应用透明。追踪回答“这个请求慢在哪一步”，指标回答“整体是否异常”，日志回答“当时具体发生了什么”，三者互相补充。若中间某个服务没有传递上下文，链路就会断成两截。\n\n## 参考\n\n- [OpenTelemetry 文档：Traces](https://opentelemetry.io/docs/concepts/signals/traces/)\n- [W3C 建议标准：Trace Context](https://www.w3.org/TR/trace-context/)\n- [Google Research：Dapper 论文页](https://research.google/pubs/dapper-a-large-scale-distributed-systems-tracing-infrastructure/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "application_tool",
+  "popular": 42
+}

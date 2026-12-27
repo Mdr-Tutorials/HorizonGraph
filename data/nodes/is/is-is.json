@@ -1,0 +1,52 @@
+{
+  "id": "is-is",
+  "name": "IS-IS",
+  "aliases": [
+    "中间系统到中间系统",
+    "IS-IS 路由协议",
+    "ISIS",
+    "Intermediate System to Intermediate System",
+    "集成 IS-IS"
+  ],
+  "type": "protocol",
+  "ecosystems": [
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "network-protocol"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "link-state-routing",
+      "context": "各路由器泛洪链路状态报文，据此还原区域拓扑并独立算路。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "radia-perlman",
+      "context": "她为 DECnet 设计的路由算法后来被采纳为 IS-IS 国际标准。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dijkstra",
+      "context": "依据链路状态数据库运行最短路径优先算法得到路由。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "ospf",
+      "context": "两者都是链路状态内部网关协议，可在同一自治域内二选一。"
+    }
+  ],
+  "summary": "源自 OSI 体系、后来也为 IP 选路的链路状态内部路由协议。",
+  "description": "IS-IS 用来在一个自治域内部寻找最短路径。名字里的“中间系统”是 OSI 术语，指的就是路由器。它原本为 OSI 协议栈的 CLNP 设计，RFC 1195 在 1990 年加入 IP 支持，形成“集成 IS-IS”，同一套协议既能服务纯 IP 网络，也能服务纯 OSI 或混合网络。\n\n## 运行方式\n\n每台路由器把自己的邻居与可达前缀写进链路状态报文（LSP）并扩散出去；大家拿到同样的信息后，各自用 Dijkstra 算法计算路径。\n\n网络可以分两级。一级路由器只了解本区域，去往区域外的流量交给附近的二级路由器；二级路由器组成骨干，知道各区域怎么走。一台设备可以同时承担两种角色。\n\n## 为什么容易扩展\n\nLSP 的内容以“类型—长度—值”（TLV）组织，增加功能多半只需定义新的 TLV。支持 IPv6 时就只新增了两个，IPv4 与 IPv6 可以共用同一个协议进程。OSPF 走了另一条路，为 IPv6 单独制定了 OSPFv3。\n\n## 与 OSPF 的差别\n\n两者算法相同，分区方法不同：IS-IS 的区域边界落在链路上，整台路由器属于某个区域；OSPF 的边界落在路由器上，一台设备的不同接口可以属于不同区域。比较两者时应看设备支持、运维经验和区域规划，而不是算路算法，因为它们都用最短路径优先。\n\n## 参考\n\n- [RFC 1195：在 TCP/IP 与双栈环境中使用 OSI IS-IS](https://www.rfc-editor.org/info/rfc1195)\n- [RFC 5308：用 IS-IS 承载 IPv6 路由](https://www.rfc-editor.org/info/rfc5308)\n- [Juniper 文档：多级 IS-IS 与区域边界](https://networkingdocs.hpe.com/documentation/us/en/software/junos/is-is/topics/example/isis-multi-level.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "kernel_os",
+  "popular": 26
+}

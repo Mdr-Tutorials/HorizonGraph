@@ -1,0 +1,40 @@
+{
+  "id": "model-based-testing",
+  "name": "Model-Based Testing",
+  "aliases": [
+    "基于模型的测试",
+    "模型驱动测试"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "devops_tooling"
+  ],
+  "domains": [
+    "software-testing",
+    "formal-methods"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "software-testing-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "automata",
+      "context": "常把系统行为写成状态与转移，再遍历状态图生成操作序列。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "test-oracle",
+      "context": "由模型推出每一步的预期结果，据此判断被测系统是否一致。"
+    }
+  ],
+  "summary": "从描述系统预期行为的模型出发，自动或系统地推导测试用例的方法。",
+  "description": "手写用例容易漏掉不常见的操作顺序，需求一变还要逐条修改。基于模型的测试先把系统应有的行为写成模型，再从模型生成测试步骤；行为改变时修改模型，用例可以重新生成。这里的“模型”指行为模型，例如状态机，与机器学习模型无关。\n\n## 工作过程\n\n1. 根据需求人工编写模型，只保留与测试目标有关的状态、操作和约束。\n2. 按某种覆盖目标遍历模型，例如让每条状态转移至少出现一次，得到操作序列。\n3. 把抽象操作对应到真实接口并执行。\n4. 用模型给出的预期状态充当测试预言，判断实际行为是否相符。\n\n以微软的 Spec Explorer 为例，测试者用规则描述状态怎样变化，工具探索这些规则并生成测试序列与判定逻辑。状态空间过大甚至无限时，需要用场景切片缩小范围。\n\n## 代价与边界\n\n编写模型有学习成本，也需要在项目前期投入更多工作；模型写错，生成的用例就会跟着错。它也不同于模型检查：模型检查在模型上穷尽搜索以验证性质，不一定运行真实程序，而基于模型的测试最终要拿真实系统来对照，得到的是测试证据，不是正确性证明。\n\n## 参考\n\n- [ISTQB 术语表：Model-Based Testing](https://istqb-glossary.page/model-based-testing/)\n- [MSDN Magazine：基于模型的测试与 Spec Explorer 入门](https://learn.microsoft.com/en-us/archive/msdn-magazine/2013/december/model-based-testing-an-introduction-to-model-based-testing-and-spec-explorer)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 25
+}

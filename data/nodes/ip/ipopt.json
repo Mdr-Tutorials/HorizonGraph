@@ -1,0 +1,68 @@
+{
+  "id": "ipopt",
+  "name": "Ipopt",
+  "aliases": [
+    "Ipopt 非线性优化库",
+    "Interior Point Optimizer",
+    "IPOPT"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "ai_data_science",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "mathematical-optimization",
+    "operations-research"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-data-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "nonlinear-programming",
+      "context": "求解目标和约束可为非线性、非凸函数的大规模连续优化问题。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "lapack",
+      "context": "构建时需要 BLAS 与 LAPACK 提供稠密线性代数例程。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "interior-point-method",
+      "context": "核心算法是带线搜索过滤器的内点法。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "line-search",
+      "context": "以过滤器线搜索决定每次迭代接受多长的步长。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sparse-linear-solver",
+      "context": "每次迭代都要求解稀疏对称不定方程组，必须配备至少一个第三方求解器。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "jump-julia",
+      "context": "JuMP 可通过 Ipopt.jl 把连续非线性模型交给 Ipopt 求解。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "scip-solver",
+      "context": "编译 SCIP 时可启用 Ipopt，以改善 SCIP 对非线性问题的求解表现。"
+    }
+  ],
+  "summary": "采用内点法求解大规模连续非线性规划的开源库，属 COIN-OR 项目。",
+  "description": "Ipopt 全称 Interior Point Optimizer，是用于大规模非线性优化的开源软件包。它处理的问题中，目标函数和约束都可以是非线性甚至非凸的，变量和约束可以带上下界，常见于最优控制、过程工程和参数估计。\n\n## 算法与输入\n\n它实现的是带线搜索过滤器的内点法。使用者需要提供目标与约束的函数值和导数，函数应当二次连续可微；直接编写这些导数很繁琐，因此常通过 JuMP、Pyomo、AMPL 等建模工具调用。\n\n迭代中的主要工作通常是求解稀疏对称不定线性方程组。Ipopt 自身不包含这部分，要依靠 MUMPS、HSL 或 PARDISO 等第三方求解器，选用哪一个会明显影响速度和稳定性。\n\n## 怎样理解结果\n\nIpopt 寻找的是局部解。对于凸问题，局部解就是全局解；对于非凸问题，不同初始点可能得到不同答案，成功退出也不能证明已经找到全局最优。它不处理整数变量，这类模型应交给混合整数非线性求解器。\n\n最初的 Fortran 版本源自 Andreas Wächter 在卡内基梅隆大学的博士研究，自 2002 年起在 COIN-OR 下持续开发，采用 Eclipse 公共许可证。\n\n## 参考\n\n- [Ipopt：Documentation](https://coin-or.github.io/Ipopt/)\n- [Ipopt：Installing Ipopt](https://coin-or.github.io/Ipopt/INSTALL.html)\n- [GitHub：coin-or/Ipopt](https://github.com/coin-or/Ipopt)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://coin-or.github.io/Ipopt/",
+  "abstraction_level": "framework_library",
+  "popular": 29
+}

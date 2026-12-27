@@ -1,0 +1,47 @@
+{
+  "id": "deferred-rendering",
+  "name": "Deferred Rendering",
+  "aliases": [
+    "延迟渲染",
+    "延迟着色",
+    "Deferred Shading"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "graphics-api-ecosystem",
+    "unreal-engine-ecosystem"
+  ],
+  "domains": [
+    "graphics",
+    "real-time-rendering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "real-time-rendering-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "render-target",
+      "context": "几何阶段同时写入多个颜色目标，把反照率、法线等属性保存为 G-buffer。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "depth-testing",
+      "context": "几何阶段靠深度测试筛出最近表面，光照阶段才不会为被遮挡的片元计算。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "forward-rendering",
+      "context": "延迟渲染便于处理大量动态灯光；前向渲染对透明物体、MSAA 和多样材质更友好。"
+    }
+  ],
+  "summary": "先把可见表面的属性写入多张缓冲，再统一计算光照的渲染路径。",
+  "description": "场景里有几十盏动态灯时，边画物体边算光照会遇到麻烦：某个像素辛苦算完，可能马上被更近的物体盖掉。延迟渲染把工作拆成两步，先弄清每个像素上到底是什么，再给它打光。\n\n## 两个阶段\n\n1. **几何阶段**：照常绘制场景，但不算光照，只把反照率、法线、粗糙度、深度等属性写入一组贴图，合称 G-buffer。深度测试保证留下的是最近的表面。\n2. **光照阶段**：像处理二维图像那样逐像素读取 G-buffer。每盏灯只处理它在屏幕上影响到的区域，与场景有多少个物体无关。\n\n于是光照成本主要取决于灯光覆盖的像素数，被遮住的表面不再产生光照开销。Unreal Engine 桌面端默认采用延迟渲染器，《潜行者》的开发者也在《GPU Gems 2》中记录过早期实践。\n\n## 要付出的代价\n\n- G-buffer 占用显存，每帧反复读写又消耗带宽，在移动设备上尤其敏感。\n- 每个像素只保存一层表面，半透明物体放不进去，一般另用前向方式补画。\n- 材质可用的参数受 G-buffer 布局约束，特殊着色模型不易加入。\n- 与 MSAA 配合困难，常改用时间性抗锯齿。\n\n因此它不是前向渲染的升级版，灯光少、材质杂或运行在 VR 与移动平台时，前向渲染可能更合适。还有一种“延迟光照”（deferred lighting）变体，它只延迟光照计算，材质留到后面的绘制中合成。\n\n## 参考\n\n- [GPU Gems 2 第 9 章：Deferred Shading in S.T.A.L.K.E.R.](https://developer.nvidia.com/gpugems/gpugems2/part-ii-shading-lighting-and-shadows/chapter-9-deferred-shading-stalker)\n- [Unreal Engine：Forward Shading Renderer（与延迟渲染器的比较）](https://dev.epicgames.com/documentation/en-us/unreal-engine/forward-shading-renderer-in-unreal-engine)\n- [Harada 等：Forward+: Bringing Deferred Lighting to the Next Level](https://takahiroharada.wordpress.com/wp-content/uploads/2015/04/forward_plus.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "framework_library",
+  "popular": 46
+}

@@ -1,0 +1,59 @@
+{
+  "id": "video-codec",
+  "name": "Video Codec",
+  "aliases": [
+    "视频编解码",
+    "视频编解码器",
+    "视频编码",
+    "视频压缩编码",
+    "Video Coding"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "graphics_gaming",
+    "web_frontend"
+  ],
+  "domains": [
+    "multimedia-codecs",
+    "signal-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "multimedia-codec-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "motion-compensation",
+      "context": "以已解码的帧预测当前帧，消除时间方向上的重复信息。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "discrete-cosine-transform",
+      "context": "多数主流标准用 DCT 或其整数近似，把预测残差集中到少数系数上再量化。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "chroma-subsampling",
+      "context": "面向大众播放的视频通常以 4:2:0 输入编码器，先减少色度数据。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "rate-distortion-theory",
+      "context": "编码器在码率与失真之间做取舍，据此选择块划分、预测模式和运动矢量。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "hardware-video-acceleration",
+      "context": "先了解编码格式与编解码流程，才能判断硬件支持哪些格式和环节。"
+    }
+  ],
+  "summary": "把视频压缩成码流并还原播放的一组方法，也指实现它的软硬件。",
+  "description": "未经压缩的 1080p、30 帧、8 位 4:2:0 视频每秒约有 746 Mbit，普通网络和存储都难以承受。视频编解码（codec，由 coder 与 decoder 合成）负责把画面压成小得多的码流，播放时再还原。\n\n## 混合编码框架\n\nH.264、HEVC、VP9、AV1 等主流格式的细节不同，骨架相近：\n\n- **预测**：帧内用邻近像素推测，帧间用运动补偿引用别的帧。\n- **变换与量化**：把预测残差变成频率系数，再按精度取舍。量化是主要的失真来源。\n- **熵编码**：对系数、矢量和标志做无损压缩。\n\n完全独立编码的关键帧体积大，但拖动进度和纠错都依赖它；其余帧靠引用别的帧节省码率。\n\n## 几组容易混的概念\n\n标准通常只规定码流格式和解码过程，不规定编码器怎样搜索最佳方案。同为 H.264，不同编码器在相同码率下画质可以差很多。\n\n编码格式也不是文件格式。MP4、WebM 是容器，负责把视频、音频和时间信息装在一起；“MP4 打不开”往往是不支持里面的编码。\n\n选择编码要看压缩率、编解码开销、硬件解码覆盖率和专利许可，压缩率最高的未必最合适。视频编码多为有损，重复转码会累积损失；声音部分由音频编解码器另行处理。\n\n## 参考\n\n- [MDN：Web video codec guide](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Video_codecs)\n- [AOMedia：AV1 Bitstream & Decoding Process Specification](https://aomediacodec.github.io/av1-spec/)\n- [斯坦福 EE398A：Motion Estimation for Video Coding（PDF）](https://web.stanford.edu/class/ee398a/handouts/lectures/EE398a_MotionEstimation_2012.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "application_tool",
+  "popular": 58
+}

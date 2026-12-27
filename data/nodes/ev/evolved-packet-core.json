@@ -1,0 +1,48 @@
+{
+  "id": "evolved-packet-core",
+  "name": "Evolved Packet Core",
+  "abbreviation": "EPC",
+  "aliases": [
+    "演进分组核心网",
+    "EPC",
+    "4G 核心网",
+    "演进型分组核心网"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "mobile-network-ecosystem"
+  ],
+  "domains": [
+    "telecommunications",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "network-architecture"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "lte",
+      "context": "为 LTE 无线接入提供移动性管理、会话管理与外部网络连接。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "packet-switching",
+      "context": "语音和数据统一以 IP 分组承载，核心网内不再保留电路交换域。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "3gpp",
+      "context": "架构与流程由 3GPP TS 23.401 等规范定义和维护。"
+    }
+  ],
+  "summary": "LTE 网络的全 IP 核心网，负责认证、移动性管理和上网连接。",
+  "description": "手机通过基站接入 LTE 之后，还需要有人核实身份、记录位置、分配 IP 地址，并把数据送往互联网。承担这些工作的就是演进分组核心网（EPC）。它与无线侧的 E-UTRAN 相接，合起来构成 3GPP 所说的演进分组系统（EPS）。\n\n## 主要网元\n\n- MME：控制面节点，管理终端上下文、寻呼、认证流程，并选择网关。用户数据不经过它。\n- S-GW：用户面网关，终端在基站之间切换时充当本地锚点。\n- P-GW：通往外部数据网络的出口，负责分配 IP 地址、按用户过滤分组。\n- HSS：保存签约数据与长期密钥的数据库。\n\n把信令交给 MME、把数据交给网关，两部分就可以按各自的负载扩容。\n\n## 语音怎么办\n\nEPC 只处理 IP 分组，没有传统的电路交换语音。运营商要么在 EPC 之上叠加 IMS 提供 VoLTE，要么让终端打电话时回落到 2G 或 3G 网络。\n\n## 与 5G 核心网的关系\n\n5G 早期的非独立组网可以继续使用 EPC；独立组网则换成 5G 核心网，网元被拆成以服务接口互相调用的网络功能。二者并存期间，规范也定义了互操作流程。\n\nEPC 这个缩写在工程行业还指“设计、采购、施工”总承包，与本词条无关。\n\n## 参考\n\n- [3GPP TS 23.401（ETSI TS 123 401）：EPS 总体架构](https://www.etsi.org/deliver/etsi_ts/123400_123499/123401/19.06.00_60/ts_123401v190600p.pdf)\n- [NIST SP 800-187：Guide to LTE Security](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-187.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 20
+}

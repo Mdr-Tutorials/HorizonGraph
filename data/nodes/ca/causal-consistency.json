@@ -1,0 +1,39 @@
+{
+  "id": "causal-consistency",
+  "name": "Causal Consistency",
+  "aliases": [
+    "因果一致性",
+    "因果一致性模型"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "domains": [
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-systems"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "consistency-model",
+      "context": "要求有因果关系的操作在所有进程眼中顺序相同，并发操作则可以不同。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "happens-before",
+      "context": "以 Lamport 的先行发生关系判定哪些操作之间存在潜在因果。"
+    }
+  ],
+  "summary": "保证有因果关系的操作在各处按相同顺序可见的模型。",
+  "description": "群聊里有人问“去吃饭吗”，另一人答“好”。如果你先看到“好”，后看到问题，就会一头雾水。因果一致性排除的正是这类情况：凡是可能受另一操作影响的操作，任何人都应先看到原因，再看到结果。\n\n## 什么算因果\n\n判断依据是先行发生关系：同一进程内先后执行的操作；读到某个写入之后再做的操作；以及由此传递得到的关系。两个操作若互不知情，就是并发的，不同副本可以用不同顺序展示它们，例如两个人同时回复“好”和“不去”。\n\n## 在一致性谱系中的位置\n\n它比线性一致性、顺序一致性弱，不要求所有操作排成同一个全局顺序；又比单纯的最终一致性多了顺序保证。好处是网络分区期间，只要客户端始终连着同一个正常副本，就可以继续工作。\n\n因果一致性本身不保证副本最终相同，因为并发写入可能让各副本停在不同的值上。COPS 论文把它与收敛的冲突处理结合起来，称为 causal+。\n\n## 落地\n\n系统需要跟踪依赖，确认某次写入所依赖的内容已在本地可见，才公开这次写入。MongoDB 通过客户端会话提供这种保证，若还要求数据持久，读写都需使用 majority 级别。\n\n## 边界\n\n它不能维持“库存不能为负”这类需要全局协调的约束。系统也看不到数据库之外的因果，比如用户打电话通知同事。\n\n## 参考\n\n- [Jepsen：Causal Consistency](https://jepsen.io/consistency/models/causal)\n- [Lloyd 等：COPS 论文](https://www.cs.cmu.edu/~dga/papers/cops-sosp2011.pdf)\n- [MongoDB 手册：Causal Consistency and Read and Write Concerns](https://www.mongodb.com/docs/manual/core/causal-consistency-read-write-concerns/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 20
+}

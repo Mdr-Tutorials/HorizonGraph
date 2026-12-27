@@ -1,0 +1,40 @@
+{
+  "id": "radix-sort",
+  "name": "Radix Sort",
+  "aliases": [
+    "基数排序",
+    "LSD Radix Sort",
+    "MSD Radix Sort"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "data-structures-and-algorithms"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "algorithm"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "sorting-algorithm",
+      "context": "逐位分配与收集元素，不通过比较两个完整键来决定次序。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "counting-sort",
+      "context": "每一轮只看键的一段数位，用稳定的计数排序完成该轮重排。"
+    }
+  ],
+  "summary": "把键拆成若干位，逐位做稳定排序，最终得到整体有序。",
+  "description": "给一叠写着三位数编号的卡片排序，可以先按个位分成十堆，依次收拢；再按十位分堆、收拢；最后按百位。三轮之后卡片就有序了，整个过程没有比较过任何两个完整的编号。这就是基数排序。\n\n## 为什么从低位开始也能对\n\n关键在于后面每一轮都必须稳定：当前位相同的卡片，要保持上一轮留下的次序。这样处理完百位时，百位相同的卡片仍按十位、个位排好。若从第二轮起某一轮用了不稳定的排序，前面排好的次序会被打乱，结果就可能出错。\n\n从最低位开始的做法叫 LSD，适合长度相同的键。从最高位开始、对每一堆递归处理的叫 MSD，它更适合长短不一的字符串，因为有时看前几个字符就能分出先后。\n\n## 代价\n\nw 位二进制整数每次处理 d 位，共需 w/d 轮，每轮用计数排序花 O(n+2^d) 时间。例如 32 位整数每次取 8 位，四轮即可。d 取大一些能减少轮数，但计数数组也随之变大，需要权衡。\n\n它不受比较排序 n log n 下界的限制，但不能就此认定它总是更快：键很长时轮数增加，每轮还要另一块同样大的数组来回搬运。只有键能拆成固定的“位”、数据量又足够大时，优势才明显。\n\n负数和浮点数不能直接按二进制位比较，需要先调整符号位等编码，再套用这一方法。\n\n名称中的“基数”指每一位有多少种取值，例如十进制是 10，按字节处理是 256。\n\n## 参考\n\n- [Open Data Structures：11.2 Counting Sort and Radix Sort](https://opendatastructures.org/ods-java/11_2_Counting_Sort_Radix_So.html)\n- [NIST 算法与数据结构词典：radix sort](https://xlinux.nist.gov/dads/HTML/radixsort.html)\n- [Sedgewick 与 Wayne《算法（第 4 版）》：5.1 String Sorts](https://algs4.cs.princeton.edu/51radix/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 39
+}

@@ -1,0 +1,36 @@
+{
+  "id": "http-request-smuggling",
+  "name": "HTTP Request Smuggling",
+  "aliases": [
+    "HTTP 请求走私",
+    "请求走私",
+    "HTTP Desync Attack"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "web-services"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "chunked-transfer-encoding",
+      "context": "利用分块编码与 Content-Length 两种长度标示的冲突制造歧义。"
+    }
+  ],
+  "summary": "利用前后端对请求边界的分歧，夹带隐藏请求的攻击。",
+  "description": "现代网站前面往往有一层代理，它把许多用户的请求经同一条连接依次转给后端。后端必须准确判断每个请求在哪里结束。若代理和后端判断不一致，一个请求的尾部就会被当成下一个请求的开头，攻击者正可借此夹带私货。\n\n## 分歧从何而来\n\nHTTP/1.1 有两种方式标明正文长度：Content-Length 直接给出字节数，Transfer-Encoding: chunked 则把正文切块，以长度为零的块收尾。两者同时出现时，有的软件看前者，有的看后者，便产生了歧义。RFC 9112 规定此时以 Transfer-Encoding 为准，并指出这种消息可能是走私企图，应当作错误处理。\n\n## 后果\n\n藏在正文里的请求躲过了代理的检查，可能绕过前端的访问限制。残留的片段还会拼到其他用户的请求前面，造成请求被劫持、数据泄露，或者污染缓存。受害者只是正常访问网站，不需要点击恶意链接，也很难察觉异常。\n\n## 防护\n\n- 从代理到后端全程使用 HTTP/2，它有明确的帧长度，不依赖上述两个字段。若代理收到 HTTP/2 后又降级为 HTTP/1.1 转发，问题仍可能出现。\n- 前端规整含糊的请求，后端遇到仍有歧义的请求则拒绝，并关闭连接。\n- 保持代理、负载均衡和应用服务器及时更新。\n\n它不是某一款软件独有的缺陷，两个单独看都没有明显问题的组件，组合后也可能出错。因此测试要针对整条链路进行。\n\n## 参考\n\n- [RFC 9112：第 6.3 节消息体长度与第 11.2 节请求走私](https://www.rfc-editor.org/rfc/rfc9112.html#name-message-body-length)\n- [PortSwigger：HTTP request smuggling](https://portswigger.net/web-security/request-smuggling)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 20
+}

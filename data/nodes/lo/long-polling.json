@@ -1,0 +1,46 @@
+{
+  "id": "long-polling",
+  "name": "Long Polling",
+  "aliases": [
+    "长轮询",
+    "HTTP 长轮询",
+    "HTTP Long Polling"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "web_frontend"
+  ],
+  "domains": [
+    "networking",
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "web-service-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "http",
+      "context": "每一轮都是完整的 HTTP 请求与响应，只是服务器推迟了作答的时间。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "websocket",
+      "context": "两者都能让服务器及时送达消息；长轮询沿用普通 HTTP 请求，WebSocket 则保持双向通道。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "sse",
+      "context": "SSE 在一个响应中持续发送事件，长轮询则每收到一批数据就结束响应并重新请求。"
+    }
+  ],
+  "summary": "服务器暂扣请求，等有新数据或超时再响应的通信方式。",
+  "description": "网页想第一时间显示新消息，但 HTTP 的规矩是客户端先问、服务器才答。最朴素的办法是每隔几秒问一次，多数时候得到的都是“没有”，既浪费请求，消息也会迟到。长轮询改动了一处：服务器收到请求后，如果暂时没有新数据，就先不回答，等有了再说。\n\n## 一轮的过程\n\n1. 客户端发出请求并等待。\n2. 服务器把请求挂起，直到有新数据，或者等到超时。\n3. 服务器返回响应，这次请求随之结束。\n4. 客户端处理完，马上再发一次请求。\n\n这样看起来像是服务器在主动推送，实际仍是一问一答。\n\n## 代价与注意点\n\n每条消息都带着一整套 HTTP 首部，消息小而频繁时开销明显。响应发出后、下一次请求到达前，服务器没有可用的请求来送新消息，RFC 6202 指出此时最长延迟会超过三次网络传输。因此服务端要暂存这段时间产生的数据，客户端最好带上已收到的位置，以免漏掉。\n\n每个在线用户都占着一个挂起的请求，服务器若为每个请求分配一个线程，很快就会耗尽资源。中间代理也可能因为等得太久而断开，超时值要比它们的限制短。\n\n它的好处是只需要普通的 HTTP，适合消息不太频繁，或者网络环境不支持 WebSocket 的场合。\n\n## 参考\n\n- [RFC 6202：Known Issues and Best Practices for the Use of Long Polling and Streaming in Bidirectional HTTP](https://www.rfc-editor.org/info/rfc6202/)\n- [The Modern JavaScript Tutorial：Long polling](https://javascript.info/long-polling)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 36
+}

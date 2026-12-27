@@ -1,0 +1,57 @@
+{
+  "id": "uuid",
+  "name": "Universally Unique Identifier",
+  "abbreviation": "UUID",
+  "aliases": [
+    "通用唯一标识符",
+    "通用唯一识别码",
+    "UUID",
+    "GUID",
+    "全局唯一标识符",
+    "Globally Unique Identifier"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "database-ecosystem",
+    "networking_security"
+  ],
+  "domains": [
+    "distributed-systems",
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "specification"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "ietf",
+      "context": "现行标准 RFC 9562 由该组织发布，取代了此前的 RFC 4122。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "csprng",
+      "context": "版本 4 等依赖随机位的格式，规范建议用这类生成器取值，以降低碰撞和被猜中的可能。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sha-1",
+      "context": "版本 5 对命名空间与名称计算该摘要，使相同输入得到相同标识符。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "mac-address",
+      "context": "版本 1 的节点字段可以填入网卡地址，这也带来了暴露主机信息的隐患。"
+    }
+  ],
+  "summary": "无需中央机构分配即可生成的 128 位标识符标准。",
+  "description": "多台机器同时创建订单，如果都向同一个数据库索要自增编号，数据库就成了瓶颈。UUID 让每台机器自行生成编号，不必事先协调，重复的概率也低到通常可以接受。它长 128 位，文本形式是用连字符分成 8-4-4-4-12 五组的十六进制数。微软平台上常称 GUID。\n\n## 几种常见版本\n\n- 版本 1：主要由时间戳和节点标识组成，节点标识可取自网卡地址。\n- 版本 3 与 5：对命名空间和名称做哈希，分别使用 MD5 和 SHA-1，同样的输入总得到同样的结果。\n- 版本 4：除固定的版本与变体位外，其余 122 位取随机数。\n- 版本 7：最高 48 位是毫秒级 Unix 时间戳，其余多为随机位，因此大致按生成时间排序。\n\n## 用作数据库主键\n\n版本 4 的值彼此毫无规律，新记录会插入 B 树索引的随机位置，影响写入性能。版本 7 按时间递增，新值在索引中相邻，正是为缓解这一问题而加入的。规范还建议数据库尽可能以 128 位二进制存储，因为文本形式要占 288 位。\n\n## 不能当作密钥\n\nRFC 9562 提醒实现者不应假定 UUID 难以猜测，更不能把“知道这个编号”当成访问凭证。版本 7 还会透露创建时间。唯一性同样是概率意义上的，取决于随机源质量与实现是否正确。该规范取代了 RFC 4122，新增了版本 6、7、8。\n\n## 参考\n\n- [RFC 9562：Universally Unique IDentifiers (UUIDs)](https://www.rfc-editor.org/rfc/rfc9562.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "official_site": "https://www.rfc-editor.org/rfc/rfc9562.html",
+  "abstraction_level": "application_tool",
+  "popular": 52
+}

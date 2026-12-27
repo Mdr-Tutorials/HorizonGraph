@@ -1,0 +1,41 @@
+{
+  "id": "murmurhash",
+  "name": "MurmurHash",
+  "aliases": [
+    "MurmurHash 哈希算法",
+    "Murmur 哈希",
+    "MurmurHash2",
+    "MurmurHash3"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "data-structures-and-algorithms"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "algorithm"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "hash-function"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "bit-manipulation",
+      "context": "以循环移位、异或与乘法混合每个输入块，并在收尾阶段扩散各个位。"
+    }
+  ],
+  "summary": "面向哈希表等场景的快速非密码学哈希函数系列。",
+  "description": "MurmurHash 是 Austin Appleby 编写并放入公有领域的一组哈希函数，追求的是计算快、输出分布均匀，适合哈希表、数据分片一类内部用途。它把任意长度的字节串映射为定长整数，同时接受一个种子参数。\n\n## 计算方式\n\n当前版本是 MurmurHash3，有一个 32 位输出和两个 128 位输出的变体。它按块读取输入，用乘法、循环移位和异或把每块混入内部状态，最后再经过一段收尾混合，使输入的微小变化扩散到输出的各个位。两个 128 位变体分别针对 x86 与 x64 优化，对同一输入的结果并不相同，因此跨系统交换哈希值时必须写明具体变体和种子。\n\n## 不能承担安全职责\n\n它没有抵抗恶意构造碰撞的设计目标。2012 年的 oCERT 公告指出，多种语言运行时的哈希表因使用 MurmurHash 而可被大量碰撞键拖慢，形成拒绝服务；Aumasson 等人的研究还表明，可以构造出对任意种子都成立的多重碰撞，随机化种子挡不住这类攻击。键由不可信用户提供时，应选用 SipHash 这类带密钥的函数；数字签名、口令存储和完整性防篡改则应使用专门的密码学算法。\n\n## 参考\n\n- [SMHasher 仓库：MurmurHash3 说明](https://github.com/aappleby/smhasher/wiki/MurmurHash3)\n- [oCERT-2012-001：MurmurHash 碰撞拒绝服务公告](https://ocert.org/advisories/ocert-2012-001.html)\n- [Aumasson 等：Hash-flooding DoS reloaded 幻灯片](https://www.aumasson.jp/siphash/siphashdos_appsec12_slides.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://github.com/aappleby/smhasher",
+  "abstraction_level": "theoretical",
+  "popular": 32
+}

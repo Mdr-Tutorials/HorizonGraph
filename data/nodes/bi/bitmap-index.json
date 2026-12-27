@@ -1,0 +1,37 @@
+{
+  "id": "bitmap-index",
+  "name": "Bitmap Index",
+  "aliases": [
+    "位图索引"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "domains": [
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "database-indexes"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "bitmap-data-structure",
+      "context": "为每个键值保存一个位数组，每一位对应表中可能的一行。"
+    }
+  ],
+  "summary": "为列的每个取值保存一串位、标出哪些行含有该值的数据库索引。",
+  "description": "位图索引是一种数据库索引。它为列中的每个取值各存一个位图，每一位对应一行：该行等于这个值，位就是 1，否则是 0。普通 B 树索引的一个条目指向一行，位图索引的一个键则一次指向许多行。\n\n## 适合什么查询\n\n假设客户表有“性别”和“婚姻状况”两列，单看任何一列都筛不掉多少行，B 树索引帮助有限。位图索引可以直接对两个位图做按位与、或，先得到同时满足条件的行，再去读表。只求数量时，数一数结果里有几个 1 就够了。\n\n因此它常见于数据仓库：查询条件多且临时组合，数据成批装载，很少逐行修改。取值种类相对行数越少，位图压缩后越省空间。这里的“低基数”是相对比例，Oracle 文档举例说，一百万行里有一万个不同值的列仍可考虑。\n\n## 为什么不适合频繁更新\n\n以 Oracle 为例，修改一行的索引列时，锁住的是整个索引键条目，不是那一位。一个键覆盖很多行，其他会话对这些行的修改会一起被挡住，所以不宜用于并发写入多的交易系统。\n\n## 容易混淆\n\nPostgreSQL 执行计划里的位图扫描，是查询时把普通索引的结果临时转成内存位图再合并，并没有建立持久的位图索引。通用的位数组数据结构是另一层概念，索引只是它的一种用途。\n\n## 参考\n\n- [Oracle 概念手册：Overview of Bitmap Indexes](https://docs.oracle.com/en/database/oracle/oracle-database/19/cncpt/indexes-and-index-organized-tables.html)\n- [Oracle 数据仓库指南：位图索引](https://docs.oracle.com/en/database/oracle/oracle-database/19/dwhsg/data-warehouse-optimizations-techniques.html)\n- [PostgreSQL 文档：合并多个索引](https://www.postgresql.org/docs/current/indexes-bitmap-scans.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 28
+}

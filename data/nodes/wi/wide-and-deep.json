@@ -1,0 +1,49 @@
+{
+  "id": "wide-and-deep",
+  "name": "Wide & Deep Learning",
+  "display_primary": "Wide & Deep",
+  "display_secondary": "Wide & Deep Learning · 宽深模型",
+  "aliases": [
+    "Wide & Deep 模型",
+    "Wide and Deep",
+    "WDL",
+    "宽深模型"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "google-ai-ecosystem"
+  ],
+  "domains": [
+    "recommender-systems",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "recommender-system-concept"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "google"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "embeddings",
+      "context": "深度部分先把高维稀疏的类别特征映射为低维稠密向量，再送入隐藏层。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "multilayer-perceptron",
+      "context": "深度部分是一个前馈神经网络，用来泛化到历史中少见的特征组合。"
+    }
+  ],
+  "summary": "把线性模型与深度网络联合训练的推荐排序模型结构。",
+  "description": "Wide & Deep 是 Google 团队 2016 年发表的推荐模型结构，最初用于 Google Play 的应用推荐。它想同时得到两种能力：记住历史里反复出现的规律，以及推广到没怎么见过的组合。论文分别称为记忆（memorization）和泛化（generalization）。\n\n## 两部分各管什么\n\n宽部分是线性模型，输入包括人工设计的交叉特征，例如“已安装应用 A 且当前展示应用 B”，擅长记住具体规则。深部分把类别特征变成嵌入向量，再经过多层网络，能推断相近但未出现过的组合，不过有时会泛化过头，推荐出不太相关的东西。两者的输出相加后得到最终概率。\n\n## 联合训练不是集成\n\n集成学习是分别训练几个模型，预测时再合并；这里两部分在训练时就共同承担误差，一起更新参数。因此宽部分只需补足深部分的短板，用少量交叉特征即可，不必做成完整的大模型。\n\n## 影响与局限\n\n论文报告，线上实验中它带来的应用获取量高于只用宽模型或只用深模型，并公开了 TensorFlow 实现。不足在于宽部分仍离不开人工设计交叉特征，后来的 DeepFM 等工作就是从这里改进。名字里的“宽”“深”只描述结构，并非泛指所有大而深的网络。\n\n## 参考\n\n- [Cheng 等：Wide & Deep Learning for Recommender Systems（arXiv）](https://arxiv.org/abs/1606.07792)\n- [Google Research 论文页](https://research.google/pubs/wide-deep-learning-for-recommender-systems/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 38
+}

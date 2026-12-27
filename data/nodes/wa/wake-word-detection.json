@@ -1,0 +1,44 @@
+{
+  "id": "wake-word-detection",
+  "name": "Wake Word Detection",
+  "aliases": [
+    "唤醒词检测",
+    "语音唤醒",
+    "关键词检出",
+    "Keyword Spotting",
+    "KWS",
+    "Voice Trigger"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "embedded-ecosystem"
+  ],
+  "domains": [
+    "audio-and-speech-processing",
+    "edge-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "audio-speech-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "speech-recognition",
+      "context": "只需判断少数固定短语是否出现的小型识别器。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "mel-frequency-cepstral-coefficients",
+      "context": "微控制器上的关键词模型常以 MFCC 作为紧凑的输入特征。"
+    }
+  ],
+  "summary": "在持续收听中发现特定短语，从而启动设备。",
+  "description": "语音设备不可能把听到的一切都送去完整识别：既费电，也牵涉隐私。唤醒词检测让一个很小的模型在本地持续运行，只留意“Hey Siri”之类的固定短语，听到之后才启动后面的识别与对话。\n\n## 如何工作\n\n以 Apple 公开的方案为例，麦克风信号先变成短时频谱帧，神经网络逐帧估计当前声音属于哪些音素类别，再沿时间累积出整条短语的置信度。得分超过阈值即触发；iPhone 上还会由更大的第二个网络复核。模型大小受内存和功耗限制，因此这类任务常被用来检验微控制器上的神经网络。\n\n## 两种错误与适用范围\n\n阈值过低会误唤醒，过高则叫不应，两者此消彼长，评测时通常同时看漏检率和单位时间内的误触发次数。关键词检出的范围更宽，除了唤醒，还包括识别“开灯”“停止”等少量命令；唤醒词检测特指用于启动系统的那一类。它只判断说了什么短语，不负责确认是谁说的，若要限定机主，需要再加声纹识别。它也不同于只判断有没有人声的语音活动检测。\n\n## 参考\n\n- [Hey Siri: An On-device DNN-powered Voice Trigger](https://machinelearning.apple.com/research/hey-siri)\n- [Hello Edge: Keyword Spotting on Microcontrollers](https://arxiv.org/abs/1711.07128)\n- [Speech Commands: A Dataset for Limited-Vocabulary Speech Recognition](https://arxiv.org/abs/1804.03209)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 42
+}

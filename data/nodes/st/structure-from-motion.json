@@ -1,0 +1,49 @@
+{
+  "id": "structure-from-motion",
+  "name": "Structure from Motion",
+  "abbreviation": "SfM",
+  "aliases": [
+    "运动恢复结构",
+    "从运动恢复结构",
+    "SfM",
+    "运动结构恢复"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "robotics-ecosystem"
+  ],
+  "domains": [
+    "computer-vision",
+    "robotics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "computer-vision-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sift-algorithm",
+      "context": "先在各图提取 SIFT 等局部特征并匹配，建立跨图像的同名点。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ransac",
+      "context": "几何验证与图像注册阶段都用它从含误匹配的对应点中求解位姿。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "levenberg-marquardt-algorithm",
+      "context": "光束法平差属于非线性最小二乘问题，此算法是常用的求解方法。"
+    }
+  ],
+  "summary": "由多张重叠照片同时求出相机位姿与场景稀疏三维点。",
+  "description": "把游客从不同角度拍的一堆广场照片交给程序，它能算出每张照片在哪里拍、朝向何方，并给出建筑表面的三维点。名称中的“运动”指相机位置的变化，“结构”指场景形状；两者起初都未知，需要一起求解。\n\n## 流程\n\nCOLMAP 文档将其分为三步：提取特征，匹配并作几何验证，最后重建结构与运动。常见的增量式方法从一对合适的图像开始，三角化出初始点，再逐张加入新照片、求位姿、补充点云。\n\n每加入一批图像，误差都会累积，因此要反复执行光束法平差（Bundle Adjustment）：同时调整所有相机参数和三维点，使点重新投影到图像上的位置与实际观测之间的误差最小。\n\n## 结果的边界\n\n- 输出是稀疏点云，不是完整表面；要得到稠密模型，还需多视图立体匹配。\n- 仅凭图像无法确定绝对尺寸，须借助已知长度、控制点或其他传感器。\n- 照片之间要有足够重叠和纹理，并且相机必须移动位置；站在原地只转动镜头，缺少可供三角化的基线。\n\n它与 SLAM 的数学内核相近，但任务条件不同：前者可以事后慢慢优化全部照片，后者要在机器人行进时给出当前位姿。\n\n## 参考\n\n- [COLMAP 教程：Structure-from-Motion](https://colmap.github.io/tutorial.html)\n- [Structure-from-Motion Revisited（CVPR 2016）](https://demuc.de/papers/schoenberger2016sfm.pdf)\n- [Building Rome in a Day 项目页](https://grail.cs.washington.edu/rome/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 26
+}

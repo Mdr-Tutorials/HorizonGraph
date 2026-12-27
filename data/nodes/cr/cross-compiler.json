@@ -1,0 +1,37 @@
+{
+  "id": "cross-compiler",
+  "name": "Cross Compiler",
+  "aliases": [
+    "交叉编译器",
+    "交叉编译",
+    "Cross-compilation"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "embedded-ecosystem",
+    "languages_runtimes"
+  ],
+  "domains": [
+    "compilers",
+    "embedded-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-mechanism"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "compiler",
+      "context": "是运行平台与目标平台不同的一类编译器，前端和优化原理与普通编译器相同。"
+    }
+  ],
+  "summary": "在一种平台上运行、为另一种平台生成代码的编译器。",
+  "description": "在笔记本上写好程序，烧进只有几百 KB 内存的单片机，那块芯片自己根本跑不动编译器。交叉编译器就用在这类场合：它运行在 x86 电脑上，产出的却是 ARM 或 RISC-V 等处理器能执行的代码。给路由器、手机和新处理器制作系统，也依赖这种方式。\n\n描述编译环境时常用三个词。build 是编译器被构建的机器，host 是编译器将来运行的机器，target 是它生成的代码所面向的机器。三者相同叫本机编译器；前两者相同而 target 不同，就是最常见的交叉编译器；三者各不相同，在 GCC 文档里称为 Canadian cross。目标平台通常用“三元组”标明，如 `aarch64-linux-gnu`，依次包含架构、系统和运行环境等信息。\n\n难点往往不在编译器本身，而在配套文件。还需要目标平台的头文件、C 库和链接器；一旦误用本机的库，可能链接失败，也可能到设备上才出错。用 `--sysroot` 指定目标系统的文件根目录，可以减少这类混淆。\n\nGCC 一般需要为每个目标单独构建一套，Clang 则天生支持多目标，一个程序通过 `-target` 选项切换。编译 Java 字节码这类跨平台产物不算典型的交叉编译，因为它的目标是虚拟机，而不是另一种硬件。\n\n## 参考\n\n- [Clang 文档：交叉编译](https://clang.llvm.org/docs/CrossCompilation.html)\n- [GCC 内部手册：build、host 与 target](https://gcc.gnu.org/onlinedocs/gccint/Configure-Terms.html)\n- [Buildroot 用户手册](https://buildroot.org/downloads/manual/manual.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 42
+}

@@ -1,0 +1,47 @@
+{
+  "id": "geneve",
+  "name": "GENEVE",
+  "aliases": [
+    "通用网络虚拟化封装",
+    "Geneve",
+    "Generic Network Virtualization Encapsulation"
+  ],
+  "type": "protocol",
+  "ecosystems": [
+    "tcp-ip-ecosystem",
+    "virtualization-ecosystem"
+  ],
+  "domains": [
+    "networking",
+    "virtualization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "network-protocol"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "overlay-network",
+      "context": "把租户报文封进隧道，在物理网络之上形成虚拟网络。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "udp",
+      "context": "隧道报文由 UDP 承载，目的端口为 6081。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "vxlan",
+      "context": "同为 24 位虚拟网络标识的 UDP 隧道，Geneve 另有可变长选项携带元数据。"
+    }
+  ],
+  "summary": "可携带可变长选项的网络虚拟化隧道封装，由 RFC 8926 定义。",
+  "description": "VXLAN、NVGRE 等隧道协议做的事大同小异：把虚拟机的报文包一层，贴上租户编号，再穿过物理网络。麻烦在于它们的首部是定死的，控制系统想多带一点信息，例如入端口或安全策略标签，就没有位置可放。Geneve 的思路是只规定封装格式，并为将来的需求留出扩展空间。\n\n## 报文结构\n\n外层是普通的 IP 和 UDP，目的端口为 6081；接着是一个小的固定首部，含 24 位虚拟网络标识（VNI）和载荷类型；其后可跟若干“类型—长度—值”形式的选项；最后才是原始数据，通常是以太网帧。使用 UDP 便于沿途设备按端口做哈希，把流量分到多条路径上。\n\n选项带有“关键”标记。隧道端点遇到不认识的关键选项必须丢弃报文，不认识的非关键选项则可以忽略，这样新旧实现才能共存。\n\n## 只管封装，不管控制\n\nRFC 8926 有意不规定控制面：虚拟机在哪台主机、VNI 如何分配，都由上层的 SDN 控制器或其他协议决定。标准也不提供加密，跨越不可信网络时需要叠加 IPsec 等保护。\n\n灵活性是有代价的。可变长首部对硬件卸载的要求更高，还会占用更多 MTU；如果并不需要附加元数据，首部更简单的 VXLAN 往往已经够用。\n\n## 参考\n\n- [RFC 8926：Geneve 通用网络虚拟化封装](https://www.rfc-editor.org/info/rfc8926)\n- [RFC 7348：VXLAN](https://www.rfc-editor.org/info/rfc7348)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "kernel_os",
+  "popular": 20
+}

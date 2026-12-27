@@ -1,0 +1,41 @@
+{
+  "id": "distributed-lock",
+  "name": "Distributed Lock",
+  "aliases": [
+    "分布式锁",
+    "分布式互斥锁",
+    "Distributed Locking"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cloud_native",
+    "database-ecosystem"
+  ],
+  "domains": [
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-systems"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "consensus",
+      "context": "要求锁不丢失、不重复授予时，锁服务自身需靠共识在多副本间保持状态。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "fencing-token",
+      "context": "锁用于保证数据正确时，靠递增编号让资源方拒绝锁已过期的旧持有者。"
+    }
+  ],
+  "summary": "让多台机器上的进程在同一时刻只有一个能操作共享资源。",
+  "description": "单机程序用互斥锁防止两个线程同时改一份数据。服务部署成多个实例后，进程内的锁互相看不见，就需要一个大家都能访问的地方来登记“谁正在用”，这就是分布式锁。常见场景有：定时任务只让一个实例执行，或避免同一订单被两台机器同时处理。\n\n实现通常借助外部存储。用 Redis 时，以“键不存在才写入，并设过期时间”的一条命令抢锁，值取随机串，释放时先核对再删除，免得误删别人的锁。用 ZooKeeper 时，各客户端创建临时顺序节点，编号最小者持锁，其余的监视前一个节点；持有者断线，节点自动消失。\n\n锁必须能自动失效，靠过期时间或会话超时都行，否则持锁者崩溃后锁永远不放；但这也带来了分布式锁最容易被忽视的漏洞。假如持锁进程因垃圾回收停顿了很久，锁已过期并被别人拿走，它醒来后仍以为自己持锁，继续写入就会破坏数据。可靠的补救是让锁服务每次发放一个递增的编号（fencing token），存储端拒绝编号较旧的写入。\n\n因此要先想清楚用途。如果只为避免重复劳动，偶尔失效也能接受，简单方案足够；如果关系到数据正确性，就要选用基于共识的协调服务并配合编号校验。Redis 的 Redlock 算法是否适合后一类用途，Martin Kleppmann 曾提出质疑，Redis 作者也作过反驳，至今存在争论。能用数据库唯一约束或幂等设计解决的问题，未必需要锁。\n\n## 参考\n\n- [Redis 文档：Distributed Locks with Redis](https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/)\n- [Martin Kleppmann：How to do distributed locking](https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html)\n- [ZooKeeper 文档：Recipes（锁的实现步骤）](https://zookeeper.apache.org/doc/r3.9.4/recipes.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "application_tool",
+  "popular": 40
+}

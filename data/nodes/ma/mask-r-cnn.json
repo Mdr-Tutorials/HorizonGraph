@@ -1,0 +1,51 @@
+{
+  "id": "mask-r-cnn",
+  "name": "Mask R-CNN",
+  "aliases": [
+    "Mask R-CNN 实例分割模型",
+    "掩码 R-CNN",
+    "Mask RCNN"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "computer-vision",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "kaiming-he",
+      "context": "何恺明为论文第一作者，合作者包括 Georgia Gkioxari、Piotr Dollár 与 Ross Girshick。"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "faster-r-cnn",
+      "context": "保留其两阶段检测流程，新增并行的掩码分支，并以 RoIAlign 替换 RoIPool。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "fully-convolutional-network",
+      "context": "掩码分支是作用于每个候选区域的小型全卷积网络，借此保留空间布局。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "feature-pyramid-network",
+      "context": "论文以 ResNet 加特征金字塔作骨干，精度和速度都有提高。"
+    }
+  ],
+  "summary": "在 Faster R-CNN 上加一条掩码分支，为每个物体输出像素轮廓的模型。",
+  "description": "目标检测给出的是方框，而抠图、测量或机械臂抓取需要知道物体的确切轮廓。Mask R-CNN（2017 年）在 Faster R-CNN 原有的分类和边框回归之外，并行增加第三条分支，为每个候选区域预测一张小尺寸的二值掩码。\n\n## 两处关键改动\n\n第一处是掩码分支本身。它是一个小型全卷积网络，为每个类别各预测一张掩码，类别之间互不竞争；最终取哪一张，由分类分支决定。论文发现，把“是什么”和“轮廓在哪”分开处理，对精度很重要。\n\n第二处是 RoIAlign。原来的 RoIPool 会把候选区域的坐标取整，对方框影响不大，对像素级掩码却会造成错位。RoIAlign 保留小数坐标，用双线性插值取出特征值，使掩码精度相对提高 10% 到 50%。\n\n论文报告的速度约为每秒 5 帧，增加的开销不大，但离实时仍有距离。同一框架把掩码换成关键点，就能估计人体姿态。它做的是实例分割：两个相邻的人会得到两张掩码，而语义分割只会把他们都标成“人”。候选区域如何产生，见 Faster R-CNN。\n\n## 参考\n\n- [Mask R-CNN](https://arxiv.org/abs/1703.06870)\n- [facebookresearch/detectron2（含 Mask R-CNN 实现）](https://github.com/facebookresearch/detectron2)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 40
+}

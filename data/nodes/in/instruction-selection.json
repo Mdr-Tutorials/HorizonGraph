@@ -1,0 +1,46 @@
+{
+  "id": "instruction-selection",
+  "name": "Instruction Selection",
+  "aliases": [
+    "指令选择",
+    "指令选取",
+    "Instruction Selector"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "llvm-ecosystem",
+    "languages_runtimes"
+  ],
+  "domains": [
+    "compilers"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-mechanism"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "code-generation",
+      "context": "是代码生成的一个步骤，负责把中间表示换成目标指令，之后才能调度和分配寄存器。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "instruction-set-architecture",
+      "context": "候选指令及其寻址方式、操作数限制都来自目标指令集。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dynamic-programming",
+      "context": "在树形表达式上求总代价最低的指令覆盖时，可自底向上做动态规划。"
+    }
+  ],
+  "summary": "编译后端为中间表示挑选目标处理器指令的步骤。",
+  "description": "中间表示里写着“取出数组第 i 个元素”，处理器却没有这样一条现成的命令。指令选择决定用哪些机器指令来完成它。同一个意图往往有多种写法：在 x86 上，算地址用的一次乘法、两次加法再加一次取数，可以写成四条指令，也可能由一条带变址的取数指令直接完成。选得好不好，影响速度和代码大小。\n\n一种经典思路是把表达式画成树，把每条机器指令看成能盖住树上一小块的瓷砖，目标是用总代价较低的瓷砖铺满整棵树。贪心做法从根开始，每次挑能放下的最大一块，称为 maximal munch；它简单快速，得到的结果却未必总代价最小。若要在给定代价模型下求最优铺法，可以使用动态规划。\n\n真实处理器的一条指令可能产生多个结果，公共子表达式也会让树变成图，所以工业编译器常在有向无环图上匹配。LLVM 的 SelectionDAG 就是这样处理每个基本块；较新的 GlobalISel 改为面向整个函数，并避免另建一套中间表示。\n\n它与相邻步骤分工不同。指令选择决定用什么指令，指令调度决定先后次序，寄存器分配决定值放在哪个寄存器。此时的操作数一般还是数量不限的虚拟寄存器。\n\n## 参考\n\n- [LLVM 目标无关代码生成器](https://llvm.org/docs/CodeGenerator.html)\n- [LLVM：GlobalISel 指令选择框架](https://llvm.org/docs/GlobalISel/index.html)\n- [康奈尔大学 CS 4120 讲义：Instruction Selection](https://www.cs.cornell.edu/courses/cs4120/2019sp/lectures/17tiles/lec17-sp18.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "runtime_vm",
+  "popular": 22
+}

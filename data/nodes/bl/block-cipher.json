@@ -1,0 +1,44 @@
+{
+  "id": "block-cipher",
+  "name": "Block Cipher",
+  "aliases": [
+    "分组密码",
+    "块密码",
+    "分组加密算法"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cryptography-pki-ecosystem"
+  ],
+  "domains": [
+    "cryptography"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cryptography-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "symmetric-encryption",
+      "context": "加密与解密使用同一密钥，并限定每次处理固定长度的一组数据。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "stream-cipher",
+      "context": "两类对称密码构造：分组密码按固定长度整组变换，流密码逐位或逐字节与密钥流组合。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "differential-cryptanalysis"
+    }
+  ],
+  "summary": "以密钥为参数，把固定长度的数据块可逆地变换成等长密文的对称密码。",
+  "description": "分组密码每次只处理一块固定长度的数据：输入一块明文和一把密钥，输出同样长的一块密文，用同一把密钥可以还原。AES 的分组是 128 位，密钥可取 128、192 或 256 位；更早的 DES 分组是 64 位。\n\n## 怎样理解它\n\n选定一把密钥，就等于在所有可能的数据块之间选定了一个一一对应的置换。好的算法应当让没有密钥的人看不出这个置换和随机置换有什么差别。实现上通常把一组简单变换重复多轮，每轮混入由主密钥派生的轮密钥，例如 AES 按密钥长度分别执行 10、12、14 轮。\n\n## 它不是完整的加密方案\n\n真实消息很少恰好是一块。怎样切分、怎样把各块联系起来、末尾是否填充，由工作模式决定；同一个 AES 配上 ECB 或 GCM，安全效果相差很大。单独的分组密码也不能告诉接收方数据是否被改过，这需要消息认证码或认证加密。\n\n## 与流密码的界线\n\n流密码让数据与不断变化的密钥流组合，分组密码则对每块使用固定变换。界线并不死板：把分组密码放进计数器模式，它产生的就是密钥流，用起来与流密码相同。\n\n分组长度也影响安全。分组越短，同一密钥处理大量数据时越早出现重复的密文块，所以 64 位分组的算法不适合加密大量数据。\n\n## 参考\n\n- [NIST 术语表：block cipher](https://csrc.nist.gov/glossary/term/block_cipher)\n- [NIST FIPS 197：高级加密标准（AES）](https://csrc.nist.gov/pubs/fips/197/final)\n- [《应用密码学手册》第 7 章：Block Ciphers（PDF）](https://cacr.uwaterloo.ca/hac/about/chap7.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 38
+}

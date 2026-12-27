@@ -1,0 +1,57 @@
+{
+  "id": "cloudflare-d1",
+  "name": "Cloudflare D1",
+  "aliases": [
+    "D1 无服务器数据库",
+    "Cloudflare D1 数据库",
+    "D1 数据库"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "edge-serverless-ecosystem",
+    "database-ecosystem"
+  ],
+  "domains": [
+    "edge-computing",
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-product"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "cloudflare"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "durable-objects",
+      "context": "Cloudflare 文档说明 D1 构建在 Durable Objects 之上。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sqlite",
+      "context": "沿用 SQLite 的 SQL 语义，建表与查询语句按 SQLite 方言书写。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "replication",
+      "context": "可开启只读副本，主库把变更异步复制到各地区，写请求仍转交主库处理。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "cloudflare-workers",
+      "context": "Worker 可通过绑定执行 SQL，也可从外部经 HTTP 接口访问。"
+    }
+  ],
+  "summary": "Cloudflare 的托管无服务器 SQL 数据库，采用 SQLite 的语义。",
+  "description": "D1 是 Cloudflare 的无服务器关系数据库。开发者不必申请服务器或管理连接池，创建数据库后就能在 Workers 中执行 SQL，语法与 SQLite 一致。它构建在同平台的 Durable Objects 之上。\n\n## 设计取向：很多个小库\n\n传统做法是一个大库装下所有租户，D1 则鼓励为每个用户、租户或项目建立独立的库。付费计划单库最大 10 GB（免费计划为 500 MB），官方说明 10 GB 上限不能再提高；每个库在内部单线程地逐条处理查询，所以平均查询耗时直接决定吞吐量，请求过多时先排队，队列满后报过载错误。因此索引尤其要紧。\n\n## 只读副本与会话\n\n默认情况下，所有读写都落在主库所在的那一个地点，离得远的用户延迟较高。开启只读复制后，各地区会有异步更新的副本就近服务读请求，写入仍转到主库。由于副本可能落后，应用需要使用 Sessions 接口：它用书签记录会话已经看到的版本，保证同一会话内的查询满足顺序一致。不使用该接口时，查询仍全部由主库执行。\n\n## 备份与选型\n\n自带的 Time Travel 功能可把数据库恢复到保留期内的任意一分钟，付费计划为 30 天，免费计划为 7 天。\n\nD1 适合读多写少的轻量应用。它不是边缘多点写入的数据库，也不适合需要大容量单库或高并发写入的业务；那种情况可以通过 Hyperdrive 连接已有的 PostgreSQL 或 MySQL。\n\n## 参考\n\n- [Cloudflare D1：Overview](https://developers.cloudflare.com/d1/)\n- [Cloudflare D1：Global read replication](https://developers.cloudflare.com/d1/best-practices/read-replication/)\n- [Cloudflare D1：Limits](https://developers.cloudflare.com/d1/platform/limits/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://developers.cloudflare.com/d1/",
+  "abstraction_level": "application_tool",
+  "popular": 36
+}

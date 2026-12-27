@@ -1,0 +1,35 @@
+{
+  "id": "basic-block",
+  "name": "Basic Block",
+  "aliases": [
+    "基本块",
+    "基本代码块"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes",
+    "llvm-ecosystem"
+  ],
+  "domains": [
+    "compilers"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-mechanism"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "ssa",
+      "context": "SSA 在控制流汇合的基本块开头合并不同来源的值，学习前要先会划分基本块。"
+    }
+  ],
+  "summary": "只从开头进入、只从末尾离开的一段直线代码。",
+  "description": "基本块是编译器观察程序时使用的最小“路段”：里面没有分叉，也没有汇入口。正常执行时，只要进入了第一条指令，后面的指令就会依次执行到最后一条。\n\n划分办法很直接。函数的第一条指令、任何跳转的目标、紧跟在跳转后面的指令，都是一个新块的开头；从一个开头到下一个开头之前，就是一个基本块。例如一个 `if-else` 通常拆成四块：判断条件、两个分支、分支之后的汇合处。把块当结点、把可能的跳转当边，就得到控制流图。\n\n这样切分让很多分析变简单。块内没有分支，可以顺着指令逐条推导，直接找出重复计算或无用赋值；跨块的问题则在控制流图上处理。于是优化常分为块内的局部优化和跨块的全局优化。\n\n不同实现对边界的规定略有差别。LLVM 要求每个块以终结指令收尾，明确写出下一步去哪；普通函数调用一般不结束基本块。另外，“一定执行到底”忽略了中途抛出异常或程序终止的情况，严谨的编译器需要单独说明这些出口。源代码里的花括号代码块是作用域概念，和基本块不是一回事。\n\n## 参考\n\n- [GCC 内部手册：Basic Blocks](https://gcc.gnu.org/onlinedocs/gccint/Basic-Blocks.html)\n- [LLVM 语言参考手册：函数与终结指令](https://llvm.org/docs/LangRef.html)\n- [普林斯顿大学 COS 320 讲义：基本块划分与控制流图](https://www.cs.princeton.edu/courses/archive/spring20/cos320/lectures/IR2.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "runtime_vm",
+  "popular": 28
+}

@@ -1,0 +1,49 @@
+{
+  "id": "server-name-indication",
+  "name": "Server Name Indication",
+  "abbreviation": "SNI",
+  "aliases": [
+    "服务器名称指示",
+    "SNI 扩展",
+    "server_name 扩展"
+  ],
+  "type": "protocol",
+  "ecosystems": [
+    "networking_security",
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "networking",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "security-protocol"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "tls",
+      "context": "它是 TLS 握手中 ClientHello 消息携带的一个扩展，不能离开 TLS 单独使用。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "domain-name",
+      "context": "扩展内容是客户端想访问的完整 DNS 主机名，不允许填写 IP 地址。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "ietf",
+      "context": "现行定义见 IETF 发布的 RFC 6066 第 3 节。"
+    }
+  ],
+  "summary": "TLS 握手扩展，让客户端先说明要访问哪个域名。",
+  "description": "一台服务器上常常放着许多网站，共用一个 IP 地址。HTTPS 连接刚开始时，服务器就得拿出证书，可这时 HTTP 请求还没有发来，它不知道访客要找哪一家。服务器名称指示（SNI）补上了这条信息：客户端在 TLS 握手的第一条消息里写明目标主机名，服务器据此选出对应的证书。\n\nRFC 6066 规定，名称必须是完整的 DNS 主机名，不能直接写 IPv4 或 IPv6 地址。如果服务器不认识这个名称，可以中止握手，也可以继续；后一种情况下，客户端往往会因为证书与域名不符而报错。用 IP 地址直接访问网站时，客户端发不出可用的 SNI，服务器只能给出默认证书；而多数证书只写域名、不含 IP 地址，所以浏览器通常会告警。\n\n## 名称是明文\n\nTLS 1.3 已经加密了服务器证书，但普通 SNI 仍以明文发送，网络路径上的观察者可以看到访问的域名。防火墙和负载均衡器也常利用这一点，在不解密内容的情况下分流或拦截。\n\n加密客户端问候（ECH，RFC 9849）用来弥补这个缺口：客户端把真正的握手消息加密，外层只露出服务商的公共名称。不过它单独使用并不足够，明文 DNS 查询和目标 IP 地址仍可能泄露去向。\n\nSNI 与 HTTP 的 Host 首部也不同：前者在建立加密连接时用于选证书，后者在连接建立后用于选网站。\n\n## 参考\n\n- [RFC 6066：TLS Extension Definitions](https://www.rfc-editor.org/info/rfc6066/)\n- [RFC 9849：TLS Encrypted Client Hello](https://www.rfc-editor.org/info/rfc9849/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.rfc-editor.org/info/rfc6066/",
+  "abstraction_level": "runtime_vm",
+  "popular": 24
+}

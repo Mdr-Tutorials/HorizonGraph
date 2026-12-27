@@ -1,0 +1,47 @@
+{
+  "id": "processor-register",
+  "name": "Processor Register",
+  "aliases": [
+    "寄存器",
+    "处理器寄存器",
+    "CPU 寄存器",
+    "通用寄存器",
+    "CPU Register"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "computer-architecture"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "computer-architecture"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "central-processing-unit",
+      "context": "位于处理器核心内部，为运算部件提供操作数并接收结果。"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "memory-hierarchy",
+      "context": "处在存储层次最靠近运算部件的一端，容量最小、访问最快。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "flip-flop",
+      "context": "单个寄存器可由一组共用时钟的触发器构成，每个触发器保存一位；较大的寄存器堆常改用多端口 SRAM。"
+    }
+  ],
+  "summary": "处理器内部供指令直接读写的少量高速存储单元。",
+  "description": "寄存器是处理器核心里的存储单元，数量少但速度最快。算术指令的操作数通常要先放进寄存器，算完的结果也先写回寄存器，再按需要存到内存。\n\n## 有哪些种类\n\n- 通用寄存器：放整数、指针和临时结果。RISC-V 的 RV32I 有 32 个，每个 32 位，其中 `x0` 恒为 0。\n- 专用寄存器：程序计数器记录当前或下一条指令的位置；有些指令集还有保存运算标志的状态寄存器。\n- 浮点与向量寄存器：供相应的运算单元使用，向量寄存器一次可装多个数据。\n\n从电路看，教材常把寄存器画成一排共用时钟的触发器，每个保存一位，在时钟边沿统一更新；程序计数器、流水线寄存器大致如此。通用寄存器则集中成寄存器堆，芯片设计中常用可同时读写多处的多端口 SRAM 实现，以节省面积。\n\n## 软件怎么用它\n\n高级语言程序员很少直接碰寄存器，由编译器决定哪些变量放进去；放不下的要溢出到内存。函数调用约定会规定参数和返回值用哪些寄存器。线程切换时，操作系统需要保存并恢复寄存器的值，线程才能接着原来的地方运行。\n\n## 容易混淆之处\n\n寄存器用名字或编号访问，不占内存地址，也不像缓存那样由硬件自动决定装入什么。指令集里可见的叫架构寄存器；支持乱序执行的处理器内部往往有更多物理寄存器，通过重命名对应过去。单片机手册里的“外设寄存器”是映射到地址空间的硬件控制接口，与本词条不是一回事。\n\n## 参考\n\n- [RISC-V 指令集手册：RV32I 基本整数指令集](https://docs.riscv.org/reference/isa/v20260120/unpriv/rv32.html)\n- [佛蒙特大学 CS 2210：Registers](https://www.uvm.edu/~cbcafier/cs2210/content/05_cpu_alu/registers.html)\n- [哈维·穆德学院 E158：SRAM（含寄存器堆用多端口 SRAM）](https://pages.hmc.edu/harris/class/e158/lect15-sram.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 5,
+  "abstraction_level": "hardware",
+  "popular": 60
+}

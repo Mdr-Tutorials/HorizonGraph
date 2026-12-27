@@ -1,0 +1,56 @@
+{
+  "id": "funasr",
+  "name": "FunASR",
+  "aliases": [
+    "FunASR 语音识别工具包",
+    "Fundamental End-to-End Speech Recognition Toolkit"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "open-source-ai-ecosystem",
+    "python-ecosystem"
+  ],
+  "domains": [
+    "audio-and-speech-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-data-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "speech-recognition",
+      "context": "以统一接口加载 Paraformer、SenseVoice 等模型，完成离线或流式转写。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "voice-activity-detection",
+      "context": "随工具包开放 FSMN-VAD 模型，用来把长录音切成有效语音段。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "alibaba-damo-academy",
+      "context": "2023 年的工具包论文署名单位为阿里巴巴达摩院语音实验室。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "pytorch",
+      "context": "安装前需先装好 PyTorch 与 torchaudio，模型推理运行在其上。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "modelscope",
+      "context": "论文中的预训练模型由 ModelScope 托管，工具包可直接按名称取用并微调。"
+    }
+  ],
+  "summary": "阿里开源的语音识别工具包，覆盖识别、断句、标点与部署。",
+  "description": "FunASR 把“语音转文字”所需的多个模型装进同一个 Python 工具包。真实录音往往很长、夹杂静音、没有标点，单有一个识别模型并不够用；工具包因此把语音端点检测、识别、标点恢复、说话人处理等环节串成流水线，并提供微调脚本与服务化部署方式。\n\n## 主要模型\n\nParaformer 是论文中的主力模型，属于非自回归结构：先预测输出有多少个字，再并行生成全部结果，避免逐字解码的等待。论文所用版本以 6 万小时人工标注的普通话语音训练，并补充了时间戳预测和热词定制。SenseVoice 走多任务路线，除转写外还给出情感与声音事件标签，其中 Small 版支持 5 种语言。\n\n## 使用时的边界\n\nFunASR 是工具包，不是某一个模型。支持的语种、是否能流式输出、能否区分说话人，都取决于所选检查点；换模型后应重新核对能力说明。它与 Kaldi 同属语音识别工具包，但围绕预训练神经网络模型组织，用户通常从现成模型开始推理或微调，而不是从头编排训练配方。\n\n## 参考\n\n- [FunASR: A Fundamental End-to-End Speech Recognition Toolkit](https://arxiv.org/abs/2305.11013)\n- [FunAudioLLM（SenseVoice 与 CosyVoice）](https://arxiv.org/abs/2407.04051)\n- [FunASR 代码仓库](https://github.com/modelscope/FunASR)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.funasr.com/",
+  "abstraction_level": "framework_library",
+  "popular": 28
+}

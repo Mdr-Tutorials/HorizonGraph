@@ -13,7 +13,8 @@
   ],
   "domains": [
     "distributed-systems",
-    "devops"
+    "devops",
+    "software-design"
   ],
   "relations": [
     {
@@ -37,6 +38,30 @@
       "relation_type": "uses",
       "target_id": "circuit-breaker",
       "context": "服务间调用以熔断器包裹，下游持续超时或报错时快速失败，避免级联雪崩。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "service-discovery",
+      "context": "服务实例频繁扩缩和重建，调用方需要按名称查到当前可用的地址。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "bounded-context",
+      "context": "拆分服务时常以限界上下文为起点，避免单个服务混入多个领域模型。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "service-oriented-architecture",
+      "context": "两者都按服务拆分；SOA 多着眼于企业内系统集成，微服务强调单个应用内部的独立部署。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "api-gateway"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "modular-monolith",
+      "context": "两者都追求清晰的业务边界，但模块化单体的模块仍在一个部署单元内直接调用，不引入微服务那样的服务间网络通信。"
     }
   ],
   "summary": "按业务边界拆分服务独立部署，代价是分布式复杂性。",

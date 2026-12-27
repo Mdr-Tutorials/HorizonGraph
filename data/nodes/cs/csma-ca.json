@@ -1,0 +1,48 @@
+{
+  "id": "csma-ca",
+  "name": "CSMA/CA",
+  "display_primary": "CSMA/CA",
+  "aliases": [
+    "载波监听多路访问/冲突避免",
+    "载波侦听多点接入/碰撞避免",
+    "Carrier Sense Multiple Access with Collision Avoidance"
+  ],
+  "abbreviation": "CSMA/CA",
+  "type": "protocol",
+  "ecosystems": [
+    "tcp-ip-ecosystem",
+    "hardware_iot"
+  ],
+  "domains": [
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "network-protocol"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "data-link-layer",
+      "context": "属于介质访问控制，决定共享无线信道上由谁先发送。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "exponential-backoff",
+      "context": "发送失败后扩大竞争窗口，再随机选择等待时隙数。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "csma-cd",
+      "context": "CSMA/CA 适合难以边发边听的无线信道，CSMA/CD 适合能检测冲突的共享有线介质。"
+    }
+  ],
+  "summary": "无线局域网中先监听、再随机退避以减少冲突的信道接入方法。",
+  "description": "一间屋子里的手机、电脑和路由器共用同一条无线信道，两台设备同时开口，接收方就什么也听不清。CSMA/CA 是 Wi-Fi 让设备轮流说话的办法：没有中央调度，每个站点自己判断什么时候可以发送。\n\n## 为什么不能像有线网那样检测冲突\n\n发射机自己的信号远强于收到的信号，会把对方淹没，所以无线设备通常不能边发边听。另外还有隐藏节点：A 和 C 都能连到 B，却听不见彼此，于是都以为信道空闲，最后在 B 处相撞。\n\n## 基本流程\n\n1. 监听信道。如果一开始就空闲，并且持续了规定的时间（DIFS），就可以发送。\n2. 如果信道正忙，先等它空闲满 DIFS，再从竞争窗口中随机抽一个数倒计时；中途信道变忙就暂停，空闲后继续，数到零时发送。\n3. 收到接收方的确认帧才算成功。\n4. 没有等到确认，就扩大竞争窗口后重试。\n\n可选的 RTS/CTS 先用短帧预约信道。隐藏节点即使听不到 RTS，通常也能听到 CTS，并按其中标明的时长保持安静。预约本身有开销，短数据帧往往不值得用。\n\n## 容易误解之处\n\n“冲突避免”是降低概率，不是保证不冲突；设备越密，退避和重传占用的时间越多。确认帧也只说明这一跳送到了，与 TCP 的端到端确认是两回事。\n\n## 参考\n\n- [Computer Networks: A Systems Approach：Wireless Networks](https://github.com/SystemsApproach/book/blob/master/direct/wireless.rst)\n- [CMU 18-452/18-750 讲义 10：Wireless LAN（PDF）](https://www.cs.cmu.edu/~prs/wirelessS17/handouts/L10-LAN.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "hardware",
+  "popular": 40
+}

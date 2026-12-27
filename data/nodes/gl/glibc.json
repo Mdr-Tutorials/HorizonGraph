@@ -1,0 +1,62 @@
+{
+  "id": "glibc",
+  "name": "GNU C Library",
+  "aliases": [
+    "GNU C 库",
+    "GNU C 函数库",
+    "GNU libc"
+  ],
+  "abbreviation": "glibc",
+  "type": "library",
+  "ecosystems": [
+    "linux-gnu-ecosystem",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "systems-programming"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "systems-and-networking-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "c-standard-library",
+      "context": "提供 ISO C 规定的头文件和函数，并在此之上附加扩展。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "posix-threads",
+      "context": "pthread_create 等线程接口由它在 Linux 上实现。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "gnu-project",
+      "context": "作为 GNU 系统的 C 库启动开发，至今仍是 GNU 软件包，由社区维护。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "lgpl",
+      "context": "库的主体以 LGPL 发布，专有程序可以按其条件动态链接。"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "linux-kernel",
+      "context": "在 GNU/Linux 系统中封装内核系统调用，供用户程序使用。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "musl-libc"
+    }
+  ],
+  "summary": "GNU 系统与多数 Linux 发行版使用的 C 库实现。",
+  "description": "glibc 是 GNU 计划的 C 库。Linux 上的程序很少直接发起系统调用，通常经由 C 库完成，因此它处在应用与内核之间：既实现 printf、malloc 等 ISO C 函数，也提供 open、read、getaddrinfo、pthread_create、dlopen 等 POSIX 和系统相关接口。\n\n项目约始于 1988 年。1990 年代前期，Linux 开发者曾维护一个名为 Linux libc 的分支；1997 年初 glibc 2.0 发布后，主要发行版陆续换回 glibc。为避免与旧分支的版本号冲突，它的共享库名定为 libc.so.6，这个名字沿用至今。现在大约每六个月发布一个版本。\n\nglibc 重视向后兼容，用符号版本让旧程序继续运行。反过来却不成立：在较新系统上编译的程序，可能因为需要更高版本的符号而无法在旧系统上启动，这是分发 Linux 二进制文件时常见的问题。musl 是另一种常见实现，体积更小，Alpine Linux 采用的就是它；为 glibc 编译的程序未必能直接在那里运行。\n\n它的名字容易与 GLib 混淆。GLib 是 GNOME 生态使用的通用 C 工具库，提供主循环和数据结构，与这里的标准 C 库是两个项目。\n\n## 参考\n\n- [The GNU C Library 项目主页](https://sourceware.org/glibc/)\n- [Linux 手册页 libc(7)：glibc 与 Linux libc 的历史](https://man7.org/linux/man-pages/man7/libc.7.html)\n- [musl 维基：Functional differences from glibc](https://wiki.musl-libc.org/functional-differences-from-glibc.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "official_site": "https://sourceware.org/glibc/",
+  "abstraction_level": "runtime_vm",
+  "popular": 42
+}

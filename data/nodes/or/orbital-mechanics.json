@@ -1,0 +1,42 @@
+{
+  "id": "orbital-mechanics",
+  "name": "Orbital Mechanics",
+  "aliases": [
+    "轨道力学",
+    "航天动力学",
+    "天体动力学",
+    "Astrodynamics"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "geospatial-ecosystem"
+  ],
+  "domains": [
+    "robotics",
+    "scientific-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "scientific-computing-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "runge-kutta-method",
+      "context": "数值传播法用它逐步积分运动方程，GLONASS 接收机推算卫星位置即采用四阶格式。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "coordinate-reference-system",
+      "context": "轨道在惯性系中传播，要对应到地面位置，还需转换到随地球旋转的地固坐标系。"
+    }
+  ],
+  "summary": "研究航天器在引力与摄动作用下如何运动并预报其位置的学科。",
+  "description": "卫星并没有摆脱重力，它一直在下落，只是横向速度足够大，始终落不到地面。轨道力学研究这种运动，回答三个实际问题：航天器现在在哪、稍后会到哪、怎样用尽量少的推进剂换到另一条轨道。\n\n## 用六个数描述轨道\n\n只考虑一个中心天体时，轨道是圆锥曲线，环绕轨道为椭圆。开普勒根数用六个量把它确定下来：半长轴和偏心率给出大小与形状，倾角和升交点经度给出轨道面的朝向，近地点幅角给出椭圆在面内的方位，过近地点时刻则确定航天器走到了哪里。\n\n## 从理想到真实\n\n地球并非均匀球体，再加上日月引力、大气阻力和太阳光压，轨道会偏离理想椭圆，这些影响统称摄动。其中扁率项 J2 比地球引力场的其他高阶项大约高三个数量级。预报轨道有解析和数值两类做法：两行根数（TLE）须与配套的 SGP4/SDP4 解析模型一起使用，不能直接当作普通开普勒根数代入；数值法则对运动方程逐步积分。\n\n## 与信息技术的交集\n\nGPS 卫星广播一组带修正项的轨道参数，接收机用它算出卫星坐标，之后才能定位；参数通常每两小时更新，过期使用误差会迅速增大。北斗定位和星链这类低轨星座的过境预报、碰撞规避，也都以轨道计算为前提。\n\n它讨论的是质心如何运动；航天器朝向哪里属于姿态动力学。\n\n## 参考\n\n- [NASA《航天飞行基础》第 5 章：行星轨道](https://science.nasa.gov/learn/basics-of-space-flight/chapter5-1/)\n- [ESA Navipedia：GPS 与 Galileo 卫星坐标计算](https://gssc.esa.int/navipedia/index.php/GPS_and_Galileo_Satellite_Coordinates_Computation)\n- [CelesTrak：两行根数格式问答](https://celestrak.org/columns/v04n03/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 45
+}

@@ -1,0 +1,45 @@
+{
+  "id": "mesh-shader",
+  "name": "Mesh Shader",
+  "aliases": [
+    "网格着色器",
+    "网格着色",
+    "Mesh Shading"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "graphics-api-ecosystem"
+  ],
+  "domains": [
+    "graphics",
+    "real-time-rendering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "real-time-rendering-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "shader"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "graphics-pipeline",
+      "context": "位于光栅化之前，负责产生要绘制的几何。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "vertex-shader",
+      "context": "在新的几何管线中取代顶点着色器一侧的阶段，以工作组为单位直接输出顶点和图元。"
+    }
+  ],
+  "summary": "以类似计算着色器的工作组成批生成顶点和图元的可编程几何阶段。",
+  "description": "传统图形管线由固定的输入装配阶段逐个读取索引、取出顶点，再交给顶点着色器处理。模型面数达到数百万之后，这一步难以并行扩展，程序也很难在早期成批丢弃看不见的三角形。网格着色器换了一种组织方式：像计算着色器那样以工作组运行，由开发者自行读取数据，直接输出一小批顶点和图元。\n\n## 以小网格为单位\n\n模型通常先被切成许多小网格（meshlet），每块只含几十到一百多个顶点和三角形，由一个工作组处理。输出数量有上限，例如 Direct3D 12 规定每组最多输出 256 个顶点和 256 个图元。\n\n## 可选的前置阶段\n\n在它之前还可以放一个任务着色器，Direct3D 中称为放大着色器。它决定要启动多少个网格着色器工作组，适合先整块剔除被挡住或背向相机的小网格，也能按距离选择细节层次。两者合起来，大致覆盖了顶点、几何和曲面细分阶段的职责。\n\n## 什么时候值得用\n\nVulkan 的扩展提案明确提醒，网格着色不一定比现有管线更快，它的目的是在性能尚可的前提下提供更大的灵活性，具体收益取决于硬件。场景简单、瓶颈在像素着色时，改写几何阶段意义不大。\n\n它也不同于 Unreal 的 Nanite：后者是完整的虚拟几何体系统，网格着色器只是这类系统可以利用的硬件功能。\n\n## 参考\n\n- [Microsoft DirectX 规范：Mesh Shader](https://microsoft.github.io/DirectX-Specs/d3d/MeshShader.html)\n- [Vulkan 文档：VK_EXT_mesh_shader 提案](https://docs.vulkan.org/features/latest/features/proposals/VK_EXT_mesh_shader.html)\n- [NVIDIA 技术博客：Turing 网格着色器介绍](https://developer.nvidia.com/blog/introduction-turing-mesh-shaders/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 25
+}

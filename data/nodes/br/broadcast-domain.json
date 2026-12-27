@@ -1,0 +1,40 @@
+{
+  "id": "broadcast-domain",
+  "name": "Broadcast Domain",
+  "aliases": [
+    "广播域",
+    "二层广播域",
+    "L2 Broadcast Domain"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "networking-concept"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "vlan",
+      "context": "VLAN 的作用就是把一张二层网络切成多个广播域，先理解广播域才看得懂它在划分什么。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "arp",
+      "context": "ARP 请求靠链路广播送达，能问到谁取决于广播域的边界。"
+    }
+  ],
+  "summary": "一台设备发出的二层广播帧所能到达的全部设备范围。",
+  "description": "广播域回答的是“一声喊话，谁能听见”。主机发出目的地址为 ff:ff:ff:ff:ff:ff 的以太网帧时，凡是会收到它的主机和接口都属于同一个广播域。ARP 查询地址、DHCP 寻找服务器都依赖这种喊话，所以广播域大致就是设备不经过路由器便能互相发现的范围。\n\n交换机遇到广播帧，会从接收端口以外的所有活动端口转发出去，因此单靠增加交换机只会让广播域越来越大。主机越多，每台机器被迫处理的无关广播也越多，《计算机网络：系统方法》据此指出二层网络难以无限扩展。\n\n## 怎样划分边界\n\n路由器不会把受限广播 255.255.255.255 转发到所连物理网络之外，是天然的边界。另一种办法是 VLAN：交换机只在同一 VLAN 的端口之间转发，RFC 5517 直接把一个 VLAN 称为一个广播域。\n\n## 与冲突域的区别\n\n冲突域讨论的是谁会和谁抢占同一段介质，属于共享链路上的发送问题；广播域讨论的是帧会被送到哪里。一台未划分 VLAN 的交换机，各端口之间不会互相冲突，却仍处在同一个广播域里。\n\n## 参考\n\n- [RFC 5517：私有 VLAN（VLAN 即广播域）](https://www.rfc-editor.org/rfc/rfc5517.html)\n- [Computer Networks: A Systems Approach：交换式以太网](https://book.systemsapproach.org/internetworking/ethernet.html)\n- [RFC 1812：IPv4 路由器要求](https://www.rfc-editor.org/rfc/rfc1812.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 38
+}

@@ -1,0 +1,51 @@
+{
+  "id": "simulated-annealing",
+  "name": "Simulated Annealing",
+  "abbreviation": "SA",
+  "aliases": [
+    "模拟退火",
+    "模拟退火算法",
+    "SA"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "mathematical-optimization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "optimization-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "metaheuristic",
+      "context": "以“温度”控制接受差解的概率，是单解搜索一类中的代表做法。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "monte-carlo-method",
+      "context": "用随机数生成候选改动，并按 Metropolis 准则随机决定是否接受。"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "local-search",
+      "context": "在邻域移动的基础上按温度概率接受变差的解，属于随机化的局部搜索。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "metropolis-hastings-algorithm",
+      "context": "在每个温度下采用 Metropolis 接受准则，使较差的解也有一定概率被保留。"
+    }
+  ],
+  "summary": "借鉴金属退火的随机搜索方法，以逐渐降低的概率接受较差的解。",
+  "description": "只接受改进的搜索很快会停在局部最优。模拟退火的办法是：偶尔也接受变差的一步，让搜索有机会翻过“山脊”；随着时间推移，这种机会越来越小，搜索最终稳定下来。名称来自金属加工中先加热、再缓慢冷却的退火工艺。\n\n## 核心规则\n\n每一步对当前解做一个随机小改动，算出目标值的变化 Δ（以最小化为例）：\n\n- Δ 小于等于 0：接受。\n- Δ 大于 0：以 `exp(−Δ / T)` 的概率接受，T 是当前温度。\n\n高温时，差解也常被接受，搜索范围大；低温时，几乎只接受改进。假设 Δ = 2，T = 10 时接受概率约为 82%，T = 0.5 时只有约 2%。这一接受规则称为 Metropolis 准则，部分软件采用形式略有不同的接受函数。\n\n以旅行商问题为例，解是城市的访问顺序，一次改动可以是把其中一段路线反转，Δ 就是总路程的变化。\n\n## 要调的东西\n\n初始温度、降温速度、每个温度停留多久，以及怎样产生邻居，都会影响结果。降温太快，行为接近只走下坡路；太慢则耗时。实践中应随时记录见过的最好解，而不是只返回最后一个解。\n\n理论上的收敛结论需要近乎无限的运行时间，实际计算中不能当作“保证全局最优”。Kirkpatrick 等人 1983 年的论文使它作为通用优化方法广为人知。它与材料学中的分子动力学退火模拟也不是一回事：这里的温度只是控制参数。\n\n## 参考\n\n- [Wolfram MathWorld：Simulated Annealing](https://mathworld.wolfram.com/SimulatedAnnealing.html)\n- [MathWorks：How Simulated Annealing Works](https://www.mathworks.com/help/gads/how-simulated-annealing-works.html)\n- [A History of Metaheuristics（退火法的来历与收敛性）](https://arxiv.org/abs/1704.00853)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 42
+}

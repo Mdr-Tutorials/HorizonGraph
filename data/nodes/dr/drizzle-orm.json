@@ -1,0 +1,55 @@
+{
+  "id": "drizzle-orm",
+  "name": "Drizzle ORM",
+  "aliases": [
+    "Drizzle 对象关系映射库",
+    "Drizzle"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "node-js-ecosystem"
+  ],
+  "domains": [
+    "databases",
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-data-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "object-relational-mapping"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "typescript",
+      "context": "表结构直接写成 TypeScript 代码，查询结果的类型由这些定义推导出来。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sql",
+      "context": "查询接口有意贴近 SQL 的写法，select、join、where 与语句结构大体对应。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "prisma",
+      "context": "同为 TypeScript 项目常用的数据访问库，一个贴近 SQL，一个以独立模式文件和更高层的客户端为中心。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "postgresql",
+      "context": "提供 PostgreSQL 的模式定义、查询与迁移支持，另支持 MySQL、SQLite 等。"
+    }
+  ],
+  "summary": "用 TypeScript 定义表结构、查询写法贴近 SQL 的 ORM 库。",
+  "description": "不少 ORM 想让开发者忘掉 SQL，结果遇到复杂查询时，既要懂 SQL，又要猜框架会生成什么。Drizzle 的取向相反：会写 SQL 的人看到它的代码，基本就知道最终执行的语句。\n\n## 使用方式\n\n表用 TypeScript 函数声明，例如列名、类型、主键和外键；这份代码同时是类型来源，查询返回的字段在编辑器里就能得到提示。读写有两套接口：一套模仿 SQL，适合联表与聚合；另一套是关系查询，适合一次取出“用户及其文章”这类嵌套结果。配套命令行工具 drizzle-kit 根据模式的变化生成迁移文件，也可以直接推送到开发库。\n\n它支持 PostgreSQL、MySQL、SQLite 等数据库，能在 Node.js、Bun、Deno 和一些边缘运行环境中使用。官方强调包体小、没有运行时依赖，这也是它常出现在无服务器项目中的原因。\n\n## 与 Prisma 怎么选\n\nPrisma 使用单独的模式文件，再生成客户端，接口离 SQL 较远；Drizzle 省去生成客户端这一步，但要求使用者理解 SQL。Prisma 官方的对比文档也以抽象层级来区分两者，不过那是竞争方的说法，性能与类型安全方面的结论宜自行验证。\n\n类型检查只管编译阶段，数据库里已有的脏数据和外部输入仍需在运行时校验。\n\n## 参考\n\n- [Drizzle 文档：Why Drizzle?](https://orm.drizzle.team/docs/overview)\n- [GitHub：drizzle-team/drizzle-orm](https://github.com/drizzle-team/drizzle-orm)\n- [Prisma 文档：Prisma ORM vs Drizzle](https://www.prisma.io/docs/orm/v7/more/comparisons/prisma-and-drizzle)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://orm.drizzle.team/docs/overview",
+  "abstraction_level": "framework_library",
+  "popular": 43
+}

@@ -1,0 +1,54 @@
+{
+  "id": "resilient-distributed-dataset",
+  "name": "Resilient Distributed Dataset",
+  "abbreviation": "RDD",
+  "display_primary": "RDD",
+  "display_secondary": "弹性分布式数据集",
+  "aliases": [
+    "弹性分布式数据集",
+    "RDD",
+    "Resilient Distributed Datasets"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "big-data-ecosystem"
+  ],
+  "domains": [
+    "data-engineering",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-systems"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "uc-berkeley",
+      "context": "由该校研究者提出：2010 年的 HotCloud 论文随 Spark 引入这一抽象，2012 年的 NSDI 论文作了系统阐述。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "data-shuffle",
+      "context": "遇到宽依赖时，子分区需要多个父分区的数据，必须在节点间重新分发。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "checkpointing",
+      "context": "血缘链过长时把数据写入稳定存储，避免故障后从头重算。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "matei-zaharia",
+      "context": "他是 2012 年 NSDI 论文的第一作者，与合作者共同提出这一抽象。"
+    }
+  ],
+  "summary": "只读、分区的分布式记录集合，靠记录来源在故障后重算。",
+  "description": "迭代算法会反复读取同一批数据。早期的 MapReduce 作业在步骤之间把结果写回磁盘，下一步再读出来，大量时间花在读写上。把中间结果留在内存里可以快得多，但机器一旦宕机，内存中的内容就没了。RDD 针对的正是这个矛盾。\n\n## 靠“配方”容错\n\nRDD 是一份只读、分区存放的记录集合，只能由稳定存储中的数据或其他 RDD 经确定性操作得到。系统不逐条复制数据，而是记下它是怎样算出来的，这份记录叫血缘。某个分区丢失时，只要沿血缘重新计算该分区即可。\n\n操作分两类：map、filter 等转换只登记步骤，不立即执行；count、collect 等行动才触发计算。初学者常因此困惑，为什么写了转换却没有任何反应。\n\n## 窄依赖与宽依赖\n\n若父分区至多被一个子分区使用，就是窄依赖，可在同一节点上连续完成，恢复也便宜。分组、一般的连接会让多个子分区依赖同一父分区，属于宽依赖，需要混洗，Spark 据此划分执行阶段。\n\n## 使用上的提醒\n\nRDD 默认不会常驻内存，要复用必须显式持久化。它适合批量的粗粒度变换，不适合大量零散的单条更新。处理有列结构的数据时，DataFrame 能得到更多自动优化，RDD 更适合需要精细控制的场景。\n\n## 参考\n\n- [Zaharia 等：Resilient Distributed Datasets（USENIX NSDI 2012）](https://www.usenix.org/conference/nsdi12/technical-sessions/presentation/zaharia)\n- [Apache Spark：RDD 编程指南](https://spark.apache.org/docs/latest/rdd-programming-guide.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 36
+}

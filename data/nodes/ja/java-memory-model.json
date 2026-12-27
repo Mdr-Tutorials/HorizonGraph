@@ -1,0 +1,52 @@
+{
+  "id": "java-memory-model",
+  "name": "Java Memory Model",
+  "abbreviation": "JMM",
+  "aliases": [
+    "Java 内存模型",
+    "JMM",
+    "JSR 133"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "jvm-ecosystem"
+  ],
+  "domains": [
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "specification"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "java",
+      "context": "作为 Java 语言规范第 17 章的一部分，规定线程间读写的语义。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "memory-model",
+      "context": "把可见性与顺序的一般概念落实为 Java 的具体规则。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "happens-before",
+      "context": "以先行发生关系判定一次写入是否必须对另一次读取可见。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sequential-consistency",
+      "context": "保证没有数据竞争的程序表现得如同按某个全局次序逐步执行。"
+    }
+  ],
+  "summary": "规定 Java 多线程程序中一次写入何时对其他线程可见的规范。",
+  "description": "一个线程把 `ready` 设为真，另一个线程循环检查它，却可能一直看不到变化，或者先看到 `ready` 而看不到之前写好的数据。原因是编译器和处理器都会重排、缓存内存操作。Java 内存模型规定哪些结果合法，让同一份代码在不同硬件上都有可推断的行为。\n\n## 先行发生规则\n\n核心是一种偏序关系。同一线程内，前面的操作先行发生于后面的操作；对同一把锁，解锁先行发生于随后的加锁；对 `volatile` 字段的写，先行发生于随后对它的读；`start()` 先行发生于新线程中的动作，线程结束先行发生于别人从 `join()` 返回。关系可以传递。两个冲突访问之间没有这种关系，就构成数据竞争。\n\n## 给程序员的保证\n\n只要程序在所有顺序一致的执行中都没有数据竞争，就可以当作各线程的操作依次交错来分析，不用考虑重排。不过，这不等于复合操作具有原子性，`count++` 仍需加锁或使用原子类。\n\n## 修订与辨析\n\n早期版本存在缺陷，`final` 字段的值甚至可能看起来发生变化。JSR 133 重新制定了规则，2004 年定稿。它谈的是线程间的可见性，与堆、栈、方法区等 JVM 运行时数据区是两回事。\n\n## 参考\n\n- [Java 语言规范（SE 21）第 17 章](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html)\n- [JSR 133 (Java Memory Model) FAQ](https://www.cs.umd.edu/~pugh/java/memoryModel/jsr-133-faq.html)\n- [JCP：JSR 133](https://jcp.org/en/jsr/detail?id=133)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "official_site": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html",
+  "abstraction_level": "runtime_vm",
+  "popular": 50
+}

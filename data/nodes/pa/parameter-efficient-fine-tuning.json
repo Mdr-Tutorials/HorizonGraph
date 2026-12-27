@@ -1,0 +1,37 @@
+{
+  "id": "parameter-efficient-fine-tuning",
+  "name": "Parameter-Efficient Fine-Tuning",
+  "abbreviation": "PEFT",
+  "aliases": [
+    "参数高效微调",
+    "高效微调",
+    "PEFT",
+    "Delta Tuning"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "open-source-ai-ecosystem"
+  ],
+  "domains": [
+    "deep-learning",
+    "natural-language-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "fine-tuning"
+    }
+  ],
+  "summary": "只训练少量参数、冻结其余权重的大模型微调方法总称。",
+  "description": "预训练模型动辄数十亿参数。若每个下游任务都做一次全量微调，不仅训练时要为全部权重保存梯度和优化器状态，还得为每个任务各存一份完整模型。参数高效微调换了一条路：基础模型的绝大部分权重保持不动，只学习一小组增量，任务之间共享同一个底座。\n\n## 三类做法\n\nDelta Tuning 综述按增量的来源把它们分成三组：\n\n- 增加式：插入新的可训练部件，例如 2019 年提出的适配器（Adapter）模块，以及前缀微调、提示微调这类软提示。\n- 指定式：不加新部件，只挑选原模型里的部分参数放开训练。\n- 重参数化式：把权重的变化量改写成更省参数的形式，LoRA 的低秩分解属于这一组。\n\nAdapter 论文在 GLUE 基准上报告，每个任务只新增约 3.6% 的参数，成绩与全量微调相差 0.4 个百分点以内。这是特定模型和任务上的结果，不能当作普遍保证。\n\n## 容易混淆的地方\n\nPEFT 既是这类方法的统称，也是 Hugging Face 一个 Python 库的名字，后者把 LoRA、前缀微调等多种方法收进统一接口，并与 Transformers、Diffusers、Accelerate 集成。另外，“高效”主要指可训练参数、训练显存和存储变少；前向计算仍要经过整个基础模型，所以推理并不会因此自动变快。\n\n## 参考\n\n- [Hugging Face：PEFT 文档](https://huggingface.co/docs/peft/index)\n- [Ding 等：Delta Tuning 综述](https://arxiv.org/abs/2203.06904)\n- [Houlsby 等：Parameter-Efficient Transfer Learning for NLP](https://arxiv.org/abs/1902.00751)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 46
+}

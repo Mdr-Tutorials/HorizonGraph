@@ -1,0 +1,43 @@
+{
+  "id": "cross-encoder",
+  "name": "Cross-Encoder",
+  "aliases": [
+    "交叉编码器",
+    "Cross Encoder",
+    "交互式编码器"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "open-source-ai-ecosystem",
+    "python-ecosystem"
+  ],
+  "domains": [
+    "information-retrieval",
+    "natural-language-processing",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "information-retrieval-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "transformer",
+      "context": "把查询与候选文本拼成一个输入序列，使两边的词在各层注意力中直接交互。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "dense-retrieval",
+      "context": "交叉编码器逐对打分、不能预存文档向量；稠密检索分别编码两边，适合先从大规模文档中召回。"
+    }
+  ],
+  "summary": "把两段文本一起送入模型，直接输出相关性分数的结构。",
+  "description": "判断一段文字是否回答了某个问题时，交叉编码器会把问题和文字拼在一起，交给同一个 Transformer 阅读。两边的词从第一层起就能互相参照，因此能利用词与词之间更细的对应关系。最后输出一个分数，而不是文本向量。\n\n与它对照的是**双编码器**，也叫双塔：查询和文档各自编码成向量，再比较距离。双编码器可以提前算好全部文档向量；交叉编码器的分数取决于具体的配对，换一个查询就得把所有候选重新算一遍。\n\nSentence Transformers 文档举过一个例子：要在 1 万个句子里两两比较，约有 5000 万种组合，用交叉编码器大约需要 65 小时，因此它不适合直接用来聚类或搜索整个语料库。\n\n## 常见用法\n\n实际系统通常先用 BM25 或双编码器取回少量候选，再由交叉编码器精排。2019 年一篇用 BERT 给段落重排的论文就采用这种方式：把查询作为句子 A、段落作为句子 B，对 BM25 取回的前 1000 段逐一打分。\n\n“重排”是检索流程中的一个环节，交叉编码器只是可用在那里的一种模型，大语言模型或 ColBERT 同样可以承担重排。还要注意，不同模型的分数范围和含义不同，跨模型比较绝对值没有意义。\n\n## 参考\n\n- [Sentence Transformers 文档：Cross-Encoders](https://sbert.net/examples/cross_encoder/applications/README.html)\n- [Passage Re-ranking with BERT](https://arxiv.org/abs/1901.04085)\n- [Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks](https://arxiv.org/abs/1908.10084)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 32
+}

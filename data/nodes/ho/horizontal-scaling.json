@@ -1,0 +1,44 @@
+{
+  "id": "horizontal-scaling",
+  "name": "Horizontal Scaling",
+  "aliases": [
+    "水平扩展",
+    "横向扩展",
+    "水平伸缩",
+    "Scale Out",
+    "Scaling Out"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cloud_native",
+    "public-cloud-ecosystem"
+  ],
+  "domains": [
+    "distributed-systems",
+    "cloud-infrastructure"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-architecture"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "load-balancing",
+      "context": "新增实例后要靠流量分发把请求分到各实例，否则容量用不上。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sharding",
+      "context": "有状态数据无法简单复制多份应对写入压力，需拆分到不同节点。"
+    }
+  ],
+  "summary": "靠增加机器或实例数量来提升系统处理能力。",
+  "description": "系统扛不住时有两条路：换一台更强的机器，或者再加几台一起干。后者就是水平扩展。前者称为垂直扩展，改动小，但受单机规格上限约束，升级往往还要短暂停机；水平扩展突破了单机上限，加减实例时其余实例可以继续服务，也顺带减少了单点故障。\n\n它并不是买来机器就能生效。对应用服务来说，最好任一实例都能处理任一请求，因此通常要做成无状态的：会话等数据放到共享存储，不留在某台机器的内存里。如果把用户固定绑定到某个实例，流量大的用户仍会压垮那一台，新加的机器却闲着。再由负载均衡器把请求分给各实例。\n\n数据层更难。读多的场景可以增加只读副本，写入多时则要分片，把不同的数据交给不同节点，随之而来的是跨分片查询和事务的麻烦。\n\n实例数翻倍，吞吐量未必翻倍。只要存在共享数据库、全局锁这类瓶颈或同步点，增加应用服务器只会让瓶颈更拥挤。所以扩展之前要先找到真正受限的那一环。\n\n水平扩展说的是方式，由人手动加机器也算；按指标自动增减实例则叫弹性伸缩，是在这种方式之上的自动化。\n\n## 参考\n\n- [Azure 架构中心：为横向扩展而设计](https://learn.microsoft.com/en-us/azure/architecture/guide/design-principles/scale-out)\n- [AWS Well-Architected：Horizontal scaling](https://wa.aws.amazon.com/wellarchitected/2020-07-02T19-33-23/wat.concept.horizontal-scaling.en.html)\n- [Azure 架构中心：自动缩放最佳实践](https://learn.microsoft.com/en-us/azure/architecture/best-practices/auto-scaling)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 48
+}

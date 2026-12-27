@@ -1,0 +1,45 @@
+{
+  "id": "dtrace",
+  "name": "DTrace",
+  "aliases": [
+    "DTrace 动态追踪",
+    "动态追踪框架 DTrace"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "operating_systems"
+  ],
+  "domains": [
+    "operating-systems",
+    "systems-programming"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "testing-and-quality-tool"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "sun-microsystems",
+      "context": "由 Sun 的 Solaris 内核开发人员设计，并首先集成进 Solaris。"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "solaris",
+      "context": "最初为该系统开发，用于生产环境的动态插桩。"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "freebsd",
+      "context": "已移植到 FreeBSD，内核默认配置包含支持。"
+    }
+  ],
+  "summary": "起源于 Solaris 的动态追踪工具，可在运行中的系统上按需插入观测点。",
+  "description": "线上系统变慢时，往往不能停机，也不敢换上调试版本。DTrace 为这种场合而设计：需要观察时在内核或应用程序中临时启用探针，看完便撤掉，不必重新编译或重启。它由 Sun 的 Bryan Cantrill、Michael Shapiro 和 Adam Leventhal 开发，2004 年发表于 USENIX 会议。\n\n## 怎样工作\n\n探针由不同的提供者给出，例如 fbt 覆盖内核函数的进入与返回，syscall 覆盖系统调用。使用者用名为 D 的脚本语言写明三件事：监听哪个探针、满足什么条件、触发后做什么。D 与 C 相似，但和通用编程语言 D 不是同一门语言。\n\n脚本在用户态编译成中间格式，再交给内核中的 DTrace 组件执行。数据可在内核里直接聚合成计数或分布，不用把每条事件都搬出来再处理。\n\n论文强调两项要求：没有启用时，对系统没有探针开销；启用后，即使脚本写错也不应使系统崩溃。启用大量高频探针仍会拖慢机器，“零开销”只指未启用的状态。\n\n## 在各系统上的情况\n\nFreeBSD 自带支持，微软也将它移植到了 Windows。不同系统的提供者和参数并不一致，脚本换平台后可能需要修改。Linux 上与它定位相近的工具有基于 eBPF 的 bpftrace，后者的语言借鉴了 DTrace，但底层是另一套实现。\n\n## 参考\n\n- [Cantrill 等：Dynamic Instrumentation of Production Systems（USENIX 2004）](https://www.usenix.org/legacy/event/usenix04/tech/general/full_papers/cantrill/cantrill_html/)\n- [FreeBSD Handbook：DTrace](https://docs.freebsd.org/en/books/handbook/dtrace/)\n- [Microsoft Learn：DTrace on Windows](https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/dtrace)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "kernel_os",
+  "popular": 22
+}

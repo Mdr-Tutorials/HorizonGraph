@@ -1,0 +1,64 @@
+{
+  "id": "diffie-hellman",
+  "name": "Diffie–Hellman Key Exchange",
+  "aliases": [
+    "迪菲-赫尔曼密钥交换",
+    "DH 密钥交换",
+    "迪菲-赫尔曼算法",
+    "Diffie-Hellman",
+    "DHE",
+    "ECDH",
+    "ECDHE"
+  ],
+  "type": "protocol",
+  "ecosystems": [
+    "cryptography-pki-ecosystem"
+  ],
+  "domains": [
+    "cryptography",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "security-protocol"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "key-exchange"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "martin-hellman",
+      "context": "他与惠特菲尔德·迪菲在 1976 年的论文中公开发表了这一方法。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "discrete-logarithm-problem",
+      "context": "窃听者只看到双方的公开值，要得出私密指数就得求解离散对数。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "whitfield-diffie",
+      "context": "与 Martin Hellman 在 1976 年的论文中发表，Ralph Merkle 的独立工作也对其有贡献。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "group-theory",
+      "context": "双方在同一个循环群中对生成元做幂运算，依靠幂的可交换性得到相同的共享值。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "exponentiation-by-squaring",
+      "context": "双方各自计算以私密数为指数的模幂，大指数下需依靠反复平方完成。"
+    }
+  ],
+  "summary": "双方只交换公开值，就能各自算出同一共享密钥的密钥协商协议。",
+  "description": "迪菲-赫尔曼密钥交换让两个从未见过面的人，在全程被监听的线路上得到一把只有彼此知道的密钥。它由迪菲和赫尔曼于 1976 年公开发表。\n\n## 步骤\n\n1. 双方约定公开的大素数 p 和底数 g。\n2. 甲秘密选取 a，发送 g^a mod p；乙秘密选取 b，发送 g^b mod p。\n3. 甲把收到的值再做 a 次方，乙做 b 次方，两人都得到 g^(ab) mod p。\n\n监听者看得到 p、g 和两个中间结果，但要得到 a 或 b，就得解离散对数。算出的共享值还要经过密钥派生函数处理，才用作加密密钥。\n\n## 变体\n\n- DHE：每次会话使用临时的 a 和 b，用完即弃，从而具有前向保密。\n- ECDH：把乘方换成椭圆曲线上的点乘，密钥更短、计算更快；加上临时密钥就是 ECDHE。X25519 是在 Curve25519 上的具体实例。\n\n## 单独使用不够\n\n协议本身不确认对方是谁。中间人可以分别与两边各做一次交换，然后在当中转发并读取内容，所以 TLS 会让服务器用证书对应的私钥为握手签名。\n\n参数大小同样重要。2015 年公布的 Logjam 攻击能把某些 TLS 连接降级到 512 位参数并加以破解，研究者建议服务器至少使用 2048 位的群。\n\n它也不是加密算法，不能直接加密消息，产出的只是一把密钥。足够大的量子计算机能够破解它，因此新协议开始把它与抗量子算法混合使用。\n\n## 参考\n\n- [Diffie、Hellman：New Directions in Cryptography（PDF）](https://ee.stanford.edu/~hellman/publications/24.pdf)\n- [Weak Diffie-Hellman 与 Logjam 攻击](https://weakdh.org/)\n- [RFC 9846：TLS 1.3 协议](https://datatracker.ietf.org/doc/html/rfc9846)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "runtime_vm",
+  "popular": 48
+}

@@ -1,0 +1,59 @@
+{
+  "id": "bullet-physics",
+  "name": "Bullet Physics",
+  "aliases": [
+    "Bullet 物理引擎",
+    "Bullet Physics SDK",
+    "Bullet3"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "game-runtime-ecosystem",
+    "robotics-ecosystem",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "game-development",
+    "robotics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "general-utility-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "physics-engine",
+      "context": "以 C++ 库的形式提供实时碰撞检测和多种物理模拟。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "rigid-body-dynamics",
+      "context": "提供刚体世界、力与关节约束的求解。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "physx",
+      "context": "两者都是可嵌入游戏与机器人仿真的三维物理库，Bullet 由社区开源维护，PhysX 由 NVIDIA 主导。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "gjk-algorithm",
+      "context": "窄相检测中的 btGjkPairDetector 用 GJK 求凸体间的最近点。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "mujoco",
+      "context": "两者都用于机器人与强化学习的接触动力学仿真，研究者常在其间选型。"
+    }
+  ],
+  "summary": "开源的三维碰撞检测与物理模拟库，PyBullet 是其 Python 接口。",
+  "description": "Bullet 是一套用 C++ 编写的物理模拟库，官方仓库列出的用途包括虚拟现实、游戏、视觉特效、机器人和机器学习。主要作者是 Erwin Coumans，代码采用宽松的 zlib 许可证，可以放进商业软件。\n\n## 两类使用者\n\n游戏和特效开发者把它链接进自己的程序：建立世界，加入碰撞形状与刚体，设置铰链等约束，然后逐步推进。它只管计算，渲染要由宿主程序完成。\n\n研究者更多通过 PyBullet 接触它。这是官方提供的 Python 模块，用 `pip install pybullet` 即可安装，可以加载机器人模型、控制关节、读取接触力，并附带若干强化学习示例环境。项目自述中也明确推荐机器人、强化学习和 VR 用户使用这一接口。\n\n## 选用时的考虑\n\n- 基础库只要求符合 C++ 2003 的编译器，在 Windows、Linux、macOS、iOS、Android 上测试过。\n- 仓库里的 OpenCL GPU 流水线标注为实验性质，不应当作默认能力。\n- 物理参数与真实世界存在差距，在仿真中训练好的策略搬到实体机器人上，往往还要做参数随机化或重新标定。\n\n它与 PhysX 功能相近，差别主要在维护方式、GPU 支持和周边工具；与 Box2D 的区别更直接：Box2D 只处理二维。\n\n## 参考\n\n- [Bullet Physics SDK 官方仓库](https://github.com/bulletphysics/bullet3)\n- [PyBullet 快速入门指南（官方仓库 PDF）](https://github.com/bulletphysics/bullet3/blob/master/docs/pybullet_quickstartguide.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/bulletphysics/bullet3",
+  "abstraction_level": "framework_library",
+  "popular": 33
+}

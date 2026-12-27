@@ -1,0 +1,49 @@
+{
+  "id": "introsort",
+  "name": "Introsort",
+  "aliases": [
+    "内省排序",
+    "内省式排序",
+    "Introspective Sort"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "data-structures-and-algorithms"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "algorithm"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "sorting-algorithm"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "quick-sort",
+      "context": "大多数情况下按快速排序的方式选取基准并划分。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "heap-sort",
+      "context": "划分层数超过上限时，对剩余区间改用堆排序以保证最坏时间。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "insertion-sort",
+      "context": "常见实现对很短的区间用插入排序收尾，以减少递归开销。"
+    }
+  ],
+  "summary": "以快速排序为主、递归过深时改用堆排序的混合排序算法。",
+  "description": "快速排序平均很快，但遇到不利的输入时，每次划分都极不均匀，时间会退化到平方级。堆排序在最坏情况下也是 O(n log n)，平均却比快速排序慢。内省排序把两者接起来：平时用快速排序，发现情况不对再换堆排序。\n\n## 怎么发现情况不对\n\n算法记录划分的层数。正常情况下，层数与 log n 同阶；超过预设上限，说明划分持续失衡，就对当前这一段改用堆排序。于是最坏时间降为 O(n log n)，平均速度仍与快速排序相当。\n\nDavid Musser 在 1997 年发表的论文中提出这种方法，并把同样的思路用于选择第 k 小的元素。\n\n## 标准库里的样子\n\n实际实现还会加入插入排序，因为元素很少时它的开销更小：\n\n- GCC 的 C++ 标准库实现 `std::sort` 时，把深度上限设为 2·log₂n 的整数近似，最后用插入排序收尾。\n- .NET 的 `Array.Sort` 从 .NET Framework 4.5 起采用这种做法：分段不超过 16 个元素时用插入排序，划分次数超过 2·log n 时用堆排序，其余用快速排序。\n\n这些阈值是各自实现的选择，不属于算法定义。\n\n## 边界\n\n它不稳定，相等元素的先后次序可能改变；需要保持次序时，应选归并排序或 Timsort 一类的稳定算法。它也不会利用数据中已有的有序片段。\n\n## 参考\n\n- [Musser：Introspective Sorting and Selection Algorithms](https://www.cs.rpi.edu/~musser/gp/introsort.ps)\n- [Microsoft Learn：Array.Sort](https://learn.microsoft.com/en-us/dotnet/api/system.array.sort)\n- [GCC 源码：stl_algo.h](https://raw.githubusercontent.com/gcc-mirror/gcc/master/libstdc%2B%2B-v3/include/bits/stl_algo.h)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 26
+}

@@ -1,0 +1,41 @@
+{
+  "id": "one-way-function",
+  "name": "One-Way Function",
+  "abbreviation": "OWF",
+  "aliases": [
+    "单向函数",
+    "OWF"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cryptography-pki-ecosystem"
+  ],
+  "domains": [
+    "cryptography",
+    "theoretical-computer-science"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cryptography-concept"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "csprng",
+      "context": "伪随机生成器的存在性与单向函数等价，先懂后者才能理解其安全依据。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "digital-signature",
+      "context": "数字签名的存在性建立在单向函数之上。"
+    }
+  ],
+  "summary": "容易计算、却难以由输出反推任一原像的函数。",
+  "description": "单向函数正着算很快，反着算在计算上不可行。准确地说：随机选取输入 x 算出 f(x)，再把 f(x) 交给任何高效的随机算法，它能找到某个映射到同一输出的输入的概率都小到可以忽略。\n\n定义里有两处细节常被忽略。难度针对随机输入，只在少数输入上难算并不够。另外，攻击者不必找回原来的 x，找到任意一个原像就算成功。\n\n## 候选例子\n\n把两个大素数相乘很容易，由乘积求因子则被认为很难；模幂运算容易，求离散对数则被认为很难。这些只是公认的候选，难度来自多年研究没有找到高效算法，并非来自证明。\n\n## 存在性仍是未解问题\n\n单向函数是否存在，至今没有证明。如果存在，就能推出 P 不等于 NP；反过来，P 不等于 NP 却不足以保证它存在，因为后者只涉及最坏情况。\n\n理论上它又是很弱的起点。已经证明，单向函数存在与伪随机生成器存在等价，也与私钥加密、数字签名和承诺方案等的存在等价。\n\n## 区分\n\n- 密码学哈希函数除难以求原像外，还要求难以找到碰撞，条件更多，不能与单向函数画等号。\n- 陷门函数是带\"后门\"的单向函数，知道秘密信息就能求逆，公钥加密需要的是这一类。\n\n## 参考\n\n- [波士顿大学密码学讲义：General One-Way and Trapdoor Functions](https://www.cs.bu.edu/~reyzin/teaching/cryptonotes/notes-6.pdf)\n- [Trevisan 讲义：伪随机生成器与单向函数](https://theory.stanford.edu/~trevisan/cs278-04/notes/lecture12.pdf)\n- [Liu、Pass：On One-way Functions and Kolmogorov Complexity](https://eprint.iacr.org/2020/423)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

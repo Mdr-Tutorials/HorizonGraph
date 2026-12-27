@@ -1,0 +1,43 @@
+{
+  "id": "design-for-testability",
+  "name": "Design for Testability",
+  "abbreviation": "DFT",
+  "aliases": [
+    "可测性设计",
+    "可测试性设计",
+    "DFT",
+    "Design for Test",
+    "Design for Testing"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "digital-design"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "digital-design-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "shift-register",
+      "context": "测试模式下把触发器串成扫描链，像移位寄存器那样逐位送入激励、移出结果。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "jtag",
+      "context": "边界扫描按 IEEE 1149.1 在引脚处加入测试单元，用于检查板级连接。"
+    }
+  ],
+  "summary": "在芯片中预先加入测试结构，使制造缺陷容易被检出的设计方法。",
+  "description": "可测性设计（DFT）指在设计芯片时就加入专供测试的结构，让出厂检测能够有效发现制造缺陷。芯片做好以后，外界只能接触有限的引脚，内部节点既难以设成想要的值，也难以观察；若不提前准备，许多缺陷根本测不到。\n\n## 三类常用手段\n\n扫描链把普通触发器换成带选择端的扫描触发器。测试时它们首尾相接成一条移位寄存器：先移入一组数值，让电路按正常方式走一拍，再把结果移出比对。这样，难测的时序电路就转化为一段段组合逻辑的测试。\n\n自动测试向量生成（ATPG）由软件完成，它依据故障模型寻找能暴露缺陷的输入，常见模型有“固定为 0 或 1”的固定型故障，以及反映速度问题的跳变故障。\n\n内建自测试（BIST）把产生激励和检查响应的电路放进芯片，存储器阵列尤其常用，产品投入使用后也能再次自检。\n\n## 代价与边界\n\n测试结构要占面积，也可能影响时序，所以要在故障覆盖率和成本之间权衡。DFT 回答的是“这一颗有没有造坏”，不是“设计本身对不对”，后者属于功能验证。\n\n缩写 DFT 还可指离散傅里叶变换和密度泛函理论；软件工程所说的可测试性也是另一个话题。\n\n## 参考\n\n- [Synopsys：What is Design for Test (DFT)?](https://www.synopsys.com/glossary/what-is-design-for-test.html)\n- [OpenROAD 文档：DFT: Design for Testing](https://openroad.readthedocs.io/en/latest/main/openroad/dft/README.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 22
+}

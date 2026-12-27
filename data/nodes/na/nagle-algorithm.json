@@ -1,0 +1,35 @@
+{
+  "id": "nagle-algorithm",
+  "name": "Nagle's Algorithm",
+  "aliases": [
+    "Nagle 算法",
+    "纳格算法",
+    "Nagle Algorithm"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "networking-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "tcp",
+      "context": "它规定 TCP 发送端何时可以发出不足一个报文段的小块数据。"
+    }
+  ],
+  "summary": "TCP 发送端合并零碎小数据、减少小包数量的规则。",
+  "description": "远程终端里每敲一个键就产生 1 字节数据，加上 40 字节的 TCP/IP 头部，一个包有 41 字节，有效内容却只有 1 字节。1984 年，John Nagle 在 RFC 896 中讨论了这个“小包问题”，指出在负载较重的网络上，这种开销会加剧拥塞。\n\n他给出的规则很短：连接上如果还有未被确认的数据，新来的小块数据先留在缓冲区，直到之前的数据得到确认，或者攒够一个最大长度的报文段再发。规则不需要定时器，而且能自行适应网络。往返时间短时确认回来得快，几乎感觉不到等待；往返时间长时，自然会合并更多数据。\n\n## 与延迟确认的冲突\n\n接收端为了少发确认，可能会稍等片刻再回复。假如应用把一次请求拆成两次小写入，发送端便在等确认，接收端则在等更多数据，双方白白停顿一小段时间。规范 RFC 9293 也承认两者的相互作用可能有问题。\n\n## 何时关闭\n\n规范要求实现必须允许应用按连接关闭该算法，在 Linux 等系统中对应套接字选项 `TCP_NODELAY`。交互式游戏、远程控制和小消息 RPC 往往会这样做。更根本的办法是由应用先把一条完整消息拼好，再一次写入。\n\n它控制的是小包的发送时机，不负责判断网络能承受多大流量，后者属于拥塞控制。\n\n## 参考\n\n- [RFC 896：IP/TCP 互联网络中的拥塞控制](https://www.rfc-editor.org/rfc/rfc896.html)\n- [RFC 9293：传输控制协议（TCP）](https://www.rfc-editor.org/rfc/rfc9293.html)\n- [Linux man-pages：tcp(7)](https://man7.org/linux/man-pages/man7/tcp.7.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "kernel_os",
+  "popular": 28
+}

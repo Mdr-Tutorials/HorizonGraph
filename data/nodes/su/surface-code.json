@@ -1,0 +1,51 @@
+{
+  "id": "surface-code",
+  "name": "Surface Code",
+  "aliases": [
+    "表面码",
+    "表面编码",
+    "平面码"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "quantum-computing",
+    "information-theory"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "quantum-computing-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "quantum-error-correction",
+      "context": "是稳定子码的一种具体构造，把一个逻辑比特分散编码在二维网格的许多物理比特上。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "quantum-measurement",
+      "context": "反复测量相邻数据比特的 X 型和 Z 型校验，由结果变化推断错误位置而不读出逻辑信息。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cnot-gate",
+      "context": "辅助比特通过与四周数据比特的受控非门收集校验信息，再被测量。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "topological-quantum-computing",
+      "context": "两者同样借助拓扑来抵抗局部错误：拓扑量子计算依靠特殊物态中的任意子，表面码在普通量子比特上持续测量并译码。"
+    }
+  ],
+  "summary": "把逻辑量子比特编码在二维物理比特网格上的拓扑量子纠错码。",
+  "description": "量子比特容易出错，又不能直接复制备份。表面码的办法是把一个逻辑比特的信息铺在一片二维网格上，网格里一部分是数据比特，另一部分专门用来做校验。\n\n每个校验比特只与身边的数据比特相互作用，然后被测量。测量结果只说明“附近几个比特的奇偶关系是否改变”，不会泄露逻辑信息。译码程序根据哪些校验值发生了翻转，推断最可能出错的位置，修正可以只记在经典软件里。\n\n## 为什么受青睐\n\n它只要求相邻比特之间有门操作，适合平面芯片；能容忍的错误率也相对较高。Fowler 等人 2012 年的综述指出，每步操作的错误率约达 1% 时仍可工作，具体阈值取决于电路和噪声模型。\n\n错误率低于阈值时，网格越大，逻辑错误率下降得越快。码距表示网格的尺度，大致等于造成逻辑错误所需的最短错误链长度。谷歌在 2024 年公布的实验中，码距每增加 2，逻辑错误率约降为原来的 1/2.14，说明硬件进入了阈值以下的区间。\n\n## 代价与混淆\n\n主要代价是比特数量：同一篇综述估计，一个实用的逻辑比特大约需要一千到一万个物理比特。\n\n它源自 Kitaev 的环面码，因此常被称为拓扑码，但这里的“拓扑”指编码方式，运行在普通超导等比特上即可，与依靠任意子物质态的拓扑量子计算不是一回事。\n\n## 参考\n\n- [Fowler 等：Surface codes: Towards practical large-scale quantum computation](https://arxiv.org/abs/1208.0928)\n- [Dennis 等：Topological quantum memory](https://arxiv.org/abs/quant-ph/0110143)\n- [Google：Quantum error correction below the surface code threshold](https://arxiv.org/abs/2408.13687)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 38
+}

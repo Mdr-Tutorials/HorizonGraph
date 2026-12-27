@@ -1,0 +1,36 @@
+{
+  "id": "parsing-expression-grammar",
+  "name": "Parsing Expression Grammar",
+  "abbreviation": "PEG",
+  "aliases": [
+    "解析表达式文法",
+    "解析表达文法",
+    "PEG 文法"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "compilers"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-mechanism"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "memoization",
+      "context": "记忆每个位置上各规则的结果，可以保证线性时间解析。"
+    }
+  ],
+  "summary": "以有序选择描述语法、天然没有歧义的形式文法。",
+  "description": "解析表达式文法由 Bryan Ford 在 2004 年的论文中提出，写法很像带正则符号的上下文无关文法，含义却不同。上下文无关文法说明怎样“生成”一门语言的所有句子，PEG 说明怎样“识别”一段输入，可以看作对自顶向下解析器的形式描述。\n\n## 有序选择\n\n关键差别在选择运算。上下文无关文法的 `A → a b | a` 不分先后，两种写法等价。PEG 用斜杠表示按顺序尝试，第一个成功的分支立即生效，不再考虑其余。因此 `A ← a b / a` 能识别两种输入，而 `A ← a / a b` 的第二个分支永远没有机会成功，因为凡是以 a 开头的输入都已被第一个分支接走。\n\n这样一来，一段输入至多对应一棵语法树，“悬空 else”之类的歧义不会出现。代价是分支次序成了文法含义的一部分，写错次序不会得到冲突提示，只会悄悄匹配到别的结果。\n\n## 其他特点\n\n重复运算总是尽量多吃，不会为了让后面成功而退回。语法谓词可以向前查看而不消耗输入。词法和语法能写在同一份文法里。任何 PEG 都能用记忆化解析器在线性时间内完成，只是要用额外内存换取。左递归规则在原始定义中不可用，部分工具为此做了扩展。\n\nPEG 能描述一些非上下文无关的语言，不能简单视为后者的子集。CPython 从 3.9 起改用基于 PEG 的解析器，取代原先的 LL(1) 解析器。\n\n## 参考\n\n- [Bryan Ford：Parsing Expression Grammars（POPL 2004）](https://pdos.csail.mit.edu/papers/parsing:popl04.pdf)\n- [Python 3.9 更新说明](https://docs.python.org/3/whatsnew/3.9.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 22
+}

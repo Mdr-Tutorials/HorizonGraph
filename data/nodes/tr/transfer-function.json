@@ -1,0 +1,48 @@
+{
+  "id": "transfer-function",
+  "name": "Transfer Function",
+  "aliases": [
+    "传递函数",
+    "系统函数",
+    "转移函数",
+    "传输函数"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "industrial-automation-ecosystem",
+    "embedded-ecosystem"
+  ],
+  "domains": [
+    "control-theory",
+    "signal-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "robotics-method"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "laplace-transform",
+      "context": "连续系统在零初始条件下，输出与输入的拉普拉斯变换之比就是传递函数。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "z-transform",
+      "context": "离散系统以 Z 变换代替拉普拉斯变换，得到以 z 为变量的传递函数。"
+    },
+    {
+      "relation_type": "describes",
+      "target_id": "linear-time-invariant-system",
+      "context": "概括线性时不变系统从输入到输出的关系，不涉及内部变量。"
+    }
+  ],
+  "summary": "以输出与输入变换之比描述线性时不变系统的函数。",
+  "description": "传递函数把一个动态系统压缩成一个关于复变量 s 的式子。对线性时不变系统，假设初始条件为零，把输出的拉普拉斯变换除以输入的拉普拉斯变换，所得比值只取决于系统本身，与具体输入无关。原本要解的微分方程于是变成代数运算。\n\n## 从式子里看出什么\n\n以 RC 低通电路为例，传递函数是 1/(RCs + 1)。分母为零的点叫极点，分子为零的点叫零点。极点决定自由响应的形态：全部位于复平面左半边时，系统稳定；越靠近虚轴，衰减越慢。把 s 换成 jω，就得到系统对各频率正弦信号的放大与相移，也就是伯德图所画的内容。\n\n## 拼接系统\n\n两个环节串联，传递函数相乘；并联则相加；构成负反馈时，闭环传递函数等于前向通路除以“1 加环路增益”。工程师借助方框图，就能推算复杂回路的整体特性。实际对象没有现成方程时，也可以通过测量频率响应反推传递函数。\n\n## 适用边界\n\n它只描述输入输出关系。若分子和分母有因子相消，内部可能存在看不到的不稳定模态，这时要回到状态空间模型检查。非线性或时变系统一般没有这种意义上的传递函数。神经网络文献里偶尔把激活函数也叫 transfer function，那是逐点作用的非线性函数，与此处含义不同。\n\n## 参考\n\n- [Åström 与 Murray：传递函数](https://fbswiki.org/wiki/index.php/Transfer_Functions)\n- [MIT OCW 2.14：反馈控制系统分析与设计](https://ocw.mit.edu/courses/2-14-analysis-and-design-of-feedback-control-systems-spring-2014/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

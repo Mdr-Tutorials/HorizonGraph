@@ -1,0 +1,47 @@
+{
+  "id": "deep-learning-compiler",
+  "name": "Deep Learning Compiler",
+  "aliases": [
+    "深度学习编译器",
+    "DL 编译器",
+    "机器学习编译器",
+    "ML Compiler"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "dl-framework-ecosystem",
+    "gpu-computing"
+  ],
+  "domains": [
+    "compilers",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-mechanism"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "compiler"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ir",
+      "context": "通常采用多层中间表示，分别承载图级与算子级优化。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "constant-folding",
+      "context": "在图级优化中提前算出输入全为常量的节点。"
+    }
+  ],
+  "summary": "把神经网络模型编译为特定硬件高效代码的编译器。",
+  "description": "深度学习框架描述的是“做哪些张量运算”，硬件需要的却是具体指令。早期主要靠人工编写的算子库衔接二者，每多一种芯片或算子组合，就多一份移植和调优工作。深度学习编译器以模型为输入，自动生成面向不同硬件的优化代码。\n\n## 多层表示\n\n与普通编译器相比，它的突出特点是多层中间表示。高层把模型看作计算图，节点是卷积、矩阵乘等算子，适合做算子融合、常量折叠和数据布局调整；低层展开为循环与内存访问，处理分块、并行和指令映射，最后再交给硬件相关的后端。\n\n算子融合是典型收益来源：几个逐元素运算若各自执行，每一步都要把中间结果写回内存再读出，合成一个计算核后就能省去这些往返。\n\n## 具体例子\n\nXLA 接收来自 PyTorch、TensorFlow 与 JAX 的模型，面向 GPU、CPU 及机器学习加速器编译。TorchInductor 是 PyTorch 中 `torch.compile` 默认使用的编译器，它从捕获到的计算图生成代码。TVM 则侧重把训练好的模型部署到多种设备。\n\n## 边界\n\n它不会改变模型学到了什么，关注的是同一模型如何运行得更快、更省。编译本身需要时间，如果输入形状频繁变化引发重复编译，收益可能被抵消。推理引擎还要负责请求调度、批处理等运行期工作，编译器往往只是其中一环。\n\n## 参考\n\n- [The Deep Learning Compiler: A Comprehensive Survey](https://arxiv.org/abs/2002.03794)\n- [PyTorch：torch.compiler](https://docs.pytorch.org/docs/main/user_guide/torch_compiler/torch.compiler.html)\n- [OpenXLA：XLA 仓库](https://github.com/openxla/xla)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 36
+}

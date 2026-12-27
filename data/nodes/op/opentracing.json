@@ -1,0 +1,42 @@
+{
+  "id": "opentracing",
+  "name": "OpenTracing",
+  "aliases": [
+    "OpenTracing 追踪标准",
+    "OpenTracing API",
+    "开放追踪标准"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "cloud_native"
+  ],
+  "domains": [
+    "devops",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "api-specification"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "distributed-tracing",
+      "context": "把跨服务请求表示为由多个 Span 组成的追踪，并规定其创建与传递接口。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "cncf",
+      "context": "曾是 CNCF 项目，2022 年 1 月由技术监督委员会批准归档。"
+    }
+  ],
+  "summary": "已归档的分布式追踪接口标准，后并入 OpenTelemetry。",
+  "description": "早期的追踪系统各有自己的埋点接口。框架作者若想支持追踪，就得选定一家；用户更换系统，又要重新埋点。OpenTracing 只定义一套与厂商无关的接口，应用和框架面向它编写，具体由哪个追踪系统接收，通过更换 Tracer 配置决定。\n\n## 三个核心对象\n\n- Tracer：创建 Span，并负责把上下文写入或读出请求载体。\n- Span：一段有名称、起止时间的操作，可附加标签和日志。\n- SpanContext：跨进程传递的标识与随行数据（Baggage）。\n\nSpan 之间有两种引用。父操作在某种程度上依赖子操作的结果，用 ChildOf；只是由前者引发、并不等待结果，用 FollowsFrom。\n\n## 它没有规定的部分\n\nOpenTracing 是接口规范，不是追踪后端，也没有统一请求头的格式或上报数据的协议。因此两个使用不同追踪系统的服务，即使都遵循 OpenTracing，也不一定能把链路接起来。这一缺口后来由 W3C Trace Context 等标准填补。\n\n## 现状\n\n它与 OpenCensus 合并成了 OpenTelemetry。2022 年 1 月 31 日，CNCF 宣布将其归档，官网也提示用户迁移。OpenTelemetry 曾规定兼容用的垫片（shim），让旧的 OpenTracing 埋点继续工作，便于分步替换；但这项兼容要求已在 2026 年 3 月弃用，已有垫片可以继续维护，新的实现不再需要提供。新项目不应再选用它，学习它主要是为了读懂旧代码。\n\n## 参考\n\n- [OpenTracing 规范](https://github.com/opentracing/specification/blob/master/specification.md)\n- [CNCF：CNCF Archives the OpenTracing Project](https://www.cncf.io/blog/2022/01/31/cncf-archives-the-opentracing-project/)\n- [OpenTelemetry：OpenTracing Compatibility](https://opentelemetry.io/docs/specs/otel/compatibility/opentracing/)",
+  "status": "historical",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://opentracing.io/",
+  "abstraction_level": "framework_library",
+  "popular": 32
+}

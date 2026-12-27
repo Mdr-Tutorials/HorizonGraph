@@ -1,0 +1,47 @@
+{
+  "id": "gsm8k",
+  "name": "GSM8K",
+  "aliases": [
+    "GSM8K 小学数学推理基准",
+    "小学数学应用题数据集",
+    "Grade School Math 8K"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "llm-agent-ecosystem",
+    "open-source-ai-ecosystem"
+  ],
+  "domains": [
+    "natural-language-processing",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "dataset"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "openai"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "benchmark",
+      "context": "划定训练集与测试集，并以最终数值是否正确作为统一判分依据。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "math-dataset",
+      "context": "同为数学推理测试；GSM8K 是小学应用题，MATH 取自高中数学竞赛，难度更高。"
+    }
+  ],
+  "summary": "OpenAI 发布的约 8500 道小学数学应用题，用于评测语言模型的多步推理。",
+  "description": "语言模型能写流畅的文章，却常在“买三支笔、找回多少钱”这类题上出错，因为多步计算中一步错便全盘皆错。为了诊断这一弱点，OpenAI 在 2021 年的论文 Training Verifiers to Solve Math Word Problems 中发布了 GSM8K。\n\n数据集由人工编写的英文应用题组成，论文概称训练题 7500 道、测试题 1000 道，实际发布的文件分别为 7473 道和 1319 道。每题需要 2 到 8 步，只用加减乘除，题目设计为聪明的中学生应能全部做对。答案以自然语言写出逐步解法，最后一行用 `####` 标出数值；中间算式带有 `<<48+24=72>>` 形式的标注，便于训练时调用计算器。评测通常只比对最终数值，因此推理过程有误而答案碰巧正确的情况不会被发现。\n\n原论文还用它展示了“验证器”方法：先生成许多候选解，再由另一个模型打分选出最好的。训练数据充足时，效果明显优于单纯微调；数据较少时则没有优势。\n\n解读分数需要谨慎。题目公开已久，可能混入训练语料。2024 年有研究者按相同风格另编了 GSM1k，部分模型在新题上的准确率最多下降约 8%，但不少前沿模型几乎没有过拟合迹象。如今数据集页面收录的成绩中已有超过 90% 的，它对强模型的区分度有限。它考查的是小学算术应用题，不能代表竞赛数学或证明能力。\n\n## 参考\n\n- [Cobbe 等，2021：GSM8K 论文](https://arxiv.org/abs/2110.14168)\n- [Hugging Face：openai/gsm8k 数据集页面](https://huggingface.co/datasets/openai/gsm8k)\n- [GSM1k：小学算术表现的仔细检验](https://arxiv.org/abs/2405.00332)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/openai/grade-school-math",
+  "abstraction_level": "application_tool",
+  "popular": 30
+}

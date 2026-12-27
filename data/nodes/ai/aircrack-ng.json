@@ -1,0 +1,46 @@
+{
+  "id": "aircrack-ng",
+  "name": "Aircrack-ng",
+  "aliases": [
+    "Aircrack-ng 无线安全审计套件"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "cybersecurity-ecosystem",
+    "linux-gnu-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "security-and-network-tool"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "packet-capture",
+      "context": "用无线网卡采集 802.11 数据包并导出，供后续分析与口令强度检验。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "deauth-attack",
+      "context": "套件中的注入工具能发送解除认证帧，用于检验网络对这类伪造帧的抵抗能力。"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "linux",
+      "context": "项目说明其主要在 Linux 上工作，同时也提供 Windows、macOS 与 BSD 支持。"
+    }
+  ],
+  "summary": "评估 Wi-Fi 网络安全性的开源命令行工具套件。",
+  "description": "Aircrack-ng 不是单个程序，而是一组检查 Wi-Fi 安全性的命令行工具。管理员或受委托的测试人员用它回答几个具体问题：无线网络是否还在使用过时的加密，预共享口令是否弱到能被猜出，网卡和驱动是否具备抓包与注入能力。\n\n## 四类功能\n\n项目把功能分成四块。监测部分采集数据包并导出成文本，交给其他工具处理；攻击部分通过注入数据包模拟重放、解除认证和伪造接入点；测试部分检查网卡与驱动；破解部分检验 WEP 以及 WPA、WPA2 预共享密钥。所有工具都走命令行，便于写成脚本。\n\n## 结果说明什么\n\nWEP 的问题出在协议本身，收集到足够多的数据包就能推算密钥，换再长的密钥也无济于事，只能停用。WPA 和 WPA2 个人版则不同，工具只能拿候选口令逐个试，口令不在词表里就不会有结果。因此防护重点很明确：淘汰 WEP，使用长且随机的口令，有条件的单位改用 WPA3 或按用户认证的企业模式。\n\n## 使用边界\n\n抓取和干扰他人的无线通信在许多地方属于违法行为，这套工具只应用于自己拥有或已取得书面授权的网络。Kali Linux 的默认软件集合收录了它，但装有该工具并不意味着获得了测试许可。\n\n## 参考\n\n- [GitHub：aircrack-ng/aircrack-ng](https://github.com/aircrack-ng/aircrack-ng)\n- [Kali Linux Tools：aircrack-ng](https://www.kali.org/tools/aircrack-ng/)\n- [Debian Manpages：aircrack-ng(1)](https://manpages.debian.org/testing/aircrack-ng/aircrack-ng.1.en.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.aircrack-ng.org/",
+  "abstraction_level": "application_tool",
+  "popular": 45
+}

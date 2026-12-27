@@ -1,0 +1,47 @@
+{
+  "id": "solid-state-drive",
+  "name": "Solid-State Drive",
+  "abbreviation": "SSD",
+  "aliases": [
+    "固态硬盘",
+    "SSD",
+    "固态驱动器",
+    "Solid State Disk"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "computer-architecture"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "hardware-product"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "nand-flash",
+      "context": "多颗 NAND 闪存芯片并行工作，承担实际的数据存储。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "nvme",
+      "context": "直接连接 PCIe 的固态硬盘通常以 NVMe 与主机交换命令。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sata",
+      "context": "兼容既有硬盘接口的固态硬盘通过 SATA 连接主机，速度受该链路限制。"
+    }
+  ],
+  "summary": "以闪存芯片存储数据、没有机械运动部件的非易失存储设备。",
+  "description": "固态硬盘（SSD）用闪存芯片保存数据，对外则像普通硬盘一样提供按编号读写的数据块。它没有盘片和磁头，不必等待机械定位，随机访问因此比机械硬盘快得多，也更不怕震动。\n\n## 控制器在做什么\n\n闪存有一个麻烦的特性：写入以“页”为单位，擦除却必须以大得多的“块”为单位，而且页写过之后要先擦除整块才能再写。每个块能承受的擦写次数也有限。SSD 控制器运行闪存转换层（FTL）来掩盖这些限制：\n\n- 新数据写到空闲页，再更新逻辑地址到物理位置的映射；\n- 垃圾回收把块中仍有效的页搬走，擦除后重新使用；\n- 磨损均衡让各块的擦写次数尽量接近。\n\n搬移数据会产生额外写入，实际写入闪存的总量与主机写入量之比称为写放大，它同时影响性能和寿命。\n\n## 接口与介质是两回事\n\nSSD 指设备类型；SATA 是接口，NVMe 是跑在 PCIe 上的命令协议，M.2 则是外形与插槽规格。一块 M.2 固态硬盘可能走 SATA，也可能走 NVMe，速度差别明显，不能只凭外形判断。\n\nSSD 同样会损坏。覆盖文件时旧数据可能还留在别的物理页里，因此“写一遍零”也不能保证原内容已被清除。\n\n## 参考\n\n- [OSTEP 第 44 章：Flash-based SSDs](https://pages.cs.wisc.edu/~remzi/OSTEP/file-ssd.pdf)\n- [MIT 6.004：14.1 存储层次讲义（闪存与硬盘）](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c14/c14s1/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "hardware",
+  "popular": 84
+}

@@ -1,0 +1,57 @@
+{
+  "id": "mercurial",
+  "name": "Mercurial",
+  "aliases": [
+    "Mercurial 版本控制系统",
+    "hg",
+    "Mercurial SCM"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "devops_tooling"
+  ],
+  "domains": [
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "vcs-and-collaboration-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "version-control",
+      "context": "以每个克隆都含完整历史的分布式模型管理文件版本。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "python",
+      "context": "主体与扩展均用 Python 编写，性能敏感部分使用 C 与 Rust。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "gpl-2-0",
+      "context": "以 GNU GPL 第 2 版或更新版本的条款发布源代码。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "svn",
+      "context": "官方以其本地提交、离线操作对比 Subversion 的中心服务器架构。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "phabricator",
+      "context": "Phabricator 的 Diffusion 应用可托管或接入 Mercurial 仓库。"
+    }
+  ],
+  "summary": "以 Python 为主编写的开源分布式版本控制系统，命令名为 hg。",
+  "description": "Mercurial 是一个自由的分布式版本控制系统，命令行程序叫 `hg`，取自汞的元素符号，而 mercury 正是汞的英文名。每个开发者克隆仓库后都拥有全部历史，提交、查看记录、建分支与合并都在本地完成，联网只为与他人同步。\n\n## 来历\n\n2005 年 4 月，BitKeeper 不再向 Linux 内核开发者免费提供，内核社区急需替代品。Mackall 于当月 19 日发布了 Mercurial 0.1，称其主体不到 600 行 Python；几乎同一时间，Linus Torvalds 开始编写 Git。内核最终选用 Git，Mercurial 则在另一些大型项目中得到采用。\n\n## 特点\n\n历史数据以增量压缩的 revlog 存储，并按追加方式写入。程序主体用 Python 编写，少量性能敏感的代码使用 C，另有一部分正在用 Rust 实现。扩展机制是它的重要特色：变基等可能有风险的历史改写操作大多默认不开放，需要启用相应扩展，因此基本命令集较小，从 Subversion 转来的用户也容易上手。\n\n## 与 Git 的差别\n\n最容易踩坑的是“分支”。Mercurial 的命名分支名会作为元数据永久写进提交，而 Git 分支只是可移动的指针；更接近 Git 用法的是 Mercurial 的书签（bookmark）。日常提交也没有默认的暂存步骤，`hg commit` 会直接提交已跟踪文件的改动。选型时还应先确认团队所用的托管平台和工具是否支持 Mercurial 仓库。\n\n## 参考\n\n- [LKML：Mercurial v0.1 发布邮件](https://lkml.iu.edu/hypermail/linux/kernel/0504.2/0670.html)\n- [LWN：Mercurial: an alternative to git](https://lwn.net/Articles/151624/)\n- [AOSA：Mercurial 的架构（revlog、命名分支与书签）](https://aosabook.org/en/v1/mercurial.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "first_released": "2005-04-19",
+  "importance": 2,
+  "official_site": "https://www.mercurial-scm.org/",
+  "abstraction_level": "application_tool",
+  "popular": 22
+}

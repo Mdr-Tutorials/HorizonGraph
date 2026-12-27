@@ -1,0 +1,46 @@
+{
+  "id": "sweep-line-algorithm",
+  "name": "Sweep Line Algorithm",
+  "aliases": [
+    "扫描线算法",
+    "扫描线",
+    "平面扫描",
+    "Plane Sweep",
+    "Line Sweep"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "graphics_gaming"
+  ],
+  "domains": [
+    "data-structures-and-algorithms"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "algorithm"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "computational-geometry"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "heap",
+      "context": "以优先队列保存事件，每次取出扫描方向上最先发生的一个。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "binary-search-tree",
+      "context": "用平衡搜索树维护与扫描线相交的对象次序，以便快速查找相邻者。"
+    }
+  ],
+  "summary": "让一条直线扫过平面，按事件顺序维护局部状态来求解几何问题。",
+  "description": "要找出平面上 n 条线段的所有交点，两两检查需要平方级时间，而多数线段其实相距很远。扫描线方法想象一条直线从一侧移动到另一侧，任一时刻只关心与它相交的对象，把二维问题转化为一维结构随时间的变化。\n\n## 两个数据结构\n\n直线不必连续移动，只需在“事件”处停下。事件队列按扫描方向排列将要发生的事，例如线段开始、线段结束、两线段相交；状态结构则保存当前与扫描线相交的对象及其次序，通常用平衡搜索树。\n\n线段求交的关键在于，两条线段相交之前，必定会在状态结构中相邻。因此只要在插入、删除或交换次序后检查新产生的邻居，把发现的交点加入事件队列即可。设交点数为 k，总时间为 O((n+k) log n)，交点不多时远好于逐对检查。\n\n## 适用范围与难点\n\n同样的框架可用于凸包、矩形面积并、最近点对等问题，竞赛题里的区间重叠计数也是它的一维简化。换一个问题，需要重新定义的是事件种类和状态内容。\n\n实现中真正棘手的多是退化情形：端点重合、多条线段交于一点、线段与扫描线平行，都要约定处理次序；浮点误差还可能让状态结构中的顺序与真实几何不符，对可靠性要求高时常改用精确谓词。若 k 接近 n²，它反而会比直接枚举多出一个对数因子。\n\n## 参考\n\n- [MIT 6.854 讲义：Sweep Line Algorithms](https://courses.csail.mit.edu/6.854/18/Scribe/s27-sweepline/s27-sweepline.html)\n- [cp-algorithms：Search for a pair of intersecting segments](https://cp-algorithms.com/geometry/intersecting_segments.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

@@ -1,0 +1,38 @@
+{
+  "id": "command-and-control",
+  "name": "Command and Control",
+  "aliases": [
+    "命令与控制",
+    "命令控制通道",
+    "C2",
+    "C&C",
+    "Command & Control"
+  ],
+  "abbreviation": "C2",
+  "type": "concept",
+  "ecosystems": [
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dns",
+      "context": "可把指令和结果藏进域名查询与应答，混入正常解析流量。"
+    }
+  ],
+  "summary": "攻击者与已入侵主机保持通信并下达指令的手段。",
+  "description": "恶意程序进入一台主机只是开始。攻击者还要告诉它下一步做什么，并取回执行结果，这条联络渠道及其背后的服务器合称命令与控制，常写作 C2 或 C&C。该词源自军事用语，在网络安全中专指攻击阶段，MITRE ATT&CK 把它列为一项战术。\n\n## 为什么多由内向外连接\n\n企业防火墙通常拦截外来连接，却允许内部主机访问外网。因此受控端往往主动联系服务器，隔一段时间询问有无新任务，这种周期性联络俗称“信标”。\n\n为了不惹眼，攻击者会把通信混在日常流量里：借用 HTTPS 网页访问，把数据编码进 DNS 查询，或者利用合法的云服务和社交平台中转。加密、多级代理和备用信道则用来应对封堵。\n\n## 防守方的机会\n\nC2 是入侵链条上较容易观察的一环，因为数据总要经过网络。可留意的线索包括：\n\n- 间隔异常规律的外联。\n- 访问刚注册或信誉不明的域名。\n- 数量或长度反常的 DNS 查询。\n- 平时不联网的进程突然对外通信。\n\n切断信道能让攻击者暂时失去控制，但不等于清除了恶意程序，对方可能还有备用通道。处置时一般先摸清受控范围，再统一隔离。\n\n## 参考\n\n- [MITRE ATT&CK：Command and Control（TA0011）](https://attack.mitre.org/tactics/TA0011/)\n- [MITRE ATT&CK：Application Layer Protocol（T1071）](https://attack.mitre.org/techniques/T1071/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 38
+}

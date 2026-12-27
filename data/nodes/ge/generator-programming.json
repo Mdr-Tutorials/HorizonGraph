@@ -1,0 +1,45 @@
+{
+  "id": "generator-programming",
+  "name": "Generator",
+  "aliases": [
+    "生成器",
+    "生成器函数",
+    "Generator Function"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "programming-language-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "coroutine",
+      "context": "生成器同样能暂停和恢复执行，但偏重向调用者逐个产出值，是能力受限的协程。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "iterator-pattern",
+      "context": "生成器返回的对象遵循迭代器协议，可直接交给循环逐个取值。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "lazy-evaluation",
+      "context": "只有消费者请求下一个值时才执行到下一处 yield，不预先算出整个序列。"
+    }
+  ],
+  "summary": "能在产出一个值后暂停、下次从原处继续的函数。",
+  "description": "普通函数一旦 `return`，局部变量便随之消失，下次调用从头开始。生成器则会停在半路：执行到 `yield` 时交出一个值并暂停，局部变量原样保留；等到有人要下一个值，再从停下的地方继续。\n\n以 Python 为例，函数体里只要出现 `yield`，它就成了生成器函数。调用时并不立刻运行其中的代码，只返回一个生成器迭代器，`for` 循环每走一步才推动它前进一段。JavaScript 用 `function*` 声明，返回的对象同时满足可迭代协议和迭代器协议；C# 则写 `yield return`。\n\n好处是数据不必一次性放进内存。逐行处理一个很大的日志文件，或者表示没有尽头的自然数序列，只要消费者按需取值就行。几个生成器还能首尾相接，组成一条处理流水线。\n\n## 容易踩的地方\n\n- 生成器通常只能走一遍，取完之后再遍历得不到内容，需要重新创建。\n- 错误出现得晚。函数体里的问题要等到真正取值时才暴露，而不是在调用那一行。\n\n它与协程关系很近：两者都能暂停和恢复，生成器偏重向外逐个产出值。Python 2.2 引入生成器，2.5 又把 `yield` 变成可以接收外部传值的表达式，用来编写协程，后来这项工作由 `async`/`await` 更好地承担。生成对抗网络里的“生成器”是一个神经网络，代码生成器是产出源码的工具，都与本条无关。\n\n## 参考\n\n- [Python 语言参考：yield 表达式](https://docs.python.org/3/reference/expressions.html#yield-expressions)\n- [Python 2.2 的新变化：简单生成器](https://docs.python.org/3/whatsnew/2.2.html#pep-255-simple-generators)\n- [MDN：Generator 对象](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Generator)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "runtime_vm",
+  "popular": 35
+}

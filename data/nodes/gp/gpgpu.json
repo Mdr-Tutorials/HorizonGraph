@@ -1,0 +1,43 @@
+{
+  "id": "gpgpu",
+  "name": "General-Purpose Computing on Graphics Processing Units",
+  "aliases": [
+    "通用 GPU 计算",
+    "GPU 通用计算",
+    "图形处理器通用计算",
+    "GPGPU"
+  ],
+  "abbreviation": "GPGPU",
+  "type": "concept",
+  "ecosystems": [
+    "gpu-computing"
+  ],
+  "domains": [
+    "high-performance-computing",
+    "computer-architecture"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "computer-architecture"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "heterogeneous-computing",
+      "context": "是由 CPU 控制流程、GPU 承担并行计算的一种异构组合。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "simt-architecture",
+      "context": "依靠大量线程执行相同指令来获得吞吐量。"
+    }
+  ],
+  "summary": "把图形处理器用于非图形的并行计算任务。",
+  "description": "GPU 原本只为画面服务：数以百万计的像素要做相同的计算，所以芯片里塞满了运算单元。GPGPU 的想法是，既然矩阵乘法、流体模拟也是“对大量数据做同样的事”，那就让 GPU 来算。\n\n## 从借道图形接口到专用平台\n\n大约在 2003 年，图形管线的部分阶段已经可以完全编程。当时没有通用接口，研究者只能把数据伪装成纹理，把计算写成着色器，再“画”出结果。NVIDIA 于 2006 年推出 CUDA，程序员可以绕开图形接口直接编写计算函数，此后又有了 OpenCL 等跨厂商方案。\n\n## 为什么快，何时不快\n\nCPU 把较多晶体管用于缓存和流程控制，擅长尽快完成单个线程；GPU 把更多晶体管用于运算，以较低的单线程性能换取总吞吐量。因此适合它的任务通常具有三个特点：\n\n- 数据量大，且各部分可以独立处理。\n- 分支少，各线程走相同的路径。\n- 计算量远大于 CPU 与 GPU 之间传送数据的开销。\n\n串行逻辑、不规则的指针追踪或很小的任务，搬到 GPU 上反而可能变慢。\n\n## 用词\n\n如今常直接说“GPU 计算”或“GPU 加速”，深度学习训练就是其中一例。GPGPU 指的是一种用法，不是某类硬件；也不要把 GPU 上的线程与 CPU 线程等同，前者要成千上万个一起运行才划算。\n\n## 参考\n\n- [A Survey of General-Purpose Computation on Graphics Hardware](https://research.nvidia.com/publication/2005-08_survey-general-purpose-computation-graphics-hardware)\n- [CUDA 编程指南：Introduction](https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/introduction.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "hardware",
+  "popular": 42
+}

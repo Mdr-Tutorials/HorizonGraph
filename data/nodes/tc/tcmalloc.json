@@ -1,0 +1,40 @@
+{
+  "id": "tcmalloc",
+  "name": "TCMalloc",
+  "aliases": [
+    "TCMalloc 内存分配器",
+    "Thread-Caching Malloc",
+    "线程缓存分配器"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "systems-programming"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "systems-and-networking-library"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "google"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "abseil",
+      "context": "Google 现行版以 Abseil 为基础构建；社区维护的 gperftools 版不在此列。"
+    }
+  ],
+  "summary": "Google 开发的多线程内存分配器，用缓存避免加锁。",
+  "description": "TCMalloc 是 Google 对 C 的 `malloc` 和 C++ 的 `operator new` 的定制实现，目标是让大量线程同时申请内存时，多数请求不必加锁。\n\n## 三层结构\n\n1. 前端：缓存各种尺寸的空闲对象，命中时直接返回。\n2. 中端：前端缺货时成批补充，多余时回收。\n3. 后端：向操作系统申请内存，并以页为单位管理，可以感知大页。\n\n名字里的 TC 指线程缓存（Thread Caching）。现行版默认改用按 CPU 划分的缓存，因为线程很多时，每线程一份缓存会占用过多内存；这依赖 Linux 的可重启序列（rseq），不可用时退回线程缓存。\n\n## 两个同名项目\n\n- gperftools 版：Google 在 2005 年随 Google Performance Tools 开源，后来由社区维护，除分配器外还带有堆剖析器和 CPU 剖析器。\n- google/tcmalloc：Google 目前在生产环境使用的版本，只含分配器，基于 Abseil，官方构建系统是 Bazel，不承诺 ABI 稳定。\n\n两者同源，但已是不同项目，参数、环境变量和链接方式不能互相套用。查资料或安装系统软件包时，要先确认说的是哪一个。\n\n## 使用时注意\n\n现行版在分配失败时会直接终止程序，而不是抛出异常，依赖 `std::bad_alloc` 做恢复的代码需要留意。缓存越大，加锁越少，占用的内存也越多。换用它之前，应拿真实负载与系统自带分配器比较。\n\n## 参考\n\n- [TCMalloc Overview](https://google.github.io/tcmalloc/overview.html)\n- [TCMalloc and gperftools](https://google.github.io/tcmalloc/gperftools.html)\n- [TCMalloc Design](https://google.github.io/tcmalloc/design.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://google.github.io/tcmalloc/",
+  "abstraction_level": "framework_library",
+  "popular": 30
+}

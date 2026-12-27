@@ -1,0 +1,51 @@
+{
+  "id": "kubernetes-statefulset",
+  "name": "StatefulSet",
+  "aliases": [
+    "有状态副本集",
+    "Kubernetes StatefulSet",
+    "有状态集"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "kubernetes-ecosystem",
+    "cloud_native"
+  ],
+  "domains": [
+    "containerization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "container-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "kubernetes"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "kubernetes-persistent-volume",
+      "context": "卷申请模板为每个 Pod 生成独立的 PVC，重建后仍挂回原来的持久卷。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "kubernetes-service",
+      "context": "需要一个无头 Service 负责各个 Pod 的稳定域名。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "rolling-update",
+      "context": "默认更新策略会自动按顺序替换 Pod。"
+    }
+  ],
+  "summary": "为每个 Pod 保留固定名称与独立存储的工作负载对象。",
+  "description": "数据库集群的成员不能随便互换：node-0 可能是主库，node-1 存着自己的那份数据，其他成员还要靠固定名称找到它们。Deployment 创建的 Pod 名称随机、彼此等价，应付不了这种情况，StatefulSet 就是为此设计的。\n\n它给每个 Pod 一个从 0 开始的序号，名称形如 web-0、web-1。Pod 即使在别的节点上重建，名称、域名和对应的存储也保持不变。存储由卷申请模板生成，每个 Pod 各有一份；域名则依赖用户自己创建的无头 Service。\n\n默认情况下，Pod 按序号逐个启动，前一个就绪后才轮到下一个；缩容时从最大的序号开始删。对顺序没有要求的应用，可以把管理策略改成 Parallel 来加快速度。\n\n缩容或删除 StatefulSet 时，已有的卷默认保留，以免误删数据，不再需要的要手工清理或另设保留策略。\n\nStatefulSet 只保证身份、存储和顺序，并不懂得数据库的主从切换、数据同步或备份。这些要由应用自己处理，或交给专门的 Operator。如果应用用不到固定身份，选择 Deployment 会更简单。\n\n## 参考\n\n- [Kubernetes：StatefulSets](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/)\n- [Kubernetes：用 StatefulSet 部署 Cassandra](https://kubernetes.io/docs/tutorials/stateful-application/cassandra/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/",
+  "abstraction_level": "framework_library",
+  "popular": 28
+}

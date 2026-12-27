@@ -1,0 +1,52 @@
+{
+  "id": "vocoder",
+  "name": "Vocoder",
+  "aliases": [
+    "声码器",
+    "神经声码器",
+    "Neural Vocoder",
+    "Voice Coder"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "audio-and-speech-processing",
+    "signal-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "audio-speech-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "mel-spectrogram",
+      "context": "神经声码器常以梅尔频谱为条件输入，补出相位与细节后生成波形。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "generative-adversarial-network",
+      "context": "HiFi-GAN 一类声码器用判别器区分真实与生成波形，以此训练并行生成器。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "autoregressive-model",
+      "context": "WaveNet 类声码器按时间顺序逐个采样点预测波形，每一步都依赖之前的输出。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "wavenet",
+      "context": "神经声码器可用 WaveNet 以声学特征为条件逐点生成波形。"
+    }
+  ],
+  "summary": "把语音的紧凑参数或频谱还原为可听波形的模块，也指传统的语音分析合成系统。",
+  "description": "声码器的英文 vocoder 来自 voice coder。今天在语音合成领域，它通常指流水线的最后一环：前面的声学模型给出梅尔频谱等紧凑表示，声码器负责把它变成可以播放的波形。\n\n## 早期：为了省带宽\n\n20 世纪 30 年代，贝尔实验室的 Homer Dudley 想减少传送语音所需的带宽。他让声音通过一组滤波器，测出各频段能量随时间的变化，只传送这些缓慢变化的参数，再在接收端重建语音。因此，传统声码器包含分析和合成两半。后来的 STRAIGHT、WORLD 沿用同样的思路，把语音拆成基频、频谱包络和非周期成分，修改参数就能变调或变声，但还原的声音常带有机械感。\n\n## 神经声码器\n\n2016 年的 WaveNet 用神经网络逐个采样点生成波形，音质大幅提高，代价是速度很慢，因为每秒音频包含上万个采样点，必须依次计算。随后出现了基于流模型和对抗网络的并行方案。HiFi-GAN 的论文强调对语音周期性结构建模，并报告在单块 V100 GPU 上以约 168 倍实时的速度生成 22.05 kHz 音频。\n\n## 概念边界\n\n多数神经声码器只有“合成”这一半，特征由外部算法提取，因此也有人认为它们更像波形生成器。声码器同样不等于完整的语音合成系统，它不处理文字、停顿和语调。端到端模型可以把声学模型与声码器合并训练，此时两者不再是独立模块。\n\n## 参考\n\n- [A Survey on Neural Speech Synthesis](https://arxiv.org/abs/2106.15561)\n- [HiFi-GAN 论文](https://arxiv.org/abs/2010.05646)\n- [MIT Technology Review：Vocal Codes（Dudley 与声码器）](https://www.technologyreview.com/2003/11/01/274977/vocal-codes/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 40
+}

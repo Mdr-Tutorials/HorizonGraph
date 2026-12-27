@@ -1,0 +1,58 @@
+{
+  "id": "llama-factory",
+  "name": "LLaMA-Factory",
+  "aliases": [
+    "LlamaFactory",
+    "LLaMA Factory",
+    "LLaMA-Factory 微调框架"
+  ],
+  "type": "framework",
+  "ecosystems": [
+    "open-source-ai-ecosystem",
+    "llm-agent-ecosystem",
+    "python-ecosystem"
+  ],
+  "domains": [
+    "deep-learning",
+    "natural-language-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-agent-framework"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "supervised-fine-tuning"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "transformers",
+      "context": "用其 Auto 类加载预训练模型与分词器，并在其训练器上做预训练和监督微调。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "trl",
+      "context": "安装依赖中包含 TRL，偏好对齐类训练建立在它的训练器之上。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "gradio",
+      "context": "LLaMA Board 网页界面用 Gradio 搭建，让用户不写代码也能配置微调任务。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "bitsandbytes",
+      "context": "以 8 位或 4 位方式动态量化底座模型时调用该库。"
+    }
+  ],
+  "summary": "统一封装上百种大模型微调流程的社区开源框架。",
+  "description": "LLaMA-Factory 把“换一个模型就要重写一套微调脚本”的问题收拢成统一配置：选定底座模型、数据集和训练方法，由框架负责加载模型、套用对话模板、挂接适配器并启动训练。它可以从命令行使用，也可以打开名为 LLaMA Board 的网页界面操作。\n\n训练方法覆盖继续预训练、多模态监督微调、奖励建模，以及 PPO、DPO、KTO 等偏好优化；资源不足时可以改用冻结部分层、LoRA 或 QLoRA，而不必更新全部参数。实现上它并不重造底层，而是在 PyTorch、Transformers、PEFT 和 TRL 之上做一层更高的抽象。\n\n名字容易造成两个误会。其一，它是社区项目，并非 Meta 官方工具；其二，支持范围不限于 Llama，也包括 Qwen、DeepSeek、GLM、Gemma 等系列。项目仓库现在使用 LlamaFactory 这一拼写，旧写法仍很常见。它解决的是训练流程的组织问题，数据质量、评测方案和各模型自身的许可证仍要使用者自己把关。\n\n## 参考\n\n- [LlamaFactory：GitHub 仓库与功能说明](https://github.com/hiyouga/LlamaFactory)\n- [LlamaFactory: Unified Efficient Fine-Tuning of 100+ Language Models](https://arxiv.org/abs/2403.13372)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/hiyouga/LlamaFactory",
+  "abstraction_level": "framework_library",
+  "popular": 34
+}

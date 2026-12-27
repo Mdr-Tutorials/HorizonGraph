@@ -1,0 +1,50 @@
+{
+  "id": "glide-android",
+  "name": "Glide",
+  "aliases": [
+    "Glide 图片加载库",
+    "bumptech/glide",
+    "Android Glide"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "android-ecosystem"
+  ],
+  "domains": [
+    "mobile-app-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "graphics-and-media-library"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "android"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "lru",
+      "context": "内存资源缓存与位图池默认都按最近最少使用规则淘汰。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "object-pooling",
+      "context": "复用位图与字节数组，减少频繁分配引起的垃圾回收。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "okhttp",
+      "context": "加入集成库后，由 OkHttp 代替默认网络栈下载图片。"
+    }
+  ],
+  "summary": "安卓上负责图片获取、解码、缓存与显示的开源库。",
+  "description": "在长列表里快速滑动，几十张网络图片同时下载、解码、缩放，很容易卡顿或把图显示到错误的格子。Glide 把这些琐事收进一条链式调用：`Glide.with(fragment).load(url).into(imageView)`。\n\n## 四级查找\n\n发起请求后，它依次检查：正在屏幕上使用的资源、内存缓存、磁盘上已经解码变换过的成品、磁盘上的原始数据，全部落空才回到源地址。缓存键包含尺寸与变换等信息，所以同一网址的缩略图和大图会分开保存。默认策略对远程图片只存原始数据，对本地图片只存变换后的结果，因为两者重新获取的代价不同。\n\n## 流畅从何而来\n\n图片按目标控件大小降采样，避免把整张大图读入内存；位图与数组放进池中反复使用，减轻垃圾回收；请求还跟随 Activity 或 Fragment 的生命周期，优先服务活跃页面，页面销毁时一并清理。列表控件被回收时，只要重新加载或调用 `clear()`，旧请求就会取消。\n\n## 常见误用\n\n由 Glide 管理的位图可能被回收再利用，自行长期持有或手动释放，会出现闪烁或绘制已回收位图的异常。它也支持动图和视频静帧，但不是视频播放器。\n\n## 参考\n\n- [Glide v4 官方文档](https://bumptech.github.io/glide/)\n- [Glide v4：缓存](https://bumptech.github.io/glide/doc/caching.html)\n- [Glide v4：资源复用](https://bumptech.github.io/glide/doc/resourcereuse.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://bumptech.github.io/glide/",
+  "abstraction_level": "framework_library",
+  "popular": 24
+}

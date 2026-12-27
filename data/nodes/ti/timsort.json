@@ -1,0 +1,40 @@
+{
+  "id": "timsort",
+  "name": "Timsort",
+  "aliases": [
+    "Timsort 排序",
+    "蒂姆排序",
+    "TimSort",
+    "Tim Sort"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "data-structures-and-algorithms"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "algorithm"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "merge-sort"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "insertion-sort",
+      "context": "天然顺串短于 minrun 时，用二分插入排序把它补到规定长度。"
+    }
+  ],
+  "summary": "利用数据中已有的有序片段、以归并为主的稳定排序算法。",
+  "description": "真实数据很少完全随机，日志大致按时间排列，表格常是在旧的有序数据后追加几行。Timsort 专门利用这种已有的次序。它由 Tim Peters 为 Python 的列表排序编写，随 Python 2.3 发布，性质是自适应、稳定的归并排序：最好情况只需 N−1 次比较，最坏为 O(n log n)，额外空间至多约为数组的一半。\n\n## 三个关键做法\n\n- **识别顺串**：从左到右寻找连续升序或降序的片段，降序的就地反转。片段太短时，用二分插入排序补到最小长度 minrun。\n- **控制归并次序**：把顺串压入栈中，按规则决定何时合并相邻的两段，避免长短悬殊的低效归并。只合并相邻段才能保持稳定。\n- **飞奔模式**：若一侧连续胜出，就改用倍增加二分的方式成批定位，收益不佳时再退回逐个比较。\n\n## 后来的变化\n\n最初的合并规则存在漏洞，研究者在尝试形式化证明时发现它并不总能维持预想的栈约束，后来得到修补。CPython 自 3.11 起把合并次序改为 Munro 与 Wild 提出的 Powersort 策略，对顺串长度分布有接近最优的保证；顺串识别和飞奔归并等部分仍在，源码说明也依旧称它为 timsort。因此，“Python 用的是 Timsort”大体成立，但今天的合并策略已不是最初那一套。Java 标准库的对象排序同样采用由 Python 移植来的 TimSort。\n\n## 参考\n\n- [CPython 源码说明：listsort.txt](https://github.com/python/cpython/blob/main/Objects/listsort.txt)\n- [Python 3.11 更新日志：bpo-34561](https://docs.python.org/3.11/whatsnew/changelog.html)\n- [CWI：Fixing the Sorting Algorithm for Android, Java and Python](https://ir.cwi.nl/pub/23712)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 46
+}

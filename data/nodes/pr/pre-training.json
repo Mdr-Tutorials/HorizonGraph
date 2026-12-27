@@ -1,0 +1,54 @@
+{
+  "id": "pre-training",
+  "name": "Pre-training",
+  "aliases": [
+    "预训练",
+    "预先训练",
+    "模型预训练",
+    "Pretraining"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "llm-agent-ecosystem",
+    "open-source-ai-ecosystem"
+  ],
+  "domains": [
+    "deep-learning",
+    "natural-language-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "self-supervised-learning",
+      "context": "语言模型通常从文本自身构造预测目标，无需逐条人工标注。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "masked-language-modeling",
+      "context": "BERT 等编码器模型以还原被遮盖的 Token 作为预训练目标之一。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "fine-tuning",
+      "context": "微调从预训练得到的参数出发，需先明白这些参数从何而来、包含什么。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "in-context-learning",
+      "context": "先了解模型如何经预训练从大量文本中获得能力，才能理解它为何不更新参数也能按提示中的示例完成任务。"
+    }
+  ],
+  "summary": "先在大规模数据上训练通用参数，再用于后续任务的阶段。",
+  "description": "为每个任务从零训练模型，既需要大量标注，也重复消耗算力。预训练把共通的部分提前完成：先用大规模数据让模型学到语言、图像或其他数据中的一般规律，再以这些参数为起点处理具体任务。\n\n## 训练目标\n\n早期视觉领域常在带标签的 ImageNet 上预训练，然后迁移到检测、分割。语言领域主要利用未标注文本：GPT 系列根据前文预测后文，BERT 则遮住部分词并结合左右上下文还原。OpenAI 2018 年的 GPT 和同年的 BERT 都采用“先预训练，再微调”的两阶段流程。\n\n## 在大语言模型流程中的位置\n\n预训练通常使用的数据和算力最多，产物称为基座模型。它擅长续写，却未必会按指令回答。之后的监督微调、偏好优化等步骤统称后训练，用来塑造对话方式、任务能力与安全行为。另外，GPT-3 表明，足够大的预训练模型有时仅凭提示中的少量示例就能完成新任务，不一定都要微调。\n\n## 边界\n\n预训练描述的是阶段和用途，不限定算法：可以是自监督、监督或对比式目标。它也不等于迁移学习；迁移学习关心如何把已有知识用于新任务，预训练是获得可迁移参数的常见手段。\n\n模型会继承训练语料的偏差、错误和时间范围。继续在专业语料上做同类训练，通常称为继续预训练，与面向指令数据的微调有所区别。\n\n## 参考\n\n- [Devlin 等：BERT](https://arxiv.org/abs/1810.04805)\n- [OpenAI：Improving language understanding with unsupervised learning](https://openai.com/index/language-unsupervised/)\n- [Brown 等：Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 55
+}

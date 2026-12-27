@@ -1,0 +1,37 @@
+{
+  "id": "cache-eviction-policy",
+  "name": "Cache Eviction Policy",
+  "aliases": [
+    "缓存淘汰策略",
+    "缓存替换策略",
+    "缓存驱逐策略",
+    "Cache Replacement Policy"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "domains": [
+    "databases",
+    "distributed-systems",
+    "data-structures-and-algorithms"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "algorithm"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "caching"
+    }
+  ],
+  "summary": "缓存装满时决定删掉哪些条目的规则，常见有 LRU、LFU、FIFO。",
+  "description": "缓存的容量总比数据源小。空间用尽后要写入新条目，就得先挑一个旧条目删掉，挑选的规则就是缓存淘汰策略。选得好，留下的多是即将再被访问的数据，命中率高；选得差，热点反复进出，缓存形同虚设。\n\n## 常见规则\n\n- FIFO：先进先出，实现简单，但不看条目是否仍在被访问。\n- LRU：淘汰最久未访问的条目，假设“刚用过的还会用”。一次大范围扫描就可能把热点冲掉。\n- LFU：淘汰访问次数最少的条目，适合热点稳定的负载，但需要让旧计数衰减，否则过气的热点迟迟不走。\n- 随机：不记录访问信息，省内存。\n- 按剩余存活时间：优先淘汰快要过期的条目。\n\nARC 一类自适应策略同时跟踪“最近”与“频繁”两种信息，并随负载调整两者的比重。\n\n## 工程上的近似\n\n精确 LRU 要为每个键维护顺序，内存开销不小。Redis 的做法是随机抽取少量键，淘汰其中最久未访问的一个，抽样数可以配置。Redis 还允许选择 noeviction：内存到上限后不删数据，而是让写入报错。\n\n## 与过期的区别\n\n过期（TTL）回答“数据多久以后不可信”，淘汰回答“放不下时牺牲谁”。没过期的条目同样可能被淘汰。操作系统为内存页挑选换出对象是相近的问题，但受硬件访问位等条件约束，通常单独讨论。\n\n## 参考\n\n- [Redis 文档：Key eviction](https://redis.io/docs/latest/develop/reference/eviction/)\n- [USENIX FAST 2003：ARC 自适应替换缓存](https://www.usenix.org/conference/fast-03/arc-self-tuning-low-overhead-replacement-cache)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 42
+}

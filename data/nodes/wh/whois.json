@@ -1,0 +1,41 @@
+{
+  "id": "whois",
+  "name": "WHOIS",
+  "aliases": [
+    "WHOIS 查询协议",
+    "域名注册信息查询",
+    "WHOIS 协议",
+    "NICNAME"
+  ],
+  "type": "protocol",
+  "ecosystems": [
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-protocol"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "tcp"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "ietf",
+      "context": "现行协议文本是 IETF 于 2004 年发布的 RFC 3912，它取代了 RFC 954。"
+    }
+  ],
+  "summary": "查询域名、IP 地址等注册信息的文本协议。",
+  "description": "想知道一个域名由哪家注册商管理、何时到期，传统做法是查 WHOIS。协议简单到几乎没有结构：客户端连接服务器的 TCP 43 端口，发送一行文本，服务器返回一段给人看的文字，然后关闭连接。\n\n简单也是它的主要问题。RFC 3912 明确写道，协议没有规定字符编码，也没有访问控制、完整性和保密机制。返回格式由各服务器自定，程序解析起来很麻烦，要查哪台服务器也得另想办法。\n\n接替它的是 RDAP。RDAP 基于 HTTP，以 JSON 返回统一结构的数据，支持国际化和区分权限的访问，还能引导查询找到负责的服务器。按 ICANN 的安排，自 2025 年 1 月 28 日起，RDAP 成为通用顶级域注册信息的权威来源，多数通用顶级域的注册局和注册商不再有提供 WHOIS 的合同义务，.com、.name、.post 等属于例外。国家和地区顶级域不受这一安排统一约束，做法各异。\n\n日常所说的“查 WHOIS”常泛指查询注册数据，网页工具背后可能已经换成 RDAP。查不到联系人也不代表域名无主，个人信息经常因隐私政策而隐去。\n\n## 参考\n\n- [RFC 3912：WHOIS 协议规范](https://www.rfc-editor.org/rfc/rfc3912.html)\n- [ICANN：启用 RDAP、停用 WHOIS](https://www.icann.org/en/announcements/details/icann-update-launching-rdap-sunsetting-whois-27-01-2025-en)\n- [ICANN：RDAP 常见问题](https://www.icann.org/en/contracted-parties/registry-operators/registration-data-access-protocol/rdap-faqs-31-08-2018-en)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.rfc-editor.org/rfc/rfc3912.html",
+  "abstraction_level": "runtime_vm",
+  "popular": 56
+}

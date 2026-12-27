@@ -1,0 +1,36 @@
+{
+  "id": "channel-estimation",
+  "name": "Channel Estimation",
+  "aliases": [
+    "信道估计",
+    "CSI 估计"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "networking_security",
+    "mobile-network-ecosystem"
+  ],
+  "domains": [
+    "telecommunications",
+    "signal-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "telecommunications-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "least-squares-method",
+      "context": "在导频位置用最小二乘求出信道频率响应的初步估计。"
+    }
+  ],
+  "summary": "由接收信号推断信道增益与相位变化，供解调和均衡使用。",
+  "description": "信号经过无线信道后，幅度会变，相位会转，还会叠加多径。接收机若不知道信道做了什么，就无法判断收到的符号原本是哪一个。信道估计的任务是求出这一变化的参数。\n\n## 用已知信号探路\n\n最常用的办法是发送收发双方都知道的序列，称为导频、参考信号或训练序列。接收机把实际收到的值与已知值比较，就得到该时刻、该频率上的信道响应。LTE 把参考信号分散放在时间和频率两个维度上，接收机先在这些位置做最小二乘估计，再取平均压低噪声，并通过插值推出其余位置。\n\n另一种做法是判决引导：把已经解出的符号当作已知信号，继续更新估计。它节省导频，但判决出错时估计也会被带偏。\n\n## 代价与限制\n\n- 导频占用时频资源和功率，放得越密，留给数据的越少。\n- 信道变化越快，估计越容易过时；高速移动时必须更频繁地测量。\n- 多天线系统要分别估计各天线之间的信道，天线增多，开销随之增加。\n\n## 发送端如何得知信道\n\n时分双工系统上下行使用同一频率，基站可借助信道互易性，从上行信号推知下行信道；频分双工没有这一条件，通常要由终端测量后反馈。\n\n信道估计回答“信道是什么样”，均衡负责“把影响补回来”。前者的结果常用来计算均衡系数，但自适应均衡器也可以不做显式估计，直接按误差调整系数。\n\n## 参考\n\n- [Tse & Viswanath《Fundamentals of Wireless Communication》第 3 章](https://web.stanford.edu/~dntse/Chapters_PDF/Fundamentals_Wireless_Communication_chapter3.pdf)\n- [Tse & Viswanath《Fundamentals of Wireless Communication》第 5 章](https://web.stanford.edu/~dntse/Chapters_PDF/Fundamentals_Wireless_Communication_chapter5.pdf)\n- [MathWorks：LTE Channel Estimation](https://www.mathworks.com/help/lte/ug/channel-estimation.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 17
+}

@@ -1,0 +1,40 @@
+{
+  "id": "semantic-reasoner",
+  "name": "Semantic Reasoner",
+  "aliases": [
+    "语义推理机",
+    "本体推理机",
+    "本体推理器",
+    "OWL 推理机",
+    "OWL Reasoner",
+    "Ontology Reasoner"
+  ],
+  "type": "concept",
+  "domains": [
+    "knowledge-engineering",
+    "semantic-web"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "knowledge-representation-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "logical-entailment",
+      "context": "只输出由已有公理和断言在语义上必然成立的结论。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "description-logic",
+      "context": "面向 OWL 2 DL 的推理机按描述逻辑的语义计算结论。"
+    }
+  ],
+  "summary": "依据本体的形式语义推出隐含事实并检查一致性的软件类别。",
+  "description": "在本体里写下“母亲是女人”“女人是人”，再说明 Mary 是母亲，文件中并没有“Mary 是人”这一句。语义推理机会把它补出来。它读取用 OWL 等语言写成的公理，算出所有应当成立却没有明写的结论。\n\n典型任务有四种：检查本体是否自相矛盾；找出不可能有实例的类；计算类之间完整的上下位层次（分类）；判断某个个体属于哪些类。建模者常靠前两项发现错误，例如把两个互斥的类设成了同一个体的类型。\n\n## 实现差别\n\n表达能力越强，推理越费时。OWL 2 因此划出几个受限子集：EL 适合类和属性极多的本体，基本推理可在多项式时间内完成；QL 可把查询改写给关系数据库；RL 可以用规则引擎实现。HermiT 采用 hypertableau 算法，Pellet 用 Java 编写，二者面向完整的 OWL 2 DL；ELK 则专攻 EL。\n\n## 与规则引擎的区别\n\n规则引擎执行用户写的“条件—动作”规则，动作可以是任意操作。语义推理机的结论由语言标准的语义决定，换一个正确实现，答案应当相同。它还遵循开放世界假设：没写出来的事实视为未知，而不是假，因此不适合直接拿来检查“必填项是否缺失”。\n\n## 参考\n\n- [W3C：OWL 2 Primer](https://www.w3.org/TR/owl2-primer/)\n- [W3C：OWL 2 Profiles](https://www.w3.org/TR/owl2-profiles/)\n- [W3C 维基：OWL 实现列表](https://www.w3.org/2001/sw/wiki/OWL/Implementations)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "popular": 15
+}

@@ -1,0 +1,59 @@
+{
+  "id": "mooncake-kv-cache",
+  "name": "Mooncake",
+  "aliases": [
+    "Mooncake 分离式推理架构",
+    "Mooncake Store",
+    "Mooncake Transfer Engine"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "llm-agent-ecosystem",
+    "gpu-computing"
+  ],
+  "domains": [
+    "mlops",
+    "high-performance-computing",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-serving-and-app-tool"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "moonshot-ai",
+      "context": "论文将其描述为月之暗面 Kimi 服务的推理平台，作者来自该公司与清华大学。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "prefill-decode-disaggregation",
+      "context": "把预填充集群与解码集群分开，请求完成预填充后将 KV 缓存流式送往解码节点。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "rdma",
+      "context": "Transfer Engine 可聚合多块 RDMA 网卡的带宽，在节点间搬运 KV 缓存与张量。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "vllm",
+      "context": "vLLM 可通过 Mooncake 连接器传输或跨实例共享 KV 缓存。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "sglang",
+      "context": "SGLang 把 Mooncake 用作分离部署的传输后端，以及 HiCache 的 L3 缓存。"
+    }
+  ],
+  "summary": "月之暗面以 KV 缓存为中心的大模型推理架构及其开源组件。",
+  "description": "Mooncake 是 Kimi 背后的大模型推理平台，相关组件已经开源。它的出发点是：GPU 集群里的 CPU、内存、SSD 与网卡常有闲置，不如把它们拼成一个跨节点的 KV 缓存池，用存储换掉重复的提示词计算。\n\n论文中的全局调度器叫 Conductor。请求到来时，它依据缓存分布和负载挑选预填充节点与解码节点：预填充节点先载入可复用的前缀缓存，只计算余下部分；新产生的缓存随后传到解码节点，请求在那里加入连续批处理。系统过载时，调度器还会预测后续负载，决定是否提早拒绝请求，免得算完预填充却无力解码。\n\n开源仓库提供的是可以单独取用的部件，而不是一套完整的 Kimi 服务。Transfer Engine 负责在 RDMA、TCP 等通道上搬运数据，Mooncake Store 把内存与 SSD 组成共享缓存池。推理计算本身仍由 vLLM、SGLang 等引擎完成，因此它与这些引擎是配合关系。“预填充与解码为何要分开”这一通用问题，见预填充-解码分离词条。\n\n## 参考\n\n- [Qin 等：Mooncake: A KVCache-centric Disaggregated Architecture for LLM Serving](https://arxiv.org/abs/2407.00079)\n- [USENIX FAST ’25：Mooncake 论文页](https://www.usenix.org/conference/fast25/presentation/qin)\n- [Mooncake 官方文档](https://kvcache-ai.github.io/Mooncake/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://kvcache-ai.github.io/Mooncake/",
+  "abstraction_level": "framework_library",
+  "popular": 34
+}

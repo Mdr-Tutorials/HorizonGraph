@@ -1,0 +1,47 @@
+{
+  "id": "memoization",
+  "name": "Memoization",
+  "aliases": [
+    "记忆化",
+    "记忆化搜索",
+    "Memoisation",
+    "函数结果缓存"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "data-structures-and-algorithms",
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "algorithm"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "caching",
+      "context": "缓存的内容限定为函数对特定参数的返回值，以参数作键。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "hash-table",
+      "context": "以参数组合为键保存已算出的结果，再次调用时先查表。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "recursion",
+      "context": "常加在递归函数上，让重复出现的子问题只展开一次。"
+    }
+  ],
+  "summary": "记下函数对某组参数的结果，再次遇到时直接取用。",
+  "description": "记忆化是一种用空间换时间的做法：函数算完后，把“参数→结果”存进一张表；下次收到同样的参数，直接查表返回，不再重算。\n\n斐波那契数列是标准例子。照定义写的递归会一遍遍重算相同的项，调用次数随 n 指数增长。加一张表之后，每一项只算一次，加法次数降到 O(n)，代码结构却几乎没变。\n\n## 名字与来历\n\n这个词写作 memoization，没有字母 r，来自 memo（备忘）。该技术通常归功于 Donald Michie，他 1968 年在《自然》上提出“memo 函数”；Jeff Erickson 的教材同时指出，Arthur Samuel 更早就用过实质相同的办法。\n\n## 与动态规划\n\n两者都利用子问题重复出现。记忆化是自顶向下：照着递归式写，用到哪个子问题才算哪个。填表式动态规划是自底向上：先排好计算次序，再逐格填满。前者好写，还能跳过用不到的状态；后者没有递归开销，也更容易压缩空间。竞赛圈常把前者叫作“记忆化搜索”。\n\n## 什么时候不能用\n\n函数必须对相同参数总给出相同结果，并且没有需要重复发生的副作用。读取当前时间、生成随机数的函数，缓存之后就错了。参数还得能充当键，Python 的 functools.lru_cache 就要求参数可哈希。表会一直变大，长期运行的程序需要设上限，lru_cache 默认只保留最近的 128 组结果。\n\n## 参考\n\n- [Jeff Erickson：Algorithms 第 3 章 Dynamic Programming（PDF）](https://jeffe.cs.illinois.edu/teaching/algorithms/book/03-dynprog.pdf)\n- [NIST 算法与数据结构词典：memoization](https://xlinux.nist.gov/dads/HTML/memoize.html)\n- [Python 文档：functools 模块](https://docs.python.org/3/library/functools.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 45
+}

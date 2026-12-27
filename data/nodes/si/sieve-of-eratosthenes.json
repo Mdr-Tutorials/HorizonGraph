@@ -1,0 +1,27 @@
+{
+  "id": "sieve-of-eratosthenes",
+  "name": "Sieve of Eratosthenes",
+  "aliases": [
+    "埃拉托斯特尼筛法",
+    "埃氏筛",
+    "埃氏筛法"
+  ],
+  "type": "concept",
+  "domains": [
+    "mathematics",
+    "data-structures-and-algorithms"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "algorithm"
+    }
+  ],
+  "summary": "从小到大划去每个素数的倍数，列出给定范围内的全部素数。",
+  "description": "要找出 100 以内的所有素数，不必逐个试除。把 2 到 100 写成一排：2 没被划掉，它是素数，于是划去它后面所有的 2 的倍数；下一个没被划掉的是 3，再划去 3 的倍数；如此往复，剩下的就是素数。这个方法归于古希腊学者埃拉托斯特尼。\n\n为什么剩下的一定是素数？任何合数都有比自己小的素因子，早在处理那个素因子时就被划掉了。\n\n## 两处常用的优化\n\n处理素数 p 时可以从 `p²` 开始划，因为更小的倍数已被更小的素数划过。同理，当 `p²` 超过上限 n 时就能停止。这样写出的程序时间复杂度是 `O(n log log n)`，已十分接近线性。\n\n## 内存与变体\n\n朴素写法要为每个数留一个标记，n 很大时内存先撑不住，而且反复跨越大段内存对缓存不友好。分段筛把区间切成小块逐段处理，只需保留到 `√n` 的素数。\n\n线性筛（竞赛中常称欧拉筛）让每个合数只被它的最小素因子标记一次，时间降到 `O(n)`，还能顺便得到每个数的最小素因子。它要占用更多内存，所以实际未必更快。\n\n筛法适合一次求出一段范围内的素数；如果只想判断某一个大整数，应改用素性测试。\n\n## 参考\n\n- [NIST 算法与数据结构词典：sieve of Eratosthenes](https://xlinux.nist.gov/dads/HTML/sieve.html)\n- [CP-Algorithms：Sieve of Eratosthenes](https://cp-algorithms.com/algebra/sieve-of-eratosthenes.html)\n- [CP-Algorithms：Linear Sieve](https://cp-algorithms.com/algebra/prime-sieve-linear.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "popular": 35
+}

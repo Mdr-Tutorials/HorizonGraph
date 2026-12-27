@@ -1,0 +1,47 @@
+{
+  "id": "spinalhdl",
+  "name": "SpinalHDL",
+  "aliases": [
+    "SpinalHDL 硬件描述语言",
+    "Spinal HDL"
+  ],
+  "type": "language",
+  "ecosystems": [
+    "hardware_iot",
+    "jvm-ecosystem",
+    "risc-v-ecosystem"
+  ],
+  "domains": [
+    "digital-design"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "systems-and-hardware-language"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "domain-specific-language",
+      "context": "借宿主语言的语法提供寄存器、时钟域等硬件专用构造，属于内嵌式的领域语言。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "scala",
+      "context": "以 Scala 库的形式存在，硬件描述作为 Scala 程序编译并运行。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "verilator",
+      "context": "自带的仿真接口可调用 Verilator 运行生成的电路，并用 Scala 编写测试。"
+    }
+  ],
+  "summary": "嵌入 Scala 的开源硬件描述语言，可生成 VHDL 与 Verilog。",
+  "description": "用 Verilog 描述一个寄存器，写法是“在时钟上升沿执行这段过程”，综合工具再从中推断出触发器。SpinalHDL 的出发点是省去这层推断：想要寄存器，就直接声明一个 Reg；想要锁存器，也有对应的名字。项目始于 2014 年 12 月，代码开源。\n\n## 工作方式\n\nSpinalHDL 是建立在 Scala 之上的领域语言。设计者写的其实是一段 Scala 程序，运行它会构造出电路，再输出 VHDL、Verilog 或 SystemVerilog，交给常规仿真与综合工具。Scala 的函数、循环和类可以用来批量生成硬件，例如用一行代码连接整组总线信号。\n\n生成阶段还会做静态检查，发现组合逻辑环、意外产生的锁存器和未声明的跨时钟域连接。已有的 Verilog 模块可以通过黑盒方式引入。RISC-V 软核 VexRiscv 就是用它写成的。\n\n## 不要误解的地方\n\n它不是高层次综合工具，不会把普通算法自动变成电路，流水线和时序仍由设计者安排。它也不用于模拟电路建模。与同样基于 Scala 的 Chisel 相比，两者思路接近，但语法和库彼此独立，代码不能互换。\n\n## 参考\n\n- [SpinalHDL 文档：About SpinalHDL](https://spinalhdl.github.io/SpinalDoc-RTD/master/SpinalHDL/Introduction/SpinalHDL.html)\n- [GitHub：SpinalHDL/VexRiscv](https://github.com/SpinalHDL/VexRiscv)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://github.com/SpinalHDL/SpinalHDL",
+  "abstraction_level": "hardware",
+  "popular": 20
+}

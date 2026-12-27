@@ -1,0 +1,50 @@
+{
+  "id": "multi-objective-optimization",
+  "name": "Multi-Objective Optimization",
+  "abbreviation": "MOO",
+  "aliases": [
+    "多目标优化",
+    "多准则优化",
+    "向量优化",
+    "Multi-Criteria Optimization",
+    "Pareto Optimization"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "enterprise_industry",
+    "ai_data_science"
+  ],
+  "domains": [
+    "mathematical-optimization",
+    "operations-research"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "optimization-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "mathematical-optimization",
+      "context": "把单一目标推广为多个同时考虑、彼此可能冲突的目标。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "pareto-efficiency",
+      "context": "各目标不能互相换算时，用帕累托支配关系判断一个方案是否值得保留。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "evolutionary-algorithm",
+      "context": "以种群一次运行逼近整条前沿，NSGA-II 等算法即属此类。"
+    }
+  ],
+  "summary": "同时优化多个相互冲突的目标，寻找一组合理折中方案的优化问题。",
+  "description": "买车既想便宜又想性能好，设计结构既要轻又要结实。多目标优化研究的正是这种有两个以上目标、并且改善一个往往会损害另一个的问题。各目标都达到最好的理想点一般不存在，所以答案通常是一组方案，而非一个。\n\n比较方案时使用支配关系：若甲在每个目标上都不比乙差，且至少一项更好，则甲支配乙。不被任何可行方案支配的那些解构成帕累托最优解集，它们的目标值连成前沿，展示了各目标之间如何取舍。\n\n## 两种工作顺序\n\n- 先定偏好：在求解前给出权重或优先级，把多个目标合并成一个，再用普通优化方法求解。\n- 先求前沿：先找出一批有代表性的折中方案，再由决策者挑选。进化算法一次处理一群解，常用于这种方式。\n\n加权求和最易上手，但前沿若有非凸的部分，那里的一些解无论怎样调权重都得不到。ε-约束法只优化其中一个目标，把其余目标改写成“不得差于某值”的约束，可以取到这类解，代价是要合理选定界限。\n\n## 不要混淆\n\n算法只负责列出取舍，选哪一个仍取决于人的偏好。推荐系统中同时预估点击、时长等多个指标的多目标排序，重点是模型怎样共享参数和融合分数，与这里求前沿的数学问题不是一回事。\n\n## 参考\n\n- [Emmerich 与 Deutz：Multicriteria Optimization and Decision Making](https://arxiv.org/abs/2407.00359)\n- [pymoo 文档：NSGA-II](https://pymoo.org/algorithms/moo/nsga2.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 38
+}

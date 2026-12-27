@@ -1,0 +1,50 @@
+{
+  "id": "aptos-blockchain",
+  "name": "Aptos",
+  "aliases": [
+    "Aptos 区块链",
+    "Aptos 公链"
+  ],
+  "type": "protocol",
+  "ecosystems": [
+    "web3-blockchain-ecosystem"
+  ],
+  "domains": [
+    "blockchain-and-web3"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "blockchain-protocol"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "move-language",
+      "context": "链上模块与框架用 Move 编写，交易由 Move 虚拟机执行。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "hotstuff",
+      "context": "共识协议 AptosBFT 沿袭 DiemBFT，后者是 HotStuff 的变体。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "proof-of-stake",
+      "context": "验证者须持有并质押 APT 才能参与共识。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "sui-blockchain",
+      "context": "两条链都承接 Diem 时期的 Move 技术，并以并行执行争取同类应用。"
+    }
+  ],
+  "summary": "由前 Diem 成员发起、用 Move 编写合约并并行执行交易的公链。",
+  "description": "Aptos 是一条通用的一层公链。Meta（原 Facebook）曾开发名为 Libra、后改称 Diem 的区块链支付项目，因监管压力未能推出。参与该项目的 Mo Shaikh 与 Avery Ching 随后创办 Aptos Labs，延续其中的技术，包括为 Diem 设计的合约语言 Move。\n\n## 先执行，再检查冲突\n\n一笔一笔地执行交易简单可靠，却用不上多核处理器。并行的难点是两笔交易可能读写同一份数据。一种办法是要求开发者事先声明会访问哪些数据；Aptos 的 Block-STM 引擎选择另一条路：先乐观地并行执行，运行中发现冲突就重做靠后的那笔，最后的结果必须与按既定顺序逐笔执行一致。好处是写合约的人不用操心声明，代价是热点数据上的冲突会引起重复计算。\n\n## 共识的来源\n\nAptosBFT 由 DiemBFT 发展而来，后者又是 HotStuff 的变体。它由轮换的领导者提出区块，在作恶验证者少于三分之一时保证安全。\n\n## 与 Sui 的区别\n\nSui 同样使用 Move 系语言，也常与 Aptos 并提，但它改为以对象为中心组织状态，由交易指明所用对象来安排并行。两边的 Move 因此已有差异，合约不能直接互换部署。“源自 Diem”说的是技术与人员的延续，Aptos 并不是 Meta 的产品。\n\n## 参考\n\n- [Aptos Docs：交易执行](https://aptos.dev/network/blockchain/execution)\n- [The Block：What is Aptos?](https://www.theblock.co/learn/ecosystems/what-is-aptos-308506)\n- [Stabl: Blockchain Fault Tolerance（含 AptosBFT 的来源说明）](https://arxiv.org/html/2409.13142)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://aptos.dev/",
+  "abstraction_level": "runtime_vm",
+  "popular": 27
+}

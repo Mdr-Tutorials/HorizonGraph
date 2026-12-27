@@ -1,0 +1,44 @@
+{
+  "id": "differential-expression-analysis",
+  "name": "Differential Expression Analysis",
+  "abbreviation": "DEA",
+  "aliases": [
+    "差异表达分析",
+    "差异基因分析",
+    "差异表达基因分析",
+    "DE Analysis",
+    "Differential Gene Expression Analysis"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "bioinformatics",
+    "statistics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "bioinformatics-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "hypothesis-testing",
+      "context": "对每个基因检验组间表达无差异的原假设，再汇总判断。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "generalized-linear-model",
+      "context": "常用负二项等广义线性模型描述计数，并纳入批次等协变量。"
+    }
+  ],
+  "summary": "比较不同条件下基因表达量、找出可靠变化基因的统计方法。",
+  "description": "差异表达分析要回答的问题很具体：在患病与健康、用药与对照等条件之间，哪些基因的表达量确实发生了变化？难点在于，任何两次测量都会有波动，分析必须把条件引起的变化与样本之间的自然差异、技术噪声区分开。\n\n## 一般步骤\n\n以 RNA-seq 为例，先统计落在每个基因上的读段数，再校正各样本测序深度的不同；然后为每个基因建立统计模型，估计组间的变化倍数及其不确定性，并做显著性检验。由于一次要检验成千上万个基因，还需要进行多重检验校正，常见做法是控制错误发现率。\n\n输出通常包含两类信息：变化有多大（对数变化倍数），以及证据有多强（校正后的 p 值）。两者应一起看，数值显著但幅度很小的变化未必有生物学意义。\n\n## 设计比软件更关键\n\n生物学重复决定了能否估计样本间的波动。单细胞数据尤其容易出错：把同一个体的众多细胞当成独立重复，会低估变异。2021 年的一项比较研究发现，常用的一些单细胞方法甚至会在没有生物学差异时报告数百个“差异基因”，而先按样本汇总的伪批量方法表现更好。\n\n表达差异也不等于因果。基因可能是疾病的结果而非原因，还可能只是反映了样本中细胞组成的不同。DESeq2、edgeR、limma 是实现这类分析的软件，不是方法本身。\n\n## 参考\n\n- [Analyzing RNA-seq data with DESeq2](https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html)\n- [Confronting false discoveries in single-cell differential expression](https://pmc.ncbi.nlm.nih.gov/articles/PMC8479118/)\n- [Bioconductor：edgeR](https://bioconductor.org/packages/release/bioc/html/edgeR.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 38
+}

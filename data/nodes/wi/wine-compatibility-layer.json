@@ -1,0 +1,51 @@
+{
+  "id": "wine-compatibility-layer",
+  "name": "Wine",
+  "aliases": [
+    "Wine 兼容层",
+    "WineHQ",
+    "Wine Is Not an Emulator"
+  ],
+  "type": "architecture",
+  "ecosystems": [
+    "operating_systems",
+    "linux-gnu-ecosystem",
+    "macos-darwin-ecosystem"
+  ],
+  "domains": [
+    "operating-systems",
+    "virtualization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "operating-system-platform"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "win32-api",
+      "context": "用 Unix、X11 或 Mac 上的对应功能重新实现 Windows API，供未修改的 Windows 程序调用。"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "linux"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "macos"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "freebsd"
+    }
+  ],
+  "summary": "在 Linux、macOS 等系统上直接运行 Windows 程序的兼容层。",
+  "description": "一个 Windows 程序拿到 Linux 上为什么跑不起来？处理器往往是同一种，能看懂指令；缺的是 Windows 的可执行文件加载器，以及程序要调用的那些系统函数。Wine 补上的正是这两样：它读入 `.exe` 文件，把程序对 Windows API 的调用转换成宿主系统上的等价操作。项目始于 1993 年 6 月，由 Bob Amstadt 发起，采用 LGPL 许可证。\n\n## 为什么说它不是模拟器\n\n名字可以解释为 “Wine Is Not an Emulator”。模拟器通常要用软件再现另一种处理器或整台机器，虚拟机则要装一份完整的 Windows。Wine 两样都不做，程序的指令由处理器直接执行，也不需要 Windows 安装盘。因此它启动快、占用少，运算部分的速度与原生接近。\n\n## 两种用法\n\n普通用户直接用 `wine 程序名` 运行软件。开发者还可以用其中的 Winelib，把 Windows 源码编译成 Unix 上的程序。\n\n## 局限\n\nWindows API 数量庞大，部分行为没有公开文档，Wine 的实现不可能处处一致。有的软件运行良好，有的缺功能甚至崩溃，依赖内核驱动的程序尤其困难。Wine 也不是安全沙箱：Windows 程序以当前用户的身份运行，可以访问该用户的文件，来历不明的程序同样有风险。\n\n## 参考\n\n- [Wine 源码镜像：README](https://github.com/wine-mirror/wine)\n- [Linux Journal：Wine（Bob Amstadt）](https://www.linuxjournal.com/node/2788)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.winehq.org/",
+  "abstraction_level": "runtime_vm",
+  "popular": 54
+}

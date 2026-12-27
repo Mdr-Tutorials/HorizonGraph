@@ -1,0 +1,47 @@
+{
+  "id": "aws-graviton",
+  "name": "AWS Graviton",
+  "aliases": [
+    "Graviton 处理器",
+    "Graviton",
+    "亚马逊 Graviton 芯片"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "arm-ecosystem",
+    "public-cloud-ecosystem"
+  ],
+  "domains": [
+    "cloud-infrastructure",
+    "computer-architecture"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "hardware-product"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "aws"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "arm",
+      "context": "各代处理器都执行 64 位 Arm 指令，第二代起采用 Arm 的 Neoverse 核心设计。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "arm-neon",
+      "context": "提供 Neon 向量指令，第三代起另支持可伸缩向量扩展 SVE。"
+    }
+  ],
+  "summary": "AWS 自研的 Arm 架构服务器处理器系列，用于 EC2 等云服务。",
+  "description": "服务器长期以 x86 处理器为主。AWS 2015 年收购 Annapurna Labs 后，与其团队开发自己的 Arm 处理器，2018 年随 EC2 A1 实例推出第一代 Graviton。用户通过选择相应的实例类型来使用它。\n\n## 系列演进\n\n第一代只用于 A1 实例，第二代到第五代依次采用 Arm 的 Neoverse N1、V1、V2 和 V3 核心。各代并非只是提高频率：第三代加入可伸缩向量扩展，第五代单颗达到 192 核。除了直接租用虚拟机，Aurora、RDS、EKS 等托管服务也能选用 Graviton 机型。\n\n## 迁移要做什么\n\n- 脚本语言写的程序多半可以直接运行，前提是依赖的原生扩展有 Arm 版本。\n- C、C++、Go、Rust 等编译型程序要针对 arm64 重新构建，使用 x86 内联汇编或专用向量指令的部分需要改写。\n- 容器镜像应提供 arm64 或多架构版本。\n\n## 怎样看待性价比\n\nAWS 宣称同类实例的价格最多低约 20%，同等性能下能耗最多低约 60%。这是厂商给出的上限，实际差别取决于负载，应以自己的程序测试为准。它是通用 CPU，不要与同样由 AWS 自研、面向机器学习的 Trainium 加速芯片混为一谈。\n\n## 参考\n\n- [AWS：Graviton Processor](https://aws.amazon.com/ec2/graviton/)\n- [AWS：Graviton Getting Started（GitHub）](https://github.com/aws/aws-graviton-getting-started)\n- [AWS News Blog：EC2 Instances (A1) Powered by Graviton Processors](https://aws.amazon.com/blogs/aws/new-ec2-instances-a1-powered-by-arm-based-aws-graviton-processors/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://aws.amazon.com/ec2/graviton/",
+  "abstraction_level": "hardware",
+  "popular": 40
+}

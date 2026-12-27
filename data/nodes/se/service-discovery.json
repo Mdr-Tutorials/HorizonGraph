@@ -1,0 +1,43 @@
+{
+  "id": "service-discovery",
+  "name": "Service Discovery",
+  "aliases": [
+    "服务发现",
+    "服务注册与发现",
+    "服务注册发现",
+    "Service Registry and Discovery"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cloud_native",
+    "kubernetes-ecosystem"
+  ],
+  "domains": [
+    "distributed-systems",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-systems"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dns",
+      "context": "把服务名解析为地址是常见的查询方式，SRV 记录还能给出端口。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "health-check",
+      "context": "依据检查结果剔除失效实例，避免把不可用的地址返回给调用方。"
+    }
+  ],
+  "summary": "让调用方按服务名查到当前可用实例地址的机制。",
+  "description": "过去把数据库地址写进配置文件就够了。到了云环境，实例会自动扩缩、故障重建、滚动更新，IP 和端口随时在变，手工维护的地址表很快过期。服务发现让调用方只记住服务名，由系统回答“现在有哪些实例，地址是什么”。\n\n## 核心是一张登记表\n\n服务注册表保存各实例的位置。登记可以由实例自己完成，启动时注册、运行中续约、退出时注销；也可以由部署平台等第三方组件代为登记，应用不必包含相关代码。注册表本身要高可用，否则会成为整个系统的薄弱点。\n\n## 查询的两种位置\n\n- 客户端发现：调用方查询注册表，自己选择一个实例。少一跳转发，但每种语言都要实现查询和负载均衡逻辑。\n- 服务端发现：调用方只访问固定入口，由负载均衡器或代理查表转发。客户端更简单，代价是多维护一个组件。\n\nKubernetes 把这件事做进了平台：每个 Service 都有 DNS 名称，普通 Service 解析到一个稳定的集群 IP，无头 Service 则直接解析到各个 Pod 的地址。\n\n## 边界\n\n查询结果可能滞后，刚失效的实例仍会短暂出现在列表里，DNS 缓存会加重这一问题，所以调用方仍需设置超时和重试。局域网里寻找打印机一类设备也叫服务发现，RFC 6763 定义的 DNS-SD 就支持按类型列出服务实例，但它面向的场景与微服务注册中心并不相同。\n\n## 参考\n\n- [F5 NGINX：Service Discovery in a Microservices Architecture](https://www.f5.com/company/blog/nginx/service-discovery-in-a-microservices-architecture)\n- [Kubernetes 文档：DNS for Services and Pods](https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/)\n- [RFC 6763：DNS-Based Service Discovery](https://www.rfc-editor.org/rfc/rfc6763.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "application_tool",
+  "popular": 48
+}

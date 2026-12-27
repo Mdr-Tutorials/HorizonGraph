@@ -1,0 +1,46 @@
+{
+  "id": "z3-theorem-prover",
+  "name": "Z3 Theorem Prover",
+  "aliases": [
+    "Z3 求解器",
+    "Z3 定理证明器",
+    "Z3",
+    "Z3 SMT Solver"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "formal-methods"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "smt-solver",
+      "context": "支持 SMT-LIB 标准格式，可对算术、位向量、数组等理论中的公式求解。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "microsoft-research"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sat-solver",
+      "context": "其 SMT 核心由 CDCL 类 SAT 求解器负责分支，并与各理论求解器协同。"
+    }
+  ],
+  "summary": "微软研究院开发的开源 SMT 求解器。",
+  "description": "Z3 是微软研究院开发的 SMT 求解器，以 MIT 许可证开源。给它一组约束，它会判断能否同时成立，并在可以时给出一组具体取值。约束里可以有布尔变量、整数、实数、位向量、数组和未解释函数。\n\n## 一个小例子\n\n用 Python 接口声明整数 x、y，加入“x+y=10”和“x-y=4”，调用 `check()` 得到 `sat`，再用 `model()` 取出 x=7、y=3。若把两个约束改得互相矛盾，结果就是 `unsat`。无法判定时会返回 `unknown`，它不能当成“无解”来理解。\n\n证明命题则常反过来做：把要证的结论取反，如果 Z3 报告不可满足，就说明不存在反例，原命题成立。\n\n## 定位\n\n官方指南说它是低层工具，最适合作为组件嵌入其他软件。程序验证器、符号执行引擎和测试生成工具把问题翻译成公式，再交给它求解；直接手写约束解谜题或排班也可行。除多种语言的接口外，它还接受 SMT-LIB 文本格式，便于与其他求解器对比。\n\n## 名称说明\n\n项目名里有“定理证明器”，但它主要靠自动判定可满足性工作，不是 Rocq、Lean 那种由人逐步引导的证明助手。它也与德国工程师 Konrad Zuse 在 20 世纪 40 年代建造的 Z3 计算机无关。\n\n## 参考\n\n- [Z3Prover/z3 代码仓库](https://github.com/Z3Prover/z3)\n- [Online Z3 Guide：Introduction](https://microsoft.github.io/z3guide/docs/logic/intro/)\n- [Programming Z3](https://z3prover.github.io/papers/programmingz3.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://github.com/Z3Prover/z3",
+  "abstraction_level": "application_tool",
+  "popular": 28
+}

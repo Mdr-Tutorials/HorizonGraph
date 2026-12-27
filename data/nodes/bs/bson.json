@@ -1,0 +1,42 @@
+{
+  "id": "bson",
+  "name": "BSON",
+  "aliases": [
+    "二进制 JSON 格式",
+    "Binary JSON",
+    "二进制 JSON"
+  ],
+  "type": "format",
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "domains": [
+    "databases",
+    "data-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "serialization-format"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "json",
+      "context": "保留键值对、嵌套文档与数组的模型，改为二进制编码，并补充日期、二进制数据等类型。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "msgpack",
+      "context": "两者都是类似 JSON 的二进制格式，BSON 更看重遍历便利，会额外记录长度信息。"
+    }
+  ],
+  "summary": "以二进制保存类似 JSON 的文档，MongoDB 用它存储与传输数据。",
+  "description": "JSON 便于人阅读，但程序每次都要把文本解析成数字和结构，也没有专门的日期与二进制类型。BSON 保留了 JSON 的文档模型，把它改成机器容易扫描的二进制布局。\n\n## 编码方式\n\n一份 BSON 文档以总字节数开头，接着依次排列各个元素。每个元素先用一个字节标明类型，再写字段名和值，最后以零字节结束整份文档。字符串和内嵌文档都带有长度，读取时可以直接跳过不关心的部分，不必逐字解析。\n\n它还增加了 JSON 没有的类型，例如二进制数据、日期、ObjectId、32 位与 64 位整数，以及 128 位十进制浮点数。\n\n## 不一定更小\n\n“二进制”容易让人以为体积必然缩减。官方常见问题说得很清楚：有些情况下 BSON 反而比 JSON 更大，因为它额外存了长度信息，小整数也固定占 4 或 8 个字节。它换来的是更快的遍历和编解码。\n\n## 与 JSONB 的区别\n\nPostgreSQL 的 `jsonb` 也是以二进制形式保存 JSON，但那是该数据库内部的一种列类型，与 BSON 是两套互不相干的格式。`jsonb` 不保留对象的键顺序，BSON 的定义则是有序的键值对。\n\n在 MongoDB 中，单个 BSON 文档最大为 16 MiB，嵌套不超过 100 层，这是数据库设定的限制。\n\n## 参考\n\n- [BSON 规范 1.1](https://bsonspec.org/spec.html)\n- [BSON：FAQ](https://bsonspec.org/faq.html)\n- [MongoDB 手册：Limits and Thresholds](https://www.mongodb.com/docs/manual/reference/limits/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://bsonspec.org/",
+  "abstraction_level": "framework_library",
+  "popular": 42
+}

@@ -1,0 +1,39 @@
+{
+  "id": "hand-tracking",
+  "name": "Hand Tracking",
+  "aliases": [
+    "手部追踪",
+    "手势追踪",
+    "手部跟踪",
+    "Hand Pose Tracking"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "graphics_gaming",
+    "ai_data_science"
+  ],
+  "domains": [
+    "spatial-computing",
+    "computer-vision",
+    "human-computer-interaction"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "spatial-computing-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "pose-estimation",
+      "context": "把关键点姿态估计聚焦到手部，并要求在连续画面中稳定更新。"
+    }
+  ],
+  "summary": "持续估计手掌与手指各关节位置和姿态的感知技术。",
+  "description": "不拿手柄，伸手捏一下就能选中空中的按钮，前提是设备知道每根手指此刻在哪里。手部追踪持续给出手掌和指节的位置与朝向，通常以一副由关节点连成的手部骨架表示。\n\n常见做法是用摄像头加机器学习模型。以 MediaPipe Hands 为例，它只需要普通彩色摄像头：先用一个模型找到手掌，再由另一个模型在手部区域预测关键点，能够在手机 GPU 上实时运行。头显则多用自身的摄像头，并通过统一接口把结果交给应用，例如 OpenXR 的手部追踪扩展和 W3C 的 WebXR 手部输入模块。\n\n## 追踪不等于手势识别\n\n手部追踪回答“关节在哪里”，手势识别进一步回答“这是捏合还是挥手”。后者可以建立在前者之上，由应用根据指尖距离等条件判断。数据手套也能测量手指动作，但需要穿戴设备。\n\n主要困难是遮挡、快速运动和光照：双手交叠或手移出摄像头视野时，结果会变差。裸手还缺少按键的明确反馈，长时间悬空也容易疲劳。Meta 的开发文档因此把它定位为对手柄的补充，要求高精度的游戏或创作工具未必适合完全改用裸手。\n\n## 参考\n\n- [论文：MediaPipe Hands](https://arxiv.org/abs/2006.10214)\n- [W3C：WebXR 手部输入模块](https://www.w3.org/TR/webxr-hand-input-1/)\n- [Meta：手部追踪概览](https://developers.meta.com/vr/documentation/unity/unity-handtracking-overview/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 46
+}

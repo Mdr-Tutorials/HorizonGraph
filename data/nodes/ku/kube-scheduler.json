@@ -1,0 +1,46 @@
+{
+  "id": "kube-scheduler",
+  "name": "kube-scheduler",
+  "aliases": [
+    "Kubernetes 调度器",
+    "K8s 调度器",
+    "Kubernetes 默认调度器"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "kubernetes-ecosystem",
+    "cloud_native"
+  ],
+  "domains": [
+    "containerization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "kubernetes-control-plane"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "kube-apiserver",
+      "context": "从 API 服务器获知待调度的 Pod，并把绑定结果写回去。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "volcano-scheduler",
+      "context": "默认调度器 kube-scheduler 通常逐个安置 Pod；Volcano 以作业和队列为单位，适合成组启动的批处理任务。"
+    }
+  ],
+  "summary": "为尚未分配节点的 Pod 选择运行节点的默认调度器。",
+  "description": "新建的 Pod 起初没有归属节点。kube-scheduler 盯着这类 Pod，逐个替它们找一台合适的机器，然后把结果告诉 API 服务器，这一步叫绑定。\n\n挑选分两轮。第一轮是过滤，剔除不满足条件的节点，比如剩余 CPU 或内存不够、标签不符合要求；第二轮是打分，在剩下的节点中按规则评分，取最高者，同分时随机选一个。如果过滤后一台都不剩，Pod 就停留在 Pending 状态，直到条件变化。因此看到 Pending 时，应先查资源请求、节点选择条件和污点，而不是怀疑镜像有问题。\n\n它依据的是 Pod 声明的资源请求，而不只是机器此刻的负载。请求写得过高会浪费节点，写得过低则可能把太多 Pod 挤在一起。调度完成后，它不再负责这个 Pod：启动容器是 kubelet 的事，后来节点变忙，它也不会主动把 Pod 搬走。\n\n调度行为可以通过插件和配置调整，也能用自写的调度器替换。它与操作系统里的 CPU 调度器是两个层次：前者决定 Pod 去哪台机器，后者决定线程何时占用 CPU 核心。\n\n## 参考\n\n- [Kubernetes：Kubernetes Scheduler](https://kubernetes.io/docs/concepts/scheduling-eviction/kube-scheduler/)\n- [Kubernetes：调度框架](https://kubernetes.io/docs/concepts/scheduling-eviction/scheduling-framework/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://kubernetes.io/docs/concepts/scheduling-eviction/kube-scheduler/",
+  "abstraction_level": "framework_library",
+  "popular": 24
+}

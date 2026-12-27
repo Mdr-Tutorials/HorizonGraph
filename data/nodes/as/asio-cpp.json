@@ -1,0 +1,47 @@
+{
+  "id": "asio-cpp",
+  "name": "Asio",
+  "aliases": [
+    "Asio C++ 异步网络库",
+    "Boost.Asio",
+    "Asio C++ Library",
+    "boost::asio"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "systems-programming",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "systems-and-networking-library"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "cpp"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "reactor-pattern",
+      "context": "在 Linux、macOS 等平台上，用基于 epoll 或 kqueue 的 Reactor 来模拟 Proactor 式的完成通知。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "io-completion-ports",
+      "context": "在 Windows 上直接用重叠 I/O 与完成端口处理套接字异步操作。"
+    }
+  ],
+  "summary": "跨平台的 C++ 网络与底层异步 I/O 库。",
+  "description": "C++ 标准库没有套接字接口，各操作系统的异步 I/O 机制又互不相同。Asio 为网络、定时器、串口等操作提供统一的 C++ 接口，作者是 Christopher Kohlhoff，以 Boost 软件许可证发布。\n\n## 编程模型\n\n核心对象是 `io_context`。程序发起一个异步操作，例如“读到数据后调用这个函数”，随后立即返回；某个线程运行 `io_context::run()`，在操作完成时执行对应的处理器。接口按 Proactor 模式设计，即通知“操作已完成”。\n\n各平台底层不同：Windows 使用完成端口，Linux 默认使用 epoll，也可以在编译时启用 io_uring，macOS 与 FreeBSD 使用 kqueue。在 epoll 与 kqueue 上，Asio 收到就绪通知后代为执行读写，再交付完成结果。\n\n## 两个版本\n\n- 独立版 Asio：命名空间为 `asio::`，只有头文件，配合 C++11 以上编译器可以不依赖 Boost。\n- Boost.Asio：命名空间为 `boost::asio::`，随 Boost 1.35 及以后版本发布。\n\n两者源自同一份代码，开发在独立版仓库进行，再用脚本转换成 Boost 形式。它们可以在一个程序中共存，但类型不能互换。\n\n## 使用时注意\n\n异步操作完成之前，缓冲区和相关对象必须一直有效，这是新手常见的出错点。Asio 只提供传输层面的构件，HTTP、WebSocket 等协议要靠其他库实现。它与音频驱动接口 ASIO 仅是同名。\n\n## 参考\n\n- [Asio 官网：Asio and Boost.Asio](https://think-async.com/Asio/AsioAndBoostAsio.html)\n- [Asio：Platform-Specific Implementation Notes](https://think-async.com/Asio/asio-1.30.2/doc/asio/overview/implementation.html)\n- [Asio：The Proactor Design Pattern](https://think-async.com/Asio/asio-1.30.2/doc/asio/overview/core/async.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://think-async.com/Asio/",
+  "abstraction_level": "framework_library",
+  "popular": 32
+}

@@ -1,0 +1,46 @@
+{
+  "id": "queueing-theory",
+  "name": "Queueing Theory",
+  "aliases": [
+    "排队论",
+    "排队理论",
+    "随机服务系统理论",
+    "Queuing Theory"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "operations-research"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "optimization-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "poisson-distribution",
+      "context": "常用泊松过程描述随机到达，此时固定时段内的到达数服从泊松分布。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "markov-chain",
+      "context": "以系统中的顾客数为状态，用状态转移求 M/M/1 等模型的稳态分布。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "poisson-process",
+      "context": "M/M/1 等基本模型假定顾客按泊松过程到达，从而得到可解析的队长与等待时间。"
+    }
+  ],
+  "summary": "研究到达、等待与服务过程的数学理论，用来估算队长与等待时间。",
+  "description": "收银台、客服热线、路由器、线程池有同一个结构：请求随机到来，服务能力有限，来不及处理的就得等。排队论用概率模型描述这种过程，回答平均等多久、队伍多长、要配多少服务能力。\n\n## 描述一个排队系统\n\n常用 Kendall 记号 `A/S/m`，依次表示到达过程、服务时间分布和服务台数量。最基础的 M/M/1 指泊松到达、指数分布服务时间、单个服务台。设到达率为 λ，服务率为 μ，利用率就是 `ρ = λ/μ`；单服务台要稳定，需要 ρ 小于 1。\n\n## 利特尔法则\n\n`L = λW`：系统中的平均数量等于平均到达率乘以平均停留时间。例如某服务每秒接收 20 个请求，每个平均停留 0.3 秒，那么系统里平均有 6 个请求。它不依赖到达或服务时间的具体分布，但三个量必须针对同一个系统边界和同一段时间，通常取长期平均值。John Little 于 1961 年发表了证明。\n\n## 为什么不能把机器用满\n\nM/M/1 中系统内的平均数量是 `ρ/(1−ρ)`：利用率 50% 时为 1，80% 时为 4，90% 时为 9。越接近满载，等待增长越快，这就是容量规划要留余量的原因。\n\n## 边界\n\n公式只在各自的假设下成立。真实流量常有突发和重试，服务时间也未必服从指数分布，结果应当与压测和监控对照。平均值还会掩盖尾部延迟。另外，排队论是分析方法，与先进先出的队列数据结构、用于解耦的消息队列是不同的概念。\n\n## 参考\n\n- [John D. C. Little：Little's Law as Viewed on Its 50th Anniversary](https://people.cs.umass.edu/~emery/classes/cmpsci691st/readings/OS/Littles-Law-50-Years-Later.pdf)\n- [波士顿大学讲义：M/M/1 分析](https://www.cs.bu.edu/fac/matta/Teaching/cs556/archive/2003-07-MM1.pdf)\n- [Harchol-Balter《Performance Modeling and Design of Computer Systems》](https://www.cs.cmu.edu/~harchol/PerformanceModeling/book.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 42
+}

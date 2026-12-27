@@ -1,0 +1,43 @@
+{
+  "id": "concentration-inequality",
+  "name": "Concentration Inequality",
+  "aliases": [
+    "集中不等式",
+    "测度集中不等式",
+    "尾概率界",
+    "Tail Bound"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "statistics",
+    "mathematics",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "mathematical-foundations"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "expected-value",
+      "context": "不等式刻画随机变量偏离其期望的概率，马尔可夫不等式更是直接以期望作上界。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "statistical-variance",
+      "context": "切比雪夫不等式用方差除以偏离量的平方来限定尾概率。"
+    }
+  ],
+  "summary": "给出随机变量偏离期望超过某一幅度的概率上界。",
+  "description": "抽 1000 个样本算出的平均值，离真实均值会有多远？大数定律只说样本无限多时会收敛，集中不等式则对有限的样本量给出明确的概率上界，因此常被称为非渐近结果。\n\n## 三个常用的界\n\n- **马尔可夫不等式**：X 非负时，`P(X ≥ t) ≤ E[X] / t`。只要求知道期望，结果也最宽松。\n- **切比雪夫不等式**：`P(|X − E[X]| ≥ t) ≤ Var(X) / t²`。多用了方差信息，把马尔可夫不等式套在偏差平方上即可得到。\n- **霍夫丁不等式**：n 个独立变量都落在 [a, b] 内时，样本均值比期望高出 t 的概率不超过 `exp(−2nt² / (b − a)²)`。界随 n 指数下降，代价是要求独立且有界。\n\n后两者的差距体现在样本量上：想把失败概率压得很小，指数型的界需要的样本远少于按 1/t² 衰减的界。切尔诺夫方法是得到指数型界的通用手段，它对矩母函数使用马尔可夫不等式，再选取最优参数。\n\n使用时先核对前提。数据无界但尾部衰减够快时，可改用次高斯或次指数变量的版本；数据前后相关时，霍夫丁不等式不能直接套用，要找适合该相关结构的结果。若方差不存在，连切比雪夫不等式也用不上。这些界对一大类分布同时成立，往往偏保守，算出的样本量是“足够”，未必是“必需”。\n\n## 参考\n\n- [斯坦福大学 John Duchi 讲义：Concentration inequalities and tail bounds](https://web.stanford.edu/class/cs229t/2017/Lectures/concentration-slides.pdf)\n- [斯坦福大学 CS229 补充讲义：Hoeffding's inequality（PDF）](https://cs229.stanford.edu/extra-notes/hoeffding.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 14
+}

@@ -1,0 +1,48 @@
+{
+  "id": "deflate",
+  "name": "DEFLATE",
+  "aliases": [
+    "DEFLATE 压缩格式",
+    "DEFLATE 压缩算法",
+    "RFC 1951"
+  ],
+  "type": "format",
+  "ecosystems": [
+    "networking_security",
+    "devops_tooling"
+  ],
+  "domains": [
+    "information-theory",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "serialization-format"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "lossless-compression",
+      "context": "规定可精确还原原始字节序列的压缩数据格式。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "lz77",
+      "context": "先用 LZ77 把重复字符串替换为“长度、距离”对，距离不超过 32K 字节。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "huffman",
+      "context": "对字面字节、匹配长度与距离再做霍夫曼编码，每个数据块可使用自己的码表。"
+    }
+  ],
+  "summary": "结合 LZ77 与霍夫曼编码的无损压缩数据格式。",
+  "description": "DEFLATE 是 RFC 1951 规定的无损压缩数据格式。gzip 文件、ZIP 归档和 PNG 图像里的压缩数据大多采用它，所以很多人天天使用却没有听过它的名字。规范的目标之一是与 CPU、操作系统和文件系统无关，并且能够流式处理。\n\n## 两级压缩\n\n第一级是 LZ77：在此前 32K 字节的窗口里寻找重复内容，把它换成“往回多远、复制多长”，单次匹配最长 258 字节。第二级是霍夫曼编码：常见的符号用较短的码字表示。\n\n数据被切成若干块，每块的头部说明采用哪种方式：直接存储、使用规范预先给定的码表，或者自带为本块生成的码表。各块的码表互相独立，但 LZ77 引用可以跨越块边界。遇到无法压缩的数据时改用存储方式，因此最坏情况下的膨胀很小。\n\n## 容易混淆的几层\n\nDEFLATE 只描述压缩后的比特流，不含文件名和校验值。gzip（RFC 1952）在外面加上头部与 CRC-32，zlib 格式（RFC 1950）则使用更短的头部与 Adler-32，ZIP 还能在一个归档里容纳多个文件。三者内层可以相同，外壳却不能互换。\n\n规范约束的是格式而不是压缩器：不同程序可以花更多时间寻找更好的匹配，产生更小的结果，只要输出合乎格式，同一个解压器都能还原。\n\n## 参考\n\n- [RFC 1951：DEFLATE Compressed Data Format Specification](https://www.rfc-editor.org/info/rfc1951)\n- [RFC 1952：GZIP file format specification](https://www.rfc-editor.org/info/rfc1952)\n- [RFC 1950：ZLIB 格式](https://www.rfc-editor.org/info/rfc1950)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.rfc-editor.org/info/rfc1951",
+  "abstraction_level": "framework_library",
+  "popular": 35
+}

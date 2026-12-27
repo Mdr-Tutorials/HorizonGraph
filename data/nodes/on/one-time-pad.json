@@ -1,0 +1,40 @@
+{
+  "id": "one-time-pad",
+  "name": "One-Time Pad",
+  "aliases": [
+    "一次性密码本",
+    "一次一密",
+    "一次性密钥本"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cryptography-pki-ecosystem"
+  ],
+  "domains": [
+    "cryptography",
+    "information-theory"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cryptography-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "symmetric-encryption",
+      "context": "双方共享同一份随机密钥，加密与解密都是同样的逐位异或。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "stream-cipher"
+    }
+  ],
+  "summary": "用与消息等长、只用一次的真随机密钥加密，理论上不可破译。",
+  "description": "一次性密码本的操作简单到可以手算：准备一串与消息一样长的随机密钥，逐位异或得到密文，对方再用同一串密钥异或一次就能还原。它却是少数能被严格证明不可破译的密码，对手算力再强也没有用。\n\n## 为什么破不了\n\n截获密文后，任何一条同样长度的明文都对应着某个可能的密钥，而所有密钥出现的机会相同，密文因此不透露内容，只暴露长度。香农把这一性质称为“完善保密”，并证明其代价无法避免：可能的密钥数量至少要与可能的消息一样多。\n\n## 三个条件缺一不可\n\n密钥必须真正随机、至少与消息等长，而且绝不重复使用。同一密钥用两次，两份密文相异或就会消去密钥，留下两条明文的异或值，足以被分析出来。难处也在这里：既然能安全送达那么长的密钥，往往不如直接送消息，所以它只用于少数特殊场合。流密码用短密钥生成伪随机流来模仿它，换来实用性，也失去了理论上的绝对保证。\n\n## 历史与重名\n\n发明通常归功于 Vernam 和 Mauborgne；严格说，Vernam 密码只有在密钥随机且从不重用时才是一次性密码本。不过 Steven Bellovin 考证发现，银行家 Frank Miller 在 1882 年已经描述过这种方法。它不提供防篡改能力，也与登录时的“一次性口令”（同样缩写为 OTP，见 TOTP 词条）无关。\n\n## 参考\n\n- [《应用密码学手册》第 1 章：密码学概览（§1.5.4）](https://cacr.uwaterloo.ca/hac/about/chap1.pdf)\n- [Shannon：Communication Theory of Secrecy Systems](https://pages.cs.wisc.edu/~rist/642-spring-2014/shannon-secrecy.pdf)\n- [Bellovin：Frank Miller: Inventor of the One-Time Pad](https://mice.cs.columbia.edu/getTechreport.php?techreportID=1460)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 42
+}

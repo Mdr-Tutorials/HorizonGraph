@@ -1,0 +1,43 @@
+{
+  "id": "fast-gradient-sign-method",
+  "name": "Fast Gradient Sign Method",
+  "abbreviation": "FGSM",
+  "aliases": [
+    "快速梯度符号法",
+    "快速梯度符号攻击",
+    "FGSM"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "ai-safety",
+    "deep-learning",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-safety-concept"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "ian-goodfellow"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "backpropagation",
+      "context": "通过一次反向传播求出损失对输入（而非对权重）的梯度，再取其符号构造扰动。"
+    }
+  ],
+  "summary": "沿损失对输入梯度的符号方向走一步，快速生成对抗样本的方法。",
+  "description": "快速梯度符号法（FGSM）是一种生成对抗样本的白盒方法，由 Goodfellow、Shlens 和 Szegedy 在论文《Explaining and Harnessing Adversarial Examples》中提出。训练网络时，梯度告诉我们该怎样改权重来降低损失；FGSM 把问题反过来，固定权重，问输入该怎样改才能让损失上升。\n\n## 一步公式\n\n扰动写作 `η = ε · sign(∇x J(θ, x, y))`，对抗样本就是 `x + η`。其中 J 是损失函数，ε 限定每个像素最多改多少。只取符号意味着所有维度都用满允许的幅度，这正是在最大范数约束下、对损失做线性近似后的最优解。整个过程只需一次前向和一次反向传播，所以非常便宜。\n\n论文用它支持一个解释：网络在高维空间中表现得过于线性，许多微小而方向一致的改动累加起来，足以大幅改变输出。论文中的著名例子是一张熊猫图片，加上肉眼难辨的扰动后，被 GoogLeNet 以 99.3% 的置信度判为长臂猿。\n\n## 与迭代攻击的关系\n\n单步近似较粗，把同样的步骤以小步长重复多次并在每步后投影回允许范围，就得到更强的迭代攻击，投影梯度下降（PGD）是其代表，Madry 等人将其用于鲁棒训练。因此，模型扛得住 FGSM 不等于真正鲁棒，评估时还需要更强的攻击。FGSM 的长处在于速度，适合教学演示、快速自检，以及在对抗训练中现场生成样本。\n\n## 参考\n\n- [Goodfellow 等：Explaining and Harnessing Adversarial Examples](https://arxiv.org/abs/1412.6572)\n- [Madry 等：抵御对抗攻击的深度学习模型（PGD）](https://arxiv.org/abs/1706.06083)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 32
+}

@@ -1,0 +1,48 @@
+{
+  "id": "connectionist-temporal-classification",
+  "name": "Connectionist Temporal Classification",
+  "abbreviation": "CTC",
+  "aliases": [
+    "联结时序分类",
+    "连接时序分类",
+    "连接主义时间分类",
+    "CTC",
+    "CTC 损失"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "audio-and-speech-processing",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "audio-speech-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "loss-function"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dynamic-programming",
+      "context": "用前向—后向式的动态规划合并相同前缀的对齐路径，避免逐条枚举。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "beam-search",
+      "context": "解码时在每个时间步保留若干候选前缀，并合并折叠后相同的输出。"
+    }
+  ],
+  "summary": "无需逐帧标注即可训练序列识别模型的损失函数，也规定了相应的解码方式。",
+  "description": "联结时序分类（CTC）处理的是“输入很长、输出较短、两者怎么对应又没人标”的情形。一段录音有几百帧，文字稿只有十几个字，要求人工标出每个字占哪几帧代价太高。Graves 等人在 2006 年提出 CTC，让循环网络可以直接用整句文字训练。\n\n## 空白符与折叠规则\n\n网络在每一帧输出各字符的概率，外加一个“空白”符号。得到的逐帧序列按两步折叠：先合并相邻的重复符号，再删去空白。例如 `h h e _ l l _ l o` 折叠为 `hello`，中间的空白保证两个 l 不会被并成一个。\n\n同一段文字可以由许多条逐帧路径折叠而来，CTC 把它们的概率全部相加，再取负对数作为损失。路径数量极大，实际用动态规划计算，并且整个过程可导。\n\n## 解码\n\n最省事的做法是每帧取概率最高的符号再折叠，但概率最大的单条路径不一定对应概率最大的文字，因此常用改造过的束搜索，也可以在此时加入语言模型。\n\n## 适用条件\n\nCTC 假设输入与输出的顺序一致，而且输出不长于输入，所以适合语音识别、手写和印刷文字识别，不适合语序会变化的翻译。给定输入后，它把各帧的输出视为相互独立，字词之间的搭配关系需要由编码器或外部语言模型补足。基于注意力的编码器—解码器没有这一独立性假设，但也不天然保证对齐单调向前。\n\n## 参考\n\n- [Graves 等：CTC 原始论文（ICML 2006）](https://www.cs.toronto.edu/~graves/icml_2006.pdf)\n- [Distill：Sequence Modeling with CTC](https://distill.pub/2017/ctc/)\n- [PyTorch 文档：CTCLoss](https://docs.pytorch.org/docs/2.9/generated/torch.nn.CTCLoss.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 34
+}

@@ -1,0 +1,42 @@
+{
+  "id": "consumer-group",
+  "name": "Consumer Group",
+  "aliases": [
+    "消费者组",
+    "消费组",
+    "消费者群组"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "big-data-ecosystem",
+    "cloud_native"
+  ],
+  "domains": [
+    "distributed-systems",
+    "data-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-systems"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "load-balancing",
+      "context": "把主题的分区或单条消息分摊给组内多个消费者并行处理。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "heartbeat-mechanism",
+      "context": "在 Kafka 等系统中，协调方借助成员心跳判断其是否存活，超时便重新分配。"
+    }
+  ],
+  "summary": "共同分担一份消息流、对外视为一个订阅者的一组消费者。",
+  "description": "订单消息太多，一个程序处理不过来，就要开几个实例一起干，但同一条消息又不该被每个实例各处理一遍。消费者组解决的就是这件事：组内分工，组间各得一份完整数据。库存服务和报表服务使用两个组，便都能读到全部订单。\n\n## Kafka 的做法\n\n实例使用相同的 `group.id` 即加入同一组。主题被分成若干分区，每个分区在组内只交给一个消费者，因此分区内可以保持顺序。组内实例数超过分区数时，多出来的会闲着。\n\n成员加入、退出、失联，或分区数量变化时，分区要重新分配，称为再均衡。早期协议依赖全组同步，容易造成停顿；Kafka 4.0 正式提供的新协议改为增量调整，不再需要全局同步屏障，但按 4.4 版文档，客户端仍须通过 `group.protocol=consumer` 主动启用。\n\n## 其他系统并不相同\n\n- RocketMQ：5.0 起，推送型和简单型消费者默认按消息分配，同一队列可由多个消费者并发处理；拉取型消费者以及 4.x 及更早的服务端则按队列分配。\n- Redis Streams：谁空闲谁领取，没有分区归属；已投递未确认的消息记入待处理列表，消费者失效后可由别人认领。\n\n## 常见误解\n\n消费者组不等于恰好处理一次。处理完成但尚未提交位点时崩溃，消息会再次投递，业务仍需考虑幂等。增加消费者也未必提速，瓶颈可能在分区数或下游数据库。\n\n## 参考\n\n- [Kafka 文档：KafkaConsumer](https://kafka.apache.org/44/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html)\n- [Kafka 文档：Consumer Rebalance Protocol](https://kafka.apache.org/44/operations/consumer-rebalance-protocol/)\n- [Redis 文档：Redis Streams](https://redis.io/docs/latest/develop/data-types/streams/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "framework_library",
+  "popular": 34
+}

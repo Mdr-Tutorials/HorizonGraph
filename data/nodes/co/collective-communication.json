@@ -1,0 +1,33 @@
+{
+  "id": "collective-communication",
+  "name": "Collective Communication",
+  "aliases": [
+    "集合通信",
+    "集体通信",
+    "集合操作",
+    "Collective Operations"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "high-performance-computing",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "concurrency-theory"
+    }
+  ],
+  "summary": "一组进程共同参与的数据分发、汇集与归约操作。",
+  "description": "并行程序里的通信分两种。点对点通信是甲发给乙；集合通信则要求组内所有进程都参加同一个操作，例如“把我的数据告诉所有人”或“把大家的数字加起来”。用一对一的收发当然也能拼出来，但写法繁琐，而且很难达到最优的传输次序，所以 MPI 把它们定为标准操作。\n\n## 基本操作\n\n- Broadcast：一个进程的数据复制给全体。\n- Scatter 与 Gather：前者把数据切块分发，后者把各块收拢到一处。\n- Reduce：对各进程的数据求和、取最大值等，结果放在一个进程上。\n- All-Reduce：归约之后人人都得到结果，效果等同于先 Reduce 再 Broadcast。\n- All-Gather、All-to-All、Reduce-Scatter：是以上动作的组合或推广。\n- Barrier：不传数据，只等所有进程到齐。\n\n## 为什么受到关注\n\n数据并行训练中，每张卡算出自己的梯度，每一步都要做一次 All-Reduce 求和，这一步的快慢直接影响扩展效率。底层可以采用环形、树形等算法，消息大小和网络拓扑不同，合适的算法也不同。\n\n## 编程时的注意点\n\n所有成员都必须调用，漏掉一个就可能一直等待。MPI 标准还特别说明：除 Barrier 等按定义需要同步的操作外，集合调用可能同步也可能不同步，程序不应依赖这种副作用。MPI 是接口规范，NCCL 是面向 NVIDIA GPU 的具体库，两者都包含集合通信，但不等于这个概念本身。\n\n## 参考\n\n- [MPI 4.1 标准：Collective Communication 导论](https://www.mpi-forum.org/docs/mpi-4.1/mpi41-report/node114.htm)\n- [NVIDIA NCCL 文档：Collective Operations](https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/usage/collectives.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 30
+}

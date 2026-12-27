@@ -1,0 +1,49 @@
+{
+  "id": "database-buffer-pool",
+  "name": "Buffer Pool",
+  "aliases": [
+    "缓冲池",
+    "数据库缓冲池",
+    "Database Buffer Pool",
+    "Database Buffer Cache"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "domains": [
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "database-management-system"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "caching"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "lru",
+      "context": "多数系统以 LRU 的改进版本挑选换出页，InnoDB 就用中点插入的 LRU 变体减轻全表扫描的冲击。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "page-cache",
+      "context": "数据库可以自管缓冲池并绕过内核缓存，也可以把部分缓存工作留给操作系统，两者并用时会出现双重缓冲。"
+    }
+  ],
+  "summary": "数据库自己管理的内存区域，用来缓存从磁盘读入的数据页和索引页。",
+  "description": "磁盘访问比内存慢得多，数据库因此把用到的页留在内存里反复使用。缓冲池就是这块内存：它是一个由“帧”组成的数组，每帧恰好放下一个磁盘块，再配一张哈希表，由页号查到页所在的帧。\n\n## 一页的经历\n\n查询需要某页时先查哈希表，未命中才从磁盘读入。线程使用页期间会增加它的“钉住”计数，计数不为零的页不能被换出。页被修改后标记为脏页，稍后再写回磁盘。空间不足时，由替换策略决定淘汰谁。朴素的 LRU 怕全表扫描：一次大扫描就能把常用页全部挤走。InnoDB 把新读入的页插到链表中部，链表尾部默认 3/8 是旧页区，页被访问后才移向头部；还可以设置停留时间，避免一次扫描带进来的页立刻占据头部。\n\n## 与操作系统页缓存的区别\n\n内核的页缓存服务于所有文件，不了解查询计划，也不知道日志与数据页的落盘次序。数据库自行管理，才能控制何时写回、换出哪一页。若数据同时留在两处，就会浪费内存并多一次复制，所以不少系统提供绕过内核缓存的读写方式。也有不同取舍：PostgreSQL 有自己的共享缓冲区，同时依赖操作系统缓存，官方对专用服务器建议的起点是内存的 25%。\n\n## 参考\n\n- [Hellerstein 等：Architecture of a Database System（第 5.3 节）](https://courses.cs.washington.edu/courses/cse544/20wi/papers/DBArchitecture.pdf)\n- [MySQL 8.4 手册：InnoDB 缓冲池](https://dev.mysql.com/doc/refman/8.4/en/innodb-buffer-pool.html)\n- [PostgreSQL 文档：资源消耗参数](https://www.postgresql.org/docs/current/runtime-config-resource.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "runtime_vm",
+  "popular": 33
+}

@@ -1,0 +1,44 @@
+{
+  "id": "xmake",
+  "name": "xmake",
+  "aliases": [
+    "xmake 构建工具",
+    "Xmake"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "language-tooling"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-and-build-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "build-system"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "package-manager",
+      "context": "内置依赖包管理，可从官方仓库拉取源码并自动编译、链接。"
+    },
+    {
+      "relation_type": "embeds",
+      "target_id": "lua",
+      "context": "程序内置 Lua 运行时，用户无需另行安装即可执行 xmake.lua。"
+    }
+  ],
+  "summary": "以 Lua 描述项目的轻量级跨平台构建工具。",
+  "description": "xmake 是一款主要面向 C/C++ 的开源构建工具，配置写在项目根目录的 xmake.lua 里。它内置 Lua 运行时，核心程序用 C 编写，不要求用户预先安装 Python 或 Java 等环境。\n\n一个最简单的可执行程序只需几行：用 target 声明目标，用 set_kind 指定类型，用 add_files 列出源文件，然后运行 xmake。\n\n## 把几件事放在一起\n\nC/C++ 项目通常要组合多种工具：CMake 生成工程、Ninja 执行编译、Conan 或 vcpkg 提供依赖。xmake 把这些职责合到一处：\n\n- 可以直接编译，也可以生成 Visual Studio、CMake 等工程文件。\n- 用 add_requires 声明依赖，从官方仓库下载、编译并链接，也能接入 vcpkg、Conan 等第三方仓库。\n- 支持远程编译、分布式编译和构建缓存。\n\n切换平台、架构和调试或发布模式，由 xmake f 命令的参数完成。\n\n## 如何取舍\n\nxmake 的语法较为简洁，适合新建的中小型项目，以及希望少维护几套工具的团队。它的使用范围不如 CMake 广，许多第三方库、集成开发环境和企业流程默认提供的是 CMake 支持，选用之前应确认所需的依赖和工具能否配合。\n\n## 参考\n\n- [Xmake 官方文档：Introduction](https://xmake.io/guide/introduction.html)\n- [xmake 源码仓库中文说明](https://github.com/xmake-io/xmake/blob/dev/README_zh.md)\n- [Xmake 文档：使用官方包](https://xmake.io/guide/package-management/using-official-packages.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://xmake.io/",
+  "abstraction_level": "application_tool",
+  "popular": 17
+}

@@ -1,0 +1,55 @@
+{
+  "id": "user-mode-and-kernel-mode",
+  "name": "User Mode and Kernel Mode",
+  "display_primary": "用户态与内核态",
+  "aliases": [
+    "用户态与内核态",
+    "用户态",
+    "内核态",
+    "用户模式与内核模式",
+    "双模式运行",
+    "核心态",
+    "Dual-Mode Operation",
+    "Supervisor Mode"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "operating_systems"
+  ],
+  "domains": [
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "os-mechanism"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "instruction-set-architecture",
+      "context": "特权级、特权指令和陷入入口由指令集架构规定，处理器据此限制用户代码能执行的指令和能访问的内存。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "interrupt-handling",
+      "context": "系统调用陷入、异常和外设中断都会使处理器切换到内核态并跳到内核预设的入口。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "system-call"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "rootkit",
+      "context": "分清两种运行级别，才能理解内核态版本为何能欺骗所有用户程序。"
+    }
+  ],
+  "summary": "处理器区分普通程序与内核权限的两种运行状态。",
+  "description": "如果任何程序都能直接操作磁盘、关闭中断或改写别人的内存，一个出错的程序就足以毁掉整个系统。为此处理器提供至少两种运行状态：应用程序在用户态运行，权力受限；操作系统内核在内核态运行，可以执行特权指令并访问全部硬件。\n\n用户态代码若硬要执行特权指令，处理器会拒绝并把控制权交给内核，内核通常会终止该程序。合法的做法是发起系统调用：一条专门的陷入指令同时提升权限并跳到内核事先登记的入口，处理完再返回用户态。入口由内核指定而不能由程序挑选，这一点很重要，否则恶意程序可以跳过参数检查。外设中断和缺页等异常同样会进入内核态。\n\n硬件上的实现是特权级。x86 有编号 0 到 3 的四级（常称 Ring），数字越小权限越大，多数操作系统只用 0 和 3。RISC-V 则定义了机器、监管者和用户三种模式，内核一般运行在监管者模式。\n\n几个常见的混淆：内核态是处理器的状态，不等于“以 root 身份运行”，root 的普通程序仍在用户态；进入内核态也不等于切换进程，一次系统调用通常仍在原进程的上下文里完成，开销小于进程切换。此外，Windows 的内核态代码共用一个地址空间，驱动出错会让整个系统崩溃，而用户态程序崩溃通常不影响其他程序。\n\n## 参考\n\n- [OSTEP 第 6 章：Mechanism: Limited Direct Execution（PDF）](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf)\n- [Microsoft Learn：User mode and kernel mode](https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/user-mode-and-kernel-mode)\n- [MIT xv6 教材（x86 版）：特权级与系统调用（PDF）](https://pdos.csail.mit.edu/6.828/2018/xv6/book-rev11.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 5,
+  "abstraction_level": "kernel_os",
+  "popular": 50
+}

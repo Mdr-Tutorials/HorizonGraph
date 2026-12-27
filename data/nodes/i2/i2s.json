@@ -1,0 +1,46 @@
+{
+  "id": "i2s",
+  "name": "I²S",
+  "abbreviation": "I2S",
+  "aliases": [
+    "I2S 音频总线",
+    "I2S",
+    "集成电路内置音频总线",
+    "Inter-IC Sound",
+    "IIS"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "embedded-ecosystem",
+    "hardware_iot"
+  ],
+  "domains": [
+    "embedded-systems",
+    "audio-and-speech-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "hardware-specification"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "pulse-code-modulation",
+      "context": "数据线上逐个传送左右声道的二进制补码采样值，内容就是线性 PCM 数据。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "clock-signal",
+      "context": "控制器持续输出位时钟 SCK，收发双方据此移出和锁存每一位。"
+    }
+  ],
+  "summary": "芯片之间传送数字音频采样的三线串行总线规范。",
+  "description": "I2S（Inter-IC Sound）是飞利浦半导体在 1986 年发布的串行总线规范，专门在芯片之间传数字音频，例如从处理器到数模转换器，或从数字麦克风到处理器。现行文本由恩智浦维护，2022 年的版本把 master/slave 改称 controller/target。\n\n## 三根线\n\n- SCK：连续的位时钟；\n- WS：字选择，低电平表示左声道，高电平表示右声道；\n- SD：串行数据，两个声道分时共用。\n\n产生 SCK 和 WS 的一方是控制器，它可以是发送端、接收端，也可以是第三个芯片。采样值用二进制补码表示，最高位先发，并且比 WS 的跳变晚一个时钟周期。\n\n先发最高位有实际好处：收发双方的字长可以不同。接收端多收到的低位直接忽略，缺少的低位补零，双方不需要事先约定位数。\n\n## 容易混淆之处\n\nI2S 与 I2C 名字相近，用途却不同。I2C 带地址，常用来读写寄存器；I2S 只管音频流，音量、采样率等控制信息要走别的通道，所以音频编解码器常常两种总线都接。许多芯片还会引出 MCLK 主时钟，它是器件的附加需要，不在规范定义的三线之内。\n\n## 参考\n\n- [NXP UM11732：I2S bus specification（PDF）](https://www.nxp.com/docs/en/user-manual/UM11732.pdf)\n- [ESP-IDF 文档：Inter-IC Sound (I2S)](https://github.com/espressif/esp-idf/blob/master/docs/en/api-reference/peripherals/i2s.rst)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.nxp.com/docs/en/user-manual/UM11732.pdf",
+  "abstraction_level": "hardware",
+  "popular": 32
+}

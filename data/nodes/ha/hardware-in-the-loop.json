@@ -1,0 +1,40 @@
+{
+  "id": "hardware-in-the-loop",
+  "name": "Hardware-in-the-Loop Simulation",
+  "aliases": [
+    "硬件在环仿真",
+    "硬件在环",
+    "HIL",
+    "HIL 测试",
+    "硬件在环测试"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot",
+    "embedded-ecosystem"
+  ],
+  "domains": [
+    "embedded-systems",
+    "autonomous-driving"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "embedded-systems-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "can",
+      "context": "汽车测试台常经 CAN 向被测控制器发送模拟的整车信号，并读取它的输出。"
+    }
+  ],
+  "summary": "让真实控制器连接实时仿真的被控对象来做测试的方法。",
+  "description": "测试防抱死制动控制器，不可能每次都把汽车开上冰面；测试电机故障保护，也不能每次都烧掉一台电机。硬件在环的做法是：控制器用真的，车辆或电机用计算机模拟，两者通过真实的电气接口连起来。\n\n## 台架怎样运行\n\n工程师先为被控对象建立数学模型，再放到实时计算机上运行。实时机按模型算出转速、温度等数值，变成真实的电压或总线报文送给控制器；控制器的输出又被采集回来，影响模型的下一步状态。这个回路必须在规定时间内完成一轮计算，否则控制器看到的就不是可信的“现实”。\n\n## 与其他“在环”的区别\n\n- 模型在环（MIL）：控制器和对象都是模型，用于早期验证算法。\n- 软件在环（SIL）：把控制代码编译后在电脑上运行。\n- 处理器在环（PIL）：代码放到目标处理器上，对象仍为非实时仿真。\n- 硬件在环（HIL）：真实控制器配合实时仿真，能暴露接口、时序和接线问题。\n\n## 局限\n\n结果的可信度受模型精度限制，模型没考虑到的现象测不出来，因此它能减少实车试验，但不能全部取代。它与人工智能领域的“人在回路”（human-in-the-loop）只是字面相近，后者指让人参与决策。\n\n## 参考\n\n- [MathWorks：What Is Hardware-in-the-Loop (HIL)?](https://www.mathworks.com/discovery/hardware-in-the-loop-hil.html)\n- [NI：What Is Hardware-in-the-Loop (HIL)?](https://www.ni.com/en/solutions/transportation/hardware-in-the-loop/what-is-hardware-in-the-loop-.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abbreviation": "HIL",
+  "abstraction_level": "hardware",
+  "popular": 34
+}

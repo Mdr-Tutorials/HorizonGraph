@@ -1,0 +1,48 @@
+{
+  "id": "selection-bias",
+  "name": "Selection Bias",
+  "aliases": [
+    "选择偏差",
+    "选择偏倚",
+    "选择性偏差",
+    "Sample Selection Bias",
+    "样本选择偏差"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "statistics",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "statistical-method"
+    },
+    {
+      "relation_type": "can_bias",
+      "target_id": "causal-inference",
+      "context": "若入选条件同时受干预和结局影响，只分析入选者会扭曲两者之间的关联。"
+    },
+    {
+      "relation_type": "can_bias",
+      "target_id": "empirical-risk-minimization",
+      "context": "训练样本的入选机制与目标总体不同时，训练误差不再对应目标分布上的风险。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "entire-space-multi-task-model",
+      "context": "先理解样本选择偏差，才能明白只用点击样本训练转化率模型的问题所在。"
+    }
+  ],
+  "summary": "样本的进入或留存方式不随机，使结论系统性偏离目标总体。",
+  "description": "选择偏差来自“谁进入了数据”。如果被观察到的人或物与想要了解的总体存在系统差别，结论就会偏离，即使每个数值都测量准确。只向仍在使用产品的人发问卷，满意度自然偏高，因为不满意的人早已离开。\n\n它可能发生在各个环节：招募方式只触及某类人群，参与者自行决定是否加入，中途失访与结局有关，或分析时只保留符合某种条件的记录。流行病学中，Hernán 等人用统一的因果结构加以概括：分析时限定了两个变量的共同结果，其中一个是暴露或其原因，另一个是结局或其原因。混杂则不同，它来自暴露与结局的共同原因。不过各领域用语并不一致，有些文献也把自愿参与造成的组间差异称作选择偏差。\n\n机器学习也会遇到。信贷模型只能用获批客户的还款记录训练，上线后却要评估所有申请人。若能估计每个样本的入选概率，可以重新加权校正；估计不准，校正本身又会引入误差。\n\n## 常见误解\n\n扩大样本量不能消除它，只会让错误的结论看起来更精确。随机抽样改善对总体的代表性，随机分组改善组间可比性，两者解决的问题不同，而随机分组之后的失访仍可能重新引入偏差。\n\n## 参考\n\n- [Hernán 等 (2004)：A structural approach to selection bias](https://pubmed.ncbi.nlm.nih.gov/15308962/)\n- [Catalog of Bias：Selection bias](https://catalogofbias.org/biases/selection-bias/)\n- [Cortes 等：Sample Selection Bias Correction Theory](https://arxiv.org/abs/0805.2775)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 46
+}

@@ -1,0 +1,37 @@
+{
+  "id": "anti-entropy",
+  "name": "Anti-Entropy",
+  "aliases": [
+    "反熵",
+    "反熵机制",
+    "反熵修复",
+    "Anti-Entropy Repair"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem",
+    "cloud_native"
+  ],
+  "domains": [
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-systems"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "merkle-tree",
+      "context": "Dynamo、Cassandra 等实现先比较两个副本哈希树的树根，再逐层下探，只同步哈希不同的键范围。"
+    }
+  ],
+  "summary": "副本两两比对数据并补齐差异，使其趋于一致的后台机制。",
+  "description": "一份数据存了好几个副本，某个副本断线一阵子，就会漏掉期间的写入。反熵就是事后对账：两个副本互相比较，把对方缺少或过旧的数据补上。“熵”在这里只是比喻，指副本之间日渐增多的混乱，与信息论里度量信息量的熵没有直接关系。\n\n## 来历与做法\n\n1987 年 Xerox 研究人员的论文研究了如何让大量数据库副本保持一致，把反熵列为一种流行病式的传播方法：每个站点定期随机挑选另一个站点，交换内容并消除差异。论文指出它可靠，但传播更新比直接通知慢，代价也不小。\n\n逐条比较全部数据太贵，所以 Dynamo 为每段键范围维护一棵默克尔树。树根相同，说明这一段完全一致；不同才继续比较子节点，最终定位到需要同步的键。\n\n## 与读修复、提示移交的分工\n\n- 读修复：读取时发现几个副本版本不同，顺手写回较新的值。很少被读到的数据得不到修复。\n- 提示移交：目标节点暂时离线时，由别的节点代收写入，待其恢复再转交，属于尽力而为。\n- 反熵：不依赖访问，冷数据也能覆盖，是前两者之外的兜底。\n\n## 边界\n\n它只能让副本逐渐收敛，不能保证某一次读取一定得到最新值。扫描和传输会占用磁盘与网络，例如 Cassandra 的修复传统上由运维人员用命令触发；5.0.8 起虽有自动调度功能，但在该版本中需要另行启用。\n\n## 参考\n\n- [Demers 等：Epidemic Algorithms for Replicated Database Maintenance](https://www.cis.upenn.edu/~bcpierce/courses/dd/papers/demers-epidemic.pdf)\n- [DeCandia 等：Dynamo 论文](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf)\n- [Cassandra 文档：Auto Repair](https://cassandra.apache.org/doc/stable/cassandra/managing/operating/auto_repair.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 14
+}

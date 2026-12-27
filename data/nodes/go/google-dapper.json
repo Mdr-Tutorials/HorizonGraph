@@ -1,0 +1,47 @@
+{
+  "id": "google-dapper",
+  "name": "Google Dapper",
+  "aliases": [
+    "Dapper 分布式追踪系统",
+    "谷歌 Dapper"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "cloud_native",
+    "devops_tooling"
+  ],
+  "domains": [
+    "distributed-systems",
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "google",
+      "context": "谷歌内部开发和使用，并于 2010 年以技术报告公开设计。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "distributed-tracing",
+      "context": "用跨度组成的追踪树还原一次请求经过的各个服务。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "google-bigtable",
+      "context": "收集到的追踪数据写入 Bigtable 存储，供后续查询分析。"
+    }
+  ],
+  "summary": "谷歌内部的分布式追踪系统，其 2010 年论文影响了后来的同类工具。",
+  "description": "一次网页搜索可能牵动上千台机器和许多服务。工程师看到总耗时偏高，却很难判断慢在哪一环。Dapper 是谷歌为此建立的追踪系统，2010 年 4 月以技术报告公开，当时已在生产环境使用两年多。\n\n## 数据模型\n\n一次请求对应一棵追踪树，树上每个节点叫跨度（span），记录一项工作的起止时间，并指向父跨度。同一请求的所有跨度共用一个追踪标识，因此分散在各台机器上的日志能重新拼起来。\n\n## 怎样做到低开销\n\n- 埋点集中在线程、控制流和 RPC 等少数公共库里，业务开发者基本不用改代码。\n- 只记录一部分请求。首个生产版本平均每 1024 个请求采样一个；论文认为，对高流量服务这已足够看出常见问题。\n\n采样的代价是低流量服务可能漏掉重要事件，论文因此介绍了按目标速率调整的自适应采样。\n\n## 影响与区分\n\nDapper 没有作为开源软件发布，外界能参考的是论文。Twitter 开发的 Zipkin 就始于对这篇论文的一次实现，跨度等术语也在后来的追踪工具中沿用。\n\n.NET 社区另有一个同名的对象映射库 Dapper，用途完全不同。\n\n## 参考\n\n- [Google Research：Dapper 论文页](https://research.google/pubs/dapper-a-large-scale-distributed-systems-tracing-infrastructure/)\n- [Dapper 技术报告（PDF）](https://static.googleusercontent.com/media/research.google.com/en//archive/papers/dapper-2010-1.pdf)\n- [Apache CXF 文档：Distributed Tracing（说明 Zipkin 与 Dapper 的渊源）](https://cxf.apache.org/docs/distributed-tracing.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://research.google/pubs/dapper-a-large-scale-distributed-systems-tracing-infrastructure/",
+  "abstraction_level": "application_tool",
+  "popular": 36
+}

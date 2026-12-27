@@ -1,0 +1,39 @@
+{
+  "id": "horn-clause",
+  "name": "Horn Clause",
+  "aliases": [
+    "霍恩子句",
+    "Horn 子句"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "formal-methods",
+    "knowledge-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "knowledge-representation-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "first-order-logic",
+      "context": "是一阶逻辑公式中形式受限的一个片段。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "logic-programming"
+    }
+  ],
+  "summary": "至多含一个肯定文字的子句，对应“若这些条件都成立，则得出该结论”。",
+  "description": "子句是若干文字用“或”连起来的式子，文字则是一个原子命题或它的否定。如果其中没有否定的文字不超过一个，就叫霍恩子句。\n\n这个限制看似奇怪，换个写法就很自然：¬A ∨ ¬B ∨ C 等价于“若 A 且 B，则 C”。也就是说，霍恩子句正好是只有一个结论的规则。\n\n## 三种形态\n\n- 规则：一个肯定文字加上若干否定文字，如“X 是 Y 的父亲，且 Y 是 Z 的父亲，则 X 是 Z 的祖父”。\n- 事实：只有一个肯定文字，没有前提。\n- 目标：没有肯定文字，可理解为要查询或要反驳的内容。\n\n前两种恰有一个肯定文字，又叫确定子句。Prolog 程序就是由事实和规则组成的，用户的提问则作为目标加入，系统通过推出矛盾来回答“是”。\n\n## 为什么要限制\n\n一般的一阶逻辑允许“结论是 C 或 D”，推理时要分情况讨论。霍恩子句排除了这种写法，推理过程因而可以简化：SLD 归结对一般的一阶逻辑并不完备，对霍恩子句却是完备的。\n\n代价是表达力变弱，“甲或乙至少一人在场”这样的析取结论无法直接写成一条霍恩子句。另外，理论上的完备不代表具体实现总能找到答案，Prolog 采用深度优先搜索，仍可能陷进无限分支。\n\n## 参考\n\n- [斯坦福哲学百科：Automated Reasoning（Logic Programming 一节）](https://plato.stanford.edu/entries/reasoning-automated/)\n- [SWI-Prolog 手册：Glossary of Terms](https://www.swi-prolog.org/pldoc/man?section=glossary)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 24
+}

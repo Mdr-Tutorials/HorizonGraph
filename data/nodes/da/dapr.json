@@ -1,0 +1,58 @@
+{
+  "id": "dapr",
+  "name": "Dapr",
+  "aliases": [
+    "Dapr 分布式应用运行时",
+    "Distributed Application Runtime",
+    "分布式应用运行时"
+  ],
+  "type": "framework",
+  "ecosystems": [
+    "cloud_native",
+    "kubernetes-ecosystem"
+  ],
+  "domains": [
+    "distributed-systems",
+    "cloud-infrastructure"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-and-cloud-framework"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "sidecar-pattern",
+      "context": "运行时以名为 daprd 的独立进程伴随应用，应用通过本地 HTTP 或 gRPC 调用它。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "publish-subscribe-pattern",
+      "context": "内置发布订阅构件，应用只面向统一接口，底层消息系统可替换。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "durable-execution",
+      "context": "工作流构件保存执行历史，使流程在进程崩溃或重启后继续完成。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "microsoft",
+      "context": "项目 2019 年在微软创建，后来交由基金会和多家公司参与的委员会治理。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "cncf",
+      "context": "2021 年 11 月进入孵化，2024 年 10 月达到毕业级别。"
+    }
+  ],
+  "summary": "以边车形式为应用提供状态、消息等通用能力的运行时。",
+  "description": "微服务总要处理相似的问题：怎么找到并调用另一个服务，状态存哪里，消息发到哪个队列，失败了怎样重试。Dapr 把这些能力从业务代码里抽出来，放进应用旁边的一个辅助进程，应用用普通的 HTTP 或 gRPC 请求即可使用，因此不限编程语言。\n\n## 构件与组件\n\n对外的统一接口称为构件（building block），包括服务调用、发布订阅、状态管理、Actor、密钥读取、工作流等。接口背后的具体实现称为组件，例如用哪种数据库存状态、用哪种消息系统投递。更换组件主要改配置，业务代码仍调用同一套接口。Actor 部分沿用了 Orleans 开创的虚拟 Actor 概念。\n\n部署方式有两类：开发时可用命令行工具在本机启动，生产中常运行在 Kubernetes 上。各语言另有 SDK，不想直接拼请求时可以选用。\n\n## 与服务网格的区别\n\n两者都用边车，所以常被混淆。服务网格关注网络层的流量控制，对应用基本透明；Dapr 面向开发者，应用要主动调用它的接口。官方也明确说它不是服务网格，两者可以同时使用。\n\n## 代价\n\n每个应用实例多一个进程，请求多经过一跳，排查问题时也多一个环节。统一接口还会遮住某些底层产品的独有功能。名字相近的 Dapper 是 .NET 的数据访问库，与它无关。\n\n## 参考\n\n- [Dapr 文档：Building blocks](https://docs.dapr.io/concepts/building-blocks-concept/)\n- [Dapr 文档：Dapr sidecar (daprd) overview](https://docs.dapr.io/concepts/dapr-services/sidecar/)\n- [CNCF：Dapr 项目页](https://www.cncf.io/projects/dapr/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://dapr.io/",
+  "abstraction_level": "runtime_vm",
+  "popular": 30
+}

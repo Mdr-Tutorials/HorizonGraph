@@ -1,0 +1,44 @@
+{
+  "id": "real-time-kinematic-positioning",
+  "name": "Real-Time Kinematic Positioning",
+  "abbreviation": "RTK",
+  "aliases": [
+    "实时动态差分定位",
+    "实时动态定位",
+    "RTK",
+    "载波相位差分定位",
+    "RTK Positioning"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "geospatial-ecosystem"
+  ],
+  "domains": [
+    "geospatial-computing",
+    "robotics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "geospatial-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "gps",
+      "context": "接收机观测 GPS 等导航卫星的载波相位，再与基准站数据作差分。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "geodetic-datum",
+      "context": "流动站坐标由基准站的已知坐标推得，因而继承基准站所采用的大地基准。"
+    }
+  ],
+  "summary": "借助基准站载波相位改正，实时获得厘米级定位的技术。",
+  "description": "RTK 是一种卫星差分定位技术，能把普通米级的定位精度实时提升到几厘米，常用于测绘、农机导航和无人机。\n\n它需要两台接收机：基准站架在坐标已知的点上，流动站随用户移动，二者之间有通信链路。相距不远时，两处信号受到的卫星钟差、轨道误差和大气延迟大致相同，相减便可消去。更关键的是使用载波相位而非测距码：载波波长短、噪声小，但接收机起初不知道信号途中经过了多少个整波长。确定这个“整周模糊度”之后得到的结果叫固定解，才达到厘米级；尚未确定时的浮点解精度较低。\n\n## 从单站到网络\n\n单基准站的有效范围约 10 至 20 公里，越远误差越难抵消。网络 RTK 用多座连续运行参考站（CORS）联合计算改正数，用户在站间移动时不必重新初始化，也不用自架基站；改正数据常按 RTCM 格式、经 NTRIP 协议由互联网送达。CORS 指参考站设施，也可用于事后处理，不能与 RTK 画等号。\n\n高楼、树木遮挡会造成失锁，需要重新初始化。厘米级精度也是相对基准站而言，基准站坐标若有偏差，流动站结果会一并偏移。\n\n## 参考\n\n- [ESA Navipedia：Real Time Kinematics](https://gssc.esa.int/navipedia/index.php/Real_Time_Kinematics)\n- [NOAA：Continuously Operating Reference Stations Network](https://geodesy.noaa.gov/CORS/)\n- [NOAA NGS：实时 GNSS 网络用户指南（NTRIP 与 RTCM）](https://geodesy.noaa.gov/PUBS_LIB/NGS.RTN.Public.v2.0.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 40
+}

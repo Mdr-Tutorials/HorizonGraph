@@ -1,0 +1,42 @@
+{
+  "id": "serdes",
+  "name": "SerDes",
+  "aliases": [
+    "串行器/解串器",
+    "串行解串器",
+    "Serializer/Deserializer",
+    "串并转换收发器"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "digital-design",
+    "analog-electronics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "digital-design-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "channel-equalization",
+      "context": "接收端提升被线路衰减的高频分量，抵消走线和线缆造成的失真。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "impedance-matching",
+      "context": "在收发两端匹配传输线阻抗，减少高速信号的反射。"
+    }
+  ],
+  "summary": "把并行数据转成高速串行信号发送，并在接收端还原的电路。",
+  "description": "SerDes 是串行器（Serializer）与解串器（Deserializer）的合称。芯片内部习惯用几十上百位的并行总线，但把这么多线引出芯片，引脚、走线和连接器都吃不消，各条线的延迟差异在高速下也难以对齐。SerDes 把并行数据压成一对或几对差分线上的高速比特流，到对端再展开。\n\n## 时钟去了哪里\n\n许多 SerDes 不单独传输时钟，接收端从数据的跳变中恢复时钟，这一功能称为时钟数据恢复。数据若长时间不翻转，就没有边沿可供跟踪，所以要先编码。以 8b/10b 为例，它把每个字节映射为 10 位码，保证足够的跳变，并让 0 和 1 的数目大体平衡；代价是五分之一的比特不携带数据。也有方案随数据并行传送时钟，或在每个字中嵌入固定的时钟位。\n\n## 高速下的信号处理\n\n线路对高频分量的衰减更强，会使相邻比特互相拖尾。发送端可以预加重，接收端可以做均衡，两者配合把信号恢复到可判决的程度。因此 SerDes 同时涉及数字与模拟设计，常以专用 IP 的形式集成。\n\n## 与接口协议的关系\n\nPCI Express、以太网和 USB 等接口的物理层都用到 SerDes，但它只负责比特的收发，帧格式、重传等规则由上层协议规定。它与 Rust 的序列化库 Serde 也没有关系。\n\n## 参考\n\n- [Synopsys：What is SerDes (Serializer/Deserializer)?](https://www.synopsys.com/glossary/what-is-serdes.html)\n- [Texas Instruments：LVDS Owner's Manual（SerDes 架构与均衡章节）](https://www.ti.com/lit/pdf/snla187)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 20
+}

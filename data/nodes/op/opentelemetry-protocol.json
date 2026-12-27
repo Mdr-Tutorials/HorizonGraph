@@ -1,0 +1,52 @@
+{
+  "id": "opentelemetry-protocol",
+  "name": "OpenTelemetry Protocol",
+  "abbreviation": "OTLP",
+  "aliases": [
+    "OpenTelemetry 传输协议",
+    "OTel 协议"
+  ],
+  "type": "protocol",
+  "ecosystems": [
+    "cloud_native"
+  ],
+  "domains": [
+    "devops",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-protocol"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "opentelemetry",
+      "context": "是该项目为自身遥测数据规定的编码与传送方式。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "protocol-buffers",
+      "context": "消息结构由 Protocol Buffers 模式定义，JSON 形式也由它映射而来。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "grpc",
+      "context": "OTLP/gRPC 以一元调用发送导出请求，默认端口为 4317。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "http",
+      "context": "OTLP/HTTP 用 POST 请求发送同样的数据，默认端口为 4318。"
+    }
+  ],
+  "summary": "在应用、采集器与后端之间传送追踪、指标和日志的通用协议。",
+  "description": "遥测数据从应用产生，到最终存入后端，中间常要经过采集器转发。如果每个后端都有自己的格式，应用和采集器就得分别适配。OTLP 是 OpenTelemetry 为此制定的统一协议，规定了数据怎样编码、怎样发送，以及失败时如何处理。\n\n## 一问一答\n\n协议采用请求与响应的方式，核心操作只有一种：导出（Export）。客户端发送一批数据，服务器回复结果。数据结构用 Protocol Buffers 定义，有两种传输途径：\n\n- OTLP/gRPC，默认端口 4317；\n- OTLP/HTTP，默认端口 4318，内容可以是二进制 Protobuf 或 JSON，追踪数据默认发往 `/v1/traces`。\n\n## 失败与重复\n\n服务器可以只接受部分数据，并在响应里说明拒收了多少；这种情况下客户端不得重发。遇到可重试的错误，客户端应按逐步加长的间隔再试。\n\n确认只发生在相邻的两端之间，不能保证数据从应用一路送达最终后端。连接中断时，客户端无法得知上一批是否送到，通常会重发，因此后端可能收到重复数据。规范认为对遥测来说这是合适的取舍。\n\n## 不要混为一谈\n\nOTLP 只是传送格式。跨服务传递追踪标识由 Trace Context 等机制负责，数据的存储和查询则由后端决定。追踪、指标和日志三类信号在规范中已标为稳定。\n\n## 参考\n\n- [OpenTelemetry：OTLP Specification](https://opentelemetry.io/docs/specs/otlp/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://opentelemetry.io/docs/specs/otlp/",
+  "abstraction_level": "framework_library",
+  "popular": 36
+}

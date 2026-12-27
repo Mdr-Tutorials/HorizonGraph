@@ -1,0 +1,42 @@
+{
+  "id": "medallion-architecture",
+  "name": "Medallion Architecture",
+  "aliases": [
+    "奖章架构",
+    "勋章架构",
+    "多跳架构",
+    "Multi-hop Architecture",
+    "Bronze-Silver-Gold"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "big-data-ecosystem"
+  ],
+  "domains": [
+    "data-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-engineering-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "data-cleaning",
+      "context": "白银层在这里处理空值、去重、类型转换和迟到数据，把青铜层的原始记录变成可信明细。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dimensional-modeling",
+      "context": "黄金层面向报表与业务用户，通常在这一层完成维度建模和聚合。"
+    }
+  ],
+  "summary": "把湖仓数据按青铜、白银、黄金三层逐级提纯的组织方式。",
+  "description": "原始数据直接拿来做报表，常会遇到重复、缺失和口径混乱；每个团队各洗一遍，又会得到互相矛盾的结果。奖章架构的办法是让数据在湖仓里依次经过三层表，每前进一层，质量与结构化程度就提高一级。\n\n## 三层各管什么\n\n- 青铜层（Bronze）：按源系统的原貌接收数据，只追加、少校验，保留全部历史，方便审计和重新加工。\n- 白银层（Silver）：清洗、去重、统一类型、关联不同来源，并至少保留一份未聚合的有效明细。\n- 黄金层（Gold）：按业务主题建模、汇总，直接供报表、分析和下游应用读取。\n\nDatabricks 文档建议不要从摄取环节直接写白银层，否则源端的模式变化或坏记录会让任务失败；先落青铜层，出了问题还能从原始数据重算。\n\n## 它不是标准\n\n这套叫法由 Databricks 推广，其文档也写明它是推荐做法而非强制要求。三层是逻辑划分，不代表必须正好三张表或三个库，微软 Fabric 等平台也采用同样的名称。它与国内数仓常说的 ODS、DWD、DWS、ADS 分层思路相近，但两者的层次边界并非逐一对应，照名字硬套容易出错。\n\n## 参考\n\n- [Databricks：What is the medallion lakehouse architecture?](https://docs.databricks.com/aws/en/lakehouse/medallion)\n- [Microsoft Fabric：Implement medallion lakehouse architecture](https://learn.microsoft.com/en-us/fabric/onelake/onelake-medallion-lakehouse-architecture)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 42
+}

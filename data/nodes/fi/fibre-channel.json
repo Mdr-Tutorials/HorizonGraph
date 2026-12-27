@@ -1,0 +1,35 @@
+{
+  "id": "fibre-channel",
+  "name": "Fibre Channel",
+  "abbreviation": "FC",
+  "aliases": [
+    "光纤通道",
+    "FC 协议"
+  ],
+  "type": "protocol",
+  "ecosystems": [
+    "networking_security",
+    "hardware_iot"
+  ],
+  "domains": [
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "network-protocol"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "iscsi"
+    }
+  ],
+  "summary": "连接服务器与块存储的高速专用网络协议族，保证有序无损交付。",
+  "description": "数据库等应用读写磁盘时，既怕慢，也怕丢帧后重传带来的抖动。光纤通道就是为这种场景设计的专用网络：把服务器和存储阵列接到同一张网上，按顺序、不丢帧地传送块数据。它是构建存储区域网络（SAN）的常见技术。\n\n## 为什么能做到无损\n\n它采用缓冲区到缓冲区的信用机制。链路初始化时，接收方告诉对端自己有多少缓冲；发送方每发一帧就用掉一个信用，收到接收方返回的 R_RDY 信号后才补回一个。信用用完便停发，所以不会把对端冲垮。反过来，如果物理层出错使 R_RDY 丢失，信用会逐渐减少，链路随之变慢，因此交换机厂商提供了信用恢复功能。\n\n## 承载什么、怎样连接\n\n光纤通道负责搬运，上层可以是 SCSI、NVMe、大型机使用的 FICON，也可以是 IP。连接方式有点对点和经由光纤通道交换机的交换式结构（fabric）。相关标准由 INCITS 的光纤通道技术委员会制定，它在 2022 年 1 月之前[名为 T11](https://www.incits.org/committees/t11)，旧称至今仍常见。\n\n## 名称容易误导\n\n“光纤通道”是一套协议，不是光纤这种介质：跑以太网的光纤不会因此变成光纤通道。它与以太网的帧格式、交换机和网卡都不同，两者要互通，得借助 FCoE 之类的方案。\n\n## 参考\n\n- [SNIA：What is Fibre Channel](https://www.snia.org/education/what-is-fibre-channel)\n- [FCIA：Fibre Channel 概览](https://fibrechannel.org/overview/)\n- [Cisco：MDS 9000 缓冲区信用恢复说明](https://www.cisco.com/c/en/us/products/collateral/storage-networking/mds-9700-series-multilayer-directors/c22-5468965-00_reaping_the_benefits_of_cisco_mds_9000.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 36
+}

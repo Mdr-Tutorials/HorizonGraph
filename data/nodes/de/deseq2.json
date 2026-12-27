@@ -1,0 +1,56 @@
+{
+  "id": "deseq2",
+  "name": "DESeq2",
+  "aliases": [
+    "DESeq2 差异表达分析包",
+    "DESeq2 R 包",
+    "DESeq2 差异分析"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "bioinformatics",
+    "statistics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-data-library"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "bioconductor",
+      "context": "作为 Bioconductor 的软件包发布，并依赖该项目的公共数据结构。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "differential-expression-analysis",
+      "context": "从计数矩阵估计组间变化倍数，并逐基因给出检验结果。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "r"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "generalized-linear-model",
+      "context": "对每个基因拟合负二项广义线性模型，可在设计公式中纳入多个因素。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "seurat",
+      "context": "Seurat 把单细胞数据汇总为伪批量表达谱后，可调用 DESeq2 在样本层面做差异检验。"
+    }
+  ],
+  "summary": "用负二项模型分析测序计数差异的 Bioconductor R 包。",
+  "description": "DESeq2 是一个 R 语言软件包，用来判断不同实验条件下哪些基因的测序计数发生了系统性变化。这类实验的样本重复通常很少，读数又是离散的，直接逐个基因做常规检验，方差估计会很不稳定。\n\n## 统计思路\n\nDESeq2 假设每个基因在每个样本中的读数服从负二项分布，并拟合广义线性模型。负二项分布比泊松分布多一个离散度参数，用来容纳生物学重复之间的额外波动。\n\n它的特点是“收缩估计”：先观察全体基因，再用经验贝叶斯方法把单个基因的离散度拉向整体趋势，样本越多，收缩越弱。变化倍数也可以向零收缩，避免读数少的基因仅凭噪声就排到前面；不过在现行版本中，这是用 `lfcShrink` 函数另外执行的一步，默认结果表里的变化倍数并未收缩。\n\n## 使用要点\n\n- 输入应是未经标准化的整数计数，模型内部会用大小因子校正测序深度。先换算成 FPKM 等数值再输入会破坏模型假设。\n- 结果表给出对数变化倍数、p 值和校正后的 p 值。筛选时应看校正后的数值。\n- 设计公式决定比较的含义，批次等因素要在其中写明。\n\nDESeq2 的方法论文发表于 2014 年。它不仅用于 RNA-seq，也可处理其他高通量测序计数。它是具体的软件实现，“差异表达分析”则是更大的方法范畴，edgeR 和 limma 是同领域的其他常用工具。\n\n## 参考\n\n- [Analyzing RNA-seq data with DESeq2（官方文档）](https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html)\n- [Bioconductor：DESeq2](https://bioconductor.org/packages/release/bioc/html/DESeq2.html)\n- [Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2](https://pmc.ncbi.nlm.nih.gov/articles/PMC4302049/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://bioconductor.org/packages/release/bioc/html/DESeq2.html",
+  "abstraction_level": "framework_library",
+  "popular": 40
+}

@@ -1,0 +1,44 @@
+{
+  "id": "controllability",
+  "name": "Controllability",
+  "aliases": [
+    "能控性",
+    "可控性",
+    "能观性",
+    "能控性与能观性",
+    "状态能控性"
+  ],
+  "type": "concept",
+  "domains": [
+    "control-theory"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "robotics-method"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "control-theory",
+      "context": "线性系统理论中的基本概念，用来界定状态反馈能做到什么。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "state-space-representation",
+      "context": "由状态方程的 A、B 矩阵构造判别矩阵，能观性则用 A、C。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "linear-quadratic-regulator",
+      "context": "设计状态反馈前，先要判断输入能否影响需要调节的状态。"
+    }
+  ],
+  "summary": "判断能否通过输入把系统状态带到任意目标的性质，与能观性对偶。",
+  "description": "设想一辆小车上并排立着两根完全相同的摆，你只能推动小车。两根摆受到的作用永远一样，所以只要从同样的状态出发，无论怎样推，都没法让它们做出不同的动作。这个系统就不能控。能控性问的正是：现有的输入，够不够把系统的状态带到想去的地方？\n\n## 怎样判断\n\n对线性系统 `x' = Ax + Bu`，把 `B, AB, A²B, …, Aⁿ⁻¹B` 依次排成一个矩阵，其中 n 是状态个数。如果这个矩阵满秩，系统就能控；否则总有某个方向是输入推不动的。能控时，可以用状态反馈来配置闭环的极点，也就是调整系统响应的快慢和振荡程度。\n\n## 对偶的概念：能观性\n\n能观性问的是另一半：只看输出 `y = Cx`，能否推算出内部的全部状态？判据形式很像，把 `C, CA, …, CAⁿ⁻¹` 排成矩阵，看它是否满秩。把 A、B 换成 A、C 的转置，两个问题就互相转化，所以设计观测器与设计状态反馈是一对对偶问题。\n\n这里的能观性与运维领域的“可观测性”（日志、指标、链路追踪）名称相似，却不是同一个概念。\n\n## 两点提醒\n\n卡尔曼最初把“能控”定义为能回到原点，“能达”定义为能到任意状态；许多教材统称为能控性，读书时要看清定义。此外，满秩只说明理论上做得到，并不保证所需的输入足够小，执行器可能根本给不出那么大的力。\n\n## 参考\n\n- [Åström 与 Murray《Feedback Systems》第 6 章：State Feedback](https://www.cds.caltech.edu/~murray/books/AM08/pdf/am08-statefbk_28Sep12.pdf)\n- [Åström 与 Murray《Feedback Systems》第 7 章：Output Feedback](https://www.cds.caltech.edu/~murray/books/AM08/pdf/am08-outputfbk_28Sep12.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 14
+}

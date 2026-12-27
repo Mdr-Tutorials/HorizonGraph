@@ -1,0 +1,43 @@
+{
+  "id": "private-set-intersection",
+  "name": "Private Set Intersection",
+  "abbreviation": "PSI",
+  "aliases": [
+    "隐私集合求交",
+    "隐私求交",
+    "私有集合交集",
+    "PSI"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cryptography-pki-ecosystem"
+  ],
+  "domains": [
+    "cryptography",
+    "privacy-and-compliance"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cryptography-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "secure-multi-party-computation",
+      "context": "安全多方计算的一种特例，联合计算的函数固定为求交集。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "oblivious-transfer",
+      "context": "一类高效协议以不经意传输及其扩展来完成元素比对。"
+    }
+  ],
+  "summary": "让各方算出彼此集合的共同元素，又不泄露其余元素的密码协议。",
+  "description": "两个人想知道通讯录里有哪些共同好友，又都不愿交出整本通讯录。隐私集合求交解决的就是这件事：各方输入自己的集合，得到交集，对方独有的元素则不会暴露。\n\n## 为什么不能只比对哈希\n\n最容易想到的办法是双方交换元素的哈希值。可是手机号、身份证号这类数据的取值范围有限，对方把所有可能逐个计算哈希，就能还原出原始名单。真正的协议因此要引入对方无法独自完成的计算。一种思路是，甲借助“不经意伪随机函数”为自己的元素求值，乙不知道甲查了什么；乙再用自己的密钥算出己方元素的函数值发过去，甲只能认出共同的部分。另一类高效协议以不经意传输扩展为基础。\n\n## 用途\n\nNIST 举的例子包括查找共同联系人，以及检查口令是否出现在泄露库中。苹果的密码监控功能就使用了一种隐私集合求交，避免把用户口令发给苹果。\n\n## 需要留意的泄露\n\n协议保护的是交集之外的元素，交集本身会让至少一方知道，基本方案还会暴露集合大小。参与者也可以谎报输入，例如塞进大量猜测的号码来试探，这要靠业务规则来限制。此外，许多高效协议只假设参与者会按步骤执行。缩写 PSI 在压强单位等其他领域另有含义。\n\n## 参考\n\n- [NIST PEC：Private Set Intersection and other Private Set Operations](https://csrc.nist.gov/projects/pec/psi)\n- [Pinkas、Schneider、Zohner：Scalable Private Set Intersection Based on OT Extension](https://eprint.iacr.org/2016/930)\n- [Apple 平台安全保护：Password Monitoring](https://support.apple.com/guide/security/password-monitoring-sec78e79fc3b/web)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 26
+}

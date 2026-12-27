@@ -1,0 +1,57 @@
+{
+  "id": "confluent-schema-registry",
+  "name": "Confluent Schema Registry",
+  "aliases": [
+    "Confluent 模式注册表",
+    "Schema Registry",
+    "Kafka Schema Registry"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "big-data-ecosystem",
+    "jvm-ecosystem"
+  ],
+  "domains": [
+    "data-engineering",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-and-content-tool"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "confluent"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "schema-evolution",
+      "context": "注册新版本前按所设兼容级别检查，不兼容的模式会被拒绝。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "avro",
+      "context": "支持以 Avro 定义主题消息的模式，并遵循其读写模式解析规则。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "json-schema",
+      "context": "除 Avro 与 Protobuf 外，也接受以 JSON Schema 描述的消息结构。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "kafka",
+      "context": "序列化器在 Kafka 客户端中登记和查询模式，消息只携带模式 ID。"
+    }
+  ],
+  "summary": "集中登记 Kafka 消息模式并校验兼容性的服务。",
+  "description": "Kafka 只管传递字节，不关心里面是什么。生产者悄悄改了一个字段，消费者可能在几小时后才报错。Schema Registry 在两者之间加了一份双方都能查的“格式约定”，把冲突提前到注册阶段暴露。\n\n## 如何工作\n\n它是一个独立于 Kafka broker 的 REST 服务，保存 Avro、JSON Schema 与 Protobuf 三种模式。生产者端的序列化器登记模式后得到一个 ID，消息里只带这个 ID，不必每条都附上完整定义；消费者凭 ID 取回模式再解码。\n\n## 兼容级别\n\n默认级别是 BACKWARD：使用新模式的消费者能读懂上一版模式写出的数据，可以增加带默认值的字段或删除字段，升级时应先升消费者。FORWARD 方向相反，FULL 要求双向兼容。名称带 TRANSITIVE 的级别会与全部历史版本比较，而不只是最近一版。选默认值的原因之一，是消费者可能回到主题开头重读旧消息。\n\n## 许可证\n\n2018 年 12 月起，服务端代码改用 Confluent Community License，该许可限制把软件做成与 Confluent 竞争的在线服务，不属于 OSI 开源许可证。仓库在 2026 年 12 月 14 日又把除 dek-registry 之外的模块改为 Apache 2.0，而平台文档仍将其列为社区许可组件。使用前应核对所装版本自带的许可证文件。\n\n## 参考\n\n- [Schema Registry for Confluent Platform](https://docs.confluent.io/platform/current/schema-registry/index.html)\n- [Schema Evolution and Compatibility](https://docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html)\n- [许可证变更：PR #4870](https://github.com/confluentinc/schema-registry/pull/4870)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://docs.confluent.io/platform/current/schema-registry/index.html",
+  "abstraction_level": "application_tool",
+  "popular": 34
+}

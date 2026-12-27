@@ -1,0 +1,48 @@
+{
+  "id": "assignment-problem",
+  "name": "Assignment Problem",
+  "aliases": [
+    "指派问题",
+    "分配问题",
+    "任务分配问题",
+    "二分图最小权完美匹配",
+    "Linear Sum Assignment"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "enterprise_industry"
+  ],
+  "domains": [
+    "operations-research",
+    "data-structures-and-algorithms"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "optimization-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "minimum-cost-flow-problem",
+      "context": "从源点经人员、任务到汇点建网络，每条边容量为 1，即得到特殊的最小费用流。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "bipartite-graph",
+      "context": "人员与任务各作一侧顶点，可行的指派作边，费用作边权。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "hungarian-algorithm",
+      "context": "先明确一对一匹配与总费用目标，才能理解该算法在求什么。"
+    }
+  ],
+  "summary": "把一组任务一对一地分给一组人员，使总费用最小的优化问题。",
+  "description": "有几名工人和几项任务，每个人做每项任务的费用不同。规定一人最多做一项，一项也只交给一人，怎样安排总费用最低？这就是指派问题。把司机派给订单、把检测框对应到已有的跟踪轨迹，都可以写成同样的形式。\n\n人数与任务数都是 n 时，可能的安排有 n! 种，枚举很快就不可行。只让每个人挑自己最便宜的任务也不行，几个人可能抢同一项。\n\n## 为什么它比一般整数规划容易\n\n用 0 或 1 表示“是否指派”，得到的是整数规划。但它的约束结构特殊：去掉取整要求后，线性规划可行域的每个顶点本来就由 0 和 1 组成，所以总能找到整数的最优解。这使它可以在多项式时间内解决，匈牙利算法是针对它的经典方法，也可以把它当作最小费用流来解。\n\n用图的语言说，它是在二分图中寻找总权重最小的完美匹配。人员与任务数量不等时，可以补上费用为零的虚拟人员或任务。求最大收益时，把收益取负即可。\n\n## 模型的边界\n\n每个人的费用必须互不影响。若加入团队人数上限、技能组合、先后顺序等要求，有些仍可用网络流表示，更复杂的则要回到混合整数规划或约束规划。一人可承担多项任务并受工时限制的版本称为广义指派问题，难度也高得多。\n\n## 参考\n\n- [OR-Tools：Assignment](https://developers.google.com/optimization/assignment)\n- [Goemans（MIT）：Lecture notes on bipartite matching](https://math.mit.edu/~goemans/18433S09/matching-notes.pdf)\n- [OR-Tools：Assignment as a Minimum Cost Flow Problem](https://developers.google.com/optimization/flow/assignment_min_cost_flow)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 25
+}

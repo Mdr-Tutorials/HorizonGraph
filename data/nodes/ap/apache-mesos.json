@@ -1,0 +1,47 @@
+{
+  "id": "apache-mesos",
+  "name": "Apache Mesos",
+  "aliases": [
+    "Mesos 集群管理器",
+    "Mesos"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "cloud_native",
+    "big-data-ecosystem"
+  ],
+  "domains": [
+    "distributed-systems",
+    "cloud-infrastructure"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "uc-berkeley",
+      "context": "最初的论文由加州大学伯克利分校的研究者于 2011 年在 NSDI 发表。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "apache-software-foundation",
+      "context": "2013 年成为顶级项目，2025 年退役后由基金会的 Attic 保存只读资料。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "apache-zookeeper",
+      "context": "高可用模式下多个主节点通过它选出领导者，代理和调度器也借它找到当前主节点。"
+    }
+  ],
+  "summary": "让多种计算框架共享同一集群的资源管理器，现已退役。",
+  "description": "Mesos 要解决的问题是：公司里既有 Hadoop，又有 MPI 和其他计算框架，如果各占一批机器，忙闲不均就会浪费。它在机器之上加了一层薄薄的管理，把 CPU、内存等资源按需分给不同框架，让它们共用一个集群。\n\n## 两级调度\n\n它没有让一个中央调度器决定所有任务的去处，而是采用“资源邀约”。主节点掌握各代理节点的空闲资源，按公平共享或优先级等策略，决定向哪个框架提供多少；框架自己的调度器挑选合适的部分并提交任务，不满意就拒绝。比如框架想在数据所在的机器上运行，可以先拒绝其他机器，等到合适的邀约再接受。这样 Mesos 不必理解每个框架的特殊需求，代价是框架要自行编写调度逻辑。\n\n研究者还用它验证“专用框架有价值”的想法，早期的 Spark 就是论文中为迭代计算编写的示例框架。\n\n## 现状\n\n项目 2013 年 6 月成为 Apache 顶级项目，2025 年 8 月退役，同年 10 月完成向 Apache Attic 的迁移，网站和代码仅供查阅。Attic 页面列出了一个名为 Clusterd 的社区分支。新系统一般不应再选它，但资源邀约仍是学习集群调度时值得了解的设计。\n\n## 参考\n\n- [Apache Attic：Mesos](https://attic.apache.org/projects/mesos.html)\n- [USENIX NSDI 2011：Mesos 论文](https://www.usenix.org/conference/nsdi11/mesos-platform-fine-grained-resource-sharing-data-center)\n- [Mesos 文档：Architecture](https://mesos.apache.org/documentation/latest/architecture/)",
+  "status": "historical",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://mesos.apache.org/",
+  "abstraction_level": "application_tool",
+  "popular": 26
+}

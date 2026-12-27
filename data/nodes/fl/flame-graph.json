@@ -1,0 +1,45 @@
+{
+  "id": "flame-graph",
+  "name": "Flame Graph",
+  "aliases": [
+    "火焰图",
+    "性能火焰图",
+    "CPU 火焰图",
+    "Flamegraph"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "operating_systems",
+    "devops_tooling"
+  ],
+  "domains": [
+    "systems-programming",
+    "high-performance-computing",
+    "data-visualization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "visualization-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "call-stack",
+      "context": "把大量采样得到的调用栈合并，每一层方块对应栈中的一个函数。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "brendan-gregg",
+      "context": "Gregg 在排查 MySQL 的 CPU 使用问题时创造了这种图，并公开了生成脚本。"
+    }
+  ],
+  "summary": "把采样到的调用栈合并成层叠方块，显示时间花在哪里。",
+  "description": "性能分析器每秒可以抓取许多次程序的调用栈，原始结果往往是成千上万行文字，很难看出重点。火焰图把它们画成一张图：每个方块是一个函数，上层方块由下层方块调用，方块越宽，说明这个函数在样本中出现得越频繁。\n\n阅读时先找顶部宽而平的“平台”，那里是正在消耗处理器的函数；再向下看，就知道是谁一路调用到了它。\n\n## 最常见的误读\n\n横轴不是时间。为了让相同的调用尽量合并，样本按函数名的字母顺序排列，左右位置没有先后含义。默认的暖色也只是为了区分相邻方块，深浅不代表更“热”。横轴真的表示时间的是另一种图，叫火焰图表（flame chart），浏览器开发者工具里常见，两者外观相似，经常被混称。\n\n## 来源与变体\n\nBrendan Gregg 在排查一个 MySQL 性能问题时发明了它，并于 2011 年 12 月发布绘图脚本。根在上、叶在下的倒置画法称为冰柱图，不少工具默认采用。采样对象换成内存分配、线程等待，就得到内存火焰图和 Off-CPU 火焰图；差分火焰图则对比两次采样。\n\n普通的 CPU 火焰图只统计正在运行的代码，看不到程序花在等待磁盘、锁或网络上的时间。符号信息缺失或栈回溯不完整时，图上还会出现无名地址和断裂的调用链。\n\n## 参考\n\n- [Brendan Gregg：Flame Graphs](https://www.brendangregg.com/flamegraphs.html)\n- [Brendan Gregg：CPU Flame Graphs](https://www.brendangregg.com/FlameGraphs/cpuflamegraphs.html)\n- [pprof 文档：Flame graph 视图](https://github.com/google/pprof/blob/main/doc/README.md)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.brendangregg.com/flamegraphs.html",
+  "abstraction_level": "application_tool",
+  "popular": 30
+}

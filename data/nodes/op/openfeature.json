@@ -1,0 +1,41 @@
+{
+  "id": "openfeature",
+  "name": "OpenFeature",
+  "aliases": [
+    "OpenFeature 特性开关标准",
+    "OpenFeature 规范"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "cloud_native",
+    "cicd-ecosystem"
+  ],
+  "domains": [
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "api-specification"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "feature-toggle",
+      "context": "为在运行时读取特性开关规定了统一的求值接口与上下文。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "cncf",
+      "context": "2022 年进入 CNCF，2023 年升为孵化项目。"
+    }
+  ],
+  "summary": "为应用读取特性开关规定统一接口、不绑定具体厂商的开放规范。",
+  "description": "特性开关服务大多自带开发包。代码里到处调用某一家的接口之后，换供应商就要逐处修改。OpenFeature 在应用与开关服务之间加了一层标准接口，让业务代码不直接依赖具体产品。\n\n## 核心概念\n\n- 求值接口：应用作者调用的部分，传入开关名称和默认值，得到当前取值。\n- 求值上下文：随请求附带的信息，如用户标识或 IP 地址，供规则判断使用。\n- 提供者：翻译层，把统一调用转换成某个开关系统的请求；底层可以是商业服务、自建接口，甚至一个本地文件。\n- 钩子：在求值前后插入的逻辑，常用于校验、日志和遥测。\n- 事件：在配置变化或提供者状态改变时发出通知。\n\n更换后端时，主要工作是换一个提供者，业务里的判断语句可以不动。一个应用也能同时注册多个提供者，分别服务不同模块。\n\n## 它不提供什么\n\nOpenFeature 不是一套开关管理后台。开关的创建、审批、分群规则和审计记录，仍由背后的系统负责。不同系统的规则能力各异，统一接口并不能自动迁移这些配置。\n\n项目由云原生计算基金会（CNCF）托管，2022 年 6 月进入基金会，2023 年 11 月成为孵化项目。规范各章节分别标注成熟度，标为实验性的部分可能随时改变，不建议用于生产环境。\n\n## 参考\n\n- [OpenFeature 文档：Introduction](https://openfeature.dev/docs/reference/intro/)\n- [OpenFeature 规范](https://openfeature.dev/specification/)\n- [CNCF：OpenFeature](https://www.cncf.io/projects/openfeature/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://openfeature.dev/",
+  "abstraction_level": "framework_library",
+  "popular": 30
+}

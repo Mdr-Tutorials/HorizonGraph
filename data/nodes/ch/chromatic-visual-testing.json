@@ -1,0 +1,53 @@
+{
+  "id": "chromatic-visual-testing",
+  "name": "Chromatic",
+  "aliases": [
+    "Chromatic 视觉测试平台",
+    "Chromatic UI 测试平台",
+    "Chromatic for Storybook"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "web_frontend",
+    "devops_tooling"
+  ],
+  "domains": [
+    "software-testing",
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "saas"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "visual-regression-testing",
+      "context": "在云端浏览器中截图，与每个 story 的已接受基线比较。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "test-selection",
+      "context": "TurboSnap 结合 Git 历史与构建依赖图，只为受影响的用例重新截图。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "storybook-tool",
+      "context": "把组件的每个 story 转成测试，捕获其渲染状态并检查变化。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "playwright",
+      "context": "也能以已有的 Playwright 测试作为视觉检查的来源。"
+    }
+  ],
+  "summary": "由 Storybook 团队推出的云端 UI 测试与评审平台，擅长组件视觉回归检查。",
+  "description": "前端改动常会波及意料之外的地方：调整一个公共样式，远处的按钮可能就错位了。Chromatic 在每次推送代码时，把界面组件放到云端浏览器中渲染并截图，再与上一次认可的样子比较，把差异交给人判断。\n\n## 基线与评审\n\n基线是某个组件状态最近一次被认可的结果。出现差异时测试会失败，评审者可以接受变化并更新基线，也可以拒绝。基线随 Git 分支分别维护，合并分支时一并带入，因此不同功能分支不会互相覆盖。平台除视觉检查外，也提供交互与无障碍测试。\n\n## 来源与省时方法\n\n它由 Storybook 背后的团队开发，最自然的用法是直接复用已有的 story，也支持 Playwright、Cypress、Vitest 等测试。组件很多时，TurboSnap 会依据 Git 改动和 Webpack 或 Vite 生成的依赖图，只重拍可能受影响的部分，其余沿用旧快照。\n\n## 边界\n\n截图不同不等于有缺陷，是否合理仍要人来确认；截图相同也不能证明业务逻辑正确。Storybook 是可独立使用的开源工具，Chromatic 则是商业托管服务，使用前者并不要求购买后者。它与向量数据库 Chroma 只是名称相近，没有关系。\n\n## 参考\n\n- [Chromatic 文档：Why Chromatic](https://www.chromatic.com/docs/)\n- [Chromatic 文档：分支与基线](https://www.chromatic.com/docs/branching-and-baselines/)\n- [Chromatic 文档：TurboSnap 简介](https://www.chromatic.com/docs/turbosnap/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://www.chromatic.com/",
+  "abstraction_level": "application_tool",
+  "popular": 24
+}

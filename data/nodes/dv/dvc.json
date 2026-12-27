@@ -1,0 +1,54 @@
+{
+  "id": "dvc",
+  "name": "DVC",
+  "display_primary": "DVC",
+  "display_secondary": "数据版本控制工具",
+  "aliases": [
+    "DVC 数据版本控制工具",
+    "Data Version Control"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "git-ecosystem",
+    "python-ecosystem",
+    "open-source-ai-ecosystem"
+  ],
+  "domains": [
+    "mlops",
+    "data-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "vcs-and-collaboration-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "experiment-tracking"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "git",
+      "context": "把记录数据指针的 .dvc 元文件提交到 Git，由 Git 提交历史承载数据与模型的版本；脱离 Git 时版本功能不可用。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "object-storage",
+      "context": "执行 dvc push 时，可把本地缓存中的数据上传到 S3 等云端对象存储作为共享远端。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "git-lfs",
+      "context": "两者都用小文件指针替代 Git 中的大文件；DVC 不需要专用服务器，并额外提供流水线与实验功能。"
+    }
+  ],
+  "summary": "让数据集与模型文件随 Git 一起做版本管理的开源命令行工具。",
+  "description": "DVC 全称 Data Version Control，是面向机器学习项目的开源命令行工具，另有 VS Code 扩展。Git 适合管理代码，却不适合直接存放动辄数十 GB 的数据集和模型权重；只把数据放在网盘里，又说不清某次训练究竟用了哪一份。DVC 想补上的就是代码版本与数据版本之间的对应关系。\n\n## 工作方式\n\n执行 `dvc add` 后，真实文件进入 Git 之外的缓存，仓库里只留下一个可读的 `.dvc` 元文件作占位。切换 Git 提交再同步数据，就能回到当时的那份数据。缓存可以推送到 S3、Azure、Google Cloud 等云存储，也可以经 SSH 放到自有服务器。`dvc.yaml` 描述各阶段的依赖、命令和输出，作用近似 Makefile：只有受改动影响的步骤才会重跑。`dvc exp` 系列命令则记录并比较多次实验的参数与指标。\n\n## 边界与归属\n\nDVC 本身不是存储服务，也不负责训练模型；官方文档说明它可以在没有 Git 的目录里运行，但版本相关功能依赖 Git。项目由 Dmitry Petrov 于 2017 年发起，2018 年起由他参与创办的 Iterative 公司继续开发；2025 年 11 月官方博客宣布由 lakeFS（其公司名为 Treeverse）接手维护，代码仓库随后迁至 treeverse 组织，许可证仍为 Apache 2.0。旧教程中的 iterative/dvc 地址会跳转到新仓库。\n\n## 参考\n\n- [DVC 文档：User Guide](https://doc.dvc.org/user-guide)\n- [DVC 博客：DVC Joins lakeFS](https://dvc.org/blog/dvc-joins-lakefs-your-questions-answered/)\n- [treeverse/dvc 代码仓库](https://github.com/treeverse/dvc)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://dvc.org/",
+  "abstraction_level": "application_tool",
+  "popular": 44
+}

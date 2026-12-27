@@ -1,0 +1,37 @@
+{
+  "id": "parallel-computing",
+  "name": "Parallel Computing",
+  "aliases": [
+    "并行计算",
+    "并行处理",
+    "Parallel Processing",
+    "平行计算"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "native-cpp-ecosystem",
+    "gpu-computing"
+  ],
+  "domains": [
+    "high-performance-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "concurrency-theory"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "speedup",
+      "context": "用单处理器耗时与多处理器耗时之比衡量并行化究竟带来多少收益。"
+    }
+  ],
+  "summary": "同时动用多个计算资源来求解同一个问题。",
+  "description": "单个处理器核的速度提升已经放缓，想更快得到结果，就要让许多核一起干活。并行计算把问题拆成可以同时进行的部分，分派到多个核、多块 GPU 或多台机器上执行。除了缩短时间，它还能解决一台机器内存装不下的问题。\n\n## 两种内存组织\n\n- 共享内存：各线程看得到同一份数据，协作方便，但要用锁等手段避免相互踩踏。OpenMP 属于这一路线。\n- 分布式内存：每个进程只有自己的内存，靠消息交换数据，能扩展到成千上万个节点。MPI 是常用的规范。\n\n大型机器常把两者混用：节点内用线程，节点间传消息。拆分办法也有两类，数据并行让各核对不同数据做同样的事，任务并行让各核做不同的事。\n\n## 与并发的区别\n\n并发强调多个任务在同一时间段内交替推进，单核也能做到，目的常常是及时响应；并行强调在同一时刻真正同时执行，必须有多份硬件。一个 Web 服务器可以并发而不并行，一段矩阵乘法可以并行却只服务于一个任务。\n\n## 收益的上限\n\n只要有一部分工作必须串行，加再多处理器也有极限，这就是阿姆达尔定律的内容。此外还有通信、同步和负载不均的开销。因此处理器翻倍而时间减半只是理想情形，动手之前应先用性能分析找出真正耗时的部分。\n\n## 参考\n\n- [康奈尔虚拟工作坊：Parallel Programming Concepts and HPC](https://cvw.cac.cornell.edu/parallel)\n- [罗切斯特大学 CSC 2/458 讲义：并行性能的描述](https://cs.rochester.edu/courses/258/spring2026/notes/06-speedup.txt)\n- [IBM：What is parallel computing?](https://www.ibm.com/think/topics/parallel-computing)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 5,
+  "abstraction_level": "theoretical",
+  "popular": 66
+}

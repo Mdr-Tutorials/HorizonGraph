@@ -1,0 +1,43 @@
+{
+  "id": "build-system",
+  "name": "Build System",
+  "aliases": [
+    "构建系统",
+    "构建工具",
+    "自动化构建工具",
+    "Build Tool",
+    "Build Automation"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "devops_tooling"
+  ],
+  "domains": [
+    "developer-environments",
+    "compilers"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "developer-environment-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "topological-sort",
+      "context": "按依赖关系排出执行次序，保证每个产物所需的输入都先生成。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "compiler",
+      "context": "调用编译器把各个源文件变成目标文件，自身负责决定编译哪些、以什么参数编译。"
+    }
+  ],
+  "summary": "按依赖关系自动把源代码变成可运行产物的一类工具。",
+  "description": "只有一个源文件时，敲一条编译命令就够了。项目变大后，会有几百个文件、多种语言、第三方库和代码生成步骤，谁先谁后、改了一处要重做哪些，靠人记不住。构建系统就是负责这件事的程序：开发者说明有哪些产物、各自依赖什么，它来安排并执行全部步骤。\n\n## 核心工作\n\n- 理清依赖：把文件和步骤组织成有向无环图，据此决定次序，互不依赖的部分还能并行。\n- 增量构建：只重做输入发生变化的部分。有的工具比较文件修改时间，有的比较内容哈希。\n- 管理外部依赖：不少工具还会下载指定版本的第三方库。\n\n比起一份 shell 脚本，它的好处正在于知道哪些步骤可以跳过，而脚本通常每次从头跑完。\n\n## 两种思路\n\nBazel 文档把构建系统分为两类。基于任务的系统（如 Ant、Maven、Gradle）让开发者编写任意步骤，灵活，但系统难以确定某一步是否真的可以跳过或并行。基于产物的系统（如 Bazel）只让开发者声明要什么、依赖什么，具体怎么做由系统控制，因而更容易做到可靠的缓存与分布式执行。\n\n另有一类元构建系统，例如 CMake，它不亲自执行编译，而是生成供 Make 或 Ninja 使用的构建文件。\n\n## 与邻近概念\n\n编译器负责翻译单个编译单元，构建系统负责调度编译器。持续集成是在代码提交后自动触发构建与测试的做法和服务，它调用构建系统，但不等于构建系统。包管理器侧重获取和安装依赖，像 Cargo 这样的工具则两者兼顾。\n\n## 参考\n\n- [Bazel 文档：Why a Build System?](https://bazel.build/basics/build-systems)\n- [Bazel 文档：Task-Based Build Systems](https://bazel.build/basics/task-based-builds)\n- [Ninja 手册](https://ninja-build.org/manual.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "application_tool",
+  "popular": 48
+}

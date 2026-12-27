@@ -1,0 +1,42 @@
+{
+  "id": "payment-gateway",
+  "name": "Payment Gateway",
+  "aliases": [
+    "支付网关",
+    "在线支付网关",
+    "Online Payment Gateway"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "fintech-ecosystem",
+    "platform-commerce-ecosystem"
+  ],
+  "domains": [
+    "financial-risk-management",
+    "web-services"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "finance-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "fraud-detection",
+      "context": "不少网关附带地址与卡验证码核对、设备指纹等反欺诈筛查，在提交授权前后拦截可疑交易。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "tls",
+      "context": "付款信息从结账页面传到网关以及后续机构时，以加密通道保护传输内容。"
+    }
+  ],
+  "summary": "在商户与支付处理方之间安全传递付款信息和授权结果的组件。",
+  "description": "支付网关是收款链路最靠近商户的一环：它从网站、App 或终端接收付款信息，加密后转交支付处理方，再把“批准”或“拒绝”的结果带回商户系统。有了它，商户不必逐一对接银行和卡组织，也能减少自己接触银行卡数据的范围。\n\n## 一笔卡支付怎么走\n\n顾客提交卡信息后，网关把请求发给支付处理方或收单机构，经卡组织到达发卡行；发卡行决定是否授权，结果沿原路返回。授权只是冻结额度，之后还有请款与结算，资金才会进入商户账户。因此“支付成功”的提示和资金到账是两个时间点，订单系统需要分别记录状态。\n\n## 与相邻角色的区别\n\n网关负责传信息，支付处理方负责执行交易处理，收单机构是替商户收款的金融机构。概念上可以分清，现实里同一家公司常把几项一起提供，用词也不统一：PCI 安全标准委员会的术语表就提到，支付处理方有时也被称作“支付网关”。看产品文档时应以它实际承担的职责为准。\n\n它与 API 网关、网络网关只是名字相近：API 网关处理接口流量的路由、鉴权和限流，网络网关连接不同网络，二者都不涉及付款授权。另外，接入网关并不会自动免除商户的合规责任，处理、存储或传输持卡人数据的环节仍要按 PCI DSS 评估。\n\n## 参考\n\n- [Chase：What Is a Payment Gateway and How Does It Work?](https://www.chase.ca/en/resources/articles/what-is-a-payment-gateway)\n- [PCI SSC 术语表](https://www.pcisecuritystandards.org/glossary/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 60
+}

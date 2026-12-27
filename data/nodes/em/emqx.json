@@ -1,0 +1,57 @@
+{
+  "id": "emqx",
+  "name": "EMQX",
+  "aliases": [
+    "EMQX 物联网消息平台",
+    "EMQ X"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "embedded-ecosystem",
+    "cloud_native"
+  ],
+  "domains": [
+    "embedded-systems",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cloud-and-infra-service"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "mqtt",
+      "context": "支持 MQTT 5.0、3.1.1 与 3.1，并可让 MQTT 运行在 QUIC 之上。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "coap",
+      "context": "通过协议网关接入 CoAP 设备，把它们的消息纳入同一套主题体系。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "erlang",
+      "context": "以 Erlang/OTP 编写和运行，构建时使用项目自行维护的 OTP 分支。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "business-source-license",
+      "context": "自 5.9.0 版起以该许可证发布，每个版本满四年后转为 Apache 2.0。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "kafka",
+      "context": "数据集成功能可把设备消息直接写入 Kafka 主题，供后续流处理使用。"
+    }
+  ],
+  "summary": "面向大规模设备连接的分布式 MQTT 消息平台。",
+  "description": "当连网设备从几十台增加到上百万台，单机消息代理会先后遇到连接数、可用性和数据去向的问题。EMQX 是针对这种规模设计的 MQTT 平台，由 EMQ 公司开发，用于车联网、工业采集等场景。\n\n## 集群结构\n\nEMQX 用 Erlang 编写。从 5.0 起，集群节点分为两类：核心节点保存完整数据并处理写入；复制节点从核心节点异步同步数据，主要承担客户端连接和消息路由。要扩容时增加复制节点即可，不必让所有节点两两同步。\n\n## 不只是转发\n\n内置的规则引擎可以用类似 SQL 的语句筛选、改写消息，再送往 Kafka、数据库或 HTTP 服务。通过网关，它还能接入 CoAP、LwM2M、MQTT-SN 等协议的设备。\n\n## 许可证的变化\n\n早期开源版采用 Apache 2.0。从 2025 年发布的 5.9 版起，开源版与企业版合并，统一改用商业源代码许可证 BSL 1.1。源代码仍然公开，允许非生产使用，生产环境可以免费运行单个节点，但不能以托管或嵌入形式提供给第三方；多节点的商业生产部署需要另行取得许可。每个版本发布四年后转为 Apache 2.0。因此，新版本不宜再笼统称为“开源软件”，选型时要核对具体版本的条款。\n\n## 参考\n\n- [EMQ：EMQX Adopts Business Source License](https://www.emqx.com/en/news/emqx-adopts-business-source-license)\n- [EMQX 文档：Cluster Architecture](https://docs.emqx.com/en/emqx/latest/deploy/cluster/mria-introduction.html)\n- [GitHub：emqx/emqx](https://github.com/emqx/emqx)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.emqx.com/",
+  "abstraction_level": "application_tool",
+  "popular": 36
+}

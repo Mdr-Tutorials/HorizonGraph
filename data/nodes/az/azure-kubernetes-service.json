@@ -1,0 +1,56 @@
+{
+  "id": "azure-kubernetes-service",
+  "name": "Azure Kubernetes Service",
+  "aliases": [
+    "Azure Kubernetes 服务",
+    "AKS",
+    "Azure 容器服务 AKS"
+  ],
+  "abbreviation": "AKS",
+  "type": "product",
+  "ecosystems": [
+    "public-cloud-ecosystem",
+    "kubernetes-ecosystem"
+  ],
+  "domains": [
+    "cloud-infrastructure",
+    "containerization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cloud-and-infra-service"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "azure"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "microsoft"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "kubernetes",
+      "context": "由 Azure 代管 Kubernetes 控制平面，用户在其上运行标准的 Kubernetes 工作负载。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "google-kubernetes-engine"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "microsoft-entra-id",
+      "context": "集群可用 Entra ID 验证用户身份，再按用户或组成员关系配置 Kubernetes 授权。"
+    }
+  ],
+  "summary": "微软 Azure 的托管 Kubernetes 服务，代管集群控制平面。",
+  "description": "自建 Kubernetes 时，API 服务器、etcd、调度器和控制器都要自己保证高可用并升级。AKS 把这部分交给 Azure：创建集群时控制平面自动配置好，用户主要面对运行应用的节点，即底层的虚拟机。\n\n## 两种集群模式\n\n- AKS Automatic 预设了节点供给、伸缩、监控、安全策略和升级，适合希望少做平台运维的团队。\n- AKS Standard 由用户管理节点池，升级通道、监控和安全功能多为按需开启，适合有特定网络、机型或 Windows 节点需求的场景。\n\n两种模式使用相同的 Kubernetes 概念，差别在于由谁承担日常操作。集群管理还分 Free、Standard、Premium 三个定价层，其中正常运行时间 SLA 与所选层级有关，用 Free 层跑生产系统前应先核对这一点。\n\n## 托管的边界\n\n代管控制平面不代表应用也被代管。镜像漏洞、资源配额、容器权限、备份和应用发布仍是用户的工作，节点是否自动升级也取决于模式与设置。\n\n名称上容易混淆的还有 Kubernetes 的 Service 对象，那是集群内暴露一组 Pod 的资源，与这项云服务无关。亚马逊的 EKS 和谷歌的 GKE 是另外两家云上的同类产品；应用清单大体可移植，但身份、存储、负载均衡等集成各不相同，迁移时需要调整。\n\n## 参考\n\n- [Microsoft Learn：What is Azure Kubernetes Service?](https://learn.microsoft.com/en-us/azure/aks/what-is-aks)\n- [Microsoft Learn：Core concepts for AKS](https://learn.microsoft.com/en-us/azure/aks/core-aks-concepts)\n- [Microsoft Learn：AKS pricing tiers](https://learn.microsoft.com/en-us/azure/aks/free-standard-pricing-tiers)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://azure.microsoft.com/en-us/products/kubernetes-service/",
+  "abstraction_level": "application_tool",
+  "popular": 43
+}

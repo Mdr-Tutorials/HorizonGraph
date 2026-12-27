@@ -1,0 +1,51 @@
+{
+  "id": "llama-guard",
+  "name": "Llama Guard",
+  "aliases": [
+    "Llama Guard 安全分类模型",
+    "LlamaGuard"
+  ],
+  "type": "model_family",
+  "ecosystems": [
+    "open-source-ai-ecosystem",
+    "llm-agent-ecosystem"
+  ],
+  "domains": [
+    "ai-safety",
+    "natural-language-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "model-family"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "meta"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "content-moderation",
+      "context": "对用户输入和模型回复分别判定是否安全，并给出所违反的类别。"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "llama",
+      "context": "以各代 Llama 模型为底座，再用安全标注数据微调，把通用生成模型改成输出安全判定的分类模型。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "nemo-guardrails",
+      "context": "NeMo Guardrails 可把 Llama Guard 配置为输入与输出内容安全检查所用的模型。"
+    }
+  ],
+  "summary": "Meta 发布的安全分类模型族，判断大模型输入与输出是否违规。",
+  "description": "Llama Guard 是 Meta 发布的一族安全分类模型，部署在聊天模型的前后，分别检查用户的提问和模型的回答。它自身也是语言模型，但任务不是聊天，而是输出“安全”或“不安全”，并在不安全时指出违反了哪一类规则。\n\n## 与普通审核接口的区别\n\n权重可以下载，团队能在自己的环境中运行。初版论文强调，风险类别写在提示里，因此可以按业务调整类别，也可以用少量示例适配新的分类体系，不必每次重新训练。\n\n## 主要版本\n\n- **初版**（2023 年 12 月）：在 Llama 2 7B 上做指令微调，面向文本对话。\n- **Llama Guard 3**：基于 Llama 3.1 和 3.2，采用 MLCommons 的危害分类，有 1B、8B 和支持图像的 11B 等规格。\n- **Llama Guard 4**：120 亿参数，由 Llama 4 Scout 剪枝并微调而来，用一个模型同时处理文本和图文混合输入。\n\n## 使用时注意\n\n分类器会误报，也会漏报，还可能受到对抗性提示影响，因此只应作为多层防护中的一层。各版本支持的语言和类别不同，中文等语言的效果需要自行评测。同属 Purple Llama 项目的 Prompt Guard 专门检测提示注入和越狱，与它分工不同。各版本随附的 Llama 社区许可证也不相同，商用前应逐一核对。\n\n## 参考\n\n- [Llama Guard 论文](https://arxiv.org/abs/2312.06674)\n- [Meta：Purple Llama 仓库说明](https://github.com/meta-llama/PurpleLlama)\n- [Llama Guard 4 模型卡](https://huggingface.co/meta-llama/Llama-Guard-4-12B)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://github.com/meta-llama/PurpleLlama",
+  "abstraction_level": "framework_library",
+  "popular": 30
+}

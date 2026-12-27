@@ -1,0 +1,55 @@
+{
+  "id": "instance-segmentation",
+  "name": "Instance Segmentation",
+  "aliases": [
+    "实例分割",
+    "Instance-Level Segmentation"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "computer-vision",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "computer-vision-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "image-segmentation",
+      "context": "在像素划分之外，还要求区分同一类别的不同个体。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "faster-r-cnn",
+      "context": "Mask R-CNN 在 Faster R-CNN 上增加掩码分支，形成先检测后分割的代表做法。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "mean-average-precision",
+      "context": "以掩码交并比判定是否命中，再计算平均精度来评估结果。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "semantic-segmentation",
+      "context": "需要计数或逐个操作物体时选实例分割，只关心区域类别时选语义分割。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "panoptic-segmentation",
+      "context": "全景分割沿用其区分同类个体的要求，并进一步禁止实例相互重叠。"
+    }
+  ],
+  "summary": "为图中每个物体个体分别给出类别与像素级掩码的任务。",
+  "description": "一张照片里有五只挨在一起的羊。检测框会互相重叠，语义分割会把它们涂成同一片“羊”，都答不出每只羊的确切轮廓。实例分割为每个个体各输出一张掩码和一个类别，因此既能计数，也能单独处理其中一只，抓取机器人和细胞计数都有这种需求。\n\n## 两条思路\n\n- 先找物体再描轮廓：以 Mask R-CNN 为代表。它在 Faster R-CNN 的分类与框回归之外，并行加一个小分支，为每个候选区域预测二值掩码。\n- 先分像素再归组：先得到逐像素类别，再把同类像素切分成不同个体。\n\nMask R-CNN 的一处关键改动是 RoIAlign。原先的区域池化会把坐标取整，对分类影响不大，对像素级掩码却会造成错位；RoIAlign 去掉取整，论文报告掩码精度因此相对提高 10% 至 50%。它还让各类别的掩码独立预测，类别由分类分支决定，避免类间竞争。\n\n## 范围\n\n实例分割通常只处理可数的“物”，如人、车；天空、草地这类没有个体之分的“料”不在其内。把两者合并、让每个像素都有归属的任务称为全景分割。严重遮挡和密集小物体仍是常见的失败场景。\n\n## 参考\n\n- [He 等：Mask R-CNN](https://arxiv.org/abs/1703.06870)\n- [Kirillov 等：Panoptic Segmentation](https://arxiv.org/abs/1801.00868)\n- [MIT Foundations of Computer Vision：Object Recognition](https://visionbook.mit.edu/object_recognition_v3.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

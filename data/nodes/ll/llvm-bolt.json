@@ -1,0 +1,53 @@
+{
+  "id": "llvm-bolt",
+  "name": "LLVM BOLT",
+  "abbreviation": "BOLT",
+  "aliases": [
+    "BOLT",
+    "LLVM 二进制优化器",
+    "BOLT 链接后优化器"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "llvm-ecosystem",
+    "linux-gnu-ecosystem"
+  ],
+  "domains": [
+    "compilers"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-and-build-tool"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "llvm",
+      "context": "源码位于 LLVM 主仓库，按设计作为 LLVM 工具之一构建。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "profile-guided-optimization",
+      "context": "依据采样剖析数据重排已链接程序的代码布局。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "perf",
+      "context": "用 Linux perf 采集带分支记录的运行剖析，作为重排依据。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cfg",
+      "context": "先反汇编函数并重建控制流图，再在其上运行优化。"
+    }
+  ],
+  "summary": "在链接之后依据运行剖析重排机器码布局的二进制优化器。",
+  "description": "BOLT 处理的是已经编译并链接好的可执行文件。大型服务程序的机器码体积很大，真正频繁执行的部分却散落各处，取指时容易错过指令缓存。BOLT 根据真实运行数据把热代码聚拢，从而加快程序，全程不必改动源码。\n\n## 工作步骤\n\n先在有代表性的负载下用 Linux perf 等采样工具记录执行情况，最好带有处理器提供的分支记录。随后 BOLT 反汇编二进制中的函数、重建控制流图，按剖析结果重排基本块和函数，最后写出新的可执行文件。它支持 x86-64 与 AArch64 的 ELF 文件，至少要求符号表没有被剥离；想让它连函数顺序一起调整，链接时还要用 `--emit-relocs` 保留重定位信息。\n\n## 与编译期优化的关系\n\n剖析引导优化和链接时优化都发生在最终机器码定型之前，BOLT 则在其后补上一步，三者可以叠加。2018 年的论文报告，在已经使用剖析引导函数重排与 LTO 的数据中心程序上，BOLT 最多再带来 8.0% 的加速。这是特定负载下的上限，不能当作普遍预期。\n\n重建控制流依赖启发式方法。如果手写汇编混杂了代码与数据，或者程序依赖函数指针差值这类布局特征，处理就可能出错。\n\n## 参考\n\n- [LLVM 仓库：BOLT README](https://github.com/llvm/llvm-project/blob/main/bolt/README.md)\n- [BOLT: A Practical Binary Optimizer for Data Centers and Beyond](https://arxiv.org/abs/1807.06735)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://github.com/llvm/llvm-project/tree/main/bolt",
+  "abstraction_level": "application_tool",
+  "popular": 15
+}

@@ -1,0 +1,47 @@
+{
+  "id": "bounded-model-checking",
+  "name": "Bounded Model Checking",
+  "aliases": [
+    "有界模型检测",
+    "有界模型检查",
+    "限界模型检测"
+  ],
+  "abbreviation": "BMC",
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes",
+    "hardware_iot"
+  ],
+  "domains": [
+    "formal-methods"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "formal-methods-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "model-checking",
+      "context": "只检查长度不超过给定界 k 的执行，以换取更快找到反例的能力。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sat-solver",
+      "context": "把“k 步内能否违反性质”编码成命题公式，交给求解器判断是否可满足。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "temporal-logic",
+      "context": "待检查的安全性与活性性质用线性时序逻辑等公式表述。"
+    }
+  ],
+  "summary": "只在 k 步以内搜索违反性质的执行，并转成可满足性问题求解的方法。",
+  "description": "完整检查一个系统的全部状态，往往会耗尽内存。有界模型检测先问一个较小的问题：从初始状态出发，走不超过 k 步，会不会出错？把 k 步的状态转移展开，连同“性质被违反”一起写成命题公式。公式可满足，解就是一条具体的出错路径；不可满足，就把 k 调大再试。\n\nBiere 等人在 1999 年提出这一方法，目的是利用 SAT 求解器，绕开基于二叉决策图的方法容易出现的空间膨胀。\n\n## 没找到错误意味着什么\n\n结论只对检查过的长度有效，更深的错误可能还在。要得出“系统满足性质”，需要额外依据。一种是把 k 提高到完备性阈值，也就是足以覆盖所有相关行为的步数；另一种是用归纳法证明。前者在实际系统里常常过大或难以算出，所以这项技术主要用来找错。\n\n它与完整模型检测是互补关系：有的问题用 SAT 方法解得快，有的更适合用决策图。\n\n用于软件时，“步数”通常对应循环展开次数和递归深度。它也不同于随机测试：在界限以内，所有允许的输入都被公式一并考虑，不靠抽样。\n\n## 参考\n\n- [Biere 等：Bounded Model Checking（综述）](https://www.cs.cmu.edu/~emc/papers/Books%20and%20Edited%20Volumes/Bounded%20Model%20Checking.pdf)\n- [CPROVER 手册：循环展开](https://github.com/diffblue/cbmc/blob/develop/doc/cprover-manual/cbmc-unwinding.md)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 17
+}

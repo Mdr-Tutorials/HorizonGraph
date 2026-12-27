@@ -1,0 +1,37 @@
+{
+  "id": "block-storage",
+  "name": "Block Storage",
+  "aliases": [
+    "块存储",
+    "数据块存储",
+    "块级存储",
+    "Block-level Storage"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "public-cloud-ecosystem",
+    "cloud_native"
+  ],
+  "domains": [
+    "cloud-infrastructure"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cloud-computing-concept"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "object-storage",
+      "context": "块存储适合反复改写的磁盘式负载，对象存储适合经 HTTP 整体读写的大量文件。"
+    }
+  ],
+  "summary": "把容量划分成可独立寻址的数据块并以磁盘形式提供。",
+  "description": "块存储把存储空间划分为大小固定的数据块，每个块有自己的地址，操作系统可以单独读写其中任意一块。它向服务器呈现的是一块“裸盘”，不关心里面放的是照片还是数据库页。云硬盘就是通过网络提供的块存储，例如 Amazon EBS 的卷，挂载到虚拟机后可以像本地硬盘一样使用。\n\n## 为什么数据库偏爱它\n\n修改大文件中的一小段时，只需改写对应的块，不必重传整个文件；附带的元数据也很少，因而延迟较低。事务数据库、虚拟机系统盘和需要频繁随机读写的应用通常选用这种形态。磁盘上要保存文件，还得先在块设备上格式化一个文件系统。\n\n## 三种存储形态\n\n- 块存储：以块地址访问，通常挂载给一台或少数几台主机。\n- 文件存储：以目录和路径访问，便于多台机器共享，文件系统决定名称和权限。\n- 对象存储：以键取回整个对象，常经 HTTP 访问，容量易扩展，不适合原地修改几个字节。\n\n## 注意事项\n\n云盘有副本，不等于有备份：误删和错误写入会同步到所有副本，仍需快照或另存备份。把普通文件系统同时挂到两台机器写入，也可能损坏数据，除非使用专门的集群文件系统。\n\n## 参考\n\n- [AWS：什么是数据块存储](https://aws.amazon.com/what-is/block-storage/)\n- [AWS：What is Amazon Elastic Block Store?](https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html)\n- [OpenStack：Cinder 块存储文档](https://docs.openstack.org/cinder/latest/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "kernel_os",
+  "popular": 46
+}

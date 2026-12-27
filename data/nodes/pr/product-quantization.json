@@ -1,0 +1,42 @@
+{
+  "id": "product-quantization",
+  "name": "Product Quantization",
+  "abbreviation": "PQ",
+  "aliases": [
+    "乘积量化",
+    "积量化"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "information-retrieval",
+    "databases",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "information-retrieval-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "lossy-compression"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "k-means",
+      "context": "对每一段子向量分别聚类，得到该段的码本，编码时记录最近中心的编号。"
+    }
+  ],
+  "summary": "把长向量切段编码成短码，以便省内存地估算距离。",
+  "description": "一个 128 维的单精度向量占 512 字节，十亿个就要约 512 GB。乘积量化能把每个向量压缩到几个或几十个字节，并且不必解压就能估算距离。\n\n做法是把向量切成 m 段，每段各自聚类，得到 k 个代表点。编码时，每段只记下最近代表点的编号。Jégou、Douze 与 Schmid 的论文指出 m = 8、k = 256 通常是合理的选择：每段用 1 个字节，整个向量只占 8 字节。各段编号可以自由组合，因此只需存少量代表点，就能表示 256 的 8 次方种向量，这也是“乘积”一词的由来。\n\n## 怎样算距离\n\n查询到来时，先算出它的每一段与各代表点的距离，做成小表；面对任一压缩向量，只要查 m 次表再相加。如果查询本身不压缩，就称为**非对称距离计算**，它比两边都压缩更准确，论文也推荐采用。\n\nPQ 解决“每个向量占多少空间”，并不减少需要扫描的向量数，所以常与倒排文件索引配合：前者压缩，后者缩小范围，合起来就是 IVFPQ。\n\n## 边界\n\n压缩有损，距离只是估计值，对精度要求高时，可取回较多候选后用原始向量重新计算。它也不同于大模型的权重量化：权重量化降低参数的数值精度，让推理更省资源；乘积量化则为检索的向量编制码本。\n\n## 参考\n\n- [Product Quantization for Nearest Neighbor Search（HAL 作者稿，IEEE TPAMI 2011）](https://inria.hal.science/inria-00514462v2/file/jegou_pq_postprint.pdf)\n- [The Faiss library](https://arxiv.org/abs/2401.08281)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 28
+}

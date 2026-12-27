@@ -1,0 +1,45 @@
+{
+  "id": "graph-database",
+  "name": "Graph Database",
+  "aliases": [
+    "图数据库",
+    "图形数据库",
+    "Graph DBMS"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "domains": [
+    "databases",
+    "knowledge-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "nosql"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "property-graph",
+      "context": "一大类产品采用属性图模型，节点和有方向、有类型的关系都可以附带键值属性。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "rdf",
+      "context": "另一类产品以主谓宾三元组保存数据，通常称为 RDF 存储或三元组库。"
+    }
+  ],
+  "summary": "以节点和关系为基本结构，擅长多跳关联查询的数据库类别。",
+  "description": "“找出与某账户在四步转账之内相连的所有账户”，在关系数据库里要把同一张表反复自连接，步数不定时还得写递归。图数据库把关系也当作数据来存：节点代表事物，边代表联系，查询以“从哪里出发、沿什么边走”的模式表达。\n\n## 两种数据模型\n\n- 属性图：节点可带标签，关系有起点、终点、方向和类型，两者都能携带属性。Neo4j 采用这一模型，查询语言是 Cypher。\n- RDF：把事实写成主语、谓语、宾语三元组，用全局标识命名资源，配合 SPARQL 查询，在开放数据和语义网中较常见。\n\n属性图的查询语言长期各自为政。2024 年 4 月发布的 ISO/IEC 39075 定义了标准语言 GQL，与 SQL 出自同一标准分委会。\n\n## 何时值得用\n\n适合的问题以关联本身为中心：社交关系、资金链路、权限继承、依赖分析、知识图谱。Neo4j 等产品把关系与节点存放在一起，沿边前进时不必临时做连接。若主要工作是全表汇总或按键取单条记录，图模型并无优势；把一张大图切到多台机器上，跨分区的边也会带来额外通信。\n\n它与图计算框架不同：前者管理持续更新的数据并响应查询，后者对整张图批量运行算法。另外，这里的“图”指节点与边构成的网络，不是图片。\n\n## 参考\n\n- [Neo4j 文档：什么是图数据库](https://neo4j.com/docs/getting-started/graph-database/)\n- [IEC：ISO/IEC 39075:2024 GQL 标准条目](https://webstore.iec.ch/en/publication/94107)\n- [W3C：RDF 1.2 概念与抽象数据模型](https://www.w3.org/TR/rdf12-concepts/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "framework_library",
+  "popular": 43
+}

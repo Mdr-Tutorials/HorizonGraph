@@ -1,0 +1,39 @@
+{
+  "id": "sarsa",
+  "name": "SARSA",
+  "aliases": [
+    "SARSA 算法",
+    "同策略时序差分控制",
+    "State-Action-Reward-State-Action"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "reinforcement-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "reinforcement-learning-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "temporal-difference-learning"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "value-function-reinforcement-learning",
+      "context": "学习的对象是动作价值函数，并据此以 ε-贪心等方式选取动作。"
+    }
+  ],
+  "summary": "用实际执行的下一动作更新动作价值的同策略时序差分算法。",
+  "description": "名字就是它的更新公式所需的五个量：当前状态 S、动作 A、得到的奖励 R、下一状态 S，以及在那里实际选中的动作 A。SARSA 每走一步，就把 `Q(s,a)` 向 `r + γQ(s′,a′)` 靠近一点，不需要事先知道环境的转移概率。\n\n## 同策略意味着什么\n\n公式里的 a′ 由正在使用的策略选出，其中包括偶尔的随机探索。所以 SARSA 评估的是“带着探索习惯行动的自己”。Q 学习则用下一状态的最大动作价值更新，不管实际会不会选那个动作，属于异策略方法。\n\n教材中的悬崖行走例子把差别展示得很清楚：两者都用固定的 ε-贪心策略时，Q 学习学到贴着悬崖边的最短路线，却会因随机动作偶尔掉下去；SARSA 把失足的可能算进价值，选择离悬崖较远的安全路线，训练期间的平均得分反而更高。如果逐渐减小探索比例，两种方法都会趋向最优策略。\n\n## 来历与变体\n\nRummery 与 Niranjan 在 1994 年提出该算法，当时叫作“改进的联结主义 Q 学习”，SARSA 这个名字由 Sutton 在 1996 年使用。期望 SARSA 把单个 a′ 的价值换成按策略概率加权的平均值，从而去掉抽样下一动作带来的随机性。\n\n## 参考\n\n- [Sutton & Barto：6.4 Sarsa: On-Policy TD Control](http://incompleteideas.net/book/ebook/node64.html)\n- [Sutton & Barto：Reinforcement Learning: An Introduction（第 2 版全文）](http://incompleteideas.net/book/RLbook2020.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 34
+}

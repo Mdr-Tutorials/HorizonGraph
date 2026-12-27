@@ -1,0 +1,54 @@
+{
+  "id": "android-debug-bridge",
+  "name": "Android Debug Bridge",
+  "abbreviation": "ADB",
+  "aliases": [
+    "安卓调试桥",
+    "Android 调试桥",
+    "ADB",
+    "adb 工具"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "android-ecosystem"
+  ],
+  "domains": [
+    "mobile-app-development",
+    "command-line-tools"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cli-and-terminal-tool"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "android-sdk",
+      "context": "随 SDK 的 Platform Tools 包发布，位于 platform-tools 目录。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "client-server",
+      "context": "由电脑上的客户端、后台服务器与设备上的 adbd 守护进程三部分配合工作。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "tcp",
+      "context": "客户端通过本机 TCP 5037 端口与服务器进程通信，连接模拟器和无线设备也走 TCP。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "usb",
+      "context": "用数据线连接真机时，命令和文件经 USB 传输，设备须先开启 USB 调试。"
+    }
+  ],
+  "summary": "从电脑连接并操作 Android 设备或模拟器的官方命令行工具。",
+  "description": "开发 Android 应用时，代码写在电脑上，程序却跑在手机里。ADB 就是两者之间的通道：安装应用、拉取日志、传文件、进入设备的 Unix shell，都可以在电脑终端完成。Android Studio 点一下“运行”，背后也是经它把应用部署到设备。\n\n## 三个组成部分\n\n- 客户端：在电脑上输入 adb 命令时启动的程序。\n- 服务器：电脑上的后台进程，监听本机 TCP 5037 端口，管理所有设备连接。\n- 守护进程 adbd：运行在设备上，负责执行命令。\n\n因为有服务器居中协调，多个终端或脚本可以同时操作多台设备；接了不止一台时，要用 `-s` 加序列号指明目标。常用命令有 `adb devices`、`adb install`、`adb logcat`、`adb shell` 和 `adb push` / `adb pull`。\n\n## 权限与安全\n\nADB 不等于 root：普通量产机上，adb shell 以受限的 shell 用户身份运行，只是比一般应用权限多一些。USB 调试默认关闭，需要在“开发者选项”中打开，并在手机上确认信任这台电脑。确认之后，对方就能安装应用、读取部分数据，因此不要在陌生电脑上授权，用完最好关掉。\n\n它也不同于 fastboot：后者在引导加载程序阶段工作，用来刷写分区，此时 Android 系统尚未启动。\n\n## 参考\n\n- [Android Developers：Android Debug Bridge (adb)](https://developer.android.com/tools/adb)\n- [Android Developers：Command-line tools](https://developer.android.com/tools)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://developer.android.com/tools/adb",
+  "abstraction_level": "application_tool",
+  "popular": 45
+}

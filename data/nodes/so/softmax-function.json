@@ -1,0 +1,39 @@
+{
+  "id": "softmax-function",
+  "name": "Softmax Function",
+  "aliases": [
+    "Softmax 函数",
+    "归一化指数函数",
+    "软最大函数",
+    "Softmax",
+    "Normalized Exponential Function"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "dl-framework-ecosystem"
+  ],
+  "domains": [
+    "deep-learning",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "activation-function",
+      "context": "多分类网络输出层常用的激活函数；它要同时看整组分数，不像 ReLU 那样逐元素计算。"
+    }
+  ],
+  "summary": "把一组任意实数转换为总和为 1 的正数权重。",
+  "description": "分类网络的最后一层会给每个类别打一个分，分数可正可负，也没有统一尺度。Softmax 先对每个分数取指数，再除以所有指数之和，得到一组大于 0、总和为 1 的数，便于当作各类别的概率来训练和比较。这些原始分数通常称为 logits。\n\n以分数 2、1、0 为例，结果约为 0.67、0.24、0.09。大小顺序不变，差距被指数放大。给所有分数加上同一个常数，结果不会改变，起作用的只是分数之差。\n\n## 常见用途\n\n- 多分类模型的输出层，通常与交叉熵损失配合，对分数求导后得到简洁的“预测减去目标”。\n- 注意力机制中，把相关性分数变成加权系数。\n- 语言模型选择下一个词元时，先把分数除以温度再做 Softmax，温度越高分布越平缓。\n\n只有两个类别时，它等价于对两个分数之差使用 Sigmoid。如果一个样本可以同时属于多个类别，各类别之间不该互相竞争，应改用多个独立的 Sigmoid。\n\n## 注意事项\n\n直接计算指数可能溢出，实现时要先减去最大值，或使用框架提供的合并版损失函数。输出形似概率，却不保证校准：模型给出 0.99，不代表它有 99% 的把握答对。名称中的 max 也容易误导，它更接近“取最大值位置”的平滑版本，而不是返回最大值。\n\n## 参考\n\n- [Dive into Deep Learning：Softmax Regression](https://d2l.ai/chapter_linear-classification/softmax-regression.html)\n- [CS231n：Softmax 分类器与数值稳定性](https://cs231n.github.io/linear-classify/)\n- [Hinton 等：Distilling the Knowledge in a Neural Network](https://arxiv.org/abs/1503.02531)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 42
+}

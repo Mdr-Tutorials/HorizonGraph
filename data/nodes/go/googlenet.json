@@ -1,0 +1,47 @@
+{
+  "id": "googlenet",
+  "name": "GoogLeNet",
+  "aliases": [
+    "GoogLeNet（Inception）网络",
+    "Inception 网络",
+    "Inception v1",
+    "Inception-v3"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "computer-vision",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "cnn",
+      "context": "是由并行多尺度卷积模块堆叠而成的卷积网络。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "pooling-layer",
+      "context": "模块内含并行的最大池化分支，分类器前以平均池化代替大型全连接层。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "vggnet",
+      "context": "两者同在 2014 年提出，一个靠并行模块节省参数，一个堆叠统一的小卷积。"
+    }
+  ],
+  "summary": "2014 年提出的 22 层卷积网络，以并行多尺度的 Inception 模块构成。",
+  "description": "GoogLeNet 是一个团队参加 2014 年 ImageNet 竞赛（ILSVRC 2014）时提交的网络，其架构代号为 Inception。大写的 L 是有意为之：论文说明，这个名字向 Yann LeCun 的 LeNet-5 致意。\n\n## Inception 模块\n\n选卷积核大小时很难说哪种最好，Inception 的办法是同时做：1×1、3×3、5×5 卷积和最大池化并行计算，再把结果沿通道拼接。直接这样做计算量会迅速膨胀，所以在较大的卷积之前先用 1×1 卷积压缩通道数。整个网络含参数的层有 22 层，参数量约为 2012 年冠军网络（AlexNet）的十二分之一。\n\n分类器之前，它用平均池化代替了大型全连接层。训练时还在中间层接出两个辅助分类器，它们的损失以 0.3 的权重计入总损失，帮助梯度传到浅层；推理时这两个分支会被丢弃。\n\n## 后续版本\n\n2015 年的论文给出 Inception-v2 与 v3，把大卷积拆成更小或非对称的卷积，v3 还用上了标签平滑；2016 年的论文又给出 Inception-v4，以及结合残差连接的 Inception-ResNet。“Inception”因此可能指其中任何一代，引用时最好写明版本。\n\n## 参考\n\n- [Going Deeper with Convolutions](https://arxiv.org/abs/1409.4842)\n- [Rethinking the Inception Architecture（v2、v3）](https://arxiv.org/abs/1512.00567)\n- [Inception-v4 与 Inception-ResNet](https://arxiv.org/abs/1602.07261)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 40
+}

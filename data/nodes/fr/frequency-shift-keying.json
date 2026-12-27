@@ -1,0 +1,43 @@
+{
+  "id": "frequency-shift-keying",
+  "name": "Frequency-Shift Keying",
+  "abbreviation": "FSK",
+  "aliases": [
+    "频移键控",
+    "FSK",
+    "频率键控"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "networking_security",
+    "embedded-ecosystem"
+  ],
+  "domains": [
+    "telecommunications",
+    "signal-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "telecommunications-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "signal-modulation",
+      "context": "只改变载波频率来携带数字信息的一类调制。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "phase-shift-keying",
+      "context": "同为数字调制，一个用频率表示符号，一个用相位表示符号。"
+    }
+  ],
+  "summary": "用几个不同的载波频率来表示不同数字符号的调制方式。",
+  "description": "要用无线电波传送 0 和 1，一个朴素的办法是约定两个频率：发 0 用较低的频率，发 1 用较高的频率。接收机只需判断当前是哪个频率，这就是二进制频移键控。使用四个频率时，每个符号可以携带两个比特，称为 4-FSK。\n\n## 频率间隔怎么选\n\n间隔太小，各频率的频谱会相互重叠，接收机分不清；间隔太大，又浪费带宽。符号发得越快，每个频率成分越宽，间隔也得随之加大。\n\n## 常见变体\n\n- GFSK：先用高斯滤波器把数据波形变平滑，再去控制频率，减少对邻近信道的泄漏。蓝牙低功耗就采用它，带宽与比特周期之积 BT 为 0.5，调制指数在 0.45 到 0.55 之间。\n- MSK（最小频移键控）：相位连续、调制指数为 0.5 的 FSK，每个比特使相位恰好变化 90 度。\n- GMSK：在 MSK 前加高斯滤波，GSM 的基本调制就是它，BT 为 0.3。\n\n## 优点与代价\n\nFSK 信号的幅度保持不变，功率放大器可以工作在效率较高的非线性区，接收机也可以不恢复载波相位，适合低成本、低功耗设备。但多用频率换来的比特并不多，在同样带宽内，它的速率通常不如高阶正交幅度调制，因此追求高速率的 Wi-Fi 和蜂窝数据业务主要采用后者。\n\nFSK 与模拟调频广播的思路相近，不同之处在于前者只在有限几个频率之间跳变。\n\n## 参考\n\n- [PySDR：Digital Modulation](https://pysdr.org/content/digital_modulation)\n- [Bluetooth Core 5.4：LE Physical Layer Specification](https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core-54/out/en/low-energy-controller/physical-layer-specification.html)\n- [3GPP TS 45.004（ETSI TS 145 004）：GSM 调制](https://www.etsi.org/deliver/etsi_ts/145000_145099/145004/18.00.00_60/ts_145004v180000p.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 24
+}

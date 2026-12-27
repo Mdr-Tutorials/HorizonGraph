@@ -1,0 +1,31 @@
+{
+  "id": "barycentric-coordinates",
+  "name": "Barycentric Coordinates",
+  "aliases": [
+    "重心坐标",
+    "重心坐标系",
+    "Barycentric Coordinate System"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "graphics_gaming"
+  ],
+  "domains": [
+    "graphics",
+    "mathematics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "mathematical-foundations"
+    }
+  ],
+  "summary": "以各顶点的权重表示三角形（或单纯形）中点位置的坐标。",
+  "description": "只知道三角形三个顶点的颜色，中间某一点该是什么颜色？重心坐标给出直接的答案：把点 P 写成 `P = a·A + b·B + c·C`，其中 `a + b + c = 1`，三个权重就是 P 的重心坐标，颜色按同样的权重混合即可。\n\n名字来自一个物理图像：在三个顶点上分别放质量 a、b、c，它们的质心正好落在 P。按 MathWorld 的记载，默比乌斯于 1827 年发现了这种坐标。\n\n## 几何含义\n\n顶点 A 的坐标是 (1, 0, 0)，三角形的质心是 (1/3, 1/3, 1/3)。每个权重等于 P 与对边围成的小三角形占整个三角形的面积比。三个权重全都不小于 0 时，P 在三角形内部或边上；只要有一个为负，P 就在外面。所以同一次计算既能判断是否命中，又能得到插值权重。\n\n线段可视为只有两个权重的情形，四面体则需要四个，做法完全相同。\n\n## 透视下的陷阱\n\n在屏幕上按像素位置算出的权重，不能直接拿来插值纹理坐标：透视投影会让远处的一半看起来更短，直接线性插值会使贴图扭曲。图形 API 的规则是先把属性除以各顶点的裁剪坐标 w 再加权，最后除以同样加权后的 `1/w`，即透视校正插值。\n\n## 参考\n\n- [MathWorld：Barycentric Coordinates](https://mathworld.wolfram.com/BarycentricCoordinates.html)\n- [Vulkan 规范：Rasterization（多边形插值）](https://docs.vulkan.org/spec/latest/chapters/primsrast.html)\n- [PBRT 第 4 版：Triangle Meshes](https://pbr-book.org/4ed/Shapes/Triangle_Meshes)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 28
+}

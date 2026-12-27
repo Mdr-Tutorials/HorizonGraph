@@ -1,0 +1,37 @@
+{
+  "id": "cutting-plane-method",
+  "name": "Cutting-Plane Method",
+  "aliases": [
+    "割平面法",
+    "切割平面法",
+    "割平面算法",
+    "Cutting Planes"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "enterprise_industry"
+  ],
+  "domains": [
+    "mathematical-optimization",
+    "operations-research"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "optimization-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "linear-programming",
+      "context": "每一轮都求解当前的线性规划松弛，再依据所得的分数解生成新的不等式。"
+    }
+  ],
+  "summary": "反复添加线性不等式切掉分数解，使松弛逐步逼近整数解的方法。",
+  "description": "整数规划难在变量必须取整数。去掉取整要求得到的线性规划松弛容易求解，答案却常带小数。割平面法不去拆分问题，而是给松弛补充约束：新不等式要把当前的分数解排除在外，同时保留每一个可行的整数点。这样的不等式就叫割平面。\n\n一轮迭代包括三步：求解松弛；若解已满足整数要求则结束；否则寻找一条被当前解违反的有效不等式，加入模型后重新求解。“寻找这条不等式”称为分离问题，它是整个方法的难点。Gomory 割直接从单纯形表中带小数的一行推出，利用整数变量的取整性质，不依赖问题的特殊结构；旅行商等问题另有利用自身结构的割。\n\n## 理论与实践\n\nGomory 在 1958 年证明，稍加处理的算法只需有限条割就能到达整数最优解。这个“有限”通常仍然很大，单独使用时往往不敌分支定界。更常见的做法是把两者合起来，在搜索树的节点上添加割来改善界，即分支切割法。\n\n加割之后，松弛的界只会不变或变紧，并不保证每一条都有明显改进；割加得过多，线性规划本身也会变慢。\n\n## 参考\n\n- [MIT 15.053 教材 Applied Mathematical Programming 第 9 章：Integer Programming](https://web.mit.edu/15.053/www/AMP-Chapter-09.pdf)\n- [MIT OpenCourseWare 15.053 教程：Gomory Cuts and a little more](https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/4717f89c50e91aaa455dbe9cb5a3e225_MIT15_053S13_tut11.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 18
+}

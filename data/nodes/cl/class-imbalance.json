@@ -1,0 +1,42 @@
+{
+  "id": "class-imbalance",
+  "name": "Class Imbalance",
+  "aliases": [
+    "类别不平衡",
+    "类不平衡",
+    "样本不均衡",
+    "Imbalanced Data",
+    "SMOTE"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "machine-learning-method"
+    },
+    {
+      "relation_type": "can_bias",
+      "target_id": "classification-accuracy",
+      "context": "多数类占比很高时，一律预测多数类也能得到很高的准确率，掩盖对少数类的漏判。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "focal-loss",
+      "context": "先理解易分的多数类样本如何淹没训练信号，才能明白焦点损失为何要降低它们的权重。"
+    }
+  ],
+  "summary": "分类数据中各类样本数量悬殊，使模型偏向多数类的现象。",
+  "description": "在欺诈识别、疾病筛查这类任务中，人们真正关心的类别往往只占很小一部分。假设 1000 笔交易里只有 5 笔欺诈，一个永远回答“正常”的模型准确率高达 99.5%，却一笔欺诈也抓不到。类别不平衡的麻烦有两层：训练时少数类样本太少，模型学不到它的样子；评估时常用指标又看不出问题。\n\n## 常见处理\n\n欠采样删去一部分多数类样本，简单省时，但会丢信息；过采样重复少数类样本，容易让模型死记这些样本。SMOTE 不做简单复制，而是在少数类样本与其近邻之间插值，造出新样本；原论文发现它与多数类欠采样结合，效果好于只做欠采样。若离群点也参与插值，合成的样本可能落进不合理的区域。\n\n代价敏感学习不改动数据，而是在损失中给不同类别的错误设定不同代价。Google 的课程建议把“下采样多数类”与“按相同倍数上调其权重”配对使用，用后者纠正前者带来的预测偏差。\n\n## 评估与纪律\n\n应查看少数类的精确率、召回率和精确率-召回率曲线，并按业务代价选择判定阈值。重采样只能用在训练集上，而且要在划分数据之后进行；测试集必须保留真实比例，否则结果没有参考价值。\n\n不平衡本身并不必然有害：如果两类界限清楚、少数类的绝对数量也足够，普通训练可能就够用了。\n\n## 参考\n\n- [Chawla 等：SMOTE（arXiv）](https://arxiv.org/abs/1106.1813)\n- [Google 机器学习速成课程：Imbalanced datasets](https://developers.google.com/machine-learning/crash-course/overfitting/imbalanced-datasets)\n- [imbalanced-learn 用户指南：Over-sampling](https://imbalanced-learn.org/stable/over_sampling.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 32
+}

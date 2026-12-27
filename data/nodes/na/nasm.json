@@ -1,0 +1,51 @@
+{
+  "id": "nasm",
+  "name": "Netwide Assembler",
+  "abbreviation": "NASM",
+  "aliases": [
+    "NASM",
+    "NASM 汇编器"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "x86-ecosystem"
+  ],
+  "domains": [
+    "compilers",
+    "systems-programming"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-and-build-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "assembler"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "x86",
+      "context": "接受 x86 架构的指令助记符，并编码为对应机器指令。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "elf",
+      "context": "可用 elf32、elf64 等输出格式生成供链接器使用的目标文件。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "macro-programming",
+      "context": "内置宏预处理器，用于定义可复用的指令序列与条件汇编。"
+    }
+  ],
+  "summary": "面向 x86 架构、可跨平台运行的开源汇编器。",
+  "description": "NASM 把 x86 汇编源码翻译成机器码。它的语法追求简单易懂，写法接近 Intel 软件开发手册，目标操作数写在前面。它常被用来学习 x86 汇编，或编写引导程序和对性能敏感的小段例程。项目最初由 Simon Tatham 与 Julian Hall 开发，自 2.07 版起采用两条款 BSD 许可证。\n\n## 输出什么\n\n同一份源码可以通过 `-f` 选项输出不同格式：ELF、Mach-O、Win32 与 Win64 目标文件，或者不带任何文件头的纯二进制。纯二进制格式 bin 只写出你编写的内容，适合引导扇区；它默认处于 16 位模式，写 32 位或 64 位代码时要用 BITS 指令显式声明。\n\n目标文件本身还不能运行，要再交给链接器，与 C 运行库或其他模块合成可执行文件。\n\n## 容易踩的坑\n\n汇编代码的可移植性有限。NASM 自身能在许多系统上运行，但源码里的系统调用编号、调用约定和符号前缀仍随平台变化，换一个输出格式并不会自动改好这些内容。\n\n它与 MASM 同样采用 Intel 风格的操作数顺序，语法细节却不相同，官方手册为此专门列出两者的主要差异。NASM 只面向 x86 系列，ARM 或 RISC-V 程序需要别的汇编器。\n\n## 参考\n\n- [NASM 官网](https://www.nasm.us/)\n- [NASM 手册：输出格式](https://www.nasm.us/doc/nasm09.html)\n- [NASM 手册：命令行与 MASM 差异](https://www.nasm.us/doc/nasm02.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://www.nasm.us/",
+  "abstraction_level": "application_tool",
+  "popular": 30
+}

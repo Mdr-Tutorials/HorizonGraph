@@ -1,0 +1,42 @@
+{
+  "id": "gibbs-sampling",
+  "name": "Gibbs Sampling",
+  "aliases": [
+    "吉布斯采样",
+    "吉布斯抽样",
+    "Gibbs Sampler",
+    "吉布斯采样器"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "statistics",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "statistical-method"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "metropolis-hastings-algorithm",
+      "context": "以全条件分布作提议分布，此时接受率恒为 1。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "conditional-probability",
+      "context": "每一步都从某个变量在其余变量取当前值时的条件分布中抽样。"
+    }
+  ],
+  "summary": "轮流从每个变量的条件分布抽样来逼近联合分布的算法。",
+  "description": "吉布斯采样用来从难以直接抽样的多变量分布中取得样本。有些联合分布整体很复杂，但固定其他变量后，单个变量的条件分布却是熟悉的形式。算法正是利用这一点，把一个高维难题拆成一串一维小题。\n\n一轮更新中，先固定 y、z，从 x 的条件分布抽出新的 x；再用刚得到的 x 和旧的 z 抽 y；然后抽 z，如此循环。产生的序列是一条马尔可夫链，在适当条件下，它的长期分布就是目标联合分布。更新顺序可以固定，也可以随机；还可以把几个变量合成一块同时抽样，称为分块吉布斯。\n\n它是 Metropolis–Hastings 的特例：以条件分布作为提议，提议总会被接受，因此不需要调整步长。Geman 兄弟在 1984 年研究图像复原时提出这一名称，Gelfand 与 Smith 1990 年的论文让它在贝叶斯统计中广为人知。\n\n## 局限\n\n总被接受不代表效率高。变量高度相关时，每次只能沿坐标轴挪动一小步，链会混合得很慢，合并成块或重新参数化可以缓解。另外，每个条件分布都写得出来，并不保证存在正常的联合分布，这种情况下序列不会收敛到有意义的结果。\n\n## 参考\n\n- [Casella 与 George：Explaining the Gibbs Sampler](https://math.umd.edu/~slud/s705/CasellaGeorgeAMSTAT1992.pdf)\n- [Geyer：Introduction to Markov Chain Monte Carlo](https://www.mcmchandbook.net/HandbookChapter1.pdf)\n- [Geman 与 Geman (1984)：Stochastic Relaxation, Gibbs Distributions, and the Bayesian Restoration of Images](https://cs.uwaterloo.ca/~mannr/cs886-w10/GemanandGeman84.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 20
+}

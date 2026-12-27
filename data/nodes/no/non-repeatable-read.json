@@ -1,0 +1,35 @@
+{
+  "id": "non-repeatable-read",
+  "name": "Non-Repeatable Read",
+  "aliases": [
+    "不可重复读",
+    "Nonrepeatable Read",
+    "Fuzzy Read"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "domains": [
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-concept"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "isolation-level",
+      "context": "SQL 标准用是否允许不可重复读等现象来划分隔离级别。"
+    }
+  ],
+  "summary": "同一事务内两次读取同一行，因他人已提交的修改而得到不同结果。",
+  "description": "事务 A 读到账户余额 100 元；随后事务 B 把它改成 60 元并提交；A 在同一事务里再读这一行，得到 60 元。这种现象称为不可重复读。如果 A 的逻辑假定两次读到的值一样，例如先检查余额再计算扣款，就可能得出自相矛盾的结果。\n\n## 与另外两种现象的区别\n\n- 脏读：读到的是别的事务尚未提交的数据，对方若回滚，这个值从未真正存在。\n- 不可重复读：读到的是已提交的数据，问题在于同一行前后不一致。\n- 幻读：重新执行同一条件的查询，满足条件的行集合变了，例如多出别人新插入的行。\n\n不可重复读针对已经读过的行，幻读针对符合条件的范围。只给读过的行加锁可以避免前者，未必能避免后者。\n\n## 哪些隔离级别会出现\n\n按 SQL 标准，读未提交和读已提交允许它发生，可重复读和可串行化不允许。PostgreSQL 的读已提交下，每条语句看到的是该语句开始时已提交的数据，所以同一事务的两次查询可能不同。改用可重复读，整个事务使用同一个快照，重复读取得到相同内容。\n\n## 是否一定要消除\n\n许多短事务每行只读一次，出现它也无妨。需要“先读后改”时，仅提高读取的一致性还不够，应使用原子更新、SELECT … FOR UPDATE 或版本号检查，防止覆盖他人的修改。另外，ANSI 标准对这些现象的文字定义曾被论文指出有歧义，具体行为要以数据库文档为准。\n\n## 参考\n\n- [PostgreSQL 文档：Transaction Isolation](https://www.postgresql.org/docs/current/transaction-iso.html)\n- [A Critique of ANSI SQL Isolation Levels](https://www.microsoft.com/en-us/research/publication/a-critique-of-ansi-sql-isolation-levels/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 33
+}

@@ -1,0 +1,51 @@
+{
+  "id": "git-flow",
+  "name": "Git Flow",
+  "aliases": [
+    "Git Flow 分支模型",
+    "Gitflow",
+    "GitFlow 工作流"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "git-ecosystem"
+  ],
+  "domains": [
+    "devops",
+    "software-process"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "version-control-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "git-branch",
+      "context": "用两条长期分支和三类临时分支划分开发、发布与紧急修复。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "git-merge-commit",
+      "context": "原文建议以 --no-ff 合并，强制留下合并提交，以便看出一个功能包含哪些改动。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "trunk-based-development",
+      "context": "Git Flow 保留长期的 develop 分支和正式发布流程；主干开发只保留一条主干，并要求频繁合入。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "github-flow",
+      "context": "GitHub Flow 只保留默认分支和短期分支，省去了 Git Flow 中的 develop 与 release 等分支。"
+    }
+  ],
+  "summary": "以 master、develop 两条长期分支加功能、发布、热修分支组织协作的模型。",
+  "description": "Git Flow 是 Vincent Driessen 在 2010 年 1 月的一篇博客中提出的分支模型。它给每条分支规定了用途、来源和去向，目的是让多人开发、版本发布与线上紧急修复可以同时进行而不混乱。\n\n## 分支分工\n\n两条分支长期存在：`master` 上的每次合入都对应一次正式发布，`develop` 汇集下一版本已经完成的改动。另有三类用完即删的分支：\n\n- 功能分支从 `develop` 拉出，完成后合回 `develop`；\n- 发布分支从 `develop` 拉出，只做收尾和修正，完成后同时合入 `master` 与 `develop`，并打上版本标签；\n- 热修分支从 `master` 拉出，修好线上问题后同样合回两边。发布分支恰好存在时，热修改动合入发布分支，而不是 `develop`。\n\n## 适用范围\n\n作者在 2020 年给原文补充说明：如果团队持续交付 Web 应用，更简单的 GitHub flow 一类流程往往更合适；需要明确版本号，或者要同时维护多个线上版本的软件，才更适合 Git Flow。代价主要来自分支存在时间长，改动越晚汇合，冲突越多，合并与回归测试也越重。\n\n它只是一套约定，不是 Git 自带的功能。同名的命令行扩展能简化操作，不安装也可以照样执行。名字相近的 GitHub flow 是另一种模型，只保留一条主分支和短期分支。\n\n## 参考\n\n- [Vincent Driessen：A successful Git branching model](https://nvie.com/posts/a-successful-git-branching-model/)\n- [Atlassian：Gitflow Workflow](https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 35
+}

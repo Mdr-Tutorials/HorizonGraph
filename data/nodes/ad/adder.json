@@ -1,0 +1,48 @@
+{
+  "id": "adder",
+  "name": "Adder",
+  "aliases": [
+    "加法器",
+    "二进制加法器",
+    "半加器",
+    "全加器",
+    "Half Adder",
+    "Full Adder"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "digital-design"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "digital-design-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "combinational-logic",
+      "context": "输出和与进位只取决于当前的加数和进位输入，是典型的组合电路。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "logic-gate",
+      "context": "半加器由一个异或门产生和、一个与门产生进位，全加器在此基础上扩展。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "twos-complement",
+      "context": "把减数逐位取反并将最低位进位置 1，同一电路即可完成减法。"
+    }
+  ],
+  "summary": "对二进制数求和并产生进位的组合逻辑电路。",
+  "description": "加法器是把二进制数相加的数字电路。地址计算、计数、减法乃至乘法都会用到它，所以它的速度常常影响整个处理器能跑多快。\n\n## 从一位开始\n\n半加器处理两个一位数：和是两输入的异或，进位是两输入的与。它没有进位输入，只适合最低位。全加器多了一个进位输入，能处理竖式加法中间的每一位；三个输入中至少有两个为 1 时，它向高位产生进位。\n\n## 多位加法的瓶颈\n\n把 N 个全加器首尾相接，低位的进位输出接高位的进位输入，就得到行波进位加法器。它结构简单，但最高位必须等进位一级级传上来，延迟随位数线性增长。例如用全 1 加 1，进位要从最低位一直传到最高位。\n\n提高速度的关键在于提前得到进位。超前进位加法器先为每一位算出“生成”（本位必然产生进位）和“传播”（会把低位进位传上去）两个信号，再用树形逻辑并行求出各位进位，延迟可降到大致随位数的对数增长。进位选择加法器则对高半部分同时计算“进位为 0”和“进位为 1”两种结果，等真实进位到来后用多路选择器挑出正确的一份。两种做法都以更多电路面积换取速度。\n\n## 加减共用\n\n按照补码规则，把减数逐位取反，并令最低位的进位输入为 1，加法器就能完成减法，硬件无需另设减法器。\n\n## 参考\n\n- [剑桥大学 Digital Electronics：Binary Adders 讲义](https://www.cl.cam.ac.uk/teaching/2122/DigElec/slides/comb_adders_20.pdf)\n- [MIT 6.004：8.1 设计权衡讲义（进位选择与超前进位）](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c8/c8s1/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "hardware",
+  "popular": 40
+}

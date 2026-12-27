@@ -1,0 +1,45 @@
+{
+  "id": "vanishing-gradient-problem",
+  "name": "Vanishing Gradient Problem",
+  "aliases": [
+    "梯度消失问题",
+    "梯度消失",
+    "梯度弥散",
+    "Vanishing Gradients"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "lstm",
+      "context": "先了解普通循环网络的梯度为何随时间步衰减，才能理解门控结构要解决什么。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "gradient-clipping",
+      "context": "先了解梯度在层间或时间步间连乘为何会消失或爆炸，才能明白裁剪只针对后一种情况。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "weight-initialization"
+    }
+  ],
+  "summary": "误差信号逐层回传时越来越小，使靠前的层难以学习。",
+  "description": "反向传播从输出端往回计算梯度，每经过一层就要乘上这一层的导数。如果这些因子大多小于 1，几十层乘下来，结果会接近 0。于是靠近输入的层几乎收不到更新信号，训练看似在进行，前面的参数却基本不动。\n\n## 梯度爆炸：同一原因的另一面\n\n因子普遍大于 1 时，连乘会让梯度急剧增大，参数一步跳出很远，损失剧烈波动甚至变成 NaN。两者都源于连乘，可以在不同方向上同时存在。\n\n循环神经网络尤其容易出现这类问题，因为同一个权重矩阵会沿时间步反复相乘，100 个时间步就相当于 100 层。结果是模型难以学到相隔很远的依赖。Hochreiter 在 1991 年的学位论文中较早系统分析了这一问题，Bengio 等人在 1994 年也作了讨论。\n\n## 常见对策\n\n- 激活函数：Sigmoid 的导数最大只有 0.25，换用 ReLU 一类函数可减轻饱和造成的衰减。\n- 初始化与归一化：让各层信号的幅度大致保持稳定。\n- 结构：LSTM 用门控保留长期信息，残差连接提供直通路径。\n- 梯度裁剪：梯度范数超过阈值就按比例缩小，只针对爆炸，对消失无效。\n\n## 判断时的误区\n\n深层网络训练困难不一定是梯度消失。ResNet 论文就发现，在使用批归一化的普通深层网络中，梯度大小正常，训练误差依然上升。诊断时应当实际记录各层梯度的范数，而不是凭层数推断。\n\n## 参考\n\n- [Pascanu 等：On the difficulty of training Recurrent Neural Networks](https://arxiv.org/abs/1211.5063)\n- [Dive into Deep Learning：Numerical Stability and Initialization](https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html)\n- [Schmidhuber：Sepp Hochreiter’s Fundamental Deep Learning Problem (1991)](https://people.idsia.ch/~juergen/fundamentaldeeplearningproblem.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 34
+}

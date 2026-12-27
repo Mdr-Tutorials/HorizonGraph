@@ -1,0 +1,48 @@
+{
+  "id": "wep",
+  "name": "Wired Equivalent Privacy",
+  "abbreviation": "WEP",
+  "aliases": [
+    "有线等效保密",
+    "有线等效加密",
+    "WEP 加密"
+  ],
+  "type": "protocol",
+  "ecosystems": [
+    "tcp-ip-ecosystem",
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "security-protocol"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "wifi",
+      "context": "属于早期 802.11 标准中保护链路层通信的安全机制。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "rc4",
+      "context": "把 24 位初始化向量与共享密钥拼接后作为 RC4 密钥，生成加密帧的密钥流。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cyclic-redundancy-check",
+      "context": "用 CRC-32 作为完整性校验值，但它是线性运算，挡不住有意篡改。"
+    }
+  ],
+  "summary": "早期 802.11 无线网的加密协议，设计有缺陷，已废弃。",
+  "description": "WEP 是早期 IEEE 802.11 标准附带的安全机制，名字表达了设计目标：让无线链路的保密程度接近有线网络。它没有做到。今天 WEP 已经废弃，任何网络都不应再启用，本条只供理解历史和协议设计教训。\n\n## 工作方式\n\n发送方先为数据算出 CRC-32 校验值，再把 24 位初始化向量与共享密钥拼成 RC4 密钥，用产生的密钥流加密。初始化向量随帧明文发送，接收方据此还原密钥流。\n\n## 错在哪里\n\n- 初始化向量太短。流密码最忌重复使用密钥流，而 24 位取值在繁忙网络上很快就会用尽。加长共享密钥无济于事，因为向量长度由标准固定。\n- 校验不防篡改。CRC 是线性的，攻击者改动密文时可以同步修正校验值。\n- 密钥可被恢复。2007 年的一项研究只用不到 4 万个数据帧，就能以约一半的概率算出 104 位密钥，抓取所需的数据可以不到一分钟。\n\nRC4 与 CRC 各有用途，问题主要出在组合方式上，这也是密码学课程常用它作反例的原因。\n\n## 现状\n\n接替它的是 WPA 系列，现行设备应使用 WPA2 或 WPA3。微软自 Windows 10 1903 版起在连接这类网络时给出警告，并计划在后续版本中禁止连接。遇到只支持 WEP 的旧设备，应更换或隔离，而不是为它降低整个网络的安全等级。\n\n## 参考\n\n- [Borisov 等：Intercepting Mobile Communications: The Insecurity of 802.11](https://people.eecs.berkeley.edu/~daw/papers/wep-mob01.pdf)\n- [Tews 等：Breaking 104 bit WEP in less than 60 seconds](https://eprint.iacr.org/2007/120)\n- [Microsoft Learn：已弃用的功能（Wi-Fi WEP and TKIP）](https://learn.microsoft.com/en-us/windows/whats-new/deprecated-features)",
+  "status": "historical",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "kernel_os",
+  "popular": 40
+}

@@ -1,0 +1,40 @@
+{
+  "id": "working-set-model",
+  "name": "Working Set Model",
+  "aliases": [
+    "工作集模型",
+    "工作集",
+    "Working Set"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "operating_systems"
+  ],
+  "domains": [
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "os-mechanism"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "principle-of-locality",
+      "context": "以程序在一段时间内集中访问少数页面为前提，才能用最近的访问预测接下来的需求。"
+    },
+    {
+      "relation_type": "governs",
+      "target_id": "page-replacement-algorithm",
+      "context": "要求保留各进程工作集内的页，只从工作集之外挑选换出对象。"
+    }
+  ],
+  "summary": "用最近一段时间访问过的页估计进程内存需求的模型。",
+  "description": "工作集模型回答一个具体问题：一个进程此刻到底需要多少内存？Peter Denning 在 1968 年发表于《ACM 通讯》的论文中给出定义：进程在时刻 t 的工作集 W(t, τ)，是它在最近 τ 这段时间里引用过的全部页面，页面个数就是工作集大小。\n\n这里的时间按进程自己的执行时间计算，等待换页的时间不算在内。\n\n## 为什么有用\n\n程序不会均匀访问自己的所有页面，而是在一段时间内集中使用其中一部分。因此，刚用过的页很可能马上再用，用过去的窗口就能估计近期需求，不必由程序员或编译器事先申报。\n\n由此得到一条管理原则：只有当进程的工作集能整个放进内存时才让它运行；内存不够容纳所有工作集，就暂停某些进程，而不是让大家一起缺页。这把内存分配和处理器调度联系到了一起。\n\n例如窗口内访问序列为 1、2、1、3、2，工作集就是 {1, 2, 3}，大小为 3。\n\n## 窗口怎么取\n\nτ 太小会漏掉仍要使用的页，太大则把早已不用的页也算进来。程序从一个阶段转入另一个阶段时，工作集会短暂膨胀。\n\n## 实际落地\n\n精确记录每次访问的开销太大，系统一般靠页表中的访问位定期采样来近似，教材里的工作集置换和 WSClock 算法就属于这类做法。\n\n日常性能分析中说的“工作集”往往更宽泛，指某段时间活跃使用的数据量，不一定严格对应上述定义。\n\n## 参考\n\n- [Denning（1968）：The Working Set Model for Program Behavior](https://cs.uwaterloo.ca/~brecht/courses/epfl/Possible-Readings/vm-and-gc/working-set-model-denning-sosp-1967.pdf)\n- [Denning（1968）：Thrashing: Its Causes and Prevention](https://cs.uwaterloo.ca/~brecht/courses/epfl/Possible-Readings/vm-and-gc/thrashing-denning-afips-1968.pdf)\n- [InformIT：Modern Operating Systems 第 4 版目录（工作集与 WSClock 置换）](https://www.informit.com/store/modern-operating-systems-9780133591620)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 14
+}

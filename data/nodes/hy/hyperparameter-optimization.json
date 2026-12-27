@@ -1,0 +1,49 @@
+{
+  "id": "hyperparameter-optimization",
+  "name": "Hyperparameter Optimization",
+  "abbreviation": "HPO",
+  "aliases": [
+    "超参数优化",
+    "超参数调优",
+    "超参数搜索",
+    "Hyperparameter Tuning",
+    "HPO"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "machine-learning",
+    "mlops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "machine-learning-method"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cross-validation",
+      "context": "用交叉验证得分比较候选配置，减少单次划分带来的偶然性。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "bayesian-inference",
+      "context": "贝叶斯优化用已完成试验更新对目标函数的后验，再决定下一组配置。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "bayesian-optimization",
+      "context": "可借助贝叶斯优化，根据已完成的试验推测下一组值得尝试的超参数。"
+    }
+  ],
+  "summary": "在给定预算内自动寻找使验证表现最好的超参数配置。",
+  "description": "学习率、树的深度、正则化强度这类量不由训练过程学出，必须在训练前定好，称为超参数。超参数优化把“怎么选”变成一个搜索问题：给定搜索空间、评价分数和计算预算，反复训练并评估模型，找出验证表现最好的配置。难点在于每评估一次都要训练一遍模型，而且目标函数通常没有可用的解析梯度。\n\n## 三类常见做法\n\n- 网格搜索：为每个超参数列出候选值，穷举全部组合。简单、易并行，但组合数随维度迅速膨胀。\n- 随机搜索：从指定分布中抽样，预算可以独立于参数个数设定。Bergstra 与 Bengio 在 2012 年的论文中指出，多数数据集上只有少数超参数真正重要，因此同等预算下随机试验往往比网格更有效。\n- 贝叶斯优化：用高斯过程等代理模型拟合“配置到得分”的关系，再由采集函数权衡探索与利用，选出下一个试验点。\n\n另有逐次减半一类策略，先用少量资源评估许多候选，再把资源集中给表现较好的。\n\n## 容易出错的地方\n\n反复挑选会让配置迁就验证集，最高的验证分数因而偏乐观，最终性能应在从未参与选择的测试集上报告。它也不同于模型训练：训练调整的是权重等参数，这里调整的是训练开始前的设定。\n\n## 参考\n\n- [Bergstra 与 Bengio：Random Search for Hyper-Parameter Optimization](https://jmlr.org/papers/v13/bergstra12a.html)\n- [Snoek 等：Practical Bayesian Optimization of Machine Learning Algorithms](https://arxiv.org/abs/1206.2944)\n- [scikit-learn：Tuning the hyper-parameters of an estimator](https://scikit-learn.org/stable/modules/grid_search.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 45
+}

@@ -1,0 +1,53 @@
+{
+  "id": "google-zanzibar",
+  "name": "Zanzibar",
+  "display_primary": "Google Zanzibar",
+  "display_secondary": "全球授权系统",
+  "aliases": [
+    "Google Zanzibar 授权系统",
+    "Google Zanzibar"
+  ],
+  "type": "architecture",
+  "ecosystems": [
+    "zero-trust-ecosystem",
+    "public-cloud-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "platform"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "google"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "relationship-based-access-control",
+      "context": "权限由“对象—关系—用户”元组及其改写规则推导得出，例如文件夹的查看者自动成为文件的查看者。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "google-spanner",
+      "context": "关系元组与命名空间配置都存放在 Spanner 中，并借其时间戳得到外部一致性。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "acl",
+      "context": "把访问控制列表表示为关系元组的集合，群组也用同样方式存储。"
+    }
+  ],
+  "summary": "Google 统一存储和判定各产品访问权限的全球分布式授权系统。",
+  "description": "Zanzibar 是 Google 的内部授权系统，2019 年在 USENIX ATC 上以论文公开。日历、云端硬盘、地图、相册、YouTube 等产品都要回答同一个问题：某个用户能不能看或改某个对象。若各自实现，规则难以统一，跨产品检查权限也很麻烦，于是 Google 把它做成一项公共服务。\n\n权限数据采用简单的关系元组，写成“对象#关系@用户”，用户的位置也可以是另一个群组。每类对象有一份命名空间配置，可以声明改写规则，例如“编辑者同时是查看者”“父文件夹的查看者也能查看文件”，因此不必为每个文件重复存储权限。检查请求由服务器集群递归展开，数据保存在 Spanner 并复制到全球各地。\n\n## 新敌人问题\n\n难点在于一致性。假如先把某人移出文档权限，再往文档里加入新内容，系统若用了旧权限去检查新内容，此人仍会看到不该看的东西，论文称之为“new enemy”问题。Zanzibar 让客户端随内容保存一个名为 zookie 的令牌，检查时保证所用权限数据不早于该时间点，其余情况则可读取本地副本以降低延迟。\n\n## 对外影响\n\nZanzibar 本身并未开源。论文发表后出现了 OpenFGA 等采用相近模型的开源项目，它们是独立实现，规模和一致性保证要看各自文档。中小系统的权限需求若只是几个固定角色，用普通 RBAC 往往就够了。\n\n## 参考\n\n- [USENIX ATC 2019：Zanzibar: Google’s Consistent, Global Authorization System](https://www.usenix.org/conference/atc19/presentation/pang)\n- [Google Research：论文页](https://research.google/pubs/zanzibar-googles-consistent-global-authorization-system/)\n- [OpenFGA：Authorization Concepts](https://openfga.dev/docs/authorization-concepts)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://research.google/pubs/zanzibar-googles-consistent-global-authorization-system/",
+  "abstraction_level": "application_tool",
+  "popular": 30
+}

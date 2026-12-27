@@ -1,0 +1,53 @@
+{
+  "id": "smart-contract-auditing",
+  "name": "Smart Contract Auditing",
+  "aliases": [
+    "智能合约审计",
+    "合约审计",
+    "Smart Contract Audit",
+    "智能合约安全审计"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "web3-blockchain-ecosystem",
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "blockchain-and-web3",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "code-review",
+      "context": "是针对链上合约的独立代码审查，重点放在资金安全、权限和外部调用。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "static-analysis",
+      "context": "审计人员用静态分析检测器批量筛查已知缺陷模式，再人工判断真伪。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "fuzzing",
+      "context": "以大量生成的输入和调用序列执行合约，检查资产守恒等性质是否被打破。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "formal-verification",
+      "context": "对关键逻辑给出形式化规约，证明实现满足该规约。"
+    }
+  ],
+  "summary": "由独立人员在部署前审查合约代码与设计、报告安全缺陷的活动。",
+  "description": "合约部署到链上后，地址处的代码通常不能直接修改，而它可能掌管大量资产，上线后再打补丁的余地很小。智能合约审计就是在这之前请独立的一方通读代码、核对设计意图并报告问题。它属于代码审查，与核对账目的财务审计没有关系。\n\n## 审什么\n\n审计一般从文档和威胁假设入手，弄清谁有权限、资金从哪里进出、依赖哪些外部合约和价格来源，然后结合人工阅读与工具检查。OWASP 的智能合约十大风险可以当作关注点清单，其中既有重入、未检查的外部调用这类代码缺陷，也有访问控制、业务逻辑和价格预言机操纵等设计问题。后一类往往没有固定的代码特征，要靠人理解业务才能发现。\n\n工具各有所长：静态分析覆盖快但会误报；模糊测试能给出触发问题的输入；形式化验证的保证最强，前提是规约本身写对了。\n\n## 报告不等于担保\n\n以太坊官方文档明确提醒，不要把审计当成万能药，它主要是多一轮检查，不可能发现所有缺陷。阅读报告时应核对审计所针对的代码版本是否就是链上部署的版本，已报告的问题是否修复，以及哪些部分被排除在范围之外。上线后通常还要配合漏洞赏金、监控和应急暂停机制。\n\n## 参考\n\n- [ethereum.org：智能合约安全](https://ethereum.org/developers/docs/smart-contracts/security/)\n- [OWASP：智能合约十大风险](https://scs.owasp.org/sctop10/)\n- [ethereum.org：智能合约形式化验证](https://ethereum.org/developers/docs/smart-contracts/formal-verification/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 32
+}

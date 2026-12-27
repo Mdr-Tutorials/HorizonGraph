@@ -1,0 +1,58 @@
+{
+  "id": "obs-studio",
+  "name": "OBS Studio",
+  "aliases": [
+    "OBS 直播录屏软件",
+    "OBS",
+    "Open Broadcaster Software"
+  ],
+  "abbreviation": "OBS",
+  "type": "product",
+  "ecosystems": [
+    "graphics_gaming"
+  ],
+  "domains": [
+    "digital-content-creation",
+    "multimedia-codecs"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "desktop-and-client-app"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "ffmpeg",
+      "context": "构建时需要 FFmpeg 的 libavcodec、libavformat 等库，用于编码、封装与媒体读取。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "qt",
+      "context": "图形前端使用 Qt 6 构建，核心库 libobs 则不包含界面。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "x264",
+      "context": "把 x264 作为自带的软件编码器，在没有可用硬件编码器时用 CPU 压缩画面。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "rtmp",
+      "context": "推流到直播平台时可按平台提供的 RTMP 服务器地址与串流密钥发送音视频。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "hardware-video-acceleration",
+      "context": "录制和推流时可选 NVENC、AMF 或 Quick Sync，代替自带的 x264 软件编码。"
+    }
+  ],
+  "summary": "免费开源的录屏与直播软件，把多路画面合成后录制或推流。",
+  "description": "OBS Studio 把屏幕、游戏、摄像头、图片和麦克风等来源组合成一路画面，再录成文件或实时推送到直播平台。它以 GPL v2 或更高版本发布，可在 Windows、macOS 和 Linux 上使用，网课录制、游戏直播和线上会议都能见到它。\n\n## 场景与来源\n\n“来源”是单个输入，例如某个窗口或摄像头；“场景”是一组来源的排布方式。直播时在“开场”“游戏”“休息”等场景之间切换，观众看到的就是切换后的画面。工作室模式允许先在预览区改好，再推到正式输出。\n\n## 从画面到直播流\n\n核心库 libobs 把功能拆成来源、输出、编码器和服务四类对象，都可以由插件扩展。画面在图形线程中合成，随后交给编码器压缩：既可以用自带的 x264 软件编码，也可以用 NVENC、AMF、Quick Sync 等显卡硬件单元，后者几乎不占 CPU。最后由输出模块写入文件或发送到服务器。码率要受上传带宽和平台上限约束，设得过高反而导致卡顿丢帧。\n\n它还带有虚拟摄像头，能把合成画面当作摄像头提供给会议软件。OBS 不负责剪辑，录好的素材需要另用剪辑软件处理。云计算领域同样缩写为 OBS 的“对象存储服务”与它无关。\n\n## 参考\n\n- [OBS 知识库：OBS Studio 概览指南](https://obsproject.com/kb/obs-studio-overview)\n- [OBS 开发文档：后端设计](https://docs.obsproject.com/backend-design)\n- [OBS 知识库：硬件编码](https://obsproject.com/kb/hardware-encoding)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://obsproject.com/",
+  "abstraction_level": "application_tool",
+  "popular": 63
+}

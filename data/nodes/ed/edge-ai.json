@@ -1,0 +1,56 @@
+{
+  "id": "edge-ai",
+  "name": "Edge AI",
+  "aliases": [
+    "边缘智能",
+    "端侧 AI",
+    "边缘 AI",
+    "边缘人工智能",
+    "终端智能",
+    "Edge Intelligence",
+    "On-Device AI"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "hardware_iot"
+  ],
+  "domains": [
+    "edge-computing",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-ml-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "edge-computing",
+      "context": "把边缘计算的就近处理思路用于模型的推理与训练。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "quantization",
+      "context": "降低权重与激活值的位宽，使模型适应终端的内存和算力。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "neural-processing-unit",
+      "context": "手机等终端常把推理交给这类专用单元，以减少耗电并缩短响应时间。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "small-language-model",
+      "context": "在终端设备上提供文本生成与理解时，常选用能放进本机内存的小模型。"
+    }
+  ],
+  "summary": "在终端设备或附近的边缘节点上运行 AI 模型的做法。",
+  "description": "手机解锁时识别人脸、摄像头当场发现异常，如果每一帧都先传到云端再等结果，既慢又费流量，还要把私人画面交出去。边缘智能把模型放到数据产生的地方或离它很近的节点上运行，以减少延迟、节省带宽，并让敏感数据尽量留在本地。\n\n## 不是“全在本地”或“全在云端”\n\nZhou 等人在 2019 年的综述中按训练和推理的位置，把边缘智能分成六级。最低一级是云端训练、云边协同推理，中间一级是云端训练、设备本地推理，最高一级是训练与推理都在设备上完成。作者认为并非级别越高越好：计算留在设备上可以减少数据传输，却会增加本机的耗时和能耗，应按任务来定。“端侧 AI”通常特指直接在手机、电脑等终端上运行，范围比边缘智能窄。\n\n## 怎样放得下、跑得动\n\n终端的内存、算力和电量有限，所以常先压缩模型，例如剪枝、量化，或用大模型教出一个小模型。运行时再调用 GPU 或 NPU 加速。Google 的 LiteRT 就是这类端侧推理框架，支持手机、网页、桌面和嵌入式设备。\n\n## 局限\n\n能装下的模型较小，效果可能不如云端版本。设备型号繁多，适配和更新都更费力。数据留在本地能减少泄露途径，却不自动等于安全，模型文件和设备本身仍可能被攻击。把模型缩到只有几十 KB 内存的微控制器上，属于更专门的 TinyML。\n\n## 参考\n\n- [Zhou 等：Edge Intelligence: Paving the Last Mile of Artificial Intelligence with Edge Computing（arXiv:1905.10083）](https://arxiv.org/abs/1905.10083)\n- [Google AI Edge：LiteRT 端侧机器学习框架](https://developers.google.com/edge/litert)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "application_tool",
+  "popular": 56
+}

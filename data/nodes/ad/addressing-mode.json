@@ -1,0 +1,46 @@
+{
+  "id": "addressing-mode",
+  "name": "Addressing Mode",
+  "aliases": [
+    "寻址方式",
+    "寻址模式",
+    "Addressing Modes"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot",
+    "languages_runtimes"
+  ],
+  "domains": [
+    "computer-architecture"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "computer-architecture"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "instruction-set-architecture",
+      "context": "指令如何给出操作数位置由指令集规定，离开具体指令集就无从谈起。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "processor-register",
+      "context": "多数内存寻址以寄存器中的值为基址，再叠加偏移或索引得到有效地址。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "assembly",
+      "context": "读懂方括号里的地址表达式，是阅读和编写汇编代码的前提。"
+    }
+  ],
+  "summary": "指令指明操作数在哪里、怎样算出其地址的方式。",
+  "description": "一条加法指令需要知道两个加数在哪里：可能直接写在指令里，可能在某个寄存器中，也可能在内存的某处。寻址方式就是指令集为“怎样找到操作数”定下的若干种规则。用内存操作数时，按规则算出的地址称为有效地址。\n\n## 常见种类\n\n- 立即数寻址：操作数就是指令中的一个常数。\n- 寄存器寻址：操作数在指定寄存器里，不访问内存。\n- 直接寻址与寄存器间接寻址：前者由指令给出地址，后者以寄存器的值作为地址。\n- 基址加偏移：寄存器加一个常数，适合访问结构体字段和栈上变量。\n- 变址寻址：再加上按比例放大的索引，适合访问数组元素。\n- PC 相对寻址：以程序计数器为基准，常用于跳转和与位置无关的代码。\n\n## 不同指令集的取舍\n\n32 位 x86 允许一次地址计算把两个寄存器和一个常数相加，其中一个寄存器可先乘以 2、4 或 8，许多指令都能直接使用这样的内存操作数。RISC-V 的基础整数指令集只让加载和存储指令访问内存，有效地址固定为一个寄存器加 12 位有符号偏移，更复杂的地址要用额外指令算出。前者一条指令能做更多事，后者使译码和流水线更规整。\n\n寻址方式描述的是程序看到的地址如何形成，得到的地址通常仍是虚拟地址，之后还要由内存管理单元翻译。它也不等同于编程语言里的指针：指针是保存地址的值，寻址方式是指令使用地址的手段。\n\n## 参考\n\n- [弗吉尼亚大学 CS216：x86 Assembly Guide](https://www.cs.virginia.edu/~evans/cs216/guides/x86.html)\n- [RISC-V 规范：RV32I Base Integer Instruction Set](https://docs.riscv.org/reference/isa/v20260120/unpriv/rv32.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "hardware",
+  "popular": 36
+}

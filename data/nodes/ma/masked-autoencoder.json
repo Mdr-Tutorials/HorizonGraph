@@ -1,0 +1,52 @@
+{
+  "id": "masked-autoencoder",
+  "name": "Masked Autoencoder",
+  "aliases": [
+    "掩码自编码器",
+    "掩码自动编码器",
+    "Masked Autoencoders"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "computer-vision",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "autoencoder",
+      "context": "同样由编码器和解码器重建输入，但只看到部分图像块，且两端规模不对称。"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "self-supervised-learning",
+      "context": "以被遮挡的像素本身充当监督信号，不依赖人工标签。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "kaiming-he",
+      "context": "何恺明为 2021 年 MAE 论文的第一作者。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "vision-transformer",
+      "context": "以视觉 Transformer 作编码器，只对可见图像块做计算。"
+    }
+  ],
+  "abbreviation": "MAE",
+  "summary": "遮住大部分图像块并重建像素，借此预训练视觉模型的自监督方法。",
+  "description": "掩码自编码器（MAE）借鉴了语言模型“挖空填词”的思路：把图像切成小块，随机遮住一大部分，让模型根据剩下的块还原被遮的像素。整个过程不需要人工标签，学到的编码器再用于分类、检测等任务。\n\n图像与文字的差别决定了它的设计。句子里少一个词就有难度，图像却很冗余，缺一小块可以由周围像素推出来。因此论文把遮挡比例提高到 75%，迫使模型理解整体内容。\n\n## 不对称的编码器与解码器\n\n编码器采用视觉 Transformer，只处理没被遮住的块，计算量随之大减，训练速度提高到三倍以上。轻量的解码器再接收编码结果和掩码标记，重建整幅图；损失是均方误差，只在被遮的块上计算。预训练结束后，解码器就被丢弃。\n\n## 容易混淆之处\n\n统计与回归评估中的 MAE 是平均绝对误差（Mean Absolute Error），与本条无关。另外，重建结果与原图不一致并不等于预训练失败，因为目的在于得到有用的表征，而不是修复图片。遮挡比例的最佳值也因用法而异：论文中微调在较宽的范围内都有效，线性探测则对它更敏感。\n\n## 参考\n\n- [Masked Autoencoders Are Scalable Vision Learners](https://arxiv.org/abs/2111.06377)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 34
+}

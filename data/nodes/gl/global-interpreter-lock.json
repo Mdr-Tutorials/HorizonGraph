@@ -1,0 +1,37 @@
+{
+  "id": "global-interpreter-lock",
+  "name": "Global Interpreter Lock",
+  "abbreviation": "GIL",
+  "aliases": [
+    "全局解释器锁",
+    "全局解释锁",
+    "GIL",
+    "Python GIL"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "python-ecosystem"
+  ],
+  "domains": [
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-mechanism"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "mutex",
+      "context": "它是一把作用于整个解释器的互斥锁，持有者才能操作 Python 对象。"
+    }
+  ],
+  "summary": "CPython 中的一把全局锁，使同一时刻只有一个线程执行 Python 字节码。",
+  "description": "在默认构建的 CPython 里，线程必须先拿到全局解释器锁，才能执行字节码或操作 Python 对象。因此开八个线程做纯 Python 计算，通常不会比一个线程快。\n\n## 为什么要有它\n\nCPython 用引用计数管理内存，几乎每个操作都会改动计数。如果两个线程同时给同一对象加一，结果可能只加了一次，对象随后就会被过早释放。用一把大锁保护整个解释器，实现简单，单线程开销低，C 扩展也容易编写。\n\n## 实际影响\n\n- 计算密集：多线程不能并行执行 Python 代码，通常改用多进程，或把计算交给会释放锁的 C 扩展。\n- 读写密集：线程在等待文件、网络等阻塞操作时会释放 GIL，多线程仍然有效。\n- 线程安全：解释器会在字节码之间切换线程，所以“先读后写”这类多步操作仍可能出错，该加锁还得加锁。\n\n## 自由线程构建\n\nPEP 703 提出让 GIL 变为可选，由 Sam Gross 撰写。CPython 3.13 起提供实验性的自由线程构建，编译选项为 `--disable-gil`；依据 PEP 779，3.14 将其列为正式支持，但仍属可选构建。该构建的单线程执行有额外开销，官方文档给出的 pyperformance 平均值约为 1% 到 8%，随平台而异。导入尚未声明支持的 C 扩展时，该构建可能重新启用 GIL。\n\nGIL 是 CPython 的实现机制，而不是 Python 语言的规定。它也不等于“Python 不支持多线程”：线程是真实的操作系统线程，受限的是同时执行字节码。\n\n## 参考\n\n- [PEP 703：Making the Global Interpreter Lock Optional in CPython](https://github.com/python/peps/blob/main/peps/pep-0703.rst)\n- [Python 文档：Python support for free threading](https://docs.python.org/3/howto/free-threading-python.html)\n- [Python/C API：Thread states and the global interpreter lock](https://docs.python.org/3/c-api/threads.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "runtime_vm",
+  "popular": 52
+}

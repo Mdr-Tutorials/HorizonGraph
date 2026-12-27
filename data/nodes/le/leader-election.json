@@ -1,0 +1,37 @@
+{
+  "id": "leader-election",
+  "name": "Leader Election",
+  "aliases": [
+    "领导者选举",
+    "选主",
+    "领导选举",
+    "主节点选举",
+    "Leader Election Algorithm"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cloud_native"
+  ],
+  "domains": [
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-systems"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "heartbeat-mechanism",
+      "context": "当选者定期发送心跳或续租，其他节点据此判断是否需要重新选举。"
+    }
+  ],
+  "summary": "让一组节点选出唯一负责者，并在其失效后重新推选的过程。",
+  "description": "有些工作只能由一个节点来做，例如给写请求排序、分派任务。如果固定指定一台机器，它一旦宕机，整个系统就停了。领导者选举让一组对等的节点自行推出一个负责者，并在其失效后换人。\n\n## 常见做法\n\n- 多数投票：Raft 的候选者递增任期号并向其他节点拉票，得到多数票才当选。每个节点在一个任期内只投一票，所以同一任期最多产生一个领导者。\n- 借助协调服务：在 ZooKeeper 中，各参与者创建带顺序号的临时节点，序号最小者当选。会话结束后该节点自动消失，下一位随即接替。\n- 租约：由一个可靠的存储记录当前负责者，负责者须在到期前续约，否则他人可以接手。Kubernetes 的控制器管理器和调度器就以这种方式保证只有一个实例在工作。\n\n## 选出来之后仍有风险\n\n旧领导者可能因网络变慢或进程停顿，还不知道自己已被取代，继续发出指令。因此接收方通常要核对任期号或租约，拒绝过期的请求。\n\n## 代价\n\n单一领导者让并发控制更简单，但它同时是性能瓶颈，出错时影响面也大。常见的缓解办法是先分片，再为每个分片各选一个领导者。选举只让节点就“由谁负责”达成一致，不等于业务数据也已一致；日志如何复制、何时算提交，还需要另外的规则。\n\n## 参考\n\n- [Raft 论文扩展版：In Search of an Understandable Consensus Algorithm](https://raft.github.io/raft.pdf)\n- [AWS：Leader Election in Distributed Systems](https://builder.aws.com/content/3Ev0vH0hfkcUizISUWYTvHibtcp/leader-election-in-distributed-systems)\n- [ZooKeeper Recipes and Solutions：Leader Election](https://zookeeper.apache.org/doc/r3.9.3/recipes.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 44
+}

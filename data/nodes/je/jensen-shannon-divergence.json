@@ -1,0 +1,49 @@
+{
+  "id": "jensen-shannon-divergence",
+  "name": "Jensen–Shannon Divergence",
+  "aliases": [
+    "JS 散度",
+    "詹森-香农散度",
+    "Jensen-Shannon Divergence",
+    "JSD"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "information-theory",
+    "statistics",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "mathematical-foundations"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "kl-divergence",
+      "context": "先取两个分布的平均分布，再分别计算二者到平均分布的 KL 散度并求均值。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "jensens-inequality",
+      "context": "非负性来自熵的凹性：混合分布的熵不小于各分布熵的加权平均，这正是詹森不等式。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "shannon-entropy",
+      "context": "可等价写成混合分布的香农熵减去各分布香农熵的加权平均，由此推广到多个分布。"
+    }
+  ],
+  "summary": "借助平均分布构造的对称、有界的分布差异度量。",
+  "description": "比较两个概率分布时，KL 散度有两处不便：交换次序结果会变；当一个分布在某处概率为零而另一个不为零时，结果会变成无穷大。JS 散度的办法是引入中间人：先求平均分布 M = (P + Q)/2，再取 P 到 M、Q 到 M 两个 KL 散度的平均值。\n\n这样得到的量对 P、Q 对称，总是有限，并且只在两个分布相同时为零。使用以 2 为底的对数时，它的取值在 0 到 1 之间；改用自然对数，上界是 ln 2。Jianhua Lin 在 1991 年的论文中以香农熵给出定义，并允许各分布带不同权重，因此也能衡量多个分布的整体差异。\n\n## 散度还是距离\n\nJS 散度本身不满足三角不等式，它的平方根才是度量，通常称为 JS 距离。SciPy 的 jensenshannon 函数返回的就是平方根，与论文中的散度比较之前要先平方，并核对对数的底。\n\n## 在生成模型中\n\nGAN 的原始论文证明，判别器取最优时，生成器的目标等于 2 倍 JS 散度减去 log 4。如果两个分布的支撑集不重叠，JS 散度会停在上界，无法反映它们相距多远，这也是有人改用 Wasserstein 距离的原因之一。\n\n## 参考\n\n- [Lin：Divergence Measures Based on the Shannon Entropy（1991）](https://cise.ufl.edu/~anand/sp06/jensen-shannon.pdf)\n- [Goodfellow 等：Generative Adversarial Networks](https://arxiv.org/pdf/1406.2661)\n- [ELKI 文档：JS 散度平方根的度量性质](https://elki-project.github.io/releases/current/doc/elki/distance/probabilistic/SqrtJensenShannonDivergenceDistance.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abbreviation": "JSD",
+  "abstraction_level": "theoretical",
+  "popular": 28
+}

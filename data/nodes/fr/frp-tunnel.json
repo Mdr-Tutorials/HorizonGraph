@@ -1,0 +1,53 @@
+{
+  "id": "frp-tunnel",
+  "name": "frp",
+  "aliases": [
+    "frp 内网穿透工具",
+    "fast reverse proxy",
+    "frpc",
+    "frps"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "networking_security",
+    "go-ecosystem"
+  ],
+  "domains": [
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "security-and-network-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "reverse-proxy",
+      "context": "frps 在公网接收访问，再经隧道转给内网里 frpc 登记的服务。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "go",
+      "context": "程序以 Go 编写，构建服务端与客户端都需要 Go 工具链。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "nat-traversal",
+      "context": "XTCP 代理类型通过打洞让访问端与内网端直连，成功后流量不再经过 frps。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "quic",
+      "context": "客户端与服务端之间的连接可以选用 QUIC 作为传输协议。"
+    }
+  ],
+  "summary": "借助一台公网服务器，把内网服务暴露到外部访问的反向代理工具。",
+  "description": "家里的电脑或公司内网的机器往往没有公网地址，外面的人无法主动连进来。frp 的办法是找一台有公网 IP 的服务器做中转：内网机器主动连出去，外部访问再沿着这条连接送回来。名称取自 fast reverse proxy，与函数式响应式编程（FRP）无关。\n\n它由两个程序组成。`frps` 运行在公网服务器上，`frpc` 运行在内网机器上并声明要暴露哪些本地端口。项目支持 TCP、UDP、HTTP、HTTPS 等代理类型；HTTP 服务可以按域名区分，让多个网站共用服务器上的同一个端口。两端之间的连接本身也能换用 TCP、QUIC、KCP 或 WebSocket。\n\n## 中转与直连\n\n默认情况下，全部流量都经过 frps，速度受这台服务器的带宽限制。XTCP 类型会尝试打洞，让两端点对点通信。官方文档说明，能否成功取决于网络的 NAT 类型，可用性和稳定性无法保证；需要可靠连接时，建议改用 STCP，或把它设为后备方案。\n\n## 使用边界\n\nfrp 解决的是“够得着”的问题，不负责让被暴露的服务变安全。把远程桌面、数据库之类的端口放到公网之前，应先配好身份认证和访问限制。它的常规用法是逐个配置要开放的服务，而不是像虚拟组网软件那样直接打通设备之间的网络；v0.62.0 起另有名为 VirtualNet 的虚拟网络功能，可通过 TUN 接口在机器之间做 IP 层路由，但仍属 Alpha 阶段，默认关闭。\n\n## 参考\n\n- [frp 文档：Overview](https://gofrp.org/en/docs/overview/)\n- [frp 文档：XTCP](https://gofrp.org/en/docs/features/xtcp/)\n- [GitHub：fatedier/frp](https://github.com/fatedier/frp)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://gofrp.org/en/",
+  "abstraction_level": "application_tool",
+  "popular": 35
+}

@@ -1,0 +1,46 @@
+{
+  "id": "launchdarkly",
+  "name": "LaunchDarkly",
+  "aliases": [
+    "LaunchDarkly 特性管理平台",
+    "LaunchDarkly 功能开关平台"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "devops_tooling",
+    "cloud_native"
+  ],
+  "domains": [
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "saas"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "feature-toggle",
+      "context": "以托管控制台定义开关及其变体，应用通过 SDK 取得当前取值。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "canary-release",
+      "context": "可按规则或比例把新功能逐步开放给一部分用户，再扩大范围。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "openfeature",
+      "context": "LaunchDarkly 为多种语言提供开源的 OpenFeature 提供者。"
+    }
+  ],
+  "summary": "托管式功能开关平台，可在不重新部署的情况下控制功能发布。",
+  "description": "自己写功能开关并不难，难的是开关多了以后如何统一修改、按人群投放，并让所有实例及时生效。LaunchDarkly 把这些工作做成了托管服务：团队在网页上定义开关，应用接入对应语言的 SDK 来读取取值。\n\n## 求值过程\n\n一个开关可以有多种取值，称为变体。应用求值时传入“上下文”，说明当前用户或设备的属性；平台上的定向规则据此决定返回哪个变体，也可以按比例分批放量。\n\n服务端 SDK 在本地完成求值，不必每次都发网络请求；客户端 SDK 的工作方式不同，由服务一侧给出结果。服务端 SDK 默认保持流式连接，开关一改就能收到；浏览器端的 SDK 是否默认开启流式连接，因具体 SDK 而异。\n\n## 断线时会怎样\n\n若运行中与平台断开，SDK 会继续使用内存里保存的开关数据；若初始化时就连不上，则返回代码里写好的默认值。因此默认值要按“平台不可用时应如何表现”来选。需要时还可部署可选的 Relay Proxy，在自己的环境里缓存开关数据。\n\n## 边界\n\n它管理的是功能是否对某些人可见，不负责构建和部署代码。开关用完不清理，分支逻辑会一直留在代码中。\n\n## 参考\n\n- [LaunchDarkly 文档：Get started](https://launchdarkly.com/docs/home/getting-started)\n- [LaunchDarkly 文档：LaunchDarkly architecture](https://launchdarkly.com/docs/home/getting-started/architecture)\n- [LaunchDarkly 文档：Choosing an SDK type](https://launchdarkly.com/docs/sdk/concepts/client-side-server-side)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://launchdarkly.com/",
+  "abstraction_level": "application_tool",
+  "popular": 36
+}

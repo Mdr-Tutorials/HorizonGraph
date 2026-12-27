@@ -1,0 +1,51 @@
+{
+  "id": "geosparql",
+  "name": "GeoSPARQL",
+  "aliases": [
+    "地理空间 SPARQL 扩展",
+    "OGC GeoSPARQL"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "w3c-standards-ecosystem"
+  ],
+  "domains": [
+    "semantic-web",
+    "geospatial-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "specification"
+    },
+    {
+      "relation_type": "extends",
+      "target_id": "sparql",
+      "context": "以扩展函数的形式为 SPARQL 增加距离、缓冲区与拓扑关系等空间运算。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "ogc",
+      "context": "由开放地理空间联盟发布，1.0 版见于 2012 年，1.1 版见于 2024 年。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "coordinate-reference-system",
+      "context": "几何字面量可携带参考系标识，计算前需要据此解释或转换坐标。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "geojson",
+      "context": "1.1 版新增 GeoJSON 字面量，作为 WKT 与 GML 之外的几何序列化方式。"
+    }
+  ],
+  "summary": "在 RDF 中表示地理对象并用 SPARQL 做空间查询的 OGC 标准。",
+  "description": "知识图谱里存了学校和河流，想问“哪些学校距河 500 米以内”，普通 SPARQL 无能为力：它会比较数值和字符串，却不认识点、线、面。GeoSPARQL 由 OGC 制定，补上了这一块。\n\n标准由两部分配合而成。一部分是小型本体，区分“要素”与“几何”：某所学校是要素，它的轮廓是几何，一个要素可以挂多个精度不同的几何。另一部分是查询函数，例如 geof:distance 求距离、geof:sfWithin 判断是否位于内部。几何本身写成带数据类型的字面量，如 `\"POINT(116.4 39.9)\"^^geo:wktLiteral`。\n\n## 容易踩的坑\n\n- 拓扑关系有简单要素、Egenhofer 和 RCC8 三套命名，语义可以对应，但函数名不同。\n- 标准按一致性类拆分，产品可以只实现一部分，声称“支持 GeoSPARQL”时应查清支持哪些函数、是否含查询改写。\n- 坐标顺序由参考系决定，经纬度写反会得到错误却不报错的结果。\n\n1.0 版发布于 2012 年；1.1 版于 2024 年 1 月发布，保持向后兼容，新增 GeoJSON、KML 等序列化方式、空间聚合函数，并附带 SHACL 校验形状。它不处理时间关系，规范建议配合 OWL-Time 使用。\n\n## 参考\n\n- [OGC GeoSPARQL 1.1（22-047r1）](https://docs.ogc.org/is/22-047r1/22-047r1.html)\n- [GeoSPARQL 各版本文档索引](https://opengeospatial.github.io/ogc-geosparql/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://www.ogc.org/standards/geosparql/",
+  "abstraction_level": "application_tool",
+  "popular": 10
+}

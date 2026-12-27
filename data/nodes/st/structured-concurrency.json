@@ -1,0 +1,43 @@
+{
+  "id": "structured-concurrency",
+  "name": "Structured Concurrency",
+  "aliases": [
+    "结构化并发",
+    "结构化并发编程"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "concurrency-theory"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "concurrency"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "lexical-scope",
+      "context": "用代码块界定子任务的寿命，块结束前所有子任务都必须完成。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "exception-handling",
+      "context": "子任务的失败沿任务树传给父任务，并触发其余子任务的取消。"
+    }
+  ],
+  "summary": "要求子任务在所属代码块结束前全部完成，让并发任务形成树状结构的编程方式。",
+  "description": "随手启动一个后台任务很容易，麻烦在后面：函数已经返回，任务还在跑；它抛出的异常没人接；上层想取消，也找不到它。结构化并发给出的约束是：任务只能在明确的作用域里启动，作用域要等里面的任务全部结束才能退出。\n\n## 任务树带来什么\n\n有了这个约束，父任务与子任务自然形成一棵树，和函数调用的嵌套关系一致。某个子任务失败时，错误可以交给父任务，同组的其他子任务随之取消；父任务被取消时，信号也能逐层下传。看到函数返回，就可以确定它没有留下仍在运行的任务。Nathaniel J. Smith 在 2018 年的文章中把不受约束的 go 语句比作 goto，并以 Trio 库的 nursery 展示了这种写法。\n\n## 各语言中的样子\n\nKotlin 协程用 CoroutineScope 限定范围，Swift 提供 async let 与任务组。Java 的 StructuredTaskScope 到 JDK 27 仍是预览 API，使用时需要显式开启。\n\n## 边界\n\n它约束的是任务的寿命和错误去向，并不消除数据竞争，共享可变状态仍需同步。取消一般是协作式的，子任务长时间不检查取消信号，整个作用域就得一直等它。需要活得比当前请求更久的后台工作，应交给寿命更长的作用域，而不是绕开规则。\n\n## 参考\n\n- [Nathaniel J. Smith：Notes on structured concurrency](https://vorpus.org/blog/notes-on-structured-concurrency-or-go-statement-considered-harmful/)\n- [JEP 533：Structured Concurrency (Seventh Preview)](https://openjdk.org/jeps/533)\n- [Kotlin 文档：Coroutines basics](https://kotlinlang.org/docs/coroutines-basics.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 32
+}

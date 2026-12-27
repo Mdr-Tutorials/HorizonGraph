@@ -1,0 +1,51 @@
+{
+  "id": "document-database",
+  "name": "Document Database",
+  "aliases": [
+    "文档数据库",
+    "文档型数据库",
+    "面向文档的数据库",
+    "Document Store",
+    "Document-Oriented Database"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "domains": [
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "nosql"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "json",
+      "context": "以 JSON 或与之相近的二进制表示来组织带嵌套结构的记录。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "database-indexes",
+      "context": "可以对文档内部的字段建立索引，支持按主键以外的条件查询。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "denormalization",
+      "context": "常把一起读取的关联数据嵌入同一文档，使一次读取就能取回。"
+    }
+  ],
+  "summary": "以自描述的嵌套文档为存储与查询单位的数据库类别。",
+  "description": "在关系数据库里，一个用户的基本信息、爱好和名下公司通常分散在几张表中，读取时要连接。文档数据库把它们放进同一份文档：字段的值可以是数组，也可以是另一份文档，形状与程序里的对象相近。相似的文档归入一个集合。\n\n## 模式去了哪里\n\n同一集合里的文档不必拥有相同字段，新增属性不必先改表结构，因此适合属性差异很大的商品目录、内容管理等数据。不过，“模式灵活”不是“没有模式”：读取数据的代码仍要假定字段的含义。不少产品也提供模式校验，可以在需要时收紧约束。\n\n## 嵌入还是引用\n\n建模时的核心决定是把相关数据嵌进来，还是只存对方的标识。嵌入让一次读取拿全数据，写入也更容易保持原子性，例如 MongoDB 对单个文档的写入是原子的；但被多处共享的数据会重复，持续增长的数组还会撑大文档，MongoDB 单个文档的上限为 16 MiB。引用避免重复，代价是额外查询或连接。\n\n## 与键值数据库的差别\n\n键值数据库往往把值当成不透明的整体，只能按键存取。文档数据库理解值的内部结构，能按任意字段筛选、更新局部和建立索引。两者的界线在具体产品里会模糊，有的服务同时支持两种模型。\n\n## 参考\n\n- [AWS：什么是文档数据库](https://aws.amazon.com/nosql/document/)\n- [MongoDB 文档：Documents](https://www.mongodb.com/docs/manual/core/document/)\n- [MongoDB：文档数据库基础](https://www.mongodb.com/resources/basics/databases/document-databases)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "framework_library",
+  "popular": 44
+}

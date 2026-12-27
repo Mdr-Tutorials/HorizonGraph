@@ -34,6 +34,46 @@
     {
       "relation_type": "implements",
       "target_id": "bloom-filter"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "amazon-dynamo",
+      "context": "沿用 Dynamo 的一致性哈希分区与无主复制，但以最后写入为准取代向量时钟合并冲突。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "zipkin",
+      "context": "Cassandra 是 Zipkin 最早采用的存储后端，至今仍受支持。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "lsm-compaction",
+      "context": "按表配置压实策略，合并 SSTable 并在宽限期后清理墓碑。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "wide-column-store",
+      "context": "采用分区的宽列存储模型，数据按分区键分布到各节点。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "leaderless-replication",
+      "context": "每个副本都能独立接受所持键的写入，冲突按时间戳以最后写入为准。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "failure-detector",
+      "context": "每个节点以 phi 累积检测的变体独立判断其他节点是否可用。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "murmurhash",
+      "context": "默认分区器 Murmur3Partitioner 用它把分区键映射为令牌。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "temporal-io",
+      "context": "自托管 Temporal 时可用 Cassandra 作为持久化数据库，保存任务与工作流执行历史。"
     }
   ],
   "summary": "无主多副本宽列存储，写吞吐与线性扩展见长。",

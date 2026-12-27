@@ -1,0 +1,35 @@
+{
+  "id": "css-modules",
+  "name": "CSS Modules",
+  "aliases": [
+    "CSS 模块",
+    "CSS 模块化方案"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "modern-web-frameworks-ecosystem"
+  ],
+  "domains": [
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "web-frontend-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "css",
+      "context": "样式文件仍按普通 CSS 书写，构建时改写其中的类名和动画名。"
+    }
+  ],
+  "summary": "构建时把 CSS 文件里的类名默认变成局部名称的样式约定。",
+  "description": "CSS 的类名是全局的：两个组件都写了 `.title`，后加载的规则就可能影响前一个。CSS Modules 是前端社区形成的一套约定，让一个 CSS 文件中的类名和动画名默认只在该文件内有效。\n\n开发者照常书写 CSS，再从 JavaScript 里导入这个文件。构建工具把每个局部名称映射成一个全局名称，并导出“局部名到全局名”的对象，组件通过 `styles.title` 取得真正写进页面的类名。编译的中间格式叫 ICSS（Interoperable CSS）。需要复用样式时，可以用 `composes` 组合同一文件或其他文件中的类；不过从多个文件组合时，应用顺序没有定义，不应让它们给同一属性设不同的值。\n\n它依赖构建步骤，浏览器本身并不认识这套语法。各工具的启用方式也不同，例如 Vite 把以 `.module.css` 结尾的文件当作 CSS Modules 处理。隔离靠的是改名，而不是另建样式边界，所以全局选择器仍然能命中组件里的元素。\n\n## 容易混淆的名称\n\n浏览器原生的“CSS 模块脚本”用 `with { type: \"css\" }` 导入，得到的是样式表对象，不会改写类名，与本词条不是一回事。\n\n## 参考\n\n- [CSS Modules 说明文档](https://github.com/css-modules/css-modules)\n- [Vite：CSS Modules 支持](https://vite.dev/guide/features)\n- [MDN：导入属性（含 type: \"css\"）](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import/with)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/css-modules/css-modules",
+  "abstraction_level": "framework_library",
+  "popular": 34
+}

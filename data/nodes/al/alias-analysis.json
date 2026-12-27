@@ -1,0 +1,46 @@
+{
+  "id": "alias-analysis",
+  "name": "Alias Analysis",
+  "aliases": [
+    "别名分析",
+    "指针分析",
+    "Pointer Analysis",
+    "指向分析"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "llvm-ecosystem",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "compilers"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-mechanism"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "static-analysis"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "data-flow-analysis",
+      "context": "流敏感的做法沿控制流传播每个指针可能指向的位置集合。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "interprocedural-analysis",
+      "context": "上下文敏感的变体借助调用上下文区分不同调用产生的内存位置。"
+    }
+  ],
+  "summary": "判断两个指针是否可能指向同一块内存的程序分析。",
+  "description": "两个不同的名字指向同一块内存，就称为互为别名。编译器看到“写 `*p`，再读 `*q`”时，必须知道二者有没有关系：如果可能指向同一处，就不能调换顺序，也不能沿用之前读到的值。别名分析正是为各种优化提供这一判断。\n\n## 回答的形式\n\n分析结果通常分为三类：一定重合、一定不重合、可能重合。前两类能直接派上用场，“可能”则迫使优化放弃或在运行时补加检查。这个问题在一般情况下不可判定，所以实用算法都是保守近似，宁可多报“可能”，也不能把真实存在的别名说成没有。\n\n## 精度从哪里来\n\n算法之间的差异在于愿意区分多少信息。流敏感分析考虑语句先后，上下文敏感分析区分不同的调用路径，字段敏感分析把结构体成员分开看待。区分得越细，结果越准，开销也越高。堆内存通常以分配点为单位抽象，同一条分配语句产生的许多对象会被视为一个位置。\n\n## 语言规则的作用\n\n除了追踪指针，编译器还会利用语言规定。GCC 的 `-fstrict-aliasing` 假定不同类型的左值一般不会访问同一对象；程序若用不相容类型的指针强行读写，就可能得到意外结果。\n\n它同逃逸分析不同：后者关心对象会不会离开某个作用域，前者关心两次访问会不会碰到同一位置。\n\n## 参考\n\n- [LLVM：别名分析基础设施](https://llvm.org/docs/AliasAnalysis.html)\n- [康奈尔 CS 6120：Alias Analysis](https://www.cs.cornell.edu/courses/cs6120/2020fa/lesson/9/)\n- [GCC：优化选项](https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 18
+}

@@ -1,0 +1,52 @@
+{
+  "id": "numba",
+  "name": "Numba",
+  "aliases": [
+    "Numba 即时编译器",
+    "Numba JIT"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "python-ecosystem",
+    "llvm-ecosystem"
+  ],
+  "domains": [
+    "high-performance-computing",
+    "scientific-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-data-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "jit",
+      "context": "在函数首次被调用时按实参类型编译出机器码。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "llvm",
+      "context": "借助 LLVM 编译器库优化并生成目标机器码。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "numpy",
+      "context": "围绕 NumPy 数组和函数设计，编译时需要识别其类型与运算。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "simd-vectorization",
+      "context": "可把部分循环自动转换成 SSE、AVX 等向量指令。"
+    }
+  ],
+  "summary": "把数值计算类 Python 函数即时编译成机器码的库。",
+  "description": "Python 写数值循环很慢，因为每次加法都要经过解释器检查类型。传统办法是把热点改写成 C 或 Fortran。Numba 提供了另一条路：给函数加上 `@jit` 或 `@njit` 装饰器，它就在运行时把这个函数翻译成机器码，源文件仍然是普通的 Python。\n\n## 工作过程\n\n1. 函数第一次被调用时，Numba 查看实参类型。\n2. 据此推断函数内部所有变量的类型。\n3. 交给 LLVM 优化，生成针对当前 CPU 的代码。\n4. 以后遇到相同类型的参数，直接执行已编译的版本。\n\n所以首次调用会多花编译时间，做性能测试时应把这一次排除在外。传入新的类型组合，会再编译出一个专用版本。加上并行选项后，还可以用 `prange` 把循环分给多个 CPU 核心。\n\n## 什么时候有用\n\n适合大量数学运算、使用 NumPy 数组、带有显式循环的代码。它支持的只是 Python 和 NumPy 的一个子集，比如无法理解 Pandas 的 DataFrame；瓶颈在文件读写、数据库或字符串处理时，加装饰器也没有帮助。\n\n## GPU 支持的变化\n\nNumba 可以编写 CUDA 函数，但内置的 CUDA 目标已被弃用，后续开发转到单独的 `numba-cuda` 包，新项目应按官方弃用说明安装。\n\n## 参考\n\n- [Numba 官网](https://numba.pydata.org/)\n- [Numba 五分钟入门](https://numba.readthedocs.io/en/stable/user/5minguide.html)\n- [Numba 弃用说明](https://numba.readthedocs.io/en/stable/reference/deprecation.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://numba.pydata.org/",
+  "abstraction_level": "framework_library",
+  "popular": 32
+}

@@ -1,0 +1,59 @@
+{
+  "id": "topic-model",
+  "name": "Topic Model",
+  "aliases": [
+    "主题模型",
+    "话题模型",
+    "Topic Modeling",
+    "潜在狄利克雷分配",
+    "Latent Dirichlet Allocation"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "natural-language-processing",
+    "statistics",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "natural-language-processing-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "unsupervised-learning",
+      "context": "训练时只有文档本身，没有主题标签，主题由词的共现规律推出。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "variational-inference",
+      "context": "LDA 原论文用变分方法近似难以直接计算的文档主题后验。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "expectation-maximization-algorithm",
+      "context": "LDA 原论文用变分 EM 估计语料层面的参数，E 步近似后验，M 步更新参数。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "bag-of-words",
+      "context": "经典 LDA 把文档看作词的多重集合，只用词频与共现，不考虑词序。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "gibbs-sampling",
+      "context": "潜在狄利克雷分配常用折叠吉布斯采样，逐词重抽主题归属以近似后验。"
+    }
+  ],
+  "summary": "从文档集合的用词规律中推断潜在主题的一类概率模型。",
+  "description": "面对几万篇没有标签的文档，主题模型试图回答“这批文字大致在谈哪几件事”。它把主题定义为词表上的概率分布：某个主题里“球队、比分、教练”概率高，另一个主题里“利率、通胀、央行”概率高；每篇文档则是若干主题按比例混合的结果。\n\n最有代表性的是 Blei、Ng 与 Jordan 于 2003 年发表的潜在狄利克雷分配（LDA）。它设想了一个写作过程：先为文档抽取主题比例，再为每个词位抽取主题，最后从该主题中抽词。推断就是反过来，由看得见的词估计看不见的主题。此前的概率潜在语义索引（pLSI）没有为文档层面建立生成模型，参数量随语料增长，也难以处理训练集以外的文档，LDA 正是针对这两点提出的。\n\n## 读结果时要注意\n\n- 模型只给出词的概率列表，“体育”“金融”这类名字是人看完之后起的。\n- 经典 LDA 采用词袋假设，忽略词序；主题个数需要事先给定。\n- 这里的 LDA 与有监督降维方法“线性判别分析”缩写相同，两者没有关系；“主题”也不是消息队列中的 topic。\n\n## 参考\n\n- [Latent Dirichlet Allocation（JMLR 论文全文）](https://www.jmlr.org/papers/volume3/blei03a/blei03a.pdf)\n- [Latent Dirichlet Allocation（摘要页）](https://www.jmlr.org/papers/v3/blei03a.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 35
+}

@@ -1,0 +1,38 @@
+{
+  "id": "itos-lemma",
+  "name": "Itô's Lemma",
+  "aliases": [
+    "伊藤引理",
+    "伊藤公式",
+    "Ito's Lemma",
+    "Itô Formula"
+  ],
+  "type": "concept",
+  "domains": [
+    "quantitative-finance",
+    "mathematics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "mathematical-foundations"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "taylor-series",
+      "context": "对函数作泰勒展开，并保留布朗运动增量的二阶项，由此得到修正项。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "black-scholes-model"
+    }
+  ],
+  "summary": "随机微积分中的链式法则，比普通微积分多出一个二阶修正项。",
+  "description": "伊藤引理回答这样一个问题：已知随机过程 X 怎样变化，那么由它构成的函数 f(t, X) 怎样变化？普通微积分用链式法则就能作答，但布朗运动的路径处处不可导，直接套用会得到错误的结果。\n\n## 多出来的一项从何而来\n\n把 f 作泰勒展开，通常可以丢掉二阶小量。布朗运动增量 dB 的平方却与 dt 同阶，不能忽略，于是最简单的情形写成 df(B) = f'(B)dB + ½f''(B)dt。更一般地，若 dX = μdt + σdB，则 df 分成两部分：随机部分是 σ 乘以 f 对 X 的偏导再乘 dB；dt 前的系数除了 f 对时间的偏导和 μ 乘以对 X 的偏导，还要加上 ½σ² 乘以对 X 的二阶偏导。例如取 f(x) = x²，得到 d(B²) = 2B dB + dt，末尾的 dt 就是普通微积分中不会出现的部分。\n\n## 背景与用途\n\n这里的 dX 式子称为随机微分方程，含 dB 的积分则按伊藤积分来理解。日本数学家伊藤清（Kiyosi Itô）开创了随机积分与随机微分方程理论。在金融中，把引理用于期权价格这一“股价的函数”，是推导布莱克–斯科尔斯方程的关键一步。\n\n使用时要留意条件：f 需要足够光滑，上述形式针对由布朗运动驱动的连续过程；若过程带有跳跃，公式还要另加跳跃项。\n\n## 参考\n\n- [MIT OCW 18.S096：Lecture 18 Itō Calculus](https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/lecture-18-ito-calculus/)\n- [Wolfram MathWorld：Ito's Lemma](https://mathworld.wolfram.com/ItosLemma.html)\n- [MacTutor：Kiyosi Ito 传记](https://mathshistory.st-andrews.ac.uk/Biographies/Ito/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 30
+}

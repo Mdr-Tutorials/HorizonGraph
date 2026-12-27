@@ -1,0 +1,40 @@
+{
+  "id": "state-transition-testing",
+  "name": "State Transition Testing",
+  "aliases": [
+    "状态转换测试",
+    "状态迁移测试",
+    "状态转移测试"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "devops_tooling"
+  ],
+  "domains": [
+    "software-testing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "software-testing-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "black-box-testing",
+      "context": "用例来自状态图或状态表所描述的外部行为，不依赖内部代码。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "automata",
+      "context": "用有限个状态与事件触发的转移描述被测对象，再从中选取要执行的序列。"
+    }
+  ],
+  "summary": "依据状态图或状态表设计用例，检查有效转换与无效转换的黑盒测试技术。",
+  "description": "银行卡连续输错三次密码会被锁定，已发货的订单不能再取消。这类系统对同一操作的反应取决于先前发生过什么，只测单次输入输出不够。状态转换测试先画出系统可能处于哪些状态、什么事件使它转到另一状态，再据此设计用例。\n\n## 状态图与状态表\n\n转换可标注为“事件［守卫条件］/ 动作”。状态图直观，但只画出允许的转换；状态表以状态为行、事件为列，空白格就是不允许的转换，因此更容易提醒测试者检查“不该发生的事”。一条用例通常是一串事件，会连续经过多个转换。\n\n## 三种覆盖程度\n\n- 全状态覆盖：每个状态都到达过，要求最低。\n- 有效转换覆盖：每条允许的转换都执行过，也叫 0-switch 覆盖，应用最广。\n- 全转换覆盖：除有效转换外，还要尝试无效转换。ISTQB 大纲认为它应是任务关键与安全关键软件的最低要求。\n\n尝试无效转换时，一条用例最好只包含一个，免得前一个缺陷掩盖后一个。\n\n## 适用范围\n\n它适合订单流程、协议、设备控制等状态数量有限的对象。状态过多时应先合并或分层，否则图表会失去可读性。如果结果只由当前多个条件的组合决定，与历史无关，决策表更合适。\n\n## 参考\n\n- [ISTQB 基础级大纲 v4.0.1（4.2.4 节）](https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf)\n- [ISTQB 术语表：State Transition Testing](https://istqb-glossary.page/state-transition-testing/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 27
+}

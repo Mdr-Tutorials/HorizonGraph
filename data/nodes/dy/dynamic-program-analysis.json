@@ -1,0 +1,36 @@
+{
+  "id": "dynamic-program-analysis",
+  "name": "Dynamic Program Analysis",
+  "aliases": [
+    "动态程序分析",
+    "动态分析",
+    "运行时分析"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "devops_tooling"
+  ],
+  "domains": [
+    "language-tooling",
+    "software-quality"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "language-tooling-concept"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "static-analysis",
+      "context": "动态分析考察实际发生的执行，静态分析不运行程序而推断所有可能行为，两者常配合使用。"
+    }
+  ],
+  "summary": "运行程序并观察其真实执行，从中得出程序性质的方法。",
+  "description": "有些问题光看代码很难下结论：指针此刻指向哪里，哪个函数最耗时，某块内存到底有没有释放。动态程序分析的办法是让程序跑起来，把过程记录下来再作判断。测试和性能剖析都是它的典型形式。\n\n## 怎样观察\n\n关键在插桩，也就是往程序里加入记录或检查代码。AddressSanitizer 在编译时插入内存访问检查；Valgrind 则在运行时接管可执行文件，把指令放到模拟处理器上执行，并由所选工具加入检查代码，因此不必重新编译。代价是速度：Valgrind 手册给出的数字是，默认工具 Memcheck 会让程序慢 10 到 50 倍。\n\n## 精确，但只对跑过的路径有效\n\n动态分析看到的是确切的变量值和控制流，报告通常比较具体。它的弱点也在这里：没有执行到的分支，它一无所知。结果能否推广，取决于输入选得好不好。所以它可以证明错误存在，不能证明错误不存在。\n\n静态分析正好相反，不运行程序就能推断各种可能的行为，为此要做近似，容易报出实际不会发生的问题。Michael Ernst 在 2003 年的论文中主张，两者应当互相补充，而不是各管一摊。\n\n名称里的“动态”指程序运行期间，与算法课上的动态规划没有关系。\n\n## 参考\n\n- [Michael Ernst：Static and dynamic analysis: Synergy and duality](https://homes.cs.washington.edu/~mernst/pubs/staticdynamic-woda2003-abstract.html)\n- [Valgrind 手册：核心与工作方式](https://valgrind.org/docs/manual/manual-core.html)\n- [Clang：AddressSanitizer](https://clang.llvm.org/docs/AddressSanitizer.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 35
+}

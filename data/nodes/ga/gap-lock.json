@@ -1,0 +1,29 @@
+{
+  "id": "gap-lock",
+  "name": "Gap Lock",
+  "aliases": [
+    "间隙锁",
+    "Gap Locking"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "domains": [
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-concept"
+    }
+  ],
+  "summary": "InnoDB 锁住索引记录之间空隙、阻止其他事务插入新行的锁。",
+  "description": "只锁住已有的行，挡不住别人插入新行。事务先查“年龄在 10 到 20 之间”的记录并加锁，另一个事务又插入一条 15，再查一次就多出一行，这就是幻读。InnoDB 的间隙锁锁的是索引记录之间的空隙，也包括第一条之前和最后一条之后的范围，使新记录插不进来。\n\n## 临键锁\n\n临键锁（next-key lock）是记录锁加上该记录前面那段间隙的间隙锁。InnoDB 默认的隔离级别是可重复读，在这一级别下，锁定读、UPDATE 和 DELETE 扫描索引时一般使用临键锁。若用唯一索引精确查找一条存在的记录，只需锁住记录本身；如果只给出联合唯一索引的部分列，则仍会加间隙锁。\n\n## 反直觉的地方\n\n- 间隙锁之间不冲突。两个事务可以同时持有同一间隙的锁，共享与排他没有区别，它唯一的作用是阻止插入。\n- 正因如此，两个事务可能先各自拿到同一间隙的锁，再都去插入，互相等待而形成死锁。\n- 锁加在扫描到的索引范围上。条件列没有合适索引时会扫描整张表，被锁住的范围远大于预期。\n\n## 适用范围\n\n把隔离级别改为读已提交后，查找和索引扫描不再使用间隙锁，只在外键检查和重复键检查时保留，代价是可能出现幻读。普通的快照读不加锁，靠多版本机制读取旧数据。本词条描述的是 InnoDB 的实现，其他数据库防止幻读的办法可能不同。\n\n## 参考\n\n- [MySQL 8.4 手册：InnoDB Locking](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking.html)\n- [MySQL 8.4 手册：不同 SQL 语句设置的锁](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html)\n- [MySQL 8.4 手册：Transaction Isolation Levels](https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 34
+}

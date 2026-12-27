@@ -1,0 +1,61 @@
+{
+  "id": "keycloak",
+  "name": "Keycloak",
+  "display_primary": "Keycloak",
+  "display_secondary": "开源身份与访问管理平台",
+  "aliases": [
+    "Keycloak 身份与访问管理平台",
+    "Keycloak 单点登录服务器"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "iam-ecosystem",
+    "cloud_native"
+  ],
+  "domains": [
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "security-and-network-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "oidc"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "saml"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "sso",
+      "context": "用户在 Keycloak 登录一次，即可进入接入它的多个应用，退出时也能统一结束会话。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "cncf",
+      "context": "由 CNCF 作为开源项目托管，2023 年 4 月 10 日以孵化阶段接纳。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "ldap",
+      "context": "通过用户联合连接已有的 LDAP 或 Active Directory 目录，不必把账号全部迁入。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "okta-idp",
+      "context": "同为集中式身份提供方，Keycloak 开源并可自行部署，Okta 以托管服务交付。"
+    }
+  ],
+  "summary": "开源身份与访问管理服务器，为应用提供单点登录和令牌签发。",
+  "description": "Keycloak 是一款开源的身份与访问管理服务器。如果每个应用都自己存密码、写登录页、处理找回密码和多因素认证，既重复又容易出错；Keycloak 把这些工作集中到一个服务里，应用只需验证它签发的令牌或断言。\n\n## 工作方式\n\n未登录的用户访问应用时，浏览器被引导到 Keycloak 完成认证，再带着结果返回，应用始终接触不到用户密码。它支持 OpenID Connect、OAuth 2.0 和 SAML 2.0，因此新旧系统都有办法接入。用户既可以存放在自带的数据库中，也可以来自现有的 LDAP 或 Active Directory，还可以转交给外部身份提供方登录。\n\n管理上以“领域”（realm）划分边界，每个领域有各自的用户、角色、客户端应用和登录策略，彼此隔离。服务端基于 Java 框架 Quarkus 运行，可用压缩包或容器镜像部署。\n\n## 适用与注意\n\n它适合希望自行掌握身份数据、又不想从零开发登录系统的团队。代价是升级、备份、高可用和安全加固都要自己负责，而且身份服务一旦中断，接入的应用会一起无法登录。授权方面，常见用法是按角色控制；角色不够用时，Keycloak 也提供细粒度授权服务，可集中管理资源与策略，但应用仍须在访问资源时执行判定结果。\n\n## 参考\n\n- [Keycloak 官网：功能概览](https://www.keycloak.org/)\n- [CNCF：Keycloak 项目页](https://www.cncf.io/projects/keycloak/)\n- [GitHub：keycloak/keycloak](https://github.com/keycloak/keycloak)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.keycloak.org/",
+  "abstraction_level": "application_tool",
+  "popular": 32
+}

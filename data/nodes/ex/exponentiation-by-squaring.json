@@ -1,0 +1,45 @@
+{
+  "id": "exponentiation-by-squaring",
+  "name": "Exponentiation by Squaring",
+  "aliases": [
+    "快速幂",
+    "平方求幂",
+    "二进制取幂",
+    "矩阵快速幂",
+    "Binary Exponentiation",
+    "Square-and-Multiply"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes",
+    "cryptography-pki-ecosystem"
+  ],
+  "domains": [
+    "data-structures-and-algorithms",
+    "cryptography"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "algorithm"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "modular-arithmetic",
+      "context": "计算模幂时每次乘法后取余，使中间结果不超过模数的规模。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "matrix-multiplication",
+      "context": "矩阵快速幂把底数换成方阵，以矩阵乘法代替整数乘法求解线性递推。"
+    }
+  ],
+  "summary": "通过反复平方，用对数次乘法求出高次幂的算法。",
+  "description": "求 a 的 n 次方，逐个相乘需要 n−1 次乘法。快速幂利用反复平方，把乘法次数降到与 log n 成正比。\n\n## 做法\n\n把指数写成二进制。13 等于 8+4+1，所以 a 的 13 次方等于 a 的 8 次方、4 次方和 1 次方之积。从 a 开始不断平方，依次得到 1、2、4、8 次方，指数的某一位为 1 就把对应的幂乘进结果。整个过程只需扫描一遍指数的二进制位。\n\n## 能用在哪里\n\n算法只要求乘法满足结合律，所以不限于普通整数：\n\n- 模幂：每次乘完立即取余，中间结果始终不大。RSA 和 Diffie–Hellman 都要计算指数很大的模幂。Python 的 `pow(a, n, m)` 就提供这一运算，并说明比先求幂再取余更高效。\n- 矩阵快速幂：把线性递推写成矩阵相乘，可以用对数次矩阵乘法求出斐波那契数列的第 n 项。\n\n## 注意事项\n\n- 不取余时，结果本身的位数会随指数增长，乘法次数虽少，单次大数乘法却越来越慢，总时间不能简单说成 O(log n)。\n- 相乘时先溢出再取余会得到错误答案，要用足够宽的整数类型。\n- 朴素写法的执行步骤随指数的二进制位变化，用于私钥运算时可能通过耗时泄露信息。密码库会改用步骤固定的变体，不宜直接照搬竞赛代码。\n\n## 参考\n\n- [cp-algorithms：Binary Exponentiation](https://cp-algorithms.com/algebra/binary-exp.html)\n- [Handbook of Applied Cryptography 第 14 章](https://cacr.uwaterloo.ca/hac/about/chap14.pdf)\n- [Python 文档：内置函数 pow](https://docs.python.org/3/library/functions.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 42
+}

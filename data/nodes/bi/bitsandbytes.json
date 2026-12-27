@@ -1,0 +1,47 @@
+{
+  "id": "bitsandbytes",
+  "name": "bitsandbytes",
+  "aliases": [
+    "bitsandbytes 低比特量化库",
+    "bnb"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "open-source-ai-ecosystem",
+    "gpu-computing",
+    "python-ecosystem"
+  ],
+  "domains": [
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-data-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "quantization",
+      "context": "提供 LLM.int8() 与 4 位量化线性层。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "qlora",
+      "context": "Linear4bit 承载冻结的 4 位底座权重，供 LoRA 适配器在其上训练。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "pytorch",
+      "context": "量化线性层与优化器都以 PyTorch 模块的形式提供。"
+    }
+  ],
+  "summary": "为 PyTorch 提供 8 位与 4 位量化及 8 位优化器的库。",
+  "description": "大模型的权重和优化器状态常常先把显存占满。bitsandbytes 用更少的位数存放它们，让同一块显卡装得下更大的模型，也让微调门槛降低。\n\n库里有三组功能。8 位优化器对优化器状态做分块量化；LLM.int8() 用于推理，多数特征按向量量化到 8 位，少数离群维度单独走 16 位矩阵乘法，以免误差集中在这些维度上；4 位量化配合 QLoRA 使用，底座权重以 4 位冻结保存，只训练插入的低秩适配器。对应的入口是 Linear8bitLt、Linear4bit 和 bitsandbytes.optim 模块。\n\n它的便利之处在于转换发生在加载阶段：普通精度的检查点读入后即可转成低比特形式使用，不必另外准备一份专门的量化权重。需要注意，权重占用下降不等于速度一定提升；硬件支持也不再限于 NVIDIA 显卡，但各平台可用的功能不尽相同，应以仓库中的支持表为准。\n\n## 参考\n\n- [bitsandbytes：GitHub 仓库与硬件支持表](https://github.com/bitsandbytes-foundation/bitsandbytes)\n- [LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale](https://arxiv.org/abs/2208.07339)\n- [QLoRA: Efficient Finetuning of Quantized LLMs](https://arxiv.org/abs/2305.14314)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/bitsandbytes-foundation/bitsandbytes",
+  "abstraction_level": "framework_library",
+  "popular": 28
+}

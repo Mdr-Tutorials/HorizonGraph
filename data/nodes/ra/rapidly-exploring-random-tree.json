@@ -1,0 +1,43 @@
+{
+  "id": "rapidly-exploring-random-tree",
+  "name": "Rapidly-exploring Random Tree",
+  "aliases": [
+    "快速扩展随机树",
+    "快速探索随机树",
+    "RRT 算法",
+    "Rapidly-exploring Random Trees"
+  ],
+  "abbreviation": "RRT",
+  "type": "concept",
+  "ecosystems": [
+    "robotics-ecosystem"
+  ],
+  "domains": [
+    "robotics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "robotics-method"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "randomized-algorithm",
+      "context": "由随机采样决定树的生长方向，运行结果随随机序列而变。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "collision-detection",
+      "context": "新边只有通过碰撞检查才会加入树中，这一步常占据主要计算时间。"
+    }
+  ],
+  "summary": "以随机采样引导树向未探索区域生长，用于高维空间的路径规划算法。",
+  "description": "六轴机械臂的每个关节若划分为 100 格，状态数就达到 100 的六次方，逐格搜索难以承受。快速扩展随机树（RRT）不预先划分空间，而是从起点长出一棵树，边走边探索，由 LaValle 在 1998 年的技术报告中提出。\n\n每次迭代先随机取一个构型，找到树上离它最近的节点，再朝它延伸一小步；若途中没有碰撞，就把新节点接到树上。空旷区域更容易被随机点命中，边缘节点因此获得更多生长机会，树会很快伸向尚未覆盖的地方。实际使用时常以小概率直接采样目标点，或从起点和终点同时生长两棵树，以加快连通。\n\nRRT 具有概率完备性：只要可行路径存在，并满足一定条件，迭代次数增加时找到它的概率趋近于 1。反过来，长时间没有结果并不能证明无解，狭窄通道尤其难以采样到。\n\n它找到的通常只是可行路径，形状曲折，需要后续平滑。Karaman 与 Frazzoli 证明，普通 RRT 的路径代价几乎必然收敛到非最优值；他们提出的 RRT* 会在邻域内重新选择父节点并改接边，使代价随样本数增加趋于最优，而计算复杂度只差常数倍。\n\nRRT 适合一次性查询。若环境不变、需要反复规划，预先构建路线图的概率路线图法往往更合算。\n\n## 参考\n\n- [LaValle：Planning Algorithms，5.5 Rapidly Exploring Dense Trees](https://lavalle.pl/planning/node230.html)\n- [LaValle：Rapidly-exploring random trees（TR 98-11）](https://lavalle.pl/papers/Lav98c.pdf)\n- [Karaman 与 Frazzoli：Sampling-based Algorithms for Optimal Motion Planning](https://arxiv.org/abs/1105.1186)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://lavalle.pl/rrt/",
+  "abstraction_level": "theoretical",
+  "popular": 30
+}

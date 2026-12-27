@@ -1,0 +1,34 @@
+{
+  "id": "adjacency-matrix",
+  "name": "Adjacency Matrix",
+  "aliases": [
+    "邻接矩阵",
+    "Adjacency-Matrix Representation"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "data-structures-and-algorithms"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-structure"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "array",
+      "context": "用 V×V 的二维数组存放任意两个顶点之间的连边情况。"
+    }
+  ],
+  "summary": "用方阵的行列位置表示任意两个顶点间有无连边或权重。",
+  "description": "邻接矩阵把图写成一张 V×V 的表：第 i 行第 j 列记录从顶点 i 到顶点 j 有没有边，有则为 1，无则为 0。带权图把 1 换成权重。无向图的每条边写两处，所以矩阵关于主对角线对称，也可以只存一半。\n\n三个顶点、边为 1→2 和 2→3 的有向图，矩阵的三行依次是 0 1 0、0 0 1、0 0 0。\n\n## 适合什么场合\n\n判断两点间是否有边，只看一个格子，常数时间即可。代价是不管边多边少，都要占 V² 个格子；列出某个顶点的邻居也要扫完整行。十万个顶点的图就有一百亿个格子，即使每格只占一个字节也约 10 GB，而实际的边可能只有几十万条。\n\n所以它适合顶点不多的图、接近完全连接的稠密图，以及本来就要处理每一对顶点的算法，例如 Floyd–Warshall。稀疏图一般用邻接表。\n\n## 从图到线性代数\n\n把图写成矩阵之后，矩阵运算就有了图上的含义。0/1 邻接矩阵的 k 次幂中，第 i 行第 j 列等于从 i 到 j 恰好走 k 步的走法数。图神经网络和谱图方法也常以邻接矩阵作为输入；此时一般用稀疏矩阵格式存储，只记非零项。\n\n## 一个常见的坑\n\n带权图里 0 究竟表示“没有边”还是“权重为 0”，必须事先约定。做最短路时常用无穷大表示无边。SciPy 的图模块允许稠密矩阵以 0、无穷大或 NaN 表示无边，混用数据时要留意。\n\n关联矩阵与它名字相近，行列分别对应顶点和边，不是同一种表示。\n\n## 参考\n\n- [NIST 算法与数据结构词典：adjacency-matrix representation](https://xlinux.nist.gov/dads/HTML/adjacencyMatrixRep.html)\n- [SciPy 文档：scipy.sparse.csgraph 的图表示](https://docs.scipy.org/doc/scipy/reference/sparse.csgraph.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 42
+}

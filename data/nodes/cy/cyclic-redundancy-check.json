@@ -1,0 +1,48 @@
+{
+  "id": "cyclic-redundancy-check",
+  "name": "Cyclic Redundancy Check",
+  "abbreviation": "CRC",
+  "aliases": [
+    "循环冗余校验",
+    "循环冗余检验",
+    "循环冗余码",
+    "CRC"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "information-theory",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "information-theory-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "hash-function",
+      "context": "把任意长度的数据映射为固定位数的校验值，但设计目标是检出传输错误而非抗碰撞。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "hamming-distance",
+      "context": "选择生成多项式时，以给定数据长度下码字间的最小汉明距离来比较保证能检出的错误位数。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "linear-code",
+      "context": "不计附加的初值和末尾异或时，合法码字都能被生成多项式整除，构成循环码，属于线性码的一类。"
+    }
+  ],
+  "summary": "用多项式除法的余数检测数据传输或存储错误的方法。",
+  "description": "循环冗余校验（CRC）用来发现数据在传输或存储中是否发生了意外改变。发送方根据数据算出一个固定长度的校验值附在后面，接收方重算并比较；不一致就说明数据或校验值坏了。以太网帧、gzip 文件和 PNG 图像都使用 CRC。\n\n## 余数从何而来\n\n把一串比特看作多项式，每一位是 0 或 1 的系数，再除以双方约定的生成多项式，余数就是校验值。运算在二元域上进行，加减都等同于异或，所以硬件只需移位和异或就能实现。\n\nCRC-8、CRC-16、CRC-32 中的数字是校验值位数，但位数相同并不代表算法相同：生成多项式、初始值、位序和末尾异或都可能不一样，对接协议时必须逐项核对。\n\n## 能力边界\n\n只要位序处理正确，r 位的 CRC 能检出长度不超过 r 位的突发错误。对分散的错误，保证能检出几位取决于生成多项式和数据长度，数据越长保证通常越弱。\n\n它只负责检错，发现错误后一般丢弃或重传，不会指出该改哪一位。它也不能防篡改：算法公开且没有密钥，攻击者改完数据后可以重算一个正确的 CRC。需要抵御恶意修改时，应使用消息认证码或数字签名。校验通过也只是“大概率无误”，因为不同数据可能得到相同余数。\n\n## 参考\n\n- [MIT 6.02 讲义第 6 章：Error Detection 与 CRC](https://web.mit.edu/6.02/www/s2012/handouts/6.pdf)\n- [FAA：Selection of CRC and Checksum Algorithms（TC-14/49）](https://www.faa.gov/sites/faa.gov/files/aircraft/air_cert/design_approvals/air_software/TC-14-49.pdf)\n- [RFC 1952：GZIP file format](https://www.rfc-editor.org/rfc/rfc1952.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 50
+}

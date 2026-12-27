@@ -1,0 +1,51 @@
+{
+  "id": "vp9",
+  "name": "VP9",
+  "aliases": [
+    "VP9 视频编码",
+    "VP9 编码格式"
+  ],
+  "type": "format",
+  "ecosystems": [
+    "web_frontend",
+    "browser-engine-ecosystem"
+  ],
+  "domains": [
+    "multimedia-codecs",
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "graphics-asset-format"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "video-codec"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "google",
+      "context": "由谷歌主导的 WebM 项目开发并发布，参考实现为 libvpx。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "motion-compensation",
+      "context": "帧间预测按块引用已解码的参考帧，一个块最多可结合两个参考帧的预测。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "discrete-cosine-transform",
+      "context": "对预测残差做块变换；部分帧内预测块会在水平、垂直或两个方向上改用非对称离散正弦变换。"
+    }
+  ],
+  "summary": "WebM 项目 2013 年发布的开放视频编码格式，VP8 的后继。",
+  "description": "VP9 是谷歌主导的 WebM 项目推出的视频编码格式，2013 年 6 月 17 日起可用，参考编解码库是 libvpx。它承接 VP8，目标是在同等画质下进一步压低码率，让网页视频在带宽有限时也能播放更高的分辨率。\n\n## 编码方式\n\n它沿用“预测加残差变换”的混合编码思路。画面先切成 64×64 的超级块，再按四叉树逐级细分：平坦区域用大块省标志位，细节多的区域用小块。帧间预测可从 8 个已存储的参考帧中挑选最多 3 个供当前帧使用。残差经 DCT 或非对称离散正弦变换（ADST）后量化，最后用带自适应概率的算术编码写入码流。\n\n## 使用与边界\n\nVP9 只规定视频流本身，文件里还需要容器，常见搭配是 WebM，也有封装进 MP4 的规范。YouTube 是它最有名的大规模使用者。谷歌称 VP9 最多可比其他编码省一半码率，但实际幅度取决于对比对象、编码器设置和片源，不宜当成固定比例。\n\nAV1 以 VP9 为基础继续发展，两者码流互不兼容，解码器需要分别支持。\n\n## 参考\n\n- [WebM Project：VP9 Video Codec Summary](https://www.webmproject.org/vp9/)\n- [IETF 草案：A VP9 Bitstream Overview](https://datatracker.ietf.org/doc/html/draft-grange-vp9-bitstream)\n- [谷歌案例研究：YouTube and HTML5 Video（PDF）](https://developers.google.com/media/pdf/Youtube-HTML5-VP9-Case-Study.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "first_released": "2013-06-17",
+  "abstraction_level": "runtime_vm",
+  "popular": 34
+}

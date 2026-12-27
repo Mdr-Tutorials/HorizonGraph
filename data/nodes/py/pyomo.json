@@ -1,0 +1,52 @@
+{
+  "id": "pyomo",
+  "name": "Pyomo",
+  "aliases": [
+    "Pyomo 优化建模库",
+    "Coopr"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "python-ecosystem",
+    "ai_data_science"
+  ],
+  "domains": [
+    "mathematical-optimization",
+    "operations-research"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-data-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "nonlinear-programming",
+      "context": "支持在目标和约束中书写非线性表达式。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "mixed-integer-programming",
+      "context": "支持线性、二次和非线性的混合整数模型。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "python",
+      "context": "建模对象直接嵌入 Python，可与普通程序代码混合使用。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "optimization-solver",
+      "context": "把模型实例交给标准求解器计算，自身侧重建模与分析。"
+    }
+  ],
+  "summary": "以 Python 对象描述优化模型的开源建模库，涵盖线性到非线性整数规划。",
+  "description": "Pyomo 是基于 Python 的开源优化建模软件，用对象来表示集合、参数、变量、约束和目标。使用者先定义模型，再把具体实例交给求解器。它早期以 Coopr 为名发布，现采用 BSD 许可证。\n\n## 覆盖的问题\n\nPyomo 的特点是模型种类多。除线性、二次和非线性规划外，还包括各类混合整数规划、广义析取规划、微分代数方程、带均衡约束的规划以及约束规划。模型既可以写成抽象形式，等数据到位后再生成实例，也可以直接按具体数据构造。\n\n因为模型对象就存在于 Python 中，开发者可以在外层编写分解算法或批量实验。mpi-sppy 就在 Pyomo 之上提供随机规划求解，并利用 Python 的并行通信库处理子问题。\n\n## 使用时的判断\n\nPyomo 不保证某个模型一定能求出全局最优，那取决于模型性质和所接的求解器；例如用 Ipopt 求解非凸问题，得到的一般只是局部解。求解器也要另外安装。\n\n如果只写线性模型，PuLP 更简单；如果问题是凸的，并希望工具检查凸性，CVXPY 更对口。需要非线性、整数和自定义算法结合时，Pyomo 的灵活性才更有价值。\n\n## 参考\n\n- [Pyomo Documentation](https://pyomo.readthedocs.io/en/stable/)\n- [GitHub：Pyomo/pyomo](https://github.com/Pyomo/pyomo)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://pyomo.readthedocs.io/en/stable/",
+  "abstraction_level": "framework_library",
+  "popular": 29
+}

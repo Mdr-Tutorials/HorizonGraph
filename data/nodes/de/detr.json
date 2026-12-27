@@ -1,0 +1,46 @@
+{
+  "id": "detr",
+  "name": "DETR",
+  "aliases": [
+    "DETR 端到端检测模型",
+    "Detection Transformer",
+    "检测 Transformer"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "computer-vision",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "transformer",
+      "context": "用编码器建模全局图像特征，用解码器并行输出各个检测结果。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "hungarian-algorithm",
+      "context": "训练时求预测与真值之间的最优二分匹配，再据此计算损失。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "faster-r-cnn",
+      "context": "同为目标检测方案，DETR 省去候选区域与非极大值抑制，其原论文以 Faster R-CNN 为主要对照。"
+    }
+  ],
+  "summary": "把目标检测当作集合预测、用 Transformer 直接输出检测框的模型。",
+  "description": "DETR（Detection Transformer）于 2020 年提出。此前的检测器大多先铺设锚框或候选区域，再用非极大值抑制删掉重复框，这些环节要靠人工设定。DETR 去掉了它们，直接一次性输出一组检测结果。\n\n图像先经过卷积骨干网络变成特征，再送入 Transformer 编码器。解码器持有固定数量的可学习向量，称为对象查询，每个查询并行给出一个类别和一个框，多余的查询输出“无物体”。训练时用匈牙利算法在预测与真值之间求一对一的最优匹配，再计算损失。每个真值只对应一个预测，模型因此学会不重复输出。\n\n## 代价与改进\n\n原论文在 COCO 上与充分调优的 Faster R-CNN 精度相当，大物体更好，小物体更差，而且训练周期特别长。Deformable DETR 让注意力只关注参考点附近的少量采样点，训练轮数减少到十分之一，小物体检测也有改善。\n\n不需要非极大值抑制，靠的是两件事配合：一对一匹配的损失惩罚重复预测，解码器的自注意力让各个查询互相知晓。论文的消融实验显示，只看第一层解码器的输出时仍有重复框，层数加深后才逐渐消失。原论文还展示了在它上面加一个分割头，就能做全景分割。\n\n## 参考\n\n- [End-to-End Object Detection with Transformers](https://arxiv.org/abs/2005.12872)\n- [Deformable DETR](https://arxiv.org/abs/2010.04159)\n- [facebookresearch/detr 官方实现](https://github.com/facebookresearch/detr)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

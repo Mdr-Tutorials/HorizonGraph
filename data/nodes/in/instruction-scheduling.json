@@ -1,0 +1,41 @@
+{
+  "id": "instruction-scheduling",
+  "name": "Instruction Scheduling",
+  "aliases": [
+    "指令调度",
+    "静态指令调度"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "llvm-ecosystem",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "compilers",
+    "computer-architecture"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-mechanism"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "code-generation",
+      "context": "属于后端代码生成阶段，决定目标指令的先后次序。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "instruction-level-parallelism",
+      "context": "把互不依赖的指令排到一起，让处理器的多个功能单元同时有事可做。"
+    }
+  ],
+  "summary": "编译器在保持语义的前提下重排指令，以减少流水线停顿。",
+  "description": "一条加载指令可能要等几个周期才拿到数据，如果紧跟其后的指令正好需要这个数据，流水线就只能空转。指令调度把无关的指令挪到中间，让等待时间得到利用。它只调整次序，不减少指令数量，也不能违反数据依赖。\n\n## 编译器如何排\n\n典型做法是为一段代码建立依赖图，边表示“后者必须等前者”。调度器再结合目标处理器的延迟与功能单元信息，从已经就绪的指令中逐条挑选，常见的启发式是优先照顾关键路径。针对最内层循环还有模调度，它让相邻迭代互相重叠执行。\n\n## 与寄存器分配的拉扯\n\n把定义和使用拉开，会让更多的值同时存活，寄存器可能因此不够用。GCC 的办法是分两次进行：寄存器分配之前一次，之后再来一次，后者还能安排新产生的溢出代码。是否启用也看目标平台，GCC 文档说明，第一次调度在 x86 上各个优化级别都默认关闭。\n\n## 与乱序执行对照\n\n乱序处理器在运行时根据操作数是否就绪来决定执行次序，能应对缓存未命中这类编译期无法预知的情况，但只看得到有限窗口内的指令。编译器调度发生在程序运行之前，视野更广，却只能依据估计的延迟。对超长指令字架构而言，编译器还要负责把指令编组并分配到功能单元，静态调度因此尤为关键。\n\n## 参考\n\n- [GCC Internals：RTL 趟](https://gcc.gnu.org/onlinedocs/gccint/RTL-passes.html)\n- [GCC：优化选项](https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html)\n- [LLVM：目标无关代码生成器](https://llvm.org/docs/CodeGenerator.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "runtime_vm",
+  "popular": 18
+}

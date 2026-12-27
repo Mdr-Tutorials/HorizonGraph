@@ -1,0 +1,55 @@
+{
+  "id": "black-python-formatter",
+  "name": "Black",
+  "display_primary": "Black",
+  "display_secondary": "Python 代码格式化工具",
+  "aliases": [
+    "Black 格式化工具",
+    "Python Black"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "python-ecosystem",
+    "devops_tooling"
+  ],
+  "domains": [
+    "software-quality",
+    "language-tooling"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "testing-and-quality-tool"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "python",
+      "context": "用 Python 编写，在 CPython 或 PyPy 上运行。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "pep-8",
+      "context": "在精神上遵循 PEP 8，并强制执行其中与格式有关的一个一致子集。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "ruff",
+      "context": "ruff format 同样自动排版 Python 代码，团队一般只选其中一个负责格式化。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "code-formatter",
+      "context": "读取 Python 源码并输出风格统一的版式，可调选项很少。"
+    }
+  ],
+  "summary": "几乎不提供风格选项、自动统一 Python 代码排版的格式化工具。",
+  "description": "Black 会重排 Python 源文件的换行、空格、引号和尾随逗号，不管作者原来怎么写，输出都是同一种样子。它自称“不妥协的代码格式化工具”：可调的选项很少，也很少新增。用户放弃对细节的控制，换来的是不必再为格式争论，代码评审时的差异也只剩真正的改动。\n\n## 工作方式\n\nBlack 基本不理会已有排版，按自己的规则重新生成代码，语句放得下就写成一行，放不下再逐层拆开。默认行宽是 88 个字符，比 PEP 8 的 79 宽一些，官方理由是这样能明显缩短文件。一个少见的例外是“魔法尾随逗号”：在集合末尾留下逗号，它就保持每个元素单独一行。\n\n为防止改坏程序，它会比较格式化前后的抽象语法树是否等价，发现问题就报错并保留原文件。`--fast` 可以跳过这一步。\n\n## 版本与边界\n\n首个公开版本发布于 2018 年 3 月 14 日，2022 年的 22.1.0 是第一个非测试版，并开始执行风格稳定政策，使同一年内的升级不至于反复改动排版。项目以 MIT 许可证发布。\n\n它只管格式，不检查未使用的变量、命名或逻辑，也不保证找出全部语法错误，这些要交给 Flake8、Pylint 等检查工具，而 Flake8 的个别规则与 Black 冲突，需要关闭。首次在旧项目中启用会产生大量改动，宜单独提交，并在查看代码归属时忽略那次提交。\n\n## 参考\n\n- [Black：The Black code style](https://black.readthedocs.io/en/stable/the_black_code_style/current_style.html)\n- [Black：Frequently Asked Questions](https://black.readthedocs.io/en/stable/faq.html)\n- [Black：Change Log](https://black.readthedocs.io/en/stable/change_log.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "first_released": "2018-03-14",
+  "importance": 3,
+  "official_site": "https://black.readthedocs.io/en/stable/",
+  "abstraction_level": "application_tool",
+  "popular": 44
+}

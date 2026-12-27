@@ -1,0 +1,42 @@
+{
+  "id": "great-expectations",
+  "name": "Great Expectations",
+  "aliases": [
+    "Great Expectations 数据校验库",
+    "GX Core",
+    "GX"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "python-ecosystem",
+    "big-data-ecosystem"
+  ],
+  "domains": [
+    "data-engineering",
+    "software-testing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "testing-and-validation-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "data-quality",
+      "context": "把“非空、取值范围、唯一”等质量要求写成可执行断言，并给出逐项校验结果。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "python"
+    }
+  ],
+  "summary": "用可执行的“期望”描述并校验数据质量的 Python 库。",
+  "description": "代码有单元测试，数据却常常直到报表出错才被发现有问题。Great Expectations（简称 GX）把对数据的要求写成断言，例如“订单号不为空”“年龄介于 0 与 120 之间”，再拿真实数据逐条检验。这样的一条断言叫作一个 Expectation，“期望”之名由此而来。\n\n## 基本用法\n\nGX Core 是它的 Python 库。使用者先连接数据源，可以是 SQL 数据库、对象存储中的文件，也可以是内存里的 pandas 或 Spark DataFrame；随后把若干期望组成套件，与某一批数据绑定后运行。校验结果会列出是否通过及不符合的情况，并能生成供人阅读的 Data Docs 页面。\n\n在生产流程里，通常由 Checkpoint 批量执行校验，并根据结果发送邮件或 Slack 通知。它自己不负责定时，调度多交给 Airflow 之类的编排工具。\n\n## 它做不到什么\n\nGX 只能检查你想到并写下来的规则，不会自动知道业务上什么算对；校验失败也不等于修复，后续是阻断、隔离还是放行，需要流程来决定。全表校验会给数据库带来额外查询，大表宜按分区或时间分批。\n\n2026 年，官方宣布 GX Core 及其社区改由 Fivetran 负责维护，项目继续开源；商业服务 GX Cloud 则由 FICO 收购，两者不要混为一谈。\n\n查阅资料时还要留意版本：早年教程里的接口与现行 GX Core 的写法差别较大，照抄旧代码往往无法运行。\n\n## 参考\n\n- [Great Expectations 文档：GX Core overview](https://docs.greatexpectations.io/docs/core/introduction/gx_overview/)\n- [Great Expectations 文档：Connect to dataframe data](https://docs.greatexpectations.io/docs/core/connect_to_data/dataframes/)\n- [Great Expectations：An update from Great Expectations](https://www.greatexpectations.io/blog/an-update-from-great-expectations)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://docs.greatexpectations.io/docs/core/introduction/",
+  "abstraction_level": "framework_library",
+  "popular": 35
+}

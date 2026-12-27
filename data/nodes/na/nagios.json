@@ -1,0 +1,50 @@
+{
+  "id": "nagios",
+  "name": "Nagios",
+  "aliases": [
+    "Nagios 监控系统",
+    "Nagios Core"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "devops_tooling",
+    "linux-gnu-ecosystem"
+  ],
+  "domains": [
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "alerting",
+      "context": "检查结果确认为故障或恢复时，按联系人配置发送通知。"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "linux",
+      "context": "最初为 Linux 设计，也能在多数类 Unix 系统上运行。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "prometheus",
+      "context": "Nagios 靠定时执行检查脚本得出状态，Prometheus 持续抓取指标再用规则判断，常在选型时比较。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "zabbix"
+    }
+  ],
+  "summary": "通过定时执行检查插件监控主机与服务状态的开源系统。",
+  "description": "网站是不是还开着、磁盘有没有写满、邮件服务能不能连上，这些都可以用一个小脚本回答。Nagios 所做的，是按计划反复运行这些脚本，比较结果，出问题时通知负责的人。\n\n## 核心不检查，插件才检查\n\nNagios Core 自身没有检测主机或服务的能力，一切依靠外部插件。插件是任意语言写成的可执行程序，运行后给出正常、警告、严重或未知等状态。只要能写成脚本，就能纳入监控，这也是它积累了大量社区插件的原因。\n\n## 怎样避免误报\n\n- 软状态与硬状态：一次检查失败只算软状态，连续失败达到设定次数后才转为硬状态并发出通知，以滤掉短暂抖动。\n- 父子主机：可声明网络上的上下级关系，从而区分“主机宕机”和“因为上级交换机故障而不可达”。\n\n## 来历与版本\n\nEthan Galstad 于 1999 年以 NetSaint 之名发布此项目，2002 年因商标问题改名为 Nagios。开源引擎现称 Nagios Core，采用 GPL 第 2 版许可，靠编辑文本文件配置。Nagios XI 是在同一引擎上构建的商业产品，增加了网页配置向导、报表和仪表板。\n\n## 适用范围\n\n它适合主机和网络设备相对固定的环境，关心的是“好还是坏”。对于频繁创建和销毁的容器，以及需要按多个维度分析指标的场景，Prometheus 一类基于时间序列的系统通常更合适。\n\n## 参考\n\n- [Nagios Core 文档：About Nagios Core](https://assets.nagios.com/downloads/nagioscore/docs/nagioscore/4/en/about.html)\n- [Nagios Core 文档：State Types](https://assets.nagios.com/downloads/nagioscore/docs/nagioscore/4/en/statetypes.html)\n- [Nagios：History of Nagios](https://www.nagios.org/about/history/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://www.nagios.org/",
+  "abstraction_level": "application_tool",
+  "popular": 36
+}

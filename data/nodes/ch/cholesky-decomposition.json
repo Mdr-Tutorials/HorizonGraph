@@ -1,0 +1,43 @@
+{
+  "id": "cholesky-decomposition",
+  "name": "Cholesky Decomposition",
+  "aliases": [
+    "Cholesky 分解",
+    "乔列斯基分解",
+    "楚列斯基分解",
+    "平方根法",
+    "Cholesky Factorization"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "mathematics",
+    "scientific-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "mathematical-foundations"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "qr-decomposition",
+      "context": "解满秩最小二乘时，既可对法方程做 Cholesky 分解，也可直接对原矩阵做 QR 分解，Cholesky 省算力而 QR 更稳。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "gaussian-elimination",
+      "context": "求解对称正定方程组时可替代一般的 LU 分解，利用对称性且无需选主元。"
+    }
+  ],
+  "summary": "把对称正定矩阵写成三角阵与其转置之积。",
+  "description": "正数可以开平方，对称正定矩阵也有类似的操作：把 A 写成 R^T·R，其中 R 是对角元为正的上三角矩阵。这样的分解一定存在，并且只有一个。有些教材和软件采用下三角形式 L·L^T，两者只差一次转置。\n\n有了三角因子，解方程组 Ax=b 就变成先后解两个三角方程组（一次前代、一次回代）；行列式等于对角元乘积的平方；把独立的标准正态样本乘上 L，便得到协方差为 A 的样本。计算过程按列推进，每步减去已知部分，再对对角元开方。它不需要选主元也有很好的数值稳定性，这一点与一般矩阵的 LU 分解不同。\n\n如果输入并非正定，算法会在某一步遇到负数开方或除以零，因此“试着分解看是否失败”本身就是检验正定性的实用手段。矩阵虽然正定但接近奇异时，浮点计算同样可能失败，这时应先检查条件数，而不是简单认定输入有误。\n\n使用库函数时要留意：numpy.linalg.cholesky 不检查输入是否对称，只读取其中一个三角部分。方法得名于法国军官 André-Louis Cholesky，他在大地测量中用它求解最小二乘的法方程。\n\n## 参考\n\n- [Nick Higham：What Is a Cholesky Factorization?](https://nhigham.com/2020/08/11/what-is-a-cholesky-factorization/)\n- [NumPy：numpy.linalg.cholesky](https://numpy.org/doc/stable/reference/generated/numpy.linalg.cholesky.html)\n- [Rasmussen & Williams《Gaussian Processes for ML》第 2 章](https://gaussianprocess.org/gpml/chapters/RW2.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 34
+}

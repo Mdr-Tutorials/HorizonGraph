@@ -1,0 +1,45 @@
+{
+  "id": "win32-api",
+  "name": "Windows API",
+  "abbreviation": "WinAPI",
+  "aliases": [
+    "Win32 API",
+    "Windows 应用程序接口",
+    "Win32",
+    "WinAPI"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "windows-ecosystem",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "systems-programming",
+    "operating-systems",
+    "desktop-application-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "api-specification"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "microsoft"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "calling-convention",
+      "context": "多数函数以 WINAPI 宏声明，该宏展开为 __stdcall；在 32 位 x86 上，调用双方据此约定参数与栈的处理。"
+    }
+  ],
+  "summary": "Windows 提供给应用程序的原生编程接口。",
+  "description": "程序要在 Windows 上打开文件、创建线程或显示一个窗口，最终都要请求操作系统帮忙。Windows API 就是这套请求的约定：一批以 C 语言形式声明的函数、数据结构和常量，由系统自带的动态链接库实现。.NET、Qt 等框架为开发者做了封装，底层仍会用到它。\n\n## 覆盖范围\n\n- 窗口、消息、控件与输入；\n- 文件、注册表与设备；\n- 进程、线程、同步与内存；\n- 网络、安全与系统管理。\n\n图形界面程序有一个标志性结构：主线程不断取出消息，再分发给窗口过程处理。初学者写第一个窗口时要注册窗口类、创建窗口并编写消息循环，代码比较长，好处是能看清框架替人做了什么。\n\n许多涉及字符串的函数有两个版本，结尾为 W 的接收 UTF-16 文本，结尾为 A 的按 ANSI 代码页解释。混用容易出现乱码，新代码宜用 W 版本。\n\n## 名称与边界\n\n微软的文档说明，它过去叫 Win32 API，改称 Windows API 是因为其根源可追溯到 16 位 Windows，同时也支持 64 位系统。所以名字里的 32 不表示只能写 32 位程序。它也不等于内核的系统调用：API 是微软承诺维护的公开接口，其下的系统调用编号可以随版本变化。\n\n## 参考\n\n- [Microsoft Learn：Windows API index](https://learn.microsoft.com/en-us/windows/win32/apiindex/windows-api-list)\n- [Microsoft Learn：Windows Data Types（WINAPI 与 __stdcall）](https://learn.microsoft.com/en-us/windows/win32/winprog/windows-data-types)\n- [Microsoft Learn：Working with Strings](https://learn.microsoft.com/en-us/windows/win32/learnwin32/working-with-strings)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "official_site": "https://learn.microsoft.com/en-us/windows/win32/apiindex/windows-api-list",
+  "abstraction_level": "kernel_os",
+  "popular": 50
+}

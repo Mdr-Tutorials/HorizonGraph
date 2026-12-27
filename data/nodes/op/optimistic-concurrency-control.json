@@ -1,0 +1,46 @@
+{
+  "id": "optimistic-concurrency-control",
+  "name": "Optimistic Concurrency Control",
+  "abbreviation": "OCC",
+  "aliases": [
+    "乐观并发控制",
+    "乐观锁",
+    "Optimistic Locking",
+    "乐观锁定"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "domains": [
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "concurrency-control"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "pessimistic-locking",
+      "context": "冲突少时先做后验、失败重试更划算；冲突频繁或重做代价高时，先加锁更稳妥。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "two-phase-locking",
+      "context": "两阶段锁在访问数据之前先取锁，乐观并发控制先执行、提交时再检查冲突。"
+    }
+  ],
+  "summary": "假定冲突很少，先执行、提交前再检查，发现冲突就放弃或重试。",
+  "description": "两个人同时打开同一份资料修改，后保存的人会无声地盖掉前一个人的内容，这就是丢失更新。乐观并发控制允许大家同时编辑，只在保存那一刻检查：自己读到之后，数据有没有被别人改过。\n\n## 名为“锁”，实不加锁\n\n中文常称“乐观锁”，但它在读取和编辑期间并不持有锁，而是靠检测冲突来保证正确。常见做法是给每行加版本号：\n\n`UPDATE t SET name = 'B', version = 8 WHERE id = 1 AND version = 7`\n\n若影响行数为 0，说明版本已变，应用应重新读取后重试，或提示用户。当然，这条 UPDATE 在执行瞬间，数据库内部仍可能短暂加行锁。\n\n## 三个阶段\n\nKung 与 Robinson 于 1981 年发表的论文针对数据库内部提出了更一般的方案：读阶段把修改写在私有副本上；验证阶段检查结果是否等价于某种串行执行；通过后进入写阶段，让修改对外可见。它不靠对数据加锁来协调事务，也就避开了死锁，但总是失败的事务可能饿死。\n\n## 适用条件\n\n读多写少、冲突罕见时，它省去了加锁与等待；热点数据上则会反复重试，白做许多工作。HTTP 中携带 ETag 的 If-Match 条件更新，也是同样的思路。它与 MVCC 不是一回事：后者用多个版本让读写少互相阻塞，写写冲突仍需另行处理。\n\n## 参考\n\n- [Kung、Robinson：On Optimistic Methods for Concurrency Control（PDF）](https://www.eecs.harvard.edu/~htk/publication/1981-tods-kung-robinson.pdf)\n- [EF Core 文档：处理并发冲突](https://learn.microsoft.com/en-us/ef/core/saving/concurrency)\n- [RFC 9110：HTTP 语义（条件请求）](https://www.rfc-editor.org/rfc/rfc9110.html#name-conditional-requests)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "framework_library",
+  "popular": 35
+}

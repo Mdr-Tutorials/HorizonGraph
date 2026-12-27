@@ -1,0 +1,51 @@
+{
+  "id": "karpenter",
+  "name": "Karpenter",
+  "aliases": [
+    "Karpenter 节点自动伸缩器",
+    "Karpenter 节点生命周期管理"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "kubernetes-ecosystem",
+    "public-cloud-ecosystem"
+  ],
+  "domains": [
+    "containerization",
+    "cloud-infrastructure"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "autoscaling",
+      "context": "把弹性落实到节点层：Pod 放不下时开新机器，利用率低时合并并回收。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "aws",
+      "context": "由 AWS 发起并开源，核心代码现由 Kubernetes SIG 组织下的仓库维护。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "kubernetes"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "spot-instance",
+      "context": "NodePool 可把容量类型限定为竞价或按需实例，并对竞价中断事件提前排空节点。"
+    }
+  ],
+  "summary": "根据待调度 Pod 的需求，直接创建和回收 Kubernetes 节点的工具。",
+  "description": "Karpenter 负责 Kubernetes 集群的节点供给。它监视被调度器标为“无法调度”的 Pod，汇总它们对 CPU、内存、可用区和架构的要求，然后向云平台申请合适的机器；节点不再需要时，再将其排空并删除。AWS 在 2021 年 11 月宣布它可用于生产环境。\n\n## 与 Cluster Autoscaler 的差别\n\nCluster Autoscaler 在预先配置好的节点组里增减数量，机型由节点组决定。Karpenter 不依赖节点组：管理员在 NodePool 中写出约束，例如允许哪些机型、是否使用竞价实例、总量上限，具体机型由它按当时的负载挑选。\n\n它还管理节点的整个生命周期，包括到期更换、配置漂移后重建，以及整合：把零散负载集中到更少或更便宜的机器上。代价是节点会主动更替，应用需要用中断预算和优雅退出来承受 Pod 迁移。\n\n## 处在哪一层\n\nPod 水平自动扩缩器改变副本数，Karpenter 改变机器数。二者常配合使用：前者增加副本，副本放不下时，后者补充节点。Karpenter 依据的是 Pod 声明的资源请求，而不是实际用量，请求填写失真，节点规模也会跟着失真。它并非只限 AWS，但各云平台需要自己的实现，成熟程度应分别查证。\n\n## 参考\n\n- [Karpenter 文档](https://karpenter.sh/docs/)\n- [Kubernetes：Node Autoscaling](https://kubernetes.io/docs/concepts/cluster-administration/node-autoscaling/)\n- [AWS 博客：Introducing Karpenter（2021）](https://aws.amazon.com/blogs/aws/introducing-karpenter-an-open-source-high-performance-kubernetes-cluster-autoscaler/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://karpenter.sh/",
+  "abstraction_level": "application_tool",
+  "popular": 25
+}

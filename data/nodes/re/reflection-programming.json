@@ -1,0 +1,35 @@
+{
+  "id": "reflection-programming",
+  "name": "Reflection",
+  "aliases": [
+    "反射",
+    "反射机制",
+    "Reflective Programming"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "programming-language-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "metaprogramming",
+      "context": "反射让程序在运行期查看并操作自身结构，是元编程的运行时形式。"
+    }
+  ],
+  "summary": "程序在运行时检查并操作自身类型、字段和方法的能力。",
+  "description": "测试框架怎么知道你写了哪些测试方法？序列化库从没见过你的类，又如何把它转成 JSON？它们靠的是反射：程序在运行时检查自身的结构，查出某个对象属于什么类型、有哪些字段和方法，并据此读写或调用。\n\n在 Java 中，可以由类名字符串得到 `Class` 对象，再列出方法、创建实例、调用方法。.NET 的 `System.Reflection` 提供类似能力，还能加载程序集并寻找其中的类型。Go 的 `reflect` 包以接口值为起点：接口里保存着具体类型和值，`TypeOf` 与 `ValueOf` 把它们取出来；想修改原变量，必须传入指针，否则得到的值不可设置。\n\n只查看不改动，常称内省；还能修改行为或动态调用，则是更完整的反射。\n\n## 代价\n\n- 速度：类型要到运行时才能确定，Java 虚拟机的某些优化无法进行，频繁执行的代码应避免使用。\n- 安全与封装：反射可能触及私有成员，内部实现一升级，依赖它的代码就会失效。\n- 可靠性：方法名写成字符串，拼错了编译器也发现不了，问题留到运行时才出现。\n\nJava 官方教程因此建议，能不用反射完成的操作就不要用。许多场景可以改用接口、泛型，或在编译期生成代码。\n\n它属于元编程的一支，特点是在运行期进行，与编译前展开的宏相对。智能体的“反思”和图形学的光线反射，英文同为 reflection，含义无关。\n\n## 参考\n\n- [Java 教程：反射 API](https://docs.oracle.com/javase/tutorial/reflect/index.html)\n- [Go 博客：反射三定律](https://go.dev/blog/laws-of-reflection)\n- [Microsoft Learn：.NET 中的反射](https://learn.microsoft.com/en-us/dotnet/fundamentals/reflection/overview)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "runtime_vm",
+  "popular": 33
+}

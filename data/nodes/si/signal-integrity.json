@@ -1,0 +1,42 @@
+{
+  "id": "signal-integrity",
+  "name": "Signal Integrity",
+  "abbreviation": "SI",
+  "aliases": [
+    "信号完整性",
+    "SI",
+    "信号完整性分析"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "analog-electronics",
+    "digital-design"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "analog-electronics-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "impedance-matching",
+      "context": "用源端或终端匹配消除传输线上的阻抗突变，抑制反射引起的过冲与下冲。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "s-parameters",
+      "context": "用端口间的传输与耦合参数描述信道损耗和串扰随频率的变化。"
+    }
+  ],
+  "summary": "信号经互连传输后仍能被正确识别的质量，及其工程方法。",
+  "description": "在低速电路里，一段铜线可以当作理想连接，发出的 0 和 1 会原样到达。速率提高以后，走线、过孔、连接器和线缆都会改变波形，接收端看到的可能是带振铃、变形又左右晃动的信号。信号完整性研究的就是这些变化从何而来，以及怎样让接收端仍能可靠判决。\n\n## 常见的损伤\n\n- 反射：走线长度与信号波长可比时要按传输线处理。沿途阻抗不连续，部分能量就会折返，造成过冲和下冲，常用串联、并联等端接方式解决。\n- 串扰：相邻走线互相耦合，一条线上的跳变在另一条线上感应出噪声；增大间距可以减轻。\n- 损耗与码间干扰：板材对高频成分衰减更大，前后比特的波形会互相拖累，可用发送端预加重和接收端均衡补偿。\n- 抖动：信号边沿偏离理想时刻，分为随机抖动和确定性抖动两类。\n\n## 眼图\n\n眼图把许多个比特周期的波形叠在一起显示。中间张开的区域越大，留给判决电平和采样时刻的余量就越多；测试时常检查波形是否碰到标准规定的模板。\n\n信号完整性并不只属于模拟工程师：链路传的是数字数据，损伤却是模拟现象。它与电磁干扰也有交叠，外部干扰可以变成链路上的周期性抖动，但前者关心信号自身能否被正确接收，后者关心设备之间的相互影响。\n\n## 参考\n\n- [Analog Devices：时钟与数据抖动的测量、识别与消除](https://www.analog.com/en/resources/technical-articles/a-proposed-framework-for-measuring-identifying-and-eliminating-clock-and-data-jitter.html)\n- [TI SCAA082A：High-Speed Layout Guidelines](https://www.ti.com/lit/an/scaa082a/scaa082a.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 26
+}

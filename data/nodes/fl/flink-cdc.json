@@ -1,0 +1,56 @@
+{
+  "id": "flink-cdc",
+  "name": "Apache Flink CDC",
+  "aliases": [
+    "Flink CDC 数据集成工具",
+    "Flink CDC"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "big-data-ecosystem",
+    "database-ecosystem"
+  ],
+  "domains": [
+    "data-engineering",
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-and-content-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "cdc"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "schema-evolution",
+      "context": "源表结构变化可按配置同步应用到下游表。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "apache-flink",
+      "context": "管道定义被编译为 Flink 作业，并提交到 Flink 集群执行。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "debezium",
+      "context": "部分源连接器内嵌 Debezium 引擎来捕获数据库变更。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "apache-software-foundation",
+      "context": "捐赠后成为 Apache Flink 的子项目，由 Flink 社区治理。"
+    }
+  ],
+  "summary": "基于 Flink、以 YAML 定义管道的流式数据集成工具。",
+  "description": "把整个 MySQL 库实时同步到分析型数据库，过去常要组合 Debezium、Kafka 和自写的 Flink 作业。Flink CDC 将这条链路压缩为一份 YAML 文件：写明源、目的地、路由和转换规则，用 flink-cdc.sh 提交，工具生成并部署对应的 Flink 作业。\n\n## 从连接器到工具\n\n早期的 Flink CDC 是一组源连接器，供开发者在 DataStream 程序或 Flink SQL 中使用，这种用法至今保留。后来它增加了面向数据集成的管道层，支持整库同步、分表合并、字段投影与过滤。代码捐给 Apache Flink 后成为其子项目，3.1.0 是捐赠后的首个版本，发布于 2024 年 5 月。\n\n## 读取过程\n\n源连接器通常先读取表的现有数据，再衔接数据库日志中的后续变更。部分连接器内嵌 Debezium 引擎解析日志，因此不必另行部署 Debezium 服务或 Kafka。源表加列时，下游表结构可以随之调整。\n\n## 限制\n\n作业仍运行在 Flink 上，检查点、并行度和资源都要有人维护。端到端是否精确一次，取决于检查点设置与目的端连接器。源库也必须先开启相应的日志和权限，例如 MySQL 的 binlog。\n\n## 参考\n\n- [Flink CDC 源码仓库与说明](https://github.com/apache/flink-cdc)\n- [Flink CDC 3.1.0 发布公告](https://flink.apache.org/2024/05/17/apache-flink-cdc-3.1.0-release-announcement/)\n- [Flink CDC 文档：源连接器概览](https://nightlies.apache.org/flink/flink-cdc-docs-stable/docs/connectors/flink-sources/overview/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/apache/flink-cdc",
+  "abstraction_level": "application_tool",
+  "popular": 32
+}

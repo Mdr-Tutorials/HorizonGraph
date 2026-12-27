@@ -1,0 +1,49 @@
+{
+  "id": "gql-iso",
+  "name": "GQL",
+  "abbreviation": "GQL",
+  "aliases": [
+    "GQL 图查询语言",
+    "ISO GQL",
+    "Graph Query Language",
+    "ISO/IEC 39075"
+  ],
+  "type": "language",
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "domains": [
+    "databases",
+    "semantic-web"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "query-and-markup-dsl"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "iso",
+      "context": "由 ISO/IEC JTC 1/SC 32 制定和维护，编号 ISO/IEC 39075，与 SQL 标准出自同一工作组。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "property-graph",
+      "context": "标准以属性图为数据模型，规定如何创建、查询和修改其中的点与边。"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "cypher",
+      "context": "openCypher 项目称自己是 GQL 的重要启发来源，MATCH/RETURN 的写法即由此而来。"
+    }
+  ],
+  "summary": "ISO 制定的属性图数据库标准查询语言，与 GraphQL 无关。",
+  "description": "GQL 是属性图数据库的国际标准查询语言，编号 ISO/IEC 39075，首版于 2024 年 4 月发布。注意它不是 GraphQL：GraphQL 是客户端向服务器请求 API 数据的语言，名字里虽有 Graph，却不针对图数据库；而且 GraphQL 有时也被简写成 GQL，看资料时要结合上下文。\n\n## 为什么需要标准\n\n关系数据库有 SQL，图数据库过去却各用各的语言，应用换产品就得重写查询。GQL 规定了属性图的数据结构和基本操作，包括创建、访问、查询、维护和控制，使不同实现有共同的语法和语义可循。\n\n## 写法\n\n核心是图模式匹配：用圆括号表示点，用方括号和箭头表示边，写出想要的形状，由数据库去找。例如 `MATCH (a:Actor)-[:ACTED_IN]->(m:Movie) RETURN m.title` 查询演员出演的电影。这条语句在 Cypher 和 GQL 中都成立，因为 GQL 吸收了 Cypher 的许多设计。\n\n## 与 SQL/PGQ 的区别\n\n同一工作组还为 SQL 标准增加了 SQL/PGQ 部分，用来在关系表上定义图视图并只读查询。两者共用图模式匹配这一核心，但 SQL/PGQ 仍属于 SQL，GQL 则是独立的完整语言。\n\n各数据库的符合程度不同，例如 Neo4j 专门列出了已支持和尚未支持的 GQL 特性。\n\n## 参考\n\n- [IEC Webstore：ISO/IEC 39075:2024](https://webstore.iec.ch/en/publication/94107)\n- [Neo4j：Cypher 手册的 GQL conformance](https://neo4j.com/docs/cypher-manual/current/appendix/gql-conformance/)\n- [论文：Graph Pattern Matching in GQL and SQL/PGQ](https://arxiv.org/abs/2112.06217)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://www.gqlstandards.org/",
+  "abstraction_level": "application_tool",
+  "popular": 26
+}

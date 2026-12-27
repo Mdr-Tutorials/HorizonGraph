@@ -1,0 +1,43 @@
+{
+  "id": "multiplexer",
+  "name": "Multiplexer",
+  "aliases": [
+    "多路选择器",
+    "多路复用器",
+    "数据选择器",
+    "Data Selector",
+    "MPX"
+  ],
+  "abbreviation": "MUX",
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "digital-design"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "digital-design-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "combinational-logic",
+      "context": "输出只取决于当前的数据输入与选择信号，内部没有存储元件。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "logic-gate",
+      "context": "2 选 1 单元可由少量与非门搭成，更宽的选择器再由小单元逐级组合。"
+    }
+  ],
+  "summary": "按选择信号从多路输入中选出一路送到输出的组合电路。",
+  "description": "多路选择器像一个由信号控制的单刀多掷开关：多路数据同时到达，选择端决定哪一路出现在输出上。处理器里常有几个来源争用同一条数据通路，例如写回寄存器的值可能来自运算单元，也可能来自内存，这时就需要它来“挑一个”。\n\n## 工作方式\n\n最小的 2 选 1 电路有两个数据端 D0、D1 和一个选择端 S：S 为 0 时输出 D0，为 1 时输出 D1。选择端有 K 位，就能在 2 的 K 次方路输入中选一路。大的选择器可以由 2 选 1 单元按树形逐级搭成。在 Verilog 里，条件表达式 `s ? a : b` 通常就对应一个多路选择器。\n\n## 用作查找表\n\n把数据端接成固定的 0 和 1，让逻辑变量去驱动选择端，电路就变成了一张真值表：换掉常量，就换了逻辑函数。可编程逻辑正是利用了这种思路。代价是数据端数量随变量数指数增长，MIT 的课程讲义认为它适合 5 到 6 个以内的输入。\n\n## 容易混淆\n\n与它方向相反的是数据分配器（DEMUX），把一路输入送往多个输出之一。操作系统里的 I/O 多路复用（select、epoll）和 tmux 之类的终端复用器只是中文名相近，与这种电路无关。\n\n## 参考\n\n- [MIT 6.004 讲义 4.1：组合逻辑与多路选择器](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c4/c4s1/)\n- [Electronics Tutorials：The Multiplexer](https://www.electronics-tutorials.ws/combination/comb_2.html)\n- [Yosys 文档：Multiplexers 单元](https://yosyshq.readthedocs.io/projects/yosys/en/latest/cell/word_mux.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "hardware",
+  "popular": 45
+}

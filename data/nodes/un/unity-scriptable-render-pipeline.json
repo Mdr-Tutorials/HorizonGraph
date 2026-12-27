@@ -1,0 +1,58 @@
+{
+  "id": "unity-scriptable-render-pipeline",
+  "name": "Unity Scriptable Render Pipeline",
+  "aliases": [
+    "Unity 可编程渲染管线",
+    "可编程渲染管线",
+    "Scriptable Render Pipeline",
+    "URP",
+    "HDRP",
+    "通用渲染管线",
+    "高清渲染管线",
+    "Universal Render Pipeline",
+    "High Definition Render Pipeline"
+  ],
+  "abbreviation": "SRP",
+  "type": "framework",
+  "ecosystems": [
+    "unity-ecosystem"
+  ],
+  "domains": [
+    "game-development",
+    "real-time-rendering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "client-and-game-framework"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "unity",
+      "context": "是 Unity 编辑器与运行时提供的渲染接口层，不能脱离引擎单独使用。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "csharp",
+      "context": "渲染流程以 C# 脚本编写，自定义管线通过继承 RenderPipeline 并重写 Render 方法实现。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "render-graph",
+      "context": "URP 与 HDRP 都用 SRP Core 的渲染图系统声明各通道对资源的使用，再由系统统一安排。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "deferred-rendering",
+      "context": "HDRP 同时支持前向与延迟两种渲染路径，可按项目需要选择。"
+    }
+  ],
+  "summary": "Unity 中用 C# 控制每帧渲染流程的框架，URP 与 HDRP 建于其上。",
+  "description": "可编程渲染管线（SRP）是 Unity 的一层轻量接口，让开发者用 C# 决定每一帧怎样剔除物体、按什么顺序绘制、何时做后处理。在它之前，项目使用内置渲染管线，可定制的余地有限，手机和高端主机也难以各取所需。\n\n## 组成\n\n每条基于 SRP 的管线有两个核心部分。管线资产（Render Pipeline Asset）存放在工程里，记录配置并负责创建实例；管线实例（Render Pipeline Instance）定义实际的渲染行为。实例中的 C# 代码把命令交给 `ScriptableRenderContext`，再由引擎底层转换为图形 API 调用。SRP Core 软件包提供公用代码和着色器库，并包含渲染图系统。\n\n## 两套官方实现\n\nURP（通用渲染管线）覆盖从移动设备到主机和 PC 的广泛平台，重视伸缩性。HDRP（高清渲染管线）面向高端硬件，采用基于物理的光照与材质，并要求显卡支持计算着色器。两者都是预制的 SRP，彼此并列，不是同一管线的高低画质档位。团队也可以在 SRP 上编写自己的管线。\n\n选型最好在项目早期完成。各管线支持的功能不同，自定义着色器和部分资源在切换时往往需要转换或重写。\n\n## 参考\n\n- [Unity 手册：Scriptable Render Pipeline fundamentals](https://docs.unity.com/en-us/engine/6000.0/manual/render-pipelines/scriptable-render-pipeline-introduction)\n- [Unity 手册：Using the High Definition Render Pipeline](https://docs.unity.com/en-us/engine/6000.0/manual/render-pipelines/high-definition-render-pipeline)\n- [Unity SRP Core：The render graph system](https://docs.unity3d.com/Packages/com.unity.render-pipelines.core@17.0/manual/render-graph-system.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 28
+}

@@ -1,0 +1,59 @@
+{
+  "id": "mean-average-precision",
+  "name": "Mean Average Precision",
+  "abbreviation": "mAP",
+  "aliases": [
+    "平均精度均值",
+    "平均精确率均值",
+    "全类平均精度",
+    "mAP"
+  ],
+  "type": "metric",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "computer-vision",
+    "information-retrieval",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ml-evaluation-metric"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "classification-precision",
+      "context": "平均精度取各个相关结果或各召回水平处的精确率求平均。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "classification-recall",
+      "context": "精确率沿召回率变化的曲线决定平均精度，漏掉的目标会拉低得分。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "intersection-over-union",
+      "context": "目标检测口径先用交并比阈值判断一个预测框是否算命中，再计算精度。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "ndcg-metric",
+      "context": "评测排序时，平均精度均值只区分相关与不相关；若标注带有相关度等级，可改用 NDCG。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "precision-recall-curve",
+      "context": "先由每个类别或查询的精确率-召回率曲线得到平均精度，再取均值。"
+    }
+  ],
+  "summary": "先算每个查询或类别的平均精度，再取均值的排序评测指标。",
+  "description": "平均精度均值用一个数概括“带置信度排序的结果有多好”。它分两步：先对单个查询或单个类别求平均精度（AP），再对所有查询或类别取均值。检索与目标检测都用这个名字，算法细节却不同，比较数字前必须确认口径。\n\n## 检索口径\n\n沿排序列表往下走，每遇到一篇相关文档就记录当时的精确率，再求平均；始终没被检索到的相关文档按 0 计。TREC 给出的例子是：四篇相关文档排在第 1、2、4、7 位，对应精确率约为 1、1、0.75、0.57，平均约 0.83。最后对全部查询取均值。\n\n## 检测口径\n\n检测结果没有现成的“相关”标签，要先用预测框与真值框的交并比（IoU）判定命中，同一目标的重复检测算误检。PASCAL VOC 2007 要求 IoU 超过 0.5，并在 11 个等距召回水平上取插值精确率的平均。COCO 的主指标则对 0.50 到 0.95、步长 0.05 的十个阈值以及全部类别求平均，因此更看重定位是否精确。COCO 文档直接把它写作 AP，不再区分 AP 与 mAP。\n\n由此可知，mAP@0.5 与 mAP@0.5:0.95 不能混比。另外，统计学中的最大后验估计也缩写为 MAP，与本指标没有关系。\n\n## 参考\n\n- [COCO：Detection Evaluation](https://cocodataset.org/dataset/detection-eval.htm)\n- [TREC 2006：Common Evaluation Measures](https://trec.nist.gov/pubs/trec15/appendices/CE.MEASURES06.pdf)\n- [The PASCAL Visual Object Classes (VOC) Challenge](https://thor.robots.ox.ac.uk/pascal/VOC/pubs/everingham10.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 34
+}

@@ -1,0 +1,51 @@
+{
+  "id": "gem5",
+  "name": "gem5",
+  "aliases": [
+    "gem5 体系结构模拟器",
+    "gem5 模拟器",
+    "gem5 simulator"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "computer-architecture"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-and-content-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "discrete-event-simulation",
+      "context": "以离散事件推进模拟时间，处理器、缓存与内存的动作都作为事件排队处理。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "python",
+      "context": "系统配置与运行脚本用 Python 编写，与 C++ 实现的模型配合。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "cpp",
+      "context": "主要模型与模拟引擎用 C++ 编写。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "systemc",
+      "context": "可作为 SystemC 仿真中的一部分运行，与其他片上系统模型同步时间。"
+    }
+  ],
+  "summary": "用于计算机体系结构研究的开源模块化系统模拟器。",
+  "description": "想知道把二级缓存加倍、或者换一种分支预测器会带来多少提升，不可能每次都去造一颗芯片。gem5 用软件模拟整台计算机，研究者修改参数或模型后运行程序，就能得到周期数、缓存缺失率等统计结果。\n\n## 来历\n\n它由密歇根大学的 m5 与威斯康星大学的 GEMS 两个项目在 2011 年合并而成。gem5 采用类 BSD 许可，学术界和 Arm、AMD 等公司的研究部门都在使用。\n\n## 能模拟什么\n\n处理器模型有详有略：简单模型每条指令按一个周期估算，速度快；另有按序和乱序流水线的详细模型；还可以借助 KVM 让程序在真实硬件上快速越过不关心的部分。内存系统可由缓存、交叉开关和 DRAM 控制器拼装，需要细致研究一致性协议时可改用 Ruby 模型。它支持 x86、Arm、RISC-V 等多种指令集。\n\n运行方式有两种：全系统模式启动真正的操作系统；系统调用模拟模式只运行用户程序，由模拟器代为处理系统调用，配置更省事。\n\n## 使用时的注意点\n\n详细模拟比真实硬件慢得多，研究中通常只选取有代表性的片段。模型也不是某款商用处理器的精确复制，默认参数得到的结果不能直接当作真实性能，发表结论前需要校准并写明配置。它与 QEMU 的目的不同：QEMU 追求尽快跑起另一种架构的软件，gem5 关心的是每一步花了多少时间。\n\n## 参考\n\n- [gem5：About](https://www.gem5.org/about/)\n- [Learning gem5](https://www.gem5.org/documentation/learning_gem5/introduction/)\n- [The gem5 Simulator: Version 20.0+](https://arxiv.org/abs/2007.03152)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.gem5.org/",
+  "abstraction_level": "application_tool",
+  "popular": 16
+}

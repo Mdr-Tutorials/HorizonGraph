@@ -1,0 +1,39 @@
+{
+  "id": "work-stealing",
+  "name": "Work Stealing",
+  "aliases": [
+    "工作窃取",
+    "任务窃取",
+    "工作窃取调度",
+    "Work-Stealing Scheduler"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "go-ecosystem",
+    "rust-ecosystem",
+    "jvm-ecosystem"
+  ],
+  "domains": [
+    "systems-programming",
+    "high-performance-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "concurrency-theory"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "deque",
+      "context": "常见实现给每个线程配一个双端队列：自己从一端存取，窃取者从另一端拿走最早的任务。"
+    }
+  ],
+  "summary": "空闲线程主动从忙碌线程的队列中取走任务的调度策略。",
+  "description": "多线程程序若只设一个全局任务队列，线程越多，争抢越激烈；若给每个线程固定分配任务，又会出现有的忙、有的闲。工作窃取折中处理：每个线程优先处理自己队列里的任务，只有做完时才去别的线程那里“偷”。\n\n## 工作方式\n\n以 oneTBB 为例，每个线程有一个双端队列。新产生的任务压入底端，自己也从底端取，因而先做最新的任务；窃取者随机挑选一个队列，从顶端取走最早的任务。先做新任务能控制同时存在的任务数量，而较早的任务往往还能展开出更多工作，偷一次可以忙较久。\n\n与之相对的是工作分担：线程一产生任务，就设法分给别人。Blumofe 与 Leiserson 指出，所有处理器都忙碌时，工作窃取不会迁移任务，因此通信通常更少；他们还证明，对结构良好（fully strict）的多线程计算，随机工作窃取的期望执行时间、空间和通信量都有理论上界。这一思路在他们之前已有研究，并非由该文首创。\n\n## 应用与限制\n\nJava 的 ForkJoinPool、Go 的运行时调度器和 Rust 的 Tokio 都采用了这一策略。\n\n它的代价在于队列必须支持并发窃取，唤醒空闲线程也需要仔细的策略，处理不好，同步开销会超过收益。任务被偷走后换了核心执行，原有的缓存局部性可能丢失。它平衡的是可拆分的任务，单个不可分割的长任务无法靠窃取加速。\n\n## 参考\n\n- [Blumofe & Leiserson：Scheduling Multithreaded Computations by Work Stealing（PDF）](https://cs.utexas.edu/~venkatar/sys_perf_analysis/ws_theory.pdf)\n- [oneTBB：How Task Scheduler Works](https://uxlfoundation.github.io/oneTBB/main/tbb_userguide/How_Task_Scheduler_Works.html)\n- [Tokio：Making the Tokio scheduler 10x faster](https://tokio.rs/blog/2019-10-scheduler)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "runtime_vm",
+  "popular": 27
+}

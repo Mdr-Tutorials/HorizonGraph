@@ -1,0 +1,43 @@
+{
+  "id": "network-partition",
+  "name": "Network Partition",
+  "aliases": [
+    "网络分区",
+    "网络分割",
+    "网络割裂",
+    "Net Split",
+    "Netsplit"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "networking_security",
+    "cloud_native"
+  ],
+  "domains": [
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-systems"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "cap-theorem",
+      "context": "该定理讨论的是分区发生时一致性与可用性的取舍，需先明白分区指什么。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "split-brain",
+      "context": "集群因通信中断分成几部分后，各部分都可能自认为仍该提供服务。"
+    }
+  ],
+  "summary": "节点仍在运行，却因通信中断分成互不连通几组的故障。",
+  "description": "交换机故障、光缆被挖断、防火墙规则配错，都可能让一个集群分成几块：每一块内部通信正常，块与块之间却收不到消息。这种情况称为网络分区。它的麻烦之处在于机器都还活着，也都还在接收客户端请求。\n\n## 为什么难以判断\n\n从一个节点的角度看，对方宕机、网络断开、消息严重延迟，表现完全相同，都是等不到回复。Gilbert 与 Lynch 证明 CAP 定理时，把分区描述为：从一侧发往另一侧的消息全部丢失。实际系统只能靠超时来猜测，因此网络变慢也可能被当成分区处理，等通信恢复后才知道对方其实一直在运行。\n\n## 系统怎样应对\n\n分区期间，如果两侧都继续接受写入，数据会产生分歧；如果要保持一致，至少有一侧必须停止部分服务。采用多数派的系统只让节点过半的一侧继续工作，偏重可用性的系统则允许两侧各自写入，恢复连接后再合并冲突。Eric Brewer 建议把这一过程明确设计成三步：检测分区、进入受限的分区模式、恢复后修正不一致。\n\n## 不要混淆\n\n这里的“分区”是故障，与数据库为管理大表而主动划分的分区无关。它也不是罕见到可以忽略的事：Bailis 与 Kingsbury 汇总了多家公司的公开事故与研究，说明数据中心内部同样会出现分区。\n\n## 参考\n\n- [Gilbert、Lynch：Brewer's Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services](https://www.comp.nus.edu.sg/~gilbert/pubs/BrewersConjecture-SigAct.pdf)\n- [Brewer：CAP Twelve Years Later: How the \"Rules\" Have Changed](https://www.infoq.com/articles/cap-twelve-years-later-how-the-rules-have-changed/)\n- [Bailis、Kingsbury：The network is reliable](https://aphyr.com/posts/288-the-network-is-reliable)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 40
+}

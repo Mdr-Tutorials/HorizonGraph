@@ -1,0 +1,47 @@
+{
+  "id": "ssd-object-detector",
+  "name": "Single Shot MultiBox Detector",
+  "aliases": [
+    "SSD 单阶段检测器",
+    "SSD 目标检测",
+    "单次多框检测器"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "computer-vision",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "non-maximum-suppression",
+      "context": "网络输出大量带分数的候选框后，用它删除重复检测。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "vggnet",
+      "context": "以截去分类层的 VGG-16 作为基础网络，再追加多级卷积层。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "yolo",
+      "context": "同为单阶段检测路线，SSD 在多级特征图上配合默认框预测。"
+    }
+  ],
+  "abbreviation": "SSD",
+  "summary": "在多个尺度的特征图上一次性预测类别与边框的目标检测器。",
+  "description": "SSD 是 Single Shot MultiBox Detector 的缩写，与固态硬盘（Solid-State Drive）同形而无关。它发表于 2015 年底，思路是省去“先找候选区域、再逐个判断”的步骤，让一个网络前向计算一次就得到所有检测结果。\n\n## 默认框与多尺度\n\n它以去掉分类层的 VGG-16 为基础，后面接若干逐渐缩小的卷积层，并在多张不同分辨率的特征图上做预测。每个位置预设几种大小和长宽比的默认框，网络为每个框输出各类别得分以及位置修正量。大特征图负责小物体，小特征图负责大物体。最后用非极大值抑制去掉重复框。\n\n默认框绝大多数落在背景上。训练时只保留损失最高的那部分负样本，使负正比例不超过 3:1，这称为难例挖掘。\n\n在 VOC2007 测试集上，输入为 300×300 的版本达到 74.3% 的 mAP，在 Titan X 显卡上每秒 59 帧。速度数字依赖当年的硬件，不宜与现在的结果直接比较。\n\n小物体是它的短板：细小目标到了最深的几层特征图上，可能已经没有任何信息。加大输入尺寸有帮助，论文也承认仍有很大改进空间。\n\n## 参考\n\n- [SSD: Single Shot MultiBox Detector](https://arxiv.org/abs/1512.02325)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 34
+}

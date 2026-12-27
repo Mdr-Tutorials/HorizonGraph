@@ -1,0 +1,70 @@
+{
+  "id": "google-bigtable",
+  "name": "Bigtable",
+  "aliases": [
+    "Bigtable 分布式存储系统",
+    "Google Bigtable",
+    "Cloud Bigtable",
+    "Google Cloud Bigtable"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "database-ecosystem",
+    "big-data-ecosystem",
+    "public-cloud-ecosystem"
+  ],
+  "domains": [
+    "databases",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-product"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "gcp",
+      "context": "对外的 Bigtable 服务是谷歌云的托管数据库产品之一。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "google",
+      "context": "由谷歌研发，先供内部产品使用，后以云服务形式对外提供。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "bloom-filter",
+      "context": "可为 SSTable 建立布隆过滤器，减少查询不存在的行或列时的磁盘访问。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sstable",
+      "context": "数据在底层以 SSTable 文件格式保存，存放于谷歌文件系统。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "google-file-system",
+      "context": "2006 年论文所述的系统把提交日志和数据文件存放在 GFS 上。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "wide-column-store",
+      "context": "以行键、列族与时间戳定位单元格，是这类数据模型的代表系统。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "google-chubby",
+      "context": "2006 年前后的内部系统用它选出主服务器、发现所管的服务器并存放少量元数据。"
+    }
+  ],
+  "summary": "谷歌研发的分布式宽列存储系统，也是谷歌云上的同名托管服务。",
+  "description": "Bigtable 这个名字有两层含义：一是 Google 内部使用、在 2006 年 OSDI 论文中公开的存储系统，二是谷歌云上对外出售的托管服务。前者影响了一批开源项目，后者才是普通开发者能直接使用的产品。\n\n## 论文中的系统\n\nGoogle 要在上千台机器上存放网页索引、地图影像等 PB 级数据。论文把 Bigtable 定义为稀疏、分布式、持久化的多维有序映射：用行键、列键和时间戳定位一个值，值只当作字节串看待。表按行键排序，再切成若干 Tablet 分散到各服务器。\n\n系统搭建在 Google 的其他组件之上，日志和数据文件存放在 GFS，数据文件用 SSTable 格式，协调工作依靠分布式锁服务 Chubby。对单个行键的读写是原子的，但当时不支持跨行事务，也不提供完整的关系模型。HBase 等项目参照了这一设计。\n\n## 谷歌云上的服务\n\nCloud Bigtable 于 2015 年发布测试版，2016 年 8 月全面开放。它基于内部的 Bigtable 服务，由 Google 负责运维，节点数可以在线调整，并提供兼容 HBase 接口的 Java 客户端。底层文件系统如今是 Colossus，不再是论文里的 GFS。\n\n它适合时序、物联网、用户行为这类以单一键访问的大批量数据，不适合需要多表连接的业务。BigQuery 名称相近，却是分析型数据仓库。\n\n## 参考\n\n- [Bigtable: A Distributed Storage System for Structured Data（OSDI 2006）](https://research.google/pubs/bigtable-a-distributed-storage-system-for-structured-data/)\n- [Google Cloud 文档：Bigtable 概览](https://docs.cloud.google.com/bigtable/docs/overview)\n- [Google Cloud 博客：Cloud Bigtable 全面开放（2016）](https://cloud.google.com/blog/products/gcp/google-cloud-bigtable-is-generally-available-for-petabyte-scale-nosql-workloads)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "official_site": "https://cloud.google.com/bigtable",
+  "abstraction_level": "application_tool",
+  "popular": 42
+}

@@ -1,0 +1,53 @@
+{
+  "id": "bias-variance-tradeoff",
+  "name": "Bias–Variance Tradeoff",
+  "aliases": [
+    "偏差-方差权衡",
+    "偏差方差权衡",
+    "偏差方差分解",
+    "Bias-Variance Tradeoff",
+    "Bias–Variance Decomposition"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "machine-learning",
+    "statistics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "machine-learning-method"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "statistical-variance",
+      "context": "以不同训练集得到的预测之间的方差，衡量模型对样本波动的敏感程度。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "mean-squared-error",
+      "context": "经典分解把期望均方误差拆成偏差平方、方差与不可约噪声三项。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "ensemble-learning",
+      "context": "先分清误差来自偏差还是方差，才能理解 Bagging 与 Boosting 各自改善什么。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "regularization",
+      "context": "正则化以少量偏差换取更低方差，这一取舍须先有误差分解的概念。"
+    }
+  ],
+  "summary": "模型越灵活，偏差往往越低而方差越高，需在两者间取得折中。",
+  "description": "设想用同一个问题的许多份不同训练集，反复训练同一种模型。如果这些模型的平均预测仍然偏离真相，就是偏差大，说明模型太简单，抓不住规律；如果每次训练出的模型彼此差别很大，就是方差大，说明模型对训练样本中的偶然波动太敏感。\n\n## 误差的三个来源\n\n在回归问题中，期望均方误差可以精确拆成三部分：偏差的平方、方差，以及数据自身噪声造成的不可约误差。前两项常常此消彼长：用直线拟合弯曲的数据，偏差高、方差低；用高次曲线穿过每一个点，偏差低、方差高。模型选择就是寻找总误差最小的位置，而不是让某一项归零。\n\n真实任务中无法直接算出这两项，因为真相未知。实践中多看训练误差与验证误差：两者都高，通常是欠拟合；训练误差低、验证误差明显更高，通常是过拟合。增加数据、加强正则化或对多个模型取平均，主要降低方差；改用更有表达力的模型或更好的特征，主要降低偏差。\n\n## 适用边界\n\n由此得出的“U 形曲线”并不能概括所有情况。Belkin 等人指出，一些模型的容量超过刚好拟合全部训练数据的程度后，测试误差会再次下降，称为双重下降。这没有推翻误差分解公式，只说明参数个数不能简单等同于方差。\n\n这里的“偏差”是统计术语，指预测的系统性偏离，与算法对特定人群的不公平是两回事。\n\n## 参考\n\n- [scikit-learn：Single estimator versus bagging: bias-variance decomposition](https://scikit-learn.org/stable/auto_examples/ensemble/plot_bias_variance.html)\n- [Belkin 等：Reconciling modern machine learning practice and the bias-variance trade-off](https://arxiv.org/abs/1812.11118)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 25
+}

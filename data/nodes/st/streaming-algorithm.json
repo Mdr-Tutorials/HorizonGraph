@@ -1,0 +1,42 @@
+{
+  "id": "streaming-algorithm",
+  "name": "Streaming Algorithm",
+  "aliases": [
+    "流式算法",
+    "数据流算法",
+    "Data Stream Algorithm",
+    "Streaming Algorithms"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "data-structures-and-algorithms",
+    "data-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "algorithm"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "randomized-algorithm",
+      "context": "对去重计数等问题以随机化换取亚线性空间，并给出带概率的误差保证。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "hash-function",
+      "context": "用哈希把庞大的元素域映射到少量计数器或随机值上，从而维护紧凑摘要。"
+    }
+  ],
+  "summary": "只能按序扫描输入、且内存远小于数据量的一类算法。",
+  "description": "当数据多到存不下，或只会经过一次时，算法不能反复回看，只能边读边维护一份很小的摘要。流式算法研究的正是这种条件：输入是一串依次到来的元素，算法按给定顺序扫描，理想情况只扫一遍，工作内存要远小于流长 m 和元素种类 n，常以两者的对数级为目标。\n\n## 换取小内存的代价\n\n许多看似简单的统计量无法在这种内存下精确得到。例如，确定性算法或要求精确结果的算法都不能用亚线性空间数出不同元素的个数，必须同时接受近似和随机化，结果写成“以较高概率、误差不超过某个比例”。\n\n常见工具各有分工：蓄水池抽样保留均匀样本，HyperLogLog 估计不同元素数，Count-Min Sketch 估计各元素的出现频次，Misra–Gries 用少量计数器找出高频元素。不少摘要还可以合并，便于把数据分到多台机器分别处理。\n\n## 模型的细分\n\n只允许计数增加的称为收银机模型，允许增减的称为闸机（turnstile）模型。Misra–Gries 这样的方法难以直接推广到有删除的情形，线性草图则可以，选算法前要先弄清数据是否会撤销。\n\n它与 Flink 一类流处理系统也不是一回事。后者解决事件时间、状态保存和容错等工程问题，可以在算子内部使用流式算法，也可以在磁盘上保存完整状态作精确计算。\n\n## 参考\n\n- [Chakrabarti：Data Stream Algorithms 讲义](https://www.cs.dartmouth.edu/~ac/Teach/data-streams-lecnotes.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 38
+}

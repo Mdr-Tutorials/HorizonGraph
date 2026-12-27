@@ -1,0 +1,55 @@
+{
+  "id": "msbuild",
+  "name": "MSBuild",
+  "aliases": [
+    "MSBuild 构建工具",
+    "微软生成引擎",
+    "Microsoft Build Engine"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "dotnet-ecosystem",
+    "windows-ecosystem"
+  ],
+  "domains": [
+    "language-tooling"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-and-build-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "build-system"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "microsoft"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "xml",
+      "context": ".csproj、.vcxproj 等项目文件以 XML 声明属性、项、目标与任务。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "nuget",
+      "context": "NuGet 依赖写成项目文件里的 PackageReference 项，还原结果由 MSBuild 读取并加入编译引用。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "vcpkg",
+      "context": "vcpkg 提供与 MSBuild 工程的自动集成，安装后的头文件和库可直接使用。"
+    }
+  ],
+  "summary": ".NET 与 Visual Studio 使用的 XML 项目构建引擎。",
+  "description": "在 Visual Studio 里点“生成”，或在命令行运行 dotnet build，真正执行构建的都是 MSBuild，全称 Microsoft Build Engine。它读取项目文件，决定编译哪些源码、用什么参数、产物放在哪里。Visual Studio 使用 MSBuild，反过来 MSBuild 并不需要 Visual Studio，构建服务器上可以单独安装。\n\n## 项目文件的四种元素\n\n- 属性（Property）：键值对，例如目标框架和输出目录。\n- 项（Item）：输入文件的列表，例如所有 .cs 文件。\n- 任务（Task）：一个具体动作，例如调用编译器或复制文件。\n- 目标（Target）：按顺序组织的一组任务。\n\n现在的 SDK 风格项目只需写很少几行，因为通用规则由 SDK 自动引入；旧式项目文件则会显式导入 .props 与 .targets 文件。\n\n## 增量构建\n\n目标若声明了 Inputs 与 Outputs，MSBuild 会比较两边文件的时间戳，决定跳过、部分重建或全部重建。自定义目标忘记声明它们，就会每次都运行，拖慢构建。\n\n## 边界\n\n.NET SDK 在 Windows、macOS 与 Linux 上都带有 MSBuild；构建 C++ 的 .vcxproj 工程则还需要相应的 Visual C++ 工具集。它负责编排步骤，真正翻译代码的是 Roslyn、MSVC 等编译器；下载依赖包则由集成进来的 NuGet 完成。\n\n## 参考\n\n- [Microsoft Learn：MSBuild](https://learn.microsoft.com/en-us/visualstudio/msbuild/msbuild?view=vs-2022)\n- [Microsoft Learn：增量生成](https://learn.microsoft.com/en-us/visualstudio/msbuild/how-to-build-incrementally?view=vs-2022)\n- [dotnet/msbuild 源码仓库](https://github.com/dotnet/msbuild)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/dotnet/msbuild",
+  "abstraction_level": "application_tool",
+  "popular": 32
+}

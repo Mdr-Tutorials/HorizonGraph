@@ -1,0 +1,37 @@
+{
+  "id": "framebuffer",
+  "name": "Framebuffer",
+  "aliases": [
+    "帧缓冲",
+    "帧缓冲区",
+    "帧缓存",
+    "Frame Buffer"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "graphics-api-ecosystem"
+  ],
+  "domains": [
+    "graphics",
+    "real-time-rendering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "real-time-rendering-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "render-target",
+      "context": "以颜色、深度、模板等图像作为附件，集中说明一次绘制写入的全部目标。"
+    }
+  ],
+  "summary": "保存一帧像素数据的存储区；在图形 API 中指一组绘制附件。",
+  "description": "屏幕上的每个像素都要先在内存里有个数值。帧缓冲最初就是指这块存放整幅画面的存储区，显示硬件不断读取它，把数值变成光。\n\n## 同一个词的两层意思\n\n**显示侧**：存放即将或正在显示的图像。若程序在屏幕读取时改写同一块内存，会看到上下错开的画面，因此通常准备前后两块，后台画好再交换，即双缓冲。Linux 的 fbdev 接口以 `/dev/fb0` 等设备文件，把这类内存交给应用读写。\n\n**绘制侧**：图形 API 中的帧缓冲对象，说明一次绘制要写到哪些图像。它自身不一定拥有像素，而是把颜色、深度、模板等附件归为一组。OpenGL 绑定名称为 0 的帧缓冲时，绘制去向是窗口系统提供的默认帧缓冲；绑定其他对象时，画面写入离屏纹理或渲染缓冲。Vulkan 则把帧缓冲定义为渲染通道实例所用附件的集合。\n\n## 占多少空间\n\n一帧 1920×1080、每像素 4 字节的颜色约为 8 MB；加上深度、多重采样以及高精度格式，数字会成倍增加，读写所需的带宽也是如此。\n\n渲染目标强调“某张被写入的图像”，帧缓冲强调“把这些图像组合起来的整体”，两词在不同引擎中有时混用。同时，画进帧缓冲不等于已经显示：现代桌面上，窗口内容往往还要经过合成器。\n\n## 参考\n\n- [Vulkan 参考页：VkFramebuffer](https://docs.vulkan.org/refpages/latest/refpages/source/VkFramebuffer.html)\n- [OpenGL 4 参考页：glBindFramebuffer](https://registry.khronos.org/OpenGL-Refpages/gl4/html/glBindFramebuffer.xhtml)\n- [Linux 内核文档：The Frame Buffer Device](https://docs.kernel.org/fb/framebuffer.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "framework_library",
+  "popular": 43
+}

@@ -1,0 +1,54 @@
+{
+  "id": "hdfs",
+  "name": "Hadoop Distributed File System",
+  "abbreviation": "HDFS",
+  "display_primary": "HDFS",
+  "display_secondary": "Hadoop 分布式文件系统",
+  "aliases": [
+    "Hadoop 分布式文件系统",
+    "HDFS"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "big-data-ecosystem",
+    "jvm-ecosystem"
+  ],
+  "domains": [
+    "data-engineering",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-product"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "hadoop"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "distributed-file-system",
+      "context": "把文件切块并多副本存放在多台机器上，对外提供统一的目录树。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "heartbeat-mechanism",
+      "context": "DataNode 定期向 NameNode 报到，失联的节点会被标记为失效并触发补副本。"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "google-file-system",
+      "context": "Hadoop 早期核心受谷歌论文启发，HDFS 同样采用单一元数据主节点加多台数据节点的结构。"
+    }
+  ],
+  "summary": "Hadoop 的分布式文件系统，把大文件分块多副本存于普通服务器。",
+  "description": "一个几 TB 的日志文件放不进单块硬盘，即使放得下，单机读完也要很久。HDFS 把文件切成大块，分散保存在许多普通服务器上，让多台机器同时读取，并默认硬件随时会坏。\n\n## 结构\n\n- NameNode 保存目录树、权限以及“哪个块在哪些机器上”等元数据。\n- DataNode 存放实际数据块，并定期发送心跳和块清单。\n- 客户端先向 NameNode 询问位置，再直接与 DataNode 传输，用户数据不经过 NameNode。\n\n常用块大小为 128 MB。副本数为三时，默认策略是一份放在写入者所在机器或同机架，另两份放到另一个机架的两台不同机器上，在写入开销与防止整架故障之间折中。\n\n## 适合与不适合\n\n它面向一次写入、多次读取的大批量顺序访问，看重吞吐量而非单次延迟。文件写完后可以追加和截断，但不能在中间任意位置修改。大量小文件是典型的误用：每个文件和块的元数据都占 NameNode 内存，文件数量会先于磁盘容量成为限制。\n\nHadoop 2.0.0 之前，NameNode 是单点故障；此后可配置备用节点实现高可用。HDFS 还会尽量让计算靠近数据，减少网络搬运；云上对象存储则把存储与计算分开，两者的取舍不同。\n\nHDFS 是文件系统，不提供表、索引或 SQL，这些由 Hive、HBase 等上层系统负责。\n\n## 参考\n\n- [Apache Hadoop：HDFS Architecture](https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HdfsDesign.html)\n- [Apache Hadoop：使用 QJM 的 HDFS 高可用](https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HDFSHighAvailabilityWithQJM.html)\n- [Shvachko：HDFS Scalability（USENIX ;login:，2010）](https://www.usenix.org/legacy/publications/login/2010-04/openpdfs/shvachko.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "official_site": "https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HdfsDesign.html",
+  "abstraction_level": "framework_library",
+  "popular": 52
+}

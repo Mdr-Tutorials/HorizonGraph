@@ -1,0 +1,43 @@
+{
+  "id": "bootstrap-statistics",
+  "name": "Bootstrap (Statistics)",
+  "aliases": [
+    "自助法",
+    "自举法",
+    "自助抽样法",
+    "Bootstrapping",
+    "Bootstrap Resampling"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "statistics",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "statistical-method"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sampling-statistics",
+      "context": "从原样本中有放回地抽取同样大小的新样本，并重复多次。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "quantile",
+      "context": "百分位区间直接取自助统计量分布两端的分位数作为界限。"
+    }
+  ],
+  "summary": "从手头样本有放回地反复抽样，估计统计量的波动。",
+  "description": "只有一份样本，怎样知道算出的中位数有多可靠？理想做法是重新调查很多次，现实中往往办不到。自助法把手头样本当成总体的替身，从中反复“重新调查”。\n\n步骤很短：从 n 个数据中**有放回**地抽 n 个，计算一次统计量；重复成千上万次；这些结果的散布就近似反映了原统计量的抽样误差。新样本必须与原样本一样大，因为统计量的波动取决于样本量。取其中 2.5% 与 97.5% 分位数，便得到最简单的 95% 百分位区间。\n\nBradley Efron 于 1979 年为它命名并加以推广，名称取自“提着自己的靴襻把自己拉起来”。它的好处是不需要为每种统计量推导公式，中位数、相关系数都用同一套程序。\n\n## 做不到的事\n\n- 不会增加信息。重抽样结果围绕原估计值散布，原样本有偏差，自助法照样有偏差。\n- 小样本下不可靠。Tim Hesterberg 指出，常用的百分位区间在小样本时覆盖率明显不足，中位数等分位数的表现也较差。\n- 默认数据相互独立。时间序列或分组数据需要按区块、按组抽样。\n\n机器学习中的 Bagging 借用同样的抽样方式训练多个模型，目的转为降低预测方差。它与 CSS 框架 Bootstrap、编译器的自举都只是同名。\n\n## 参考\n\n- [MIT 18.05 讲义：Bootstrap confidence intervals（PDF）](https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class24-prep.pdf)\n- [Hesterberg：What Teachers Should Know about the Bootstrap](https://arxiv.org/abs/1411.5279)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

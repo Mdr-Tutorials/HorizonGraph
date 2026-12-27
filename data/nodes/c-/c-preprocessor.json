@@ -1,0 +1,41 @@
+{
+  "id": "c-preprocessor",
+  "name": "C Preprocessor",
+  "aliases": [
+    "C 预处理器",
+    "预处理器",
+    "C Preprocessing"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "compilers",
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-mechanism"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "c",
+      "context": "预处理指令与宏展开写在 C 标准的翻译阶段中，是语言定义的一部分。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "macro-programming",
+      "context": "通过 #define 定义对象宏与函数宏，并在编译前按记号替换。"
+    }
+  ],
+  "summary": "在 C 代码正式编译前处理包含、宏和条件编译的阶段。",
+  "description": "以 `#` 开头的行不属于 C 语句，它们写给预处理器看。`#include` 把头文件内容插到当前位置，`#define` 定义宏，`#if` 与 `#ifdef` 决定一段代码要不要留下。预处理结束后，编译器看到的是一份展开完的源码，用 `gcc -E` 可以直接查看。\n\nC 标准把翻译过程描述成若干阶段：先拼接以反斜杠结尾的行，再把文件切成预处理记号并去掉注释，然后执行指令、展开宏。它是标准规定的步骤，不是某一个固定的程序。早期常由独立的 `cpp` 命令完成，现代编译器多半内置在前端里。这里的 cpp 指 C preprocessor，与常用作 C++ 简称的 cpp 无关。\n\n预处理器操作的是记号，不懂类型和作用域，许多陷阱由此而来。`#define SQ(x) x*x` 遇到 `SQ(1+2)` 会变成 `1+2*1+2`，结果是 5 而不是 9，所以参数和整个表达式都要加括号。带有 `i++` 这类副作用的参数还可能被计算多次。\n\n因此能用 `const`、`enum`、内联函数解决的，一般不必用宏。平台差异、调试开关和防止头文件重复包含，仍是它常见的用途。C++ 沿用了这套机制，后来又引入模块来减少对头文件包含的依赖。\n\n## 参考\n\n- [GNU C 预处理器手册：概述](https://gcc.gnu.org/onlinedocs/cpp/Overview.html)\n- [GNU C 预处理器手册：运算符优先级问题](https://gcc.gnu.org/onlinedocs/cpp/Operator-Precedence-Problems.html)\n- [cppreference：C 语言翻译阶段](https://en.cppreference.com/c/language/translation_phases)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "runtime_vm",
+  "popular": 44
+}

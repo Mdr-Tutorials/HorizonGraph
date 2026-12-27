@@ -1,0 +1,46 @@
+{
+  "id": "mdx",
+  "name": "MDX",
+  "aliases": [
+    "组件化 Markdown",
+    "MDX 文档语言"
+  ],
+  "type": "language",
+  "ecosystems": [
+    "web_frontend",
+    "node-js-ecosystem"
+  ],
+  "domains": [
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "query-and-markup-dsl"
+    },
+    {
+      "relation_type": "extends",
+      "target_id": "markdown",
+      "context": "保留 Markdown 的标题、列表与强调等写法，并允许在其中嵌入组件。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "jsx",
+      "context": "正文里的组件标签采用 JSX 语法，并取代了原来的内嵌 HTML。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "es-modules",
+      "context": "用 import 引入组件和数据，用 export 导出文档的元信息。"
+    }
+  ],
+  "summary": "能在 Markdown 正文中直接书写 JSX 组件的文档语言。",
+  "description": "Markdown 适合写文章，却放不进可以交互的图表或示例。MDX 把两者合在一起：段落、标题照常用 Markdown 写，需要组件时直接插入 `<Chart />` 这样的标签。文件扩展名为 `.mdx`。\n\n## 四种成分\n\n一份 MDX 文档可以包含 Markdown、JSX、花括号里的 JavaScript 表达式，以及 `import` 与 `export` 语句。编译后得到一个 JavaScript 模块，默认导出的就是可以渲染的组件，因此能在 React、Preact、Vue 等支持 JSX 的环境里使用。使用方还可以传入组件映射，例如把所有一级标题换成自己的标题组件。\n\n## 与普通 Markdown 的差别\n\n- 标准写法以 CommonMark 为准，表格等 GFM 扩展要靠插件开启。\n- 内嵌 HTML 语法被 JSX 取代，注释也要写成 `{/* … */}`。\n- 缩进不再表示代码块，尖括号形式的自动链接不可用。\n- 正文中单独出现的 `<` 和 `{` 需要转义，否则可能编译失败。\n\n所以把 `.md` 文件直接改名，不一定能通过编译。\n\n## 边界\n\nMDX 会被编译成程序执行，不能当作普通文本对待。来自不可信用户的 MDX 等同于让对方运行代码，评论区之类的场景应使用普通 Markdown 并做过滤。数据库领域另有一种用于多维数据查询的语言，缩写同为 MDX，两者无关。\n\n## 参考\n\n- [MDX 文档：What is MDX?](https://github.com/mdx-js/mdx/blob/main/docs/docs/what-is-mdx.mdx)\n- [MDX 文档：Using MDX](https://github.com/mdx-js/mdx/blob/main/docs/docs/using-mdx.mdx)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://mdxjs.com/",
+  "abstraction_level": "framework_library",
+  "popular": 28
+}

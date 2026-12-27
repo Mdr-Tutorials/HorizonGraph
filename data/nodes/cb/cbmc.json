@@ -1,0 +1,46 @@
+{
+  "id": "cbmc",
+  "name": "CBMC",
+  "aliases": [
+    "C 有界模型检测器",
+    "C Bounded Model Checker"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "formal-methods",
+    "software-testing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "formal-verification-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "bounded-model-checking",
+      "context": "把循环展开到指定次数，再将程序与断言一起转成公式求解。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sat-solver",
+      "context": "内置基于 MiniSat 的位向量公式求解器来判断是否存在反例。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "z3-theorem-prover",
+      "context": "可改用外部 SMT 求解器，Z3 是官方列出的推荐选项之一。"
+    }
+  ],
+  "summary": "检查 C/C++ 程序断言与内存安全的有界模型检测工具。",
+  "description": "单元测试只能试有限组输入。CBMC 换了一种做法：把 C 或 C++ 程序翻译成逻辑公式，一次考虑界限内所有可能的输入，看断言是否会失败。它能检查数组越界、指针误用、多种未定义行为，以及用户自己写的断言。发现问题时，它会给出一条具体的执行轨迹，方便像调试一样逐步查看。\n\n## 界限从哪里来\n\n程序中的循环可能执行任意多次，公式却必须有限，所以要先把循环展开固定次数。用户可用 `--unwind` 设置统一上限，或用 `--unwindset` 对各个循环分别设置。\n\n上限太小会漏掉更深处的错误。为此可以使用“展开断言”（第 6 版起默认加入），检查循环是否真的不会超过这个次数。若展开断言也通过，就排除了因展开不足而遗漏的情况；若不通过，“没有发现错误”只对已展开的范围成立。\n\n## 使用时要注意\n\n检查大型程序时，公式可能非常庞大，通常按函数编写验证入口，并限定输入规模。未提供源码的外部函数需要建模，模型不准会影响结论。同样从第 6 版起，未定义行为检查默认开启，沿用旧脚本时应核对选项。\n\n分析 Java 字节码的变体叫 JBMC，Rust 用户则可以使用 Kani。\n\n## 参考\n\n- [CBMC 项目主页](https://www.cprover.org/cbmc/)\n- [Clarke、Kroening、Lerda：A Tool for Checking ANSI-C Programs](https://www.kroening.com/papers/tacas2004.pdf)\n- [CPROVER 手册：循环展开](https://github.com/diffblue/cbmc/blob/develop/doc/cprover-manual/cbmc-unwinding.md)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://www.cprover.org/cbmc/",
+  "abstraction_level": "application_tool",
+  "popular": 16
+}

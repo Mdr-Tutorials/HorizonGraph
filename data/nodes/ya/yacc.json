@@ -1,0 +1,50 @@
+{
+  "id": "yacc",
+  "name": "Yacc",
+  "aliases": [
+    "Yacc 语法分析器生成器",
+    "Yet Another Compiler-Compiler",
+    "yacc 命令"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "native-cpp-ecosystem",
+    "linux-gnu-ecosystem"
+  ],
+  "domains": [
+    "compilers"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-and-build-tool"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "bell-labs"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "lr-parsing",
+      "context": "生成 LALR(1) 分析器，这是用合并状态来缩小分析表的 LR 方法。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "context-free-grammar",
+      "context": "以上下文无关文法规则作为输入，再用优先级和结合性声明消除歧义。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "syntax-directed-translation",
+      "context": "产生式后的动作代码在归约时执行，用 $$ 和 $1 等记号读写符号的属性值。"
+    }
+  ],
+  "summary": "根据文法规则生成 C 语言 LALR(1) 语法分析器的 Unix 工具。",
+  "description": "Yacc 解决的是“怎样把单词拼成句子”。使用者写出一组文法规则，例如“日期由月份名、日、逗号、年组成”，并为每条规则附上一段 C 代码；Yacc 生成函数 `yyparse`，在输入符合某条规则时执行对应动作。它由 Stephen C. Johnson 在贝尔实验室开发，全名 Yet Another Compiler-Compiler，意为“又一个编译器的编译器”。\n\n生成的分析器采用 LALR(1) 方法：自左向右读入单词，看下一个单词决定是继续读入（移进），还是把已读部分合并成更大的结构（归约）。单词本身不归它管，由 `yylex` 提供，这个函数可以手写，也可以由 Lex 生成。\n\n文法有歧义时，Yacc 会报告冲突。默认处理是：移进与归约冲突时选择移进，两个归约冲突时选择写在前面的规则。前一条恰好让 `else` 归给最近的 `if`，但默认选择未必符合本意，不能看到能编译就忽略报告。算术表达式可通过声明优先级和结合性来消除冲突。\n\n## 后继实现\n\nGNU Bison 向上兼容 Yacc，书写规范的 Yacc 文法可以直接使用；它还支持 IELR(1)、规范 LR(1) 和能处理歧义的 GLR 分析。`yacc` 命令的行为由 POSIX 规定，现代系统上通常由兼容实现提供。\n\n## 参考\n\n- [Stephen C. Johnson：Yacc: Yet Another Compiler-Compiler](https://www.cs.utexas.edu/~novak/yaccpaper.htm)\n- [POSIX：yacc 工具](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/yacc.html)\n- [GNU Bison 说明（代码镜像）](https://github.com/akimd/bison)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 36
+}

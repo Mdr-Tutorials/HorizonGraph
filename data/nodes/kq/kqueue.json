@@ -1,0 +1,37 @@
+{
+  "id": "kqueue",
+  "name": "kqueue",
+  "aliases": [
+    "kqueue 事件通知接口",
+    "kevent",
+    "内核事件队列"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "operating_systems",
+    "macos-darwin-ecosystem"
+  ],
+  "domains": [
+    "operating-systems",
+    "systems-programming"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "api-specification"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "io-multiplexing",
+      "context": "让一个线程登记大量描述符，并一次取回其中有活动的部分。"
+    }
+  ],
+  "summary": "BSD 与 macOS 的内核事件通知接口，可同时等待多类事件。",
+  "description": "早期 Unix 程序用 `select()` 或 `poll()` 等待多个连接，每次调用都要把整张描述符列表交给内核，再从头到尾找一遍谁有动静。连接有几千个而活跃的只有少数时，绝大部分工作都是白费。Jonathan Lemon 为 FreeBSD 设计了 kqueue，让内核记住程序关心什么，只返回真正发生的事件。它最早出现在 FreeBSD 4.1，后来 OpenBSD、NetBSD 和 macOS 也提供。\n\n## 接口\n\n`kqueue()` 创建一个事件队列，返回描述符；`kevent()` 既能提交登记的变更，又能取回已发生的事件，一次系统调用可以两件事都做。每个事件由标识符和过滤器共同确定，过滤器决定“什么算发生”：`EVFILT_READ` 和 `EVFILT_WRITE` 关注读写，`EVFILT_VNODE` 关注文件变化，`EVFILT_PROC` 关注进程，另有信号、定时器等类型。\n\n## 与 epoll 的差别\n\nepoll 围绕文件描述符，信号、定时器要先包装成描述符才能加入；kqueue 从设计之初就把这些当作不同过滤器统一处理。epoll 修改关注项要逐个调用，kqueue 可以成批提交。两者默认都是水平触发，条件还在就继续报告；kqueue 加上 `EV_CLEAR` 后，事件取走即重置，效果接近边缘触发。\n\n它报告的仍是就绪状态，真正的读写要由程序完成。可移植程序一般不直接写 kqueue，而是交给 libuv 之类的库按平台选择。\n\n## 参考\n\n- [FreeBSD 手册页：kqueue(2)](https://man.freebsd.org/cgi/man.cgi?query=kqueue&sektion=2)\n- [Jonathan Lemon：Kqueue 设计论文](https://people.freebsd.org/~jlemon/papers/kqueue.pdf)\n- [Apple：Kernel Queues 编程指南](https://developer.apple.com/library/archive/documentation/Darwin/Conceptual/FSEvents_ProgGuide/KernelQueues/KernelQueues.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "kernel_os",
+  "popular": 26
+}

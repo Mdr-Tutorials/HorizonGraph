@@ -1,0 +1,59 @@
+{
+  "id": "mnn-inference-engine",
+  "name": "MNN",
+  "aliases": [
+    "MNN 端侧推理引擎",
+    "Mobile Neural Network",
+    "阿里 MNN"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "open-source-ai-ecosystem",
+    "native-cpp-ecosystem",
+    "android-ecosystem"
+  ],
+  "domains": [
+    "mlops",
+    "edge-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-serving-and-app-tool"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "alibaba",
+      "context": "由阿里巴巴开发并开源，集成在淘宝、钉钉等自有应用中。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "edge-ai",
+      "context": "在手机与物联网设备上本地运行深度学习模型。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "core-ml",
+      "context": "在 Apple 设备上可选用 CoreML 后端，借此调用神经网络引擎。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "onnx",
+      "context": "转换工具可读取 ONNX 模型并生成 MNN 格式文件。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "ncnn",
+      "context": "两者都是国内厂商开源、主打手机与嵌入式设备的推理引擎。"
+    }
+  ],
+  "summary": "阿里巴巴开源的轻量级深度学习引擎，主要用于手机和嵌入式设备。",
+  "description": "手机芯片型号繁多，指令集、GPU 接口和驱动各不相同，为每一种分别调优代价很高。MNN（Mobile Neural Network）想用一个轻量引擎应对这种碎片化：上层加载统一的模型文件，下层按设备选用合适的计算方式。阿里巴巴把它用在淘宝、天猫、优酷、钉钉等应用里，场景包括拍照搜商品、直播和推荐。\n\n## 设计要点\n\n2020 年的 MLSys 论文归纳了三项：\n\n- **预推理**：正式运行前先根据模型和输入尺寸挑选算法、安排内存，把开销提前付掉。\n- **算子内核优化**：针对卷积等耗时运算做底层优化，例如大量使用 Winograd 算法。\n- **后端抽象**：把 CPU、Metal、OpenCL、Vulkan 等封装成统一接口，可以混合调度，也便于裁剪体积。\n\n## 怎么用\n\n先用 MNNConvert 把 TensorFlow、Caffe、ONNX、TorchScript 或 TFLite 模型转成 `.mnn` 文件，再由应用调用。转换后应与原模型对比输出，个别算子可能不受支持。引擎也支持在设备上训练。\n\n围绕核心引擎还有两个扩展：MNN-LLM 在本地运行大语言模型，MNN-Diffusion 运行图像生成模型。\n\n它与腾讯的 ncnn、Google 的 LiteRT 定位相近，选择时应比较目标机型上的实测速度、算子覆盖和维护情况。代码以 Apache 2.0 许可证发布。\n\n## 参考\n\n- [MNN 仓库](https://github.com/alibaba/MNN)\n- [Jiang 等：MNN: A Universal and Efficient Inference Engine](https://arxiv.org/abs/2002.12418)\n- [MNN 文档：模型转换工具](https://mnn-docs.readthedocs.io/en/latest/tools/convert.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/alibaba/MNN",
+  "abstraction_level": "runtime_vm",
+  "popular": 28
+}

@@ -1,0 +1,42 @@
+{
+  "id": "uniform-distribution",
+  "name": "Uniform Distribution",
+  "aliases": [
+    "均匀分布",
+    "等概率分布",
+    "矩形分布",
+    "Rectangular Distribution"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "statistics",
+    "mathematics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "mathematical-foundations"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "probability-distribution",
+      "context": "在给定集合或区间上概率（密度）处处相同的特例。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "pseudorandom-number-generator",
+      "context": "生成器的输出以均匀分布为目标，理解它才能判断随机数是否合格。"
+    }
+  ],
+  "summary": "范围内每个结果机会相同，分离散与连续两种。",
+  "description": "掷一枚公平的骰子，六个点数机会相同；在一段绳子上随便剪一刀，每一小段被剪到的机会只看长度。这正是均匀分布的两种情形。\n\n**离散均匀分布**定义在 n 个结果组成的有限集合上，每个结果的概率都是 1/n。计算概率就变成数个数，古典概型的题目大多建立在它上面。\n\n**连续均匀分布**定义在区间 [a, b] 上，密度恒为 `1 / (b − a)`，均值是 (a + b)/2，方差是 (b − a)²/12。单独一个点的概率为 0，有意义的是落入某一段的概率。密度也不等于概率：区间短于 1 时，密度会大于 1。\n\n## 为什么随机数从它开始\n\n多数随机数程序先产生 [0, 1) 上的均匀数，再变换成其他分布。逆变换法就是一例：把均匀数代入目标分布的分位数函数，得到的数便服从目标分布。\n\n写代码时要当心“看起来均匀”的做法。用 `rand() % n` 取余，若生成器的取值总数不能被 n 整除，较小的余数会稍多一些。\n\n“对结果一无所知，就假设均匀”也要谨慎。对半径均匀和对面积均匀是两件不同的事，在圆内按均匀半径取点，会使点在圆心附近过密。\n\n## 参考\n\n- [NIST/SEMATECH 手册：Uniform Distribution](https://www.itl.nist.gov/div898/handbook/eda/section3/eda3662.htm)\n- [Random Services：Discrete Uniform Distributions](https://www.randomservices.org/random/special/UniformDiscrete.html)\n- [Random Services：The Continuous Uniform Distribution](https://www.randomservices.org/random/special/UniformContinuous.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 40
+}

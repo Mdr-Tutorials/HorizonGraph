@@ -1,0 +1,43 @@
+{
+  "id": "texture-compression",
+  "name": "Texture Compression",
+  "aliases": [
+    "纹理压缩",
+    "贴图压缩",
+    "GPU 纹理压缩",
+    "块压缩纹理"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "graphics-api-ecosystem",
+    "graphics_gaming"
+  ],
+  "domains": [
+    "graphics",
+    "real-time-rendering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "real-time-rendering-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "asset-compression",
+      "context": "把资产压缩限定到 GPU 能直接采样的图像数据，要求支持随机读取。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "lossy-compression",
+      "context": "以固定的少量比特概括一块纹素，还原结果一般与原图存在误差。"
+    }
+  ],
+  "summary": "让纹理以压缩形态常驻显存，并由 GPU 边采样边解码的技术。",
+  "description": "JPEG 能把图片压得很小，却要整体解开才能使用。GPU 采样纹理时会跳着读取任意位置，因此需要另一类格式：数据留在显存里保持压缩，用到哪一小块就解哪一小块，同时节省存储与带宽。\n\n## 固定大小的块\n\n主流方案把图像切成小块，每块压成相同的位数。这样只凭坐标就能算出地址，解码量也有上限。块内通常存两端颜色和每个纹素的插值权重，所以平滑区域效果好，颜色混杂的块容易出现误差。\n\n## 几个家族\n\n- BCn：Direct3D 体系使用，以 4×4 纹素为一块。BC1 每块 8 字节，BC7 每块 16 字节；BC5 存双通道数据，BC6H 面向高动态范围颜色。\n- ETC2：随 OpenGL ES 3.0 普及到安卓设备，比 ETC1 多了透明通道等能力。\n- ASTC：每块固定 128 位，块尺寸从 4×4 到 12×12 可选，码率约在每纹素 8 位到 0.89 位之间。\n\n不同平台支持的格式不一致，游戏常需准备多套资源。还要分清层次：KTX 2 是装载纹理的容器，本条说的是其中像素块的编码；而 PNG、JPEG 压缩的是文件，上传显存前仍需解码。\n\n## 参考\n\n- [Microsoft Learn：Direct3D 11 纹理块压缩](https://learn.microsoft.com/en-us/windows/win32/direct3d11/texture-block-compression-in-direct3d-11)\n- [Arm astc-encoder：ASTC 格式概览](https://github.com/ARM-software/astc-encoder/blob/main/Docs/FormatOverview.md)\n- [Android 游戏开发：纹理](https://developer.android.com/games/optimize/textures)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 28
+}

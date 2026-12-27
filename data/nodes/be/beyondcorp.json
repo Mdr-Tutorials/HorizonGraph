@@ -1,0 +1,55 @@
+{
+  "id": "beyondcorp",
+  "name": "BeyondCorp",
+  "aliases": [
+    "BeyondCorp 零信任模型",
+    "谷歌 BeyondCorp"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "zero-trust-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "network-architecture"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "zero-trust",
+      "context": "Google 把它称为自家对零信任模型的实现，访问由设备与用户凭据决定。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "google"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "reverse-proxy",
+      "context": "企业应用统一放在面向互联网的访问代理之后，由代理完成加密和访问检查再转发。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sso",
+      "context": "由单点登录系统验证用户主凭据与第二因素，并签发短期令牌。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "remote-access-vpn",
+      "context": "目标之一就是让员工在任何网络上工作时都不必先连 VPN。"
+    }
+  ],
+  "summary": "Google 取消内网特权、按设备与用户凭据授权的企业访问模型。",
+  "description": "BeyondCorp 起初是 Google 的内部项目，目标是让员工在不受信任的网络上也能办公，而不必连接 VPN。2014 年 Rory Ward 和 Betsy Beyer 在 USENIX 的 ;login: 杂志上介绍了这套做法。他们指出，传统企业网像一座城堡，进了门就被信任；移动办公和云服务普及后，这个假设不再成立，内网应当被视为与公网同样危险。\n\n因此在 BeyondCorp 中，访问只看设备和用户，不看所处网络位置。论文描述的主要部件包括：\n\n- 设备清单库与设备证书：只有受管理的设备才能访问企业应用。\n- 用户和群组数据库，以及验证双因素并签发短期令牌的单点登录系统。\n- 面向互联网的访问代理：所有企业应用都放在它后面，由它加密并检查访问。\n- 访问控制引擎：综合用户、群组、设备证书和信任级别，对每个请求作出判断。\n\n公司楼内的设备也只被分配到一个没有特权的网络。迁移分阶段进行，先统计仍需 VPN 的流程，再逐步收回权限。\n\n## 与相近概念的关系\n\n零信任是通用原则，BeyondCorp 是一家公司的具体落地方案，不应当作行业标准。Google Cloud 后来把相关能力做成商业产品，但论文中的架构与购买某个产品是两件事；其他组织若要借鉴，需要先有准确的设备清单，否则无法判断哪些设备受管理。\n\n## 参考\n\n- [USENIX ;login:：BeyondCorp: A New Approach to Enterprise Security](https://www.usenix.org/publications/login/dec14/ward)\n- [Google Research：论文页](https://research.google/pubs/beyondcorp-a-new-approach-to-enterprise-security/)\n- [Google Cloud：BeyondCorp](https://cloud.google.com/beyondcorp)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://cloud.google.com/beyondcorp",
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

@@ -1,0 +1,37 @@
+{
+  "id": "equal-cost-multi-path-routing",
+  "name": "Equal-Cost Multi-Path Routing",
+  "aliases": [
+    "等价多路径路由",
+    "等价多路径",
+    "等价路由",
+    "ECMP Routing"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "networking-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "hash-function",
+      "context": "对标识一条流的包头字段求哈希，用结果选定下一跳。"
+    }
+  ],
+  "summary": "到同一目的地有多条代价相同的路径时，同时用它们转发流量。",
+  "description": "传统路由表为每个目的地选一条最佳路径，其他同样好的链路只能闲着。等价多路径路由允许路由器保留多个代价相同的下一跳，把流量分摊过去，既增加可用带宽，也让单条链路失效时仍有出路。\n\n## 为什么不逐包轮流\n\n最直观的分法是第一个包走左边、第二个走右边。RFC 2991 列举了它的问题：各路径时延不同，包会乱序到达，TCP 可能误判为丢包而重传；路径 MTU 不一致也会干扰探测。通行做法因此是按流分配。路由器取源、目的地址等标识一条流的字段计算哈希，再由哈希值决定下一跳，同一条流便始终走同一条路。\n\n按流分配也有局限。几条特别大的流若碰巧落到同一链路，这条链路会拥塞，旁边却可能空着。相邻两级设备采用相同的哈希方式时，后一级可用的随机性下降，还会出现流量极化。\n\n## 路径增减时\n\n如果简单地用哈希值对下一跳数量取模，增删一条路径会让大多数流改道。RFC 2992 分析的哈希阈值法把哈希空间切成连续区段，受影响的流更少；一致性哈希也常用于此。\n\n它与链路聚合不同：后者把两台设备之间的多条物理链路捆成一条逻辑链路，ECMP 则在三层的不同下一跳之间做选择。\n\n## 参考\n\n- [RFC 2991：单播与组播下一跳选择中的多路径问题](https://www.rfc-editor.org/rfc/rfc2991.html)\n- [RFC 2992：等价多路径算法分析](https://www.rfc-editor.org/rfc/rfc2992.html)\n- [RFC 7938：大规模数据中心中的 BGP 路由](https://www.rfc-editor.org/rfc/rfc7938.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "kernel_os",
+  "popular": 22,
+  "abbreviation": "ECMP"
+}

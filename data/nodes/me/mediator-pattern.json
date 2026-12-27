@@ -1,0 +1,34 @@
+{
+  "id": "mediator-pattern",
+  "name": "Mediator Pattern",
+  "aliases": [
+    "中介者模式",
+    "调停者模式"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "software-design"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "design-pattern-concept"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "observer-pattern",
+      "context": "两者都能减少对象间的直接依赖；中介者集中协调多方，观察者建立可动态增减的单向订阅。"
+    }
+  ],
+  "summary": "让一组对象只通过中间对象协作，不再互相直接引用。",
+  "description": "一个资料表单里，勾选“我有宠物”会显示宠物名输入框，提交按钮又要检查所有字段。如果每个控件都直接持有其他控件的引用，加一个字段就可能要改好几个类，控件也没法拿到别的表单里复用。\n\n中介者模式把这些交互规则收拢到一个对象里，在这个例子中就是对话框本身。控件发生变化时只通知对话框，由它决定下一步该让谁显示、校验或禁用。原来多对多的网状联系，变成了每个控件与中介者之间的星形联系。\n\n## 得失\n\n好处是协作逻辑集中在一处，便于阅读和替换，单个组件也更容易复用。风险同样来自集中：规则越堆越多，中介者会膨胀成无所不管的上帝对象。出现这种迹象时，可以按业务场景拆成几个中介者。\n\n## 容易混淆的几种结构\n\n- 外观：给子系统提供简化入口，子系统并不知道外观存在，内部对象照样互相调用；中介者的参与者则都知道它，并通过它沟通。\n- 观察者：发布方与订阅方之间是单向、可随时增减的关系。中介者可以用观察者的机制来实现，但二者的目的不同。\n\n.NET 中的 MediatR 是一个以此命名的库，主要把请求分派给对应的处理器。用了这个库不等于完整地用了模式，不用它也可以照样实现中介者。\n\n## 参考\n\n- [Refactoring.Guru：Mediator](https://refactoring.guru/design-patterns/mediator)\n- [MediatR 项目仓库](https://github.com/LuckyPennySoftware/MediatR)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 32
+}

@@ -1,0 +1,35 @@
+{
+  "id": "shadow-deployment",
+  "name": "Shadow Deployment",
+  "aliases": [
+    "影子部署",
+    "影子测试",
+    "影子流量",
+    "流量镜像发布",
+    "Shadow Testing",
+    "Traffic Shadowing"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "devops_tooling",
+    "cicd-ecosystem"
+  ],
+  "domains": [
+    "mlops",
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-concept"
+    }
+  ],
+  "summary": "把线上请求复制给新版本运行，但不向用户返回其结果。",
+  "description": "测试环境很难重现真实流量的规模、分布和怪异输入。影子部署的办法是让新旧版本并排运行：用户请求照常由现行版本处理并返回，同时复制一份交给候选版本，候选版本的响应只被记录或丢弃。\n\n复制可以由服务网格、代理或模型服务平台完成。例如 Istio 的流量镜像在主请求路径之外发送副本；SageMaker 可以把推理请求复制给影子变体，只将生产变体的响应返回调用方。团队随后比较两边的延迟、错误率和输出差异。\n\n“用户无感”不等于没有代价。复制全部流量意味着要为候选版本准备相应的计算资源。更棘手的是副作用：如果新版本也会扣款、发通知或写入共享数据库，同一操作就可能执行两次，因此需要隔离存储或替换外部调用。\n\n它也回答不了用户是否更喜欢新版本，因为用户从未见到新版本的结果。要观察真实反馈，应接着做金丝雀发布或 A/B 测试；蓝绿部署解决的则是正式切换与快速回退。\n\n## 参考\n\n- [Microsoft Engineering Playbook：Shadow Testing](https://microsoft.github.io/code-with-engineering-playbook/automated-testing/shadow-testing/)\n- [Amazon SageMaker AI：Shadow tests](https://docs.aws.amazon.com/sagemaker/latest/dg/shadow-tests.html)\n- [Istio：Mirroring](https://istio.io/latest/docs/tasks/traffic-management/mirroring/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 36
+}

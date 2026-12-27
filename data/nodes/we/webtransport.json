@@ -1,0 +1,49 @@
+{
+  "id": "webtransport",
+  "name": "WebTransport",
+  "aliases": [
+    "WebTransport 协议",
+    "WebTransport API",
+    "网页传输协议"
+  ],
+  "type": "protocol",
+  "ecosystems": [
+    "web_frontend",
+    "w3c-standards-ecosystem",
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "networking",
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-protocol"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "http-3",
+      "context": "主要绑定方式是在一条 HTTP/3 连接内建立会话，并复用其流和数据报能力。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "w3c",
+      "context": "W3C 的 WebTransport 工作组制定供网页脚本调用的浏览器接口。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "ietf",
+      "context": "IETF 的 webtrans 工作组制定协议框架及其在 HTTP/3、HTTP/2 上的绑定。"
+    }
+  ],
+  "summary": "让网页与服务器进行多流和不可靠数据报通信的协议与接口。",
+  "description": "WebSocket 给网页提供了一条双向通道，但所有消息必须按顺序到达：前面的一条丢包重传，后面的也得等着。对实时游戏、直播互动这类应用，迟到的旧数据往往已经没有用处。WebTransport 针对的正是这种情况。\n\n它在一个会话里提供三种传输方式：单向流、双向流和数据报。每条流内部可靠有序，流与流之间互不等待；数据报则允许丢失，适合只关心最新状态的数据。会话受浏览器安全模型约束，服务器能看到请求来源并决定是否接受。\n\n这个名字同时指两层东西。IETF 负责线上协议，包括总体框架，以及基于 HTTP/3 和 HTTP/2 的两种绑定；W3C 负责 JavaScript 接口。截至 2026 年 12 月，IETF 的几份文档仍是互联网草案，尚未成为 RFC；W3C 接口于 2026 年 7 月 30 日发布为候选推荐标准快照，也不是最终推荐标准。上线前应核对目标浏览器和服务器库支持的草案版本。\n\n它是客户端到服务器的通信，不提供浏览器之间的直连，也不处理音视频编码和回声消除，这些仍属于 WebRTC 的范围。只需收发少量有序消息时，WebSocket 更简单。\n\n## 参考\n\n- [W3C：WebTransport](https://www.w3.org/TR/webtransport/)\n- [IETF 草案：WebTransport 协议框架](https://datatracker.ietf.org/doc/html/draft-ietf-webtrans-overview)\n- [IETF 草案：WebTransport over HTTP/3](https://datatracker.ietf.org/doc/draft-ietf-webtrans-http3/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.w3.org/TR/webtransport/",
+  "abstraction_level": "runtime_vm",
+  "popular": 36
+}

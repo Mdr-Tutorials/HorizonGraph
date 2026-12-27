@@ -1,0 +1,31 @@
+{
+  "id": "singleton-pattern",
+  "name": "Singleton Pattern",
+  "aliases": [
+    "单例模式",
+    "单件模式",
+    "Singleton"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes",
+    "jvm-ecosystem"
+  ],
+  "domains": [
+    "software-design"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "design-pattern-concept"
+    }
+  ],
+  "summary": "保证一个类只有一个实例，并提供全局访问点。",
+  "description": "配置、日志或硬件接口这类对象，重复创建可能浪费资源，甚至相互冲突。单例模式把构造函数设为私有，由类自己保存唯一实例，再用一个静态方法交给外界。它同时承诺两件事：只有一份，以及到处都拿得到。\n\n## 写法上的陷阱\n\n“第一次用到时才创建”在多线程下并不简单。两个线程可能同时发现实例为空，各造一份。为省去加锁开销而写的双重检查锁定，在早期 Java 内存模型下并不可靠，Java 5 起要把字段声明为 `volatile` 才成立。《Effective Java》建议用私有构造函数或枚举类型来保证单例属性。\n\n## 与 Spring 单例不同\n\nSpring 文档专门作了区分：GoF 单例由类自身写死，每个类加载器范围内只有一个实例；Spring 的 singleton 作用域则是每个容器、每个 bean 定义对应一个实例。类本身没有限制，别处照样可以 `new`，同一个类也能注册成两个 bean。\n\n## 为什么常受批评\n\n全局可达意味着依赖藏在方法内部，从接口上看不出来；状态在测试之间残留，也难以替换成模拟对象。《设计模式》作者之一 Erich Gamma 在 2009 年的访谈中说，他赞成把单例从模式目录里去掉，因为使用它几乎总是一种设计异味。若只需要“一份”，不需要“全局可取”，由程序入口创建一次再传给使用者通常更好。\n\n## 参考\n\n- [Spring Framework：Bean Scopes](https://docs.spring.io/spring-framework/reference/core/beans/factory-scopes.html)\n- [InformIT：Design Patterns 15 Years Later](https://www.informit.com/articles/article.aspx?p=1404056)\n- [The \"Double-Checked Locking is Broken\" Declaration](https://www.cs.umd.edu/~pugh/java/memoryModel/DoubleCheckedLocking.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "framework_library",
+  "popular": 42
+}

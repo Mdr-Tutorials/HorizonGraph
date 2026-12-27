@@ -1,0 +1,60 @@
+{
+  "id": "apache-beam",
+  "name": "Apache Beam",
+  "display_primary": "Beam",
+  "display_secondary": "Apache Beam",
+  "aliases": [
+    "Beam 统一批流编程模型",
+    "Beam",
+    "Beam Model"
+  ],
+  "type": "framework",
+  "ecosystems": [
+    "big-data-ecosystem",
+    "jvm-ecosystem",
+    "python-ecosystem"
+  ],
+  "domains": [
+    "data-engineering",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-and-cloud-framework"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "stream-processing"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "stream-windowing",
+      "context": "提供固定、滑动、会话等窗口，并可单独设置触发器与迟到容忍。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "apache-software-foundation",
+      "context": "2017 年 1 月宣布从孵化器毕业，由基金会下的项目社区治理。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "apache-flink",
+      "context": "通过 Flink Runner 把 Beam 管道翻译成 Flink 作业执行。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "apache-spark",
+      "context": "通过 Spark Runner 在 Spark 集群上执行同一份管道代码。"
+    }
+  ],
+  "summary": "统一描述批处理与流处理管道，并交由不同引擎执行的框架。",
+  "description": "同一段统计逻辑，历史数据用批处理引擎写一遍，实时数据又用流引擎写一遍，两边还可能算出不同结果。Apache Beam 的思路是把“算什么”和“在哪里跑”分开：开发者用一套模型描述管道，再选择执行引擎。\n\n## 四个基本概念\n\n- Pipeline：由数据和处理步骤组成的整张图。\n- PCollection：管道中的数据集，可以有界（一批文件），也可以无界（持续到来的事件）。\n- PTransform：对数据的一步处理，例如映射、分组、合并。\n- Runner：把管道翻译给具体后端，官方支持的后端包括 Flink、Spark 和 Google Cloud Dataflow；另有用于本地测试的 Direct Runner。\n\nSDK 提供 Java、Python 和 Go 版本，Scala 可使用 Scio。\n\n## 来历与边界\n\n2016 年，Google 与合作伙伴把 Cloud Dataflow SDK 等代码捐给 Apache 软件基金会，形成孵化项目。它延续了 Dataflow 模型中把事件时间、窗口、水位线和触发器分开设定的做法。\n\nBeam 自己不是集群计算引擎，性能和运维方式仍取决于所选后端。“一次编写、到处运行”也有限度：各 Runner 对状态、触发器等能力的支持程度不同，迁移前应核对官方能力矩阵。\n\n它与 Erlang 的 BEAM 虚拟机、解码算法束搜索（beam search）只是名称相近。\n\n## 参考\n\n- [Apache Beam：Beam Overview](https://beam.apache.org/get-started/beam-overview/)\n- [Apache Beam：Basics of the Beam model](https://beam.apache.org/documentation/basics/)\n- [Google Open Source Blog：Apache Beam graduates（2017）](https://opensource.googleblog.com/2017/01/apache-beam-graduates.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://beam.apache.org/",
+  "abstraction_level": "framework_library",
+  "popular": 32
+}

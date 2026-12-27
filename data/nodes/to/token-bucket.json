@@ -1,0 +1,33 @@
+{
+  "id": "token-bucket",
+  "name": "Token Bucket",
+  "aliases": [
+    "令牌桶算法",
+    "令牌桶",
+    "Token Bucket Algorithm",
+    "令牌桶限流"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "networking_security",
+    "cloud_native"
+  ],
+  "domains": [
+    "distributed-systems",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "algorithm"
+    }
+  ],
+  "summary": "按固定速率发放令牌、凭令牌放行请求的限速算法，允许有限突发。",
+  "description": "令牌桶是一种限制速率的算法。它要回答的是：怎样把长期平均速率压在上限以内，又不把短时间的正常突发一概拒之门外？\n\n想象一个容量为 B 的桶，系统以每秒 R 个的速度往里放令牌，桶满后多出来的令牌作废。每个请求（或每个字节）要先取走相应数量的令牌才能通过；令牌不够时，具体实现可以选择排队等待、丢弃，或者返回 HTTP 429。空闲一段时间后桶里攒下了令牌，随后到来的一小批请求就能立刻通过。因此在任意长度为 t 的时间窗口内，通过量不会超过 R×t + B：R 决定长期速率，B 决定突发上限。实现时不必真的定时放令牌，记下上次更新的时间和余量，请求到来时按时间差补算即可。\n\n它常和漏桶混淆。漏桶关心的是流出是否均匀：不管流入多么集中，都尽量按恒定速率放出，适合整形；令牌桶衡量的是到达的流量是否符合约定，本身不追求平滑。两个名字在工程里用得并不严格，例如 Linux 的 TBF 名为令牌桶，却会在没有令牌时把数据包排队，起到整形作用。\n\n使用时还要注意，多台网关各自维护一个桶，总速率会随机器数放大；想要全局限额，就得共享计数或拆分配额。\n\n## 参考\n\n- [RFC 3290 附录 A：令牌桶与漏桶的讨论](https://www.rfc-editor.org/rfc/rfc3290.html)\n- [Amazon API Gateway：REST API 请求限流](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html)\n- [Linux 手册页 tc-tbf(8)](https://man7.org/linux/man-pages/man8/tc-tbf.8.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

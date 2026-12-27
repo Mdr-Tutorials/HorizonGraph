@@ -1,0 +1,57 @@
+{
+  "id": "google-file-system",
+  "name": "Google File System",
+  "abbreviation": "GFS",
+  "aliases": [
+    "谷歌文件系统",
+    "GFS",
+    "Google 文件系统",
+    "GoogleFS"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "big-data-ecosystem"
+  ],
+  "domains": [
+    "distributed-systems",
+    "computer-history"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-product"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "google"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "distributed-file-system",
+      "context": "把大文件切成块分散到大量机器，由主节点统一管理命名空间和块位置。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "sanjay-ghemawat"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "replication",
+      "context": "每个数据块默认在不同机器上保存三份副本，机器故障后自动补足。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "google-chubby",
+      "context": "用其中的锁指定主服务器，并把它当作存放少量元数据的公认位置。"
+    }
+  ],
+  "summary": "谷歌 2003 年论文公开的分布式文件系统，面向大文件追加写。",
+  "description": "Google File System（GFS）是谷歌为内部数据处理开发的分布式文件系统，2003 年由 Sanjay Ghemawat、Howard Gobioff 和 Shun-Tak Leung 在 SOSP 会议上发表。它的出发点是对现实的几点观察：集群由大量廉价机器组成，坏机器是常态；文件往往很大；写入以在末尾追加为主，读取多是大段的顺序扫描。\n\n系统由一个主节点和许多块服务器组成。文件被切成 64 MB 的块，每块默认存三份。主节点只管元数据：目录、文件由哪些块组成、每个块在哪些机器上。客户端问清位置后直接与块服务器传数据，数据流不经过主节点，避免它成为瓶颈。写入时，主节点把租约授予其中一个副本，由它为并发修改排定统一顺序。\n\nGFS 刻意放宽了一致性。它提供“记录追加”操作，让许多客户端同时往一个文件末尾写，保证每条记录至少写入一次，但副本里可能夹杂填充或重复，应用要靠校验和与唯一标识自行剔除。所以它不适合当作通用的本地磁盘替代品，小文件和随机改写也不是它的强项。\n\n单一主节点让设计变得简单，后来也成为扩展的限制。谷歌的后继系统 Colossus 改用分布式的元数据模型。在谷歌之外，Hadoop 的 HDFS 受到了这篇论文启发。\n\n缩写 GFS 也可能指 Red Hat 的 Global File System，两者没有关系。\n\n## 参考\n\n- [Google Research：The Google File System 论文页](https://research.google/pubs/the-google-file-system/)\n- [The Google File System 论文全文（PDF）](https://static.googleusercontent.com/media/research.google.com/en//archive/gfs-sosp2003.pdf)\n- [Google Cloud 博客：Colossus 内部机制](https://cloud.google.com/blog/products/storage-data-transfer/a-peek-behind-colossus-googles-file-system)",
+  "status": "historical",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://research.google/pubs/the-google-file-system/",
+  "abstraction_level": "application_tool",
+  "popular": 35
+}

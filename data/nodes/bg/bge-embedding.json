@@ -1,0 +1,53 @@
+{
+  "id": "bge-embedding",
+  "name": "BGE",
+  "aliases": [
+    "BGE 文本嵌入模型",
+    "智源通用嵌入模型",
+    "BAAI General Embedding",
+    "BGE-M3"
+  ],
+  "type": "model_family",
+  "ecosystems": [
+    "open-source-ai-ecosystem"
+  ],
+  "domains": [
+    "natural-language-processing",
+    "information-retrieval"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "model-family"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "baai"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "dense-retrieval",
+      "context": "把查询与文档编码成向量，再按相似度召回；BGE-M3 还兼做稀疏与多向量检索。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "cross-encoder",
+      "context": "其中的 bge-reranker 系列属于交叉编码器，对召回结果重新打分。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "contrastive-learning",
+      "context": "用大规模文本对做对比训练，拉近相关文本、推远不相关文本。"
+    }
+  ],
+  "summary": "北京智源研究院开源的文本嵌入与重排模型族，多用于语义检索。",
+  "description": "搭建中文知识库问答时，第一步通常是把文档切块并转成向量。BGE 是这一步常见的开源选择，名称是 BAAI General Embedding 的缩写。2023 年 8 月首批发布中文和英文模型，并附带中文评测基准 C-MTEB；训练数据与方法随后写入 C-Pack 论文。\n\n## 家族成员\n\n- **基础系列**：按 small、base、large 区分大小，v1.5 调整了相似度分数过于集中的问题。\n- **BGE-M3**：2024 年 1 月发布，支持一百多种语言和最长 8192 个词元的输入，一个模型可同时给出稠密向量、词项权重和多向量三种检索表示。\n- **bge-reranker**：不产出向量，而是把查询与一段文档一起读入，直接给出相关分数。\n- **BGE-VL 等**：把范围扩展到图文混合检索。\n\n嵌入模型与重排模型分工不同：前者能预先算好文档向量，适合从海量内容中粗筛；后者每对文本都要重新计算，更准但更慢，一般只处理前几十条候选。\n\n选用时要看清具体型号。各型号的语言、向量维度、输入长度不同，部分早期型号建议在查询前加一句指令；更换型号之后，旧向量不能与新向量混用，必须重建索引。相似度的绝对值也不宜直接设成通用阈值，应在自己的数据上标定。\n\n## 参考\n\n- [FlagEmbedding 官方仓库](https://github.com/FlagOpen/FlagEmbedding)\n- [C-Pack: Packed Resources For General Chinese Embeddings](https://arxiv.org/abs/2309.07597)\n- [M3-Embedding 论文](https://arxiv.org/abs/2402.03216)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://bge-model.com/",
+  "abstraction_level": "framework_library",
+  "first_released": "2023-08-02",
+  "popular": 34
+}

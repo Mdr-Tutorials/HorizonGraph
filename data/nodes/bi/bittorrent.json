@@ -1,0 +1,64 @@
+{
+  "id": "bittorrent",
+  "name": "BitTorrent",
+  "display_primary": "BitTorrent",
+  "aliases": [
+    "BitTorrent 点对点文件分发协议",
+    "BT 协议",
+    "比特洪流",
+    "BitTorrent 协议"
+  ],
+  "type": "protocol",
+  "ecosystems": [
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "networking",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-protocol"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "p2p",
+      "context": "同一文件的下载者之间互相上传分片，减轻源站负担。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "tcp",
+      "context": "节点间协议可运行在 TCP 上，也可使用基于 UDP 的 uTP。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sha-1",
+      "context": "第 1 版用 SHA-1 校验每个分片，并计算种子的 info-hash。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "merkle-tree",
+      "context": "第 2 版为每个文件建立以 SHA-256 计算的哈希树，用树根校验 16 KiB 数据块。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "distributed-hash-table",
+      "context": "BEP 5 扩展用基于 Kademlia 的 DHT 查找同伴，使种子可以不依赖 tracker。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "kademlia",
+      "context": "BEP 5 规定的 DHT 扩展以 Kademlia 为基础并运行在 UDP 上，用于查找同伴。"
+    }
+  ],
+  "summary": "下载者互相上传分片的点对点文件分发协议。",
+  "description": "把一个大文件放在单台服务器上，下载的人越多，服务器越吃力。BitTorrent 反过来利用下载者：文件被切成许多分片，每个人一边下载，一边把已经拿到的分片传给别人，源站只需多承担少量负载。这里介绍的是协议，同名的公司和客户端是另外的对象。\n\n## 一次下载的过程\n\n1. 从 .torrent 文件取得分片长度、各分片的哈希和 Tracker 地址。\n2. 向 Tracker 询问还有哪些节点在传同一份内容。Tracker 只负责牵线，不转发文件数据。\n3. 与多个节点建立连接，交换“我有哪些分片”，再按需请求。\n4. 每收齐一片就核对哈希，通过后告知其他节点。\n\nDHT 扩展让节点自己充当 Tracker，中心服务器不在线时也能找到同伴。\n\n## 怎么鼓励上传\n\n客户端优先给向自己上传较快的节点提供数据，并定期随机尝试一个新节点，看它是否更快。前者类似“以牙还牙”，后者称为乐观疏通。\n\n## 边界\n\n- 第 1 版使用 SHA-1，第 2 版改用 SHA-256 和按文件组织的哈希树。\n- 哈希只能证明数据与种子一致，不能证明内容安全或合法。\n- 没有节点持有完整分片时，下载会停在中途；热门内容往往快，冷门内容可能一直等不到人。\n- 同一批节点能看到彼此的 IP 地址，协议本身不提供匿名性。\n\n## 参考\n\n- [BEP 3：The BitTorrent Protocol Specification](https://www.bittorrent.org/beps/bep_0003.html)\n- [BEP 5：DHT Protocol](https://www.bittorrent.org/beps/bep_0005.html)\n- [BEP 52：The BitTorrent Protocol Specification v2](https://www.bittorrent.org/beps/bep_0052.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.bittorrent.org/beps/bep_0003.html",
+  "abstraction_level": "application_tool",
+  "popular": 72
+}

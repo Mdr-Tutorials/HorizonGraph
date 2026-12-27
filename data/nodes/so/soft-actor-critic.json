@@ -1,0 +1,42 @@
+{
+  "id": "soft-actor-critic",
+  "name": "Soft Actor-Critic",
+  "aliases": [
+    "柔性演员-评论家",
+    "软演员-评论家",
+    "柔性行动者-评论家",
+    "软行动者-评论家"
+  ],
+  "abbreviation": "SAC",
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "reinforcement-learning",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "reinforcement-learning-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "actor-critic"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "experience-replay",
+      "context": "以异策略方式更新，可反复从回放缓冲区抽取旧交互数据训练演员和评论家。"
+    }
+  ],
+  "summary": "在回报之外同时最大化策略熵的异策略深度强化学习算法。",
+  "description": "柔性演员-评论家（SAC）由 Haarnoja 等人在 2018 年提出，针对当时无模型深度强化学习的两个毛病：需要的交互样本太多，以及对超参数过于敏感。它主要用于机械臂、行走机器人这类连续控制任务。\n\n## “柔性”指熵奖励\n\n一般算法只求回报最大，策略容易过早变得单一。SAC 采用最大熵强化学习的目标：每一步除了环境奖励，还按策略的随机程度给出额外奖励，相当于要求智能体在完成任务的同时尽量保留多种走法。温度系数控制两者的比重，系数越大越鼓励探索。后续论文把它改写为带约束的形式，使温度能够在训练中自动调节。\n\n## 如何训练\n\n演员输出动作的概率分布，评论家估计包含熵项的动作价值。常见实现同时训练两个 Q 网络并取较小的估计，以抑制价值高估。由于属于异策略算法，过去收集的转移样本可以放入回放缓冲区重复使用；PPO 等同策略方法则主要依赖当前策略新采集的数据。\n\n最初的形式面向连续动作，处理离散动作需要修改策略更新规则。熵奖励也不同于统计中的最大熵原理：前者是加在决策目标上的一项偏好，后者是在约束条件下选择概率分布的准则。\n\n## 参考\n\n- [Haarnoja 等：Soft Actor-Critic（2018）](https://arxiv.org/abs/1801.01290)\n- [Haarnoja 等：Soft Actor-Critic Algorithms and Applications](https://arxiv.org/abs/1812.05905)\n- [OpenAI Spinning Up：Soft Actor-Critic](https://spinningup.openai.com/en/latest/algorithms/sac.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 35
+}

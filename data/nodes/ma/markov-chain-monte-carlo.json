@@ -1,0 +1,52 @@
+{
+  "id": "markov-chain-monte-carlo",
+  "name": "Markov Chain Monte Carlo",
+  "abbreviation": "MCMC",
+  "aliases": [
+    "马尔可夫链蒙特卡洛",
+    "马尔可夫链蒙特卡罗方法",
+    "MCMC 方法"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "statistics",
+    "machine-learning",
+    "scientific-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "statistical-method"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "monte-carlo-method"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "markov-chain",
+      "context": "构造一条以目标分布为平稳分布的链，把沿链得到的状态当作样本。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "autocorrelation",
+      "context": "由各滞后的自相关估算有效样本量，判断相关样本相当于多少独立样本。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "variational-inference",
+      "context": "同样用于近似后验：本方法靠抽样逼近，通常更慢；变分推断转为优化，近似误差受所选分布族限制。"
+    }
+  ],
+  "summary": "构造马尔可夫链并沿链取样，用来近似复杂概率分布。",
+  "description": "马尔可夫链蒙特卡洛是一类从复杂分布中抽样的方法。贝叶斯分析常常只能写出后验密度的“形状”，其归一化常数是一个算不动的高维积分，也就无法直接抽取独立样本。MCMC 绕开了这个常数。\n\n它设计一条马尔可夫链，使目标分布恰好是链的平稳分布，然后让链不断运行，用沿途状态的平均值估计期望、分位数等。具体构造有多种，Metropolis–Hastings 通过“提议再决定是否接受”实现，吉布斯采样逐个变量按条件分布更新，哈密顿蒙特卡洛则借助梯度走得更远。\n\n## 怎样判断跑够了\n\n从不同起点运行多条链，比较链间与链内的差异，得到 R-hat；它明显大于 1 说明各链尚未汇合，Stan 文档引用的建议阈值是 1.01。相邻样本彼此相关，还要看有效样本量，它往往小于迭代次数。开头受起点影响的一段常被丢弃，这种做法叫 burn-in。\n\n诊断只能发现问题，不能证明已经收敛：如果所有链都没有走到某个孤立的峰，指标仍可能很好看。每隔几步才保留一个样本的“稀疏化”主要节省存储，一般不会提高同等计算量下的精度。\n\n## 参考\n\n- [Geyer：Introduction to Markov Chain Monte Carlo](https://www.mcmchandbook.net/HandbookChapter1.pdf)\n- [Vehtari 等：Rank-normalization, folding, and localization: An improved R-hat](https://arxiv.org/abs/1903.08008)\n- [Stan 参考手册：Posterior Analysis](https://mc-stan.org/docs/reference-manual/analysis.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 34
+}

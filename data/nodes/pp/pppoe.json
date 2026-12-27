@@ -1,0 +1,43 @@
+{
+  "id": "pppoe",
+  "name": "PPPoE",
+  "aliases": [
+    "以太网承载 PPP",
+    "PPPoE",
+    "PPP over Ethernet",
+    "Point-to-Point Protocol over Ethernet",
+    "宽带拨号"
+  ],
+  "type": "protocol",
+  "ecosystems": [
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "networking",
+    "telecommunications"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "network-protocol"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "ppp-protocol",
+      "context": "会话建立后承载的就是 PPP 帧，认证和地址协商都由 PPP 完成。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ethernet",
+      "context": "发现报文和会话报文都直接装在以太网帧里，以专用类型值区分。"
+    }
+  ],
+  "summary": "在以太网上建立 PPP 会话的协议，常用于家庭宽带拨号认证。",
+  "description": "宽带入户后，用户侧变成了以太网，多台设备共享一条线路；运营商却仍想保留拨号时代按账号认证、按会话计费的管理方式。PPP 天生只适合两端相连的链路，PPPoE 便在以太网这种多点网络上先“配对”，再运行 PPP。\n\n## 两个阶段\n\n发现阶段用来找到对方并确定会话编号：\n\n1. PADI：主机广播，询问谁能提供接入。\n2. PADO：一台或多台接入集中器应答。\n3. PADR：主机选定其中一台并发出请求。\n4. PADS：集中器确认，分配会话 ID。\n\n此后进入会话阶段，PPP 帧装在以太网帧里往返，账号口令校验和 IP 分配都由 PPP 完成。两个阶段的以太网类型值分别是 0x8863 与 0x8864。\n\n## 1492 从何而来\n\n以太网载荷上限为 1500 字节，PPPoE 首部占 6 字节，PPP 协议号占 2 字节，留给 IP 的最多 1492 字节。上层若仍按 1500 字节发送，报文就得分片，既增加开销也加重设备负担。RFC 4638 允许双方协商更大的值，前提是底层以太网支持略大于标准的帧。\n\nPPPoE 不对数据加密，它解决的是接入认证和会话管理，与 VPN 不是一回事。\n\n## 参考\n\n- [RFC 2516：PPPoE](https://www.rfc-editor.org/info/rfc2516)\n- [RFC 4638：放宽 PPPoE 的 1492 字节限制](https://www.rfc-editor.org/info/rfc4638)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "kernel_os",
+  "popular": 46
+}

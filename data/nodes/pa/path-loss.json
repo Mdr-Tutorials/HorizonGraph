@@ -1,0 +1,42 @@
+{
+  "id": "path-loss",
+  "name": "Path Loss",
+  "aliases": [
+    "路径损耗",
+    "传播损耗",
+    "路径衰减"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "mobile-network-ecosystem",
+    "networking_security"
+  ],
+  "domains": [
+    "telecommunications",
+    "rf-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "telecommunications-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "decibel",
+      "context": "损耗跨越许多个数量级，工程上统一写成分贝，模型公式也按分贝给出。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "channel-fading",
+      "context": "先弄清平均功率随距离下降的趋势，再看叠加其上的快速起伏。"
+    }
+  ],
+  "summary": "无线信号从发射端传播到接收端时，平均功率随距离等因素减弱的程度。",
+  "description": "离基站越远，手机信号通常越弱。路径损耗描述的就是这种总体趋势：发射功率与接收功率之间相差多少，一般用分贝表示。它决定小区能覆盖多大，也决定相隔多远的小区可以重复使用同一段频率。\n\n## 自由空间与真实环境\n\n在没有遮挡的自由空间，接收功率按距离的平方下降，即距离加倍，损耗增加约 6 dB。地面反射、建筑遮挡和吸收会让实际衰减更快，所以工程上常用由测量拟合的模型。\n\n3GPP TR 38.901 就按场景给出公式，分为农村宏站、城市宏站、城市微站和室内办公室等，并区分视距与非视距，适用频率为 0.5–100 GHz。以城市宏站视距为例，在转折距离以内，损耗中与距离有关的一项是 `22·log10(d)`；非视距时系数约为 39，下降明显更快。\n\n## 三种尺度不要混为一谈\n\n路径损耗反映较大距离上的平均变化。建筑和山体造成的阴影效应会让同一距离上的不同位置高低不一，模型通常用对数正态分布的随机项表示。多径叠加引起的快速起伏则属于小尺度衰落，移动很短的距离就可能出现。\n\n衰减快也不全是坏事：信号传不远，对邻近小区的干扰就小，频率可以在更近的地方再次使用。\n\n## 参考\n\n- [ETSI TR 138 901 V18.0.0：0.5–100 GHz 信道模型（7.4 节）](https://www.etsi.org/deliver/etsi_tr/138900_138999/138901/18.00.00_60/tr_138901v180000p.pdf)\n- [Tse 与 Viswanath：Fundamentals of Wireless Communication 第 2 章](https://web.stanford.edu/~dntse/Chapters_PDF/Fundamentals_Wireless_Communication_chapter2.pdf)\n- [ITU-R P.525：Calculation of free-space attenuation](https://www.itu.int/rec/R-REC-P.525/en)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 18
+}

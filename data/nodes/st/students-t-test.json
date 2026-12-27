@@ -1,0 +1,47 @@
+{
+  "id": "students-t-test",
+  "name": "Student's t-Test",
+  "aliases": [
+    "t 检验",
+    "学生 t 检验",
+    "Student t 检验",
+    "T-Test",
+    "Student t-Test"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "statistics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "statistical-method"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "hypothesis-testing",
+      "context": "针对总体均值的假设检验，统计量在原假设下服从或近似服从 t 分布。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "standard-deviation",
+      "context": "总体标准差未知，用样本标准差估计均值的标准误。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "normal-distribution",
+      "context": "以样本来自正态总体，或样本均值近似正态，为推导统计量分布的前提。"
+    }
+  ],
+  "summary": "总体标准差未知时，检验均值或均值差的统计方法。",
+  "description": "比较两种工艺的平均强度时，手头往往只有十几个样本，总体标准差也不知道。用样本标准差代替它会引入额外的不确定性，小样本下若仍按正态分布判断，就会低估误差。t 检验改用尾部更厚的 t 分布，样本越多，该分布越接近标准正态。\n\n统计量的形式是“观察到的均值差 ÷ 差值的标准误”，绝对值越大，数据与“没有差异”的原假设越不相容。\n\n## 三种形式\n\n- 单样本：检验一个总体的均值是否等于给定值。\n- 配对样本：两组观测一一对应，例如同一对象前后各测一次，对差值做单样本检验。\n- 独立双样本：比较两组互不相关的数据。经典做法假定两组方差相等，Welch 版本不作这一假定，并相应调整自由度。SciPy 的 `ttest_ind` 默认按等方差计算，设 `equal_var=False` 才是 Welch 检验。\n\n把配对数据误当作独立样本，会浪费信息，也违反独立性假设。\n\n## 适用条件\n\n观测应相互独立，数据近似正态，或样本量大到均值近似正态。严重偏斜且样本很小时，可以考虑秩检验或置换检验。比较三组以上不宜两两反复做 t 检验，通常先用方差分析。\n\n名称来自戈塞特，他在健力士（Guinness）酿酒厂任职时研究小样本问题，1908 年以笔名 Student 发表论文，与“学生”没有关系。\n\n## 参考\n\n- [NIST/SEMATECH 手册：Two-Sample t-Test for Equal Means](https://www.itl.nist.gov/div898/handbook/eda/section3/eda353.htm)\n- [SciPy 文档：ttest_ind](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ttest_ind.html)\n- [《科学传记辞典》：William Sealy Gosset（MacTutor 存档）](https://mathshistory.st-andrews.ac.uk/DSB/Gosset.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 52
+}

@@ -1,0 +1,47 @@
+{
+  "id": "speaker-recognition",
+  "name": "Speaker Recognition",
+  "aliases": [
+    "声纹识别",
+    "说话人识别",
+    "Voiceprint Recognition"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "networking_security"
+  ],
+  "domains": [
+    "audio-and-speech-processing",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "audio-speech-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "embeddings",
+      "context": "把长短不一的语音映射成固定长度的说话人向量，再在向量空间中比较。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cosine-similarity",
+      "context": "计算注册语音与测试语音的说话人向量夹角，作为是否同一人的打分。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "mel-frequency-cepstral-coefficients",
+      "context": "以 MFCC 等短时声学特征作为说话人模型的输入。"
+    }
+  ],
+  "summary": "根据声音特征判断说话人是谁，或核实其是否为所声称的人。",
+  "description": "声纹识别回答“谁在说话”，语音识别回答“说了什么”。前者希望忽略内容、留下嗓音特点，后者恰好相反。\n\n## 几种任务\n\n- 确认（Speaker Verification，1:1）：用户声称自己是某人，系统只判断是或否，用于身份核验。\n- 辨认（Speaker Identification，1:N）：在一批已注册的人里找出最像的一位，也可能得出“都不是”。\n- 说话人日志：把多人对话切分成“谁在什么时候说”，常被归为相邻任务。\n\n按说话内容又分为两类。文本相关系统要求念固定口令，较容易做准；文本无关系统不限内容，美国 NIST 自 1996 年起组织的说话人识别评测主要考察后者。\n\n## 工作流程\n\n用户先录一段语音完成注册，系统从中提取固定长度的说话人向量；验证时对新语音做同样处理，算出两个向量的相似度，再与阈值比较。早期常用高斯混合模型和 i-vector，后来多改用神经网络提取向量，如 x-vector 和 ECAPA-TDNN。\n\n阈值定得严，误拒增多；定得松，误放增多。两种错误率相等时的数值叫等错误率（EER），常用来比较系统，但实际部署还要按业务后果选择工作点。\n\n## 局限\n\n感冒、噪声、换麦克风和录音过短都会影响结果。声音也不是秘密，可以被录下重放，或用声音克隆仿造，所以不宜单独充当高风险操作的凭据，需要活体检测或其他验证因素配合。声纹还属于生物识别信息，收集前应确认所在法域对告知与同意的要求。\n\n## 参考\n\n- [NIST：Speaker Recognition 评测](https://www.nist.gov/itl/iad/mltg/speaker-recognition)\n- [爱丁堡大学 ASR 课程：说话人确认](https://www.inf.ed.ac.uk/teaching/courses/asr/2018-19/asr17-speaker-log.html)\n- [Speaker Recognition Based on Deep Learning: An Overview](https://arxiv.org/abs/2012.00931)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 50
+}

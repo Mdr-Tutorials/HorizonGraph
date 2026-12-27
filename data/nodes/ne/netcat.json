@@ -1,0 +1,50 @@
+{
+  "id": "netcat",
+  "name": "netcat",
+  "aliases": [
+    "netcat 网络调试工具",
+    "nc",
+    "Netcat",
+    "网络瑞士军刀"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "linux-gnu-ecosystem",
+    "tcp-ip-ecosystem",
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "networking",
+    "security",
+    "command-line-tools"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "security-and-network-tool"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "tcp",
+      "context": "默认建立 TCP 连接，把标准输入送给对端，再把收到的字节写到标准输出。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "udp",
+      "context": "加上 -u 选项后改用 UDP 收发，便于测试以 UDP 提供服务的程序。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "telnet",
+      "context": "手工连接某个端口做测试时两者都能用，netcat 不会把特殊字节当作选项处理，还能监听端口。"
+    }
+  ],
+  "summary": "在命令行里直接读写 TCP、UDP 连接的小工具，常用来测端口和传数据。",
+  "description": "Unix 里的 `cat` 把文件内容送到标准输出，netcat 对网络连接做同样的事：键盘或管道里的输入发给对方，对方发来的字节原样打印出来。它不理解 HTTP 或 SMTP，只负责搬运字节，这种“不懂”反而让它能配合几乎任何协议和脚本。\n\n## 常见用法\n\n- `nc 主机 端口` 主动建立 TCP 连接，可以手工敲协议命令，看服务端如何回应。\n- `nc -l 端口` 充当临时服务端（部分版本写作 `-l -p 端口`），检查防火墙是否放行。\n- `nc -z` 只试探端口能否连上，不发数据。\n- 一端监听并重定向到文件，另一端把文件送进管道，就能在两台机器间传文件。\n\n## 版本并不统一\n\n同一个命令名下有好几种实现。1.10 版是早期流传很广的原版；OpenBSD 重写了一份，支持 IPv6、Unix 域套接字和 SOCKS 代理，Debian 分别打包成 netcat-traditional 与 netcat-openbsd；Nmap 项目另写了 Ncat，加入 SSL。它们的参数有出入，脚本换一台机器就报错，多半是这个原因，先看手册再抄命令。\n\n## 使用边界\n\n传输默认是明文，也没有身份验证，不能替代 SSH 或 scp。它虽能逐个试端口，大范围探测仍应使用 Nmap。由于能监听端口并转交数据，入侵者也会拿它维持连接，生产服务器上出现来历不明的 nc 进程值得查一查；测试只应针对自己有权操作的系统。\n\n## 参考\n\n- [Netcat 1.10 说明文档](https://nc110.sourceforge.io/)\n- [Debian 手册：nc(1)，netcat-openbsd](https://manpages.debian.org/bookworm/netcat-openbsd/nc.1.en.html)\n- [Nmap 项目：Ncat](https://nmap.org/ncat/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 38
+}

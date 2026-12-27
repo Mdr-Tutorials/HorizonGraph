@@ -1,0 +1,63 @@
+{
+  "id": "calico",
+  "name": "Calico",
+  "aliases": [
+    "Calico 网络插件",
+    "Project Calico",
+    "Calico Open Source"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "kubernetes-ecosystem",
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "containerization",
+    "networking",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "kubernetes-network-policy",
+      "context": "由各节点上的 Felix 代理把策略转换成内核过滤规则并实际执行。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "cni",
+      "context": "提供 CNI 插件，在 Pod 创建时配置网络接口与地址。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "bgp",
+      "context": "不封装或使用 IP-in-IP 时，默认由 BGP 在节点之间分发 Pod 路由。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ebpf",
+      "context": "可选的 eBPF 数据平面能够取代基于 iptables 的标准路径和 kube-proxy。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "cilium"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "flannel",
+      "context": "两者都为 Kubernetes 提供 Pod 网络，Flannel 只管连通，Calico 还自带网络策略。"
+    }
+  ],
+  "summary": "为 Kubernetes 提供 Pod 路由与网络策略的开源网络方案。",
+  "description": "Calico 是一套开源的容器网络与网络安全方案，也支持虚拟机和裸机主机。Kubernetes 只规定 Pod 之间应当互通，具体怎么连、怎么限制，由网络插件负责；Calico 同时承担这两件事。\n\n## 连通：尽量用路由\n\n官方建议在条件允许时不使用叠加网络，直接把 Pod 地址当作可路由地址，再用 BGP 在节点间传播，这样报文不必额外封装，结构简单，也更容易排查。如果底层网络无法识别 Pod 地址（例如跨越某些公有云子网），可改用 VXLAN 或 IP-in-IP 封装，还可以只对跨子网流量封装。\n\n## 限制：策略执行\n\n每台主机上的 Felix 代理负责写入路由和访问控制规则。除了 Kubernetes 标准网络策略，Calico 还有自己的策略资源，增加了优先级、显式拒绝和全局范围，并能作用于虚拟机与主机接口。数据平面可以选择标准 Linux 方式或 eBPF，两者支持的功能并不完全相同。\n\n## 不要混淆\n\n本条指 Project Calico，即 Calico Open Source。Tigera 公司在其基础上提供 Calico Enterprise 和 Calico Cloud，部分观测、合规与多集群功能只在商业版本中出现，查文档时要留意版本标记。另外，某些托管环境只用它执行策略，Pod 组网交给云厂商自己的插件。\n\n## 参考\n\n- [Calico：About Calico](https://docs.tigera.io/calico/latest/about/)\n- [Calico：Component architecture](https://docs.tigera.io/calico/latest/reference/architecture/overview)\n- [Calico：Overlay networking](https://docs.tigera.io/calico/latest/networking/configuring/vxlan-ipip)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.tigera.io/project-calico/",
+  "abstraction_level": "application_tool",
+  "popular": 30
+}

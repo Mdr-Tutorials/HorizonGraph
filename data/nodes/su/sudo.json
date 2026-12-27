@@ -1,0 +1,48 @@
+{
+  "id": "sudo",
+  "name": "sudo",
+  "aliases": [
+    "sudo 提权命令",
+    "sudo 命令",
+    "sudoers",
+    "sudoedit"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "linux-gnu-ecosystem"
+  ],
+  "domains": [
+    "command-line-tools",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cli-and-terminal-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "least-privilege",
+      "context": "可在策略中只放行某些用户以某身份执行某些命令，不必把 root 密码交给所有人。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "unix-file-permissions",
+      "context": "可执行文件须归 root 所有并带 setuid 位，进程才能取得切换身份所需的权限。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "syslog",
+      "context": "默认通过 syslog 记录成功与失败的调用，便于追查谁执行过什么。"
+    }
+  ],
+  "summary": "让获授权用户以 root 或其他用户身份执行指定命令的工具。",
+  "description": "在类 Unix 系统里，安装软件、修改系统配置通常需要 root 权限，但长期以 root 登录既容易误操作，也难以分清是谁做的。sudo 的办法是：用户平时用普通账号，只在需要时给单条命令临时换一个身份。\n\n## 执行过程\n\n运行 `sudo 命令` 后，程序先查安全策略，确认当前用户能否以目标身份执行这条命令。默认策略 sudoers 从 `/etc/sudoers` 读取规则，通常要求输入用户自己的密码，而不是 root 的密码；验证结果默认按终端缓存 5 分钟。策略文件写错可能让所有人都无法提权，所以应使用会检查语法的 `visudo` 编辑。需要改受保护的文件时，`sudoedit` 让编辑器仍以普通用户运行，比直接用 sudo 打开编辑器更稳妥。\n\n## 边界\n\n- 它与 `su` 不同：`su` 切换到另一个账号的会话，通常要知道对方密码；sudo 按策略授权单条命令。\n- 能限制命令不等于安全。若允许执行的程序可以再启动 shell，如某些编辑器，用户就等于拿到了完整的 root 权限。\n- `sudo echo x > 文件` 里的重定向由当前 shell 完成，并未提权。\n\n据官网记载，sudo 约在 1980 年由 Bob Coggeshall 与 Cliff Spencer 在纽约州立大学布法罗分校写成，后来经多人改写，现采用 ISC 风格许可证。\n\n## 参考\n\n- [Sudo Manual](https://www.sudo.ws/docs/man/sudo.man/)\n- [Sudoers Manual](https://www.sudo.ws/docs/man/sudoers.man/)\n- [A Brief History of Sudo](https://www.sudo.ws/about/history/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "official_site": "https://www.sudo.ws/",
+  "abstraction_level": "application_tool",
+  "popular": 60
+}

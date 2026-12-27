@@ -1,0 +1,59 @@
+{
+  "id": "afl-plus-plus",
+  "name": "AFL++",
+  "display_primary": "AFL++",
+  "display_secondary": "覆盖率引导的模糊测试器",
+  "aliases": [
+    "AFL++ 模糊测试器",
+    "AFLplusplus",
+    "American Fuzzy Lop plus plus"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "native-cpp-ecosystem",
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "software-testing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "testing-and-quality-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "fuzzing"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "coverage-instrumentation",
+      "context": "在编译期给目标程序插桩，据此判断某个输入是否触发了新的执行路径。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "qemu",
+      "context": "没有源码时，借助 QEMU 模式对二进制程序动态插桩后再做模糊测试。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "address-sanitizer",
+      "context": "可带 ASan 编译目标，让不会立即崩溃的内存错误也能被发现。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "libfuzzer",
+      "context": "同为覆盖率引导的模糊测试引擎，AFL++ 以独立进程驱动目标，libFuzzer 链接进被测程序。"
+    }
+  ],
+  "summary": "社区维护的覆盖率引导模糊测试器，由 AFL 派生而来。",
+  "description": "AFL++ 是一款覆盖率引导的模糊测试工具。它不断生成变形的输入喂给程序，观察是否崩溃或挂起，用来发现解析图片、压缩包、网络报文等代码中的内存错误。与盲目随机输入不同，它会记录每个输入走过哪些分支：触发新路径的样本被保留下来继续变异，测试因此逐步深入程序内部。\n\n## 和原版 AFL 的关系\n\nAFL（American Fuzzy Lop）由 Michał Zalewski 开发，它把编译期插桩与遗传式的样本筛选结合起来，配置简单，找出过大量真实漏洞。据 AFL++ 官网，原版自 2017 年 11 月起长期没有更新，社区于是在其基础上建立 AFL++，把学术界和其他分支的改进合并进来，例如更好的种子调度、更多变异策略，以及可自行编写的变异器接口。AFL 的官网也推荐读者关注 AFL++。\n\n## 使用方式\n\n有源码时，用它提供的编译器包装程序重新编译目标；没有源码时，可以通过 QEMU、Unicorn 等模式测试二进制。准备一批体积小、有代表性的初始样本，并把目标改成持久模式，在同一进程内反复执行，通常能明显提高速度。\n\n## 局限\n\n模糊测试只能证明存在错误，跑很久没有崩溃不代表程序正确。校验和、加密或严格的语法会挡住随机变异，需要补充字典或专门的变异器；逻辑错误若不引发崩溃，也要另写断言才能暴露。\n\n## 参考\n\n- [AFL++ 官网：Overview](https://aflplus.plus/)\n- [USENIX WOOT 2020：AFL++ 论文](https://www.usenix.org/conference/woot20/presentation/fioraldi)\n- [AFL 原项目主页](https://lcamtuf.coredump.cx/afl/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://aflplus.plus/",
+  "abstraction_level": "application_tool",
+  "popular": 22
+}

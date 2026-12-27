@@ -1,0 +1,48 @@
+{
+  "id": "super-resolution",
+  "name": "Super-Resolution",
+  "abbreviation": "SR",
+  "aliases": [
+    "图像超分辨率",
+    "超分辨率重建",
+    "超分",
+    "Image Super-Resolution"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "computer-vision",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "computer-vision-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cnn",
+      "context": "SRCNN 以卷积网络端到端学习从低分辨率到高分辨率图像的映射。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "generative-adversarial-network",
+      "context": "SRGAN 用对抗损失补出更自然的纹理，缓解均方误差带来的过度平滑。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "psnr",
+      "context": "以重建图与原图的峰值信噪比衡量像素失真，是论文中的常规指标。"
+    }
+  ],
+  "summary": "由低分辨率图像或视频重建高分辨率结果的任务。",
+  "description": "把 480p 画面放大到 1080p，多出来的像素从哪里来？双三次插值只在已有像素间平滑过渡，不会增加细节。超分辨率试图推断原本可能存在的边缘与纹理。这是一个不适定问题：许多不同的高清图缩小后会得到同一张低清图，答案必须依靠先验知识挑选。\n\n2014 年前后的 SRCNN 证明卷积网络可以直接学习这种映射。训练样本通常由高清图人工缩小得到，若退化方式只有双三次下采样，模型遇到真实照片的模糊、噪声和压缩痕迹时就会表现不佳；[Real-ESRGAN](https://arxiv.org/abs/2107.10833) 等工作因此在合成数据中模拟更复杂的多重退化。视频超分还可以汇集相邻帧的信息，前提是先把运动对齐。\n\n## 清晰与忠实不是一回事\n\n以像素误差为目标的模型 PSNR 较高，看上去却偏糊；加入对抗损失后观感更锐利，数值反而可能下降。Blau 与 Michaeli 从理论上证明，失真与感知质量之间存在取舍，两者不能同时任意提高。\n\n这也意味着放大后出现的文字、车牌或面部细节可能是模型编造的，不能当作证据。游戏中的 NVIDIA DLSS 和 AMD FSR 2 等时域方案面向实时渲染，还能利用引擎提供的运动信息，与单纯处理成品图像的方法条件不同。\n\n## 参考\n\n- [Image Super-Resolution Using Deep Convolutional Networks（SRCNN）](https://arxiv.org/abs/1501.00092)\n- [Photo-Realistic Single Image Super-Resolution Using a GAN（SRGAN）](https://arxiv.org/abs/1609.04802)\n- [The Perception-Distortion Tradeoff](https://arxiv.org/abs/1711.06077)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 40
+}

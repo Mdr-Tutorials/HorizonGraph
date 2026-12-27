@@ -1,0 +1,41 @@
+{
+  "id": "web-shell",
+  "name": "Web Shell",
+  "aliases": [
+    "网站后门",
+    "WebShell",
+    "网页后门"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "backdoor",
+      "context": "以服务器端脚本的形式驻留，是经 Web 访问的一类后门。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "http",
+      "context": "把操作者的指令和执行结果夹在普通的 HTTP 请求与响应里，与正常网站流量混在一起。"
+    }
+  ],
+  "summary": "被放到 Web 服务器上、可经网页请求远程操控主机的恶意脚本。",
+  "description": "网站服务器会执行目录中的脚本并把结果返回给访问者。攻击者若能放进一个自己的脚本，就等于多了一个遥控入口：带着特定参数访问它，便可浏览文件、执行命令或继续攻击内网。这种脚本叫 Web Shell。\n\n它不是漏洞，而是入侵之后留下的东西。文件上传限制不严、应用存在远程代码执行、管理口令泄露，都可能让它落地。一旦放好，即使原来的漏洞已经修补，后门仍然能用，所以只打补丁不算处理完毕。\n\n## 为什么不易发现\n\n通信走的是网站本来就开放的端口，防火墙不会拦；文件可能只有寥寥几行，或者嵌在正常页面之中，也常经过混淆。基于固定特征的查杀因此容易漏掉。\n\n## 检测思路\n\n- 把网站目录与已知正常的版本逐一比对，找出新增或改动的脚本，这比搜索可疑字符更可靠。\n- 留意 Web 服务进程启动命令行解释器或系统工具，正常网站很少需要这样做。\n- 从访问日志中找孤立页面：只有个别地址访问，没有其他页面链接过来，却频繁收到请求。\n\n## 预防与处置\n\n让 Web 服务账户无权写入会被执行的目录，上传的文件存放在不解析脚本的位置，并给服务进程最低限度的权限。发现之后不要一删了事，应保留样本和日志，查清进入途径，检查是否还有其他后门、凭据是否已经泄露，必要时用可信来源重建服务器。\n\n仅面向内网的管理系统同样会被植入，不能因为没有对外开放就排除在检查之外。\n\n## 参考\n\n- [MITRE ATT&CK T1505.003：Web Shell](https://attack.mitre.org/techniques/T1505/003/)\n- [NSA Cybersecurity：Web Shell 检测与缓解指南](https://github.com/nsacyber/Mitigating-Web-Shells)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 40
+}

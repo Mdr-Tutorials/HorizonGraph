@@ -1,0 +1,51 @@
+{
+  "id": "new-relic",
+  "name": "New Relic",
+  "aliases": [
+    "New Relic 可观测平台",
+    "New Relic One"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "cloud_native",
+    "devops_tooling"
+  ],
+  "domains": [
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "saas"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "application-performance-monitoring",
+      "context": "用各语言的探针采集事务、错误与耗时，是平台的核心能力之一。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "observability",
+      "context": "把指标、事件、日志与追踪汇入同一数据库，供查询、画图和告警。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "opentelemetry",
+      "context": "可以直接接收 OpenTelemetry 采集的遥测数据，不必使用专有探针。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "pagerduty",
+      "context": "告警触发后可把通知发送到 PagerDuty，由其安排值班人员响应。"
+    }
+  ],
+  "summary": "集应用性能监控、基础设施监控、日志与告警于一体的 SaaS 平台。",
+  "description": "New Relic 是一个以 SaaS 形式提供的可观测平台，提供它的公司也叫 New Relic，这里讲的是产品。它要回答的是线上系统最常见的疑问：页面为什么变慢，错误出在哪个服务，是代码问题还是机器资源不足。\n\n## 数据怎样进来\n\n应用侧通常安装对应编程语言的探针（agent），由它记录请求耗时、数据库调用和异常；主机、容器和云服务由基础设施监控采集；浏览器监控则收集真实用户的页面加载与脚本错误。不想绑定专有探针的团队，也可以用 OpenTelemetry 或 Prometheus 的数据接入。\n\n这些数据存入平台自己的数据库 NRDB，用一种类似 SQL 的语言 NRQL 查询。平台内置的图表本身就由 NRQL 驱动，所以用户可以从现成图表出发改写查询，再把它做成仪表盘或告警条件。\n\n## 边界\n\n它与 Prometheus 加 Grafana 这类自建方案的主要差别在于托管：不用自己维护存储和升级，但遥测数据要送到服务商，接入前应评估数据量、保留期限与敏感字段。平台也提供 AI 生成的告警摘要与可能原因，但官方文档提醒这些只是排查建议，不是已经确认的根因。分析的依据终究是采集到的信号，没有埋点的代码路径，在图上同样看不见。\n\n告警只负责发现异常，把通知排给谁、无人响应时如何升级，常交给 PagerDuty 一类值班工具处理。\n\n## 参考\n\n- [New Relic 文档：Get started with New Relic](https://docs.newrelic.com/docs/new-relic-solutions/get-started/intro-new-relic/)\n- [New Relic 文档：NRQL 入门](https://docs.newrelic.com/docs/nrql/get-started/introduction-nrql-new-relics-query-language/)\n- [New Relic 文档：OpenTelemetry 与 New Relic](https://docs.newrelic.com/docs/opentelemetry/opentelemetry-introduction/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://newrelic.com/",
+  "abstraction_level": "application_tool",
+  "popular": 28
+}

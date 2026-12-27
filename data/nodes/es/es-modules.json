@@ -1,0 +1,52 @@
+{
+  "id": "es-modules",
+  "name": "ES Modules",
+  "display_primary": "ES 模块",
+  "display_secondary": "ES Modules",
+  "aliases": [
+    "ES 模块",
+    "ECMAScript 模块",
+    "ECMAScript Modules",
+    "JavaScript 模块",
+    "ES6 模块"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "node-js-ecosystem",
+    "web_frontend"
+  ],
+  "domains": [
+    "web-development",
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "api-specification"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "javascript",
+      "context": "导入导出语法与链接、求值规则写在 ECMAScript 语言规范之内。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "ecma-international",
+      "context": "所在的 ECMA-262 标准由 Ecma International 发布，TC39 委员会负责制订。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "modular-programming",
+      "context": "以 import 与 export 语句声明依赖和公开的绑定，为 JavaScript 提供语言级模块。"
+    }
+  ],
+  "summary": "ECMAScript 标准自带的模块系统，用 import 与 export 声明依赖。",
+  "description": "随 ES2015（ECMAScript 第 6 版）进入语言标准的 ES 模块，让 JavaScript 第一次有了自己的模块语法。一个文件用 `export` 公开变量、函数或类，另一个文件用 `import` 取用，社区常把它简写为 ESM。\n\n## 语法为什么要“死板”\n\n`import` 声明只能写在顶层，路径必须是字符串字面量。这样引擎和构建工具不必执行代码，就能先画出完整的依赖图，再下载、链接、求值。打包器能剔除没用到的导出，也得益于此。真要按需加载，可以改用返回 Promise 的 `import()`。\n\n导入得到的是只读的活绑定，不是一份拷贝：导出方改了变量，导入方能看到新值，但自己不能给它重新赋值。模块默认处于严格模式，同一模块即使被多处引用也只求值一次，顶层还可以使用 `await`。\n\n## 在不同环境里\n\n浏览器通过 `<script type=\"module\">` 识别模块，默认延迟执行，跨源加载要符合 CORS。Node.js 同时支持 CommonJS，靠文件扩展名和 `package.json` 的 `type` 字段区分；它要求相对路径写全扩展名。\n\n两套系统可以互操作，但并不对称：`import` 能加载 CommonJS 模块，`require()` 则只能加载不含顶层 `await` 的 ES 模块，而且需要较新的 Node.js 版本。\n\n## 参考\n\n- [ECMA-262：脚本与模块](https://tc39.es/ecma262/multipage/ecmascript-language-scripts-and-modules.html)\n- [MDN：import 声明](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import)\n- [Node.js 文档：ECMAScript 模块](https://nodejs.org/api/esm.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "official_site": "https://tc39.es/ecma262/multipage/ecmascript-language-scripts-and-modules.html",
+  "abstraction_level": "runtime_vm",
+  "popular": 42
+}

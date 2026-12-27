@@ -1,0 +1,49 @@
+{
+  "id": "xv6",
+  "name": "xv6",
+  "aliases": [
+    "xv6 教学操作系统",
+    "xv6-riscv"
+  ],
+  "type": "architecture",
+  "ecosystems": [
+    "operating_systems",
+    "risc-v-ecosystem"
+  ],
+  "domains": [
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "operating-system-platform"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "operating-system"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "unix",
+      "context": "重新实现第六版 Unix，大体沿用其结构与风格，但改用 ANSI C 编写并面向多核 RISC-V。"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "risc-v"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "wal",
+      "context": "文件系统先把一次系统调用的全部磁盘写入记进日志并提交，再写回原位，崩溃后按日志恢复。"
+    }
+  ],
+  "summary": "MIT 为操作系统课编写的类 Unix 小型教学内核。",
+  "description": "xv6 是 MIT 为讲授操作系统而写的一个小内核。真实的 Linux 代码量太大，学生很难通读；xv6 把范围收窄到能在一个学期里读完、改动的程度，又保留了一个可以实际启动、能运行 shell 的完整系统。\n\n它参照的是 Dennis Ritchie 与 Ken Thompson 的第六版 Unix（v6），沿用其结构和风格，用 ANSI C 重新实现。项目始于 2006 年夏天，后来移植到 RISC-V，现行版本面向多核 RISC-V 处理器，通常放在 QEMU 模拟器里运行。\n\n## 能从中看到什么\n\n内核采用宏内核结构，包含进程与上下文切换、页表、陷入与系统调用、锁、管道、带日志的文件系统。对应的 fork、exec、pipe 等接口与 Unix 一致，所以学到的概念可以直接对照真实系统。配套书《xv6: a simple, Unix-like teaching operating system》按章节解释源码，每章末尾的 “Real world” 小节说明实际系统在哪些地方做得更复杂。\n\n## 边界\n\n维护者明确表示，相比新功能，他们更看重简化和讲清楚。因此它缺少大量驱动、权限管理和性能优化，不适合当作生产系统。\n\nxv6 指的是这份代码；使用它的 MIT 课程曾用编号 6.S081，现为 6.1810，实验题属于课程而不是内核本身。动手前最好先会 C 语言，并了解一点汇编。\n\n## 参考\n\n- [mit-pdos/xv6-riscv 源码仓库](https://github.com/mit-pdos/xv6-riscv)\n- [MIT 6.1810：xv6 介绍页](https://pdos.csail.mit.edu/6.1810/2025/xv6.html)\n- [xv6 配套书（RISC-V 版，2025 年）](https://pdos.csail.mit.edu/6.828/2025/xv6/book-riscv-rev5.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/mit-pdos/xv6-riscv",
+  "abstraction_level": "kernel_os",
+  "popular": 22
+}

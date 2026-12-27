@@ -1,0 +1,56 @@
+{
+  "id": "apache-solr",
+  "name": "Apache Solr",
+  "aliases": [
+    "Solr 搜索平台",
+    "Solr",
+    "SolrCloud"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "database-ecosystem",
+    "jvm-ecosystem"
+  ],
+  "domains": [
+    "information-retrieval",
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-product"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "full-text-search"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "apache-lucene",
+      "context": "索引与检索的底层能力来自 Lucene，Solr 在其上提供服务接口与集群管理。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "apache-software-foundation",
+      "context": "由 Apache 软件基金会下的 Solr 项目管理委员会（PMC）负责发布版本与治理项目。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "apache-zookeeper",
+      "context": "SolrCloud 模式用 ZooKeeper 保存配置、跟踪节点状态并协调集群。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "elasticsearch"
+    }
+  ],
+  "summary": "基于 Lucene 的开源企业搜索服务器。",
+  "description": "Lucene 是供程序调用的检索库，Solr 则把它包装成可独立运行的搜索服务。应用通过 HTTP 把 JSON、XML 或 CSV 文档送进来建立索引，再用 HTTP 发起查询，不必直接编写 Lucene 代码。\n\n它在全文匹配之外，还提供分面统计、拼写建议、自动补全、地理位置检索和富文档解析等功能。“分面”就是购物网站侧栏里按品牌、价格列出数量并继续筛选的那种导航。字段类型和分词方式写在 schema 中，也可以先用无 schema 模式试验，稳定后再固定下来。\n\n## 集群怎样组织\n\n索引可拆成多个分片以容纳更多文档，每个分片又可有多个副本，用来容错和分担查询。SolrCloud 模式借助 ZooKeeper 保存配置、跟踪节点并在主副本失效时选出新的主副本。官方也保留用户自管模式，但分片路由和故障转移要自己处理。\n\n## 选型时的边界\n\nSolr 与 Elasticsearch 都建立在 Lucene 之上，主要差别在接口、运维方式和周边工具，不能仅凭底层库判断谁更快。新版 Solr 支持用 HNSW 图检索稠密向量，因此“只能做关键词搜索”的说法已经过时。它适合作为搜索层，通常不充当需要严格事务的主数据库。\n\n## 参考\n\n- [Apache Solr：Features](https://solr.apache.org/features.html)\n- [Solr Reference Guide：Solr Cluster Types](https://solr.apache.org/guide/solr/latest/deployment-guide/cluster-types.html)\n- [Solr Reference Guide：Dense Vector Search](https://solr.apache.org/guide/solr/latest/query-guide/dense-vector-search.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://solr.apache.org/",
+  "abstraction_level": "application_tool",
+  "popular": 46
+}

@@ -1,0 +1,46 @@
+{
+  "id": "apache-dolphinscheduler",
+  "name": "Apache DolphinScheduler",
+  "aliases": [
+    "海豚调度",
+    "DolphinScheduler",
+    "EasyScheduler"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "big-data-ecosystem"
+  ],
+  "domains": [
+    "data-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-and-content-tool"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "directed-acyclic-graph",
+      "context": "工作流以有向无环图定义，Master 按图切分任务并依次提交。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "apache-zookeeper",
+      "context": "用作注册中心，承担节点监测、容错与分布式锁；也可换成 JDBC 或 etcd 实现。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "apache-software-foundation",
+      "context": "2019 年进入 Apache 孵化器，2021 年毕业为顶级项目。"
+    }
+  ],
+  "summary": "以可视化 DAG 编排数据任务的分布式工作流调度平台。",
+  "description": "每天凌晨先同步业务库，再跑清洗，最后出报表，其中一步失败还得重跑下游，这类活用 cron 很快就管不住。DolphinScheduler 提供的是带依赖关系的任务编排：在网页上拖出节点、连好线，平台负责定时触发、重试、告警和补数。\n\n它最初由易观（Analysys）开发，曾用名 EasyScheduler，2019 年进入 Apache 孵化器，2021 年成为顶级项目。\n\n## 去中心化的双层结构\n\nMasterServer 切分 DAG、提交任务并监控状态，WorkerServer 真正执行任务并提供日志服务，两者都可以部署多台。节点启动后在注册中心登记临时节点。某台 Master 失联时，其余 Master 接管它负责的工作流；某台 Worker 失联时，由负责相应工作流的 Master 重新提交任务。注册中心可选 ZooKeeper、JDBC 或 etcd。\n\n## 与 Airflow 的取舍\n\n两者都用有向无环图描述依赖。Airflow 以 Python 代码定义流程，便于版本控制和动态生成；DolphinScheduler 以网页拖拽为主，同时提供 Python SDK 和开放 API，对不写 Python 的团队更容易上手。\n\n## 边界\n\n调度平台只决定何时、按什么顺序运行，计算仍由 Spark、Flink 或 SQL 引擎完成。任务可设置失败自动重试，因此脚本应当写成重复执行也不会产生重复数据。\n\n## 参考\n\n- [DolphinScheduler 系统架构设计](https://github.com/apache/dolphinscheduler/blob/dev/docs/docs/en/architecture/design.md)\n- [ASF：DolphinScheduler 成为顶级项目](https://news.apache.org/foundation/entry/the-apache-software-foundation-announces75)\n- [孵化状态页](https://incubator.apache.org/projects/dolphinscheduler.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://dolphinscheduler.apache.org/",
+  "abstraction_level": "application_tool",
+  "popular": 30
+}

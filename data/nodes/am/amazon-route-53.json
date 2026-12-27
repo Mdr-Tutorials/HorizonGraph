@@ -1,0 +1,52 @@
+{
+  "id": "amazon-route-53",
+  "name": "Amazon Route 53",
+  "aliases": [
+    "Route 53 域名服务",
+    "Route 53",
+    "亚马逊 Route 53",
+    "Route53"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "public-cloud-ecosystem",
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "cloud-infrastructure",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cloud-and-infra-service"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "aws"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "dns"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "anycast",
+      "context": "权威域名服务器部署在全球任播网络上，查询由网络状况较优的位置应答。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "failover",
+      "context": "故障转移路由策略结合健康检查，主端点不健康时改为返回备用端点。"
+    }
+  ],
+  "summary": "AWS 的域名服务，提供域名注册、权威解析与健康检查。",
+  "description": "Route 53 把三件通常分开办理的事放在一起：注册域名、回答该域名的 DNS 查询、检查后端是否健康。三项可以单独使用，例如域名在别处注册，只把解析托管过来。\n\n## 托管区与别名记录\n\n一个域名的记录集中放在“托管区”里，概念上对应传统的区域文件。公有托管区面向互联网，私有托管区只在指定的 VPC 内生效。除标准记录类型外，它还有自己的扩展“别名记录”，可以指向 CloudFront 分发、负载均衡器等 AWS 资源。标准的 CNAME 不能放在区域顶点，也就是 example.com 本身，别名记录可以，这是它最常见的用途。\n\n## 用解析做流量调度\n\n路由策略决定同一个名字返回什么答案：简单、加权、按延迟、按地理位置、按地理邻近度、按来源 IP 段、多值应答、主备故障转移等。配合健康检查，失效的端点会从答案中撤下。\n\n需要留意的是，它调度的是“解析结果”，不是连接。客户端和递归解析器会按 TTL 缓存旧答案，切换不会对所有用户同时生效，已经建立的连接也不受影响。需要逐请求分流时，仍要靠负载均衡器或代理。\n\n## 参考\n\n- [AWS：Choosing a routing policy](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html)\n- [AWS：Choosing between alias and non-alias records](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resource-record-sets-choosing-alias-non-alias.html)\n- [AWS：Amazon Route 53 FAQs](https://aws.amazon.com/route53/faqs/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://aws.amazon.com/route53/",
+  "abstraction_level": "application_tool",
+  "popular": 42
+}

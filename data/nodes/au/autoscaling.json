@@ -1,0 +1,43 @@
+{
+  "id": "autoscaling",
+  "name": "Autoscaling",
+  "aliases": [
+    "弹性伸缩",
+    "自动伸缩",
+    "自动扩缩容",
+    "Auto Scaling",
+    "Automatic Scaling"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cloud_native",
+    "public-cloud-ecosystem"
+  ],
+  "domains": [
+    "cloud-infrastructure"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-architecture"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "horizontal-scaling",
+      "context": "最常见的动作是按负载增加或减少同类实例的数量。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "load-balancing",
+      "context": "处理在线请求的服务扩容后，要由负载均衡把流量分给新增实例，缩减前也要先停止分配请求。"
+    }
+  ],
+  "summary": "依据负载或计划自动调整计算资源数量或规格的机制。",
+  "description": "弹性伸缩让系统依据实际需求自动增减资源。白天访问量高、夜里很少人使用的网站，若始终按高峰配置机器会浪费，按平均值配置又会在高峰变慢。伸缩机制定期查看指标，在设定范围内调整容量。\n\n## 方向与依据\n\n横向伸缩改变实例数量，纵向伸缩改变单个实例的规格。后者常需重启或迁移，因此自动化程度通常较低。触发依据可以是 CPU 利用率、请求数、队列长度，也可以是固定时间表。目标跟踪是常见策略：指定“平均 CPU 维持在 50%”，由系统推算应有多少实例。\n\n## 让它稳定工作\n\n实例从启动到能接请求需要时间，指标也有延迟，突发流量可能在扩容完成之前就已压垮服务，可以预留余量或提前按计划扩容。扩容和缩容阈值若靠得太近，系统会来回增减，这叫抖动，一般以拉开阈值和设置冷却时间来缓解。最小与最大数量也要设好，前者保证底线，后者防止异常请求推高账单。\n\n## 哪些瓶颈靠它解决不了\n\n应用若把会话存在本机，缩容就会丢失状态；瓶颈若在数据库，多开 Web 服务器只会增加数据库压力。Kubernetes 的 HPA 和 VPA 是面向 Pod 的具体机制，集群还需另一层节点伸缩来补充机器。弹性伸缩也不能代替容量规划，配额上限和依赖系统的承载能力仍要预先估算。\n\n## 参考\n\n- [Microsoft Learn：Autoscaling Guidance](https://learn.microsoft.com/en-us/azure/architecture/best-practices/auto-scaling)\n- [Kubernetes：Autoscaling Workloads](https://kubernetes.io/docs/concepts/workloads/autoscaling/)\n- [AWS：Target tracking scaling policies](https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "framework_library",
+  "popular": 48
+}

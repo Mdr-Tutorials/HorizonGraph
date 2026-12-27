@@ -1,0 +1,44 @@
+{
+  "id": "sigmoid-function",
+  "name": "Sigmoid Function",
+  "aliases": [
+    "Sigmoid 函数",
+    "S 型函数",
+    "逻辑斯谛函数",
+    "Logistic 函数",
+    "Logistic Function",
+    "Logistic Sigmoid"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "dl-framework-ecosystem"
+  ],
+  "domains": [
+    "deep-learning",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "activation-function"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "softmax-function",
+      "context": "先理解二分类下的 Sigmoid，更容易看懂把它推广到多类的 Softmax。"
+    }
+  ],
+  "summary": "把任意实数平滑压缩到 0 与 1 之间的 S 形函数。",
+  "description": "模型算出的分数可以是任意实数，而概率必须落在 0 和 1 之间。Sigmoid 函数完成的就是这个换算：σ(z) = 1 / (1 + e^(−z))。z 等于 0 时结果是 0.5，z 越大越接近 1，越小越接近 0，曲线呈 S 形。\n\n严格说，“sigmoid”泛指一类 S 形曲线，机器学习里不加说明时通常指上面这个逻辑斯谛函数。\n\n## 用在哪里\n\n- 二分类输出层：逻辑回归用它把线性得分变成正类概率。\n- 多标签分类：每个标签各用一个 Sigmoid，彼此独立，概率之和不必为 1。\n- 门控结构：需要一个 0 到 1 之间的“开关”来控制信息通过多少时。\n\n## 为什么隐藏层很少再用它\n\n它的导数是 σ(z)(1 − σ(z))，最大也只有 1/4，并且当 |z| 较大时曲线变平，导数趋近于 0，这叫饱和。反向传播要把各层导数连乘，层数一多，传到前面的梯度就会迅速缩小。ReLU 在正半轴的斜率恒为 1，GELU 在输入较大时也接近 1，因此在深层网络的隐藏层更常见。\n\n双曲正切 Tanh 可以看作它的平移缩放版本：tanh(z) = 2σ(2z) − 1，输出在 −1 到 1 之间且以零为中心，导数最大为 1，但两端同样会饱和。\n\n## 参考\n\n- [Dive into Deep Learning：多层感知机与激活函数](https://d2l.ai/chapter_multilayer-perceptrons/mlp.html)\n- [PyTorch：torch.nn.Sigmoid](https://docs.pytorch.org/docs/2.9/generated/torch.nn.Sigmoid.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 52
+}

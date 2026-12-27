@@ -1,0 +1,54 @@
+{
+  "id": "secure-reliable-transport",
+  "name": "Secure Reliable Transport",
+  "aliases": [
+    "安全可靠传输协议",
+    "SRT",
+    "SRT 协议",
+    "Haivision SRT"
+  ],
+  "abbreviation": "SRT",
+  "type": "protocol",
+  "ecosystems": [
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "multimedia-codecs",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "transport-protocol"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "udp",
+      "context": "全部数据与控制包都承载在 UDP 之上，由协议自身负责确认和重传。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "automatic-repeat-request",
+      "context": "接收端发现缺包后请求重发，是其主要的丢包恢复手段。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "error-correcting-code",
+      "context": "可选用前向纠错，在不等待重传的情况下恢复部分丢失的数据包。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "aes",
+      "context": "以 AES 加密媒体载荷，密钥长度可为 128、192 或 256 位。"
+    }
+  ],
+  "summary": "基于 UDP、面向公网低延迟音视频传输的开源协议。",
+  "description": "把体育场的直播信号经公网送回演播室，会同时遇到丢包、抖动和延迟三道难题。TCP 能补齐数据，却可能让后面的画面一直等；裸 UDP 不等待，丢了就花屏。SRT 在 UDP 之上取中间路线：允许重传，但只在规定的延迟预算内重传。\n\n收发双方约定一个延迟窗口。接收端用这段缓冲发现缺口并请求重发，再按原始时间戳交付，使端到端延迟保持稳定。来不及播放的包会被放弃，避免一处丢失拖住整条流。协议还支持前向纠错和 AES 载荷加密，连接可由一方呼叫、另一方监听，也可双方同时会合。\n\n## 来历与地位\n\nSRT 由 Haivision 开源，核心机制源自面向大文件传输的 UDT 协议，后来加入直播所需的时序、加密等能力。它有公开的 IETF 个人草案，但该草案已过期，并没有成为 RFC，不宜称为互联网标准。\n\nSRT 只负责传输，不规定画面用哪种编码。它适合两点之间的信号传送，要面向海量观众分发，通常还会转成 HLS 等格式。名称也有两处易混：扩展名 .srt 是 SubRip 字幕，SRTP 则是为 RTP 加密的另一协议。\n\n## 参考\n\n- [Haivision/srt 源码仓库](https://github.com/Haivision/srt)\n- [SRT 协议草案（draft-sharabayko-srt-01）](https://datatracker.ietf.org/doc/html/draft-sharabayko-srt-01)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/Haivision/srt",
+  "abstraction_level": "runtime_vm",
+  "popular": 28
+}

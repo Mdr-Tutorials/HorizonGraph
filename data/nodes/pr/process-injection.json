@@ -1,0 +1,34 @@
+{
+  "id": "process-injection",
+  "name": "Process Injection",
+  "aliases": [
+    "进程注入"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "virtual-memory",
+      "context": "多数手法要在目标进程的虚拟地址空间中写入或映射内容，再让其线程执行。"
+    }
+  ],
+  "summary": "让自己的代码在另一个正在运行的进程地址空间内执行的技术。",
+  "description": "操作系统让每个进程拥有独立的地址空间，一般情况下互不干扰。进程注入则设法把代码放进另一个活着的进程，并让它在那里运行。对攻击者有两层好处：动作看起来出自浏览器或系统服务，躲过只看进程名的检查；同时还能读到目标的内存，或借用它的网络访问和权限。\n\n## 它为什么行得通\n\n主流系统都保留了合法的跨进程接口，供调试器、性能分析器、输入法和辅助功能使用。Windows 允许有权限的程序在别的进程里分配和写入内存，Linux 有 ptrace，动态链接器也支持预先加载指定的库。注入大多是对这些功能的滥用，而不一定依赖某个漏洞。MITRE ATT&CK 将其编为 T1055，按平台和手法列出多种子技术。\n\n## 检测与限制\n\n单独看某个接口调用很难定性，防守方更关注组合：一个与目标毫无关系的程序打开了它、写入内容，随后目标里出现新的执行流；或者内存中有可执行区域，却找不到对应的磁盘文件。端点检测产品多从这类行为序列入手。\n\n系统层面也能收紧。Linux 的 Yama 模块提供 ptrace_scope 设置，取 1 时进程默认只能附加到自己的后代，取 2 时须具备相应的特权能力，取 3 则完全禁止附加。SELinux、AppArmor 可以进一步限定进程之间的访问。\n\n## 与相近概念的区别\n\n命令注入和 SQL 注入是把输入混进将要解释的语句，与这里的“注入”只是同名。以调试为目的附加到自己的程序，用的是同一批接口，但属于正常用途。\n\n## 参考\n\n- [MITRE ATT&CK T1055：进程注入](https://attack.mitre.org/techniques/T1055/)\n- [Linux 内核文档：Yama 与 ptrace_scope](https://www.kernel.org/doc/html/latest/admin-guide/LSM/Yama.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "kernel_os",
+  "popular": 35
+}

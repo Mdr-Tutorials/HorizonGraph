@@ -1,0 +1,35 @@
+{
+  "id": "coreference-resolution",
+  "name": "Coreference Resolution",
+  "aliases": [
+    "共指消解",
+    "指代消解",
+    "Coref"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "natural-language-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "natural-language-processing-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "embeddings",
+      "context": "神经方法把候选片段编码成向量，再给片段两两之间的共指可能性打分。"
+    }
+  ],
+  "summary": "找出文本中指向同一对象的各种说法，并把它们归为一组。",
+  "description": "“小陈把报告交给经理，因为她明天要出差。”这里的“她”是谁？人能凭常识猜，程序却必须明确回答。共指消解要做的，就是把“小陈”“她”“这位分析师”等指向同一对象的说法串成一条共指链。\n\n任务可拆成两步：先找出文中的提及，包括人名、代词和名词短语，再判断哪些提及属于同一组。早期常用的“提及对”方法对每两个提及做一次二分类，简单，却不会直接比较几个候选先行词哪个更好；“提及排序”改为让所有候选同场竞争，并允许答案是“前面没有出现过”。2017 年的端到端模型进一步省去句法分析器，把所有文本片段都当作潜在提及，联合完成两步。\n\n它对对话和翻译很实用。用户说“订第二个”，系统得知道指的是哪趟航班；西班牙语常省略主语，译成英语时要从上文找回人物才能选对 he 或 she。\n\n评测常用 CoNLL-2012 任务的数据，成绩取 MUC、B³ 和 CEAF 三种指标的 F1 平均。代词的正确指向有时完全取决于世界知识，Winograd 模式题就是专为此设计的难例。\n\n与它最易混淆的是实体链接：共指消解只回答“文中这几处说的是同一个人”，并不说明这个人是知识库里的哪一位。\n\n## 参考\n\n- [Speech and Language Processing 第 24 章：Coreference Resolution and Entity Linking](https://web.stanford.edu/~jurafsky/slp3/24.pdf)\n- [End-to-end Neural Coreference Resolution](https://aclanthology.org/D17-1018/)\n- [CoNLL-2012 Shared Task](https://aclanthology.org/W12-4501/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 24
+}

@@ -1,0 +1,59 @@
+{
+  "id": "ardupilot",
+  "name": "ArduPilot",
+  "aliases": [
+    "ArduPilot 开源自动驾驶仪",
+    "ArduPilot 飞控",
+    "ArduCopter",
+    "ArduPlane"
+  ],
+  "type": "framework",
+  "ecosystems": [
+    "robotics-ecosystem",
+    "embedded-ecosystem"
+  ],
+  "domains": [
+    "robotics",
+    "embedded-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "engineering-and-scientific-framework"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "mavlink",
+      "context": "飞控固件与 Mission Planner 等地面站之间以 MAVLink 消息交换遥测、任务和参数。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "hardware-abstraction-layer",
+      "context": "AP_HAL 定义统一的板级接口，再由 ChibiOS、ESP32、Linux 等子目录分别实现。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "extended-kalman-filter",
+      "context": "EKF3 融合陀螺仪、加速度计、磁罗盘、GPS 与气压计，估计姿态、速度和位置。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "gpl-3-0",
+      "context": "固件与 Mission Planner 等配套地面站软件以 GPLv3 发布，分发修改版须提供源代码。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "px4-autopilot",
+      "context": "两者都是可装在 Pixhawk 类硬件上的开源飞控，许可与治理方式不同。"
+    }
+  ],
+  "summary": "面向飞机、多旋翼、车船等载具的 GPLv3 开源自动驾驶软件。",
+  "description": "ArduPilot 是一套开源的自动驾驶仪软件，运行在飞控板上，负责读取传感器、估计自身状态、稳定载具并执行航线。它不限于多旋翼：代码按载具划分为 Plane、Copter、Rover、Sub、Blimp 和 AntennaTracker，分别对应固定翼、多旋翼与直升机、地面车和船、水下机器人、飞艇以及天线跟踪器。\n\n## 代码结构\n\n各载具目录只保留自己的飞行模式与主流程，传感器驱动、姿态与位置估计、PID 控制器等放在共享库中。硬件抽象层 AP_HAL 把板级差异隔开，同一套上层代码因此能在 STM32 板、ESP32 和 Linux 设备上运行。状态估计采用扩展卡尔曼滤波，融合惯性、卫星定位、气压和磁罗盘等测量。\n\n## 与 PX4 的取舍\n\n两者功能重叠，明显的分别在许可。ArduPilot 采用 GPLv3，厂商把它装进产品销售时，要告知用户并提供对应源代码，还要保证用户能够更换固件；官方给出的折中做法，是把专有程序放在另一台伴随计算机上。PX4 采用 BSD 三条款许可，允许闭源修改。据项目自己的历史页，ardupilot.org 非营利组织成立于 2016 年 3 月，同年 9 月 GPLv3 项目被移出 Dronecode；这是其中一方的叙述。\n\n选型时还要核对目标飞控板是否在支持列表中，两套软件的参数、日志和飞行模式也不能直接互换。\n\n## 参考\n\n- [ArduPilot 开发文档：代码结构介绍](https://ardupilot.org/dev/docs/learning-ardupilot-introduction.html)\n- [ArduPilot：GPLv3 许可与商用说明](https://ardupilot.org/dev/docs/license-gplv3.html)\n- [ArduPilot 项目历史](https://ardupilot.org/ardupilot/docs/common-history-of-ardupilot.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://ardupilot.org/",
+  "abstraction_level": "framework_library",
+  "popular": 33
+}

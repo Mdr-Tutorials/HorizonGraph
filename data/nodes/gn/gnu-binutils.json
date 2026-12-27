@@ -1,0 +1,53 @@
+{
+  "id": "gnu-binutils",
+  "name": "GNU Binutils",
+  "aliases": [
+    "GNU 二进制工具集",
+    "Binutils",
+    "GNU Binary Utilities"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "linux-gnu-ecosystem",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "language-tooling",
+    "systems-programming"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-and-build-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "assembler",
+      "context": "其中的 as 把汇编源文件翻译成目标文件。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "linking",
+      "context": "其中的 ld 合并目标文件与归档，完成重定位并解析符号引用。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "disassembler",
+      "context": "objdump 可借助 opcodes 库把机器指令还原为汇编文本。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "gnu-project",
+      "context": "属于 GNU 计划的软件包，为 GNU 系统提供编译和链接程序所需的工具。"
+    }
+  ],
+  "summary": "处理目标文件的 GNU 工具集，含汇编器与链接器。",
+  "description": "编译器通常只把 C 代码翻译成汇编，后面还要有人把汇编变成机器码、再把多个文件拼成程序。GNU Binutils 就是承担这些工作的一组命令行工具，在 Linux 与许多嵌入式工具链里和 GCC 配套出现。\n\n## 主要成员\n\n- as：汇编器，生成目标文件。\n- ld：链接器，合并目标文件和库，重定位数据并解析符号。链接脚本决定各段放在什么地址，嵌入式开发常要自己编写。\n- objdump：查看目标文件内容，也能反汇编。\n- readelf：专门显示 ELF 文件的头、段、节和符号。\n- nm 列出符号，ar 管理静态库归档，objcopy 复制并转换格式，strip 删除符号。\n\n## objdump 与 readelf 的区别\n\nobjdump 建立在支持多种格式的 BFD 库之上；readelf 只处理 ELF，不依赖 BFD，对 ELF 的展示也更细。两者结果不一致时，可以互相印证，判断问题出在文件还是工具。\n\n## 容易混淆之处\n\nBinutils 不含 C 编译器，也不含标准库；它们分别来自 GCC、glibc 等项目。调试器 GDB 与它共用一个源码仓库，却是独立的软件。交叉编译时要使用目标平台对应的版本，命令名前通常带有前缀，例如 arm-none-eabi-objdump。\n\n## 参考\n\n- [GNU Binutils 项目页](https://sourceware.org/binutils/)\n- [GNU Binary Utilities 手册](https://sourceware.org/binutils/docs/binutils.html)\n- [Using as：The GNU Assembler](https://sourceware.org/binutils/docs/as/GNU-Assembler.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://sourceware.org/binutils/",
+  "abstraction_level": "application_tool",
+  "popular": 28
+}

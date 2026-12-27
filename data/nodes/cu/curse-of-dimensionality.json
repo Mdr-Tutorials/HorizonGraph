@@ -1,0 +1,46 @@
+{
+  "id": "curse-of-dimensionality",
+  "name": "Curse of Dimensionality",
+  "aliases": [
+    "维度灾难",
+    "维数灾难",
+    "维度诅咒"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "machine-learning",
+    "statistics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "machine-learning-method"
+    },
+    {
+      "relation_type": "governs",
+      "target_id": "k-nearest-neighbors",
+      "context": "维度升高后各点之间的距离趋于接近，“最近的邻居”不再代表相似，限制了它在高维数据上的效果。"
+    },
+    {
+      "relation_type": "governs",
+      "target_id": "k-means",
+      "context": "高维空间中欧氏距离普遍偏大、差别变小，限制了按距离划分所得簇的可靠性，常需先降维。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "dimensionality-reduction",
+      "context": "知道高维带来的样本稀疏与距离失效，才能理解为什么要先压缩维度。"
+    }
+  ],
+  "summary": "维度升高后数据变稀疏、距离失去区分力等一系列困难。",
+  "description": "直觉上，特征越多，信息越多，模型应该越好。维度灾难说的是相反的一面：空间随维度急剧膨胀，固定数量的样本散落其中，很快变得稀疏，许多依赖“附近有样本”的方法随之失灵。\n\n## 一个可以手算的例子\n\n在边长为 1 的立方体里均匀撒 1000 个点，要圈住某点最近的 10 个邻居，小立方体的边长约为 (10/1000) 的 1/d 次方。二维时约 0.1，十维时约 0.63，一百维时约 0.955，也就是几乎要占满整个空间，“邻居”已经谈不上近。若想让边长保持 0.1，所需样本数是 10 乘以 10 的 d 次方，随维度指数增长。\n\n## 表现在哪里\n\n随机点两两之间的距离会集中到一个很窄的范围，最近与最远相差无几，K 近邻和基于欧氏距离的聚类因而受影响。要覆盖整个空间的网格搜索和密度估计，代价也会按指数上升。\n\n## 并非高维就没救\n\n真实数据很少均匀分布。人脸图像虽有大量像素，合理的变化却只沿少数方向展开，其内在维度远低于表面维度，这是降维、特征选择和表示学习能够奏效的原因。所以该看的是样本量与内在维度的关系，而不是只数特征有多少列。它与过拟合有关但不相同：前者描述空间的几何性质，后者描述模型对训练数据的过度贴合。\n\n## 参考\n\n- [康奈尔大学 CS4780 讲义：k-nearest neighbors / Curse of Dimensionality](https://www.cs.cornell.edu/courses/cs4780/2018fa/lectures/lecturenote02_kNN.html)\n- [scikit-learn 用户指南：Clustering（K-means 一节）](https://scikit-learn.org/stable/modules/clustering.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 40
+}

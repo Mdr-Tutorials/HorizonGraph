@@ -1,0 +1,44 @@
+{
+  "id": "interface-segregation-principle",
+  "name": "Interface Segregation Principle",
+  "abbreviation": "ISP",
+  "aliases": [
+    "接口隔离原则",
+    "接口分离原则"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "devops_tooling",
+    "languages_runtimes"
+  ],
+  "domains": [
+    "software-design"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "software-design-principle"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "solid"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "robert-c-martin"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "software-cohesion",
+      "context": "以接口中各方法是否服务于同一类客户来判断内聚程度，并据此拆分。"
+    }
+  ],
+  "summary": "不应强迫客户代码依赖它用不到的接口方法。",
+  "description": "一个接口如果同时服务几类互不相干的调用者，就会越长越“胖”。接口隔离原则要求按客户的实际需要拆开它：谁也不应被迫依赖自己用不到的方法。\n\n## 门与定时器\n\nRobert C. Martin 用安防系统举例。定时门需要在开得太久时报警，因此要接收定时器的超时回调。若让通用的“门”接口直接继承定时器客户端接口，所有不需要计时的门也得带上超时方法；回调的参数一改，全部的门及其使用者都会受到影响，在 C++ 中至少要重新编译。\n\n文章给出两种拆法：用一个适配对象接收回调，再委托给定时门；或者让定时门分别实现“门”与“定时器客户端”两个接口。两种做法都让每个使用者只看到与自己有关的部分。\n\n## 判断尺度\n\n拆分的依据是客户如何使用，而不是方法数量。方法较多但总被一起调用的接口可以保留，也没有必要把每个方法都单独做成接口。Martin Fowler 所说的“角色接口”与此思路相近：接口由供应方与使用方的某一种具体交互来界定，一个类可以实现多个角色。\n\n它与单一职责原则的着眼点不同，后者看实现为何改变，前者看调用者依赖了什么。缩写 ISP 还可指互联网服务提供商或图像信号处理器。\n\n## 参考\n\n- [Robert C. Martin：The Interface Segregation Principle](https://www.cs.utexas.edu/~downing/papers/ISP-1996.pdf)\n- [Martin Fowler：Role Interface](https://martinfowler.com/bliki/RoleInterface.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 42
+}

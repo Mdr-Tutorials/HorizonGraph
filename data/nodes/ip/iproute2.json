@@ -1,0 +1,44 @@
+{
+  "id": "iproute2",
+  "name": "iproute2",
+  "aliases": [
+    "iproute2 网络配置工具集",
+    "ip 命令",
+    "ss 命令",
+    "tc 命令"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "linux-gnu-ecosystem",
+    "networking_security"
+  ],
+  "domains": [
+    "networking",
+    "systems-programming"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "security-and-network-tool"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "linux-kernel",
+      "context": "各命令配置和读取的都是 Linux 内核的网络状态，可用功能取决于内核版本。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "netstat",
+      "context": "ss 用来列出套接字，信息与 netstat 类似，并能显示更多 TCP 状态细节。"
+    }
+  ],
+  "summary": "Linux 上配置和查看网络的一套命令行工具，含 ip、ss、tc。",
+  "description": "在 Linux 服务器上查地址、加路由、看端口，用到的多半是 iproute2 里的命令。它不是一个程序，而是一组工具，配置的对象都是内核里的网络状态。\n\n## 三个常用命令\n\n- `ip`：查看和修改接口、地址、路由、隧道等。`ip addr` 看地址，`ip route` 看路由表，`ip netns` 管理网络命名空间。\n- `ss`：列出套接字。`ss -lnt` 可以查看正在监听的 TCP 端口。手册说它的输出与 netstat 类似，但能显示更多 TCP 和状态信息。\n- `tc`：设置内核的流量控制，包括限速、调度、管制和丢弃。它通过排队规则（qdisc）、类别和过滤器三种对象来描述规则。\n\n## 和内核版本的关系\n\n这些命令只是用户态的入口，真正干活的是内核。项目的 README 说明，新版工具仍可用于较旧的内核，但若用到旧内核不认识的功能，内核可能报错，也可能不声不响地忽略；反过来，旧工具也看不到新内核的新功能。遇到“命令成功了却没有效果”，应先核对两边的版本。\n\n另外，直接用 `ip` 做的修改只影响当前运行状态，重启后不会自动保留。要长期生效，需要写进发行版所用的网络配置系统。\n\n## 参考\n\n- [man7：ip(8)](https://man7.org/linux/man-pages/man8/ip.8.html)\n- [man7：ss(8)](https://man7.org/linux/man-pages/man8/ss.8.html)\n- [iproute2 README](https://github.com/iproute2/iproute2/blob/main/README)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "official_site": "https://github.com/iproute2/iproute2",
+  "abstraction_level": "application_tool",
+  "popular": 30
+}

@@ -1,0 +1,41 @@
+{
+  "id": "sparse-autoencoder",
+  "name": "Sparse Autoencoder",
+  "abbreviation": "SAE",
+  "aliases": [
+    "稀疏自编码器",
+    "稀疏自动编码器"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "dl-framework-ecosystem"
+  ],
+  "domains": [
+    "ai-safety",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-safety-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "autoencoder",
+      "context": "在自编码器的重构目标之外，要求每次只有少数隐藏单元激活。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "regularization",
+      "context": "常见做法是在重构误差之外加入稀疏惩罚，压低同时激活的特征数量。"
+    }
+  ],
+  "summary": "以少量激活特征重构输入，常用来拆解语言模型的内部表示。",
+  "description": "稀疏自编码器是一种带约束的自编码器：它把输入编码后再还原，但每次只允许少数隐藏单元明显激活。普通自编码器常把信息压进更窄的中间层，而用于解释语言模型的版本往往相反，中间层比输入更宽，靠稀疏性防止照抄输入。\n\n## 为什么用它解释模型\n\n语言模型的单个神经元经常对多种不相干的内容都有反应，难以直接命名。一种假说认为，模型用神经元的组合方向表示了比神经元数量更多的特征，这称为叠加（superposition）。稀疏自编码器读取模型某一层的激活，尝试把它写成少数特征方向的加权和，再由人或自动方法查看每个特征在哪些文本上亮起。\n\n2023 年的一项研究报告，这样得到的特征比单个神经元含义更单一，也更容易解释。OpenAI 后来直接限定每次激活的数量，在 GPT-4 的激活上训练出含 1600 万个隐变量的版本。\n\n## 需要小心的地方\n\n- 重构越准，往往需要激活越多特征；两者要权衡。\n- 部分隐变量可能从不激活，规模越大越需要处理。\n- 给特征起的名字是人的解读，没有标准答案可核对。有研究把它用于激活探测任务，未能稳定胜过简单基线。\n\n缩写 SAE 也是国际自动机工程师学会的简称，自动驾驶分级中的 SAE 指的是后者。\n\n## 参考\n\n- [Sparse Autoencoders Find Highly Interpretable Features in Language Models](https://arxiv.org/abs/2309.08600)\n- [OpenAI：Scaling and evaluating sparse autoencoders](https://arxiv.org/abs/2406.04093)\n- [Are Sparse Autoencoders Useful?](https://arxiv.org/abs/2502.16681)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "popular": 30
+}

@@ -1,0 +1,51 @@
+{
+  "id": "hotstuff",
+  "name": "HotStuff",
+  "aliases": [
+    "HotStuff 共识算法",
+    "HotStuff BFT",
+    "链式 HotStuff"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "web3-blockchain-ecosystem"
+  ],
+  "domains": [
+    "blockchain-and-web3",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-systems"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "consensus",
+      "context": "限定在部分同步网络、拜占庭节点少于三分之一的条件下，由领导者推动复制。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "threshold-cryptography",
+      "context": "论文用门限签名把 2f+1 张选票合成一个定长证书，避免逐张转发签名。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "tendermint",
+      "context": "两者都是部分同步模型下由领导者推动的拜占庭容错协议，换届开销与响应性的取舍不同。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "practical-byzantine-fault-tolerance",
+      "context": "两者同样以 3f+1 个副本容忍 f 个作恶者；HotStuff 比 PBFT 多用一个阶段，换来更换领导者时的线性通信量。"
+    }
+  ],
+  "summary": "通信量随节点数线性增长的拜占庭容错复制协议。",
+  "description": "PBFT 在领导者正常时表现不错，更换领导者却很昂贵：新领导者要收集并转发大量签名证据。区块链偏偏希望频繁轮换出块者。HotStuff 由 Maofan Yin、Dahlia Malkhi 等人提出，目标是让换届与正常运行一样便宜。\n\n## 思路\n\n副本不互相广播，而是把投票发给领导者，由它汇成法定人数证书（QC）再发回。提案依次经过 prepare、pre-commit、commit 三个投票阶段。多出来的那一阶段让新领导者只需带上自己见过的最高证书，无须证明没有遗漏更高的证书。\n\n论文以“认证器数量”衡量开销：领导者正确时为 O(n)，更换一次也是 O(n)；对照表中 PBFT 两项分别为 O(n²) 与 O(n³)。协议还具有响应性，网络恢复同步后按实际延迟推进，不必等满最大延迟的超时。\n\n## 链式形态\n\n三个阶段做的事几乎相同，所以可以流水线化：每个新区块的证书同时充当前面几个区块不同阶段的投票，连续三个相连的证书使最早那块得以提交。\n\n## 需要留意\n\n线性通信依赖门限签名之类的聚合手段；若逐个附上签名，消息体仍随节点数增长。安全性不依赖网络时序，活性则要等网络恢复同步，由称为 Pacemaker 的独立模块负责让各副本对齐视图。Diem 项目的 DiemBFT 即以 HotStuff 为基础修改而成。\n\n## 参考\n\n- [Yin 等：HotStuff: BFT Consensus in the Lens of Blockchain](https://arxiv.org/abs/1803.05069)\n- [Diem 文档：State Machine Replication 技术论文页](https://developers.diem.com/docs/technical-papers/state-machine-replication-paper/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 18
+}

@@ -1,0 +1,52 @@
+{
+  "id": "salt-configuration-management",
+  "name": "Salt",
+  "aliases": [
+    "Salt 配置管理工具",
+    "SaltStack",
+    "Salt Project"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "iac-ecosystem",
+    "python-ecosystem"
+  ],
+  "domains": [
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "configuration-management",
+      "context": "用状态文件声明系统应有的配置，并让受管节点达到该状态。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "zeromq",
+      "context": "默认传输层使用 ZeroMQ 的发布/订阅与请求/应答套接字连接主控端和受控端。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "jinja",
+      "context": "状态文件默认先经 Jinja 模板渲染，再按 YAML 解析。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "broadcom",
+      "context": "原赞助方 SaltStack 被 VMware 收购，VMware 又被 Broadcom 收购，后者现为项目的官方赞助与管理方。"
+    }
+  ],
+  "summary": "基于 Python 的远程执行与配置管理工具，以主控端指挥受控节点。",
+  "description": "需要同时在上千台机器上执行一条命令，或让它们保持同一套配置，逐台建立连接会很慢。Salt 的常见部署是一个主控端（master）加上装在各机器上的受控端（minion）：受控端与主控端保持通信，主控端发布任务，各节点几乎同时收到并各自执行。\n\n## 命令与状态\n\nSalt 有两种基本用法。远程执行是一次性的，例如查询所有机器的磁盘用量；配置管理则把期望状态写进 SLS 文件，说明哪些软件包应安装、哪些服务应运行，再由节点对照落实。SLS 默认先经过 Jinja 模板处理，再按 YAML 解析，因此可以根据机器的属性生成不同内容。\n\n默认通信基于 ZeroMQ。如果不便安装代理，可以改用 Salt SSH，它不需要 ZeroMQ 和常驻代理，但官方文档指出速度会明显变慢。\n\n## 名称与归属\n\nSaltStack 原是赞助该项目的公司，2020 年被 VMware 收购，VMware 又于 2023 年归入 Broadcom；开源部分现称 Salt Project，采用 Apache 2.0 许可证。它与密码学中防止彩虹表攻击的“加盐”没有关系。\n\n主控端能在所有节点上执行命令，一旦失陷影响面很大，应限制网络访问并及时更新。\n\n## 参考\n\n- [GitHub：saltstack/salt](https://github.com/saltstack/salt)\n- [Salt 源码文档：状态文件入门](https://github.com/saltstack/salt/blob/master/doc/topics/tutorials/starting_states.rst)\n- [Salt 源码文档：Salt SSH](https://github.com/saltstack/salt/blob/master/doc/topics/ssh/index.rst)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://saltproject.io/",
+  "abstraction_level": "application_tool",
+  "popular": 22
+}

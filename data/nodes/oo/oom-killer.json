@@ -1,0 +1,40 @@
+{
+  "id": "oom-killer",
+  "name": "OOM Killer",
+  "aliases": [
+    "内存耗尽终止机制",
+    "OOM 杀手",
+    "Out-of-Memory Killer",
+    "内存溢出终止器"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "linux-gnu-ecosystem"
+  ],
+  "domains": [
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "os-mechanism"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "linux-kernel"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "procfs",
+      "context": "通过每个进程目录下的 oom_score_adj 接受调整，并在 oom_score 中公开当前得分。"
+    }
+  ],
+  "summary": "内存无法回收时，Linux 选择并终止进程的机制。",
+  "description": "OOM Killer 是 Linux 在内存耗尽时的最后手段。内核平时会先回收页缓存、把匿名页换出到交换区；如果仍腾不出足够内存继续运行，它就挑一个进程终止，用牺牲一个任务换取整个系统存活。\n\n## 选谁\n\n内核给每个候选进程计算“坏度”，大致等于它占可用内存的比例，计入常驻内存、页表和已换出的部分，范围是 0 到 1000。占用一半允许内存的进程得分约为 500。\n\n管理员可以通过 /proc/进程号/oom_score_adj 加减分，取值从 -1000 到 1000，设为 -1000 就不会被选中。得分最高的进程不一定是泄漏内存的那个，只是当时占用最多。\n\n## cgroup 中的 OOM\n\n容器通常用 cgroup 限制内存。某个 cgroup 达到 memory.max 且无法回收时，会在组内触发终止，不会波及组外进程，所以机器总内存充足，容器里的进程也可能被杀。把 memory.oom.group 设为 1，组内进程会一起结束（oom_score_adj 为 -1000 的除外），避免留下残缺的服务。\n\n## 排查提示\n\n被终止的进程收不到清理的机会，自身日志里往往没有线索，应当查内核日志。\n\n它也不同于程序内部的“内存不足”错误，例如 Java 的 OutOfMemoryError 是虚拟机在自己的堆限制内抛出的异常，与内核无关。若希望内存耗尽时直接让系统崩溃并由集群接管，可以设置 vm.panic_on_oom，默认值 0 表示不这样做。\n\n## 参考\n\n- [Linux 内核文档：内存管理概念（OOM killer）](https://docs.kernel.org/admin-guide/mm/concepts.html)\n- [Linux 内核文档：/proc 文件系统（oom_score_adj）](https://docs.kernel.org/filesystems/proc.html)\n- [Linux 内核文档：Control Group v2](https://docs.kernel.org/admin-guide/cgroup-v2.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "kernel_os",
+  "popular": 38
+}

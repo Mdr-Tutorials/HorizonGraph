@@ -1,0 +1,47 @@
+{
+  "id": "corba",
+  "name": "Common Object Request Broker Architecture",
+  "abbreviation": "CORBA",
+  "display_primary": "CORBA",
+  "display_secondary": "公共对象请求代理体系结构",
+  "aliases": [
+    "公共对象请求代理体系结构",
+    "CORBA",
+    "通用对象请求代理架构"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "enterprise-apps-ecosystem",
+    "languages_runtimes"
+  ],
+  "domains": [
+    "distributed-systems",
+    "api-engineering",
+    "computer-history"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "api-specification"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "remote-procedure-call",
+      "context": "把跨进程、跨机器的调用表现为对远程对象方法的调用。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "interface-definition-language",
+      "context": "先用 OMG IDL 声明对象接口，再由编译器生成各语言的客户端存根与服务端骨架。"
+    }
+  ],
+  "summary": "OMG 制定的分布式对象标准，让不同语言的程序互相调用对象。",
+  "description": "上世纪九十年代，企业系统里常有 C++、Java 等不同语言写成的程序，运行在不同厂商的机器上。对象管理组织（OMG）制定 CORBA，希望调用远处的对象能像调用本地对象一样，不必关心对方用什么语言、在哪台机器。\n\n## 组成\n\n- 接口定义语言（IDL）：只描述对象有哪些操作和参数，不写实现。编译器据此生成各语言的代码。\n- 对象请求代理（ORB）：把客户端的请求送到目标对象，再把结果带回来。\n- IIOP：不同厂商的 ORB 之间通信所用的协议。\n\nOMG 只发布规范，具体产品由各厂商实现。\n\n## 兴衰\n\nJava 平台从 1998 年起内置 CORBA 支持。JEP 320 后来把相关模块移出 JDK，理由之一是，已少有人用 Java 和 CORBA 开发新应用，维护成本超过收益。新系统现在多采用 HTTP 接口或 gRPC，CORBA 主要见于仍在运行的老系统。\n\n## 值得记住的教训\n\n把远程对象伪装成本地对象，并不能消除网络延迟和部分失败。调用写起来像普通方法，开发者反而容易忽略超时和重试，这也是后来的接口设计更强调显式处理网络问题的原因之一。\n\n## 参考\n\n- [Oracle：CORBA Technology and the Java Platform](https://docs.oracle.com/javase/8/docs/technotes/guides/idl/corba.html)\n- [IBM 文档：CORBA](https://www.ibm.com/docs/en/sdk-java-technology/8?topic=orb-corba)\n- [JEP 320：Remove the Java EE and CORBA Modules](https://openjdk.org/jeps/320)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.omg.org/spec/CORBA/",
+  "abstraction_level": "framework_library",
+  "popular": 38
+}

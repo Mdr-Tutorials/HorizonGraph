@@ -1,0 +1,42 @@
+{
+  "id": "volcano-scheduler",
+  "name": "Volcano",
+  "aliases": [
+    "Volcano 批量调度系统",
+    "Volcano 调度器",
+    "volcano-sh"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "kubernetes-ecosystem",
+    "big-data-ecosystem"
+  ],
+  "domains": [
+    "containerization",
+    "high-performance-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "kubernetes"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "cncf",
+      "context": "项目由 CNCF 中立托管，属于孵化级项目。"
+    }
+  ],
+  "summary": "面向 AI 训练与大数据作业的 Kubernetes 批处理调度系统。",
+  "description": "Volcano 是运行在 Kubernetes 上的批处理调度系统，服务对象是分布式训练、大数据和科学计算作业。Kubernetes 默认调度器在默认配置下逐个安排 Pod，适合长期运行的服务；而一个需要 8 个工作进程的训练任务若只启动了 5 个，这 5 个会占着 GPU 空等，两个作业甚至可能互相卡死。\n\n## 核心机制\n\n成组调度（gang scheduling）是最典型的能力：达到作业要求的最少数量才一起分配，否则继续排队。Kubernetes 自带的调度器后来也加入了成组调度，v1.37 起为 Beta，但默认关闭。在此之上，Volcano 用队列划分团队配额，支持借用、回收与抢占，并提供公平分享、装箱、NUMA 与网络拓扑感知等策略。\n\n调度过程由“动作”和“插件”构成。动作规定每一轮依次做什么，如入队、分配、抢占、回填；插件给出具体的判断算法。管理员可以调整组合，也能编写自己的插件。作业可用 VolcanoJob 资源描述，Spark、PyTorch、Ray、MPI 等框架也有相应的接入方式。\n\n## 取舍与同名\n\n普通无状态服务多半用不到这些策略，引入第二套调度器会增加运维负担；若它与默认调度器共用一批节点，还要避免争抢同一资源。Slurm 也做批量调度，但它管理的是传统 HPC 集群，不以 Kubernetes 为基础。\n\n此处的 Volcano 与字节跳动旗下的云平台“火山引擎”、数据库中的 Volcano 迭代器模型都没有关系，只是名称相同。\n\n## 参考\n\n- [Volcano：Introduction](https://volcano.sh/docs/home/introduction/)\n- [Volcano：Scheduler Introduction](https://volcano.sh/docs/scheduler/overview/)\n- [Kubernetes：Gang Scheduling](https://kubernetes.io/docs/concepts/scheduling-eviction/gang-scheduling/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://volcano.sh/",
+  "abstraction_level": "application_tool",
+  "popular": 19
+}

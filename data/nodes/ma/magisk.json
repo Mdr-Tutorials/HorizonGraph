@@ -1,0 +1,47 @@
+{
+  "id": "magisk",
+  "name": "Magisk",
+  "aliases": [
+    "Magisk 安卓 Root 工具",
+    "Magisk 面具"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "android-ecosystem",
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "mobile-app-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "tool"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "android",
+      "context": "安装时修补设备的启动镜像，随 Android 启动过程加载。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "busybox",
+      "context": "内置带 SELinux 支持的 BusyBox，启动脚本与模块安装脚本都在它的 ash 中执行。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "gpl-3-0",
+      "context": "以 GPLv3 或更高版本发布源代码。"
+    }
+  ],
+  "summary": "在 Android 上取得 root 权限并以模块方式修改系统的开源工具集。",
+  "description": "Magisk 是一套定制 Android 的开源软件，官方说明支持 Android 7.0 及以上设备。应用平时无法获得 root 权限，系统分区也是只读的；Magisk 让用户决定把 root 授予哪些应用，并在不直接改写系统分区文件的情况下替换或增加系统内容。\n\n## 组成\n\n- MagiskSU：向应用提供 root 访问。\n- Magisk 模块：放在 `/data/adb/modules` 下的目录，启动时把其中的文件挂载到系统路径上，停用或删除模块即可撤回改动。\n- MagiskBoot：解包和重新打包 Android 启动镜像。\n- Zygisk：让代码在各个 Android 应用进程中运行。\n\n## 如何生效\n\n首次安装要先解锁 bootloader，再用 Magisk 应用修补含有 ramdisk 的镜像（如 `boot.img` 或 `init_boot.img`）并刷回设备。此后开机时 `magiskinit` 代替原来的 `init` 最先运行，它注入自己的服务、修补 SELinux 策略，然后把控制权交还给原始 `init`。\n\n## 边界\n\nMagisk 不是利用漏洞提权的工具，前提是设备允许解锁 bootloader。官方提醒，解锁过程会清除数据；一些应用也会检测 root 环境。项目声明自己并非 Google 官方支持的产品，并指明 GitHub 是唯一的官方下载来源，来历不明的“面具”安装包应当避开。\n\n## 参考\n\n- [Magisk 项目仓库](https://github.com/topjohnwu/Magisk)\n- [Magisk 文档：Installation](https://topjohnwu.github.io/Magisk/install.html)\n- [Magisk 文档：Internal Details](https://topjohnwu.github.io/Magisk/details.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://github.com/topjohnwu/Magisk",
+  "abstraction_level": "kernel_os",
+  "popular": 36
+}

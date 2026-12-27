@@ -302,6 +302,7 @@ const report = {
     lcc_size: lcc.length,
     lcc_pct: Number(((lcc.length / Math.max(1, dataNodes.length)) * 100).toFixed(1)),
     multi_node_islands: multiNodeIslands.length,
+    island_nodes_pct: Number(((multiNodeIslands.reduce((sum, c) => sum + c.length, 0) / Math.max(1, dataNodes.length)) * 100).toFixed(2)),
     orphans_total: orphans.length,
     orphan_pct: Number(((orphans.length / Math.max(1, dataNodes.length)) * 100).toFixed(1)),
     orphans_imp4_plus: imp4Orphans.length,
@@ -369,7 +370,8 @@ if (args.has("--ci")) {
   if (report.relation_quality.concept_uses_artifact > 0) failures.push(`存在概念 uses 具体工件方向倒置: ${report.relation_quality.concept_uses_artifact}`);
   if (report.relation_quality.redundant_pair_collisions > 0) failures.push(`存在语义重叠双存边对: ${report.relation_quality.redundant_pair_collisions}`);
   // 孤立节点由 validate 按 data/isolated-nodes.json 登记把关，不在此按数量失败，避免诱导硬补边。
-  if (report.connectivity.multi_node_islands > 5) failures.push(`多节点孤岛过多: ${report.connectivity.multi_node_islands} > 5`);
+  // 小孤岛可以是如实的（如彼此可比选的几家机构），按占比把关，避免为固定个数硬补边。
+  if (report.connectivity.island_nodes_pct > 1) failures.push(`多节点孤岛内的节点占比过高: ${report.connectivity.island_nodes_pct}% > 1%`);
   if (report.connectivity.lcc_pct < 95) failures.push(`LCC 覆盖率偏低: ${report.connectivity.lcc_pct}% < 95%`);
   if (failures.length) {
     console.error("\n拓扑门禁未通过:");

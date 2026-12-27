@@ -1,0 +1,37 @@
+{
+  "id": "feistel-cipher",
+  "name": "Feistel Cipher",
+  "aliases": [
+    "Feistel 结构",
+    "Feistel 密码",
+    "费斯妥密码",
+    "Feistel 网络",
+    "Feistel Network"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cryptography-pki-ecosystem"
+  ],
+  "domains": [
+    "cryptography"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cryptography-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "block-cipher",
+      "context": "通过多轮左右交替变换来构造分组密码的一类设计。"
+    }
+  ],
+  "summary": "把分组拆成两半、逐轮交替混合的分组密码结构，加解密共用同一流程。",
+  "description": "分组密码必须可逆，否则无法解密；可是让每个内部部件都可逆，设计起来束手束脚。Feistel 结构绕开了这个限制：无论轮函数多复杂、是否可逆，整体都一定能还原。\n\n## 一轮做什么\n\n把数据分成左右两半 L 和 R。每一轮的新左半直接取原来的右半，新右半则是 L 与 F(R, 轮密钥) 的异或结果。右半原样保留了下来，所以解密时能重新算出同一个 F 值，再异或一次就抵消了。因此解密可以使用同一套流程，只需把轮密钥倒序输入，硬件或代码也就能复用。单独一轮只改变一半数据，必须迭代多轮才能充分混合。\n\n## 实例\n\nDES 是典型代表：64 位分组拆成两个 32 位半块，共 16 轮。中国的 SM4 属于非平衡变体，把 128 位分组视为四个 32 位字，每轮只用其余三个字和轮密钥更新一个字，共 32 轮，解密同样只是颠倒轮密钥顺序。\n\n## 边界\n\nFeistel 是骨架，不是具体算法，安全性取决于轮函数、轮数和密钥编排。它也不是唯一选择：AES 采用代换-置换网络，每轮处理整个分组，因而各步骤必须可逆，加密与解密的流程也不完全相同。\n\n## 参考\n\n- [《应用密码学手册》第 7 章：分组密码（定义 7.81、§7.4）](https://cacr.uwaterloo.ca/hac/about/chap7.pdf)\n- [IETF 草案：The SM4 Blockcipher Algorithm And Its Modes Of Operations](https://datatracker.ietf.org/doc/html/draft-ribose-cfrg-sm4-10)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 28
+}

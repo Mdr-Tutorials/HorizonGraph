@@ -1,0 +1,38 @@
+{
+  "id": "dilated-convolution",
+  "name": "Dilated Convolution",
+  "aliases": [
+    "空洞卷积",
+    "扩张卷积",
+    "膨胀卷积",
+    "Atrous Convolution",
+    "带孔卷积"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "dl-framework-ecosystem"
+  ],
+  "domains": [
+    "deep-learning",
+    "computer-vision"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "convolution",
+      "context": "在普通卷积上增加扩张率参数，扩张率为 1 时即退化为标准卷积。"
+    }
+  ],
+  "summary": "在采样点之间留出间隔，不增参数就扩大感受野的卷积。",
+  "description": "做语义分割时，网络既要看清每个像素，又要看到足够大的周边。连续下采样能扩大视野，却会丢掉位置细节。空洞卷积提供了另一种办法：卷积核的权重数不变，只把取样点拉开。\n\n扩张率为 1 时就是普通卷积；扩张率为 2 时，相邻取样点之间隔开一个像素。3×3 的卷积核仍只有 9 个权重，覆盖范围却变成 5×5。如果逐层使用 1、2、4 的扩张率，感受野会依次达到 3×3、7×7、15×15，呈指数增长，而参数只是逐层线性增加。\n\n## 典型用法\n\nDeepLab 用它控制特征图的分辨率，并提出空洞空间金字塔池化（ASPP），以多个扩张率并行观察同一处，从而兼顾大小不同的物体。WaveNet 则把它用于一维音频，并加上因果约束，使当前采样点只依赖过去。\n\n## 需要注意\n\n连续几层使用不当的扩张率时，取样点会形成稀疏网格，漏掉中间像素，这称为网格效应。[后续研究](https://arxiv.org/abs/1702.08502) 提出混合扩张卷积，通过搭配各层的扩张率来缓解。\n\n它与转置卷积也不同：转置卷积通常用来放大特征图，空洞卷积改变的是取样间隔。文献中的 atrous 来自法语 à trous，意为“带孔”；而 algorithme à trous 是一种使用扩张卷积的小波分解算法，并不是这个算子本身的名称。\n\n## 参考\n\n- [Multi-Scale Context Aggregation by Dilated Convolutions](https://arxiv.org/abs/1511.07122)\n- [DeepLab: Semantic Image Segmentation with Deep Convolutional Nets, Atrous Convolution, and Fully Connected CRFs](https://arxiv.org/abs/1606.00915)\n- [WaveNet: A Generative Model for Raw Audio](https://arxiv.org/abs/1609.03499)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 32
+}

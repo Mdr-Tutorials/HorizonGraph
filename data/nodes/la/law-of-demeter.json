@@ -1,0 +1,37 @@
+{
+  "id": "law-of-demeter",
+  "name": "Law of Demeter",
+  "abbreviation": "LoD",
+  "aliases": [
+    "迪米特法则",
+    "最少知识原则",
+    "得墨忒耳定律",
+    "Principle of Least Knowledge"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "devops_tooling",
+    "languages_runtimes"
+  ],
+  "domains": [
+    "software-design"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "software-design-principle"
+    },
+    {
+      "relation_type": "governs",
+      "target_id": "software-coupling"
+    }
+  ],
+  "summary": "一个方法只应与关系密切的对象交互，少了解其他对象的结构。",
+  "description": "迪米特法则常被概括为“只和你的朋友说话”。它限制一个方法可以向哪些对象发消息，避免代码顺着对象引用一路深入，从而依赖大量本不该知道的内部结构。\n\n## 哪些算“朋友”\n\n用于面向对象设计时，方法大致只应调用这几类对象的方法：对象自身、传入的参数、自身的直接组成部分，以及在方法内创建的对象。像 order.getCustomer().getAddress().getCity() 这样的写法，就让调用者同时知道了订单、客户和地址三层结构；其中任何一层变动，都可能影响到它。常见改法是让订单直接提供所需的查询或操作。\n\n## 来历\n\n这条规则由 Ian Holland 于 1987 年秋在美国东北大学提出，因出自 Demeter 项目而得名，后来《程序员修炼之道》等书也作了介绍。项目主页把它看作低耦合原则的一种更具体的形式。\n\n## 不要只数点号\n\n链式调用不一定违反法则。流式接口每次返回同类对象，数据结构本来就公开字段，两者都谈不上窥探内部。反过来，机械地套用会催生许多只做转发的小方法，使类的接口变宽，提出者一方的资料也指出了这个问题。\n\n它的英文缩写 LoD 与图形学的“细节层次”相同，含义无关。\n\n## 参考\n\n- [Northeastern University：Law of Demeter](https://www.khoury.northeastern.edu/home/lieber/LoD.html)\n- [Law of Demeter (General Formulation)](https://www2.ccs.neu.edu/research/demeter/demeter-method/LawOfDemeter/general-formulation.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 38
+}

@@ -1,0 +1,45 @@
+{
+  "id": "bayesian-optimization",
+  "name": "Bayesian Optimization",
+  "aliases": [
+    "贝叶斯优化",
+    "BayesOpt"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "machine-learning",
+    "mathematical-optimization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "machine-learning-method"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "mathematical-optimization",
+      "context": "专门处理评估昂贵、拿不到导数的黑箱函数的全局优化。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "gaussian-process",
+      "context": "常以高斯过程回归作为代理模型，同时给出目标函数的预测值和不确定程度。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "bayesian-inference",
+      "context": "每得到一个新的观测值，就更新对目标函数的后验分布。"
+    }
+  ],
+  "summary": "用代理模型决定下一个试验点，以少量评估优化昂贵的黑箱函数。",
+  "description": "有些函数每算一次就要几分钟到几小时，比如训练一个模型或做一次材料实验；它们没有解析式，也给不出导数。梯度法用不上，网格搜索又太浪费。贝叶斯优化的办法是：先根据已有结果猜测函数长什么样，再挑最值得试的一点去评估。\n\n## 两个部件\n\n代理模型是对目标函数的便宜替身，常用高斯过程回归。它在每个位置都给出预测均值和不确定程度：离已试过的点越远，通常越没把握。\n\n采集函数把这两样信息折算成“去这里试一次有多划算”。最常用的是期望改进，即预计能比当前最好结果提高多少；另外还有知识梯度和熵搜索等。得分高的位置要么预测值好，要么所知甚少，于是利用与探索得到兼顾。\n\n## 流程\n\n先评估少量初始点；然后循环执行“更新代理模型、最大化采集函数、评估选中的点”，直到预算用完。最大化采集函数本身也是一个优化问题，但它计算便宜，还可以求导。\n\n## 适用范围\n\nFrazier 的教程指出，它最适合维度低于 20 左右的连续空间，能够容忍评估中的随机噪声。维度很高、函数评估本来就很快，或者能拿到可靠梯度时，其他方法往往更合适。名字里的“贝叶斯”指对函数的不确定性建模，和朴素贝叶斯分类器没有直接关系；机器学习调参只是它的用途之一。\n\n## 参考\n\n- [Frazier：A Tutorial on Bayesian Optimization（arXiv）](https://arxiv.org/abs/1807.02811)\n- [Snoek 等：Practical Bayesian Optimization of Machine Learning Algorithms（arXiv）](https://arxiv.org/abs/1206.2944)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 33
+}

@@ -1,0 +1,43 @@
+{
+  "id": "low-dropout-regulator",
+  "name": "Low-Dropout Regulator",
+  "abbreviation": "LDO",
+  "aliases": [
+    "低压差线性稳压器",
+    "低压差稳压器",
+    "LDO",
+    "LDO 稳压器",
+    "Low-Dropout Voltage Regulator"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "analog-electronics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "analog-electronics-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "negative-feedback",
+      "context": "采样输出电压并与基准比较，把误差反向送回调整管的控制端，从而稳住输出。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "mosfet",
+      "context": "现代器件常用 MOS 管作串联调整管，它由电压驱动，自耗电流较小。"
+    }
+  ],
+  "summary": "输入电压仅略高于输出时仍能维持稳压的线性稳压器。",
+  "description": "低压差线性稳压器把一路较高且可能波动的直流电压，变成一路稳定的较低电压。它解决的是“输入只比输出高一点点”时的供电问题，例如电池电压逐渐下降，而后级芯片仍要求固定的 3.3 V。\n\n## 工作方式\n\n输入与输出之间串着一只调整管，可看作由电路自动调节的电阻。控制电路把输出的采样值与基准电压比较，再改变调整管的导通程度。输入电压降到某一点后，环路再也无法维持设定输出，这时的输入输出电压差就叫压差（dropout voltage）。德州仪器的技术报告给出过量级对比：NPN 达林顿调整管至少需要约 1.6 V，而 LDO 通常不到 0.5 V。\n\n## 效率与稳定性\n\n负载电流几乎全部流过调整管，压差与电流的乘积变成热。效率约等于 `Io×Vo ÷ ((Io+Iq)×Vi)`，其中 Iq 是静态电流。因此从 5 V 降到 3.3 V，效率再高也不会超过 66%。“低压差”只表示它允许压差很小，不表示它在任何压差下都省电。\n\nLDO 只能降压，不能升压。它对输出电容也有要求：部分型号只有在电容的等效串联电阻落在指定范围内时环路才稳定，更换电容前应查数据手册。\n\n## 参考\n\n- [德州仪器 SLVA072：低压差稳压器的工作原理与性能](https://www.ti.com/lit/an/slva072/slva072.pdf)\n- [德州仪器 SLVA079：LDO 术语与定义](https://www.ti.com/lit/an/slva079/slva079.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 42
+}

@@ -1,0 +1,31 @@
+{
+  "id": "audit-log",
+  "name": "Audit Log",
+  "aliases": [
+    "审计日志",
+    "安全审计日志",
+    "操作审计日志"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "privacy-and-compliance"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    }
+  ],
+  "summary": "按时间记录谁对什么做了何事，供追责与调查使用。",
+  "description": "审计日志回答的是“谁、在何时、从哪里、对什么对象、做了什么、结果如何”。登录失败、权限变更、数据导出、配置修改都是典型条目。美国 NIST 的术语表把它描述为按时间顺序保存的系统活动记录，涵盖系统访问和所执行的操作。\n\n## 与普通日志的差别\n\n调试日志服务于排错，可以随时增删、采样或关闭。审计日志要作为事后依据，因此看重三点：该记的事件不能漏，条目能对应到明确的主体，写入后不能被悄悄修改。管理员本人也在被记录之列，所以常把副本送往其权限之外的系统，或写入只读介质，并加上篡改检测。\n\nKubernetes 提供了直观的例子：API 服务器为每个请求生成审计事件，由策略决定只记元数据，还是连同请求体、响应体一并记录。记得越细，存储开销和泄密风险也越高。口令、令牌、银行卡号之类内容应剔除或脱敏。\n\n## 与交易审计轨迹的分工\n\n本词条指各类信息系统通用的安全审计记录。金融交易领域的审计轨迹另有监管要求，需要把订单从提交、修改到成交的过程串联重建，关注对象是业务事件，两者的字段和保存规则不能互相替代。\n\n只存不看的审计日志起不到预警作用，通常还要接入集中分析和告警。\n\n## 参考\n\n- [NIST 术语表：audit log](https://csrc.nist.gov/glossary/term/audit_log)\n- [OWASP：日志记录速查表](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)\n- [Kubernetes 文档：审计](https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 45
+}

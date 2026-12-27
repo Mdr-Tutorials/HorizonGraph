@@ -1,0 +1,37 @@
+{
+  "id": "telegraf-agent",
+  "name": "Telegraf",
+  "aliases": [
+    "Telegraf 指标采集代理",
+    "InfluxData Telegraf"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "devops_tooling",
+    "database-ecosystem"
+  ],
+  "domains": [
+    "devops",
+    "data-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "toml",
+      "context": "采集间隔、插件及其参数都写在 TOML 配置文件中。"
+    }
+  ],
+  "summary": "InfluxData 开发的插件式采集代理，收集指标与事件并写往多种后端。",
+  "description": "监控对象五花八门：服务器的 CPU、数据库的连接数、工厂设备的读数、消息队列里的数据。若为每种来源各写一个采集脚本，很快就难以维护。Telegraf 把采集工作统一到一个代理里，靠插件适配不同来源和去处。\n\n## 四类插件\n\n- 输入：从系统、服务或第三方 API 取得数据，有的定时轮询，有的持续监听。\n- 处理：改名、过滤或补充标签。\n- 聚合：在时间窗口内计算均值、分位数、直方图等。\n- 输出：批量写入一个或多个目的地。\n\n官方称插件总数超过 300 个，既有系统监控，也有 MQTT、Modbus、OPC UA 这类物联网与工业协议。程序用 Go 编写，编译成不依赖外部组件的单个二进制文件，配置写在 TOML 文件里。\n\n## 采集与写出是两个节奏\n\n代理按采集间隔读取输入，按刷新间隔写往输出，中间有缓冲。后端短暂中断时可以稍后重试，但缓冲容量有限，中断过久仍会丢数据。\n\n它常与 InfluxDB 一起出现，却并不绑定，也能写往其他系统。它本身不存储历史，也不画图或值守告警。名称相近的 Telegraph 指电报，与此无关。\n\n## 参考\n\n- [InfluxData 文档：Telegraf](https://docs.influxdata.com/telegraf/v1/)\n- [InfluxData 文档：使用插件](https://docs.influxdata.com/telegraf/v1/configure_plugins/)\n- [GitHub：influxdata/telegraf](https://github.com/influxdata/telegraf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://docs.influxdata.com/telegraf/v1/",
+  "abstraction_level": "application_tool",
+  "popular": 17
+}

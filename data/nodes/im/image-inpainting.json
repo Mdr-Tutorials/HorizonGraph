@@ -1,0 +1,47 @@
+{
+  "id": "image-inpainting",
+  "name": "Image Inpainting",
+  "aliases": [
+    "图像修补",
+    "图像修复",
+    "图像补全",
+    "Inpainting"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "computer-vision",
+    "digital-content-creation"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "computer-vision-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "partial-differential-equation",
+      "context": "经典方法借用流体力学中的偏微分方程，把等照度线从边界延伸进缺损区。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "generative-adversarial-network",
+      "context": "以对抗损失训练补全网络，可得到比单纯像素重建更清晰的纹理。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "diffusion-model",
+      "context": "在去噪过程中约束已知像素，只对掩码区域生成新内容，还可由文字提示引导。"
+    }
+  ],
+  "summary": "依据周围内容填补图像中指定缺失或遮盖区域的任务。",
+  "description": "老照片上的划痕、画面里误入的路人、需要去除的文字，处理方式都是先圈出一块区域，再让算法把它填得与四周协调。圈出的区域叫掩码，它和原图一起构成任务的输入；掩码之外的像素应保持不变。\n\n## 从延伸边缘到生成内容\n\n传统算法只利用邻近像素。OpenCV 自带两种：一种按快速行进法从边界向内逐个填充，每个像素取已知邻居的加权平均；另一种受流体力学启发，沿等照度线延续边缘，再补上颜色。它们适合细小划痕，洞一大就会糊成一片，因为缺失部分的语义无法从边缘推出来。\n\n学习方法把“应该有什么”交给模型判断。2016 年的 Context Encoders 用卷积网络根据周围内容预测被挖去的区域，并发现加入对抗损失后结果明显更锐利，因为单用像素误差会把多种可能平均成模糊图像。扩散模型进一步支持文字提示，可以不是恢复原貌，而是换成另一样东西。\n\n因此要区分修复与编辑：补出的内容只是看起来合理，并非被遮挡的真相，不应用来还原证据或医学影像中的缺失信息。向画布外扩展画面的 outpainting 是同类问题，只是未知区域位于边界之外。\n\n## 参考\n\n- [OpenCV 教程：Image Inpainting](https://docs.opencv.org/4.x/df/d3d/tutorial_py_inpainting.html)\n- [Context Encoders: Feature Learning by Inpainting](https://arxiv.org/abs/1604.07379)\n- [Diffusers 文档：Inpainting](https://huggingface.co/docs/diffusers/using-diffusers/inpaint)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

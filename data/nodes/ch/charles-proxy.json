@@ -1,0 +1,49 @@
+{
+  "id": "charles-proxy",
+  "name": "Charles Proxy",
+  "aliases": [
+    "Charles 抓包工具",
+    "Charles",
+    "Charles Web Debugging Proxy"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "web_frontend",
+    "networking_security"
+  ],
+  "domains": [
+    "networking",
+    "web-development",
+    "mobile-app-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "security-and-network-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "forward-proxy",
+      "context": "客户端把请求发给 Charles，由它代为访问目标服务器并记录往返内容。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "certificate-authority",
+      "context": "用自带的根证书为各站点动态签发证书，从而查看 HTTPS 明文。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "mitmproxy",
+      "context": "两者都以中间代理方式查看和修改 HTTP(S) 流量，一个是商业图形软件，一个是开源工具。"
+    }
+  ],
+  "summary": "查看、调试 HTTP 与 HTTPS 流量的桌面代理软件。",
+  "description": "手机 App 显示“加载失败”，到底是请求参数错了，还是服务器返回了异常？Charles 可以把往返内容摆出来看。它是一款运行在 Windows、macOS 和 Linux 上的代理程序，把电脑或手机的网络代理指向它，之后的 HTTP 请求、响应、头部和 Cookie 就会显示在界面里。\n\n## 如何看到 HTTPS\n\n加密流量默认只能看到连接了哪台主机。开启 SSL 代理后，Charles 会动态生成目标站点的证书，并用自己的根证书签名；客户端与 Charles 之间、Charles 与服务器之间各是一段加密连接，内容在中间解开。用户必须在设备上信任这份根证书，还要指定对哪些主机启用，否则浏览器会报警。启用了证书固定的 App 仍会拒绝连接。\n\n## 调试时的其他用途\n\n除了查看，它还能设置断点，在请求发出或响应返回前修改内容；也可以限制带宽、增加时延，在快速网络上模拟弱网环境。\n\n## 与相邻工具的分工\n\nWireshark 在网卡上捕获报文，能看到 TCP、DNS 等各层协议；Charles 只处理经过代理的流量，胜在按请求组织、便于阅读。\n\nCharles 由 XK72 开发，属于商业软件，可下载试用版。根证书一旦受信任，就具备解密能力，调试结束后应从设备上移除，也只应用来检查自己有权调试的应用。\n\n## 参考\n\n- [Charles：官网首页](https://www.charlesproxy.com/)\n- [Charles 文档：SSL Proxying](https://www.charlesproxy.com/documentation/proxying/ssl-proxying/)\n- [Charles 文档：Throttling](https://www.charlesproxy.com/documentation/proxying/throttling/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.charlesproxy.com/",
+  "abstraction_level": "application_tool",
+  "popular": 36
+}

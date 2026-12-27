@@ -1,0 +1,42 @@
+{
+  "id": "head-of-line-blocking",
+  "name": "Head-of-Line Blocking",
+  "aliases": [
+    "队头阻塞",
+    "队首阻塞",
+    "线头阻塞",
+    "HOL Blocking"
+  ],
+  "abbreviation": "HOL",
+  "type": "concept",
+  "ecosystems": [
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "networking-concept"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "quic",
+      "context": "先明白 TCP 为什么会让无关数据一起等待，才能看懂 QUIC 独立流的用途。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "http-2",
+      "context": "HTTP/2 的多路复用针对的正是 HTTP/1.1 的应用层队头阻塞。"
+    }
+  ],
+  "summary": "队列最前面的数据受阻，后面本可处理的数据也被迫等待。",
+  "description": "超市收银台前，第一位顾客的商品扫不出价格，后面的人即使只买一瓶水也得等。网络中只要按顺序排队处理，就可能出现同样的情况：排头受阻，后面的数据明明已经就绪也不能前进。讨论 Web 性能时，它常指两个不同层次的问题。\n\n## HTTP/1.1 的应用层阻塞\n\n一条 HTTP/1.1 连接上的响应必须按请求的顺序返回。前一个请求处理慢或内容很大，后面的响应就被挡住。浏览器的应对是同时打开多条连接。HTTP/2 把请求和响应拆成帧，在一条连接上交错传输，解决了这一层的问题。\n\n## TCP 的传输层阻塞\n\nTCP 向应用交付的是一条有序字节流。中间丢了一段，后面的数据即使已经到达，也要留在接收缓冲区等重传。HTTP/2 的多个流共用一条 TCP 连接，所以丢一个包可能让所有流一起停下，RFC 9113 明确说明它不解决这个问题。\n\nQUIC 在传输层区分各个流，某个流的数据丢失，只影响该流；HTTP/3 因此绕开了 TCP 这一层的阻塞。\n\n## 需要注意\n\n- QUIC 并未消除一切队头阻塞。同一个流内部仍要按序交付；若一个数据包里装了多个流的数据，丢失时这些流都会受影响。\n- 几乎不丢包的网络中，传输层阻塞不明显，换协议未必有可见收益。\n- 交换机的输入队列也有同名现象，原因同样是先进先出，但与 HTTP 无关。\n\n## 参考\n\n- [RFC 9112：HTTP/1.1（第 9.4 节）](https://datatracker.ietf.org/doc/html/rfc9112)\n- [RFC 9113：HTTP/2](https://datatracker.ietf.org/doc/html/rfc9113)\n- [RFC 9000：QUIC（第 13 节）](https://datatracker.ietf.org/doc/html/rfc9000)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "kernel_os",
+  "popular": 36
+}

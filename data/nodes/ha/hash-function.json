@@ -1,0 +1,36 @@
+{
+  "id": "hash-function",
+  "name": "Hash Function",
+  "aliases": [
+    "哈希函数",
+    "散列函数",
+    "杂凑函数",
+    "Hash Algorithm"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "data-structures-and-algorithms"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "algorithm"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "hash-collision",
+      "context": "先知道键如何被映射到有限个值，才能理解不同的键为什么会撞在一起。"
+    }
+  ],
+  "summary": "把任意数据映射为固定范围内整数的确定性函数。",
+  "description": "哈希函数接收一个键（整数、字符串或一整段数据），输出一个落在固定范围内的整数，称为哈希值。它的意义在于把“找东西”变成“算位置”：哈希表用键的哈希值直接算出数组下标，不必逐个比较。\n\n## 好的哈希函数要满足什么\n\n- 确定：相等的键必须得到相等的哈希值，否则存进去就找不回来。\n- 快：每次查找都要算一遍，不能太贵。\n- 均匀：不同的键应尽量平均地散到整个输出范围。\n\n最简单的例子是取余：把整数 k 除以素数 M，余数就是 0 到 M-1 之间的下标。字符串可以当作一个大整数逐字符处理，Java 的 String 以 31 为乘数累加。\n\n输入的可能性比输出多，因此必然有不同的键得到同一个哈希值，这叫哈希冲突。均匀性只能让冲突变少，剩下的要由数据结构处理。\n\n## 不止用于哈希表\n\n布隆过滤器用多个哈希函数标记元素是否出现过；分布式数据库按哈希值把数据分到不同分片，使单调递增的键不会全部挤在一处；文件校验则比较哈希值来发现内容变化。\n\n## 与密码学哈希的区别\n\n密码学哈希函数是带有额外安全要求的一类：即使有人刻意构造，也难以找到碰撞或反推输入。xxHash 这类通用哈希追求速度，不提供这种保证，不能拿来做数字签名或存储口令。哈希也不是加密，它没有“解密”这一步，输出通常不足以还原原文。\n\n## 参考\n\n- [Sedgewick 与 Wayne《算法（第 4 版）》：3.4 Hash Tables](https://algs4.cs.princeton.edu/34hash/)\n- [NIST 算法与数据结构词典：hash function](https://xlinux.nist.gov/dads/HTML/hash.html)\n- [xxHash：非密码学哈希算法项目](https://github.com/Cyan4973/xxHash)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 5,
+  "abstraction_level": "theoretical",
+  "popular": 58
+}

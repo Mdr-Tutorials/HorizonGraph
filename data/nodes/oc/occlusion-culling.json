@@ -1,0 +1,41 @@
+{
+  "id": "occlusion-culling",
+  "name": "Occlusion Culling",
+  "aliases": [
+    "遮挡剔除",
+    "遮挡裁剪"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "graphics_gaming",
+    "game-runtime-ecosystem"
+  ],
+  "domains": [
+    "graphics",
+    "real-time-rendering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "real-time-rendering-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "depth-testing",
+      "context": "常以物体包围盒与已有深度比较，判断它是否被前方物体完全挡住。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "bounding-volume-hierarchy",
+      "context": "部分算法用这类空间层次成组查询物体，整组被挡住时可一次跳过，也可改用 k-d 树或八叉树。"
+    }
+  ],
+  "summary": "跳过被其他物体完全挡住的对象，减少无效绘制的可见性优化。",
+  "description": "站在一条街上，视野内有整座城市，真正看得见的却只有面前几栋楼。深度测试能保证最终画面正确，但被挡住的物体仍要经过大量处理才被丢弃。遮挡剔除的目标是更早发现它们，直接不提交绘制。\n\n## 常见做法\n\n- 硬件遮挡查询：先画出物体的包围盒，询问 GPU 有多少像素通过深度测试，数量为零就跳过真正的模型。\n- 层次深度：把深度图缩成多级，取合适的一级与物体包围盒比较。它的纹理读取较少，但更保守，剔除的物体也较少。\n- 预计算可见性：提前把空间分格，记录每格能看见哪些静态物体。运行时开销低，适合移动设备，但处理不了移动的遮挡物。\n\n## 延迟问题\n\nGPU 的查询结果不会立刻返回，等待会让 CPU 和 GPU 轮流空闲。许多引擎因此使用上一帧的结果，利用画面前后变化不大的特点；相机快速转动时，物体就可能晚一帧才出现。\n\n## 与其他剔除的分工\n\n视锥剔除去掉镜头之外的物体，背面剔除去掉背向镜头的三角形，遮挡剔除处理的是镜头之内、却被挡住的对象。三者可以依次使用，通常先做最便宜的。\n\n在空旷场景里几乎没有遮挡，测试本身反而成为负担，所以是否开启应以性能分析结果为准。\n\n## 参考\n\n- [NVIDIA GPU Gems 2 第 6 章：Hardware Occlusion Queries Made Useful](https://developer.nvidia.com/gpugems/gpugems2/part-i-geometric-complexity/chapter-6-hardware-occlusion-queries-made-useful)\n- [Unreal Engine 文档：可见性与遮挡剔除](https://dev.epicgames.com/documentation/en-us/unreal-engine/visibility-and-occlusion-culling-in-unreal-engine)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 27
+}

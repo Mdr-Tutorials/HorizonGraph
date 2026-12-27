@@ -1,0 +1,42 @@
+{
+  "id": "group-of-pictures",
+  "name": "Group of Pictures",
+  "aliases": [
+    "图像组",
+    "画面组",
+    "GOP",
+    "关键帧间隔"
+  ],
+  "abbreviation": "GOP",
+  "type": "concept",
+  "ecosystems": [
+    "graphics_gaming"
+  ],
+  "domains": [
+    "multimedia-codecs"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "multimedia-codec-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "video-codec",
+      "context": "描述压缩视频内部的帧组织方式，离开视频编码便没有意义。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "motion-compensation",
+      "context": "组内的 P 帧和 B 帧参照其他画面预测内容，只传送差异。"
+    }
+  ],
+  "summary": "视频码流中从一个关键帧到下一个关键帧之间的一组画面。",
+  "description": "打开一段直播，为什么有时要等一下才出画面？原因之一就在图像组：播放器通常得先等到一个能独立解码的关键帧。图像组（GOP）就是从一个关键帧到下一个关键帧之前的这段画面，长度可以用帧数或秒数表示。\n\n相邻画面大多很像，视频编码因此不必每帧都完整保存。组内常见三种帧：\n\n- I 帧只利用自身信息压缩，可单独解码，体积通常最大。\n- P 帧参照前面的画面，只记录变化。\n- B 帧可同时参照前后画面，通常最省码率，但需要缓冲和重新排序。\n\nH.264 之后还有 IDR 帧。它是一种特殊的 I 帧，解码器遇到它后，后续画面不再引用它之前的任何内容，因而是可靠的切入点；普通 I 帧没有这一保证。\n\n## 长短如何取舍\n\nGOP 越长，省码率的 P、B 帧越多，同码率下画质往往更好；代价是随机定位和加入直播更慢，丢包造成的错误也会延续更久。GOP 短则相反。极端情况是每帧都为 I 帧，常见于制作和存档。间隔也未必固定，编码器检测到场景切换时可能主动插入关键帧。\n\n## 参考\n\n- [AWS：GOP 基础讲解](https://aws.amazon.com/blogs/media/part-1-back-to-basics-gops-explained/)\n- [RFC 6184：H.264 载荷格式与 IDR 定义](https://datatracker.ietf.org/doc/html/rfc6184)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 28
+}

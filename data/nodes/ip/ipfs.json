@@ -1,0 +1,49 @@
+{
+  "id": "ipfs",
+  "name": "InterPlanetary File System",
+  "abbreviation": "IPFS",
+  "aliases": [
+    "星际文件系统",
+    "IPFS",
+    "IPFS 协议"
+  ],
+  "type": "protocol",
+  "ecosystems": [
+    "tcp-ip-ecosystem",
+    "web3-blockchain-ecosystem"
+  ],
+  "domains": [
+    "distributed-systems",
+    "blockchain-and-web3"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-protocol"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "p2p",
+      "context": "节点既可取回内容，也可缓存并向其他节点提供内容。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "kademlia",
+      "context": "公共网络的 DHT 以 Kademlia 为基础，用来查找哪些节点持有某个 CID。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cryptographic-hash-function",
+      "context": "每个数据块的内容标识符由其密码学哈希加上编码信息构成，默认使用 SHA-256。"
+    }
+  ],
+  "summary": "按内容而非位置寻址，在节点间传输数据的一组开放协议。",
+  "description": "网页链接通常指向“某台服务器上的某个路径”。服务器关了，链接就失效；文件被换掉，链接也看不出来。IPFS 换了一种思路：用数据自身的哈希生成地址，只要拿到内容，就能核对它是不是当初要的那一份。\n\n## 工作方式\n\n文件先被切成数据块，每块得到一个内容标识符（CID），块与块之间再组织成有向无环图。CID 里除了哈希，还记录了哈希算法和数据编码，所以它一般不等于对整个文件直接计算的 SHA-256。需要某个 CID 时，节点可以查询分布式哈希表，找到声明持有它的节点，再向对方请求数据。Kubo 是协议的一种实现，IPFS 这个名字也常用来指由这些节点组成的公共网络。\n\n## 常见误解\n\n- 它不是区块链，也没有内置代币。Filecoin 才是带有付费与存储证明机制的存储网络；两者都由 Protocol Labs 创建，可以分开使用。\n- 放上去不等于永久保存。节点会回收缓存，想让内容持续可用，需要有人把它“固定”（pin）在节点上，或购买固定服务。\n- 节点之间的传输有加密，但谁在提供哪个 CID 是公开的，内容本身也不会自动加密，敏感文件应先加密再上传。\n\n## 参考\n\n- [IPFS 文档：What is IPFS?](https://docs.ipfs.tech/concepts/what-is-ipfs/)\n- [IPFS 文档：Content Identifiers](https://docs.ipfs.tech/concepts/content-addressing/)\n- [IPFS 文档：Persistence, permanence, and pinning](https://docs.ipfs.tech/concepts/persistence/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://ipfs.tech/",
+  "abstraction_level": "application_tool",
+  "popular": 46
+}

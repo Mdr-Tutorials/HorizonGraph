@@ -1,0 +1,39 @@
+{
+  "id": "cloth-simulation",
+  "name": "Cloth Simulation",
+  "aliases": [
+    "布料模拟",
+    "布料仿真",
+    "布料解算",
+    "Cloth Physics"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "graphics_gaming",
+    "game-runtime-ecosystem"
+  ],
+  "domains": [
+    "computer-animation",
+    "game-development",
+    "graphics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "animation-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "collision-detection",
+      "context": "求解时要找出布料与角色身体等物体的接触，再把穿入的质点推回合法位置。"
+    }
+  ],
+  "summary": "用离散质点与约束计算织物拉伸、弯曲和碰撞的方法。",
+  "description": "布料模拟用计算代替手工逐帧制作，让衣服、旗帜、窗帘等柔软物体随重力、风和角色动作产生褶皱与摆动。计算对象通常是一张网格，顶点被当作有质量的质点，每一步更新它们的位置。\n\n## 两类常见做法\n\n质点弹簧模型在顶点之间连上虚拟弹簧。Blender 的布料系统就区分拉伸、压缩、剪切和弯曲弹簧，分别控制面料抗拉、抗挤、抗斜向变形和抗折的程度。布料很难被拉长却很容易弯折，会形成“刚性”方程，用显式积分往往要取很小的时间步才稳定；Baraff 与 Witkin 在 1998 年的论文中（受力取自连续体公式，而非简单弹簧）改用隐式积分，换来稳定的大步长。\n\n基于位置的动力学（PBD）换了思路：先预测质点位置，再直接修改位置以满足距离、弯曲和碰撞等约束，不必先累加内力。它便于控制，也能避开显式积分的过冲问题，原论文就以游戏物理库中的实时布料作演示。\n\n## 边界\n\n实时方案会主动舍弃部分物理效果。例如 [Unity 的 Cloth 组件](https://docs.unity3d.com/Manual/class-Cloth.html) 只响应手动指定的球体和胶囊类碰撞体，而且是单向的：布料受物体影响，却不会反过来推动物体。看起来自然，不代表可以用来预测真实面料的力学性能。\n\n## 参考\n\n- [Baraff、Witkin：Large Steps in Cloth Simulation（论文 PDF）](https://www.cs.cmu.edu/~baraff/papers/sig98.pdf)\n- [Müller 等：Position Based Dynamics](https://diglib.eg.org/items/deb0a7a1-2ddf-496f-889a-fe0df1feeb73)\n- [Blender 手册：布料物理与弹簧类型](https://docs.blender.org/manual/en/latest/physics/cloth/introduction.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 34
+}

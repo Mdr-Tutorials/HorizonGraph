@@ -1,0 +1,41 @@
+{
+  "id": "domain-specific-language",
+  "name": "Domain-Specific Language",
+  "abbreviation": "DSL",
+  "aliases": [
+    "领域特定语言",
+    "领域专用语言",
+    "DSL"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "programming-language-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "parser",
+      "context": "外部 DSL 有自己的语法，需要解析器把文本转换为可执行或可生成代码的结构。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "metaprogramming",
+      "context": "内部 DSL 常借宿主语言的宏、动态方法等元编程能力，使代码读起来像专用语法。"
+    }
+  ],
+  "summary": "只针对某一类问题设计的计算机语言，用通用性换取表达上的简洁。",
+  "description": "查数据库时，写一句 `SELECT name FROM users WHERE age > 18`，比用通用语言写循环和判断更短，也更接近问题本身。SQL 就是一种领域特定语言：它只管一类问题，做不了别的，但在这类问题上表达得很直接。CSS、正则表达式、Make 的构建规则、Graphviz 的 dot 语言都属于这一类。\n\n## 外部与内部\n\n- 外部 DSL：有独立的语法，需要专门的解析器，例如 SQL。自由度高，但编辑器支持、报错信息都得自己做。\n- 内部 DSL（也叫嵌入式 DSL）：借用某种通用语言的语法，写出来像专用语言，实际仍是合法的宿主代码，例如 Gradle 的 Kotlin 构建脚本。省去解析器，还能沿用现成工具，但受宿主语法限制。\n\n实现上，可以在运行时直接解释 DSL，也可以由它生成 C、Java 等通用语言的代码。\n\n## 什么时候值得做\n\n规则经常变化、同一类描述反复出现、需要与领域专家一起核对内容时，DSL 能减少重复并让意图更清楚。代价是多一门语言要学习和维护；若一个写得好的库或配置文件就够用，便不必另造语言。让业务人员自己写规则也没有听上去那么容易，更现实的目标往往是让他们读得懂。\n\n## 边界\n\nDSL 与通用语言之间没有精确的分界，一套设计良好的库接口与内部 DSL 也常常难以区分。判断依据主要是范围是否有限、是否专注于某个领域，而不是能否图灵完备。此处的 DSL 与宽带接入中的“数字用户线路”只是缩写相同。\n\n## 参考\n\n- [Martin Fowler：Domain-Specific Languages Guide](https://martinfowler.com/dsl.html)\n- [MDN 术语表：DSL (Domain-Specific Language)](https://developer.mozilla.org/en-US/docs/Glossary/DSL/Domain_specific_language)\n- [Gradle：Kotlin DSL Primer](https://docs.gradle.org/current/userguide/kotlin_dsl.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 42
+}

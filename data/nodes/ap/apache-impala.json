@@ -1,0 +1,57 @@
+{
+  "id": "apache-impala",
+  "name": "Apache Impala",
+  "aliases": [
+    "Impala 查询引擎",
+    "Impala",
+    "Cloudera Impala"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "big-data-ecosystem",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "data-engineering",
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-and-content-tool"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "cloudera",
+      "context": "项目由 Cloudera 发起，后捐给 Apache 软件基金会。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "massively-parallel-processing"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "hive-metastore",
+      "context": "从 Hive Metastore 读取库表定义，因而能直接查询 Hive 建好的表。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "llvm",
+      "context": "后端在查询运行时借助 LLVM 生成针对该查询的机器码。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "apache-software-foundation",
+      "context": "2017 年 11 月从 Apache 孵化器毕业，由项目管理委员会治理。"
+    }
+  ],
+  "summary": "面向 Hadoop 数据的大规模并行 SQL 查询引擎。",
+  "description": "早期在 Hadoop 上跑 SQL 主要靠 Hive，一条查询要翻译成 MapReduce 批作业，分析师等结果的时间很长。Impala 换了一条路：不经过 MapReduce，由常驻进程直接读文件并行计算，把目标定在低延迟的交互式查询上。它由 Cloudera 发起，2012 年 10 月发布测试版，2017 年从 Apache 孵化器毕业。\n\n## 三类进程\n\n每台机器上的 impalad 负责读写数据和执行查询片段，接到请求的那一台充当协调者，汇总中间结果。statestored 监测各 impalad 是否存活，catalogd 把元数据变更广播出去。后两者各运行一个实例即可，也能配置成主备两个以提高可用性；statestored 短暂停机时，已有数据上的查询仍能继续。\n\n后端用 C++ 编写，并在运行时借助 LLVM 为具体查询生成代码，省去解释执行的开销。\n\n## 与 Hive 的关系\n\nImpala 自己不维护另一套表定义，而是共用 Hive Metastore，SQL 方言也接近 HiveQL。如果表是在 Hive 一侧改动的，Impala 缓存的元数据可能过期，早期版本要手动执行 REFRESH 或 INVALIDATE METADATA；4.1 起默认开启自动刷新。\n\n官方文档明确表示它不取代 Hive 这类批处理框架，长时间运行的 ETL 仍更适合后者。Impala 只是查询引擎，数据保存在 HDFS、HBase 或 S3 等存储中。\n\n## 参考\n\n- [Components of the Impala Server](https://impala.apache.org/docs/build/html/topics/impala_components.html)\n- [Introducing Apache Impala](https://impala.apache.org/docs/build/html/topics/impala_intro.html)\n- [CIDR 2015 论文：Impala: A Modern, Open-Source SQL Engine for Hadoop](https://www.cidrdb.org/cidr2015/Papers/CIDR15_Paper28.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://impala.apache.org/",
+  "abstraction_level": "application_tool",
+  "popular": 32
+}

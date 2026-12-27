@@ -1,0 +1,46 @@
+{
+  "id": "meta-learning",
+  "name": "Meta-Learning",
+  "aliases": [
+    "元学习",
+    "学会学习",
+    "Learning to Learn"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "machine-learning",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "machine-learning-method"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "machine-learning",
+      "context": "学习的对象不只是某个任务的模型，还包括跨任务通用的学习方式。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "gradient-descent",
+      "context": "MAML 在内层对新任务走少量梯度步，外层再更新共同的初始参数。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "transfer-learning",
+      "context": "两者都借助以往任务的经验；元学习通常显式地以“在新任务上学得好”为训练目标。"
+    }
+  ],
+  "summary": "在大量任务上学习“如何学习”，使模型遇到新任务能快速适应。",
+  "description": "普通训练从零开始解决一个任务，换个任务就得重来。人则不同，学过几门外语之后，再学一门往往更快。元学习希望模型也获得这种能力：训练时看到的单位不再是一条条样本，而是一个个小任务，目标是让模型在从未见过的任务上，只凭少量样本就学得不错。\n\n## 内外两层\n\n内层是基础学习：在某个任务的支持集上学会该任务。外层是元学习：看内层学完后在该任务查询集上的表现，据此调整内层的学习方式。可以调整的东西很多，包括初始参数、优化规则、样本间的度量方式，乃至网络结构与超参数。\n\n## 以 MAML 为例\n\nFinn 等人在 2017 年提出的 MAML 学的是初始参数。它不要求这组参数在任何任务上直接表现好，而是要求从它出发，走一两步梯度就能表现好。凡是用梯度下降训练的模型都可以套用，论文在少样本图像分类、回归和强化学习上做了实验。\n\n## 边界\n\n迁移学习常见的做法是先在大数据上预训练再微调，训练时并未专门优化“日后好不好调”；元学习把这一点写进了目标。少样本学习是要解决的问题，元学习只是解法之一。它的效果依赖训练任务与新任务来自相近的分布，差别太大时，学到的经验未必有用。\n\n这里的“元”与公司 Meta 无关，也不同于教育心理学所说的元认知，后者指人对自身思考过程的觉察与调节。\n\n## 参考\n\n- [Finn 等：Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks（arXiv）](https://arxiv.org/abs/1703.03400)\n- [Hospedales 等：Meta-Learning in Neural Networks: A Survey（arXiv）](https://arxiv.org/abs/2004.05439)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 34
+}

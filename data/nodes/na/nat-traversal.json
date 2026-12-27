@@ -1,0 +1,42 @@
+{
+  "id": "nat-traversal",
+  "name": "NAT Traversal",
+  "aliases": [
+    "NAT 穿透",
+    "NAT 穿越",
+    "内网打洞",
+    "UDP 打洞",
+    "UDP Hole Punching"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "networking-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "stun",
+      "context": "借助公网上的 STUN 服务器得知自己经 NAT 映射后的地址和端口。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "turn",
+      "context": "直连尝试失败时，改由 TURN 服务器中继双方的数据。"
+    }
+  ],
+  "summary": "让位于 NAT 之后的设备建立直接通信的一类技术。",
+  "description": "两台电脑各自躲在家用路由器后面，都只有私有地址。任何一方主动连接对方，都会被对方的 NAT 丢弃，因为那里没有对应的映射记录。视频通话、联机游戏和点对点组网都要先解决这个问题。\n\n## UDP 打洞\n\n双方先联系一台有公网地址的服务器，由它把各自的外部地址告诉另一方。随后两边几乎同时向对方的外部地址发送 UDP 包。自己的包出去时，本侧 NAT 会留下映射，等对方的包到来，看上去就像是回应，于是得以放行。\n\n打洞能否成功取决于 NAT 的行为。若 NAT 对不同目的地使用不同的外部端口（常被称为对称型 NAT），服务器看到的端口对另一方没有用处，直连往往失败。\n\n## ICE：把各种办法排好队\n\n交互式连接建立（ICE，RFC 8445）不预先猜测网络环境。每一端收集三类候选地址：本地接口地址、经 STUN 发现的映射地址、TURN 服务器分配的中继地址。双方交换候选后逐对测试连通性，再选出可用的一对。交换候选所需的信令通道不在 ICE 的范围内，应用要自行提供。\n\n穿透并不等于破解防火墙。它依靠的是双方主动向外发包，策略完全禁止 UDP 的网络仍可能打不通，此时只能依靠中继，并承担额外的带宽和时延。\n\n## 参考\n\n- [RFC 8445：交互式连接建立（ICE）](https://www.rfc-editor.org/rfc/rfc8445.html)\n- [RFC 5128：跨 NAT 的点对点通信现状](https://www.rfc-editor.org/rfc/rfc5128.html)\n- [RFC 4787：单播 UDP 的 NAT 行为要求](https://www.rfc-editor.org/rfc/rfc4787.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 32
+}

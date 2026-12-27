@@ -1,0 +1,42 @@
+{
+  "id": "jujutsu-vcs",
+  "name": "Jujutsu",
+  "aliases": [
+    "Jujutsu 版本控制系统",
+    "jj",
+    "jj-vcs"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "git-ecosystem",
+    "rust-ecosystem"
+  ],
+  "domains": [
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "vcs-and-collaboration-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "version-control",
+      "context": "提供提交、变基、合并和操作历史等完整的版本管理命令。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "git",
+      "context": "可用普通 Git 仓库作为存储后端，并借助 git 完成远程操作。"
+    }
+  ],
+  "summary": "可与 Git 仓库互通的版本控制系统，工作区改动自动成为提交。",
+  "description": "用 Git 时，未提交的改动、暂存区和提交是三种不同状态，切换分支或变基前常要先收拾现场。Jujutsu（命令名 `jj`）换了一种模型：工作区本身就是一个提交，运行大多数 `jj` 命令时，改动会自动记录进去，因此没有单独的暂存区。\n\n## 几处关键设计\n\n- 冲突可以存进提交。变基遇到冲突时操作照样完成，之后再找时间解决。\n- 改写某个提交后，它的后代会自动跟着重写。\n- 每次改动仓库的操作都记在操作日志里，可以用 `jj undo` 撤销，也能把整个仓库恢复到之前某一时刻。\n\n## 与 Git 的关系\n\nJujutsu 可以把普通 Git 仓库当作存储后端，与只用 Git 的同事协作，对方不需要知道你用了别的工具。\n\n兼容并不完整。官方文档列出的缺口包括 Git 钩子、子模块和 Git LFS，依赖这些功能的项目在迁移前要先核对最新的兼容性列表。\n\n此外，`jj` 里的 bookmark 大致对应 Git 分支，但不会随新提交自动前移，初学者常在推送时忽略这一点。\n\n## 参考\n\n- [Jujutsu 文档：Git compatibility](https://docs.jj-vcs.dev/latest/git-compatibility/)\n- [Jujutsu 文档：Conflicts](https://docs.jj-vcs.dev/latest/conflicts/)\n- [Jujutsu 文档：Operation log](https://docs.jj-vcs.dev/latest/operation-log/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://docs.jj-vcs.dev/latest/",
+  "abstraction_level": "application_tool",
+  "popular": 32
+}

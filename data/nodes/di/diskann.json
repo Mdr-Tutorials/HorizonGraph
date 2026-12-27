@@ -1,0 +1,50 @@
+{
+  "id": "diskann",
+  "name": "DiskANN",
+  "aliases": [
+    "DiskANN 磁盘向量索引",
+    "DiskANN3"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "database-ecosystem",
+    "rust-ecosystem"
+  ],
+  "domains": [
+    "information-retrieval",
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-data-library"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "microsoft"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "approximate-nearest-neighbor-search"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "rust",
+      "context": "当前主分支的 DiskANN3 以 Rust 编写，早期 C++ 代码保留在另一分支。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "product-quantization",
+      "context": "内存中保留压缩后的向量用于快速估计距离，完整向量与图结构放在磁盘上。"
+    }
+  ],
+  "summary": "微软开源的图式向量索引库，可把大部分索引放在固态硬盘上。",
+  "description": "许多向量索引要求把数据全部装进内存，数据量到十亿级时成本很高。DiskANN 的思路是让便宜得多的固态硬盘承担主要存储，内存只放帮助导航的压缩信息。\n\n它的核心是 **Vamana** 图。每个向量是一个节点，边指向适合继续搜索的邻居；查询时从入口出发，一步步走向更近的节点。图的构造保留了部分较长的边，使搜索能用较少的跳数接近目标。跳数很重要，因为每次访问硬盘都比访问内存慢得多。\n\n2019 年的 NeurIPS 论文报告，在一台 16 核、64 GB 内存的机器上，系统可以索引并查询十亿个向量，在 SIFT1B 数据集上每秒处理 5000 多次查询，平均延迟低于 3 毫秒，1-recall@1 超过 95%。这些数字属于论文的硬件与数据，不能当作其他环境的性能承诺。\n\n## 现在的项目\n\n微软仓库的主分支已是 DiskANN3，一个用 Rust 编写、可接入不同数据库存储层的组件库，同时提供内存索引和磁盘索引，并支持实时更新。旧的 C++ 实现留在 cpp_main 分支，不再积极维护，按老教程编译时要选对分支。\n\nDiskANN 只是索引库，不是完整的向量数据库，权限、副本和查询语言等仍由宿主系统负责。\n\n## 参考\n\n- [DiskANN: Fast Accurate Billion-point Nearest Neighbor Search on a Single Node（NeurIPS 2019）](https://proceedings.neurips.cc/paper/2019/hash/09853c7fb1d3f8ee67a61b6bf4a7f8e6-Abstract.html)\n- [microsoft/DiskANN 仓库](https://github.com/microsoft/DiskANN)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://github.com/microsoft/DiskANN",
+  "abstraction_level": "framework_library",
+  "popular": 26
+}

@@ -1,0 +1,54 @@
+{
+  "id": "openwrt",
+  "name": "OpenWrt",
+  "aliases": [
+    "OpenWrt 路由器操作系统",
+    "OpenWrt 固件",
+    "Open Wireless Router"
+  ],
+  "type": "architecture",
+  "ecosystems": [
+    "linux-gnu-ecosystem",
+    "embedded-ecosystem"
+  ],
+  "domains": [
+    "embedded-systems",
+    "networking",
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "operating-system-platform"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "linux-kernel",
+      "context": "系统以 Linux 内核为基础，驱动、网络协议栈与文件系统均由内核提供。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "overlayfs",
+      "context": "把可写分区叠加在只读的出厂根文件系统之上，用户的修改只落在上层。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "busybox",
+      "context": "以 BusyBox 提供精简的 Shell 和常用命令，适应小容量闪存。"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "router",
+      "context": "最典型的安装对象是家用无线路由器，用来替换厂商固件。"
+    }
+  ],
+  "summary": "面向路由器等嵌入式设备、可装软件包的 Linux 系统。",
+  "description": "OpenWrt 是面向嵌入式设备的 Linux 操作系统，最常见的用途是替换家用路由器的原厂固件。厂商固件通常是一个封闭的整体，功能由厂商决定，停止更新后用户也无能为力；OpenWrt 则提供可写的文件系统和软件包管理，让用户按需增删功能，如广告过滤、VPN 或流量统计。\n\n## 小闪存上的系统\n\n系统的只读部分通常压缩成 SquashFS 映像，剩余闪存划为可写区，由 OverlayFS 叠在上面。改过的配置和新装的软件都存入上层，清空这一层就回到初始状态，这也是恢复出厂设置很快的原因。代价是卸载或覆盖预装软件并不会腾出只读层的空间。\n\n软件包过去由 opkg 管理，自 2026 年发布的 25.12 版起改用源自 Alpine Linux 的 apk，旧教程里的安装命令需要相应调整。开发者也可以用它的构建系统选定目标设备与软件包，自动生成交叉编译工具链和完整固件。\n\n## 刷机之前\n\n能否安装取决于具体型号乃至硬件版本，同名路由器可能换过芯片。应先在官方固件选择器中核对，刷入错误映像可能使设备无法启动。它也不会让硬件变强：闪存、内存太小或无线芯片缺少开源驱动时，可用功能会受限制。\n\n## 参考\n\n- [OpenWrt 源码仓库说明](https://github.com/openwrt/openwrt)\n- [OpenWrt fstools：overlay.c](https://github.com/openwrt/fstools/blob/master/libfstools/overlay.c)\n- [Help Net Security：OpenWrt 25.12.0 ships with new package manager](https://www.helpnetsecurity.com/2026/03/09/openwrt-25-12-0-released/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://openwrt.org/",
+  "abstraction_level": "kernel_os",
+  "popular": 48
+}

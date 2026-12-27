@@ -1,0 +1,49 @@
+{
+  "id": "portable-executable",
+  "name": "Portable Executable",
+  "aliases": [
+    "PE 可执行文件格式",
+    "可移植可执行文件",
+    "PE 格式",
+    "PE/COFF",
+    "PE32+"
+  ],
+  "abbreviation": "PE",
+  "type": "format",
+  "ecosystems": [
+    "windows-ecosystem"
+  ],
+  "domains": [
+    "systems-programming",
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "serialization-format"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "microsoft"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "code-signing",
+      "context": "属性证书表可附带软件发布者的签名，用来核对映像是否被改动。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "thread-local-storage",
+      "context": "以 TLS 表和 .tls 节描述每个线程各持一份的静态数据。"
+    }
+  ],
+  "summary": "Windows 的 EXE、DLL 等映像文件所用的二进制格式。",
+  "description": "双击一个 `.exe` 时，Windows 需要知道代码从哪里开始执行、各部分装到内存哪里、要用到哪些 DLL。PE 格式就是记录这些信息的约定，`.exe` 与 `.dll` 都采用它。微软的规范把可执行映像称为 PE 文件，把编译器产出的目标文件称为 COFF 文件，两者共用一部分头部结构。\n\n## 文件里有什么\n\n- MS-DOS 存根：文件开头的一小段 DOS 程序，默认在 DOS 下打印“无法在 DOS 模式下运行”之类的提示；偏移 `0x3c` 处保存 PE 签名的位置。\n- PE 签名与 COFF 文件头：签名为 `PE\\0\\0`，其后说明目标 CPU 类型、节的数量等。\n- 可选头：对映像文件其实必不可少，记录入口点、首选基址，以及导入表、导出表等数据目录。\n- 节表与各节：代码、数据、资源等内容。\n\n## 几个容易混淆的点\n\nPE32+ 是支持 64 位地址空间的变体，但单个映像大小仍限制在 2 GB 以内。“Portable”是指格式本身不限定于某一种 CPU，并不表示同一个文件可以跨架构或跨操作系统运行：映像只能在指定类型的机器或能模拟它的系统上执行。\n\nDLL 与 EXE 在格式上十分接近，靠文件头中的标志区分，前者不能直接启动。缩写 PE 在招聘语境中常指主任工程师（Principal Engineer），与此无关。\n\n## 参考\n\n- [Microsoft Learn：PE Format](https://learn.microsoft.com/en-us/windows/win32/debug/pe-format)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://learn.microsoft.com/en-us/windows/win32/debug/pe-format",
+  "abstraction_level": "runtime_vm",
+  "popular": 38
+}

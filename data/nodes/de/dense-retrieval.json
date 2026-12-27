@@ -1,0 +1,42 @@
+{
+  "id": "dense-retrieval",
+  "name": "Dense Retrieval",
+  "aliases": [
+    "稠密检索",
+    "密集检索",
+    "稠密向量检索"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "open-source-ai-ecosystem",
+    "llm-agent-ecosystem"
+  ],
+  "domains": [
+    "information-retrieval",
+    "natural-language-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "information-retrieval-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "embeddings",
+      "context": "查询和文档都先由编码器变成稠密嵌入，再以点积或余弦相似度比较。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "approximate-nearest-neighbor-search",
+      "context": "文档数量很大时，用近似近邻索引避免把查询与每个文档向量逐一比较。"
+    }
+  ],
+  "summary": "把查询和文档编码成稠密向量，按向量相似度找资料。",
+  "description": "用户搜“怎样退掉买错的票”，文档写的却是“退票规则”。只比较字面可能错过它，稠密检索则把两段话都变成几百维的向量，让意思相近的内容靠得更近。“稠密”是指向量的大多数维度都有非零值；词袋或 BM25 对应的表示以词表为维度，绝大多数位置为零，因此称为稀疏。\n\n典型结构是双编码器：一个编码器处理查询，另一个处理文档。文档向量可以离线算好并建立索引，线上只需编码查询，再找最近的向量。\n\n**DPR**（Dense Passage Retrieval）是 2020 年的代表工作。它用两个 BERT 分别编码问题和段落，以点积打分；训练时把同一批次里其他问题的正确段落当作负例。论文在五个问答数据集上比较，除 SQuAD 外均优于 Lucene BM25，摘要给出的前 20 段召回准确率优势为 9 到 19 个百分点。\n\n## 并不总是更好\n\n换到训练时没见过的领域，优势可能消失。BEIR 在 18 个数据集上做零样本评测，发现 BM25 仍是稳健的基线，稠密模型常常落后于其他方法。产品型号、人名和错误码等需要逐字匹配的查询，也往往更适合词项检索。\n\n它也不等于语义搜索：前者是用向量召回的技术，后者是“按含义查找”的应用目标，还可以结合查询改写、知识图谱或重排来实现。\n\n## 参考\n\n- [Dense Passage Retrieval for Open-Domain Question Answering](https://arxiv.org/abs/2004.04906)\n- [BEIR: A Heterogenous Benchmark for Zero-shot Evaluation of Information Retrieval Models](https://arxiv.org/abs/2104.08663)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 38
+}

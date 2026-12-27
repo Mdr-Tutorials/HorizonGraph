@@ -1,0 +1,43 @@
+{
+  "id": "oscilloscope",
+  "name": "Oscilloscope",
+  "aliases": [
+    "示波器",
+    "数字示波器",
+    "Digital Storage Oscilloscope",
+    "DSO"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "hardware_iot",
+    "embedded-ecosystem"
+  ],
+  "domains": [
+    "embedded-systems",
+    "analog-electronics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "hardware-product"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "adc",
+      "context": "数字示波器用模数转换器把输入电压变成采样点，再重建并显示波形。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sampling-theorem",
+      "context": "选择采样率时以奈奎斯特条件为下限，实际仪器还要留出数倍余量。"
+    }
+  ],
+  "summary": "把电压随时间的变化显示成波形的电子测量仪器。",
+  "description": "示波器把电信号画成图：横轴是时间，纵轴通常是电压。万用表只给出一个数，示波器则能让人看到信号的形状，例如电源上有没有纹波、时钟边沿是否陡峭、脉冲有多宽。\n\n## 从探头到屏幕\n\n现在常见的是数字存储示波器。信号经探头进入前端放大或衰减，由模数转换器采样，存入内存后再显示。触发决定从哪一刻开始对齐画面，最常用的是“上升沿越过某个电压”；没有合适的触发，重复波形会在屏幕上乱跑。\n\n## 三项关键指标\n\n- 带宽：正弦输入被衰减 3 dB 时的频率，此时幅度误差约三成，因此带宽要明显高于被测频率；\n- 采样率：每秒取多少点，过低会漏掉细节甚至显示出错误的波形；\n- 存储深度：决定在高采样率下能连续记录多久。\n\n## 常见误区\n\n探头接上后就成了电路的一部分，它的电阻和电容会改变被测点，高频时尤其明显。常用的 10:1 无源探头还需要先做补偿调整，否则方波会失真。示波器通道一般只有两到四个，要同时看十几根数字线，应改用逻辑分析仪或带数字通道的混合信号示波器。\n\n## 参考\n\n- [Oscilloscope Fundamentals：渥太华大学课程讲义（PDF）](https://www.site.uottawa.ca/~sloyka/elg3175/Scope_Fundamentals_for_EE_Students.pdf)\n- [Tektronix 示波器入门：普渡大学课程副本（PDF）](https://engineering.purdue.edu/~aae520/tek-scope-primer.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "hardware",
+  "popular": 55
+}

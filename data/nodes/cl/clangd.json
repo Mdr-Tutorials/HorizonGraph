@@ -1,0 +1,58 @@
+{
+  "id": "clangd",
+  "name": "clangd",
+  "aliases": [
+    "clangd C/C++ 语言服务器",
+    "clangd 语言服务器"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "llvm-ecosystem",
+    "native-cpp-ecosystem",
+    "editor-ide-ecosystem"
+  ],
+  "domains": [
+    "language-tooling",
+    "developer-environments"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ide-and-editor"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "language-server-protocol",
+      "context": "以语言服务器身份向编辑器提供补全、诊断、跳转和重命名等协议功能。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "clang",
+      "context": "以 Clang 编译器为基础，反复运行其解析器来得到诊断与语法树。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "clang-tidy",
+      "context": "内嵌 Clang-Tidy，并按项目的 .clang-tidy 文件给出额外检查提示。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "clang-format",
+      "context": "内嵌 ClangFormat，按项目的 .clang-format 文件执行格式化请求。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ast",
+      "context": "保存每个打开文件的 Clang 语法树，用来回答光标处是什么符号等查询。"
+    }
+  ],
+  "summary": "基于 Clang 的 C/C++ 语言服务器，为多种编辑器提供代码智能。",
+  "description": "clangd 是 LLVM 项目中的 C/C++ 语言服务器。编辑器通过插件与它通信，就能获得补全、编译错误、跳转定义、查找引用和重命名，不必各自实现一套 C++ 解析器。\n\n## 工作方式\n\n它为每个打开的文件循环运行 Clang 解析器：解析途中产生诊断，得到的语法树则留下来回答“光标下是什么符号”这类问题。C++ 按翻译单元解析，单个文件看不到别处的定义和引用，所以 clangd 另建了一份符号索引，内容来自已打开的文件和对整个项目的后台解析。大型代码库还可以离线建好索引，通过远程索引服务让多个实例共用。\n\n## 使用要点\n\n解析结果取决于编译参数，例如头文件目录和 C++ 标准版本。这些信息最好由构建系统给出，常见形式是 compile_commands.json，CMake 可以直接导出。如果编辑器里满是“找不到头文件”而项目却能正常编译，通常应先检查这份文件。\n\nclangd 与 clang 的分工不同：clang 负责编译出目标代码，clangd 只服务于编辑过程。它也不会运行全部 Clang-Tidy 检查，提交前的完整检查仍需单独执行。\n\n## 参考\n\n- [clangd：Getting started](https://clangd.llvm.org/installation)\n- [clangd：Design of clangd](https://clangd.llvm.org/design/)\n- [clangd：Features](https://clangd.llvm.org/features)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://clangd.llvm.org/",
+  "abstraction_level": "application_tool",
+  "popular": 38
+}

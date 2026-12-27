@@ -1,0 +1,44 @@
+{
+  "id": "asymmetric-numeral-systems",
+  "name": "Asymmetric Numeral Systems",
+  "abbreviation": "ANS",
+  "aliases": [
+    "非对称数字系统",
+    "ANS",
+    "rANS",
+    "tANS",
+    "有限状态熵",
+    "Finite State Entropy",
+    "FSE"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "information-theory"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "information-theory-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "entropy-coding"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "huffman",
+      "context": "霍夫曼编码每个符号至少占一个比特，ANS 没有这个限制，在高度倾斜的分布上更省。"
+    }
+  ],
+  "summary": "用单个整数状态编码符号序列的熵编码方法，兼顾压缩率与速度。",
+  "description": "熵编码长期面临取舍：霍夫曼编码快，但每个符号占整数个比特，概率近似粗糙；算术编码接近理论极限，计算量却更大。Jarek Duda 提出的非对称数字系统（ANS）试图两者兼得。\n\n## 一个数装下整条消息\n\n先看普通十进制：手里有数 x，追加一位数字 d，得到 10x + d；取回时除以 10 看余数。十个数字被同等对待，每加一位，x 都扩大 10 倍。\n\nANS 把这种“同等对待”改成按概率分配：编码概率为 p 的符号，x 大约扩大到 1/p 倍。常见符号让 x 增长得慢，罕见符号增长得快，最终写出 x 所需的比特数便接近信息熵。\n\n直接这样做，x 会越来越大，所以实际实现把它限制在固定区间内，超出时先输出若干低位。\n\n## 两类实现\n\n- rANS：用乘除和取模计算新状态，适合较大的符号表，也便于多路交织并行。\n- tANS：把状态转移预先算成一张表，编解码主要靠查表。Yann Collet 的有限状态熵（FSE）属于这一类，被 Zstandard 采用。\n\n## 使用中的特点\n\n编码与解码方向相反，最后编入的符号最先解出，因此编码器通常从数据末尾往前处理。这也使它不如算术编码方便做“边编码边更新概率”的自适应模型。\n\nANS 只负责把给定的概率变成比特，概率估得不准，它也无法补救。\n\n## 参考\n\n- [Duda：Asymmetric numeral systems（论文）](https://arxiv.org/abs/1311.2540)\n- [斯坦福数据压缩课程讲义：Asymmetric Numeral Systems](https://stanforddatacompressionclass.github.io/notes/lossless_iid/ans.html)\n- [FiniteStateEntropy 仓库](https://github.com/Cyan4973/FiniteStateEntropy)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 23
+}

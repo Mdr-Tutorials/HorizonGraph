@@ -1,0 +1,62 @@
+{
+  "id": "bayesian-inference",
+  "name": "Bayesian Inference",
+  "aliases": [
+    "贝叶斯推断",
+    "贝叶斯推理",
+    "贝叶斯统计推断",
+    "Bayesian Statistics"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "statistics",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "statistical-method"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "statistics",
+      "context": "统计推断的主要流派之一，与频率学派并列。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "bayes-theorem",
+      "context": "用贝叶斯定理把先验分布与数据的似然合成为后验分布。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "markov-chain",
+      "context": "后验没有解析形式时，构造以后验为平稳分布的马尔可夫链来抽取样本，即 MCMC。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "variational-inference",
+      "context": "后验没有解析解时，可用变分方法求出便于计算的近似分布。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "beta-distribution",
+      "context": "对成功率建模时常取贝塔先验，与二项似然共轭，后验只需更新两个参数。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "markov-chain-monte-carlo",
+      "context": "后验没有解析形式时，用它生成后验样本来计算均值与可信区间。"
+    }
+  ],
+  "summary": "以概率表示未知量的不确定性，并用数据更新它的推断方法。",
+  "description": "贝叶斯推断把未知参数也看成有概率分布的量。分析者先用先验分布写下看到数据之前的判断，再用似然说明各种参数值产生当前数据的可能性，两者相乘并归一化，得到后验分布。估计、区间和预测都从后验导出，新数据到来时，旧的后验可以充当下一轮的先验。\n\n以估计正态总体的均值为例，若先验也取正态，后验均值就是先验均值与样本均值的加权平均，谁更精确谁的权重更大。随着样本增多，权重逐渐移向数据，先验的作用减弱。\n\n## 计算上的困难\n\n归一化需要对全部参数积分，多数实际模型没有闭式解。常见办法是用马尔可夫链蒙特卡洛从后验抽样，或用变分推断寻找一个便于处理的近似分布。\n\n## 与频率学派的差别\n\n频率学派把参数视为固定未知数，概率只描述重复抽样下方法的表现。因此 95% 可信区间可以解读为“在模型与先验之下，参数落在其中的概率为 95%”，95% 置信区间则不能这样说。\n\n先验如何选择是主要争议所在。小样本时结论可能明显依赖先验，稳妥的做法是公开先验，并检查换用其他合理先验后结论是否改变。贝叶斯定理本身只是一条概率恒等式，使用它并不必然意味着采用贝叶斯推断。\n\n## 参考\n\n- [斯坦福哲学百科：Philosophy of Statistics](https://plato.stanford.edu/entries/statistics/)\n- [Statlect：Bayesian inference](https://www.statlect.com/fundamentals-of-statistics/Bayesian-inference)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 56
+}

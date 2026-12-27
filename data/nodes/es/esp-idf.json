@@ -1,0 +1,68 @@
+{
+  "id": "esp-idf",
+  "name": "ESP-IDF",
+  "aliases": [
+    "ESP-IDF 物联网开发框架",
+    "乐鑫物联网开发框架",
+    "Espressif IoT Development Framework",
+    "ESP-IDF 框架"
+  ],
+  "type": "framework",
+  "ecosystems": [
+    "embedded-ecosystem",
+    "hardware_iot"
+  ],
+  "domains": [
+    "embedded-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "systems-and-terminal-framework"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "espressif",
+      "context": "乐鑫为自家芯片维护的官方开发框架。"
+    },
+    {
+      "relation_type": "embeds",
+      "target_id": "freertos",
+      "context": "内置以 FreeRTOS v10.5.1 为基础、增加双核对称多处理支持的内核。"
+    },
+    {
+      "relation_type": "embeds",
+      "target_id": "lwip",
+      "context": "网络功能由经过修改的 lwIP 提供，运行在专门的 TCP/IP 任务中。"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "esp32",
+      "context": "编译出的固件运行在 ESP32 系列芯片上，构建前需先选定目标型号。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cmake",
+      "context": "idf.py 调用 CMake 配置工程，再交给 Ninja 完成构建。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "platformio",
+      "context": "在 PlatformIO 工程配置中写 framework = espidf，即可用 PlatformIO 安装并构建 ESP-IDF 应用。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "lvgl",
+      "context": "LVGL 以组件形式发布在乐鑫的组件仓库中，可直接加入 ESP-IDF 工程。"
+    }
+  ],
+  "summary": "乐鑫为 ESP32 等芯片提供的官方开发框架。",
+  "description": "ESP-IDF（Espressif IoT Development Framework）是乐鑫为自家芯片提供的官方开发框架，以 Apache 2.0 许可证开源。做一个联网设备要同时用到无线驱动、网络协议栈、操作系统、引导程序和烧录工具，ESP-IDF 把这些放在一起，并提供统一的配置和构建流程。\n\n## 工程由组件构成\n\n工程被拆成一个个组件，如 Wi-Fi 驱动、TCP/IP 协议栈、传感器驱动，各自编译成静态库再链接。配置通过 `idf.py menuconfig` 修改，结果保存在 `sdkconfig` 文件中。常用流程是先用 `idf.py set-target` 选芯片，再依次执行 `build`、`flash` 和 `monitor`。底层由 CMake 配置、Ninja 构建、esptool 负责烧写。\n\n## 其中的 FreeRTOS 不是原版\n\n部分 ESP32 芯片有两个核心，而 ESP-IDF 所依据的 FreeRTOS v10.5.1 面向单核，乐鑫因此自行加入了对称多处理支持；上游 FreeRTOS 到 v11 才把多核支持并入主线，两者的接口并不相同。任务可以固定在某个核心，也可以在两核间迁移，照搬单核教程中“关中断即可互斥”的写法会出问题。\n\n## 与 Arduino 的关系\n\n用 Arduino 方式开发 ESP32 上手快，ESP-IDF 则能细致控制分区、功耗和安全启动等功能，学习成本也更高。早期的 ESP8266 不受 ESP-IDF 支持，需使用另一套 RTOS SDK。\n\n## 参考\n\n- [ESP-IDF 源码仓库](https://github.com/espressif/esp-idf)\n- [ESP-IDF 文档：Build System](https://github.com/espressif/esp-idf/blob/master/docs/en/api-guides/build-system.rst)\n- [ESP-IDF 文档：FreeRTOS (IDF)](https://github.com/espressif/esp-idf/blob/master/docs/en/api-reference/system/freertos_idf.rst)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/espressif/esp-idf",
+  "abstraction_level": "framework_library",
+  "popular": 36
+}

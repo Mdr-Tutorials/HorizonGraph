@@ -1,0 +1,42 @@
+{
+  "id": "photogrammetry",
+  "name": "Photogrammetry",
+  "aliases": [
+    "摄影测量",
+    "摄影测量学",
+    "近景摄影测量",
+    "航空摄影测量"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "geospatial-ecosystem"
+  ],
+  "domains": [
+    "remote-sensing",
+    "computer-vision"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "geospatial-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "camera-calibration",
+      "context": "需要已知或一并求解的焦距、主点与畸变参数，才能把像点还原为空间光线。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "least-squares-method",
+      "context": "光束法平差最小化像点重投影误差，联合求解相机位姿与三维点坐标。"
+    }
+  ],
+  "summary": "从重叠照片中量测物体的位置、形状与尺寸，并重建三维结构的技术。",
+  "description": "摄影测量研究如何从照片得到可靠的几何量测结果。一张照片只是三维场景的平面投影，丢失了深度；从不同位置拍摄同一区域，就能利用视差把它找回来。\n\n基本关系是共线条件：相机投影中心、像点和对应的物点位于同一直线上。只要在两张以上照片中找到同一个点，并知道相机的内部参数与拍摄位姿，多条光线的交会处就是该点的空间位置。实际工程会同时处理成百上千张照片，用光束法平差统一优化所有相机位姿和点坐标。\n\n单凭影像得到的模型缺少真实尺度和地理位置，需要地面控制点、已知距离或机载定位数据来约束。常见成果有点云、数字高程模型、正射影像和带纹理的三维网格。\n\n这一方法长期服务于地形测绘，美国地质调查局等机构自二十世纪中叶起就以航空影像为编制地形图的主要数据源；水下考古、珊瑚礁监测和影视建模也在使用。计算机视觉中的“运动恢复结构”与它原理相通，区别多在传统：前者看重从无序图像自动重建，摄影测量更强调精度评定与控制。弱纹理、反光表面和重叠不足是两者共同的难点。\n\n## 参考\n\n- [宾夕法尼亚州立大学：The Nature of Geographic Information，Photogrammetry](https://courses.ems.psu.edu/natureofgeoinfo/natureofgeoinfo/natureofgeoinfo/index.php/node/1814)\n- [NOAA Ocean Exploration：Photogrammetry](https://oceanexplorer.noaa.gov/technology/photogrammetry/)\n- [USGS：由历史航空影像生成点云、高程模型与正射影像](https://www.usgs.gov/publications/creating-3d-point-clouds-digital-elevation-models-and-orthomosaics-historical-aerial)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 44
+}

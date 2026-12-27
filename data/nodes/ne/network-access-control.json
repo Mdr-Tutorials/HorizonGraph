@@ -1,0 +1,43 @@
+{
+  "id": "network-access-control",
+  "name": "Network Access Control",
+  "abbreviation": "NAC",
+  "aliases": [
+    "网络准入控制",
+    "网络访问控制",
+    "终端准入控制"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cybersecurity-ecosystem",
+    "zero-trust-ecosystem"
+  ],
+  "domains": [
+    "networking",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "radius",
+      "context": "接入设备把认证请求转交 RADIUS 服务器，并依据返回结果决定授权。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "vlan",
+      "context": "认证结果可以附带 VLAN 编号，把终端分到办公、访客或隔离网段。"
+    }
+  ],
+  "summary": "设备接入网络前后检查其身份与安全状态，据此决定放行范围。",
+  "description": "访客的笔记本插上会议室网口，能不能直接访问公司内网？网络准入控制要回答的就是这类问题：谁、用什么设备、在什么状态下，可以接入网络的哪一部分。\n\n判断通常有两个依据。一是身份，常用技术是 802.1X：终端向交换机或无线接入点出示凭据，接入设备再转交 RADIUS 服务器核验，通过之前端口不放行普通流量。二是设备的安全状态，例如补丁、防病毒软件和主机防火墙是否符合要求，IETF 的 NEA 文档把这部分称为端点评估。\n\n结果不只有允许和拒绝。系统可以把设备分到访客网段，或放进隔离区，修复后再重新评估。打印机、摄像头等设备往往无法运行认证客户端，只能用设备识别或单独的策略处理，这也是部署中常见的薄弱点。\n\n边界需要说清：NAC 管的是“能否接入网络”，802.1X 只是其中一种认证手段，两者不能画等号。通过检查的设备仍可能存在漏洞或随后被攻陷，所以不能替代网络分段和持续监测。面向单个应用授权的零信任网络访问，则是粒度不同的另一种做法。\n\n## 参考\n\n- [Cisco：什么是网络准入控制](https://www.cisco.com/site/us/en/learn/topics/security/what-is-network-access-control-nac.html)\n- [RFC 5209：网络端点评估（NEA）](https://www.rfc-editor.org/rfc/rfc5209.html)\n- [RFC 3580：IEEE 802.1X 的 RADIUS 使用指南](https://www.rfc-editor.org/rfc/rfc3580.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 44
+}

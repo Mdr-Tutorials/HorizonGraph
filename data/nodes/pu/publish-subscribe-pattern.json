@@ -1,0 +1,34 @@
+{
+  "id": "publish-subscribe-pattern",
+  "name": "Publish-Subscribe Pattern",
+  "aliases": [
+    "发布订阅模式",
+    "发布-订阅模式",
+    "发布/订阅",
+    "Pub/Sub",
+    "Publish/Subscribe"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cloud_native",
+    "devops_tooling"
+  ],
+  "domains": [
+    "distributed-systems",
+    "software-design"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-architecture"
+    }
+  ],
+  "summary": "发布者把消息交给中介，由中介转发给所有订阅者。",
+  "description": "发布订阅是一种一对多的消息传递方式。发送方只管把消息发到某个主题，接收方事先声明自己关心哪些主题，中间的消息代理或事件总线负责把每条消息的副本送给所有订阅者。例如“订单已创建”这条消息，库存、物流、通知三个服务可以各收一份，订单服务不必知道它们存在，将来新增第四个也无需改动。\n\n2003 年一篇常被引用的综述把这种松耦合拆成三个方面：空间上，双方互不认识；时间上，双方不必同时在线；同步上，发送和接收都不会阻塞各自的主流程。订阅条件也有不同粒度，最常见的是按主题，也可以按消息内容过滤。是否真能做到时间解耦取决于实现：带持久化的系统会为离线订阅者保留消息，纯内存转发的系统则不会。\n\n它容易与两个概念混淆。观察者模式里，被观察对象自己保存观察者名单并直接通知，通常发生在同一进程内；发布订阅多了一个中介，常跨越进程和机器。普通的点对点队列里，一条消息只由一个消费者处理；发布订阅则是每个订阅者各得一份。\n\n解耦也有代价。发布者无从得知消息是否被正确处理，流程分散在各处，排查问题较难。消息可能重复或乱序，消费者应按幂等方式编写。若调用方需要立即得到结果，直接请求响应更合适。\n\n## 参考\n\n- [EPFL Infoscience：The many faces of publish/subscribe](https://infoscience.epfl.ch/entities/publication/e290bdee-459f-404c-905e-21c765c9dc02)\n- [Azure 架构中心：发布者-订阅者模式](https://learn.microsoft.com/en-us/azure/architecture/patterns/publisher-subscriber)\n- [企业集成模式：Publish-Subscribe Channel](https://www.enterpriseintegrationpatterns.com/patterns/messaging/PublishSubscribeChannel.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 47
+}

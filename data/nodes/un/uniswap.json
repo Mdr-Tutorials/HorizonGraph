@@ -1,0 +1,50 @@
+{
+  "id": "uniswap",
+  "name": "Uniswap",
+  "aliases": [
+    "Uniswap 去中心化交易协议",
+    "Uniswap 协议",
+    "Uniswap Protocol"
+  ],
+  "type": "protocol",
+  "ecosystems": [
+    "web3-blockchain-ecosystem"
+  ],
+  "domains": [
+    "blockchain-and-web3"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "blockchain-protocol"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "automated-market-maker",
+      "context": "池中两种代币的储备量按 x*y=k 决定成交价，交易者与资金池而非对手挂单成交。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "decentralized-exchange",
+      "context": "兑换、提供流动性和新建交易对都由任何人直接调用链上合约完成。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "evm",
+      "context": "核心逻辑是部署在以太坊等链上的 EVM 智能合约。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "erc-20",
+      "context": "资金池以 ERC-20 代币作为交易资产，v2 还用它表示流动性提供者的份额。"
+    }
+  ],
+  "summary": "用资金池和公式定价的链上代币兑换协议。",
+  "description": "传统交易所靠买卖双方挂单撮合，冷门品种往往没人报价。Uniswap 取消了订单簿：任何人都可以把两种代币存入资金池成为流动性提供者，交易者直接与池子兑换，价格由储备量算出。\n\n## 定价\n\n基本公式是 x*y=k，x 与 y 为两种代币的储备，k 在每次交易后不得减小。买走一种代币会使它变稀缺，价格随之上移；单笔交易相对池子越大，成交价偏离越多。手续费归流动性提供者，治理启用协议费时会分走一部分。\n\n## 几代版本\n\n- v2：流动性均匀铺在零到无穷的整条价格曲线上，份额是同质化代币。\n- v3：引入集中流动性，提供者自选价格区间，仓位因此各不相同。价格离开区间后，仓位不再赚取手续费，并会变成单一资产。\n- v4：沿用集中流动性，改为所有池子放进同一个合约，用闪电记账只结算净额，并允许挂接钩子扩展池子行为。\n\n## 边界\n\n核心合约部署后不可升级，也没有人能暂停或撤销交易。协议、Uniswap Labs 提供的网页界面、治理代币 UNI 是三样不同的东西。协议允许任何人建池，出现在池子里不代表代币经过审核。\n\n## 参考\n\n- [Uniswap 文档：How Uniswap Works](https://developers.uniswap.org/docs/get-started/concepts/how-uniswap-works)\n- [Uniswap 文档：Concentrated Liquidity](https://developers.uniswap.org/docs/get-started/concepts/liquidity-providers/concentrated-liquidity)\n- [Uniswap 文档：v4 vs v3](https://developers.uniswap.org/docs/protocols/v4/concepts/v4-vs-v3)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 45
+}

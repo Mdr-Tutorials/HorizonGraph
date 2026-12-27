@@ -1,0 +1,40 @@
+{
+  "id": "observer-pattern",
+  "name": "Observer Pattern",
+  "aliases": [
+    "观察者模式",
+    "Observer",
+    "监听器模式"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "software-design"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "design-pattern-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "callback-function",
+      "context": "观察者登记时留下更新方法，主题在状态变化后回调它们。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "publish-subscribe-pattern",
+      "context": "两者都把变化通知给多方；发布订阅模式经中介转发，发布者与订阅者互不持有引用。"
+    }
+  ],
+  "summary": "主题维护一份观察者名单，状态变化时逐一通知它们。",
+  "description": "表格里的数据改了，柱状图、饼图和合计都要刷新。让数据对象直接调用每个图表，每添一种图表就得改数据对象；让图表不停轮询，又浪费且迟钝。观察者模式规定：被观察的“主题”只保存一份登记名单，变化发生时逐个调用名单上对象的更新方法。\n\n主题只知道对方实现了约定的接口，不关心它们拿通知做什么，所以可以在运行时随意加入或退出。通知既可以附带新数据（推），也可以只说“变了”，由观察者回头来取（拉）。MVC 中视图随模型更新，背后就是这个思路；.NET 用 `IObservable<T>` 与 `IObserver<T>` 表达它。\n\n## 与发布订阅的差别\n\n观察者模式里，主题直接持有观察者的引用，通常处在同一进程，通知往往是一次普通的方法调用。发布订阅在中间加了消息代理或事件通道，发布者与订阅者互不认识，可以跨进程、异步投递。两个词常被混用，判断时看有没有这个中介。\n\n## 实践中的坑\n\n忘记注销会让主题一直引用不再使用的观察者，使其无法回收。同步通知时，一个缓慢的观察者会拖住主题；观察者又去修改主题，则可能引发连锁更新。通知顺序一般不应依赖。Java 自 9 起弃用了自带的 `Observer` 和 `Observable`，文档给出的理由包括事件模型功能有限、通知顺序未作规定。\n\n## 参考\n\n- [Microsoft Learn：Observer design pattern](https://learn.microsoft.com/en-us/dotnet/standard/events/observer-design-pattern)\n- [Game Programming Patterns：Observer](https://gameprogrammingpatterns.com/observer.html)\n- [Java SE 21 API：Observable（弃用说明）](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Observable.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "framework_library",
+  "popular": 38
+}

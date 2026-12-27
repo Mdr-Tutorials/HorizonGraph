@@ -1,0 +1,36 @@
+{
+  "id": "deque",
+  "name": "Deque",
+  "aliases": [
+    "双端队列",
+    "双向队列",
+    "Double-Ended Queue",
+    "Deque 双端队列"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "data-structures-and-algorithms"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-structure"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ring-buffer",
+      "context": "数组式实现常让头尾下标循环移动，避免在一端增删时搬动其余元素。"
+    }
+  ],
+  "summary": "两端都能插入和删除元素的线性数据结构。",
+  "description": "队列只能一端进、另一端出，栈只能在同一端进出。双端队列放宽了限制，头尾两端都允许插入和删除，因此既可当队列用，也可当栈用。英文 deque 是 double-ended queue 的缩写，读作“deck”，不要与表示出队的 dequeue 混淆。\n\n## 几种实现\n\n- **循环数组**：头尾下标在数组中绕圈移动，装满时整体扩容。Java 的 ArrayDeque 属于可扩容数组实现，多数操作为均摊常数时间，文档称它作栈时通常比 Stack 快，作队列时通常比 LinkedList 快。\n- **分段数组**：C++ 的 std::deque 通常由若干固定大小的数组块加一份索引组成，两端插入不搬动已有元素，并支持常数时间的下标访问，但元素并不整体连续。\n- **双向链表**：两端操作简单，代价是每个元素的指针开销和较差的缓存局部性。\n\n各语言对中间位置的支持不同。Python 的 collections.deque 两端操作约为 O(1)，按下标访问中部则会变慢，需要频繁随机访问时应改用列表。\n\n## 典型用途\n\n滑动窗口最值用它维护单调序列；边权只有 0 和 1 的最短路用它代替优先队列；工作窃取调度器让线程在自己的一端存取任务，空闲线程从另一端窃取，从而减少争用。设定最大长度后，它还可以充当只保留最近若干条记录的缓冲区。\n\n## 参考\n\n- [NIST 算法与数据结构词典：deque](https://xlinux.nist.gov/dads/HTML/deque.html)\n- [Java SE 21 文档：ArrayDeque](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayDeque.html)\n- [cppreference：std::deque](https://en.cppreference.com/w/cpp/container/deque)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 52
+}

@@ -1,0 +1,44 @@
+{
+  "id": "ros-2",
+  "name": "ROS 2",
+  "aliases": [
+    "ROS 2 机器人操作系统",
+    "第二代机器人操作系统",
+    "ROS2",
+    "Robot Operating System 2"
+  ],
+  "type": "framework",
+  "ecosystems": [
+    "robotics-ecosystem",
+    "embedded-ecosystem"
+  ],
+  "domains": [
+    "robotics",
+    "embedded-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "engineering-and-scientific-framework"
+    },
+    {
+      "relation_type": "version_of",
+      "target_id": "ros",
+      "context": "是 ROS 家族中重新设计的第二代，接口概念相承但通信与运行模型不同。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "publish-subscribe-pattern",
+      "context": "节点通过具名话题发布和订阅类型化消息，双方无需知道对方身份。"
+    }
+  ],
+  "summary": "以 DDS 等可替换中间件为通信基础的第二代机器人软件框架。",
+  "description": "ROS 2 是为产品化机器人重新设计的一代框架。第一代诞生于实验室场景，默认只有一台机器人、网络良好、没有严格实时要求；多机协作、小型嵌入式设备、不稳定的无线网络和工业部署超出了这些假设，团队因此选择重写核心，而不是继续修补。\n\n## 通信层\n\n最明显的变化是取消中心化的主节点。ROS 2 默认采用对象管理组织制定的数据分发服务（DDS）标准，节点启动后以分布式方式彼此发现，单个进程退出不会让整个系统失去“通讯录”。应用代码并不直接调用 DDS，而是经过名为 RMW 的抽象接口，因此可以更换不同厂商的实现；基于 Zenoh 的 rmw_zenoh 还说明底层不一定是 DDS，不过它默认要靠一个 Zenoh 路由进程帮助节点互相发现。\n\n开发者可以为每条话题设置服务质量，例如传感器数据允许丢包以换取低延迟，控制指令则要求可靠送达。发布方与订阅方的设置不兼容时两者不会连通，这是新手常见的“收不到消息”原因。\n\n## 使用边界\n\n名称中的“操作系统”容易误导：它运行在 Linux 等系统之上，提供的是通信、构建工具和软件包约定。它支持编写实时程序，但只有操作系统、驱动和用户代码都满足条件，才可能得到确定的响应时间。针对第一代编写的软件包需要移植，或借助桥接程序通信。\n\n## 参考\n\n- [Robot Operating System 2: Design, Architecture, and Uses In The Wild](https://arxiv.org/abs/2211.07752)\n- [ROS 2 设计文档：ROS on DDS](https://design.ros2.org/articles/ros_on_dds.html)\n- [ros2/rmw_zenoh：以 Zenoh 为中间件的 RMW](https://github.com/ros2/rmw_zenoh)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "official_site": "https://docs.ros.org/en/rolling/",
+  "abstraction_level": "framework_library",
+  "popular": 46
+}

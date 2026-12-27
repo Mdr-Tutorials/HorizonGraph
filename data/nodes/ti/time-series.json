@@ -1,0 +1,48 @@
+{
+  "id": "time-series",
+  "name": "Time Series",
+  "aliases": [
+    "时间序列",
+    "时序数据",
+    "时间序列分析",
+    "Time Series Analysis",
+    "Time Series Data"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "statistics",
+    "quantitative-finance"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "statistical-method"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "stochastic-process",
+      "context": "分析时把观测序列看作某个随机过程的一次实现，再据此定义平稳性与自相关。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "time-series-forecasting",
+      "context": "预测模型依赖对趋势、季节性、平稳性和自相关的识别。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "arima-model",
+      "context": "先理解趋势、季节与平稳性，才能选择差分次数和阶数。"
+    }
+  ],
+  "summary": "按时间顺序记录的观测数据，以及分析其内部依赖的方法。",
+  "description": "每日气温、每分钟的请求量、每月销售额都是时间序列。它与普通数据表的区别在于顺序本身携带信息：相邻观测往往相关，打乱行序就会丢失规律，也不能直接套用要求样本独立的方法。\n\n## 要识别的结构\n\n- 趋势：长期上升或下降。\n- 季节性：以固定且已知的周期重复，例如按周或按年。\n- 自相关：序列与自身滞后若干步的值之间的相关程度。\n- 平稳性：均值、方差和自相关结构不随时间改变。\n\n许多经典模型要求序列平稳。含有趋势的数据可以做差分，即用后一个值减去前一个值；波动随水平增大时，可以先取对数。\n\n## ARIMA\n\nARIMA 由三部分组成：自回归项用过去的值解释现在，移动平均项用过去的误差修正现在，中间的 I 表示先差分再建模。带季节项的扩展用于有固定周期的数据，自相关图常用来帮助确定阶数。\n\n## 常见错误\n\n随机划分训练集和测试集会让模型“看到未来”，评估应按时间先后切分。两个各自带趋势的序列即使毫无关系，也可能算出很高的相关系数，应先处理趋势再作判断。记录间隔不均、时区与夏令时不一致、补录数据，也会制造虚假的波动。\n\n本词条讲数据形态与分析方法；存储和查询这类数据的系统是时序数据库，预测则是在此之上的一类任务。\n\n## 参考\n\n- [NIST/SEMATECH 手册：Introduction to Time Series Analysis](https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc4.htm)\n- [NIST/SEMATECH 手册：Stationarity](https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc442.htm)\n- [Hyndman 与 Athanasopoulos《Forecasting: Principles and Practice》：ARIMA models](https://otexts.com/fpp3/arima.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 58
+}

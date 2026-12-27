@@ -1,0 +1,48 @@
+{
+  "id": "simulink",
+  "name": "Simulink",
+  "aliases": [
+    "Simulink 建模与仿真环境",
+    "Simulink 仿真",
+    "MATLAB Simulink"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "embedded-ecosystem",
+    "enterprise_industry"
+  ],
+  "domains": [
+    "control-theory",
+    "computational-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-and-content-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "runge-kutta-method",
+      "context": "定步长求解器 ode4 采用四阶龙格–库塔公式，用于推进连续状态。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "pid-control",
+      "context": "自带 PID Controller 模块，并提供抗积分饱和选项。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "matlab",
+      "context": "与 MATLAB 集成运行，可在模型中加入 MATLAB 算法，并把结果送回分析。"
+    }
+  ],
+  "summary": "MathWorks 的框图式建模环境，用于动态系统仿真与嵌入式代码生成。",
+  "description": "设计刹车防抱死系统时，不能一上来就在真车上试错。工程师会先建一个“虚拟的车”：把车轮、液压和控制器画成相互连接的方框，再让计算机推演它们随时间的变化。Simulink 就是做这种事的图形化环境，由 MathWorks 开发，广泛见于汽车、航空和自动控制领域。\n\n## 框图代表什么\n\n每个方块是一种运算或一个部件，连线是随时间变化的信号。方块还可以嵌套成子系统，大模型因此能分层查看。运行时，求解器一步一步推进时间：定步长求解器每步间隔相同，适合之后生成实时代码；变步长求解器会按误差自动调整，仿真往往更省时间。步长选得过大，结果可能失真甚至发散，这不一定是模型本身有错。\n\n## 从模型到产品\n\n它常与“基于模型的设计”一起出现：同一个模型先用于桌面仿真，再自动生成 C、C++、HDL 或 PLC 代码，随后与真实控制器连接测试。这样，设计说明、测试和代码都以模型为依据。代码生成等能力通常由附加产品提供。\n\n## 与 MATLAB 的关系\n\nMATLAB 以文本代码处理矩阵和数据，Simulink 以框图描述随时间演化的系统。Simulink 需要配合 MATLAB 使用，两者可以互相调用，但不是同一个产品。若只是批量处理数据或画图，用 MATLAB 就够了；涉及反馈回路和多个部件的相互作用时，框图更直观。\n\n## 参考\n\n- [MathWorks：Get Started with Simulink](https://www.mathworks.com/help/simulink/getting-started-with-simulink.html)\n- [MathWorks：Simulink 产品页](https://www.mathworks.com/products/simulink.html)\n- [MathWorks：Fixed-Step Solvers in Simulink](https://www.mathworks.com/help/simulink/ug/fixed-step-solvers-in-simulink.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.mathworks.com/products/simulink.html",
+  "abstraction_level": "application_tool",
+  "popular": 34
+}

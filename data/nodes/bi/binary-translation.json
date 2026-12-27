@@ -1,0 +1,43 @@
+{
+  "id": "binary-translation",
+  "name": "Binary Translation",
+  "aliases": [
+    "二进制翻译",
+    "动态二进制翻译",
+    "静态二进制翻译",
+    "Dynamic Binary Translation"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "virtualization-ecosystem",
+    "languages_runtimes"
+  ],
+  "domains": [
+    "virtualization",
+    "computer-architecture"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "virtualization-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "jit",
+      "context": "动态二进制翻译在程序运行期间生成宿主机器码，并缓存译后代码以便重用。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "paravirtualization",
+      "context": "在缺少硬件支持的 x86 上，二进制翻译改写客体内核的机器码，半虚拟化修改客体系统源码来避开难以截获的指令。"
+    }
+  ],
+  "summary": "把一种机器码转换成另一段等效机器码再执行的技术。",
+  "description": "二进制翻译以已编译好的机器码为输入，产出另一段行为等效的机器码。它不需要源代码，常用来让程序跨指令集运行，也可以在同一指令集内改写代码。\n\n## 静态与动态\n\n静态翻译在运行前处理整个程序，没有运行时翻译的开销，难点是仅凭文件很难找全所有代码：间接跳转的目标、运行中生成或修改的代码都无法事先确定。\n\n动态翻译在执行到某段代码时才翻译。QEMU 的做法有代表性：以代码块为单位译成宿主指令，存入缓存，下次直接使用，并把执行时前后相接的块直接串接起来，减少返回主循环的次数。与逐条解释相比，取指和译码只需做一次。\n\n## 在虚拟化中的用途\n\n早期 x86 有些敏感指令在低权限下不会触发陷入，监控器无法截获。VMware Workstation 等软件把客体内核代码动态翻译成安全的版本，在没有硬件支持时实现了对 x86 的完整虚拟化。这里的源和目标都是 x86。\n\n## 边界\n\n- 指令等效还不够，内存一致性、异常位置、自修改代码也要正确处理。\n- 它与编译器的即时编译相似，不同在于输入是机器码，不是源码或字节码。\n- 缩写 DBT 指动态二进制翻译，与数据转换工具 dbt 无关。\n\n## 参考\n\n- [Bellard：QEMU, a Fast and Portable Dynamic Translator（USENIX 2005）](https://www.usenix.org/legacy/event/usenix05/tech/freenix/full_papers/bellard/bellard.pdf)\n- [QEMU 文档：Translator Internals](https://www.qemu.org/docs/master/devel/tcg.html)\n- [Adams 与 Agesen：x86 虚拟化的软硬件技术比较（ASPLOS 2006）](https://pages.cs.wisc.edu/~remzi/Classes/838/Spring2013/Papers/asplos235_adams.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "runtime_vm",
+  "popular": 28
+}

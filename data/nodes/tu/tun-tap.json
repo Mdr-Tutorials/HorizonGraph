@@ -1,0 +1,34 @@
+{
+  "id": "tun-tap",
+  "name": "TUN/TAP",
+  "aliases": [
+    "TUN/TAP 虚拟网卡",
+    "TUN 设备",
+    "TAP 设备",
+    "TUN/TAP 驱动",
+    "tuntap"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "linux-gnu-ecosystem",
+    "virtualization-ecosystem"
+  ],
+  "domains": [
+    "networking",
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "os-mechanism"
+    }
+  ],
+  "summary": "由用户态程序代替物理线路收发数据的虚拟网络接口。",
+  "description": "普通网卡的另一头是网线，TUN/TAP 设备的另一头是一个程序。内核把要从这个接口发出的数据交给程序读取，程序写回的数据则被内核当作刚从网络上收到的一样处理。这样，用户态软件无需编写内核模块，就能参与系统的正常路由。\n\n在 Linux 上，程序打开 `/dev/net/tun`，再用 ioctl 注册接口，系统中随即出现 tun0 或 tap0 之类的设备。默认情况下，程序关闭文件描述符后，接口和相关路由也随之消失。\n\n## 两者差在哪一层\n\n- TUN 收发 IP 包，适合只需路由的三层隧道。\n- TAP 收发完整的以太网帧，可以加入网桥，也能承载广播和非 IP 协议。\n\n以 VPN 为例，应用发出的包经路由表进入 TUN 接口，VPN 进程读出后加密，再通过真实网卡用 UDP 或 TCP 发给对端；对端解密后写入自己的 TUN 接口。虚拟机软件则多用 TAP，因为客户机需要一块像样的以太网卡。\n\n## 不要混淆\n\n它与 veth 不同：veth 是成对出现的，两端都在内核协议栈里，常用来连接网络命名空间；TUN/TAP 有一端始终握在用户程序手中。它也不是抓包接口，内核文档专门说明，BPF 是附着在已有网卡上的过滤器，不提供新的虚拟网卡。\n\n数据要在内核与用户态之间来回复制和切换，因此吞吐开销通常高于全程在内核中处理的方案。\n\n## 参考\n\n- [Linux 内核文档：Universal TUN/TAP device driver](https://docs.kernel.org/networking/tuntap.html)\n- [QEMU 文档：Network emulation](https://www.qemu.org/docs/master/system/devices/net.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "kernel_os",
+  "popular": 22
+}

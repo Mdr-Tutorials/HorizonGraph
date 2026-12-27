@@ -1,0 +1,49 @@
+{
+  "id": "fat-file-system",
+  "name": "File Allocation Table",
+  "abbreviation": "FAT",
+  "aliases": [
+    "FAT 文件系统",
+    "文件分配表",
+    "FAT",
+    "FAT12",
+    "FAT16",
+    "FAT32",
+    "exFAT"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "windows-ecosystem",
+    "embedded-ecosystem"
+  ],
+  "domains": [
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "os-mechanism"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "file-system"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "linked-list",
+      "context": "文件占用的簇由表项逐个指向下一簇，整条簇链就是一条单向链表。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "ntfs"
+    }
+  ],
+  "summary": "用一张分配表串起文件各簇的简单文件系统。",
+  "description": "FAT 是一族结构简单的文件系统，名字来自它的核心数据结构：文件分配表。因为容易实现，U 盘、存储卡、相机和各种嵌入式设备普遍支持它，适合在不同系统之间交换文件。\n\n## 怎样记录一个文件\n\n卷被划分成等大的“簇”。目录项记下文件名和第一个簇的编号，分配表里每个簇对应一项，要么写着下一个簇的编号，要么标记文件到此结束。读取文件就是顺着这条链往下走。好处是直观；坏处是要跳到大文件中间时得沿链查找，而且表一旦损坏，文件就可能丢失。\n\n## 几个版本\n\nFAT12、FAT16、FAT32 的区别首先在于表项的位数，位数越多，能管理的簇越多。早期文件名限制为“8 个字符加 3 个扩展名字符”，后来的扩展支持了长文件名。\n\nexFAT 是 FAT32 的后继：用 64 位记录文件大小，改用位图记录簇是否空闲，连续存放的文件可以不查表。它保留了 FAT 易于实现的特点，专为大文件和大容量存储设备准备。\n\n## 使用时要知道\n\nFAT32 的单个文件不能超过 4 GiB，“U 盘明明有空间却拷不进大电影”多半是这个原因。\n\nFAT32 和 exFAT 都没有日志，也不支持访问控制列表，拷写中途拔盘更容易留下不一致，不适合作为多用户系统盘。电脑上仍离不开它的一处是 UEFI 系统分区，固件规范要求采用基于 FAT 的格式。\n\n## 参考\n\n- [Microsoft：exFAT 文件系统规范](https://learn.microsoft.com/en-us/windows/win32/fileio/exfat-specification)\n- [Microsoft：文件系统功能对比](https://learn.microsoft.com/en-us/windows/win32/fileio/filesystem-functionality-comparison)\n- [UEFI 规范 2.10：Media Access（系统分区与 FAT 格式）](https://uefi.org/specs/UEFI/2.10/13_Protocols_Media_Access.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "kernel_os",
+  "popular": 55
+}

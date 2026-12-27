@@ -1,0 +1,33 @@
+{
+  "id": "round-trip-time",
+  "name": "Round-Trip Time",
+  "abbreviation": "RTT",
+  "aliases": [
+    "往返时延",
+    "往返时间",
+    "RTT",
+    "Round-Trip Delay",
+    "Round Trip Time"
+  ],
+  "type": "metric",
+  "ecosystems": [
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "system-performance-metric"
+    }
+  ],
+  "summary": "从发出数据到收到对方回应所经过的时间，常以毫秒计。",
+  "description": "点开网页时的“卡一下”，往往不是带宽不够，而是来回次数太多。往返时延量的就是一个来回：从发送方发出数据包起，到收到对应回应为止。它由光电信号在线路上的传播、把比特推上链路的发送、路由器里的排队和对端的处理几部分相加而成。其中传播时间受距离限制，升级带宽也缩短不了。\n\n## 怎么读\n\n测多次比测一次有用。RFC 2681 指出，最小值大致反映传播和发送的固有时延，高出最小值的部分反映沿途的拥塞。`ping` 报告的 time 就是它，平均值之外也该看最小值和波动。丢失的包没有往返时延，不能当作零或直接忽略，应另行统计丢包。\n\n## 为什么协议离不开它\n\nTCP 需要判断“等多久没有确认才算丢了”。RFC 6298 的做法是对样本作平滑，同时跟踪波动幅度，两者合成重传超时。重传过的报文段不能用来取样，因为分不清回来的确认对应哪一次发送，这称为 Karn 算法。带宽与往返时延的乘积，则给出填满一条链路所需的在途数据量，窗口小于它，链路就跑不满。\n\n## 常见误解\n\n往返时延除以二并不等于单程时延。去程和回程可能走不同路径，排队状况也可能相差很大，要测单程必须让两端时钟同步。它也不等于应用的响应时间：后者还包含服务器计算和数据传输，并且可能叠加好几个往返。\n\n## 参考\n\n- [RFC 2681：IPPM 往返时延指标](https://datatracker.ietf.org/doc/html/rfc2681)\n- [RFC 6298：计算 TCP 重传定时器](https://datatracker.ietf.org/doc/html/rfc6298)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "kernel_os",
+  "popular": 40
+}

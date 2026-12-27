@@ -1,0 +1,38 @@
+{
+  "id": "operational-data-store",
+  "name": "Operational Data Store",
+  "aliases": [
+    "操作数据存储",
+    "操作型数据存储",
+    "运营数据存储",
+    "贴源层",
+    "ODS 层"
+  ],
+  "abbreviation": "ODS",
+  "type": "concept",
+  "ecosystems": [
+    "big-data-ecosystem"
+  ],
+  "domains": [
+    "data-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-engineering-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "etl",
+      "context": "各业务系统的数据要经过抽取与整合才能进入这里；国内分层做法中，源数据同样经 ETL 进入贴源层。"
+    }
+  ],
+  "summary": "集成各业务系统当前明细数据的存储；国内也指数仓贴源层。",
+  "description": "ODS 这个缩写在中文资料里有两种用法，读文章前先分清说的是哪一种。\n\n## Inmon 的原义\n\nBill Inmon 给出的定义是：面向主题、集成、易变、反映当前值、只含明细的数据集合，用来满足企业对最新、集成的业务信息的需要。例如客服要同时看到某位客户在订单、账单和物流系统里的最新状态，可以查询 ODS，而不必逐个登录业务系统。“易变”是它与数据仓库最明显的差别：ODS 里的记录会随业务更新，数据仓库则着重积累历史。\n\n## 国内数仓分层中的 ODS 层\n\n在 ODS、DWD、DWS、ADS 这类分层里，ODS 是数据仓库内部的第一层，也叫贴源层或数据引入层。阿里云 DataWorks 文档把它描述为数据准备区：表结构与源系统保持一致，结构化数据按增量或全量同步进来，日志等非结构化数据先做结构化处理。因此它基本保留各源表的原貌，统一口径和跨系统整合留给后面的层次。\n\n## 判断方法\n\n如果它独立于数仓、服务日常运营查询，并且已经整合过数据，说的是前者；如果它后面紧跟着 DWD 明细层，说的就是后者。二者共用一个名字，设计目标并不相同。\n\n## 参考\n\n- [弗吉尼亚州 IT 局术语表：Operational Data Store（引述 Inmon 定义）](https://www.vita.virginia.gov/policy--governance/governance/cov-it-glossary/o/name-1049586-en.html)\n- [阿里云 DataWorks：数仓分层规划与检查器配置](https://help.aliyun.com/zh/dataworks/user-guide/data-warehouse-layering)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 40
+}

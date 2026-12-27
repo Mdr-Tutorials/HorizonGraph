@@ -1,0 +1,38 @@
+{
+  "id": "hyrums-law",
+  "name": "Hyrum's Law",
+  "aliases": [
+    "海勒姆定律",
+    "隐式接口定律",
+    "Law of Implicit Interfaces"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "devops_tooling",
+    "languages_runtimes"
+  ],
+  "domains": [
+    "api-engineering",
+    "software-design"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "software-engineering-concept"
+    },
+    {
+      "relation_type": "governs",
+      "target_id": "api-contract",
+      "context": "提醒设计者：用户足够多时，契约没有承诺的可观察行为也会被依赖，契约换来的修改自由因此有限。"
+    }
+  ],
+  "summary": "接口用户足够多时，它的一切可观察行为都会有人依赖。",
+  "description": "你在文档里写明“返回顺序不保证”，几年后调整了实现，依然有人的程序因此出错。海勒姆定律说的就是这种现象：只要 API 的用户足够多，契约里承诺了什么并不重要，系统所有可观察到的行为都会被某些人依赖。\n\n## 为什么会这样\n\n调用者面对的是真实运行的系统，而不是文档。响应速度、错误信息的措辞、哈希表的遍历顺序，只要能被观察到，就可能被有意或无意地写进代码。用户越多，这份“隐式接口”就越接近实现本身，修改的余地也越小。\n\n## 名称来历\n\n观察出自 Hyrum Wright，来自他在谷歌从事大规模代码变更时的经验：很小的库改动也会让很远的系统出错。为它命名并推广的是 Titus Winters。Wright 自己用过“隐式接口定律”这样的说法。《Google 软件工程》一书称它是讨论软件长期变化时的主导因素。\n\n## 能做什么\n\n它是经验观察，不是可以证明的定理，也不表示写契约没有意义。清楚的承诺仍能减少误用。可行的应对包括少暴露不必要的细节、有意打乱不作保证的行为（有些语言会随机化哈希顺序），以及用自动化测试尽早发现隐藏的依赖。但随机化本身也可能被依赖：书中提到，有代码把哈希遍历顺序当作随机数来源。\n\n## 参考\n\n- [Hyrum's Law](https://www.hyrumslaw.com/)\n- [Software Engineering at Google 第 1 章](https://abseil.io/resources/swe-book/html/ch01.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.hyrumslaw.com/",
+  "abstraction_level": "theoretical",
+  "popular": 40
+}

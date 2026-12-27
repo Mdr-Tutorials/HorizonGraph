@@ -1,0 +1,47 @@
+{
+  "id": "deep-interest-network",
+  "name": "Deep Interest Network",
+  "aliases": [
+    "深度兴趣网络",
+    "DIN 模型"
+  ],
+  "abbreviation": "DIN",
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "platform-commerce-ecosystem"
+  ],
+  "domains": [
+    "recommender-systems",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "recommender-system-concept"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "alibaba",
+      "context": "由阿里巴巴团队提出，论文称已部署于其展示广告系统。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "attention-mechanism",
+      "context": "局部激活单元为每条历史行为计算与候选广告相关的权重。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "embeddings",
+      "context": "先把商品、店铺、类目等稀疏特征映射为低维向量，再进行加权汇总。"
+    }
+  ],
+  "summary": "按候选广告动态加权用户历史行为的点击率预估模型。",
+  "description": "一个人最近看过球鞋、奶粉和耳机。判断他会不会点击某款跑鞋广告时，球鞋记录显然更有用。早先的模型却把所有行为压成一个固定长度的向量，无论候选是什么广告，用户表示都一样，多样的兴趣被混在一起。\n\n深度兴趣网络让用户表示随候选广告而变。它用一个小型的局部激活单元，比较每条历史行为与当前广告，给相关行为更高权重，再加权求和，并与其他特征一起送入全连接网络预测点击率。\n\n这与常见的注意力有一处刻意的不同：权重没有经过 softmax 归一化。论文希望保留兴趣的强度，某类商品看得越多，汇总后的向量数值就可以越大，强行让权重之和等于 1 会丢掉这一信息。论文还提出小批量感知正则化与数据自适应激活函数，用于训练参数量很大的工业模型。\n\n## 后续的 DIEN\n\nDIN 把历史行为看作一组相互独立的记录，没有刻画先后顺序。团队随后提出的 DIEN（Deep Interest Evolution Network）增加兴趣抽取层和兴趣演化层，用序列结构描述兴趣怎样随时间变化。由于每个候选都要与历史行为逐一计算，行为序列越长，线上打分的延迟压力也越大。\n\n## 参考\n\n- [Zhou 等：Deep Interest Network for Click-Through Rate Prediction](https://arxiv.org/abs/1706.06978)\n- [Zhou 等：Deep Interest Evolution Network](https://arxiv.org/abs/1809.03672)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 28
+}

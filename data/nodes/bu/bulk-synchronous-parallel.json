@@ -1,0 +1,43 @@
+{
+  "id": "bulk-synchronous-parallel",
+  "name": "Bulk Synchronous Parallel",
+  "aliases": [
+    "整体同步并行模型",
+    "整体同步并行",
+    "BSP 模型",
+    "BSP 并行计算模型"
+  ],
+  "abbreviation": "BSP",
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "high-performance-computing",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "concurrency-theory"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "parallel-computing",
+      "context": "把并行执行限定为“计算、通信、全局同步”依次循环的形式。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "leslie-valiant",
+      "context": "他在 1990 年的论文中提出，用作并行软硬件之间的桥梁模型。"
+    }
+  ],
+  "summary": "以“计算、通信、同步”的超步推进的并行计算模型。",
+  "description": "顺序计算有冯·诺依曼模型：写软件的人和造硬件的人不必互相商量，都以它为准。1990 年 Leslie Valiant 提出 BSP，希望给并行计算也找到这样一座桥。\n\n## 超步\n\n计算被切成一连串超步，每个超步里：\n\n1. 各处理器只用本地已有的数据进行计算。\n2. 处理器之间发送消息。\n3. 全体在同步点对齐，再进入下一个超步。\n\n本超步发出的数据，到下一超步才能使用。这条规则让程序员不用推敲消息到达的先后，推理和调试都比随意收发消息容易。\n\n## 估算代价\n\n机器由三个参数刻画：处理器数 p、通信代价 g、同步周期 L。若某个超步里最忙的处理器做了 w 次计算，任何处理器收发的消息不超过 h 条，这一步的代价大约是 w + g·h + L；也有资料取这几项的最大值，数量级相同。由此可以在写代码之前比较两种算法。\n\n## 短板与影响\n\n每个超步都要等最慢的处理器，负载不均时其他处理器只能空等。因此算法设计要让各处理器工作量接近，并减少超步数量。图计算系统 Pregel 就沿用了超步的组织方式。\n\n## 同名缩写\n\nBSP 在嵌入式开发中指板级支持包，在图形学里指二叉空间分割，与这里的并行模型都没有关系。它也不是一种编程语言，而是介于硬件与编程模型之间的抽象。\n\n## 参考\n\n- [A Bridging Model for Parallel Computation 论文导读](https://blog.acolyer.org/2015/06/08/a-bridging-model-for-parallel-computation/)\n- [NJIT 课程讲义：BSP 模型简介](https://web.njit.edu/~alexg/courses/cis668/Fall2000/handsub5.pdf)\n- [Google Research：Pregel 论文](https://research.google/pubs/pregel-a-system-for-large-scale-graph-processing/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 20
+}

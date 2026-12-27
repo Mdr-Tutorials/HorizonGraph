@@ -1,0 +1,46 @@
+{
+  "id": "kubernetes-daemonset",
+  "name": "DaemonSet",
+  "aliases": [
+    "守护进程集",
+    "Kubernetes DaemonSet",
+    "守护程序集"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "kubernetes-ecosystem",
+    "cloud_native"
+  ],
+  "domains": [
+    "containerization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "container-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "kubernetes"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "pod-kubernetes",
+      "context": "DaemonSet 控制器按模板为每个符合条件的节点创建一个 Pod。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "rolling-update",
+      "context": "修改 Pod 模板后，可以按滚动更新策略逐个节点替换旧的守护 Pod。"
+    }
+  ],
+  "summary": "让每个符合条件的节点都运行一份指定 Pod 的对象。",
+  "description": "有些程序不是“整个集群要几份”，而是“每台机器都得有一份”：收集本机日志、上报本机指标、配置本机网络。DaemonSet 专门描述这种需求。\n\n它没有副本数字段。控制器会查看集群里有哪些符合条件的节点，为每个节点创建一个 Pod；新节点加入时自动补上，节点移除时对应的 Pod 也被回收。如果只想覆盖部分机器，例如带 GPU 的节点，可以用 nodeSelector 或节点亲和性缩小范围。\n\n放置过程仍由调度器完成：控制器先把目标节点写进 Pod 的亲和性条件，再交给默认调度器绑定。系统还会自动为这些 Pod 加上若干容忍度，使它们能在尚未就绪或标记为不可调度的节点上运行。这一点对网络插件很要紧，因为节点往往要等网络插件启动后才算就绪，不放行就会互相等待。\n\n与 Deployment 相比，后者关心总副本数，不在意落在哪台机器；DaemonSet 关心的是节点覆盖。普通的无状态 Web 服务不该为了“分布均匀”而使用它，否则实例数会被节点数绑死。\n\n## 参考\n\n- [Kubernetes：DaemonSet](https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/)\n- [Fluentd：在 Kubernetes 中以 DaemonSet 收集日志](https://docs.fluentd.org/container-deployment/kubernetes)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/",
+  "abstraction_level": "framework_library",
+  "popular": 26
+}

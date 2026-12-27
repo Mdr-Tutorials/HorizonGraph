@@ -1,0 +1,31 @@
+{
+  "id": "proxy-pattern",
+  "name": "Proxy Pattern",
+  "aliases": [
+    "代理模式",
+    "代理设计模式",
+    "Proxy"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes",
+    "jvm-ecosystem"
+  ],
+  "domains": [
+    "software-design"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "design-pattern-concept"
+    }
+  ],
+  "summary": "用接口相同的替身对象控制对真实对象的访问。",
+  "description": "有些对象不宜直接接触：创建代价高、位于另一台机器，或者调用前要先查权限。代理模式提供一个与真实对象接口相同的替身，调用方照常使用，替身决定何时、是否以及怎样把请求转给真身。\n\n按用途常见这几类：虚拟代理推迟创建昂贵的对象；保护代理检查调用者权限；远程代理代表另一进程或机器上的对象，把调用打包发出去，Java RMI 的存根（stub）就是一例；缓存代理保存结果，减少重复请求。\n\n## 静态与动态\n\n手写一个代理类叫静态代理，接口方法多时很啰嗦。Java 的 `java.lang.reflect.Proxy` 可在运行时按接口生成代理类，所有调用汇集到一个处理器的 `invoke` 方法。Spring AOP 就靠代理加入事务等逻辑：默认情况下，目标实现了接口时使用 JDK 动态代理，否则用 CGLIB 生成子类。由此也有限制，例如 final 方法无法被子类重写，代理也就拦不到。\n\n## 名称辨析\n\n它与正向代理、反向代理这类网络服务器共用“代理”一词，但这里说的是程序内部的对象结构。与装饰器相比，两者都包着一个同接口的对象；代理重在控制访问，常自行管理真身的生命周期，装饰器则由使用者组合起来叠加功能。JavaScript 内置的 Proxy 对象是能拦截属性读写等基本操作的语言设施，可以用来实现本模式，但不等于本模式。\n\n## 参考\n\n- [Refactoring.Guru：Proxy](https://refactoring.guru/design-patterns/proxy)\n- [Spring Framework：Proxying Mechanisms](https://docs.spring.io/spring-framework/reference/core/aop/proxying.html)\n- [Java RMI 规范：Stubs and Skeletons](https://docs.oracle.com/javase/8/docs/platform/rmi/spec/rmi-arch2.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "framework_library",
+  "popular": 33
+}

@@ -1,0 +1,53 @@
+{
+  "id": "conditional-random-field",
+  "name": "Conditional Random Field",
+  "aliases": [
+    "条件随机场",
+    "CRFs",
+    "线性链条件随机场"
+  ],
+  "abbreviation": "CRF",
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "natural-language-processing",
+    "machine-learning",
+    "statistics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "statistical-method"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "probabilistic-graphical-model",
+      "context": "是以观测为条件的无向图模型，图结构只刻画标签之间的依赖。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "viterbi-algorithm",
+      "context": "线性链模型预测时用维特比递推求整条得分最高的标签序列。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "maximum-likelihood-estimation",
+      "context": "参数通常通过最大化训练集上的条件对数似然来估计。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "hidden-markov-model",
+      "context": "两者都用于序列标注；条件随机场直接建模标签对观测的条件概率，不必像隐马尔可夫模型那样描述观测如何生成。"
+    }
+  ],
+  "summary": "给定整段观测，对整组标签的联合条件概率建模的判别式模型。",
+  "description": "给句子逐词标注人名、地名时，相邻标签互相牵制：“人名中间”不会凭空出现在“非实体”之后。逐词独立分类看不到这种约束，条件随机场（CRF）则把整条标签序列当作一个整体来打分。\n\n它由 Lafferty、McCallum 与 Pereira 在 2001 年提出。模型为“当前词与标签”“前后两个标签”等组合定义特征函数并赋予权重，加总得到整条序列的得分，再除以所有可能序列得分之和，得到条件概率 p(标签|观测)。常用的线性链结构可以用前向后向算法求归一化项，用维特比算法求最优序列。\n\n## 与两个近邻的差别\n\n- 隐马尔可夫模型描述标签与观测的联合分布，要假设观测如何产生；CRF 只建模条件分布，因而可以放心使用彼此重叠的特征，如词缀、大小写、前后词。\n- 最大熵马尔可夫模型在每个状态上单独归一化，会偏向后继较少的状态，即“标签偏置”；CRF 对整条序列统一归一化，避免了这个问题。\n\n深度学习普及之后，它常作为神经网络之上的输出层，由网络给出每个位置的得分，由它保证标签组合合理。视频编码中的 CRF 指恒定质量因子，与此无关。\n\n## 参考\n\n- [Lafferty 等 2001 年原论文（课程存档）](https://home.cs.colorado.edu/~mozer/Teaching/syllabi/6622/papers/LaffertyMcCallumPereira2001.pdf)\n- [An Introduction to Conditional Random Fields](https://arxiv.org/abs/1011.4088)\n- [Bidirectional LSTM-CRF Models for Sequence Tagging](https://arxiv.org/abs/1508.01991)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 26
+}

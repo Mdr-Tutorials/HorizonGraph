@@ -1,0 +1,40 @@
+{
+  "id": "rc4",
+  "name": "RC4",
+  "aliases": [
+    "RC4 流密码",
+    "Rivest Cipher 4",
+    "ARCFOUR"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cryptography-pki-ecosystem"
+  ],
+  "domains": [
+    "cryptography"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cryptography-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "stream-cipher",
+      "context": "由密钥生成伪随机字节流，再与明文逐字节异或。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "ronald-rivest",
+      "context": "由他在 1987 年设计。"
+    }
+  ],
+  "summary": "曾广泛用于 TLS 和早期 Wi-Fi 的流密码，因密钥流偏差已被禁用。",
+  "description": "RC4 曾是互联网上最常见的加密算法之一，原因很实在：核心只有几行代码，内部状态是一个 256 字节的数组加两个指针，在 8 位处理器上也跑得动。\n\n## 工作方式\n\n先用密钥把 0 到 255 的排列打乱，这一步称为密钥调度。之后每输出一个字节，就移动指针、交换数组中的两个元素，再取出一个值作为密钥流，与明文异或。解密重复同样的过程即可。算法由 Ron Rivest 于 1987 年设计。\n\n## 弱点\n\n理想的密钥流应当与随机数无法区分，RC4 却有可以测量的偏差，例如第二个输出字节为 0 的概率约为应有值的两倍。同一段内容（如登录 Cookie）被反复加密时，攻击者能靠统计慢慢还原。2015 年公布的 RC4 NOMORE 攻击，研究者报告可在 75 小时内解出网页 Cookie。\n\n## 淘汰\n\n2015 年的 RFC 7465 规定，TLS 客户端不得提供、服务器不得选择任何 RC4 套件；RFC 8758 随后在 SSH 中弃用它。新系统应改用 AES-GCM 或 ChaCha20-Poly1305。它在早期无线加密 WEP 中的失败，还涉及密钥与初始化向量的拼接方式，见 WEP 词条。\n\n与所有单纯的流密码一样，RC4 只管保密，不提供防篡改能力，需要另配消息认证码。\n\n## 参考\n\n- [RFC 7465：Prohibiting RC4 Cipher Suites](https://www.rfc-editor.org/rfc/rfc7465.html)\n- [Boneh 与 Shoup：A Graduate Course in Applied Cryptography（§3.9）](https://toc.cryptobook.us/book.pdf)\n- [RC4 NOMORE 攻击说明](https://www.rc4nomore.com/)",
+  "status": "historical",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 38
+}

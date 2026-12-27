@@ -1,0 +1,47 @@
+{
+  "id": "face-recognition",
+  "name": "Face Recognition",
+  "aliases": [
+    "人脸识别",
+    "面部识别",
+    "人脸比对",
+    "Facial Recognition"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "computer-vision",
+    "privacy-and-compliance"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "computer-vision-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "object-detection",
+      "context": "先用人脸检测找到并裁出面部区域，再提取身份特征。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cnn",
+      "context": "以深度卷积网络把人脸图像映射为可比较的特征向量。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cosine-similarity",
+      "context": "归一化后的人脸特征常按夹角余弦衡量两张脸的接近程度。"
+    }
+  ],
+  "summary": "根据面部图像确认或查找一个人身份的生物特征识别技术。",
+  "description": "手机解锁、机场闸机和嫌疑人检索都被称作“刷脸”，但它们要解决的问题并不相同。\n\n## 三个概念\n\n- 人脸检测：只回答画面里有没有脸、在哪里，不涉及身份。\n- 1:1 验证：判断两张脸是否为同一人，例如现场照片与证件照比对。\n- 1:N 识别：拿一张脸到底库中搜索，返回可能的身份；底库越大，误报的机会越多。\n\n## 原理\n\n主流做法训练一个网络，把人脸映射成特征向量，使同一人的向量靠近、不同人的远离，再用距离和阈值作判断。阈值调严会减少认错人，却增加本人被拒的次数，因此 NIST 的 1:1 评测会先固定误匹配率，再比较漏匹配率，单说“准确率 99%”意义有限。\n\n## 风险与规则\n\n照片或面具可以冒充真人，所以实际系统还要做活体检测。NIST 在 2019 年的研究中发现，所测算法多数存在人群差异，即匹配能力随受试者所属群体而变化。人脸泄露后也无法像密码那样更换。中国的《人脸识别技术应用安全管理办法》自 2025 年 6 月 1 日起施行，要求处理人脸信息须有特定目的和充分必要性，基于同意处理时应取得单独同意。其他法域的规则不同，部署前需要分别核对。\n\n## 参考\n\n- [NIST：FRTE 1:1 Verification](https://pages.nist.gov/frvt/html/frvt11.html)\n- [NIST：种族、年龄、性别对人脸识别软件影响的研究](https://www.nist.gov/news-events/news/2019/12/nist-study-evaluates-effects-race-age-sex-face-recognition-software)\n- [新华网：人脸识别技术应用安全管理办法](https://www.news.cn/politics/20250321/ea3d56716acd40c585bee9052a5c6a7b/c.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 85
+}

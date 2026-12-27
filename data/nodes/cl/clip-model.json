@@ -1,0 +1,65 @@
+{
+  "id": "clip-model",
+  "name": "CLIP",
+  "aliases": [
+    "CLIP 图文对比预训练模型",
+    "对比语言图像预训练",
+    "Contrastive Language-Image Pre-training",
+    "OpenAI CLIP"
+  ],
+  "type": "model_family",
+  "ecosystems": [
+    "ai_data_science",
+    "open-source-ai-ecosystem"
+  ],
+  "domains": [
+    "computer-vision",
+    "natural-language-processing",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "model-family"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "openai"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "vision-language-model",
+      "context": "CLIP 以图像编码器和文本编码器学习共享表征空间，是对比式视觉语言模型的代表实现。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "zero-shot-learning",
+      "context": "把候选类别写成文本并与图像向量比对，无需为新类别训练分类头。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "contrastive-learning",
+      "context": "训练时在一个批次内判断哪些图文配对真实出现，以对比损失优化两个编码器。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "vision-transformer",
+      "context": "发布的 ViT-B/32、ViT-L/14 等版本以 Vision Transformer 作为图像编码器，另有 ResNet 版本。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cosine-similarity",
+      "context": "图文匹配程度由两个归一化向量的余弦相似度给出，零样本分类据此选择最接近的文字描述。"
+    }
+  ],
+  "summary": "OpenAI 用四亿图文对训练的双编码器模型，可零样本识图。",
+  "description": "CLIP 是 OpenAI 于 2021 年初公布的图文预训练模型族。此前的图像分类器只能识别训练时标注过的固定类别，换一批类别就要重新收集标签；CLIP 改用互联网上天然存在的图片说明文字作监督，让类别可以用语言临时指定。\n\n## 训练与使用\n\n模型有两个编码器，一个处理图像，一个处理文本，输出落在同一向量空间。训练时给定一批图文对，目标是认出哪些配对真实存在：提高匹配对的余弦相似度，压低其余组合。训练数据为 4 亿组图文对。\n\n做零样本分类时，把每个类别写成“一张某某的照片”之类的句子，分别编码后与图像向量比较，取最相似者。论文报告，这种做法不使用 ImageNet 的 128 万张训练图，准确率就能与原始 ResNet-50 相当。图像编码器有 ResNet 与 Vision Transformer 两类，因此 CLIP 是一组模型，而不是单个权重文件。\n\n## 局限\n\nCLIP 不生成文字，也不直接输出图像，它给出的是匹配分数和特征。OpenAI 说明它在计数、判断距离以及细粒度区分上表现较弱，结果还受提示词措辞影响。模型卡把它定位为研究成果，声明任何实际部署（无论是否商用）都不在预期用途之内，受限环境中的非部署使用也应先做充分的领域内测试；还指出训练数据来自网络抓取，人群代表性存在偏斜，用途应限于英语。\n\n## 参考\n\n- [Learning Transferable Visual Models From Natural Language Supervision（原始论文）](https://arxiv.org/abs/2103.00020)\n- [OpenAI：CLIP: Connecting text and images](https://openai.com/index/clip/)\n- [CLIP 模型卡](https://github.com/openai/CLIP/blob/main/model-card.md)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "official_site": "https://github.com/openai/CLIP",
+  "abstraction_level": "theoretical",
+  "first_released": "2021-01-05",
+  "popular": 48
+}

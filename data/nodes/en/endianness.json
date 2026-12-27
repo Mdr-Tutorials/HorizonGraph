@@ -1,0 +1,36 @@
+{
+  "id": "endianness",
+  "name": "Endianness",
+  "aliases": [
+    "字节序",
+    "端序",
+    "字节顺序",
+    "大端与小端",
+    "大端序",
+    "小端序",
+    "网络字节序",
+    "Byte Order"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "computer-architecture",
+    "systems-programming"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "computer-architecture"
+    }
+  ],
+  "summary": "多字节数据在内存或传输中按高位在前还是低位在前排列的约定。",
+  "description": "内存按字节编址，一个 32 位整数却占四个字节，先放哪一头就需要约定，这个约定叫字节序。\n\n以 `0x12345678` 为例，从低地址到高地址：\n\n- 大端序：`12 34 56 78`，最高位字节在前，与人书写数字的顺序一致。\n- 小端序：`78 56 34 12`，最低位字节在前。\n\nx86 采用小端。RISC-V 的数据访问以小端为主，规范也定义了大端与可切换的变体，但指令始终按 16 位小端单元存放。\n\n## 网络字节序\n\n两台机器字节序不同，直接把内存内容发给对方，数值就会错。RFC 791 规定 IP 首部按最高有效字节在前的顺序传输，因此大端序又叫网络字节序。C 程序用 `htonl`、`ntohl` 等函数在本机字节序与网络字节序之间转换。并非所有协议和文件格式都用大端，解析二进制数据前要看各自的规范。\n\n## 常见误解\n\n字节序说的是字节之间的次序，通常不涉及一个字节内部各位的顺序。单字节数据，如 ASCII 或 UTF-8 文本，不存在字节序问题；UTF-16 以两字节为单位，所以需要区分。整数在寄存器里也没有大小端之分，左移右移的结果与字节序无关，只有按字节读写内存时差异才会显现。\n\n“大端、小端”的叫法出自 Danny Cohen 1980 年的文章《论圣战与呼吁和平》，借用《格列佛游记》里人们为从哪头敲鸡蛋而争执的故事。\n\n## 参考\n\n- [Danny Cohen：IEN 137, On Holy Wars and a Plea for Peace](https://www.rfc-editor.org/ien/ien137.txt)\n- [RFC 791 附录 B：数据传输顺序](https://www.rfc-editor.org/rfc/rfc791.txt)\n- [POSIX.1-2024：htonl](https://pubs.opengroup.org/onlinepubs/9799919799/functions/htonl.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "hardware",
+  "popular": 48
+}

@@ -1,0 +1,45 @@
+{
+  "id": "bucket-sort",
+  "name": "Bucket Sort",
+  "aliases": [
+    "桶排序",
+    "箱排序",
+    "Bin Sort"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "data-structures-and-algorithms"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "algorithm"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "sorting-algorithm",
+      "context": "按键值落入的区间分配元素，属于分配式排序，而非纯粹依赖两两比较。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "insertion-sort",
+      "context": "每个桶内元素很少时，常用插入排序完成桶内排序，还能保持稳定。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "linked-list",
+      "context": "常见实现让每个桶挂一条链表，元素数量不定也能随到随放。"
+    }
+  ],
+  "summary": "按键值区间把元素分进若干桶，桶内排序后依次拼接。",
+  "description": "桶排序先把键的取值范围切成若干段，每段对应一个桶；扫描一遍输入，把元素丢进所属的桶；再对每个非空桶单独排序；最后按桶的次序把内容连起来。前一个桶里的键都不大于后一个桶里的键，所以拼接后整体有序。\n\n比如给一批 [0,1) 之间的小数排序，可以准备 n 个桶，把 x 放进第 ⌊n·x⌋ 号桶。\n\n## 快慢取决于分布\n\n设 n 个元素、k 个桶。若元素独立且均匀地落桶，平均时间是 O(n + n²/k + k)；取 k 与 n 同量级时，每桶平均只有常数个元素，总时间就是线性的。可一旦数据扎堆，大部分元素挤进同一个桶，用插入排序处理桶内元素就会退化到平方级。因此它适合范围已知、分布较均匀的数据，不适合分布未知或严重偏斜的数据。\n\n稳定性由实现决定：入桶时保持先后次序，桶内也用稳定排序，整体才稳定。\n\n## 与近亲的关系\n\n计数排序可以看作“每个键值各占一个桶”的极端情形，桶内无需再排。基数排序则是按数位反复分配和收集，它每一轮的动作很像桶排序，但靠多轮处理覆盖大范围的键。大数据处理中的“分桶”借用了相同思路，不过目的常是划分数据，桶内未必有序。\n\n## 参考\n\n- [NIST 算法与数据结构词典：bucket sort](https://xlinux.nist.gov/dads/HTML/bucketsort.html)\n- [OI Wiki：桶排序](https://oi-wiki.org/basic/bucket-sort/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 40
+}

@@ -1,0 +1,52 @@
+{
+  "id": "argo-workflows",
+  "name": "Argo Workflows",
+  "aliases": [
+    "Argo 工作流引擎",
+    "Argo 工作流"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "kubernetes-ecosystem",
+    "cicd-ecosystem"
+  ],
+  "domains": [
+    "devops",
+    "containerization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "kubernetes",
+      "context": "每个步骤都以 Pod 形式在集群中运行，由工作流控制器负责协调。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "custom-resource-definition",
+      "context": "Workflow 本身是自定义资源，既保存流程定义，也保存运行状态。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "directed-acyclic-graph",
+      "context": "DAG 模板用任务之间的依赖关系决定先后顺序与可并行的部分。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "cncf",
+      "context": "所属的 Argo 项目由 CNCF 托管，已是毕业级项目。"
+    }
+  ],
+  "summary": "在 Kubernetes 上以容器为步骤编排并行任务的工作流引擎。",
+  "description": "训练模型、批量处理数据、跑一轮构建测试，常常要把许多容器按先后关系串起来，有的还要同时运行。Argo Workflows 把这样的流程写成 Kubernetes 资源，由集群负责调度执行。\n\n## 一个工作流如何运行\n\nWorkflow 资源里有一组模板和一个入口。模板好比函数，可以是运行某个镜像的容器、一小段脚本、对集群资源的操作，或一次定时或等待人工恢复的暂停；另一类模板负责组织调用，按步骤顺序或按有向无环图安排任务。\n\n工作流控制器读取定义，为每个步骤或 DAG 任务生成一个 Pod。默认布局下，Pod 里除了用户指定的主容器，还有负责取入参数与制品的初始化容器，以及负责保存产出的等待容器。另有一个 Argo Server 提供 API 和界面，但控制器可以不依赖它单独工作。引擎还支持定时触发、重试、超时、循环和条件分支。\n\n## 使用时要留意\n\nWorkflow 对象既是定义，又是这次运行的状态记录，不能当成静态配置文件看待。每一步都要启动 Pod，步骤切得过碎，启动开销会变得明显。它与 Argo CD 也不是一回事：后者让集群状态与 Git 保持一致，前者执行有始有终的任务。\n\n## 参考\n\n- [Argo Workflows：文档首页](https://argo-workflows.readthedocs.io/en/latest/)\n- [Argo Workflows：核心概念](https://argo-workflows.readthedocs.io/en/latest/workflow-concepts/)\n- [Argo Workflows：架构](https://argo-workflows.readthedocs.io/en/latest/architecture/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://argoproj.github.io/workflows/",
+  "abstraction_level": "application_tool",
+  "popular": 18
+}

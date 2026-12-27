@@ -1,0 +1,48 @@
+{
+  "id": "sequential-consistency",
+  "name": "Sequential Consistency",
+  "aliases": [
+    "顺序一致性",
+    "顺序一致性模型",
+    "Sequentially Consistent",
+    "SC 内存模型"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot",
+    "languages_runtimes"
+  ],
+  "domains": [
+    "distributed-systems",
+    "computer-architecture"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-systems"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "consistency-model",
+      "context": "要求全部操作可排成单一全序，且保留每个处理器自身的程序顺序。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "leslie-lamport",
+      "context": "在 1979 年关于多处理器正确执行程序的论文中提出这一定义。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "memory-model",
+      "context": "实际的内存模型常以放松这一理想情形的哪些顺序来说明，先学它更容易理解。"
+    }
+  ],
+  "summary": "所有操作如同按某一全序逐个执行、且各线程保持自身次序的模型。",
+  "description": "初学多线程时，人们往往默认各线程的语句只是交错执行，内存只有一份，写入后别人立刻能看见。这种直觉的正式名称就是顺序一致性。Leslie Lamport 在 1979 年给出定义：执行结果应当等同于所有处理器的操作按某个顺序依次执行，并且每个处理器自己的操作在其中保持程序规定的先后。\n\n## 一个检验例子\n\nx 和 y 初始为 0。线程甲先写 x=1 再读 y，线程乙先写 y=1 再读 x。在顺序一致性下，两边不可能同时读到 0，因为全序中排在最前面的必定是其中一个写入，另一线程随后读取该变量时总会看到它。\n\n真实处理器却可能给出两个 0。写操作先进入写缓冲，后面的读取越过它先完成，对方就看不到这次写入。对单处理器来说这种优化没有问题，放到多处理器上就破坏了顺序一致性。所以多数硬件和语言采用更宽松的内存模型，再用内存屏障、锁或原子操作恢复必要的顺序。Java 规范则保证：没有数据竞争的程序，其执行看起来就是顺序一致的。\n\n## 与线性一致性的区别\n\n顺序一致性只要求存在一个大家都认可的顺序，并不要求它与真实时间相符，因此允许读到较旧的值。线性一致性在此之上加了实时约束。分布式存储中两者常被混用，判断的关键是：先完成的写入，是否保证被之后开始的读取看到。\n\n## 参考\n\n- [Lamport：How to Make a Multiprocessor Computer That Correctly Executes Multiprocess Programs（1979）](https://lamport.azurewebsites.net/pubs/multi.pdf)\n- [Adve、Gharachorloo：Shared Memory Consistency Models: A Tutorial（1995）](https://www.csl.cornell.edu/courses/ece5750/adve.tr95.pdf)\n- [Jepsen：Sequential Consistency](https://jepsen.io/consistency/models/sequential)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 34
+}

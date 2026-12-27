@@ -1,0 +1,60 @@
+{
+  "id": "apache-tvm",
+  "name": "Apache TVM",
+  "aliases": [
+    "TVM",
+    "TVM 深度学习编译框架"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "dl-framework-ecosystem",
+    "open-source-ai-ecosystem"
+  ],
+  "domains": [
+    "compilers",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-and-build-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "deep-learning-compiler"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "tianqi-chen",
+      "context": "陈天奇是 2018 年 TVM 论文的第一作者，论文共有十二位作者。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "apache-software-foundation",
+      "context": "TVM 作为 Apache 软件基金会的项目运营，名称与标志的商标归基金会所有。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "llvm",
+      "context": "把寄存器分配等底层优化留给 LLVM 之类的下游编译器完成。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "xla-compiler"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "onnx",
+      "context": "可从 ONNX 格式导入训练好的模型，再进入编译流程。"
+    }
+  ],
+  "summary": "把训练好的模型编译成可部署模块的开源机器学习编译框架。",
+  "description": "Apache TVM 接收 PyTorch、ONNX 等来源的预训练模型，编译出能在目标设备上加载执行的模块。2018 年的论文交代了它的动机：当时的深度学习框架依赖厂商提供的算子库，而且主要照顾少数服务器级 GPU，要把模型搬到手机、嵌入式设备或 FPGA、ASIC 加速器上，得付出大量手工移植工作。\n\n## 编译过程\n\nTVM 内部以 IRModule 为核心数据结构，其中可以同时存在两层函数。高层的 Relax 函数描述整张计算图，适合做算子融合、常量折叠和布局改写；低层的 TensorIR 函数描述单个算子的循环嵌套、多维读写、线程与向量指令。编译时高层算子逐步降低为低层函数，再翻译成目标平台的可执行形式。因为两层表示放在同一个模块里，也可以做跨层的联合优化。低层程序的调度方案既能由人用 Python 编写，也能交给 MetaSchedule 自动搜索。\n\n## 边界\n\nTVM 不负责训练出模型，它处理的是训练之后的优化与部署。它也不包办全部后端工作，寄存器分配这类底层优化留给 LLVM、CUDA C 等下游编译器。编译产物由 TVM 运行时加载，这个运行时可以脱离 Python，在移动端或边缘设备上工作。\n\n## 参考\n\n- [Apache TVM：设计与架构](https://tvm.apache.org/docs/arch/index.html)\n- [Apache TVM：概览](https://tvm.apache.org/docs/get_started/overview.html)\n- [TVM: An Automated End-to-End Optimizing Compiler for Deep Learning](https://arxiv.org/abs/1802.04799)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://tvm.apache.org/",
+  "abstraction_level": "framework_library",
+  "popular": 38
+}

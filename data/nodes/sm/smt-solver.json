@@ -1,0 +1,37 @@
+{
+  "id": "smt-solver",
+  "name": "SMT Solver",
+  "aliases": [
+    "SMT 求解器",
+    "可满足性模理论求解器",
+    "Satisfiability Modulo Theories Solver"
+  ],
+  "type": "concept",
+  "domains": [
+    "formal-methods"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "formal-methods-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sat-solver",
+      "context": "主流架构先让 SAT 求解器枚举各原子命题的真假组合，再交给理论求解器检查。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "first-order-logic",
+      "context": "输入是带有整数、位向量、数组等背景理论含义的一阶公式。"
+    }
+  ],
+  "summary": "判断含算术、数组等理论的逻辑公式能否满足的程序。",
+  "description": "SMT 求解器判断一个带有具体数据含义的逻辑公式是否可满足。SMT 是 Satisfiability Modulo Theories 的缩写，意为“模理论的可满足性”：公式中的加法、大小比较、数组读写都按相应的数学理论解释，而不是当作任意符号。例如“x 大于等于 0，y 等于 x+1，且 y 大于 2 或 y 小于 1”，它可以给出 x=2、y=3。\n\n程序的分支条件、下标越界、整数溢出很容易写成这类约束，所以程序验证、符号执行和测试用例生成常把它当作底层引擎。\n\n## 两部分如何配合\n\n常见做法称为 CDCL(T) 或 DPLL(T)。求解器先把每个比较式看成一个布尔变量，让 SAT 部分找出一种真假组合；再由线性算术、数组等理论求解器检查这种组合能否同时成立。若矛盾，就把矛盾转成新子句送回去，继续搜索。\n\n## 标准与限制\n\nSMT-LIB 计划从 2003 年开始，提供统一的输入输出语言、理论说明和测试题库，使同一份问题可以交给不同求解器。\n\n结果除“可满足”和“不可满足”外，还可能是“未知”：某些理论或带量词的公式没有总能停机的判定办法，也可能只是超出资源限制。它与通用数值优化软件也不同，首要目标是判定逻辑上是否有解，而非寻找最优近似值。\n\n## 参考\n\n- [SMT-LIB](https://smt-lib.org/)\n- [Programming Z3：CDCL(T) 架构](https://z3prover.github.io/papers/programmingz3.html)\n- [Online Z3 Guide：Basic Commands](https://microsoft.github.io/z3guide/docs/logic/basiccommands/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 30
+}

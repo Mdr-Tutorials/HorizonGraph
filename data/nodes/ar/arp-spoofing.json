@@ -1,0 +1,40 @@
+{
+  "id": "arp-spoofing",
+  "name": "ARP Spoofing",
+  "aliases": [
+    "ARP 欺骗",
+    "ARP 缓存投毒",
+    "ARP 毒化",
+    "ARP 攻击",
+    "ARP Cache Poisoning",
+    "ARP Poisoning"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cybersecurity-ecosystem",
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "arp",
+      "context": "通过发送伪造的 ARP 应答，让邻居设备记下错误的地址映射。"
+    }
+  ],
+  "summary": "在局域网内伪造 ARP 消息，把发往他人 IP 的流量引向攻击者。",
+  "description": "同一局域网内的设备靠 MAC 地址收发数据，ARP 负责查出某个 IP 对应哪个 MAC。问题在于 ARP 没有认证：收到一条应答，设备无从判断发送者是否真是该 IP 的主人。按 RFC 826 的处理流程，只要表中已有该 IP，收到新消息就会直接更新。\n\n## 攻击过程\n\n攻击者向受害者宣称“网关的 MAC 是我”，再向网关宣称“受害者的 MAC 是我”。两边的缓存都被写错后，双方往来的数据先到攻击者手中，再由它转发给真正的目的地。用户照常上网，难以察觉。攻击者也可以不转发，结果就是断网。\n\n由此可以窃听未加密的内容、篡改数据，或为进一步攻击铺路。\n\n## 范围与限制\n\nARP 只在本地网段内有效，攻击者必须先接入同一个二层网络，无法隔着路由器直接实施。它也只作用于 IPv4，IPv6 使用另一套邻居发现机制。流量被截获不等于内容泄露：正确校验证书的 HTTPS 连接，攻击者看到的仍是密文。\n\n## 防护\n\n- 交换机启用动态 ARP 检测，对照 DHCP 监听得到的绑定表，丢弃不符的报文；\n- 划分网段，缩小影响范围；\n- 对网关等关键地址使用静态绑定；\n- 全程使用加密协议。\n\n它与 DNS 投毒的区别在于被篡改的对象：前者是 IP 到 MAC 的映射，后者是域名到 IP 的映射。\n\n## 参考\n\n- [Cisco：Configuring Dynamic ARP Inspection](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-10/configuration_guide/sec/b_1710_sec_9300_cg/configuring_dynamic_arp_inspection.html)\n- [RFC 826：以太网地址解析协议](https://datatracker.ietf.org/doc/html/rfc826)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "kernel_os",
+  "popular": 38
+}

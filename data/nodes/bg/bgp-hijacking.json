@@ -1,0 +1,43 @@
+{
+  "id": "bgp-hijacking",
+  "name": "BGP Hijacking",
+  "aliases": [
+    "BGP 劫持",
+    "路由劫持",
+    "前缀劫持",
+    "BGP Prefix Hijacking",
+    "IP Hijacking"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cybersecurity-ecosystem",
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "networking",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "bgp",
+      "context": "劫持者通过 BGP 向邻居通告自己无权发布的地址段；协议不核实通告资格，错误路由因此继续扩散。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "rpki"
+    }
+  ],
+  "summary": "某网络擅自通告不属于自己的 IP 前缀，使流量被引向错误去处。",
+  "description": "互联网由许多自治系统组成，它们用 BGP 互相告知“这段地址从我这里可以到达”。协议本身不核实说话者是否有资格。若某个网络通告了别人的地址段，无论出于恶意还是配置失误，其他网络都可能信以为真，这就是 BGP 劫持。\n\n有两种常见形式。一是通告完全相同的前缀，各地路由器按自身策略选路，只有一部分流量被引走。二是通告更具体的子前缀，由于转发遵循最长前缀匹配，影响范围通常大得多。2008 年 2 月，巴基斯坦电信通告了 YouTube 地址块中的一个 /24，经上游运营商传向全球，使 YouTube 在约两小时内大面积无法访问。\n\n流量被引走后，可能被直接丢弃，也可能被窃听或用来冒充服务。TLS 能降低内容泄露的风险，却无法阻止中断。\n\n防护手段包括运营商对客户通告做前缀过滤，以及用 RPKI 验证通告的起源是否获得授权。后者只检查起源，攻击者若在伪造路径末尾附上合法的自治系统号，仍可能通过。\n\n路由泄漏与之相近但不相同：泄漏是把学到的路由传给了不该传的对象，通告的起源往往仍是真实的。\n\n## 参考\n\n- [MANRS：什么是 BGP 前缀劫持](https://manrs.org/2020/09/what-is-bgp-prefix-hijacking-part-1/)\n- [RFC 6811：BGP 前缀起源验证](https://www.rfc-editor.org/rfc/rfc6811.html)\n- [NIST SP 800-189：域间流量交换的安全](https://csrc.nist.gov/pubs/sp/800/189/final)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 45
+}

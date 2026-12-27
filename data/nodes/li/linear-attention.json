@@ -1,0 +1,46 @@
+{
+  "id": "linear-attention",
+  "name": "Linear Attention",
+  "aliases": [
+    "线性注意力",
+    "线性复杂度注意力",
+    "Linear Transformer"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "llm-agent-ecosystem"
+  ],
+  "domains": [
+    "deep-learning",
+    "natural-language-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "attention-mechanism"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "kernel-method",
+      "context": "用特征映射的内积代替 softmax 相似度，从而能够调整矩阵乘法顺序。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "sparse-attention",
+      "context": "两者都针对长序列开销，但线性注意力改写相似度函数，稀疏注意力只计算部分位置对。"
+    }
+  ],
+  "summary": "计算量随序列长度线性增长的一类注意力机制。",
+  "description": "标准注意力要为每对位置计算相似度，序列长度翻倍，计算量约变成四倍。线性注意力改写了相似度的形式，使开销随长度成比例增长。\n\n关键是去掉夹在中间的 softmax。如果相似度可以写成两个特征映射的内积，就能利用矩阵乘法的结合律，先汇总所有键与值，再让每个查询去乘这份固定大小的汇总，不必显式生成长乘长的权重矩阵。Katharopoulos 等人采用 elu(x)+1 作为映射，并指出带因果掩码的版本可以改写成循环网络，逐个生成时只需维护恒定大小的状态。Performer 则用随机特征去近似原来的 softmax 注意力。\n\n“线性”指对序列长度的复杂度，并不是说整个模型是线性函数。它也有别于稀疏注意力，后者保留 softmax，只计算选定的位置对；Mamba 等状态空间模型同样能达到线性开销，但出发点是状态递推。代价在于固定大小的汇总容量有限，换用不同的特征映射，效果可能与标准注意力有差距，短序列上也未必更快。\n\n## 参考\n\n- [Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention](https://arxiv.org/abs/2006.16236)\n- [Rethinking Attention with Performers](https://arxiv.org/abs/2009.14794)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 17
+}

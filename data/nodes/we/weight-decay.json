@@ -1,0 +1,34 @@
+{
+  "id": "weight-decay",
+  "name": "Weight Decay",
+  "aliases": [
+    "权重衰减",
+    "权值衰减"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "dl-framework-ecosystem"
+  ],
+  "domains": [
+    "deep-learning",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "regularization"
+    }
+  ],
+  "summary": "每次更新都让权重略微向零收缩的正则化方法。",
+  "description": "参数过大的模型往往对输入的细小变化反应剧烈，也更容易记住训练集里的噪声。权重衰减在每一步更新时，先把权重乘以一个略小于 1 的系数，再减去梯度项，使没有数据支持的权重逐渐缩小。\n\n## 与 L2 正则的关系\n\n在损失函数里加上 (λ/2)·‖w‖²，求导后多出一项 λw。对普通的随机梯度下降，更新式整理后恰好是 w ← (1 − ηλ)w − η·梯度，其中 η 是学习率。也就是说，加 L2 惩罚与直接衰减权重完全是一回事，两个名称因此长期混用。\n\n换成 Adam 这类自适应优化器，等价关系就不成立了。Adam 会按每个参数的历史梯度大小缩放更新量，如果惩罚项混在梯度里，也会一起被缩放：历史梯度大的参数反而衰减得少。Loshchilov 与 Hutter 指出了这一差别，并建议把衰减从梯度计算中拆出来，这种解耦做法即 AdamW。\n\n## 使用时注意\n\n- 框架里同名参数含义可能不同。PyTorch 的 SGD 文档把 weight_decay 注明为 L2 惩罚，而 AdamW 中的同名参数是解耦衰减。\n- 系数过大会造成欠拟合，需要靠验证集选择。\n- 权重衰减缩小的是数值，不会像 L1 惩罚那样倾向于产生恰好为零的权重，因此不等同于剪枝。\n\n## 参考\n\n- [Dive into Deep Learning：Weight Decay](https://d2l.ai/chapter_linear-regression/weight-decay.html)\n- [Loshchilov、Hutter：Decoupled Weight Decay Regularization](https://arxiv.org/abs/1711.05101)\n- [PyTorch：torch.optim.SGD](https://docs.pytorch.org/docs/2.9/generated/torch.optim.SGD.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 41
+}

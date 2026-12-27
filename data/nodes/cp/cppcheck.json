@@ -1,0 +1,47 @@
+{
+  "id": "cppcheck",
+  "name": "Cppcheck",
+  "aliases": [
+    "Cppcheck 静态分析工具",
+    "C++check"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "native-cpp-ecosystem",
+    "embedded-ecosystem"
+  ],
+  "domains": [
+    "language-tooling",
+    "software-quality"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "testing-and-quality-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "static-analysis",
+      "context": "不运行程序，直接检查 C/C++ 源码中的未定义行为与危险写法。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "misra-c",
+      "context": "开源版自带的检查插件只覆盖 MISRA C 2012 的部分规则，规则原文需由用户提供。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "data-flow-analysis",
+      "context": "沿正反两个方向推断变量取值，可由后面的条件反推前面的越界访问。"
+    }
+  ],
+  "summary": "面向 C/C++ 的开源静态分析工具，侧重未定义行为与低误报。",
+  "description": "Cppcheck 是检查 C/C++ 代码的开源静态分析工具，重点寻找未定义行为和危险写法，例如数组越界、空指针解引用、除以零、使用未初始化变量和内存管理错误。它的设计目标是尽量只报告真正的问题，减少误报。\n\n## 特点\n\n默认情况下，它用自带的解析器读取源码，能容忍编译器扩展、内联汇编等非标准写法，这在嵌入式项目中很常见。其数据流分析是双向的：如果代码先写 buf[x]，之后才判断 x 是否等于 1000，Cppcheck 会反过来推断前面的访问可能越界。官方说明这种流敏感分析并不“可靠”（unsound），也就是说没有报错不等于没有缺陷。\n\n## 使用与版本\n\n它提供命令行和图形界面，可以直接扫描目录，也能导入 Visual Studio 工程或编译数据库。官方建议两种方式都试，因为查出的问题可能不同。对 MISRA C 2012，开源版只覆盖部分内容；更完整的 MISRA、CERT 支持属于另行销售的 Cppcheck Premium。\n\n静态分析不知道程序“本来想做什么”，输出错了但合法的结果通常查不出来，因此不能代替测试、动态分析和模糊测试。\n\n## 参考\n\n- [Cppcheck：项目主页与功能说明](https://cppcheck.sourceforge.io/)\n- [Cppcheck：Manual](https://cppcheck.sourceforge.io/manual.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://cppcheck.sourceforge.io/",
+  "abstraction_level": "application_tool",
+  "popular": 35
+}

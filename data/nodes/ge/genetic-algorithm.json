@@ -1,0 +1,56 @@
+{
+  "id": "genetic-algorithm",
+  "name": "Genetic Algorithm",
+  "abbreviation": "GA",
+  "aliases": [
+    "遗传算法",
+    "GA",
+    "基因算法"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "mathematical-optimization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "optimization-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "metaheuristic",
+      "context": "把通用搜索框架具体化为“种群、选择、交叉、变异”的演化过程。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "gradient-descent",
+      "context": "目标函数不连续或不可导、无法使用梯度时，可改用基于种群的搜索，代价是函数求值次数多。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "simulated-annealing",
+      "context": "两者都是随机搜索：遗传算法维护一群解并让其重组，模拟退火通常只沿一个当前解移动。"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "evolutionary-algorithm",
+      "context": "以字符串编码和交叉、变异、选择为特征的进化算法分支。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "particle-swarm-optimization",
+      "context": "同为基于群体的无梯度搜索：粒子靠速度移动并记住历史最好位置，遗传算法靠选择、交叉与变异换代。"
+    }
+  ],
+  "summary": "模仿自然选择的随机搜索方法，靠选择、交叉和变异改进一群候选解。",
+  "description": "遗传算法把一个候选解看作“个体”，把解的各个分量看作“基因”，让一群个体一代代繁殖，较好的个体有更大机会留下后代。它适合这样的问题：给定一个解能算出好坏，但目标函数可能不连续、不可导，或者变量是离散的，无法沿梯度方向改进。\n\n## 一代的流程\n\n1. 评估：用适应度函数给每个个体打分。\n2. 选择：按分数随机挑出父代，分数高的更容易被选中；最好的几个个体常直接保留，称为精英。\n3. 交叉：把两个父代的基因组合成新个体。\n4. 变异：对少量基因做随机改动，补充种群里没有的取值。\n\n新一代替换旧一代，直到达到代数上限、时间用尽或长期没有改进。以排课为例，个体可以是一张完整课表，适应度是冲突数量的相反数。\n\n## 使用时要知道的事\n\n- 编码方式很关键。两张合法课表直接拼接后可能不合法，需要专门设计交叉方式或加入修复步骤。\n- 结果带随机性，不保证找到全局最优，也通常不能证明解离最优有多远。\n- 往往需要大量函数求值。目标函数光滑且能求导时，基于梯度的方法一般更省。\n\nJohn Holland 在 1975 年的专著《Adaptation in Natural and Artificial Systems》中为这一方向奠定了理论框架。它借用的是进化的比喻，并不是对生物遗传过程的仿真。\n\n## 参考\n\n- [MathWorks：How the Genetic Algorithm Works](https://www.mathworks.com/help/gads/how-the-genetic-algorithm-works.html)\n- [MathWorks：与传统优化算法的区别](https://www.mathworks.com/help/gads/what-is-the-genetic-algorithm.html)\n- [MIT Press：Adaptation in Natural and Artificial Systems](https://mitpress.mit.edu/9780262581110/adaptation-in-natural-and-artificial-systems/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 62
+}

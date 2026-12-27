@@ -1,0 +1,38 @@
+{
+  "id": "swap-space",
+  "name": "Swap Space",
+  "aliases": [
+    "交换空间",
+    "交换分区",
+    "交换文件",
+    "虚拟内存交换区",
+    "Swap Area"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "linux-gnu-ecosystem",
+    "operating_systems"
+  ],
+  "domains": [
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "os-mechanism"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "block-device",
+      "context": "交换分区直接占用一个块设备分区，按页读写，不经过文件系统。"
+    }
+  ],
+  "summary": "磁盘上存放被换出内存页的分区或文件。",
+  "description": "交换空间是磁盘上划出来存放内存页的区域。物理内存不够时，操作系统把一些暂时不用的页写到那里，腾出内存给更需要的程序；以后再访问这些页，会触发缺页，由内核读回来。\n\n## 哪些页会进去\n\n主要是匿名页，即程序的堆和栈这类没有对应文件的数据。程序代码和未修改的文件页在磁盘上本来就有原件，直接丢弃、需要时重读即可，不必占用交换区。\n\n## 分区还是文件\n\nLinux 两种都支持。交换分区用 mkswap 初始化、swapon 启用；交换文件更灵活，容易增减，但文件不能有空洞，在 Btrfs 上还需关闭写时复制。可以同时启用多个区域并设置优先级，数值大的先用。\n\nvm.swappiness 调节回收内存时更倾向于换出匿名页还是丢弃文件缓存，取值 0 到 200。它不是“内存用到百分之几才开始交换”的阈值，这是流传很广的误解。\n\n## 该不该留\n\n交换空间不能当作内存来用。磁盘比内存慢得多，若程序正在使用的页都放不下，系统会不停换入换出，几乎停滞。它的合理作用是安置长期不用的页，并在内存突然吃紧时提供缓冲。\n\n完全不设交换区，匿名页便无处可去，内核只能反复回收文件页，内存耗尽时也会更早动用 OOM Killer。\n\n交换区里可能留有密钥等敏感数据，笔记本电脑宜对其加密。日常说的“虚拟内存不足”常指交换空间不够，但虚拟内存作为地址映射机制，没有交换区也照样工作。\n\n## 参考\n\n- [OSTEP 第 21 章：Beyond Physical Memory: Mechanisms](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys.pdf)\n- [swapon(8) 手册页](https://man7.org/linux/man-pages/man8/swapon.8.html)\n- [Linux 内核文档：/proc/sys/vm（swappiness）](https://docs.kernel.org/admin-guide/sysctl/vm.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "kernel_os",
+  "popular": 45
+}

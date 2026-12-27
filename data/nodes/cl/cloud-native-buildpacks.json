@@ -1,0 +1,54 @@
+{
+  "id": "cloud-native-buildpacks",
+  "name": "Cloud Native Buildpacks",
+  "abbreviation": "CNB",
+  "aliases": [
+    "云原生构建包",
+    "CNB",
+    "Buildpacks"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "container-ecosystem",
+    "cicd-ecosystem"
+  ],
+  "domains": [
+    "containerization",
+    "software-supply-chain"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "container-specification"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "oci-image-spec",
+      "context": "构建流程的最终产物被规定为 OCI 镜像。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "reproducible-build",
+      "context": "导出镜像时把各层时间戳设为固定值，使相同输入有条件得到相同摘要。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "cncf",
+      "context": "规范与参考实现由 CNCF 中立托管，已达到毕业级成熟度。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "dockerfile",
+      "context": "同样产出容器镜像：构建包由工具识别源码并决定步骤，Dockerfile 由作者逐条写明。"
+    }
+  ],
+  "summary": "规定如何把应用源码自动转换成 OCI 容器镜像的开放规范。",
+  "description": "Cloud Native Buildpacks（CNB）规定了一套从源码到容器镜像的标准流程，开发者不必编写 Dockerfile。它要解决的是重复劳动：几十个团队各自维护构建文件，基础镜像出现漏洞时就得逐个修改。\n\n## 规范中的角色\n\n- 构建包（buildpack）：检查源码，判断自己是否适用，再安装运行时、依赖并编译。\n- 生命周期（lifecycle）：依次调度构建包，把结果组装成 OCI 镜像。\n- 平台（platform）：把上述能力提供给用户，例如命令行工具 pack 或某个云平台。\n\n实际使用时，构建包、生命周期和构建期基础镜像会打包成一个“构建器”镜像。\n\n## 与 Dockerfile 的取舍\n\nDockerfile 让作者完全掌控每条指令；构建包把这些决定交给平台团队统一维护，灵活性较低，一致性更好。它还支持变基（rebase）：运行时基础镜像更新后，可以直接替换应用镜像的底层，无须重新编译。项目也以可复现构建为目标，但若某个构建包自身的输出不稳定，规范无法代为修正。\n\n## 与 Heroku 旧版的区别\n\n“构建包”这一做法在 Heroku 平台上早已使用。旧版（classic）构建包产出 Heroku 专用的 slug，CNB 产出的则是通用容器镜像，两者的接口并不相同。\n\n## 参考\n\n- [Cloud Native Buildpacks Specification](https://github.com/buildpacks/spec/blob/main/README.md)\n- [Buildpacks：What is build reproducibility?](https://buildpacks.io/docs/for-app-developers/concepts/reproducibility/)\n- [Heroku Dev Center：Buildpacks](https://devcenter.heroku.com/articles/buildpacks)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://buildpacks.io/",
+  "abstraction_level": "application_tool",
+  "popular": 26
+}

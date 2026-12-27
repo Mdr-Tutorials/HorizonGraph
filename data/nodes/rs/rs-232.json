@@ -1,0 +1,43 @@
+{
+  "id": "rs-232",
+  "name": "RS-232",
+  "aliases": [
+    "RS-232 串口标准",
+    "RS232",
+    "EIA-232",
+    "TIA-232",
+    "RS-232 串口"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "hardware_iot",
+    "embedded-ecosystem"
+  ],
+  "domains": [
+    "embedded-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "hardware-specification"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "rs-485",
+      "context": "同为串行电气标准：RS-232 是点对点单端信号，RS-485 是可挂多个节点的差分总线。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "uart",
+      "context": "UART 产生异步串行帧，经收发器转换成 RS-232 电平后即可接到传统串口。"
+    }
+  ],
+  "summary": "规定两台设备间串行连接的电平、信号与连接器的标准。",
+  "description": "RS-232 规定了一台终端设备（DTE）与一台通信设备（DCE）怎样用串行线相连，最初的典型场景是计算机接调制解调器。老式电脑背后的九针串口就源自它，如今在工控设备、仪器和网络设备的控制台上仍能见到。\n\n## 电平与信号\n\n它用单端信号，且逻辑与直觉相反：驱动端输出 −5 到 −15 V 表示 1，+5 到 +15 V 表示 0；接收端以 ±3 V 为界。标准还定义了 TXD、RXD 之外的 RTS、CTS、DTR 等控制信号，以及 25 针连接器。九针接头虽然更常见，却是后来因大多数应用用不到全部信号而流行的简化做法。\n\n## 别和 TTL 串口直接相连\n\n单片机的 UART 引脚输出 0 V 与 3.3 V 或 5 V，空闲时为高；RS-232 的电压更高，还会出现负压，极性也反过来。两者的数据帧可以相同，电气上却不兼容，中间需要 MAX232 一类的电平转换芯片，直接连接可能损坏引脚。\n\n## 局限\n\n信号以公共地为参考，抗干扰能力有限，因而只适合短距离的一对一连接。需要长线或一条总线挂多个设备时，通常改用差分的 RS-485。\n\n## 参考\n\n- [Analog Devices：Fundamentals of RS-232 Serial Communications](https://www.analog.com/en/resources/technical-articles/fundamentals-of-rs232-serial-communications.html)\n- [SparkFun Learn：Serial Communication（TTL 与 RS-232 电平）](https://learn.sparkfun.com/tutorials/serial-communication/wiring-and-hardware)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 42
+}

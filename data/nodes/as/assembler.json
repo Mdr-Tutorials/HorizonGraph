@@ -1,0 +1,42 @@
+{
+  "id": "assembler",
+  "name": "Assembler",
+  "aliases": [
+    "汇编器",
+    "汇编程序",
+    "组译器"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes",
+    "hardware_iot"
+  ],
+  "domains": [
+    "compilers",
+    "systems-programming"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-mechanism"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "instruction-set-architecture",
+      "context": "每条助记符译成什么二进制编码，由目标处理器的指令集规定。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "symbol-table",
+      "context": "用符号表记录标签对应的地址，以便回填跳转和数据引用。"
+    }
+  ],
+  "summary": "把汇编语言源码翻译成机器码与目标文件的程序。",
+  "description": "处理器只认二进制指令，人很难直接书写。汇编语言用 `mov`、`add` 这样的助记符代替数字编码，汇编器负责把它们译回机器码。平时说“写汇编”指的是语言，“运行汇编器”指的是这个翻译程序，中文里两者都可能被简称为“汇编”，阅读时要看上下文。\n\n翻译并不只是查表替换。源码可以用标签代表地址，而跳转目标可能写在后面，汇编器读到跳转指令时还不知道它在哪里。经典办法是扫描两遍：第一遍记下每个标签的位置，第二遍再填入地址。它还处理汇编指示（directive），这类命令写给汇编器看，不对应处理器指令，而是要求预留空间、放入数据或切换段。\n\n输出通常是目标文件，还不能直接运行。文件中留有重定位信息，等链接器把多个目标文件拼在一起、确定最终地址后再修正。\n\n与编译器相比，汇编器面对的源码已经贴近硬件，一条助记符大多对应一条指令，很少需要重新组织程序。不过也有例外，有些汇编器会把一条伪指令（pseudo-instruction，形似指令的简写）展开成多条机器指令，或替跳转挑选更短的编码。GCC 这样的编译工具链在编译之后会经过汇编步骤，所以没写过汇编的人其实也一直在使用汇编器。另外，不少中文资料把汇编指示也译作“伪指令”，遇到时要看它是否真的产生机器指令。\n\n## 参考\n\n- [GNU as 手册](https://sourceware.org/binutils/docs/as.html)\n- [GNU as 手册：段与重定位背景](https://sourceware.org/binutils/docs/as/Secs-Background.html)\n- [Nand2Tetris 项目 6：实现一个汇编器](https://www.nand2tetris.org/project06)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "runtime_vm",
+  "popular": 46
+}

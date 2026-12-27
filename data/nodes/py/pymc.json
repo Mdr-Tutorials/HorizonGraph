@@ -1,0 +1,52 @@
+{
+  "id": "pymc",
+  "name": "PyMC",
+  "aliases": [
+    "PyMC 概率编程库",
+    "PyMC3"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "python-ecosystem",
+    "ai_data_science"
+  ],
+  "domains": [
+    "statistics",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-data-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "bayesian-inference",
+      "context": "用户写出先验与似然，库据此近似求得参数的后验分布。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "markov-chain-monte-carlo",
+      "context": "提供 NUTS 等采样器，由模型的梯度信息引导抽样。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "variational-inference",
+      "context": "提供 ADVI 及其小批量版本，以优化代替抽样来近似后验。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "numba",
+      "context": "6.0 版起以 Numba 作为默认计算后端，也可改用 C、JAX 等。"
+    }
+  ],
+  "summary": "用 Python 描述贝叶斯模型并自动推断参数的概率编程库。",
+  "description": "做贝叶斯分析，写下模型往往不难，难的是后验分布算不出来。PyMC 让使用者只写前一半：用 Python 语句声明参数的先验和数据的似然，后面的计算交给库完成。\n\n一个模型写在 `with pm.Model():` 代码块里，参数声明为 `pm.Normal`、`pm.HalfNormal` 等随机变量，观测数据通过 observed 传入，再调用 `pm.sample()` 抽样。默认的 NUTS 属于哈密顿蒙特卡洛方法，利用梯度提高效率，能处理上千个参数。得到的不是单个估计值，而是一批后验样本，可以直接回答“效应大于零的概率有多大”。\n\n## 名称与后端几经变化\n\n项目始于 2003 年。3.0 版以 Theano 为底层；2022 年的 4.0 版把包名由 pymc3 改回 pymc，后端换成 Aesara；同年年底的 5.0 版又换成自家维护的 PyTensor；2026 年 5 月的 6.0 版起，默认经由 Numba 执行计算。网上不少教程仍写着 `import pymc3`，照抄会遇到接口不符。\n\n## 使用提醒\n\n抽样结束不等于结果可信，应检查 R-hat、有效样本量和发散提示。数据量很大时抽样会很慢，可以改用变分推断，但它通常会低估不确定性。只需要点估计和显著性检验的话，statsmodels 更省事。\n\n## 参考\n\n- [PyMC 发展历史](https://www.pymc.io/about/history.html)\n- [PyMC 代码仓库与示例](https://github.com/pymc-devs/pymc)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.pymc.io/",
+  "abstraction_level": "framework_library",
+  "popular": 26
+}

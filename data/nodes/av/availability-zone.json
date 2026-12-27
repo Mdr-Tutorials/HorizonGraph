@@ -1,0 +1,38 @@
+{
+  "id": "availability-zone",
+  "name": "Availability Zone",
+  "abbreviation": "AZ",
+  "aliases": [
+    "可用区",
+    "可用性区域",
+    "AZ",
+    "Availability Zones"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "public-cloud-ecosystem",
+    "cloud_native"
+  ],
+  "domains": [
+    "cloud-infrastructure"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cloud-computing-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "data-center",
+      "context": "每个可用区由一个或多个供电、网络相互独立的数据中心组成。"
+    }
+  ],
+  "summary": "云地域内供电与网络相对独立的故障隔离区。",
+  "description": "可用区（AZ）是云厂商在一个地域内部划出的故障隔离单位。地域（Region）表示较大的地理范围，例如某个城市圈；一个地域通常包含多个可用区。若所有服务器都放在同一机房，一次停电就可能中断整个业务，可用区让用户能够主动把副本分开放置。\n\n## 隔离与距离的平衡\n\n以 AWS 为例，一个可用区由一个或多个独立的数据中心构成，具有各自的供电、网络和连接。同一地域的可用区相距最远约 100 公里：足够远以减少同时受灾的机会，又足够近，使同步复制的延迟维持在个位数毫秒。\n\n常见做法是在至少两个可用区运行应用实例，由负载均衡分配请求，数据库在另一区保留副本。跨区访问比区内略慢，部分厂商还会收取流量费，这些成本要计入设计。\n\n## 多可用区挡不住什么\n\n买了支持多可用区的云，不代表业务已经高可用；单台虚拟机仍只位于一个区。多可用区也挡不住误删数据、程序缺陷或整个地域失效，后者需要跨地域方案。各厂商对可用区的定义细节不同，在某些云上，不同账号看到的同名区编号也未必指向同一物理位置。\n\n它与指标“可用性”只差一字：可用性衡量服务正常工作的比例，可用区则是部署位置。\n\n## 参考\n\n- [AWS：Availability Zones（Fault Isolation Boundaries）](https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html)\n- [Microsoft Learn：What Are Azure Availability Zones?](https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview)\n- [腾讯云：地域和可用区](https://cloud.tencent.com/document/product/213/6091)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "hardware",
+  "popular": 46
+}

@@ -1,0 +1,32 @@
+{
+  "id": "classifier-free-guidance",
+  "name": "Classifier-Free Guidance",
+  "abbreviation": "CFG",
+  "aliases": [
+    "无分类器引导",
+    "无分类器指导",
+    "Classifier-Free Diffusion Guidance"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "open-source-ai-ecosystem"
+  ],
+  "domains": [
+    "deep-learning",
+    "computer-vision"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    }
+  ],
+  "summary": "用条件预测与无条件预测之差强化条件的扩散采样方法。",
+  "description": "许多文生图工具里都有一个“CFG”或“引导强度”滑块。调高后画面更贴近提示词，但不同随机种子的结果也更相似。这个滑块背后就是无分类器引导。\n\n更早的“分类器引导”要另外训练一个能识别带噪图像的分类器，再用它的梯度把生成过程推向目标类别。Jonathan Ho 与 Tim Salimans 提出的办法省去了这个分类器：训练时按一定概率随机丢掉条件，让同一个网络既会“看着提示去噪”，也会“没有提示去噪”。\n\n采样时两种预测都算一遍，再沿二者之差向外推：\n\n`引导后的预测 = (1 + w) × 条件预测 − w × 无条件预测`\n\nw 为 0 时就是普通的条件生成；w 越大，条件的影响越强。很多软件改用 s = 1 + w 的写法，此时不加引导对应 s = 1。抄用别人的参数前，要先看清采用的是哪种约定。\n\n## 代价与混淆\n\n直接实现时，每一步要做两次网络前向计算。引导也不是越强越好，它用多样性换取单张样本的质量，过强还会使颜色过饱和。\n\n“负面提示词”通常是把式中的无条件预测换成对负面文字的预测，属于后来的用法。另外，CFG 在编译原理里还指上下文无关文法或控制流图，与此无关。\n\n## 参考\n\n- [Classifier-Free Diffusion Guidance](https://arxiv.org/abs/2207.12598)\n- [Diffusion Models Beat GANs on Image Synthesis（分类器引导）](https://arxiv.org/abs/2105.05233)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

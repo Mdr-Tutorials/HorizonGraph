@@ -1,0 +1,37 @@
+{
+  "id": "padding-oracle-attack",
+  "name": "Padding Oracle Attack",
+  "aliases": [
+    "填充预言攻击",
+    "填充预言机攻击",
+    "Padding Oracle"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cryptography-pki-ecosystem",
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "cryptography",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cryptography-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "side-channel-attack",
+      "context": "利用报错或处理时间等旁路信息，而非直接攻破加密算法。"
+    }
+  ],
+  "summary": "借服务器对填充是否正确的反应，不用密钥也能从密文逐字节还原明文。",
+  "description": "这类攻击最典型的目标是 CBC 模式：它要求数据补齐到整块，解密后再检查填充格式。如果服务器对“填充错误”和“其他错误”反应不同，攻击者就得到了一台只会回答“对”或“错”的机器，密码学把它叫作“预言机”。\n\n## 怎样撬开密文\n\n在 CBC 模式下，改动前一块密文的某个字节，会让后一块解密结果的对应字节发生可预测的变化。攻击者不断修改并提交，直到服务器表示填充正确，就能反推出一个字节的明文，再继续下一个。全程不需要密钥，也没有动摇 AES 等底层算法。\n\n## 两个著名变种\n\n- Lucky Thirteen（CVE-2013-0169）：TLS 已经统一了错误信息，但处理不同填充所花的时间仍有微小差别，攻击者靠计时区分。\n- POODLE（CVE-2014-3566）：SSL 3.0 的填充内容不受完整性保护，攻击者先诱使连接降级到 SSL 3.0，再逐字节窃取 Cookie。RFC 7457 称它没有已知的缓解办法，发现者建议停用 SSL 3.0。\n\n## 根源与防范\n\n问题出在“先认证、后加密”的顺序：接收方不得不先处理未经验证的填充。改用 AES-GCM 等认证加密，或者“先加密、后认证”，就能在碰到填充之前拒绝伪造的数据。只统一报错文案并不够，Lucky Thirteen 就是例子。填充预言也不限于分组密码：1998 年 Bleichenbacher 针对 RSA PKCS #1 填充的攻击利用的是同类反馈。\n\n## 参考\n\n- [RFC 7457：针对 TLS 与 DTLS 的已知攻击总结（§2.4）](https://www.rfc-editor.org/rfc/rfc7457.html)\n- [Lucky Thirteen：Breaking the TLS and DTLS Record Protocols](https://www.isg.rhul.ac.uk/tls/Lucky13.html)\n- [Möller 等：This POODLE Bites: Exploiting The SSL 3.0 Fallback](https://openssl-library.org/files/ssl-poodle.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 36
+}

@@ -1,0 +1,40 @@
+{
+  "id": "static-linking",
+  "name": "Static Linking",
+  "aliases": [
+    "静态链接",
+    "静态库链接"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "systems-programming",
+    "compilers"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-mechanism"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "linking",
+      "context": "链接的一种方式：库代码在生成可执行文件时就合并进去。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "relocation",
+      "context": "合并各目标文件的段后，要按最终地址修补其中的引用。"
+    }
+  ],
+  "summary": "构建时把用到的库代码合并进可执行文件。",
+  "description": "静态链接发生在构建阶段。链接器读入各个目标文件和静态库，把它们的代码与数据合并、重定位，并解析彼此之间的符号引用，产出的可执行文件自带所需的库代码。在 GCC 里，`-static` 选项要求以这种方式链接。\n\n静态库本质上是一组目标文件的归档，在类 Unix 系统上常见后缀是 .a，由 ar 工具制作。链接器一般只取出能解决当前未定义符号的成员，不会把整个归档都塞进去。GNU ld 默认按命令行顺序处理，每个归档只搜索一次，因此把库写在使用它的目标文件之前，可能会报“未定义引用”。\n\n好处是部署简单：目标机器上不必另装对应版本的库，也省去启动时查找共享库的步骤。代价同样直接。多个程序各带一份副本，磁盘和内存都无法共享；库修复漏洞后，每个使用它的程序都要重新链接并发布，而动态库在接口兼容时替换一次即可。\n\n静态链接的程序仍然会调用操作系统，所以“不依赖外部库”不等于“到处都能运行”。它也不同于链接时优化，后者是在链接阶段跨文件优化代码的技术，两者可以同时使用。选择哪种方式，还要看所用库的许可证对静态链接有没有附加条件。\n\n## 参考\n\n- [GNU ld 手册：命令行选项与归档搜索](https://sourceware.org/binutils/docs/ld/Options.html)\n- [GCC 手册：Link Options](https://gcc.gnu.org/onlinedocs/gcc/Link-Options.html)\n- [Microsoft Learn：Advantages of Dynamic Linking](https://learn.microsoft.com/en-us/windows/win32/dlls/advantages-of-dynamic-linking)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "runtime_vm",
+  "popular": 35
+}

@@ -1,0 +1,41 @@
+{
+  "id": "snapshot-testing",
+  "name": "Snapshot Testing",
+  "aliases": [
+    "快照测试",
+    "快照比对测试"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "web_frontend",
+    "devops_tooling"
+  ],
+  "domains": [
+    "software-testing",
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "software-testing-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "regression-testing",
+      "context": "以先前认可的输出为参照，专门检查改动后结果是否发生意外变化。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "visual-regression-testing",
+      "context": "快照测试比较序列化后的文本，便于定位结构变化；视觉回归测试比较渲染出的图像，能发现样式错位。"
+    }
+  ],
+  "summary": "把输出序列化后存为参照文件，再次运行时比对差异的测试方法。",
+  "description": "有些输出结构复杂，逐项写断言既啰嗦又容易遗漏，例如一个组件渲染出的标记、命令行工具打印的内容。快照测试把第一次运行的结果序列化后存成文件，以后每次运行都重新生成并逐行比较；内容不同，测试就失败。\n\n## 失败之后怎么办\n\n差异有两种解释：代码引入了意外变化，应当修复；或者输出本来就该改变，应当更新快照。工具判断不了是哪一种，必须由人查看。所以 Jest 建议把快照文件与代码一起提交，并在代码评审中像普通代码一样审阅。\n\n## 常见误用\n\n- 快照过大，评审者看不过来，只好一律接受更新，测试就失去作用。应让每份快照短小而有明确目的。\n- 输出含有当前时间、随机数或平台相关内容，导致每次结果不同。需要先把这些值固定下来。\n- 把首次生成的快照当成正确答案。它只记录“当时是什么样”，当时若有错误，错误也会一并保存。\n\n## 与视觉回归测试的区别\n\n快照测试比较的是文本，Jest、Vitest 等单元测试工具即可完成，不必截图；视觉回归测试比较截图，能发现文本不变而样式错乱的问题。两者名称相近，部分视觉测试平台也把截图称作“快照”，阅读文档时需留意。\n\n## 参考\n\n- [Jest 文档：快照测试](https://jestjs.io/docs/snapshot-testing)\n- [Vitest 文档：Snapshot](https://vitest.dev/guide/snapshot)\n- [Storybook 文档：Snapshot tests](https://storybook.js.org/docs/writing-tests/snapshot-testing)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 36
+}

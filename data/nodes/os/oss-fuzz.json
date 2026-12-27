@@ -1,0 +1,58 @@
+{
+  "id": "oss-fuzz",
+  "name": "OSS-Fuzz",
+  "aliases": [
+    "开源软件持续模糊测试服务",
+    "Google OSS-Fuzz",
+    "OSSFuzz"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "cybersecurity-ecosystem",
+    "cicd-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "software-testing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "testing-and-quality-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "fuzzing",
+      "context": "持续构建开源项目的模糊测试目标，并用大量生成输入运行它们。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "google",
+      "context": "由 Google 创建并运营，配套基础设施也由其提供。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "libfuzzer",
+      "context": "作为受支持的模糊测试引擎之一，驱动项目编写的测试目标。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "afl-plus-plus",
+      "context": "与 libFuzzer 等并列为可选引擎，对同一目标采用不同的变异策略。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "address-sanitizer",
+      "context": "构建时配合消毒器，使内存越界等错误在触发时立即暴露。"
+    }
+  ],
+  "summary": "Google 为重要开源项目免费提供的持续模糊测试服务。",
+  "description": "2014 年曝光的 Heartbleed 漏洞源于 OpenSSL 中一处简单的内存越界，本可用模糊测试发现，但当时很少有开源项目有条件长期运行。Google 因此在 2016 年推出 OSS-Fuzz，用自己的机器替开源项目不间断地跑模糊测试，发现问题后私下通知维护者。\n\n## 一次循环\n\n1. 维护者编写测试目标，即接收一段字节并调用被测函数的小程序，再提交构建配置。\n2. OSS-Fuzz 定期拉取最新代码构建，并搭配内存、未定义行为等检测工具。\n3. 后端 ClusterFuzz 把任务分发到大量机器上执行，对崩溃去重并自动提交报告。\n4. 开发者修复后，系统会自动验证并关闭问题。\n\n引擎可选 libFuzzer、AFL++ 等，支持的语言除 C/C++ 外还有 Rust、Go、Python、Java 和 JavaScript 等。\n\n## 规则与限制\n\n项目需要有相当多的用户，或对基础设施很关键，才会被接收。报告通常在修复后公开，最迟在 90 天期限届满时公开，特定情况下有 14 天宽限。闭源项目不能使用，但可以自行部署 ClusterFuzz 或 ClusterFuzzLite。\n\n它找得到什么，取决于测试目标覆盖了哪些代码。接入 OSS-Fuzz 的项目仍可能有未被触及的路径，逻辑错误也往往不会以崩溃的形式出现。\n\n## 参考\n\n- [OSS-Fuzz 文档首页](https://google.github.io/oss-fuzz/)\n- [OSS-Fuzz：Architecture](https://google.github.io/oss-fuzz/architecture/)\n- [OSS-Fuzz：Bug disclosure guidelines](https://google.github.io/oss-fuzz/getting-started/bug-disclosure-guidelines/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://google.github.io/oss-fuzz/",
+  "abstraction_level": "application_tool",
+  "popular": 22
+}

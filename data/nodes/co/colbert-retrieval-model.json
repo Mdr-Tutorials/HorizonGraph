@@ -1,0 +1,47 @@
+{
+  "id": "colbert-retrieval-model",
+  "name": "ColBERT",
+  "aliases": [
+    "ColBERT 延迟交互检索模型",
+    "ColBERTv2"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "open-source-ai-ecosystem",
+    "python-ecosystem"
+  ],
+  "domains": [
+    "information-retrieval",
+    "natural-language-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "information-retrieval-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "inverted-file-index-vector-search",
+      "context": "端到端检索时把所有文档词元向量放进 IVFPQ 索引，先找候选文档，再做精确的延迟交互打分。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "cross-encoder",
+      "context": "ColBERT 可预先编码文档，只在最后做轻量匹配；交叉编码器则要让每个查询与文档共同经过完整网络。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "dense-retrieval",
+      "context": "常见稠密检索把整段文本压成一个向量，ColBERT 为每个词元各留一个向量，以更多存储换取细粒度匹配。"
+    }
+  ],
+  "summary": "为每个词元保留向量、查询时再逐词匹配的检索模型。",
+  "description": "检索模型常要在两端取舍：把整篇文档压成一个向量很快，却可能丢掉细节；让查询和文档一起进入大模型较准确，却无法提前计算。ColBERT 选择了中间位置，名称来自 contextualized late interaction over BERT。\n\n它用 BERT 分别编码查询和文档，但不把结果合并，而是给每个词元保留一个带上下文的小向量。文档向量可以离线算好。查询到来时，每个查询词元都在文档里寻找最相似的词元，取其最大相似度，再把这些最大值加起来作为总分。论文称这一步为 **MaxSim**。\n\n所谓“延迟”，是指查询与文档在编码阶段互不接触，直到最后才逐词比较。它既可以给 BM25 等方法找出的候选重新排序，也可以配合向量索引直接检索整个文档集。\n\n## 代价\n\n一段文字不再对应一个向量，而是几十甚至上百个，索引因此大得多。ColBERTv2 让每个向量只记录最近的聚类中心和压缩后的残差，论文报告空间占用缩小到原来的六分之一至十分之一，同时改进了训练监督。\n\n普通向量数据库若只支持每条记录一个向量，不能直接完成 MaxSim，需要多向量支持或专用引擎。另外，延迟交互是一种机制，ColBERT 是采用它的代表模型，二者不能完全画等号。\n\n## 参考\n\n- [ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT](https://arxiv.org/abs/2004.12832)\n- [ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction](https://arxiv.org/abs/2112.01488)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://github.com/stanford-futuredata/ColBERT",
+  "abstraction_level": "theoretical",
+  "popular": 30
+}

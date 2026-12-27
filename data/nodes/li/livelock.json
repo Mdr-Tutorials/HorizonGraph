@@ -1,0 +1,30 @@
+{
+  "id": "livelock",
+  "name": "Livelock",
+  "aliases": [
+    "活锁",
+    "Live Lock"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "operating_systems"
+  ],
+  "domains": [
+    "operating-systems",
+    "systems-programming"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "concurrency-theory"
+    }
+  ],
+  "summary": "线程不断响应彼此而忙碌，却始终没有进展的并发故障。",
+  "description": "两个人在走廊迎面相遇，同时往左让，又同时往右让，谁都没有停下，谁也过不去。活锁说的就是这种情形：线程没有被阻塞，一直在执行，但动作总被对方的动作抵消，工作毫无进展。\n\n## 一个典型例子\n\n为避免死锁，常见写法是先拿第一把锁，再用 `trylock` 试第二把，拿不到就放掉第一把重来。两个线程若以相反顺序申请，又恰好步调一致，就会反复拿起、放下、重试。破解办法是打破这种同步，例如每次重试前等待一段随机时间，或者规定统一的加锁顺序。\n\n## 三个概念的区别\n\n- 死锁：参与者互相等待，都处于阻塞状态，CPU 占用通常很低。\n- 活锁：参与者都在运行，CPU 可能很高，整体却没有推进。\n- 饥饿：系统整体在前进，只是某个线程长期得不到所需资源。\n\n## 不只发生在锁上\n\n1996 年 Mogul 与 Ramakrishnan 描述过“接收活锁”：网络包来得太快，系统把时间全花在处理中断上，没有余力把包交给应用，吞吐量反而降到接近零。他们的对策是让网络中断也接受调度，过载时改用轮询。这里没有两个线程互相谦让，共同点在于忙碌而无产出。\n\n活锁有时会自行解开，因此不易复现，监控上也容易误判为负载过高。排查时应看有效完成量是否增长，单看 CPU 利用率不够。\n\n## 参考\n\n- [Oracle Java 教程：Starvation and Livelock](https://docs.oracle.com/javase/tutorial/essential/concurrency/starvelive.html)\n- [OSTEP：Common Concurrency Problems](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf)\n- [Mogul 与 Ramakrishnan：Eliminating Receive Livelock](https://pdos.csail.mit.edu/6.1810/2019/readings/mogul96usenix.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 32
+}

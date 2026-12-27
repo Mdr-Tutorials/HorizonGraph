@@ -1,0 +1,40 @@
+{
+  "id": "pagerduty",
+  "name": "PagerDuty",
+  "aliases": [
+    "PagerDuty 值班告警平台"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "devops_tooling",
+    "cloud_native"
+  ],
+  "domains": [
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "saas"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "incident-management",
+      "context": "以触发、确认、解决三种状态跟踪事故，并组织响应人员与事后回顾。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "on-call-rotation",
+      "context": "按值班表决定某一时刻的通知对象，并可把班次接入升级策略。"
+    }
+  ],
+  "summary": "汇集监控告警、按值班表通知负责人并跟踪事故处理的 SaaS 平台。",
+  "description": "PagerDuty 是处理线上告警与事故的 SaaS 平台，与提供它的公司同名，这里讲的是产品。监控系统能发现异常，却不知道此刻该叫醒谁；群里发一条消息，又很可能人人都以为别人会处理。PagerDuty 补上的就是从“有告警”到“有人负责”的这一段。\n\n## 工作过程\n\n监控工具通过集成把事件发给 PagerDuty，事件会生成告警和对应的事故（incident）。每个服务绑定一条升级策略，策略由若干层规则组成，每层指向某个人或一张值班表。事故触发后立即通知第一层；在规定时间内没人确认，就转给下一层。\n\n响应者点击“确认”，表示自己已接手，升级随之暂停；问题修好后再点“解决”，事故关闭。确认并不等于修复。为防止有人确认后忘记处理，可以给服务开启确认超时（默认关闭），到时仍未解决，事故就会重新触发并继续升级。\n\n## 边界\n\nPagerDuty 本身不采集应用指标，也不判断系统是否健康，信号来自 Prometheus、New Relic、Datadog 等外部系统。部分订阅方案能对告警做分组和暂缓通知，但如果上游阈值设得过于敏感，噪声仍会送到值班者的手机上，所以应先治理告警质量，再接入通知。\n\n工具同样代替不了制度。值班人数是否足够、夜间被叫醒后如何补休、什么级别的事故需要拉更多人，这些要由团队事先约定，再落到排班和策略配置里。\n\n## 参考\n\n- [PagerDuty 文档：Introduction to PagerDuty](https://docs.pagerduty.com/get-started/introduction)\n- [PagerDuty 文档：Incidents Overview](https://docs.pagerduty.com/incident-management/incidents/overview)\n- [PagerDuty 文档：Escalation Policy Basics](https://docs.pagerduty.com/incident-management/schedules/escalation-policies)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.pagerduty.com/",
+  "abstraction_level": "application_tool",
+  "popular": 30
+}

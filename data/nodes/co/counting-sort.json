@@ -1,0 +1,43 @@
+{
+  "id": "counting-sort",
+  "name": "Counting Sort",
+  "aliases": [
+    "计数排序"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "data-structures-and-algorithms"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "algorithm"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "bucket-sort",
+      "context": "相当于给每个可能的键值各设一个桶，桶内元素键值相同，不必再排序。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "prefix-sum",
+      "context": "对计数数组做累加，得到每个键值在输出数组中的位置边界。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "array",
+      "context": "以键值作下标访问计数数组，用寻址代替元素之间的比较。"
+    }
+  ],
+  "summary": "统计每个键值出现次数，再据此直接算出元素位置的排序。",
+  "description": "计数排序处理的是取值范围不大的整数键，例如 0–100 的考试分数。既然只有 101 种可能，与其让元素两两比较，不如数一数每个分数有多少人，再按分数从小到大把人放回去。\n\n## 步骤\n\n1. 开一个长度为 k 的计数数组，扫描输入，统计每个键值出现几次。\n2. 对计数数组做前缀和，此时第 v 项表示键值不超过 v 的元素有多少个，也就是它们在输出中的右边界。\n3. 从后往前再扫一遍输入，按边界把元素放进输出数组，每放一个就把边界减一。\n\n第三步倒着扫，是为了让键值相同的元素保持原来的先后次序，即排序是稳定的。这一点很重要，基数排序正是靠它才能逐位叠加出正确结果。\n\n## 复杂度与适用边界\n\n时间是 O(n+k)，另需 O(n+k) 的空间。比较排序在最坏情况下至少要 n log n 量级的比较，计数排序不受这个下界约束，因为它把键当作数组下标使用，并不靠比较获得信息。\n\n代价是 k 必须小。若要给 32 位整数排序，直接开几十亿项的计数数组显然不划算，这时可以改用基数排序，把键拆成几段分别计数。浮点数、任意字符串这类不能直接映射成小整数的键，也不适合直接套用。\n\n## 参考\n\n- [Open Data Structures：11.2 Counting Sort and Radix Sort](https://opendatastructures.org/ods-java/11_2_Counting_Sort_Radix_So.html)\n- [NIST 算法与数据结构词典：counting sort](https://xlinux.nist.gov/dads/HTML/countingsort.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 38
+}

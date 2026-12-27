@@ -1,0 +1,43 @@
+{
+  "id": "union-file-system",
+  "name": "Union File System",
+  "aliases": [
+    "联合文件系统",
+    "联合挂载",
+    "Union Mount",
+    "UnionFS 类文件系统"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "container-ecosystem",
+    "linux-gnu-ecosystem"
+  ],
+  "domains": [
+    "containerization",
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "container-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "copy-on-write",
+      "context": "修改只读层中的文件时，先把它复制到可写层再改动，下层内容保持原样。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "filesystem-mount",
+      "context": "合并后的视图通过挂载接入目录树，应用按普通路径访问。"
+    }
+  ],
+  "summary": "把多个目录层叠成一个视图、改动只落在可写层的文件系统机制。",
+  "description": "联合文件系统把两个或更多文件系统的命名空间合并，让使用者看到一棵完整的目录树。典型布局是底层只读、顶层可写：既能共享同一份基础内容，又允许每个使用者留下自己的修改。早年的用途包括在只读光盘系统上叠加可写层；今天最常见的场景是容器镜像。\n\n## 三个关键动作\n\n- 查找：同名文件出现在多层时，上层遮住下层。\n- 写入：要改动下层文件，先把它复制到可写层，原件不变。\n- 删除：下层只读，无法真正删掉，只能在上层留下“白障”（whiteout）标记把它隐藏。\n\n## 实现与历史\n\n这不是某一个软件，而是一类设计。LWN 的梳理提到，SunOS 的 Translucent File Service 约写于 1988 年，4.4BSD-Lite 带来了联合挂载，Plan 9 也有联合目录；Linux 上先后出现 UnionFS（2003 年）和 AUFS（2006 年）。如今容器环境常用的 OverlayFS 是其中一种具体实现。\n\n## 使用时的代价\n\n首次修改大文件会触发整份复制，写入密集的数据应放进卷，而不是留在容器可写层。它也不同于块设备级的写时复制：前者以文件和目录为单位，后者只看见数据块。此外，“删除”下层文件并不会让镜像变小，因为原件仍留在下面。\n\n## 参考\n\n- [LWN：Unioning file systems — Architecture, features, and design choices](https://lwn.net/Articles/324291/)\n- [Pendry、McKusick：Union Mounts in 4.4BSD-Lite](https://www.usenix.org/legacy/publications/library/proceedings/neworl/full_papers/mckusick.a)\n- [Docker：Storage drivers](https://docs.docker.com/engine/storage/drivers/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "kernel_os",
+  "popular": 30
+}

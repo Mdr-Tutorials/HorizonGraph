@@ -1,0 +1,52 @@
+{
+  "id": "dig-dns-tool",
+  "name": "dig",
+  "aliases": [
+    "dig 域名查询工具",
+    "dig 命令",
+    "Domain Information Groper"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "networking_security"
+  ],
+  "domains": [
+    "networking",
+    "command-line-tools"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "security-and-network-tool"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "bind-dns-server",
+      "context": "dig 随 BIND 9 一同开发和发布，其手册也收在 BIND 9 管理员文档中。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dns",
+      "context": "按 DNS 协议构造查询报文，发给指定的名称服务器并逐段打印应答。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "doh",
+      "context": "加上 +https 选项后，改用 DNS over HTTPS 传送查询。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "nslookup",
+      "context": "两者都在命令行里查询 DNS 记录，dig 输出更完整的报文内容，选项也更多。"
+    }
+  ],
+  "summary": "向 DNS 服务器发出查询并完整显示应答的命令行工具。",
+  "description": "网站打不开时，常要先弄清域名到底解析成了什么、是哪台服务器给出的答案。dig 就用来回答这类问题：它向名称服务器发送 DNS 查询，再把应答打印出来。BIND 9 手册称，多数 DNS 管理员用它排查故障，因为它灵活、易用、输出清楚。\n\n最常见的写法是 `dig @服务器 域名 记录类型`。不写服务器时，它依次尝试 `/etc/resolv.conf` 里列出的地址。默认输出是详细格式，加 `+short` 只留简短答案；`-x` 用来做反向查询，由地址查名称。\n\n## 几个有用的选项\n\n- `+trace`：从根服务器开始自行迭代查询，沿着每一级的转介往下走，并显示各级服务器的应答，适合判断委派在哪一层出错。\n- `+dnssec`：请求返回 DNSSEC 相关记录。\n- `+tcp`、`+tls`、`+https`：更换承载查询的传输方式，其中 `+tls` 默认使用 853 端口。\n\n## 读结果时要注意\n\ndig 展示的是某台名称服务器对这次查询的回答。应用程序通常经操作系统的解析流程取得地址，中间可能还有本机配置或缓存参与，所以两边结果不一致并不奇怪。比较不同服务器的应答时，也应写明 `@服务器`，否则查的只是本机默认的那一台。\n\n## 参考\n\n- [BIND 9 文档：Manual Pages（含 dig）](https://bind9.readthedocs.io/en/stable/manpages.html)\n- [ISC：BIND 9](https://www.isc.org/bind/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.isc.org/bind/",
+  "abstraction_level": "application_tool",
+  "popular": 30
+}

@@ -1,0 +1,46 @@
+{
+  "id": "git-index",
+  "name": "Git Index",
+  "aliases": [
+    "Git 暂存区",
+    "暂存区",
+    "Git 索引区",
+    "Staging Area"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "git-ecosystem"
+  ],
+  "domains": [
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "version-control-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "git",
+      "context": "是 Git 在工作目录与提交历史之间设置的中间区域，保存为仓库内的一个文件。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "git-object-model",
+      "context": "每个条目记录文件路径及其内容对应的 blob 对象标识，提交时据此生成树对象。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "merge-conflict",
+      "context": "冲突文件的三个版本保存在暂存区，解决后要重新暂存才能完成合并。"
+    }
+  ],
+  "summary": "保存下一次提交内容的中间区域，位于工作目录与 Git 历史之间。",
+  "description": "Git 暂存区（index，也叫 staging area）存放“下一次提交将包含什么”。有了它，工作目录里改了一堆文件，也可以只挑相关的部分组成一次清晰的提交，不必把临时调试代码一起带进去。\n\n## 三个区域\n\n文件在 Git 里经过三个位置：工作目录是眼前可编辑的文件；`git add` 把文件此刻的内容写进暂存区；`git commit` 再把暂存区的内容存成一份永久快照。`git diff` 比较工作目录与暂存区，`git diff --staged` 比较暂存区与最近一次提交，两者看到的内容不同，原因就在这里。\n\n实际上暂存区是仓库目录中的一个文件，每个条目记录路径、文件模式和对应内容的对象标识，内容本身存放在对象库里。合并出现冲突时，同一路径在其中最多会保留共同祖先、我方、对方三个版本，直到用户解决后重新 `git add`。\n\n## 初学者常犯的错\n\n`git add` 记录的是执行那一刻的内容，并不会让后续改动自动进入下一次提交。add 之后又改了几行，再直接提交，后改的部分不会进去，需要重新 add。只想暂存文件的一部分，可以用 `git add -p` 逐块选择。\n\n名字里的 index 与数据库索引不是一回事，它首先是下一次提交的文件清单；其中缓存的文件状态信息也能帮 Git 更快判断哪些文件改过。早期文档中的 cache 指的也是它，`--cached` 这类选项名由此留下。\n\n## 参考\n\n- [Pro Git：What is Git? 中的三种状态](https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F)\n- [Git 文档：git-add](https://git-scm.com/docs/git-add)\n- [Git 文档：gitdatamodel](https://git-scm.com/docs/gitdatamodel)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "application_tool",
+  "popular": 35
+}

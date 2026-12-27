@@ -1,0 +1,52 @@
+{
+  "id": "xmpp",
+  "name": "XMPP",
+  "abbreviation": "XMPP",
+  "aliases": [
+    "可扩展通讯和表示协议",
+    "可扩展消息与在线状态协议",
+    "Jabber",
+    "Extensible Messaging and Presence Protocol"
+  ],
+  "type": "protocol",
+  "ecosystems": [
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-protocol"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "tcp"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "xml",
+      "context": "通信双方各打开一条 XML 流，消息、在线状态和查询都是流中的 XML 片段。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "tls",
+      "context": "客户端与服务器先建立连接，再通过 STARTTLS 协商升级为加密信道。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "ietf",
+      "context": "核心协议由 IETF 以 RFC 6120、RFC 6121 发布，扩展则由 XMPP 标准基金会维护。"
+    }
+  ],
+  "summary": "基于 XML 流的开放即时通讯协议，前身为 Jabber。",
+  "description": "1999 年，Jeremie Miller 公布了开源即时通讯项目 Jabber。其协议后来交给 IETF 标准化，改名为 XMPP，2004 年首次成为 RFC，2011 年修订为现行的 RFC 6120 和 RFC 6121。\n\n它的组织方式类似电子邮件。用户地址形如 user@example.com，每个域可以运行自己的服务器，不同域的服务器互相转发，不存在唯一的中心。与邮件不同的是，连接长期保持，消息可以近乎实时地推送。\n\n连接建立后，双方在 XML 流中交换三种基本单元：message 传递消息，presence 广播在线状态，iq 用于一问一答的查询。群聊、发布订阅等功能不在核心协议里，而是写成编号的扩展协议（XEP）。扩展机制带来灵活性，也带来兼容问题：两个客户端都声称支持 XMPP，能用的功能仍可能不同。\n\n协议本身规定了 TLS 加密和 SASL 认证，但这保护的是每一段连接，服务器仍能读到内容，端到端加密要靠额外扩展。XML 也较为冗长，在带宽和算力紧张的设备上，MQTT 一类的轻量协议往往更合适。\n\n## 参考\n\n- [RFC 6120：XMPP 核心协议](https://www.rfc-editor.org/rfc/rfc6120.html)\n- [RFC 6121：即时消息与在线状态](https://www.rfc-editor.org/rfc/rfc6121.html)\n- [XMPP 历史](https://xmpp.org/about/history/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://xmpp.org/",
+  "abstraction_level": "runtime_vm",
+  "popular": 44
+}

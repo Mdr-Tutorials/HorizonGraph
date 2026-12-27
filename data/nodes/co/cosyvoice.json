@@ -1,0 +1,53 @@
+{
+  "id": "cosyvoice",
+  "name": "CosyVoice",
+  "aliases": [
+    "CosyVoice 语音合成模型",
+    "Fun-CosyVoice",
+    "CosyVoice 2",
+    "CosyVoice 3"
+  ],
+  "type": "model_family",
+  "ecosystems": [
+    "open-source-ai-ecosystem"
+  ],
+  "domains": [
+    "audio-and-speech-processing",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "model-family"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "text-to-speech",
+      "context": "按输入文本生成多语言语音，并支持流式输出。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "voice-cloning",
+      "context": "以短参考音频作为提示，零样本模仿说话人音色，也可跨语言使用。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "alibaba",
+      "context": "论文署名为阿里巴巴语音团队，代码与权重公开发布。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "flow-matching",
+      "context": "用条件流匹配模型把语音词元转换为声学特征。"
+    }
+  ],
+  "summary": "阿里巴巴开源的多语言语音合成与声音克隆模型系列。",
+  "description": "CosyVoice 把语音合成拆成“先决定说成什么样，再把声音画出来”。语言模型根据文本逐个生成语音词元，条件流匹配模型再把词元变成声学特征，最后还原为波形。它的词元取自一个训练过的多语言识别模型，因而带有明确的语义信息，比无监督得到的词元更能保持内容准确。给一小段参考音频作提示，即可模仿其音色。\n\n## 各代差别\n\n第一代于 2024 年 7 月公布，确立上述结构。CosyVoice 2 同年 12 月发布，改用有限标量量化提高码本利用率，以预训练语言模型作主干，并让流匹配按块因果计算，使流式与非流式合成共用一个模型。CosyVoice 3 的论文发表于 2025 年 5 月，把训练数据从万小时级扩大到百万小时，覆盖 9 种语言和 18 种中文方言，同时加入面向语音合成的奖励模型做后训练。\n\n## 选用提醒\n\n论文中的 15 亿参数版本与仓库提供下载的 0.5B 检查点不是同一规格，引用成绩时要对清型号。同一团队的 SenseVoice 负责听，CosyVoice 负责说，两者不可互换。零样本克隆降低了技术门槛，使用他人声音仍须取得授权，并按所在地规定标识合成内容。\n\n## 参考\n\n- [CosyVoice](https://arxiv.org/abs/2407.05407)\n- [CosyVoice 2](https://arxiv.org/abs/2412.10117)\n- [CosyVoice 3](https://arxiv.org/abs/2505.17589)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/QwenAudio/CosyVoice",
+  "abstraction_level": "framework_library",
+  "popular": 32
+}

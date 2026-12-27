@@ -1,0 +1,42 @@
+{
+  "id": "ftrace",
+  "name": "ftrace",
+  "aliases": [
+    "ftrace 内核追踪器",
+    "Linux 内核函数追踪器",
+    "Function Tracer"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "linux-gnu-ecosystem"
+  ],
+  "domains": [
+    "operating-systems",
+    "systems-programming"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "testing-and-quality-tool"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "linux-kernel",
+      "context": "随内核源码提供的追踪框架，通过 tracefs 暴露控制文件。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ring-buffer",
+      "context": "追踪记录先写入内核环形缓冲区，再由用户读取。"
+    }
+  ],
+  "summary": "Linux 内核自带的追踪框架，用来查看内核函数、事件与延迟。",
+  "description": "想知道内核此刻在执行哪些函数、某次唤醒为什么迟迟没有得到调度，可以使用 ftrace。它编译在内核里，不需要安装额外程序，控制方式也很朴素：在 /sys/kernel/tracing 目录下读写文件。向 current_tracer 写入追踪器的名字即可切换功能，读取 trace 文件就能看到结果。\n\n名称来自“函数追踪器”，但它现在是一组工具的总框架：\n\n- function 与 function_graph：记录函数调用，后者以缩进显示调用层次和耗时；\n- irqsoff、preemptoff 等：找出关中断或禁止抢占的最长时段；\n- 事件追踪：打开内核中预先埋好的数百个静态事件点；\n- kprobe 事件：运行时在指定位置动态添加探测点。\n\n## 为什么平时几乎不耗性能\n\n启用动态 ftrace 时，内核把函数入口处的追踪调用改写为空操作，只有被选中的函数才改回跳转。因此内核可以一直带着这项功能，未追踪时开销很小。若不加筛选地追踪所有函数，开销就会明显上升，测得的延迟也会随之变长，应先用 set_ftrace_filter 缩小范围。\n\n## 与邻近工具的分工\n\nftrace 主要面向内核内部，适合快速查看“发生了什么”。需要按条件过滤、自定义统计或同时观察用户程序时，bpftrace 的脚本更灵活。读写这些控制文件通常需要管理员权限。\n\n## 参考\n\n- [Linux 内核文档：ftrace - Function Tracer](https://docs.kernel.org/trace/ftrace.html)\n- [Linux 内核文档：Kprobe-based Event Tracing](https://docs.kernel.org/trace/kprobetrace.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://docs.kernel.org/trace/ftrace.html",
+  "abstraction_level": "kernel_os",
+  "popular": 16
+}

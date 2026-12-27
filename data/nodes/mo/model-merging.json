@@ -1,0 +1,32 @@
+{
+  "id": "model-merging",
+  "name": "Model Merging",
+  "aliases": [
+    "模型合并",
+    "权重合并",
+    "Weight-Space Model Merging"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "open-source-ai-ecosystem"
+  ],
+  "domains": [
+    "deep-learning",
+    "natural-language-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    }
+  ],
+  "summary": "在权重空间把多个微调模型合成一个模型，无需重新训练。",
+  "description": "同一个预训练模型常被微调出许多版本：有的擅长代码，有的擅长法律文本。模型合并尝试直接对这些版本的权重做运算，得到一个兼具多种能力的模型，不必再次训练，也不必同时部署多份。\n\n## 代表做法\n\n- **模型汤**：平均多个微调模型的权重。逐个尝试、只在验证集表现不下降时才加入的“贪心汤”，通常比全部平均更稳妥。\n- **任务算术**：用微调后的权重减去原始权重，得到“任务向量”。相加可以组合能力，取负可以削弱某种行为。\n- **TIES**：先把微调中变化很小的参数重置为原始值，再处理不同模型间符号冲突的更新，最后合并，以减少相互干扰。\n\n## 为什么要求同源\n\n逐元素运算要求各模型架构相同，参数一一对应。常见方法还要求它们从同一个预训练检查点出发：这样的模型往往处在相近的低损失区域，权重平均后仍然可用。反之，从零分别训练的网络往往落在不同区域，直接平均通常得不到可用的模型。\n\n## 边界\n\n合并不保证各项能力都保留，任务冲突、分词器或特殊 Token 不一致都可能造成退化，需要重新评测。各来源模型的许可证也要逐一核对。\n\n集成学习在预测层面投票或平均，要运行多个模型；混合专家模型则是在一个模型内部按输入选择专家，两者都不是权重合并。\n\n## 参考\n\n- [Wortsman 等：Model soups](https://arxiv.org/abs/2203.05482)\n- [Ilharco 等：Editing Models with Task Arithmetic](https://arxiv.org/abs/2212.04089)\n- [Yadav 等：TIES-Merging](https://arxiv.org/abs/2306.01708)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 18
+}

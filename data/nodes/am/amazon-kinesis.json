@@ -1,0 +1,52 @@
+{
+  "id": "amazon-kinesis",
+  "name": "Amazon Kinesis",
+  "aliases": [
+    "Kinesis 流数据服务",
+    "Kinesis",
+    "Amazon Kinesis Data Streams",
+    "Kinesis Data Streams"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "public-cloud-ecosystem",
+    "big-data-ecosystem"
+  ],
+  "domains": [
+    "cloud-infrastructure",
+    "data-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cloud-and-infra-service"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "aws"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "kafka"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "aws-lambda",
+      "context": "Lambda 可作为数据流的消费者，按分片成批读取记录并调用函数。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "apache-flink",
+      "context": "托管 Flink 应用可把 Kinesis 数据流作为源，做窗口与有状态计算。"
+    }
+  ],
+  "summary": "AWS 的托管流数据服务，核心是按分片保存有序记录的数据流。",
+  "description": "点击日志、设备遥测这类数据持续产生，往往有多个程序要各自读取。Kinesis Data Streams 是 Kinesis 家族的主体，它把记录先存进数据流，生产者只管写，多个消费者按自己的进度读，读过的记录不会因此消失。\n\n## 分片决定顺序与容量\n\n数据流由若干分片组成。写入时提供分区键，服务对它做哈希，把记录归入某个分片，分片内的记录带有递增的序列号，因此顺序以分片为界，整条流没有全局顺序。每个分片每秒最多写入 1 MB 或 1000 条记录，读取最多 2 MB。预置模式由用户指定分片数，按需模式由服务自动增减。分区键若集中在少数取值上，单个分片会先到上限，形成热点。\n\n记录写入后不能修改，在设定的保留期内可以反复读取和重放，到期才清除。\n\n## 家族与更名\n\n原 Kinesis Data Analytics 于 2023 年更名为 Amazon Managed Service for Apache Flink，原 Kinesis Data Firehose 于 2024 年更名为 Amazon Data Firehose，后者负责把数据投递到 S3 等目的地。Kinesis Video Streams 仍保留原名，面向视频采集。旧资料里的名称需要按此对应。\n\n它与 Kafka 解决的问题相近，但接口是 AWS 自有的，分区在这里叫分片，程序不能直接互换。\n\n## 参考\n\n- [AWS：Kinesis Data Streams terminology and concepts](https://docs.aws.amazon.com/streams/latest/dev/key-concepts.html)\n- [AWS：Introducing Amazon Data Firehose, formerly known as Amazon Kinesis Data Firehose](https://aws.amazon.com/about-aws/whats-new/2024/02/amazon-data-firehose-formerly-kinesis-data-firehose/)\n- [AWS News Blog：Managed Service for Apache Flink Renamed from Kinesis Data Analytics](https://aws.amazon.com/blogs/aws/announcing-amazon-managed-service-for-apache-flink-renamed-from-amazon-kinesis-data-analytics/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://aws.amazon.com/kinesis/",
+  "abstraction_level": "application_tool",
+  "popular": 33
+}

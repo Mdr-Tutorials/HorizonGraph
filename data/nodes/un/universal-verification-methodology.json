@@ -1,0 +1,41 @@
+{
+  "id": "universal-verification-methodology",
+  "name": "Universal Verification Methodology",
+  "aliases": [
+    "通用验证方法学",
+    "IEEE 1800.2"
+  ],
+  "abbreviation": "UVM",
+  "type": "specification",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "digital-design"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "specification"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "verilog",
+      "context": "标准定义的基类库以 SystemVerilog 的类机制编写，测试平台也用该语言搭建。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "ieee",
+      "context": "语言参考手册作为 IEEE 1800.2 标准发布，由 IEEE 计算机学会的设计自动化标准委员会归口。"
+    }
+  ],
+  "summary": "用 SystemVerilog 搭建可复用芯片验证环境的标准类库与方法。",
+  "description": "芯片流片后改错代价很高，所以设计阶段要用仿真反复验证。早期各公司的测试平台写法各异，换一个项目或换一家仿真器就很难复用。UVM 给出一套公共的基类库和组织方式，让不同团队写出的验证组件能够拼在一起。\n\n## 测试平台的组成\n\n激励以“事务”为单位产生，而不是逐个翻转引脚。sequencer 排队发放事务，driver 把事务变成引脚波形，monitor 从接口上收集实际行为，scoreboard 将结果与预期比对。工厂机制允许某个测试把 driver 换成会注入错误的版本，而不必改动整个环境；phase 机制统一了各组件构建、连接和运行的先后次序。\n\n## 标准化过程\n\n2010 年 4 月，Accellera 的验证 IP 技术子委员会投票选定 OVM 2.1.1 作为基础，并改名为 UVM。后来它进入 IEEE，现行版本是 1800.2-2020，取代了 2017 版。Accellera 另外维护一份以 Apache-2.0 许可发布的参考实现，并说明其中有若干与标准不一致之处。\n\n## 边界\n\nUVM 只负责组织仿真，不替你决定测什么；功能覆盖率、断言和形式验证是另外的手段。它也不是一种新语言，写法仍是 SystemVerilog。缩写 UVM 在虚拟化领域还指 Utility VM，两者没有关系。\n\n## 参考\n\n- [IEEE SA：IEEE 1800.2-2020 标准页](https://standards.ieee.org/ieee/1800.2/7567/)\n- [Accellera：uvm-core 参考实现](https://github.com/accellera-official/uvm-core)\n- [Siemens Verification Horizons：UVM 选定 OVM 2.1.1（2010-04-08）](https://blogs.sw.siemens.com/verificationhorizons/2010/04/08/uvm-update/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://standards.ieee.org/ieee/1800.2/7567/",
+  "abstraction_level": "framework_library",
+  "popular": 36
+}

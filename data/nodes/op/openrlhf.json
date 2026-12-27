@@ -1,0 +1,59 @@
+{
+  "id": "openrlhf",
+  "name": "OpenRLHF",
+  "aliases": [
+    "OpenRLHF 对齐训练框架",
+    "OpenRLHF 框架"
+  ],
+  "type": "framework",
+  "ecosystems": [
+    "open-source-ai-ecosystem"
+  ],
+  "domains": [
+    "reinforcement-learning",
+    "natural-language-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-agent-framework"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "ppo"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "grpo"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "ray-framework",
+      "context": "以 Ray 作为分布式调度器，把策略、奖励、参考和评论家模型放到不同 GPU 上。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "deepspeed",
+      "context": "训练侧建立在 DeepSpeed 的 ZeRO 等显存优化之上。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "vllm",
+      "context": "以 vLLM 承担训练中耗时最多的样本生成，安装时作为推荐的可选组件。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "verl",
+      "context": "两者都是面向大模型强化学习后训练的开源框架，都借助 Ray 与 vLLM，用户常在其间选型。"
+    }
+  ],
+  "summary": "基于 Ray 与 vLLM 的开源大模型强化学习对齐训练框架。",
+  "description": "用人类反馈做强化学习时，要同时运行策略、奖励、参考、评论家等多个大模型，还得不断生成新回答再训练。OpenRLHF 把这些环节的分布式调度封装起来，让使用者主要关心数据、奖励函数和算法配置。\n\n## 组成\n\nRay 负责把各模型分配到不同 GPU，也支持让它们共用同一批 GPU 以减少空闲；vLLM 负责生成样本，项目文档称这一步约占训练时间的八成；DeepSpeed 负责训练时的显存优化；模型直接按 Hugging Face Transformers 的格式加载，一般不必转换权重。\n\n算法方面提供 PPO、GRPO、RLOO 以及团队自己提出的 REINFORCE++，还包含监督微调和奖励模型训练。奖励既可来自奖励模型，也可以是自定义函数，后者适合数学、代码等能够自动判对错的任务。较新的版本加入了异步训练、多轮智能体交互和视觉语言模型支持。\n\n## 定位\n\n项目 2023 年 8 月开源，采用 Apache-2.0 许可。论文给出的加速数据来自作者自己的对比，硬件、模型和版本一变，结论就可能不同，选型时应在自己的任务上重测。它面向大语言模型，不适合拿来训练游戏或机器人控制策略。\n\n## 参考\n\n- [OpenRLHF 代码仓库](https://github.com/OpenRLHF/OpenRLHF)\n- [Hu 等：OpenRLHF 论文](https://arxiv.org/abs/2405.11143)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://github.com/OpenRLHF/OpenRLHF",
+  "abstraction_level": "framework_library",
+  "popular": 26
+}

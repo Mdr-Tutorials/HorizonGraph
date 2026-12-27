@@ -1,0 +1,44 @@
+{
+  "id": "maximum-a-posteriori-estimation",
+  "name": "Maximum A Posteriori Estimation",
+  "aliases": [
+    "最大后验估计",
+    "最大后验概率估计",
+    "极大后验估计",
+    "MAP Estimation",
+    "MAP 估计"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "statistics",
+    "machine-learning"
+  ],
+  "abbreviation": "MAP",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "statistical-method"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "bayesian-inference",
+      "context": "从贝叶斯推断的后验分布中只取密度最高的一点作为参数估计。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "maximum-likelihood-estimation",
+      "context": "最大似然只看数据的似然，最大后验再乘上先验；先验取常数时两者结果相同。"
+    }
+  ],
+  "summary": "选取使后验概率密度最大的参数值作为估计。",
+  "description": "抛三次硬币全是正面，最大似然估计会认为正面概率是 1，这显然过于依赖少量数据。最大后验估计在似然之外再乘上先验分布，把“硬币大多接近均匀”这类已有认识纳入计算，然后取使乘积最大的参数值。\n\n根据贝叶斯定理，后验正比于似然乘先验，归一化常数与参数无关，求最大值时可以忽略，因此不必计算困难的积分。实际操作通常取对数，变成最小化“负对数似然 + 负对数先验”。\n\n## 与正则化的对应\n\n这一形式解释了机器学习中常见的惩罚项。线性回归在高斯噪声下，给权重加零均值高斯先验相当于 L2 正则化，加拉普拉斯先验则对应 L1 正则化。样本不断增加时，先验的影响逐渐减弱；先验为常数时，结果与最大似然估计相同。\n\n## 不足\n\nMAP 只给出一个点，没有保留后验的宽度，因此不能替代完整的贝叶斯推断。后验偏斜或有多个峰时，最高点未必能代表大部分概率所在的位置。它还不具备参数变换不变性：对 θ 求出的估计再取指数，一般不等于直接对 e^θ 求出的估计，而最大似然估计没有这个问题。\n\n缩写 MAP 容易与目标检测和检索评测中的 mAP（平均精度均值）混淆，两者没有关系。\n\n## 参考\n\n- [Druilhet 与 Marin：Invariant HPD credible sets and MAP estimators（Bayesian Analysis，2007）](https://hannig.cloudapps.unc.edu/STOR654/handouts/DruilhetMarin2007.pdf)\n- [UBC CPSC 340：MAP Estimation](https://www.cs.ubc.ca/~schmidtm/Courses/LecturesOnML/L25.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 35
+}

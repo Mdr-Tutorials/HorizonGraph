@@ -1,0 +1,42 @@
+{
+  "id": "secp256k1",
+  "name": "secp256k1",
+  "aliases": [
+    "secp256k1 椭圆曲线",
+    "比特币曲线"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cryptography-pki-ecosystem",
+    "web3-blockchain-ecosystem"
+  ],
+  "domains": [
+    "cryptography",
+    "blockchain-and-web3"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cryptography-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "elliptic-curve-cryptography",
+      "context": "是该体系下一组具体的域参数：素数域、曲线方程、基点与阶。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "finite-field",
+      "context": "曲线上点的坐标取自一个 256 位素数域，加法和倍点都在该域内计算。"
+    }
+  ],
+  "summary": "SEC 2 标准中的一组 256 位椭圆曲线参数，比特币与以太坊的交易签名都用它。",
+  "description": "secp256k1 不是一种算法，而是一套公开约定的椭圆曲线参数。只有双方使用同一条曲线、同一个基点，公钥和签名才能互相识别。它收录在 SECG 的 SEC 2 文档中，名字可以拆开读：sec 指该标准系列，p 表示定义在素数域上，256 是域的位长，k 表示与 Koblitz 曲线相关，末尾的 1 是序号。\n\n## 参数的特点\n\n曲线方程为 y² = x³ + 7，所在素数域的模数是 2²⁵⁶ − 2³² − 977，余因子为 1。方程系数很小，素数的特殊形式也便于快速取模。此外，这类曲线带有一个容易计算的自同态，可以把一次大数标量乘法拆成几次较短的运算，从而加速。SEC 2 给出的对称强度为 128 位。\n\n## 与 P-256 的区别\n\n另一条常见的 256 位曲线 secp256r1（即 NIST P-256）由一个种子经公开算法生成（种子本身如何选取并无说明），是 TLS 1.3 必须支持的曲线；secp256k1 则主要出现在区块链系统中。两者名称只差一个字母，密钥和签名却不能混用。\n\n曲线本身也不等于签名方案：比特币在同一条曲线上既使用 ECDSA，也使用 BIP 340 规定的 Schnorr 签名。\n\n## 参考\n\n- [SECG：SEC 2 推荐椭圆曲线域参数（第 2 版）](https://www.secg.org/sec2-v2.pdf)\n- [Boneh 与 Shoup：A Graduate Course in Applied Cryptography（15.3.1 节）](https://toc.cryptobook.us/book.pdf)\n- [BIP 340：Schnorr Signatures for secp256k1](https://bips.dev/340/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.secg.org/sec2-v2.pdf",
+  "abstraction_level": "theoretical",
+  "popular": 32
+}

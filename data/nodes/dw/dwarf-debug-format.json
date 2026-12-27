@@ -1,0 +1,45 @@
+{
+  "id": "dwarf-debug-format",
+  "name": "DWARF",
+  "display_primary": "DWARF",
+  "display_secondary": "调试信息格式",
+  "aliases": [
+    "DWARF 调试信息格式",
+    "DWARF 调试格式",
+    "DWARF Debugging Information Format",
+    "Debugging With Attributed Record Formats"
+  ],
+  "type": "format",
+  "ecosystems": [
+    "linux-gnu-ecosystem",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "compilers",
+    "systems-programming"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "serialization-format"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "bell-labs"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "elf",
+      "context": "调试数据通常放在 ELF 文件的 .debug_info、.debug_line 等节中。"
+    }
+  ],
+  "summary": "记录源码与机器码对应关系、供调试器使用的调试信息格式。",
+  "description": "编译之后，机器码里已经没有变量名、类型和行号。DWARF 规定了一种数据格式，让编译器把这些信息附在目标文件中，调试器据此把地址还原成源码位置，并显示变量的值。\n\n## 记录了什么\n\n- 程序结构：函数、变量、类型等各对应一个条目，条目之间组成树，反映源码的嵌套关系。\n- 行号表：指令地址与源文件行号的对应关系。为节省空间，它以一段小程序的形式存储，执行后才展开成表。\n- 位置描述：变量在不同时刻可能在寄存器或内存中，用基于栈的表达式说明怎样找到它。\n- 调用帧信息：说明如何从当前函数恢复上一层调用的寄存器，用来打印调用栈。\n\n## 名称与来历\n\n它最初由贝尔实验室为 System V 的调试器 sdb 开发，与目标文件格式 ELF 同期出现，名字是配合 ELF（精灵）的双关语。官方问答称全称为 Debugging With Attributed Record Formats，另有官方介绍文把 Attributed 写作 Arbitrary。\n\n## 边界\n\nDWARF 与处理器和操作系统无关，也不限于 ELF，但 Windows 上微软工具链用的是另一种格式。目前的正式版本是第 5 版，第 6 版仍在制定。编译优化会让变量消失或代码重排，这时调试信息再完整，单步执行也可能显得跳跃。\n\n## 参考\n\n- [DWARF 官方网站](https://dwarfstd.org/)\n- [DWARF 常见问题（来历与命名）](https://dwarfstd.org/faq.html)\n- [Michael Eager：Introduction to the DWARF Debugging Format](https://dwarfstd.org/doc/Debugging%20using%20DWARF-2012.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://dwarfstd.org/",
+  "abstraction_level": "runtime_vm",
+  "popular": 26
+}

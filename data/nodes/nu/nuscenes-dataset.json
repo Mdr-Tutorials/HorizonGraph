@@ -1,0 +1,52 @@
+{
+  "id": "nuscenes-dataset",
+  "name": "nuScenes",
+  "aliases": [
+    "nuScenes 自动驾驶数据集",
+    "nuTonomy scenes"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "ai_data_science",
+    "robotics-ecosystem"
+  ],
+  "domains": [
+    "autonomous-driving",
+    "computer-vision"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "dataset"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "lidar",
+      "context": "采集车搭载一台激光雷达，点云与环视图像同步记录并共用三维框标注。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "radar",
+      "context": "采集车装有五台雷达，数据随场景发布，可用于研究测距与速度观测的融合。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "mean-average-precision",
+      "context": "检测榜单的综合得分 NDS 以 mAP 为主要分项，匹配依据改为地面上的中心距离。"
+    },
+    {
+      "relation_type": "describes",
+      "target_id": "object-detection",
+      "context": "为十类目标的三维框检测任务提供训练标注、保留测试集与统一评测服务器。"
+    }
+  ],
+  "summary": "带环视相机、激光雷达与毫米波雷达同步数据的自动驾驶感知数据集。",
+  "description": "nuScenes 是面向自动驾驶感知研究的公开数据集，由 nuTonomy 团队发布，论文收录于 CVPR 2020。此前不少视觉基准只有图像，而真实车辆同时依靠相机与测距传感器；它把整套车载传感器的同步数据连同标注一起放出，使多传感器检测与跟踪可以在同一份数据上比较。\n\n采集车带有 6 个相机、5 个雷达和 1 个激光雷达，覆盖 360 度视野。数据共 1000 个场景，每段 20 秒，采自波士顿与新加坡，标注了 23 个类别的三维框以及可见性、姿态等属性。标注落在 2Hz 的关键帧上，关键帧之间的传感器数据仍可用于时序建模。\n\n## 评测口径\n\n检测任务只取其中 10 类。判定命中时看预测框与真值在地面上的中心距离，而非交并比；最终的 nuScenes 检测得分（NDS）把 mAP 与平移、尺度、朝向、速度、属性五项误差加权合并，mAP 的权重为 5，其余各为 1。因此这里的 mAP 不能与按交并比匹配的 KITTI 或 COCO 数值直接对照。\n\n测试集只公开传感器数据，不公开标注，成绩须提交到评测服务器取得。论文注明数据供非商业研究使用，商用前应核对官网条款。\n\n## 参考\n\n- [nuScenes: A multimodal dataset for autonomous driving](https://arxiv.org/abs/1903.11027)\n- [nuScenes 检测任务与评测指标说明](https://github.com/nutonomy/nuscenes-devkit/blob/master/python-sdk/nuscenes/eval/detection/README.md)\n- [AWS 开放数据登记：nuScenes](https://registry.opendata.aws/motional-nuscenes/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://www.nuscenes.org/",
+  "abstraction_level": "application_tool",
+  "popular": 25
+}

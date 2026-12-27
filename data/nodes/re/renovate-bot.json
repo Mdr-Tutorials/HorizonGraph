@@ -1,0 +1,40 @@
+{
+  "id": "renovate-bot",
+  "name": "Renovate",
+  "aliases": [
+    "Renovate 依赖更新工具",
+    "Renovate Bot",
+    "Mend Renovate",
+    "Renovate CLI"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "devops_tooling",
+    "git-ecosystem",
+    "cicd-ecosystem"
+  ],
+  "domains": [
+    "software-supply-chain",
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "security-and-network-tool"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "pull-request",
+      "context": "每组升级推送到单独分支，并以拉取请求的形式交给维护者处理。"
+    }
+  ],
+  "summary": "跨代码平台自动检查依赖新版本并提交升级请求的开源工具。",
+  "description": "一个仓库可能有几十个依赖，还有基础镜像、CI 动作和工具版本。没人盯着，它们就会一直旧下去，等到非升不可时，一次要跨好几个大版本。Renovate 定期扫描仓库，发现新版本就提交拉取请求，把大升级拆成许多小步。\n\n## 它怎样工作\n\nRenovate 先克隆仓库，找出包清单和其他含版本号的文件，再到相应的注册表查询新版本，按版本规则选出合适的一个，然后按分组推送分支、发起请求。这些步骤由四类模块分担：平台、管理器、数据源和版本方案。因此它既懂 npm、Maven、Go，也懂 Docker 镜像标签；例如当前用的是 alpine 变体，就不会建议换成普通变体。\n\n请求里会附上发布说明，并显示新版本的发布时长、采用率和测试通过率，帮助判断是否值得升。仓库中还可以有一个“依赖仪表盘”议题，集中列出待处理的更新。\n\n## 与 Dependabot 怎么选\n\nDependabot 内置于 GitHub，开启最省事。Renovate 需要安装应用或自行部署，但支持 GitLab、Bitbucket、Azure DevOps、Gitea 等平台，预置了常见依赖的分组规则，可调的选项也更多。代价是配置项繁多，初次使用容易被大量请求淹没，宜先设好分组和运行时间。\n\n## 边界\n\n它只负责提出升级，新版本会不会出问题，要靠项目自己的测试。打开自动合并之前，应确认测试覆盖足够，否则等于让未经验证的代码直接进入主干。\n\nRenovate 由 Mend 公司支持和维护，以 AGPL-3.0 发布，用 TypeScript 编写。\n\n## 参考\n\n- [Renovate 文档：How Renovate works](https://docs.renovatebot.com/key-concepts/how-renovate-works/)\n- [Renovate 文档：Bot comparison](https://docs.renovatebot.com/bot-comparison/)\n- [GitHub：renovatebot/renovate 仓库](https://github.com/renovatebot/renovate)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://docs.renovatebot.com/",
+  "abstraction_level": "application_tool",
+  "popular": 28
+}

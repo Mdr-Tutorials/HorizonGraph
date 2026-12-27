@@ -1,0 +1,47 @@
+{
+  "id": "syzkaller",
+  "name": "syzkaller",
+  "aliases": [
+    "内核模糊测试器 syzkaller"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "linux-gnu-ecosystem",
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "software-testing",
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "testing-and-quality-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "fuzzing",
+      "context": "针对操作系统内核，自动生成并变异系统调用程序以触发缺陷。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "coverage-instrumentation",
+      "context": "依靠编译器插入的覆盖点和 KCOV 反馈，保留能到达新代码的输入。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "qemu",
+      "context": "常以 QEMU 虚拟机运行被测内核，崩溃后可重启并继续测试。"
+    }
+  ],
+  "summary": "以覆盖率引导、自动生成系统调用序列的内核模糊测试器。",
+  "description": "给普通程序做模糊测试，喂随机字节即可；内核的入口却是系统调用，参数之间互相牵连，比如 read 需要先由 open 得到文件描述符。syzkaller 专为这种接口设计：它生成的输入是一小段系统调用程序，而不是一串字节。\n\n## 怎样工作\n\n项目用声明式语言描述各个系统调用的参数类型和返回值，因此能拼出基本合法、又足够古怪的调用序列。每执行一次，就通过 KCOV 收集内核代码的覆盖情况，走到新路径的程序被保留下来继续变异。\n\n管理进程 `syz-manager` 运行在稳定的宿主机上，被测内核则放在虚拟机或真实设备里。内核崩溃时，它保存日志、重启虚拟机，并尝试缩减出能重现问题的最小程序。配合内核的 KASAN 等检测工具，可以更早发现越界和释放后使用。\n\n## syzbot\n\nsyzbot 是建立在它之上的自动化系统，持续测试 Linux 内核的主要分支，把发现的问题发到内核邮件列表，并跟踪修复提交。两者不要混淆：前者是测试器，后者是长期运行的服务。\n\n## 范围\n\n它最初面向 Linux，后来扩展到 FreeBSD、NetBSD、OpenBSD、Fuchsia、gVisor 和 Windows 等，但文档仍以 Linux 为主。没有写进描述的接口很难测到。代码放在 Google 的 GitHub 组织下，项目声明它不是 Google 官方产品。\n\n## 参考\n\n- [syzkaller 项目仓库](https://github.com/google/syzkaller)\n- [syzkaller 文档：How syzkaller works](https://github.com/google/syzkaller/blob/master/docs/internals.md)\n- [Linux 内核文档：KCOV](https://docs.kernel.org/dev-tools/kcov.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/google/syzkaller",
+  "abstraction_level": "kernel_os",
+  "popular": 16
+}

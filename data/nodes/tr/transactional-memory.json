@@ -1,0 +1,46 @@
+{
+  "id": "transactional-memory",
+  "name": "Transactional Memory",
+  "aliases": [
+    "事务内存",
+    "事务性内存",
+    "硬件事务内存",
+    "软件事务内存",
+    "HTM",
+    "STM"
+  ],
+  "abbreviation": "TM",
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot",
+    "languages_runtimes"
+  ],
+  "domains": [
+    "systems-programming",
+    "computer-architecture"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "concurrency-theory"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cache-coherence",
+      "context": "Herlihy 与 Moss 的硬件方案通过扩展多处理器缓存一致性协议来发现冲突。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "optimistic-concurrency-control",
+      "context": "软件实现通常采用乐观并发：先记录读写，提交时若发现变量已被改动就重试。"
+    }
+  ],
+  "summary": "让一组内存读写整体提交或整体撤销的并发控制机制。",
+  "description": "用锁保护多个对象时，程序员要决定加哪些锁、按什么次序加，稍有不慎就会死锁。事务内存让程序员只标出“这段代码应当原子执行”，由底层推测性地并行运行：没有冲突就一次性提交，与其他线程冲突则丢弃改动并重试。Herlihy 与 Moss 在 1993 年的论文中以“事务内存”为名提出了一种多处理器硬件方案。\n\n## 硬件与软件实现\n\n硬件事务内存（HTM）由处理器跟踪事务读写的位置，提交前的改动只是暂存，冲突时一并丢弃。Intel 的 TSX 属于此类，不过后来的微码更新已在多代受影响的处理器上默认将其关闭。硬件缓冲容量有限，事务可能反复失败，所以程序必须另备不用事务的后备路径。\n\n软件事务内存（STM）由运行时记录读写并检查冲突，不受硬件容量限制，但每次访问都有额外开销。Clojure 把它做进了语言：引用类型 Ref 只能在事务中修改，冲突时事务自动重试。\n\n## 使用边界\n\n事务可能执行不止一次，因此其中不宜放入网络请求、打印等无法撤销的副作用。它免去了手工安排锁序，却不会自动让程序更快：冲突频繁时，大量工作会被作废重做。\n\n它借用了数据库事务的“原子、隔离”思想，但对象是进程内存，不负责把结果持久保存到磁盘。\n\n## 参考\n\n- [Herlihy & Moss：Transactional Memory（PDF）](https://www.cs.tufts.edu/~nr/cs257/archive/maurice-herlihy/txmem.pdf)\n- [Intel：TSX Memory and Performance Monitoring Update](https://www.intel.com/content/www/us/en/support/articles/000059422/processors.html)\n- [Clojure：Refs and Transactions](https://clojure.org/reference/refs)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 22
+}

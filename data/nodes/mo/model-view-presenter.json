@@ -1,0 +1,48 @@
+{
+  "id": "model-view-presenter",
+  "name": "Model-View-Presenter",
+  "abbreviation": "MVP",
+  "aliases": [
+    "MVP 架构模式",
+    "模型-视图-呈现器",
+    "模型-视图-展示器",
+    "MVP Pattern"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "devops_tooling"
+  ],
+  "domains": [
+    "software-design",
+    "mobile-app-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "software-architecture"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "mvc",
+      "context": "Potel 的论文说明该模式由 Smalltalk 的 MVC 推广而来，控制器被提升到应用层面并改称 Presenter。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "observer-pattern",
+      "context": "在早期形式中，Presenter 修改模型后，视图通过观察者同步得到更新。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "mvvm",
+      "context": "两者都把界面逻辑移出视图：MVP 由 Presenter 主动更新视图，MVVM 依靠视图模型与绑定。"
+    }
+  ],
+  "summary": "由 Presenter 处理交互并协调模型与视图的界面架构模式。",
+  "description": "MVP 把界面程序拆成三部分：模型保存数据与业务规则，视图负责显示控件，Presenter 接收视图转来的用户操作、修改模型并决定界面如何变化。它要解决的是界面代码越写越厚、业务判断混在控件事件里而难以测试的问题。\n\n## 来历与两种风格\n\n1996 年，IBM 子公司 Taligent 的 Mike Potel 撰文介绍这一编程模型，称其是 Smalltalk 经典 MVC 的推广。后来 Martin Fowler 按 Presenter 介入程度区分出两种做法：监督控制器（Supervising Controller）让视图通过数据绑定完成简单同步，Presenter 只处理复杂逻辑；被动视图（Passive View）则让视图不再读取模型，全部更新都由 Presenter 完成。\n\n## 与相近模式的区别\n\n在经典的 Smalltalk MVC 中，每个控件各有一个控制器，由它直接处理输入；MVP 的用户手势先由控件接住再转交，Presenter 一般对应整个窗体。若视图被抽象成接口，单元测试就能用替身代替真实界面，这也是被动视图的主要动机。代价是接口和转发代码增多，Presenter 也可能膨胀。\n\n此处的 MVP 与产品领域的“最小可行产品”只是缩写相同。\n\n## 参考\n\n- [Potel：MVP: Model-View-Presenter（1996）](http://www.wildcrest.com/Potel/Portfolio/mvp.pdf)\n- [Martin Fowler：GUI Architectures](https://martinfowler.com/eaaDev/uiArchs.html)\n- [Martin Fowler：Passive View](https://martinfowler.com/eaaDev/PassiveScreen.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 42
+}

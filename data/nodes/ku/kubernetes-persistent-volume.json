@@ -1,0 +1,43 @@
+{
+  "id": "kubernetes-persistent-volume",
+  "name": "PersistentVolume",
+  "abbreviation": "PV",
+  "aliases": [
+    "持久卷",
+    "Kubernetes 持久卷",
+    "Kubernetes PersistentVolume",
+    "Persistent Volume"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "kubernetes-ecosystem",
+    "cloud_native"
+  ],
+  "domains": [
+    "containerization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "container-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "kubernetes"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "csi-specification",
+      "context": "PV 可以由符合 CSI 的存储驱动提供，集群借此接入不同厂商的存储。"
+    }
+  ],
+  "summary": "Kubernetes 中独立于 Pod 生命周期存在的存储资源。",
+  "description": "Pod 随时可能被删除并在别的节点重建，写在容器里的文件会随之消失。PersistentVolume（PV）把一块存储登记成集群资源，它的寿命与使用它的 Pod 无关，背后可以是 NFS、iSCSI，也可以是云厂商的磁盘。\n\n应用一般不直接指定 PV，而是提交 PersistentVolumeClaim（PVC），写明需要多大容量、怎样访问。控制平面寻找匹配的 PV 并把两者一对一绑定，Pod 再引用 PVC。这样开发者只说需求，存储细节留给管理员。StorageClass 则描述一类存储及其供给方式：没有现成的 PV 可用时，系统可按它动态创建一块。\n\n两处细节容易误解。其一，ReadWriteOnce 限制的是单个节点而非单个 Pod，同一节点上的多个 Pod 仍可能同时读写；要限定单个 Pod，应使用 ReadWriteOncePod。其二，动态创建的卷默认回收策略通常是 Delete，删掉 PVC 可能连底层磁盘一起删除，重要数据应改为 Retain。\n\n与一般所说的容器卷相比，PV 是集群级别的 API 对象，有申请、绑定和回收流程；Docker 的命名卷则由单机上的引擎管理。持久也不等于有备份，误删和损坏仍需另行防范。\n\n## 参考\n\n- [Kubernetes：Persistent Volumes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/)\n- [Kubernetes：Storage Classes](https://kubernetes.io/docs/concepts/storage/storage-classes/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/",
+  "abstraction_level": "framework_library",
+  "popular": 30
+}

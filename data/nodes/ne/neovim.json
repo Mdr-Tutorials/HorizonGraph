@@ -1,0 +1,57 @@
+{
+  "id": "neovim",
+  "name": "Neovim",
+  "aliases": [
+    "Neovim 编辑器",
+    "nvim"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "editor-ide-ecosystem",
+    "linux-gnu-ecosystem"
+  ],
+  "domains": [
+    "developer-environments",
+    "command-line-tools"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ide-and-editor"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "language-server-protocol",
+      "context": "自带客户端，可连接语言服务器获得跳转定义、补全和重命名等能力。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "editorconfig",
+      "context": "内置并默认启用 EditorConfig 插件，打开文件时自动应用 .editorconfig 中的设置。"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "vim",
+      "context": "从 Vim 的代码派生并重构，保留模态编辑方式，同时持续吸收上游补丁。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "lua",
+      "context": "内置 Lua 5.1 引擎，用户配置与插件都可以用它编写。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "tree-sitter",
+      "context": "集成该库对缓冲区做增量解析，为语法高亮等功能提供语法树。"
+    }
+  ],
+  "summary": "由 Vim 派生、以 Lua 扩展和开放接口为重点的文本编辑器。",
+  "description": "Neovim 沿用 Vim 的操作方式：普通模式下按键是命令，插入模式下才输入文字。它要改的主要是编辑器内部。项目说明列出的目标包括简化维护、让更多开发者参与、不改核心就能做出新界面，以及尽量提高可扩展性。\n\n## 与 Vim 的实际差别\n\n- **扩展语言**：Lua 成为一等接口，原有的 Vimscript 仍然保留。官方把 Lua 5.1 定为长期稳定的接口版本。\n- **外部接口**：其他程序可以通过 MessagePack-RPC 调用编辑器 API，因此图形界面能够做成独立程序。\n- **内置能力**：自带语言服务器协议客户端和 Tree-sitter 集成；其中 Tree-sitter 部分在文档里仍标为实验性。\n- **默认设置**：文件类型检测、语法高亮、自动缩进等默认开启。\n\n## 不打算做什么\n\n官方愿景明确把“变成 IDE”和“支持 Vim9script”列为非目标。补全、调试、文件树等完整体验通常要靠用户自己选配插件。为 Vim9script 写的新插件不能直接使用；反过来，依赖其 Lua 接口的插件也不能在普通 Vim 里运行。\n\n## 参考\n\n- [Neovim：愿景与非目标](https://neovim.io/charter/)\n- [Neovim 文档：与 Vim 的差异](https://neovim.io/doc/user/vim_diff/)\n- [Neovim 文档：Lua](https://neovim.io/doc/user/lua/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "official_site": "https://neovim.io/",
+  "abstraction_level": "application_tool",
+  "popular": 56
+}

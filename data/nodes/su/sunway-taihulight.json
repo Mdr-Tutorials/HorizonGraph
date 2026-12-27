@@ -1,0 +1,52 @@
+{
+  "id": "sunway-taihulight",
+  "name": "Sunway TaihuLight",
+  "aliases": [
+    "神威·太湖之光",
+    "神威太湖之光",
+    "太湖之光",
+    "TaihuLight"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "high-performance-computing",
+    "computer-history"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "hardware-product"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "supercomputer",
+      "context": "由 40960 个节点经专用互连组成、用于大规模科学计算的整机系统。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "heterogeneous-computing",
+      "context": "SW26010 芯片把少量主核与大量从核集成在一起，主核管理通信，从核承担密集计算。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "simd-vectorization",
+      "context": "主核与从核都支持 256 位向量指令，程序须向量化才能接近峰值。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "mpi",
+      "context": "节点之间以消息传递方式通信，节点内再用 OpenACC 等手段驱动从核。"
+    }
+  ],
+  "summary": "采用国产 SW26010 众核处理器的中国超级计算机，位于无锡。",
+  "description": "神威·太湖之光安装在国家超级计算无锡中心，由国家并行计算机工程技术研究中心研制。2016 年 6 月它以 93.01 PFlop/s 的 LINPACK 实测成绩登上 TOP500 榜首，并连续四期居首，直到 2018 年 6 月被超越。它的特别之处在于计算处理器全部为国产芯片，此前的榜首天河二号主要依靠英特尔处理器。\n\n## 体系结构\n\n全机 40960 个节点，每个节点一颗 SW26010。芯片分为 4 个核组，每组有 1 个管理核（主核）和 8×8 排列的 64 个计算核（从核），合计 260 核，全系统超过 1064 万核，理论峰值 125.4 PFlop/s。\n\n从核没有传统的数据缓存，而是配 64 KB 便签存储，数据何时搬入搬出由程序员或编译器决定。这样省下了硬件开销，也把负担转给了软件：移植一个应用往往要重新安排数据布局，并用 OpenACC 或线程库改写热点循环。每节点 32 GB 内存相对算力也偏紧，内存带宽常常先于计算能力成为瓶颈。\n\n## 如何看待它的成绩\n\nLINPACK 考察稠密线性方程组，与稀疏、不规则的应用差别很大；它在更看重内存访问的 HPCG 测试中成绩约为 0.48 PFlop/s，只占峰值的很小一部分。因此榜单名次说明的是特定负载下的能力，并且必须注明期次。系统主要用于气候与地球系统模拟、生命科学、先进制造等方向。\n\n## 参考\n\n- [TOP500：Sunway TaihuLight 系统页](https://top500.org/system/178764/)\n- [Dongarra：Report on the Sunway TaihuLight System](http://www.netlib.org/utk/people/JackDongarra/PAPERS/sunway-report-2016.pdf)\n- [TOP500：2016 年 6 月榜单](https://top500.org/lists/top500/2016/06/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 62
+}

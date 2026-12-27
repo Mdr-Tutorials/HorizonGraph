@@ -1,0 +1,46 @@
+{
+  "id": "stream-windowing",
+  "name": "Stream Windowing",
+  "aliases": [
+    "流窗口",
+    "流式窗口",
+    "窗口计算",
+    "Streaming Window"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "big-data-ecosystem"
+  ],
+  "domains": [
+    "data-engineering",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-engineering-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "stream-processing"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "event-time",
+      "context": "以事件自带的发生时刻决定它属于哪个窗口，而不是看它何时到达。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "watermark",
+      "context": "当水位线越过窗口末端时触发计算，表示预计该窗口的数据已经到齐。"
+    }
+  ],
+  "summary": "把无界数据流切成有限片段，以便分段聚合的机制。",
+  "description": "数据流没有尽头，“总共多少次点击”永远算不完；“每五分钟多少次点击”却有确定答案。窗口就是把无界的流划成一段段有限集合的规则，求和、计数、去重都在各段内进行。\n\n## 常见类型\n\n- 滚动窗口：长度固定、互不重叠，例如 12:00–12:05、12:05–12:10，每个事件只属于一个窗口。Beam 称之为固定窗口。\n- 滑动窗口：长度固定，但按较小的步长启动。窗口十分钟、步长五分钟时，每个事件会进入两个窗口，适合平滑的移动统计。\n- 会话窗口：没有固定起止，连续一段时间没有新事件就结束，适合划分用户的一次访问。\n- 全局窗口：所有元素归在一起，需要自行指定触发条件才有输出。\n\n## 何时算完\n\n按事件时间开窗时，系统无法确知是否还有迟到的数据，于是用水位线表示进度，越过窗口末端便触发计算。Flink 还允许设置容忍时长：窗口为 12:00–12:05、容忍一分钟时，状态要保留到水位线越过 12:06，其间到达的迟到事件仍会被计入。等得越久结果越完整，延迟和状态也越大。\n\n## 名称相近的概念\n\nSQL 窗口函数为每一行计算相关行的汇总，不合并行，查询的通常是已存在的表；算法题里的滑动窗口用两个指针扫描数组；信号处理的窗函数用来加权截断信号。它们都不涉及迟到数据和触发时机。\n\n## 参考\n\n- [Apache Flink 文档源文件：Windows](https://github.com/apache/flink/blob/master/docs/content/docs/dev/datastream/operators/windows.md)\n- [Apache Beam：编程指南（Windowing）](https://beam.apache.org/documentation/programming-guide/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 30
+}

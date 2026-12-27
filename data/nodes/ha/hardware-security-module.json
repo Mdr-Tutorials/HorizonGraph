@@ -1,0 +1,44 @@
+{
+  "id": "hardware-security-module",
+  "name": "Hardware Security Module",
+  "abbreviation": "HSM",
+  "aliases": [
+    "硬件安全模块",
+    "硬件加密机",
+    "加密机",
+    "HSM"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "cryptography-pki-ecosystem",
+    "hardware_iot"
+  ],
+  "domains": [
+    "cryptography",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "hardware-product"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "root-of-trust",
+      "context": "在防篡改边界内保管主密钥，供上层密钥体系信任。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "openssl",
+      "context": "应用可通过 PKCS #11 等接口把 OpenSSL 的私钥运算转交给设备。"
+    }
+  ],
+  "summary": "在防篡改硬件内生成、保管密钥并执行密码运算的专用设备。",
+  "description": "私钥若以文件形式放在服务器上，管理员、备份系统或入侵者都可能把它复制走，而且不会留下痕迹。硬件安全模块换了一种做法：密钥在设备内部生成和使用，应用程序只提交待签名或待解密的数据，取回运算结果。HSM 指一类设备，既有插卡和机架式产品，也有云厂商提供的托管形式。\n\n## 如何使用\n\n应用通常经由标准接口与它通信，PKCS #11 是其中常见的一种。该接口允许把密钥对象标为敏感或不可导出，让明文密钥无法被读出。设备还会区分管理员与普通使用者的角色，并在检测到拆机等行为时作出反应。典型用途包括证书机构的签发私钥、支付系统密钥、代码签名，以及云端密钥管理服务的底层保护。\n\n## 怎样看认证等级\n\n美国 FIPS 140-3 针对密码模块规定了四个递增的安全级别，涉及物理防护、角色认证、自检等方面。认证对应具体型号、固件版本与运行模式，不能推广到同品牌的全部产品。\n\n## 不能解决什么\n\n攻击者若控制了有权调用设备的应用，仍可以让它签名，只是拿不走密钥，所以访问控制与审计同样必要。它与可信平台模块也不同：TPM 一般绑定在单台计算机上，侧重度量启动状态和本机密钥；HSM 多作为共享服务，面向集中管理和较高的运算量。\n\n## 参考\n\n- [NIST CSRC 术语表：Hardware Security Module](https://csrc.nist.gov/glossary/term/hardware_security_module_hsm)\n- [FIPS 140-3：密码模块安全要求](https://csrc.nist.gov/pubs/fips/140-3/final)\n- [OASIS：PKCS #11 规范 3.1](https://docs.oasis-open.org/pkcs11/pkcs11-spec/v3.1/pkcs11-spec-v3.1.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 38
+}

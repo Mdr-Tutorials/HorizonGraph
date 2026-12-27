@@ -1,0 +1,30 @@
+{
+  "id": "rainbow-table",
+  "name": "Rainbow Table",
+  "aliases": [
+    "彩虹表"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cybersecurity-ecosystem",
+    "cryptography-pki-ecosystem"
+  ],
+  "domains": [
+    "cryptography",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cryptography-concept"
+    }
+  ],
+  "summary": "预先算好并压缩存储的哈希链表，用空间换时间反查未加盐的口令。",
+  "description": "要从哈希值倒推口令，可以每次从头猜，也可以事先把所有口令的哈希都存成一张大表。前者太慢，后者太占地方。彩虹表取两者之间：只存一小部分数据，查询时再补算一段。\n\n## 链条的把戏\n\n从一个口令出发，算出哈希，再用“归约函数”把哈希变成另一个候选口令，如此交替，连成一条长链，最后只保存首尾两端。查询时，把目标哈希沿同样的步骤往后推，一旦撞上某条链的末端，就从那条链的开头重算，途中便会遇到要找的口令。\n\n不同的链容易在中途汇合，造成重复覆盖。彩虹表在每一列使用不同的归约函数来减少汇合；若给各列涂上不同颜色，整张表看起来像一道彩虹，因此得名。它由 Philippe Oechslin 在 2003 年的论文中提出，改进了 Hellman 1980 年的时间-存储折中方法。\n\n## 为什么加盐就失效\n\n预计算只有能反复使用才划算。给每个口令加上独立的随机盐后，攻击者就得为每个盐值单独造表，优势荡然无存。现代做法是加盐，再配合 Argon2id 等慢速函数。\n\n## 区分\n\n彩虹表不是“哈希与口令对照表”的别称，完整对照表查得更快，但体积大得多。它也不破坏哈希函数本身，只是利用了口令取值范围有限、且未加盐这两个条件。\n\n## 参考\n\n- [Boneh 与 Shoup：A Graduate Course in Applied Cryptography（§18.7）](https://toc.cryptobook.us/book.pdf)\n- [Oechslin：Making a Faster Cryptanalytic Time-Memory Trade-Off](https://infoscience.epfl.ch/entities/publication/4e044019-18f9-4e35-8e52-b289d7571b7b)\n- [OWASP：Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 44
+}

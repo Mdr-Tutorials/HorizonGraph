@@ -1,0 +1,41 @@
+{
+  "id": "ai-watermarking",
+  "name": "AI Watermarking",
+  "aliases": [
+    "AI 生成内容水印",
+    "生成式 AI 水印",
+    "大模型水印",
+    "LLM Watermarking"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "ai-safety",
+    "cryptography"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-safety-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "digital-watermarking",
+      "context": "把数字水印用于标记模型生成的内容，文本水印可直接在采样环节嵌入。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "hypothesis-testing",
+      "context": "检测文本水印时，以“文本未加水印”为原假设，统计偏好词元的出现次数并给出 p 值。"
+    }
+  ],
+  "summary": "在模型生成的内容中嵌入人难察觉、算法可检测的标记。",
+  "description": "AI 生成内容水印是在文本、图像、音频或视频生成时埋入的信号：人看不出或听不出，掌握检测方法的程序却能识别。它要回答的问题是“这段内容是否出自某个加了水印的模型”，而不是“这段内容是否真实”。\n\n## 文本怎么加水印\n\n图像有大量像素可以微调，文本没有这种余量，所以常见办法是干预采样。Kirchenbauer 等人的方案在生成每个词之前，用伪随机方法选出一组“绿色”词元，再略微提高它们被选中的概率。检测时不需要访问模型，只要统计绿色词元是否多得不像巧合。\n\nGoogle DeepMind 的 SynthID 覆盖图像、视频、音频和文本，其中文本部分同样通过调整候选词元的概率来留下信号。\n\n## 能力边界\n\n- 没有检出水印，不能推出内容由人创作：它可能来自没有加水印的模型，也可能已被改写。\n- 短文本或措辞几乎固定的文本可供调整的空间小，检测更难。\n- 有理论研究证明，在一组自然的假设下，不存在既抹不掉、又不损失质量的“强水印”。\n\n水印与 C2PA 一类的签名元数据思路不同：前者藏在内容里，后者是附在内容上的可验证记录，两者可以配合使用。流计算中的 watermark（水位线）只是同名。\n\n## 参考\n\n- [Kirchenbauer 等：A Watermark for Large Language Models](https://arxiv.org/abs/2301.10226)\n- [Google DeepMind：SynthID](https://deepmind.google/models/synthid/)\n- [Watermarks in the Sand：强水印的不可能性](https://arxiv.org/abs/2311.04378)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "popular": 45
+}

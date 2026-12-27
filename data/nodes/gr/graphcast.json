@@ -1,0 +1,51 @@
+{
+  "id": "graphcast",
+  "name": "GraphCast",
+  "aliases": [
+    "GraphCast 气象预报模型",
+    "GraphCast 天气预报模型",
+    "WeatherNext Graph"
+  ],
+  "type": "model_family",
+  "ecosystems": [
+    "google-ai-ecosystem"
+  ],
+  "domains": [
+    "scientific-computing",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "model-family"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "google-deepmind"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "graph-neural-network",
+      "context": "编码器、处理器和解码器均为图神经网络，在覆盖全球的多尺度网格上传递消息。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "jax",
+      "context": "官方开源代码基于 JAX 编写。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "numerical-weather-prediction",
+      "context": "同为制作全球中期预报的途径：GraphCast 从历史资料学习演变，不显式求解大气方程，但训练资料与初始状态仍来自数值预报系统的资料同化。"
+    }
+  ],
+  "summary": "Google DeepMind 用图神经网络做全球中期天气预报的模型。",
+  "description": "传统天气预报要在超级计算机上求解大气方程，既耗时又难以直接利用历史数据改进模型。GraphCast 换了一条路：从几十年的再分析资料中学习大气如何演变，再直接给出预报。\n\n## 如何预报\n\n模型输入当前和 6 小时前的全球天气状态，输出 6 小时后的状态，再把结果当作新输入反复推进，得到 10 天预报。水平分辨率为 0.25 度，预测 5 个地面变量，以及 37 个高度层上各 6 个大气变量。内部先把经纬度网格编码到由二十面体逐级细分得到的多尺度网格，在图上做多轮消息传递，再解码回经纬度网格。长边可以快速传播远距离影响，短边负责局部细节。\n\n## 成绩与限制\n\n论文称它在 1380 个检验目标中的 90% 上优于欧洲中期天气预报中心的确定性系统 HRES，10 天预报用时不到一分钟。不过它输出的是单一结果，不直接给出概率；作者也说明，这类方法依赖数值预报体系同化出的高质量数据，不应视为传统方法的替代品。\n\n## 名称与归类\n\n它属于图神经网络，不是神经算子。后来 DeepMind 把气象模型统一到 WeatherNext 名下，原仓库现同时收录 GraphCast、基于扩散模型的概率预报 GenCast，以及后续的 WeatherNext 2，引用时应写清具体模型。\n\n## 参考\n\n- [GraphCast 论文](https://arxiv.org/abs/2212.12794)\n- [Google DeepMind：GraphCast 介绍](https://deepmind.google/blog/graphcast-ai-model-for-faster-and-more-accurate-global-weather-forecasting/)\n- [WeatherNext 系列源码仓库](https://github.com/google-deepmind/weathernext)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://github.com/google-deepmind/weathernext",
+  "abstraction_level": "framework_library",
+  "popular": 38
+}

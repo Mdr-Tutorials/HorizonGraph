@@ -1,0 +1,41 @@
+{
+  "id": "identity-federation",
+  "name": "Identity Federation",
+  "aliases": [
+    "身份联邦",
+    "联合身份认证",
+    "联邦身份",
+    "Federated Identity"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "iam-ecosystem"
+  ],
+  "domains": [
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "identity-provider",
+      "context": "由身份提供商认证用户，再向依赖方发出关于该用户的断言。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "digital-signature",
+      "context": "依赖方常靠验证断言上的数字签名，确认它确由约定的身份提供商发出且未被改动。"
+    }
+  ],
+  "summary": "让一方完成的身份认证，经断言被另一个独立管理的系统采信。",
+  "description": "员工用本公司账号登录外部协作平台，学生用学校账号进入别家的论文数据库，背后都是身份联邦：负责认证的一方叫身份提供商（IdP），提供服务的一方叫依赖方（RP），后者不直接检验用户的密码或密钥，而是采信前者的结论。这样用户不必在每个系统另设一套凭据，依赖方也不必保管它们。\n\n## 一次联邦登录\n\n用户在 IdP 完成认证后，IdP 向 RP 发出一份断言，说明这是哪个账户、何时以何种方式通过认证，还可附带姓名、部门等属性。RP 验证断言的签发者、签名、有效期，并确认自己正是断言指定的接收方，然后才建立本地会话。OpenID Connect 的 ID Token 和 SAML 断言是两种常见载体。\n\n信任关系要事先谈妥：双方约定交换哪些属性、使用哪些密钥、账户如何对应。NIST SP 800-63C 按防护要求由低到高，把联邦过程分为 FAL1 至 FAL3 三级。\n\n## 容易混淆的地方\n\n单点登录描述的是用户体验，即登录一次便可进入多个应用；联邦描述的是信任如何跨系统传递。单点登录可以只在一个组织内部实现，联邦也可以用于单一安全域，两者常同时出现但并不等同。\n\n联邦还会集中风险：IdP 的签名密钥一旦失窃，攻击者就能造出各依赖方都会接受的断言。断言只回答“这是谁”，用户能做什么仍由依赖方自己的授权规则决定。\n\n## 参考\n\n- [NIST SP 800-63C：联邦与断言](https://pages.nist.gov/800-63-4/sp800-63c.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 40
+}

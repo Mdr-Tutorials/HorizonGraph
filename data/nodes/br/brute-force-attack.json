@@ -1,0 +1,45 @@
+{
+  "id": "brute-force-attack",
+  "name": "Brute-Force Attack",
+  "aliases": [
+    "暴力破解",
+    "暴力攻击",
+    "穷举攻击",
+    "蛮力攻击",
+    "口令猜测攻击",
+    "Exhaustive Key Search"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cybersecurity-ecosystem",
+    "cryptography-pki-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "cryptography"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "argon2",
+      "context": "先理解离线猜测可以多快，才能明白口令哈希为何要故意消耗时间和内存。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "rainbow-table",
+      "context": "两种还原未加盐哈希的思路：彩虹表预先计算并复用结果，暴力破解每次从头逐个尝试。"
+    }
+  ],
+  "summary": "逐一尝试可能的口令或密钥，直到命中的攻击方法。",
+  "description": "暴力破解不找漏洞，只靠尝试：把所有可能的口令或密钥依次试一遍。只要空间有限，理论上总能成功，所以防御的目标不是“不可能”，而是让所需时间和代价高到不划算。这里谈的是安全攻击，不是算法课上枚举全部候选解的穷举搜索。\n\n## 在线与离线\n\n**在线猜测**直接向登录接口提交，速度受服务器限制，可以用限制失败次数来应对。NIST 的数字身份指南要求，同一账号上使用某一认证器的连续失败次数通常不得超过 100 次。\n\n**离线猜测**发生在口令哈希泄露之后。攻击者在自己的机器上计算比对，不受登录限制，此时主要靠口令哈希的存储方式拖慢他：加盐使预先算好的对照表失效，也使一次计算不能同时比对多个账号；刻意变慢的哈希算法则提高每次猜测的成本。\n\n对加密密钥同样如此：密钥每多一位，搜索空间就翻一倍，这也是现代算法采用 128 位及以上密钥的原因之一。\n\n## 三种容易混淆的做法\n\n- 纯暴力破解：按字符集遍历所有组合；\n- 字典攻击：只试常见词、泄露过的口令及其变形，次数少得多；\n- 撞库：拿别处泄露的真实账号口令对，去其他网站登录。它不需要猜，利用的是用户重复使用口令。OWASP 把它归为暴力破解的一个子类。\n\n## 有效的防护\n\n长口令比强制混用符号更有用。再配合拒绝已泄露口令的黑名单、失败限速和多因素认证。撞库每个账号只试一两次，单靠失败次数锁定往往防不住。\n\n## 参考\n\n- [OWASP：Brute Force Attack](https://community.owasp.org/attacks/Brute_force_attack)\n- [OWASP：Credential stuffing](https://community.owasp.org/attacks/Credential_stuffing)\n- [NIST SP 800-63B-4：认证与认证器管理](https://pages.nist.gov/800-63-4/sp800-63b.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 68
+}

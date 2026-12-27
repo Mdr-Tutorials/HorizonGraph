@@ -1,0 +1,41 @@
+{
+  "id": "clock-tree-synthesis",
+  "name": "Clock Tree Synthesis",
+  "abbreviation": "CTS",
+  "aliases": [
+    "时钟树综合",
+    "CTS",
+    "时钟树生成"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "digital-design"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "digital-design-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "place-and-route",
+      "context": "物理实现流程中的一步，在单元布局之后、信号布线之前完成。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "standard-cell",
+      "context": "树上的各级缓冲器从工艺标准单元库中选取。"
+    }
+  ],
+  "summary": "芯片物理设计中插入缓冲器并布线，把时钟均衡送达各触发器的步骤。",
+  "description": "时钟树综合（CTS）是芯片物理设计中的一步：在单元位置基本确定之后，为时钟网络插入多级缓冲器并规划连线，把一个时钟源送到成千上万个触发器。一个源头无法直接驱动如此多的负载，连线长短不一又会让时钟到达各处的时间参差不齐，所以需要专门构造一棵“树”。\n\n## 优化目标\n\n最受关注的是偏斜，也就是时钟到达不同触发器的时间差；其次是插入延迟，即从源头走到末端所需的时间。还要控制信号边沿的陡峭程度、缓冲器数量和功耗。这些目标互相牵制：为拉平偏斜而多加缓冲器，会增加功耗和延迟。\n\n## 工具怎样做\n\n以 OpenROAD 的 CTS 模块为例，它先评估候选缓冲器在不同负载和边沿条件下的表现，并可先把位置接近的触发器聚成簇，每簇由一个缓冲器驱动，再在簇之上构建 H 形的对称树。完成后，时钟不再是理想信号，需要用真实的到达时间重新做静态时序分析，并修复新出现的保持时间违例。\n\n## 常见误解\n\n“综合”一词容易让人想到把 RTL 变成门电路的逻辑综合，两者并不是同一步。偏斜也不必处处为零：有意让某些触发器稍早或稍晚收到时钟，可以给紧张的路径借出时间，这称为有用偏斜。FPGA 内置了预制的时钟网络，通常不需要用户从零生成时钟树。\n\n## 参考\n\n- [OpenROAD 文档：Clock Tree Synthesis](https://openroad.readthedocs.io/en/latest/main/openroad/cts/README.html)\n- [OpenROAD Flow Scripts 教程：时钟树与偏斜报告](https://openroad-flow-scripts.readthedocs.io/en/latest/tutorials/FlowTutorial.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 12
+}

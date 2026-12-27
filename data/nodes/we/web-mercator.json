@@ -1,0 +1,45 @@
+{
+  "id": "web-mercator",
+  "name": "Web Mercator",
+  "aliases": [
+    "Web 墨卡托投影",
+    "网络墨卡托",
+    "球面墨卡托",
+    "EPSG:3857",
+    "Pseudo-Mercator",
+    "Spherical Mercator"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "geospatial-ecosystem",
+    "web_frontend"
+  ],
+  "domains": [
+    "geospatial-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "geospatial-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "projected-coordinate-system",
+      "context": "以米为单位给出东向、北向平面坐标，专用于网页地图显示。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "wgs-84",
+      "context": "输入为 WGS 84 经纬度，并以该椭球的长半轴作为计算球体的半径。"
+    }
+  ],
+  "summary": "网页地图普遍采用的投影坐标系，代号 EPSG:3857。",
+  "description": "打开多数网页地图，看到的正方形世界就是 Web 墨卡托的结果。它是墨卡托投影为在线地图做的简化版本，在 EPSG 登记库中的代号是 3857，正式名称为 WGS 84 / Pseudo-Mercator。更早的非正式代号 900913 在旧代码里偶尔还会见到。\n\n## 简化在哪里\n\n经典墨卡托投影按椭球计算；Web 墨卡托则拿 WGS 84 椭球上的经纬度，直接代入球面公式，球半径取 6378137 米。计算量小、实现短，横轴与经度成正比，纵轴由纬度的对数正切式给出。把纬度截到约 ±85.05° 时，世界恰好是一个正方形，每放大一级就一分为四，与瓦片金字塔天然契合，因此被各家在线底图和前端地图库采用。\n\n## 代价\n\n- 面积严重失真：越靠近两极放大越厉害，格陵兰看起来与非洲相近，不适合做面积对比类专题图。\n- 平面上量出的“米”不是地面距离，赤道以外都偏大，测距要改用测地线算法。\n- 椭球坐标配球面公式，使它严格来说不再保角。EPSG 也注明它不是公认的大地测量系统，用途限定为网页制图与可视化。\n\n## 常见混淆\n\nEPSG:4326 是以度为单位的经纬度，EPSG:3857 是以米为单位的平面坐标，两者混用时，图形往往会缩到几内亚湾附近的坐标原点。地图用它显示，不代表数据应当用它存储；分析面积和距离时宜选适合当地的投影。\n\n## 参考\n\n- [EPSG 登记库：WGS 84 / Pseudo-Mercator（3857）](https://epsg.org/crs_3857/WGS-84-Pseudo-Mercator.html)\n- [ArcGIS Pro 文档：Mercator 与 Web Mercator](https://pro.arcgis.com/en/pro-app/3.4/help/mapping/properties/mercator.htm)\n- [PROJ 文档：Web Mercator / Pseudo Mercator](https://proj.org/en/stable/operations/projections/webmerc.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://epsg.org/crs_3857/WGS-84-Pseudo-Mercator.html",
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

@@ -1,0 +1,43 @@
+{
+  "id": "wiremock",
+  "name": "WireMock",
+  "aliases": [
+    "WireMock HTTP 模拟工具",
+    "WireMock API 模拟服务",
+    "WireMock Mock Server"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "jvm-ecosystem",
+    "devops_tooling"
+  ],
+  "domains": [
+    "software-testing",
+    "api-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "testing-and-quality-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "mocking",
+      "context": "用可编程的 HTTP 服务代替真实依赖，让测试不受外部系统状态影响。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "fault-injection",
+      "context": "可给响应附加延迟，也能返回残缺数据或重置连接，以检验调用方的容错。"
+    }
+  ],
+  "summary": "模拟 HTTP API 的开源工具，可按规则返回预设响应、录制流量并制造故障。",
+  "description": "调用支付、物流等外部接口的程序很难测试：对方可能不稳定、要收费，甚至还没开发完。WireMock 启动一个 HTTP 服务来顶替它们，程序只需把地址指过来，就能得到事先约定的响应。\n\n## 核心用法\n\n- 匹配与应答：按 URL、方法、请求头、查询参数或请求体等条件匹配请求，返回指定内容，也可用模板动态生成。\n- 验证：测试结束后查询收到过哪些请求，确认程序确实按预期调用。\n- 录制与回放：代理到真实接口并记录交互，生成可重复使用的模拟规则。\n- 有状态场景：同一请求先后返回不同结果，例如添加待办之后列表多出一项。\n- 故障模拟：加入固定或随机延迟、返回空响应或中断连接，检查超时与重试逻辑。\n\n它由 Tom Akehurst 在 2011 年以 Java 库的形式发起，既可嵌入 JVM 测试，也可作为独立服务运行，因此其他语言的程序同样能用。\n\n## 边界\n\n与只替换代码中某个对象的 Mock 库不同，它让请求真正经过网络栈，能覆盖序列化和 HTTP 客户端配置。但模拟规则反映的是编写者对接口的理解，真实服务改版后，测试仍可能全部通过。要防止这种偏差，需要定期重新录制，或配合契约测试。\n\n## 参考\n\n- [WireMock 文档：Overview](https://wiremock.org/docs/overview/)\n- [WireMock 文档：Simulating Faults](https://wiremock.org/docs/simulating-faults/)\n- [WireMock 文档：与 Testcontainers 配合](https://wiremock.org/docs/solutions/testcontainers/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://wiremock.org/docs/",
+  "abstraction_level": "application_tool",
+  "popular": 32
+}

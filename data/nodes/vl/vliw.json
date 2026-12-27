@@ -1,0 +1,43 @@
+{
+  "id": "vliw",
+  "name": "Very Long Instruction Word",
+  "abbreviation": "VLIW",
+  "display_primary": "超长指令字（VLIW）",
+  "display_secondary": "Very Long Instruction Word",
+  "aliases": [
+    "超长指令字架构",
+    "超长指令字",
+    "VLIW"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "computer-architecture"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "computer-architecture"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "instruction-level-parallelism",
+      "context": "由编译器找出互不依赖的操作并装进同一条长指令，硬件照单并行执行。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "instruction-scheduling",
+      "context": "操作放在哪个周期、哪个槽位全部在编译时排定，性能取决于调度质量。"
+    }
+  ],
+  "summary": "由编译器把多个并行操作编入一条长指令的处理器设计。",
+  "description": "要让处理器每个周期执行多个操作，总得有人判断哪些操作互不影响。超标量处理器让硬件边运行边检查；VLIW 则把这件事交给编译器：编译时就把可以同时执行的操作装进一条很宽的指令，硬件取来照做，控制逻辑因而简单得多。\n\n## 起源\n\n这一名称来自 Joseph Fisher 在耶鲁大学的工作。他 1983 年的论文介绍了 ELI-512，计划使用五百多位宽的指令字，每周期完成 10 到 30 个基本操作。关键难题是单个基本块内并行太少，他用踪迹调度（trace scheduling）让编译器跨越分支，沿着最可能的执行路径安排指令。论文也把 VLIW 与水平微码作了类比：两者都用宽字同时控制多个部件。\n\n## 难处\n\n- 编译时不知道缓存是否命中、分支走向如何，只能按估计安排。\n- 找不到足够的并行操作时，空槽要填空操作，代码体积变大。\n- 传统 VLIW 的程序与具体硬件的单元数和延迟绑定，换一代机器可能需要重新编译。\n\n## EPIC 与 Itanium\n\nIntel 与惠普的 IA-64 架构（Itanium 处理器）采用了相近的思路，称为显式并行指令计算（EPIC）。它把三条指令和一个模板打包成 128 位的束，并用停止标记说明哪些指令可以并行；硬件仍会检查互锁，以保证不同代处理器之间兼容。因此 EPIC 受 VLIW 影响，但不宜直接画等号。\n\nVLIW 的思路在控制流简单、循环规整的场合更容易发挥，例如数字信号处理。\n\n## 参考\n\n- [Fisher（1983）：Very Long Instruction Word Architectures and the ELI-512](https://www.csd.uoc.gr/~hy425/2002s/vliw-eli512.pdf)\n- [IEEE Micro（2000）：Introducing the IA-64 Architecture](https://www.apel.ee.upatras.gr/am/Papers/12_23iemioct.pdf)\n- [Crawford 与 Huck 谈 IA-64 的动机与设计](https://terpconnect.umd.edu/~blj/microarchitecture/crawford+huck.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 20
+}

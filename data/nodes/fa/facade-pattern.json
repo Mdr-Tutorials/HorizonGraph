@@ -1,0 +1,31 @@
+{
+  "id": "facade-pattern",
+  "name": "Facade Pattern",
+  "aliases": [
+    "外观模式",
+    "门面模式",
+    "Facade",
+    "Façade Pattern"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "software-design"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "design-pattern-concept"
+    }
+  ],
+  "summary": "为一组复杂的子系统提供统一而简化的入口。",
+  "description": "使用一个功能齐全的库，常要创建好几个对象、按固定顺序初始化、再处理彼此的依赖。业务代码若直接操心这些细节，就会和库的内部结构绑死。外观模式在前面放一个类，只暴露调用方真正需要的少数操作，由它去协调背后的对象。\n\n以视频转码为例，调用方只想说“把这个文件转成 mp4”，至于解码器、码率和音频混合，都由外观内部安排。换掉底层框架时，主要改动也集中在外观类。它属于《设计模式》中的结构型模式。\n\n## 它不做什么\n\n外观通常不增加新能力，也不必禁止访问子系统，有特殊需求的代码仍可绕过它直接使用底层对象。它给出一套新的简化接口，适配器则是让已有接口变得可用；代理与被代理对象接口相同，可以互换，外观做不到这一点。\n\n## 名字里的“门面”\n\nSLF4J 自称 Java 日志框架的简单门面：代码只依赖它的接口，具体日志框架在部署时接入。Micrometer 对监控系统也采用同样的说法。这类门面的重点是隔开供应商，让后端可以替换，比单纯简化调用更进一步。\n\n要提防的是外观越长越大。若应用里所有类都经由它，它就成了什么都知道的“上帝对象”，此时应按用途拆成几个较小的外观。\n\n## 参考\n\n- [Refactoring.Guru：Facade](https://refactoring.guru/design-patterns/facade)\n- [SLF4J 用户手册](https://www.slf4j.org/manual.html)\n- [Micrometer Overview](https://docs.micrometer.io/micrometer/reference/overview.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 28
+}

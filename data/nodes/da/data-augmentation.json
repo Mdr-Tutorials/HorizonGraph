@@ -1,0 +1,37 @@
+{
+  "id": "data-augmentation",
+  "name": "Data Augmentation",
+  "aliases": [
+    "数据增强",
+    "数据增广",
+    "数据扩增"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "deep-learning",
+    "machine-learning",
+    "computer-vision"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "machine-learning-method"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "synthetic-data",
+      "context": "样本不足时，可以变换已有样本，也可以另行生成新数据，两者常一起比较。"
+    }
+  ],
+  "summary": "对已有训练样本做合理变换，增加数据的多样性。",
+  "description": "把一张猫的照片左右翻转、裁掉一角或稍微调暗，人仍然认得出是猫。数据增强就利用这一点：对已有样本施加不改变含义的变换，让模型见到更多样的输入，而不必重新采集和标注。\n\n## 常见手段\n\n- 图像：随机裁剪、翻转、旋转、调整亮度与颜色、随机遮挡。\n- 语音：叠加背景噪声、改变语速。\n- 文本：同义替换、回译等，但更容易改变原意，需要谨慎。\n- 混合样本：mixup 把两个样本及其标签按同一比例线性混合。\n\n变换往往在读取数据时随机进行，同一张图每轮看到的版本不同，不必把所有结果存到磁盘。AlexNet 就用随机裁剪、水平翻转和颜色扰动来抑制过拟合，论文提到，若没有裁剪与翻转，网络会出现明显的过拟合。\n\n## 边界\n\n变换是否合理取决于任务。猫的照片可以翻转，数字 6 旋转 180 度就成了 9，医学影像左右翻转也可能改变诊断含义。目标检测中移动了图像，标注框也要同步移动。\n\n增强出来的样本彼此高度相关，不能当作同等数量的新数据，也补不上训练集中从未出现过的情形。随机增强应当只用于训练集，验证集与测试集保持原样；务必先划分数据再增强，否则同一张图的变体会同时出现在两边，造成数据泄漏。\n\n它与合成数据的分工在于：增强从现有样本出发做变换，合成数据则由规则、仿真或生成模型产出新的样本。\n\n## 参考\n\n- [Krizhevsky 等：ImageNet Classification with Deep CNNs](https://proceedings.neurips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html)\n- [Torchvision：图像、视频与标注框变换](https://docs.pytorch.org/vision/stable/transforms.html)\n- [Zhang 等：mixup: Beyond Empirical Risk Minimization](https://arxiv.org/abs/1710.09412)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 38
+}

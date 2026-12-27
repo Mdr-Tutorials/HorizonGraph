@@ -64,6 +64,51 @@
       "relation_type": "alternative_to",
       "target_id": "wiredtiger",
       "context": "分别作为 MySQL 与 MongoDB 的主流事务存储引擎，在 B 树页面管理、MVCC 与并发控制上具有代表性对比价值。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "foreign-key",
+      "context": "在存储引擎层检查父子表引用，并按声明执行级联等动作。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "pessimistic-locking",
+      "context": "通过 SELECT … FOR UPDATE 与 FOR SHARE 等锁定读提供行级悲观加锁。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "clustered-index",
+      "context": "每张表的行数据都存放在聚簇索引中，二级索引通过主键值回到这里取整行。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "database-buffer-pool",
+      "context": "表与索引的页读入缓冲池后再访问，修改先落在内存页上，之后写回磁盘。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "primary-key",
+      "context": "以主键作为聚簇索引的键来组织表数据，二级索引记录也携带主键值。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "redo-log",
+      "context": "异常退出后重启时，重放尚未写进数据文件的修改。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "undo-log",
+      "context": "用于回滚事务，并为一致性读重建行的旧版本。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "gap-lock",
+      "context": "在可重复读级别下，锁定读和范围更新以临键锁封住扫描过的索引间隙。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "secondary-index",
+      "context": "条目保存索引列与主键值，查到主键后再从聚簇索引取整行。"
     }
   ],
   "summary": "MySQL 默认的 ACID 事务存储引擎，基于聚簇 B+ 树与 MVCC 实现行级锁。",

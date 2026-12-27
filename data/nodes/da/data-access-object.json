@@ -1,0 +1,48 @@
+{
+  "id": "data-access-object",
+  "name": "Data Access Object",
+  "aliases": [
+    "数据访问对象",
+    "DAO",
+    "DAO 模式"
+  ],
+  "abbreviation": "DAO",
+  "type": "concept",
+  "ecosystems": [
+    "jvm-ecosystem",
+    "database-ecosystem"
+  ],
+  "domains": [
+    "software-design",
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "software-architecture"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "data-transfer-object",
+      "context": "常以传输对象在数据访问层与调用方之间携带查询结果和待写入的数据。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "information-hiding",
+      "context": "把 SQL、驱动和厂商差异藏在接口后面，换数据源时调用方不必改动。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "repository-pattern",
+      "context": "都隔离业务代码与存储细节；DAO 的接口贴近数据源操作，仓储表现为领域对象的集合。"
+    }
+  ],
+  "summary": "把访问数据源的细节封装在统一接口后面的对象。",
+  "description": "业务代码里到处散落着 SQL 语句和连接处理，换一种数据库就得满项目搜索替换，写单元测试也离不开真实的库。数据访问对象把这些细节收进专门的类，业务层只看到 findCustomer、insertCustomer 这样的方法。\n\n## 典型结构\n\n先定义一个不暴露存储细节的接口；再为每种数据源各写一个实现；调用方通过工厂拿到具体实现。Sun 的 J2EE 核心模式目录推广了这种写法，其数据源不限于关系数据库，也可以是目录服务或外部系统。今天的 Java 项目里，MyBatis 的 Mapper 接口也常被当作 DAO 使用。\n\n## 与仓储模式差在哪\n\n两者都把存储挡在后面，有些项目里几乎看不出区别，差异主要在视角：\n\n- DAO 从数据源出发，方法对应查询和增删改，常常一张表配一个，返回的也多是数据载体。\n- 仓储从领域模型出发，用起来像一个装着领域对象的集合；在领域驱动设计中按聚合设置，内部可以再调用 DAO 或映射器。\n\n如果业务只是表单式的增删改查，DAO 已经够用，硬套仓储只会多一层转发。\n\n## 注意\n\nDAO 应当只管数据存取，把价格计算之类的规则写进去，业务逻辑又会散落到各处。缩写 DAO 在区块链领域指去中心化自治组织，两者毫无关系。\n\n## 参考\n\n- [Oracle：Core J2EE Patterns - Data Access Object](https://www.oracle.com/java/technologies/dataaccessobject.html)\n- [Martin Fowler：Repository](https://martinfowler.com/eaaCatalog/repository.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 38
+}

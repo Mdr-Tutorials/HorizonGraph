@@ -1,0 +1,51 @@
+{
+  "id": "discord",
+  "name": "Discord",
+  "aliases": [
+    "Discord 社区通信平台"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "collaboration-ecosystem",
+    "game-runtime-ecosystem"
+  ],
+  "domains": [
+    "web-services",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "saas"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "elixir",
+      "context": "实时通信基础设施以 Elixir 起步，每个会话和社区都对应 Erlang 虚拟机上的进程。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "rust",
+      "context": "接口与消息数据库之间的数据服务用 Rust 编写，负责合并并发的相同查询。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "webrtc",
+      "context": "语音与视频基于 WebRTC 实现，桌面和移动端使用定制的原生库。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "end-to-end-encryption",
+      "context": "2024 年起逐步启用 DAVE 协议，2026 年 3 月起除舞台频道外的语音和视频通话默认加密；文字消息不在此列。"
+    }
+  ],
+  "summary": "以社区“服务器”组织文字、语音和视频交流的通信平台，起于游戏玩家。",
+  "description": "Discord 在 2015 年 5 月推出首个版本，创始人 Jason Citron 与 Stanislav Vishnevskiy 想解决的是联机打游戏时缺少可靠语音工具的问题。用户加入一个个“服务器”，其中再分文字频道和语音频道，进入语音频道即可说话，无须拨号。如今它也被开源项目、课程和兴趣社群使用。\n\n## 工程博客透露的架构\n\n- **实时分发**：连接对应的会话和社区都是 Elixir 进程，消息本质上是发布订阅。社区变大后逐个发送太慢，团队于是写了 Manifold，按目标节点批量转发。\n- **语音视频**：基于 WebRTC，通话数据由选择性转发服务器（SFU）中转给频道内其他人，而不是用户两两直连。\n- **消息存储**：早期用 MongoDB，后来迁到 Cassandra。2022 年初集群达到 177 个节点，热点分区和垃圾回收停顿带来很重的运维负担，同年 5 月消息库切换到兼容 Cassandra 的 ScyllaDB。\n- **数据访问**：接口与数据库之间另有一层用 Rust 编写的数据服务，多人同时读取同一行时只查一次库，以减轻热点压力。\n\n## 需要留意\n\n这里的“服务器”是产品用语，内部称为 guild，并不是独占的机器。2024 年 9 月，Discord 公布端到端加密协议 DAVE 并开始迁移，到 2026 年 3 月初，除面向大批听众的舞台频道外，语音和视频通话都已默认端到端加密。文字消息仍不做端到端加密，官方表示目前没有扩展到文字的计划。\n\n## 参考\n\n- [Discord：How Discord Stores Trillions of Messages](https://discord.com/blog/how-discord-stores-trillions-of-messages)\n- [Discord：How Discord Scaled Elixir to 5,000,000 Concurrent Users](https://discord.com/blog/how-discord-scaled-elixir-to-5-000-000-concurrent-users)\n- [Discord：Every Voice and Video Call Is Now End-to-End Encrypted](https://discord.com/blog/every-voice-and-video-call-on-discord-is-now-end-to-end-encrypted)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://discord.com/",
+  "abstraction_level": "application_tool",
+  "popular": 80
+}

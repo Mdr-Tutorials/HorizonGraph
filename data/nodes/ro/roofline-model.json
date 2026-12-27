@@ -1,0 +1,35 @@
+{
+  "id": "roofline-model",
+  "name": "Roofline Model",
+  "aliases": [
+    "Roofline 性能模型",
+    "屋顶线模型"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "high-performance-computing",
+    "computer-architecture"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "computer-architecture"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "flops",
+      "context": "纵轴以每秒浮点运算次数表示程序可达到的性能。"
+    }
+  ],
+  "summary": "用一张图判断程序受算力还是内存带宽限制的性能模型。",
+  "description": "程序只跑出处理器峰值的一小部分，是代码写得差，还是硬件本来就只能给这么多？Roofline 模型用一张双对数图回答这个问题，形状像屋顶，因此得名。\n\n## 怎么读图\n\n横轴是运算强度：每从内存搬运 1 字节数据，能完成多少次浮点运算。纵轴是性能。上限由两段线组成：\n\n可达性能 = min(峰值算力, 峰值内存带宽 × 运算强度)\n\n左侧斜线代表带宽限制，右侧水平线代表算力限制，交点叫脊点。假设某处理器峰值为 1000 GFLOP/s，内存带宽 100 GB/s，脊点就在每字节 10 次运算处。一个运算强度为 2 的程序，上限只有 200 GFLOP/s，这时增加向量化用处不大，应该先减少内存访问。\n\n## 用来指导优化\n\n把程序实测的点画上去：离屋顶远，说明还有优化空间；贴着斜线，就要靠分块等手段提高运算强度。还可以在屋顶下加画“天花板”，表示没有用好向量指令或预取时的上限。\n\n## 边界\n\n它给出的是上界，不预测实际运行时间，也不解释延迟、线程不均衡等原因。基本形式以浮点运算为中心，排序、图遍历这类程序需要换成别的工作量指标。\n\n模型由 Samuel Williams、Andrew Waterman 和 David Patterson 提出，2009 年发表于《Communications of the ACM》。论文用“运算强度”指缓存与主存之间的流量，与只看处理器和缓存之间流量的“算术强度”有所区别，不过后来的文献常混用两词。\n\n## 参考\n\n- [Roofline 技术报告（UC Berkeley，2008）](https://www2.eecs.berkeley.edu/Pubs/TechRpts/2008/EECS-2008-134.html)\n- [伯克利实验室：Roofline 模型介绍](https://cs-newsarchive.lbl.gov/news/2017/roofline-model-boosts-manycore-code-optimization-efforts/)\n- [NERSC 文档：Roofline Performance Model](https://docs.nersc.gov/tools/performance/roofline/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 15
+}

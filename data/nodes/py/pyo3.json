@@ -1,0 +1,48 @@
+{
+  "id": "pyo3",
+  "name": "PyO3",
+  "aliases": [
+    "PyO3 绑定库"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "rust-ecosystem",
+    "python-ecosystem"
+  ],
+  "domains": [
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "general-utility-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "foreign-function-interface",
+      "context": "在 CPython 的 C API 之上封装出 Rust 与 Python 互相调用的接口。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "rust"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "python"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "macro-programming",
+      "context": "用 #[pyfunction]、#[pymodule] 等过程宏生成导出所需的胶水代码。"
+    }
+  ],
+  "summary": "Rust 与 Python 的双向绑定库，可写扩展模块，也可嵌入解释器。",
+  "description": "Python 程序遇到性能瓶颈时，常把热点部分改写成本机代码。PyO3 让这部分可以用 Rust 来写：编译出的动态库能像普通模块一样被 `import`，调用方不必知道背后是什么语言。\n\n## 两个方向\n\n从 Python 调 Rust 时，给函数加上 `#[pyfunction]`，再用 `#[pymodule]` 收进模块，参数和返回值的转换由宏生成，Rust 的错误会变成 Python 异常。反过来，Rust 程序也能启动内嵌的解释器，导入 Python 模块、执行表达式并取回结果。\n\n## 构建与分发\n\n官方教程推荐用 maturin 编译并打包，也可以使用 setuptools-rust。启用 `abi3` 特性后，扩展只使用稳定的受限接口，一个 wheel 就能覆盖多个 Python 版本，代价是可用功能变少。\n\n## 并行\n\n在带全局解释器锁的 CPython 中，Rust 代码不会自动并行。长时间计算要放进 `Python::detach`，期间其他 Python 线程才能运行；自由线程版的 CPython 则没有这层限制。\n\n它与 pybind11 解决同类问题，但面向 Rust 而不是 C++。\n\n## 参考\n\n- [PyO3 user guide](https://pyo3.rs/)\n- [PyO3：Parallelism](https://pyo3.rs/main/parallelism)\n- [PyO3：Building and distribution](https://pyo3.rs/main/building-and-distribution)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://pyo3.rs/",
+  "abstraction_level": "framework_library",
+  "popular": 38
+}

@@ -1,0 +1,44 @@
+{
+  "id": "workflow-engine",
+  "name": "Workflow Engine",
+  "aliases": [
+    "工作流引擎",
+    "流程引擎",
+    "业务流程引擎",
+    "Process Engine",
+    "Business Process Engine"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "enterprise-apps-ecosystem",
+    "collaboration-ecosystem"
+  ],
+  "domains": [
+    "industry-landscape",
+    "software-design"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "enterprise-information-system-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "automata",
+      "context": "用有限的状态和迁移规则表示流程实例与活动的生命周期，例如运行、挂起、完成和终止。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "bpmn",
+      "context": "部分引擎读取以该标准描述的流程模型，并按其中的事件、任务与网关推进实例。"
+    }
+  ],
+  "summary": "读取流程定义，创建并推进流程实例，分派人工与系统任务的软件。",
+  "description": "请假、采购、理赔这类流程，规则常变，还会停下来等人审批几天。如果把“下一步给谁”写死在业务代码里，每次改规则都要发版，进度也难以查询。工作流引擎把流程本身抽出来，作为可以单独修改和执行的定义。\n\n工作流管理联盟（WfMC）的参考模型把它描述为负责执行流程实例的运行时服务。引擎载入流程定义后，每发起一次业务就建立一个实例，记录走到哪一步，根据条件选择分支。遇到人工环节，它把工作项放进相应人员的任务列表；遇到系统环节，则调用外部程序。状态要持久保存，机器重启后才能接着走。流程定义现在常用 BPMN 图形规范书写，Camunda 等引擎可以直接执行。\n\n## 容易混淆的对象\n\nAirflow 一类的数据管道编排器也按依赖关系调度步骤，但处理的主要是批量数据任务，不以人工审批和长时间等待为重点。规则引擎只回答“这笔申请是否符合条件”，不负责推进流程。简单的两三步审批用一个状态字段就够了，引入引擎会多出部署、版本迁移和排错的负担：流程定义更新后，尚未结束的旧实例按哪个版本继续，是必须提前想清楚的问题。\n\n## 参考\n\n- [WfMC：The Workflow Reference Model](https://www.aiai.ed.ac.uk/project/wfmc/ARCHIVE/DOCS/refmodel/rmv1-16.html)\n- [Camunda 7 文档：Introduction](https://docs.camunda.org/manual/7.24/introduction/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 38
+}

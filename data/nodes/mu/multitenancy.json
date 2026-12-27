@@ -1,0 +1,39 @@
+{
+  "id": "multitenancy",
+  "name": "Multitenancy",
+  "aliases": [
+    "多租户",
+    "多租户架构",
+    "多租户技术",
+    "Multi-tenancy",
+    "Multi-tenant Architecture"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cloud_native",
+    "enterprise-apps-ecosystem"
+  ],
+  "domains": [
+    "cloud-infrastructure",
+    "software-design"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cloud-computing-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "rbac",
+      "context": "常用角色与绑定限定每个租户能读写哪些资源。"
+    }
+  ],
+  "summary": "多个客户共用一套系统或资源，同时保持彼此隔离。",
+  "description": "多租户指一套软件或基础设施同时服务多个客户，每个客户称为一个租户。租户不等于用户：一家公司可以是一个租户，内部却有上百名用户。NIST 在描述云计算的资源池化时，也写明提供方以多租户模型服务多个消费者。\n\n## 共享到什么程度\n\n这是一条连续的谱系，并非“是或否”。\n\n- 全部共享：应用和数据库共用，靠租户标识区分数据，成本低，隔离主要依赖程序正确。\n- 部分共享：应用共用，数据库或计算资源分开，常用于数据要求较高的客户。\n- 完全独立：每个租户一套部署，互不影响，但升级和闲置成本随租户数增长。\n\n同一产品可以混用几种方式，把普通客户放在共享环境，为大客户单独部署。\n\n## 主要风险\n\n最严重的是越权读取：查询漏写租户条件，就可能把甲公司的数据返回给乙公司，因此应在统一的数据访问层或数据库策略中强制过滤，而不是靠每位开发者记住。其次是“吵闹的邻居”，某个租户占满资源，其他租户随之变慢，需要配额、限流和分租户监控。\n\n在 Kubernetes 中，多个团队或客户共用集群也叫多租户，命名空间、访问控制和配额是起点；若要运行互不信任的代码，还需更强的沙箱或独立节点。\n\n## 参考\n\n- [Microsoft Learn：Architect Multitenant Solutions on Azure](https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/overview)\n- [Microsoft Learn：Tenancy Models for a Multitenant Solution](https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/considerations/tenancy-models)\n- [Kubernetes：Multi-tenancy](https://kubernetes.io/docs/concepts/security/multi-tenancy/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 45
+}

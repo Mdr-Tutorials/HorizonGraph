@@ -1,0 +1,39 @@
+{
+  "id": "flash-loan",
+  "name": "Flash Loan",
+  "aliases": [
+    "闪电贷",
+    "Flash Loans"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "web3-blockchain-ecosystem"
+  ],
+  "domains": [
+    "blockchain-and-web3"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "blockchain-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "defi",
+      "context": "依附于链上借贷池和可组合的合约而存在，脱离去中心化金融环境没有对应物。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "smart-contract",
+      "context": "借出、执行用户逻辑与收回本息由合约在一次调用链中完成，任一步失败便整体回滚。"
+    }
+  ],
+  "summary": "无需抵押、但必须在同一笔链上交易内归还的借款方式。",
+  "description": "普通贷款需要抵押，是因为放款人担心借款人不还。闪电贷绕开了这个问题：借和还发生在同一笔区块链交易里，如果结尾时本金加手续费没有还上，整笔交易回滚，等于从未借出。放款方因此不必评估对方信用。\n\n## 单笔交易里发生了什么\n\n以 Aave V3 为例，用户的合约向资金池请求一笔资产；资金池转出后回调该合约，执行用户编写的任意操作；最后资金池收回欠款。操作期间资金可以流经多个协议，但不能跨越两笔交易，所以它不适合用来消费或长期周转。Aave 也提供一种例外：调用者若有足够抵押或信用委托，可在结束时把欠款转成普通债务头寸。\n\n常见用途包括跨市场套利，以及清算他人头寸时临时垫付债务资产。\n\n## 它与攻击的关系\n\n闪电贷让没有本金的人也能在一瞬间动用大额资金，这会放大目标协议原有的缺陷。Qin 等人的论文分析了 2020 年 2 月发生的两起真实攻击，并说明攻击参数还能进一步优化。漏洞通常出在受害协议一侧，例如直接采用某个资金池的即时价格作为喂价；闪电贷提供的是资金规模。OWASP 也把“借助闪电贷的攻击”列为智能合约的一类主要风险。\n\n它依赖的“原子性”指交易整体成功或整体失败，不代表操作本身没有市场风险，失败的交易仍要付出 Gas。\n\n## 参考\n\n- [Aave Docs：V3 闪电贷](https://aave.com/docs/aave-v3/guides/flash-loans)\n- [Qin 等：Attacking the DeFi Ecosystem with Flash Loans](https://arxiv.org/abs/2003.03810)\n- [OWASP：智能合约十大风险](https://scs.owasp.org/sctop10/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 33
+}

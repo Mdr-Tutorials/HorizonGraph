@@ -1,0 +1,47 @@
+{
+  "id": "contrastive-learning",
+  "name": "Contrastive Learning",
+  "aliases": [
+    "对比学习",
+    "对比式学习",
+    "对比表示学习",
+    "Contrastive Representation Learning"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "deep-learning",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cross-entropy",
+      "context": "常用的 InfoNCE 类损失，就是把正样本从一组候选中分类出来的交叉熵。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "data-augmentation",
+      "context": "SimCLR 等方法对同一图像做两次随机增强，把得到的两个视图作为正样本对。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cosine-similarity",
+      "context": "SimCLR 等方法用归一化向量的余弦相似度衡量两个表示的接近程度。"
+    }
+  ],
+  "summary": "拉近相关样本、推远无关样本来学习向量表示的方法。",
+  "description": "人工标注昂贵，而“两张图是否来自同一张照片”这类信息几乎不花成本。对比学习利用后一种信号训练编码器：把应当相似的样本（正样本对）映射到相近的向量，把不相关的样本（负样本）映射到较远处。\n\n## 关键设计\n\n- **正样本从哪来**：SimCLR 对同一张图做两次随机裁剪、变色等增强；CLIP 把一张图与它的配文视为一对。\n- **负样本从哪来**：可以直接取同一批里的其他样本，因此往往受益于较大的批大小；MoCo 用队列保存较早批次的编码，减轻对大批量的依赖。\n- **损失怎么写**：InfoNCE 把问题写成分类，要求模型从一个正样本和若干负样本中认出正样本。温度参数控制对难分负样本的敏感程度。\n\n## 边界\n\n对比学习常见于自监督场景，但并非只能无标签使用，有类别标签时也可以把同类样本当作正样本对。它学到什么取决于正样本对的定义：若增强时总是改变颜色，表示就倾向于忽略颜色，这对依赖颜色的下游任务未必有利。随机抽取的负样本中也可能混入语义相同的内容。\n\n它与掩码语言建模的区别在训练目标：后者还原被遮住的内容，前者只比较样本之间的关系。\n\n## 参考\n\n- [van den Oord 等：Representation Learning with Contrastive Predictive Coding](https://arxiv.org/abs/1807.03748)\n- [Chen 等：SimCLR](https://arxiv.org/abs/2002.05709)\n- [He 等：Momentum Contrast](https://arxiv.org/abs/1911.05722)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 32
+}

@@ -1,0 +1,37 @@
+{
+  "id": "machine-unlearning",
+  "name": "Machine Unlearning",
+  "aliases": [
+    "机器遗忘",
+    "机器反学习",
+    "模型遗忘",
+    "LLM Unlearning"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "ai-safety",
+    "privacy-and-compliance",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-safety-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "membership-inference-attack",
+      "context": "用成员推断检验遗忘效果：若攻击仍能判断某样本参与过训练，说明其影响没有清除干净。"
+    }
+  ],
+  "summary": "从已训练模型中移除指定训练数据影响的一类方法。",
+  "description": "机器遗忘研究如何让已经训练好的模型“当作没见过”某些数据。删除数据库里的一条记录很直接，但模型可能已经把它的影响分散到大量参数中，删掉原始文件并不会改变模型。需求主要来自用户撤回数据、版权争议，以及去除模型中的敏感信息或危险知识。\n\n## 精确与近似\n\n最可靠的做法是剔除相关数据后从头训练，代价往往难以接受。\n\n- **精确遗忘**力求结果等同于重新训练。SISA 把训练集切成互不重叠的分片，各自训练子模型，收到删除请求时只需重训受影响的部分。\n- **近似遗忘**直接调整现有参数，尽量抹去目标数据的影响，同时保住其他能力。成本较低，但难以证明真的忘了。\n\n## 怎样判断忘没忘\n\n模型不再说出某个答案，不等于信息已经消失，换一种问法可能又会出现。TOFU 基准用虚构作者的问答做测试，论文评估的几种基线方法都没有实现有效遗忘。成员推断也常用来检验残留影响，但它对大语言模型的判别力有限。\n\n它与持续学习中的“灾难性遗忘”方向相反：后者是学习新任务时意外丢失旧能力，前者是有目的、有范围的移除。被遗忘权等法律要求是重要动机，但某种算法能否满足合规要求，要按具体法域判断。\n\n## 参考\n\n- [Bourtoule 等：Machine Unlearning（SISA）](https://arxiv.org/abs/1912.03817)\n- [Rethinking Machine Unlearning for Large Language Models](https://arxiv.org/abs/2402.08787)\n- [TOFU：虚构数据遗忘基准](https://arxiv.org/abs/2401.06121)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "popular": 33
+}

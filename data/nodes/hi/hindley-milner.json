@@ -1,0 +1,52 @@
+{
+  "id": "hindley-milner",
+  "name": "Hindley-Milner Type System",
+  "abbreviation": "HM",
+  "aliases": [
+    "HM 类型系统",
+    "欣德利-米尔纳类型系统",
+    "Damas-Milner Type System",
+    "Hindley-Milner"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "type-system"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "unification",
+      "context": "由表达式用法得到类型等式后，用合一算法求出类型变量的替换。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "type-inference",
+      "context": "靠推断而非标注得到每个表达式的最一般类型，算法 W 即为此而设。"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "system-f",
+      "context": "它是后者的受限形式，量词只能出现在最外层，因此类型可以自动推断。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "robin-milner",
+      "context": "Milner 在为 LCF 设计 ML 时设计了这套多态类型推断，类型系统的名称把他与 Hindley 并列。"
+    }
+  ],
+  "summary": "支持参数多态、无需标注也能推断最一般类型的类型系统。",
+  "description": "在 OCaml 里写 `let id x = x`，不加任何标注，编译器就能得出它的类型是 `'a -> 'a`：接收任意类型，返回同一类型。支撑这种能力的是 Hindley-Milner 类型系统，它既允许多态，又能自动推断类型，ML、OCaml 和 Haskell 的类型系统都由它发展而来。\n\n推断过程像解方程。先给每个未知类型取一个变量，再从表达式的用法收集等式，例如 `x + 1` 要求 `x` 是整数，最后用合一算法求解。解不出来，就报告类型错误。得到的结果是最一般的类型，其他合法类型都是它的特例。\n\n## let 的特别之处\n\n用 `let` 定义的函数，类型会被泛化，之后每次使用可以取不同的具体类型，因此 `id 0` 和 `id true` 能同时出现。函数参数没有这种待遇，在函数体内只能有一种类型。正是这条限制让推断保持可行。\n\n## 名字的来历\n\n逻辑学家罗杰·欣德利在 1969 年、罗宾·米尔纳在 1978 年各自得到相关结果。米尔纳的论文提出算法 W，并证明通过类型检查的程序不会“出错”。达马斯与米尔纳 1982 年的论文进一步讨论了最一般类型。类似想法更早还出现在柯里等人的工作中。\n\n## 局限\n\n理论上最坏情况需要指数时间，日常程序则接近线性。遇到可变引用，OCaml 要用值限制收紧泛化规则。子类型、高秩多态（higher-rank polymorphism）等扩展会使自动推断困难得多，所以许多现代语言只在局部推断，要求函数签名写明类型。\n\n## 参考\n\n- [康奈尔 CS 3110 教材：类型推断](https://cs3110.github.io/textbook/chapters/interp/inference.html)\n- [Milner：A Theory of Type Polymorphism in Programming（1978）](https://homepages.inf.ed.ac.uk/wadler/papers/papers-we-love/milner-type-polymorphism.pdf)\n- [OCaml 手册：多态及其限制](https://ocaml.org/manual/5.2/polymorphism.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 18
+}

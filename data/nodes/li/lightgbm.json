@@ -1,0 +1,53 @@
+{
+  "id": "lightgbm",
+  "name": "LightGBM",
+  "display_primary": "LightGBM",
+  "aliases": [
+    "LightGBM 梯度提升库",
+    "Light Gradient Boosting Machine",
+    "轻量级梯度提升机"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "python-ecosystem",
+    "open-source-ai-ecosystem"
+  ],
+  "domains": [
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-data-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "gradient-boosting",
+      "context": "以直方图算法和按叶子生长的决策树实现梯度提升，支持回归、分类与排序目标。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "microsoft",
+      "context": "最初由微软的研究人员开发并开源，项目文档仍标注微软版权。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "xgboost",
+      "context": "同为表格数据建模常用的梯度提升库，常在训练速度、内存占用和精度上直接对比。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "scikit-learn",
+      "context": "提供 LGBMClassifier、LGBMRegressor 等遵循 scikit-learn 接口的估计器。"
+    }
+  ],
+  "summary": "面向大规模表格数据、强调训练速度的开源梯度提升库。",
+  "description": "LightGBM 用来训练梯度提升决策树：一棵接一棵地添加树，每棵树修正前面的误差。这类模型在表格数据上很常用，但数据量大、特征多时，寻找最佳分裂点会非常耗时。LightGBM 的设计重点就是压缩这部分开销。\n\n## 怎样提速\n\n- 直方图算法：先把连续特征归入有限个区间，再按区间查找分裂点，既减少计算，也节省内存。\n- 单边梯度采样（GOSS）：保留梯度大的样本，对梯度小的样本只抽取一部分。\n- 互斥特征捆绑（EFB）：把很少同时取非零值的稀疏特征合并。\n\n2017 年的论文报告，在多个公开数据集上，它的训练速度最高可达传统 GBDT 的 20 倍以上，精度相近。这是当时特定实验条件下的结果，不能视为对所有同类库的固定优势。\n\n## 按叶子生长\n\n多数决策树按层扩展，LightGBM 每次挑选能使损失下降最多的叶子继续分裂。叶子数相同时，这种策略往往能得到更低的训练损失，但树可能长得很深，小数据集上容易过拟合。调参时应同时控制 num_leaves、max_depth 和叶子最少样本数。\n\n它可以直接处理类别特征，不必先做独热编码，也支持多机并行与 GPU 训练，并提供 C、Python 和 R 接口。项目以 MIT 许可证发布，代码仓库现位于 GitHub 的 lightgbm-org 组织下。\n\n## 参考\n\n- [LightGBM 文档：Features](https://lightgbm.readthedocs.io/en/stable/Features.html)\n- [Ke 等：LightGBM: A Highly Efficient Gradient Boosting Decision Tree](https://proceedings.neurips.cc/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html)\n- [LightGBM 源码仓库](https://github.com/lightgbm-org/LightGBM)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://lightgbm.readthedocs.io/",
+  "abstraction_level": "framework_library",
+  "popular": 32
+}

@@ -1,0 +1,52 @@
+{
+  "id": "image-captioning",
+  "name": "Image Captioning",
+  "aliases": [
+    "图像描述生成",
+    "图像字幕生成",
+    "看图说话",
+    "图像标题生成"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "computer-vision",
+    "natural-language-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "computer-vision-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "encoder-decoder-architecture",
+      "context": "图像编码器提取视觉表示，语言解码器据此逐词生成句子。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "attention-mechanism",
+      "context": "生成每个词时对图像不同区域重新加权，使词语与相应位置对应。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "beam-search",
+      "context": "解码阶段保留若干条得分较高的候选句，避免逐词贪心过早定型。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "bleu-metric",
+      "context": "自动评测常计算生成句与多条人工参考描述的 n 元组重合度。"
+    }
+  ],
+  "summary": "为图像自动生成自然语言描述的视觉与语言交叉任务。",
+  "description": "给一张照片，输出“一只狗在草地上追飞盘”，这就是图像描述生成。它比分类多出两层要求：既要认出物体，也要说清属性、动作和相互关系，还得组成通顺的句子。应用包括为视障用户提供替代文本、图片检索和素材整理。\n\n2014 年公开的 Show and Tell 借用了机器翻译的思路，把“源语言句子”换成图像：卷积网络将图片编码成向量，LSTM 再逐词解码，训练目标是使人工描述的似然最大。随后的 [Show, Attend and Tell](https://arxiv.org/abs/1502.03044) 引入注意力，让模型在生成不同词时查看不同区域。如今这项能力多由视觉语言模型承担，描述只是其众多指令中的一种。\n\n## 评价难在哪里\n\n同一张图可以有许多正确说法，因此数据集往往为每张图准备多条参考，COCO Captions 的训练与验证图像各有五条，评测用到 BLEU、METEOR、ROUGE 与 CIDEr。这些指标衡量的是与参考句的相似度，不直接检查内容是否属实。有研究专门统计描述中凭空出现的物体，发现句子指标得分高的模型，幻觉率未必更低。\n\n它与视觉问答的区别在于没有提问：说什么、详略如何由模型自行决定，用于无障碍场景时尤其需要人工抽查。\n\n## 参考\n\n- [Show and Tell: A Neural Image Caption Generator](https://arxiv.org/abs/1411.4555)\n- [Microsoft COCO Captions: Data Collection and Evaluation Server](https://arxiv.org/abs/1504.00325)\n- [Object Hallucination in Image Captioning](https://arxiv.org/abs/1809.02156)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 34
+}

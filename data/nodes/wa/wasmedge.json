@@ -1,0 +1,52 @@
+{
+  "id": "wasmedge",
+  "name": "WasmEdge",
+  "aliases": [
+    "WasmEdge 运行时",
+    "WasmEdge Runtime"
+  ],
+  "type": "architecture",
+  "ecosystems": [
+    "webassembly-ecosystem",
+    "edge-serverless-ecosystem"
+  ],
+  "domains": [
+    "edge-computing",
+    "virtualization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "virtual-machine"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "wasm",
+      "context": "解释执行或预先编译标准 WebAssembly 字节码，并支持多项扩展提案。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "llvm",
+      "context": "预编译器以 LLVM 为后端，把字节码转换为本机机器码。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "cncf",
+      "context": "2021 年 4 月以沙箱项目身份进入 CNCF，由基金会托管。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "wasmtime",
+      "context": "两者都是可独立运行、也可嵌入宿主程序的 WebAssembly 运行时。"
+    }
+  ],
+  "summary": "面向云原生与边缘场景的 WebAssembly 运行时，CNCF 沙箱项目。",
+  "description": "WebAssembly 起初用于浏览器，要在服务器、网关或嵌入式程序里运行它，就需要独立的运行时。WasmEdge 是其中之一，侧重云原生与边缘场景。它可以从命令行启动一个模块，也可以作为库嵌入 C、Go、Rust 等语言编写的宿主程序。\n\n模块在沙箱里运行，能访问哪些文件、网络和函数由宿主决定。因此，它常见的用途是在产品里安全地执行用户或第三方编写的插件。\n\n## 执行方式\n\n未经处理的 .wasm 文件默认由解释器执行。用 wasmedge compile 命令可以借助 LLVM 预先编译成本机代码，运行时再选择相应模式，速度明显更快。因此比较性能时，要先确认用的是哪种模式。\n\n## 扩展与编排\n\n除标准指令和 WASI 外，它还提供非阻塞网络套接字、数据库驱动、AI 推理等扩展。这些扩展方便了服务端开发，但用到它们的模块未必能原样搬到别的运行时。\n\n在容器环境中，可以通过 crun 或 containerd 的 shim 来调度，让 WebAssembly 应用与普通 Linux 容器在同一个 Kubernetes 集群里并存。\n\n## 定位\n\n它于 2021 年 4 月成为 CNCF 沙箱项目。沙箱是基金会的早期级别，不代表成熟度背书。同类选择还有 Wasmtime 和 Wasmer，选型时应看所需的扩展提案、宿主语言绑定和目标平台，而不是只看项目自述的跑分。\n\n## 参考\n\n- [WasmEdge：About WasmEdge](https://wasmedge.org/docs/start/overview/)\n- [WasmEdge：Features](https://wasmedge.org/docs/start/wasmedge/features/)\n- [WasmEdge：The AoT Compiler](https://wasmedge.org/docs/start/build-and-run/aot/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://wasmedge.org/",
+  "abstraction_level": "runtime_vm",
+  "popular": 28
+}

@@ -1,0 +1,38 @@
+{
+  "id": "user-retention-rate",
+  "name": "User Retention Rate",
+  "aliases": [
+    "用户留存率",
+    "留存率",
+    "客户留存率",
+    "Retention Rate",
+    "Customer Retention Rate"
+  ],
+  "type": "metric",
+  "ecosystems": [
+    "enterprise-apps-ecosystem"
+  ],
+  "domains": [
+    "software-process",
+    "statistics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "business-metric"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cohort-analysis",
+      "context": "通常按首次使用日期把用户分成同期群，再逐日或逐周计算各群回访比例。"
+    }
+  ],
+  "summary": "一批用户在经过指定时间后仍继续使用产品的比例。",
+  "description": "用户留存率回答一个简单的问题：某一批人开始使用产品后，过一段时间还剩多少。Google Analytics 的帮助文档给了一个小例子：10 月 1 日来了 4 个新用户，次日有 3 人回访，第 1 日留存就是 75%；第 7 天只有 2 人回来，对应 50%。把各天的比例连成线，就是留存曲线。\n\n## 两种常见算法\n\n“第 7 日留存”至少有两种含义。一种只看恰好在第 7 天出现的用户；另一种把第 7 天或之后任意一天回来过的人都算上，结果不会低于前者。Amplitude 把它们分别称为 Return On 和 Return On or After。前一种适合每天都会用的产品，后一种对使用间隔较长的产品更宽容。报告数字时应写明算法、起始事件、回访事件和时间窗口，否则无法比较。\n\n## 解读时的坑\n\n最近加入的用户还没走完观察期，若把他们混进分母或直接对比，会得到失真的曲线。整体平均值也会掩盖差异，某个渠道带来的用户可能大量离开，另一个渠道却很稳定，所以一般要按来源、版本或加入时间拆开看。\n\n它与流失率是一体两面，但只有在口径完全一致时才能用一减去对方得到自己；按期初客户计算的订阅流失率和按新用户同期群计算的留存率就不能这样换算。本词条说的是产品用户，员工留任属于人力资源指标。\n\n## 参考\n\n- [Google Analytics Help：Retention overview report](https://support.google.com/analytics/answer/11004084)\n- [Amplitude Docs：How the Retention Analysis chart calculates retention](https://amplitude.com/docs/analytics/charts/retention-analysis/retention-analysis-calculation)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 60
+}

@@ -1,0 +1,49 @@
+{
+  "id": "multilayer-perceptron",
+  "name": "Multilayer Perceptron",
+  "abbreviation": "MLP",
+  "aliases": [
+    "多层感知机",
+    "多层感知器",
+    "前馈神经网络",
+    "全连接神经网络",
+    "Feedforward Neural Network"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "deep-learning",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "artificial-neural-network",
+      "context": "信息单向流动、相邻层全连接，并至少含一个隐藏层的一类神经网络。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "activation-function",
+      "context": "隐藏层之间必须加入非线性激活，否则多层线性变换仍等价于一层。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "backpropagation",
+      "context": "用反向传播求出各层权重对损失的梯度，再交给优化器更新。"
+    }
+  ],
+  "summary": "由全连接层和非线性激活堆叠而成的前馈神经网络。",
+  "description": "线性模型无法处理“两个输入恰好一个为真”这样的异或问题，因为一条直线分不开这四个点。多层感知机在输入与输出之间加入隐藏层，先把数据变换到新的表示空间，再做线性预测，于是能够表达这类关系。\n\n## 每一层做什么\n\n一层先计算输入的加权和并加上偏置，再逐元素通过 ReLU、Sigmoid 等激活函数。激活函数不可省略：若只有线性运算，叠再多层也能合并成一次线性变换。数据从输入流向输出，中间没有环路，因此也称前馈神经网络。严格地说，“前馈”的范围更宽，卷积网络同样没有环路；日常交流中两个名称常混用。\n\n## 能表示不等于能学会\n\n通用近似定理说明，隐藏单元足够多时，单隐藏层网络就能以任意精度逼近一大类函数。它只保证合适的参数存在，不保证训练能找到，也不说明需要多少单元或能否泛化。\n\n## 今天在哪里\n\n全连接层不会利用图像的邻近关系，处理高分辨率图片时参数量很大，因此视觉任务更多采用卷积等结构。但 MLP 并未退场：Transformer 每个块中的前馈子层，就是对各位置独立应用的小型 MLP。\n\n尽管名字里有“感知机”，它的单元一般使用可求导或几乎处处可求导的激活函数，并用梯度训练，不沿用早期感知机的阶跃输出与学习规则。\n\n## 参考\n\n- [Dive into Deep Learning：Multilayer Perceptrons](https://d2l.ai/chapter_multilayer-perceptrons/mlp.html)\n- [Vaswani 等：Attention Is All You Need](https://arxiv.org/abs/1706.03762)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 42
+}

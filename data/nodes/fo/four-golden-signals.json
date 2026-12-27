@@ -1,0 +1,51 @@
+{
+  "id": "four-golden-signals",
+  "name": "Four Golden Signals",
+  "aliases": [
+    "四个黄金信号",
+    "四大黄金信号",
+    "黄金信号",
+    "Golden Signals"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cloud_native",
+    "devops_tooling"
+  ],
+  "domains": [
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "latency",
+      "context": "第一个信号，衡量处理请求所花的时间，并要求把成功与失败的请求分开统计。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "tail-latency",
+      "context": "短时间窗口内的第 99 百分位响应时间上升，可作为资源即将饱和的早期提示。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "red-method",
+      "context": "两套指标大体重合，四个黄金信号另外包含饱和度。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "use-method",
+      "context": "USE 逐个检查 CPU、磁盘等资源，四个黄金信号则从面向用户的服务侧观察，两者的饱和度含义相近而切入点不同。"
+    }
+  ],
+  "summary": "Google SRE 提出的四类服务监控指标：延迟、流量、错误与饱和度。",
+  "description": "监控系统能收集成百上千个指标，新人常常不知从何看起。Google 在《站点可靠性工程》一书中给出了精简的答案：如果面向用户的系统只能测量四项，就选延迟、流量、错误和饱和度。\n\n## 四个信号\n\n- 延迟：处理一次请求需要多久。成功与失败的请求应分开看，因为很快返回的错误会拉低平均值，掩盖真实情况。\n- 流量：系统承受多少需求。网站通常看每秒 HTTP 请求数，音频流服务可看网络速率或并发会话数。\n- 错误：失败请求的比例。除返回 500 之外，返回 200 但内容不对，或超过承诺时限的响应，也可算作失败。\n- 饱和度：最紧张的那项资源用掉了多少，例如内存或磁盘读写。许多系统在用满之前性能就已下降，所以要设定目标利用率，并预测何时耗尽。\n\n## 举例\n\n促销开始后，流量升高而其余三项平稳，说明容量足够；若延迟和饱和度随之上升，就该扩容；若流量没变而错误突增，更应怀疑刚刚发布的版本或下游依赖。\n\n## 使用边界\n\n四个信号回答的是“服务是否健康”，并不直接指出原因，定位还要借助日志和追踪。它们针对处理请求的在线服务，批处理任务更应关注是否按时完成。它们也不是服务等级目标，而是选择指标和设置告警时的起点，阈值仍需结合业务自行确定。\n\n## 参考\n\n- [Google SRE Book：Monitoring Distributed Systems](https://sre.google/sre-book/monitoring-distributed-systems/)\n- [Prometheus 文档：Alerting 实践](https://prometheus.io/docs/practices/alerting/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "popular": 22
+}

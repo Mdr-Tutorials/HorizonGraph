@@ -1,0 +1,39 @@
+{
+  "id": "bit-error-rate",
+  "name": "Bit Error Rate",
+  "abbreviation": "BER",
+  "aliases": [
+    "误码率",
+    "误比特率",
+    "比特误码率",
+    "BER",
+    "Bit Error Ratio"
+  ],
+  "type": "metric",
+  "ecosystems": [
+    "networking_security"
+  ],
+  "domains": [
+    "telecommunications",
+    "information-theory"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "engineering-physical-metric"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "hamming-distance",
+      "context": "把发送与接收的比特串逐位比较，不同的位数就是两串的汉明距离，再除以总位数。"
+    }
+  ],
+  "summary": "接收端出错的比特数占传输总比特数的比例。",
+  "description": "误码率回答一个很直接的问题：发出去的比特里，有多大比例到达时变错了。10^-6 表示平均每一百万个比特错一个。它没有单位，把噪声、干扰、硬件缺陷和信道衰落的综合影响压缩成一个数，常用来比较不同的物理层方案。\n\n## 怎样测\n\n测试仪向被测系统送入已知的伪随机比特序列，接收端逐位比对。误码率越低，需要观察的比特越多：在 1 Gbit/s 的链路上，10^-9 平均每秒才出现一个错误，测几秒得到的结果几乎没有统计意义。\n\n## 与信噪比的关系\n\n在加性高斯白噪声信道中，每比特能量与噪声功率谱密度之比（Eb/N0）升高，误码率随之快速下降。64-QAM 这类高阶调制每个符号装的比特更多，但要达到同样的误码率，需要更高的 Eb/N0。\n\n## 看数字时先问位置\n\n纠错译码之前和之后的误码率可以相差很多个数量级。链路层报告“纠错前误码率”反映信道本身的质量，应用感受到的是纠错之后的结果，两者不能直接比较。误码率也不等于丢包率：一个数据包里只要有一个未纠正的比特错误，整包就可能被丢弃。\n\n## 参考\n\n- [IEEE Technology Navigator：Bit error rate](https://technav.ieee.org/topic/bit-error-rate/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 40
+}

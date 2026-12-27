@@ -1,0 +1,31 @@
+{
+  "id": "cache-avalanche",
+  "name": "Cache Avalanche",
+  "aliases": [
+    "缓存雪崩",
+    "缓存集中失效"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem",
+    "cloud_native"
+  ],
+  "domains": [
+    "databases",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-systems"
+    }
+  ],
+  "summary": "大量缓存同时失效或缓存整体不可用，请求涌向数据库的故障。",
+  "description": "数据库的容量往往是按“大部分请求由缓存挡住”来规划的。一旦这层遮挡突然大面积消失，原本由缓存承担的流量会全部落到数据库上，数据库变慢，请求堆积，进而拖垮依赖它的服务。中文工程圈把这种情形叫缓存雪崩。\n\n## 两类起因\n\n一类是很多键在同一时刻过期。例如活动开始前统一预热了一批商品，过期时间都设为 30 分钟，半小时后它们便一起失效。另一类是缓存服务本身宕机、重启后变空，或者网络中断。英文 cache avalanche 的用法并不统一：Redis 的一篇架构指南只指整个缓存因故障被清空，中文资料通常把两类都算进来。\n\n## 应对\n\n针对集中过期，可以在过期时间上加一个随机量，让失效时刻错开；热点数据也可以在到期前提前刷新。针对缓存宕机，要靠主从切换和集群等高可用部署，以及应用内的本地缓存兜底。无论哪种起因，都应该给数据库前面加上限流、熔断或降级，宁可让一部分请求快速失败，也不要让数据库整体倒下。恢复时也要当心：缓存刚重启是空的，流量应该逐步放开。\n\n## 三个常被混用的说法\n\n雪崩涉及一大片键或整个缓存；击穿是某一个热点键失效，引发并发回源；穿透则是查询根本不存在的数据，缓存一直正常，只是永远命中不了。三者的对策不同，排查时先分清是哪一种。\n\n## 参考\n\n- [Redis：Cache Layer Architecture（含 cache avalanche 一节）](https://redis.io/blog/cache-layer-architecture-guide/)\n- [阿里云：Detailed explanation of Redis caching problems](https://www.alibabacloud.com/en/knowledge/developer1/detailed-explanation-caching-problems)\n- [Redis：How to tame the thundering herd problem](https://redis.io/blog/how-to-tame-the-thundering-herd-problem/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 26
+}

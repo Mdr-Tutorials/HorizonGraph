@@ -1,0 +1,62 @@
+{
+  "id": "sentence-transformers",
+  "name": "Sentence Transformers",
+  "aliases": [
+    "句向量库",
+    "SBERT",
+    "sentence_transformers",
+    "SentenceTransformers"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "open-source-ai-ecosystem",
+    "python-ecosystem"
+  ],
+  "domains": [
+    "natural-language-processing",
+    "information-retrieval",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-data-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "embeddings",
+      "context": "SentenceTransformer 类把句子或段落编码为可直接比较的定长向量。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "reranking",
+      "context": "CrossEncoder 类对查询与候选文本成对打分，用于重排初步检索结果。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "transformers"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "pytorch"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "huggingface",
+      "context": "2025 年 10 月由达姆施塔特工业大学 UKP 实验室正式移交 Hugging Face 托管；日常维护自 2023 年底起已由后者的工程师负责。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "cross-encoder"
+    }
+  ],
+  "summary": "用于训练和调用文本嵌入模型与重排模型的 Python 库，又称 SBERT。",
+  "description": "判断两句话意思是否接近，若直接用 BERT，需要把两句拼在一起送进网络。2019 年的 Sentence-BERT 论文估算，在一万个句子里找最相似的一对，要做约五千万次推理，耗时约 65 小时。论文的办法是用孪生网络微调 BERT，让每句话单独变成一个向量，再用余弦相似度比较，同一任务缩短到约 5 秒。Sentence Transformers 就是随之发展出来的库。\n\n现在它覆盖几类模型。双编码器（SentenceTransformer）分别编码文本，向量可以预先算好并放进索引，适合大规模召回；交叉编码器（CrossEncoder）同时读入一对文本并给出分数，通常更准但无法预先计算，适合对少量候选重排；此外还有输出稀疏向量的模型。库内附带训练器、损失函数和评估工具，可用自己的数据微调。\n\n它与 Hugging Face 的 transformers 是两个库：后者负责加载各种预训练网络，前者构建在其上，增加池化、相似度计算和句向量训练流程。直接拿未经此类训练的 BERT 输出做平均，得到的句向量往往并不好用。\n\n使用时要核对具体模型支持的语言、最大输入长度，以及查询与文档是否需要不同前缀；不同模型产生的向量不能混在一个索引里比较。“SBERT”既可指论文中的模型，也常用来称呼这个库。\n\n## 参考\n\n- [Sentence Transformers 官方文档](https://www.sbert.net/)\n- [Sentence-BERT 论文](https://arxiv.org/abs/1908.10084)\n- [Hugging Face：Sentence Transformers 加入 Hugging Face](https://huggingface.co/blog/sentence-transformers-joins-hf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.sbert.net/",
+  "abstraction_level": "framework_library",
+  "popular": 32
+}

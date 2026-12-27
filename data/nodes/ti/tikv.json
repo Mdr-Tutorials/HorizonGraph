@@ -1,0 +1,59 @@
+{
+  "id": "tikv",
+  "name": "TiKV",
+  "aliases": [
+    "TiKV 分布式键值存储",
+    "TiKV 数据库",
+    "TiKV 存储引擎"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "database-ecosystem",
+    "rust-ecosystem",
+    "cloud_native"
+  ],
+  "domains": [
+    "databases",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-product"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "pingcap",
+      "context": "最初由 PingCAP 为配合 TiDB 而开发，后来捐给基金会。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "key-value-store",
+      "context": "对外提供单键读写的原始接口和带事务保证的接口两种用法。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "rocksdb",
+      "context": "每个存储节点用 RocksDB 把各个 Region 的键值数据写入本地磁盘。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "cncf",
+      "context": "2018 年进入该基金会，2020 年 9 月宣布毕业。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "raft",
+      "context": "每个 Region 的多个副本组成一个 Raft 组，写入须得到多数副本确认。"
+    }
+  ],
+  "summary": "用 Rust 编写的分布式事务键值数据库，也是 TiDB 的行存引擎。",
+  "description": "TiKV 是一个分布式事务型键值数据库，用 Rust 编写。单机键值引擎解决了“如何把数据写到一块磁盘上”，TiKV 要解决的是数据超过一台机器、机器还会出故障时，如何继续提供一致的读写。\n\n## 如何拆分和复制\n\n键空间按范围切成许多 Region，它是数据移动和复制的基本单位。每个 Region 通常有三个副本，组成一个 Raft 组，由其中的 leader 处理读写；超过大小阈值的 Region 会分裂，过小的相邻 Region 会合并。Placement Driver（PD）掌握全局分布，负责在节点间调度副本和 leader。键值数据的落盘由 RocksDB 完成。\n\n跨 Region 的事务采用两阶段提交，因此应用不必关心几个键是否恰好在同一台机器上，但跨越的 Region 越多，协调开销也越大。\n\n## 与 TiDB 的关系\n\nTiDB 负责解析 SQL、制定计划，TiKV 负责保存行数据，并通过 Coprocessor 就地完成一部分过滤和聚合。它也可以脱离 TiDB 单独使用，应用直接通过客户端访问，这时没有 SQL 可用。\n\nTiKV 最初由 PingCAP 开发，2018 年 8 月加入 CNCF，2020 年 9 月毕业，是独立治理的开源项目，不宜简单看成 TiDB 的一个内部模块。\n\n## 参考\n\n- [TiKV 文档：Overview](https://tikv.org/docs/7.1/concepts/overview/)\n- [TiDB 文档：TiKV Overview](https://docs.pingcap.com/tidb/stable/tikv-overview/)\n- [CNCF：TiKV 毕业公告](https://www.cncf.io/announcements/2020/09/02/cloud-native-computing-foundation-announces-tikv-graduation/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://tikv.org/",
+  "abstraction_level": "application_tool",
+  "popular": 36
+}

@@ -1,0 +1,52 @@
+{
+  "id": "privileged-access-management",
+  "name": "Privileged Access Management",
+  "aliases": [
+    "特权访问管理",
+    "特权账号管理",
+    "Privileged Account Management"
+  ],
+  "abbreviation": "PAM",
+  "type": "concept",
+  "ecosystems": [
+    "iam-ecosystem",
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "iam",
+      "context": "NIST 把它列为身份与访问管理中专管特权账户的领域。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "least-privilege",
+      "context": "通过限时、限范围的授权，减少长期保有的高权限。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "mfa",
+      "context": "激活特权角色或取用特权凭据时，常额外要求多因素认证。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "audit-log",
+      "context": "记录谁在何时启用了哪项特权，供事后核查与异常发现。"
+    }
+  ],
+  "summary": "对管理员、服务账号等高权限访问进行管控、审批与审计。",
+  "description": "域管理员、数据库超级用户、云平台所有者，以及程序使用的高权限服务账号，都能绕过普通用户受到的限制。这类账户一旦失窃或被误用，损失远大于普通账号。特权访问管理就是单独盯住这部分权限：先弄清有哪些，再控制何时、由谁、为何使用，并留下记录。\n\n## 常见做法\n\n- 清点特权账户，包括应急账户、服务账号和应用内嵌的凭据，清理无人负责的部分。\n- 把口令和密钥放进受控的保管库，使用时签出，用后更换，避免多人共享同一个口令。\n- 以即时授权代替常设授权。以微软 Entra 的特权身份管理为例，用户平时只是“有资格”担任某角色，需要时再激活，可以要求多因素认证、填写理由或经人审批，到期自动失效。\n- 监控并审计特权操作，发现不寻常的使用。\n\n## 边界\n\n它是身份与访问管理的一个分支。后者照管所有身份的开通、登录和授权，前者只关心其中权限最高的一小部分，控制也更严。堡垒机负责集中运维入口和会话，常被纳入这类方案，但只装堡垒机并不能解决账户清点、凭据轮换和权限到期的问题。\n\n应急账户需要特别安排：平时封存，系统故障时必须能用，每次动用都应触发告警和复核。\n\n缩写 PAM 在 Linux 语境里通常指可插拔认证模块（Pluggable Authentication Modules），那是一套让程序接入不同认证方式的接口，与本词条不是一回事。\n\n## 参考\n\n- [NIST SP 1800-18：特权账户管理实践指南（草案）](https://csrc.nist.gov/pubs/sp/1800/18/ipd)\n- [Microsoft Learn：什么是特权身份管理](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 38
+}

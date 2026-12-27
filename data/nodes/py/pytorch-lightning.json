@@ -1,0 +1,51 @@
+{
+  "id": "pytorch-lightning",
+  "name": "PyTorch Lightning",
+  "aliases": [
+    "PyTorch Lightning 训练框架",
+    "Lightning"
+  ],
+  "type": "framework",
+  "ecosystems": [
+    "dl-framework-ecosystem",
+    "python-ecosystem"
+  ],
+  "domains": [
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-agent-framework"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "distributed-training",
+      "context": "由 Trainer 的 strategy、devices 与 num_nodes 参数配置多卡、多机训练。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "early-stopping",
+      "context": "内置 EarlyStopping 回调，按监控指标决定是否终止训练。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "pytorch",
+      "context": "LightningModule 本身就是带附加功能的 torch.nn.Module。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "tensorboard",
+      "context": "已安装 TensorBoard 时，PyTorch Lightning 默认把日志写成 TensorBoard 格式并存入 lightning_logs 目录；未安装则改用 CSV 日志器。"
+    }
+  ],
+  "summary": "把 PyTorch 训练工程代码交给 Trainer 的高层框架。",
+  "description": "用原生 PyTorch 写训练，循环、设备搬运、混合精度、多卡同步和日志往往在每个项目里重写一遍。PyTorch Lightning 的做法是把“研究代码”和“工程代码”拆开：前者由你写，后者由框架执行。\n\n拆分落在两个对象上。LightningModule 收纳模型初始化、训练步、验证步、测试步、预测步和优化器配置；Trainer 接过数据加载、梯度开关、反向传播、参数更新、回调触发和设备放置。同一份模型代码只改 Trainer 参数，就能从 CPU 换到多块 GPU。需要自己掌握训练循环的人，可以改用同一项目中更轻的 Lightning Fabric。\n\n官方把它描述为“组织”而不是“抽象掉” PyTorch：LightningModule 仍是普通的 torch.nn.Module，可以脱离 Trainer 单独使用。代价是要熟悉钩子函数的调用时机，遇到非常规训练流程时，需要覆盖默认行为或关闭自动优化。它也不是独立的张量计算引擎，数值运算与自动求导全部由 PyTorch 完成。\n\n## 参考\n\n- [PyTorch Lightning 文档：LightningModule](https://lightning.ai/docs/pytorch/stable/common/lightning_module.html)\n- [PyTorch Lightning 文档：Trainer](https://lightning.ai/docs/pytorch/stable/common/trainer.html)\n- [PyTorch Lightning：GitHub 仓库](https://github.com/Lightning-AI/pytorch-lightning)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://lightning.ai/docs/pytorch/stable/",
+  "abstraction_level": "framework_library",
+  "popular": 38
+}

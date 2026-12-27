@@ -1,0 +1,43 @@
+{
+  "id": "syslog",
+  "name": "Syslog",
+  "aliases": [
+    "系统日志协议",
+    "Syslog 协议",
+    "Syslog Protocol"
+  ],
+  "type": "protocol",
+  "ecosystems": [
+    "networking_security",
+    "linux-gnu-ecosystem"
+  ],
+  "domains": [
+    "devops",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-protocol"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "udp",
+      "context": "RFC 5426 定义了 UDP 传输方式，接收方必须支持在 514 端口接收数据报。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "tls",
+      "context": "RFC 5424 要求实现支持基于 TLS 的传输，并建议部署时采用，以防日志在途中被窃听或篡改。"
+    }
+  ],
+  "summary": "设备与程序向日志收集端发送事件消息的标准协议。",
+  "description": "机房里有几十台交换机、防火墙和服务器，逐台登录看日志并不现实。Syslog 给出了一种共同的消息格式和转发方式，让不同厂商的设备都能把事件送到同一处。它起源于加州大学伯克利分校的 BSD 系统，后来被移植到许多操作系统和网络设备。\n\n## 消息里有什么\n\nRFC 5424 规定的消息由头部、结构化数据和正文组成。头部开头的优先级数字由两项算出：设施编号乘以 8，再加上严重性。设施说明来源类别，取值 0 到 23；严重性从 0（系统不可用）到 7（调试信息），数字越小越严重。例如 `<165>` 就是设施 20、严重性 5（通知）。头部还包含时间戳、主机名和应用名。\n\n## 角色与传输\n\n协议区分三种角色：产生消息的发起者、负责转发的中继和最终接收的收集者。格式与传输相互独立，常见的有 UDP 514 端口和 TLS。\n\n## 局限\n\nSyslog 是单向协议，不对消息作送达确认。走 UDP 时，拥塞或分片丢失都会让日志悄悄消失，因此“没看到日志”不能证明“没有发生事件”。\n\n## 两份 RFC 与重名\n\n2001 年的 RFC 3164 只是记录当时的既有做法，已被 2009 年的 RFC 5424 取代，但旧格式的设备仍不少见，解析时要先分清版本。另外，人们口中的 syslog 也可能指 Unix 的日志函数或守护进程；Go 标准库的 `slog` 则是结构化日志包，与本协议无关。\n\n## 参考\n\n- [RFC 5424：The Syslog Protocol](https://www.rfc-editor.org/rfc/rfc5424.html)\n- [RFC 5426：Transmission of Syslog Messages over UDP](https://www.rfc-editor.org/rfc/rfc5426.html)\n- [RFC 3164：The BSD syslog Protocol](https://www.rfc-editor.org/rfc/rfc3164.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.rfc-editor.org/rfc/rfc5424.html",
+  "abstraction_level": "application_tool",
+  "popular": 38
+}

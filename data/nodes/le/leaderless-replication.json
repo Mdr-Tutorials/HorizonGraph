@@ -1,0 +1,52 @@
+{
+  "id": "leaderless-replication",
+  "name": "Leaderless Replication",
+  "aliases": [
+    "无主复制",
+    "无领导者复制",
+    "无主节点复制",
+    "Dynamo 风格复制"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "domains": [
+    "distributed-systems",
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-systems"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "replication",
+      "context": "不指定主副本，任何持有该键的副本都可接受写入。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "quorum-consensus",
+      "context": "以 R + W > N 使读写涉及的副本集合相交，从而提高读到新值的机会。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "anti-entropy",
+      "context": "在后台比较副本并补齐缺失的写入，弥补读修复覆盖不到的数据。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "multi-leader-replication",
+      "context": "两者都允许多处接受写入，但这里没有主副本，协调者不规定写入顺序。"
+    }
+  ],
+  "summary": "不设主副本、由多个副本共同接受读写的复制方式。",
+  "description": "主从复制里，所有写入先交给主副本，由它排定顺序；主副本一旦故障，就要先选出新的才能继续写。无主复制取消了这个角色：写请求同时发往保存该数据的多个副本，得到足够多的确认即算成功，读取时也询问多个副本。亚马逊 2007 年公布的 Dynamo 论文影响了 Cassandra 等一批数据库。\n\n## 用数字控制取舍\n\n设共有 N 个副本，写入要等 W 个确认，读取要等 R 个响应。当 R + W > N 时，读和写涉及的副本必有重叠，读取者便有机会见到最近的写入。例如三副本时常取 W=2、R=2。调小 R 或 W，延迟更低，读到旧数据的可能也更大。\n\n## 如何追上与处理冲突\n\n掉线的副本靠读修复、提示移交和后台反熵逐步补齐。两个客户端同时改同一个键时，没有主副本替它们排序：Dynamo 用向量时钟识别并发版本，把合并留给应用；Cassandra 按时间戳保留最后一次写入，规则简单，但另一份更新会被丢弃。\n\n## 与其他方式对比\n\n主从复制顺序清楚，但依赖故障切换。多主复制有几个主副本，常见于多个数据中心各设一主，同样要处理写冲突。无主复制省去选主，较能容忍个别节点变慢或失效。\n\n## 边界\n\n满足 R + W > N 不等于线性一致。并发写入、只写成功一部分的操作，以及故障时把写入暂存到其他节点的宽松法定人数，都可能让客户端读到旧值。\n\n## 参考\n\n- [DeCandia 等：Dynamo 论文](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf)\n- [Cassandra 文档：Dynamo](https://cassandra.apache.org/doc/stable/cassandra/architecture/dynamo.html)\n- [Cassandra 文档：Read repair](https://cassandra.apache.org/doc/stable/cassandra/managing/operating/read_repair.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 20
+}

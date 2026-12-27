@@ -1,0 +1,46 @@
+{
+  "id": "kubectl",
+  "name": "kubectl",
+  "aliases": [
+    "Kubernetes 命令行工具",
+    "K8s 命令行工具"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "kubernetes-ecosystem",
+    "cloud_native"
+  ],
+  "domains": [
+    "containerization",
+    "command-line-tools"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "kubernetes"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "kube-apiserver",
+      "context": "命令会转换为对 API 服务器的请求，没有可连接的 API 服务器就无法管理集群。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "yaml",
+      "context": "常以 YAML 清单描述对象，再用 kubectl apply 提交。"
+    }
+  ],
+  "summary": "通过 Kubernetes API 查看和管理集群的官方命令行工具。",
+  "description": "kubectl 是多数人接触 Kubernetes 的第一个工具。它装在自己的电脑或跳板机上，把命令翻译成 Kubernetes API 请求发给集群，自己并不运行任何容器。\n\n命令结构比较规整：kubectl 加动作、资源类型和名称，例如 kubectl get pods、kubectl describe pod web-1。常用动作大致分几类：查看状态用 get 和 describe；排错用 logs 和 exec；修改集群用 apply；维护节点用 drain。\n\n改动集群有两条路。一条是命令式，直接输入 create、scale 等命令，适合临时试验；另一条是声明式，把期望状态写成 YAML 文件，用 apply 提交，文件可以放进 Git 审查和追踪。官方推荐在生产环境用 apply 管理应用，提交前还能用 kubectl diff 预览差异。\n\n它连接哪个集群、以什么身份操作，由 kubeconfig 文件决定，默认位于用户目录下的 .kube/config，里面可以保存多个上下文。上下文没切换对，就可能把本该发给测试集群的命令发到生产集群，执行前最好确认一下。来历不明的 kubeconfig 也不要直接使用，官方提醒它可能导致恶意代码执行。\n\nkubectl 与 API 服务器的版本应相差不超过一个次版本。\n\n## 参考\n\n- [Kubernetes：kubectl 快速参考](https://kubernetes.io/docs/reference/kubectl/quick-reference/)\n- [Kubernetes：用 kubeconfig 组织集群访问](https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/)\n- [Kubernetes：版本偏差策略](https://kubernetes.io/releases/version-skew-policy/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "official_site": "https://kubernetes.io/docs/reference/kubectl/",
+  "abstraction_level": "application_tool",
+  "popular": 42
+}

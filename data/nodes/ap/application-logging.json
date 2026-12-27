@@ -1,0 +1,42 @@
+{
+  "id": "application-logging",
+  "name": "Application Logging",
+  "aliases": [
+    "应用日志",
+    "程序日志",
+    "应用运行日志",
+    "Application Log"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "devops_tooling",
+    "cloud_native"
+  ],
+  "domains": [
+    "devops",
+    "software-quality"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "json",
+      "context": "结构化日志常以 JSON 逐行输出，使下游可以按字段检索和统计。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "syslog",
+      "context": "类 Unix 系统上的程序可以经 syslog 接口提交运行日志，再由守护进程写盘或转发到集中的收集端。"
+    }
+  ],
+  "summary": "程序运行时按时间记录事件，供排错、审计和分析使用。",
+  "description": "程序上线后，开发者通常不能在生产环境里打断点。应用日志就是程序留下的运行记录：何时、在哪里、发生了什么、结果如何。出了问题，它往往是最先被翻看的线索。\n\n## 一条好日志的样子\n\n“出错了”几乎没有用处。有用的记录至少包含时间、级别、事件描述，以及订单号、请求标识之类的上下文。级别用来区分轻重，常见的有 DEBUG、INFO、WARN、ERROR、FATAL，生产环境一般关闭最细的几级。\n\n结构化日志把这些内容写成固定字段，而不是拼成一句话。OpenTelemetry 文档特别提醒，用了 JSON 不等于结构化，字段名称、类型和含义稳定才算。\n\n## 写到哪里\n\n十二要素应用方法主张，程序只管把日志作为事件流写到标准输出，由运行环境负责收集、转存和检索。这样换一套日志平台时，不必改动业务代码。\n\n## 不该写的内容\n\nOWASP 建议不要直接记录密码、访问令牌、会话标识和敏感个人信息。用户输入写入前还要清理换行等字符，否则攻击者可以伪造出整行假日志。\n\n## 与同名概念的区别\n\n数据库的预写日志用于崩溃恢复，丢失会损害数据；`git log` 展示的是提交历史。二者都不是这里所说的应用日志。日志也不同于指标：前者逐条记录细节，后者只保留汇总数值，更适合长期观察趋势。\n\n## 参考\n\n- [OpenTelemetry 文档：Logs](https://opentelemetry.io/docs/concepts/signals/logs/)\n- [The Twelve-Factor App：Logs](https://12factor.net/logs)\n- [OWASP：Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "popular": 45
+}

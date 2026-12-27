@@ -1,0 +1,51 @@
+{
+  "id": "luajit",
+  "name": "LuaJIT",
+  "aliases": [
+    "LuaJIT 即时编译器",
+    "Lua 即时编译器"
+  ],
+  "type": "architecture",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "programming-languages",
+    "compilers"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "virtual-machine"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "lua",
+      "context": "与 Lua 5.1 在语言、库和 C 接口上兼容，并选择性加入 5.2、5.3 的扩展。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "foreign-function-interface",
+      "context": "内置 FFI 库，可在 Lua 代码中声明并直接调用 C 函数。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "tracing-jit",
+      "context": "按踪迹编译热点循环与热点调用，并可从常走的出口生成侧踪迹。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ssa",
+      "context": "追踪编译器在 SSA 形式的中间表示上做优化。"
+    }
+  ],
+  "summary": "兼容 Lua 5.1 的高性能实现，带解释器与追踪式即时编译器。",
+  "description": "LuaJIT 是迈克·帕尔开发的 Lua 实现，自 2005 年持续更新，以 MIT 许可证开源。Lua 常嵌在游戏、网关和网络设备里充当脚本；当标准解释器的速度成为瓶颈时，就轮到它出场。\n\n它由两部分组成。先由汇编写成的解释器执行程序，发现某个循环或调用足够“热”，就沿实际走过的路径记录操作，形成一条“轨迹”，优化后编译成机器码。以后再走同一路径便直接运行机器码；条件不符则退回解释器，或另行编译分支轨迹。\n\nFFI 库是另一个常用功能：把 C 函数和结构体的声明抄进 Lua 代码，就能调用外部库、读写 C 结构体，不必另写一层绑定代码。\n\n使用前要弄清兼容范围。它完整支持 Lua 5.1，也包含 5.2、5.3 的少量扩展，但为了保持与 5.1 的二进制兼容，会放弃 `_ENV` 这类改动，所以不能当作新版 Lua 的替代品。它的字节码也与官方 Lua 不通用。项目采用滚动发布，不提供打包好的版本，建议直接从 Git 分支获取修复；OpenResty 等下游还维护着自己的分支。\n\n## 参考\n\n- [LuaJIT 官网：概述](https://luajit.org/luajit.html)\n- [LuaJIT：扩展与兼容性](https://luajit.org/extensions.html)\n- [LuaJIT：项目状态与发布方式](https://luajit.org/status.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://luajit.org/",
+  "abstraction_level": "runtime_vm",
+  "popular": 30
+}

@@ -1,0 +1,33 @@
+{
+  "id": "disk-scheduling",
+  "name": "Disk Scheduling",
+  "aliases": [
+    "磁盘调度",
+    "磁盘调度算法",
+    "I/O 调度",
+    "I/O Scheduling",
+    "电梯算法"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "operating_systems",
+    "linux-gnu-ecosystem"
+  ],
+  "domains": [
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "os-mechanism"
+    }
+  ],
+  "summary": "决定磁盘请求处理次序，以减少寻道并避免饥饿。",
+  "description": "磁盘调度决定多个等待中的读写请求先处理哪一个。它起源于机械硬盘的特点：磁头移到目标磁道要花寻道时间，还要等盘片转到位，而真正传数据反而很快。请求的先后次序因此明显影响总耗时。\n\n## 经典算法\n\n- FCFS：先来先服务，公平但磁头可能来回奔波。\n- SSTF：先处理离当前磁头最近的请求，寻道短，但如果近处不断有新请求，远处的会一直等不到，这就是饥饿。\n- SCAN：磁头像电梯一样朝一个方向扫过去再折返，沿途处理请求，避免了饥饿，所以又叫电梯算法。它的变体 C-SCAN 只在单方向服务，对内外圈磁道更公平。\n- SPTF：同时考虑寻道和旋转时间，效果更好，但操作系统通常不知道磁头的准确位置，因此多由硬盘内部完成。\n\n除了排序，调度器还会把相邻块的请求合并成一个，减少下发次数。\n\n## Linux 中的选择\n\nLinux 可以在 /sys/block/设备名/queue/scheduler 中逐个设备切换调度器。mq-deadline 给请求设定截止时间，平时按扇区顺序成批处理，并偏向读请求；none 不做重排；另有 BFQ 和 Kyber 可选。\n\n## 今天还重要吗\n\n固态盘没有磁头，寻道理论不再适用，但合并请求、限制延迟、在进程间保持公平仍然有用。教材里比较“磁头移动总磁道数”的习题只计算寻道距离，不等于真实硬盘的响应时间。\n\n## 参考\n\n- [OSTEP 第 37 章：Hard Disk Drives](https://pages.cs.wisc.edu/~remzi/OSTEP/file-disks.pdf)\n- [Linux 内核文档：切换 I/O 调度器](https://docs.kernel.org/block/switching-sched.html)\n- [Linux 内核文档：Deadline I/O 调度器](https://docs.kernel.org/block/deadline-iosched.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "kernel_os",
+  "popular": 28
+}

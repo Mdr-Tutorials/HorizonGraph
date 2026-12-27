@@ -1,0 +1,35 @@
+{
+  "id": "active-queue-management",
+  "name": "Active Queue Management",
+  "abbreviation": "AQM",
+  "aliases": [
+    "主动队列管理",
+    "AQM"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "networking-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "explicit-congestion-notification",
+      "context": "对支持 ECN 的流量可用标记代替丢包来传达拥塞。"
+    }
+  ],
+  "summary": "在队列填满之前主动丢弃或标记分组，以控制排队时延的方法。",
+  "description": "路由器最省事的做法是“尾丢弃”：缓冲满了，后来的分组一律丢掉。这样队列会长期处于接近满的状态，每个分组都要排很久；而且一旦溢出，许多连接同时丢包、同时降速，链路忽满忽空。主动队列管理的做法是提早行动：在队列刚开始持续变长时就丢弃或标记少量分组，让 TCP 之类的发送端及时减速。\n\n## 三个代表算法\n\n- RED（1993）：计算平均队列长度，超过阈值后按一定概率丢弃或标记。思路影响深远，但参数很难选准，IETF 在 RFC 7567 中已不再把它推荐为默认算法。\n- CoDel：不看队列多长，而看分组在队列里待了多久。如果一段时间（互联网环境通常取 100 毫秒）内的最小停留时间始终偏高，才开始丢包。它能容忍短暂突发，一般也不必调参。\n- FQ-CoDel：先按流散列到多个子队列轮流服务，再在每个子队列上运行 CoDel，使 DNS、语音等小流量不被大文件传输拖累。\n\n## 适用边界\n\n队列管理决定“丢谁、何时丢”，调度决定“先发谁”，两者常组合使用，但不是一回事。AQM 也要靠发送端配合：不理会拥塞信号的流量不会因为被丢了几个包就慢下来，需要另外限速。此外，它只对瓶颈所在的设备有效；如果排队发生在光猫里，只在路由器上开启并无作用，除非同时把路由器的发送速率限制到略低于线路速率，让瓶颈移到路由器上。\n\n## 参考\n\n- [RFC 7567：IETF 关于主动队列管理的建议](https://www.rfc-editor.org/info/rfc7567)\n- [RFC 8289：CoDel](https://www.rfc-editor.org/info/rfc8289)\n- [Floyd 与 Jacobson：Random Early Detection Gateways（PDF）](https://www.icir.org/floyd/papers/early.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 20
+}

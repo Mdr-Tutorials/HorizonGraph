@@ -1,0 +1,47 @@
+{
+  "id": "mime",
+  "name": "MIME",
+  "abbreviation": "MIME",
+  "aliases": [
+    "多用途互联网邮件扩展",
+    "MIME 类型",
+    "媒体类型",
+    "内容类型",
+    "MIME Type",
+    "Media Type",
+    "Multipurpose Internet Mail Extensions"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "tcp-ip-ecosystem",
+    "web_frontend"
+  ],
+  "domains": [
+    "networking",
+    "web-services"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "specification"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "base64",
+      "context": "Content-Transfer-Encoding 可取 base64，把附件的二进制字节变成邮件系统能通过的字符。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "ietf",
+      "context": "核心文本 RFC 2045 等由 IETF 制定，媒体类型的注册流程现由 RFC 6838 规定。"
+    }
+  ],
+  "summary": "描述消息体是什么内容、如何编码的互联网标准，也是网页媒体类型的来源。",
+  "description": "早期互联网邮件只能放短行的 7 位 ASCII 文本，图片、附件乃至中文都送不出去。MIME 没有推翻旧邮件格式，而是加了几个首部字段：`MIME-Version` 声明遵循本标准，`Content-Type` 说明内容是什么，`Content-Transfer-Encoding` 说明为了通过旧系统做了怎样的编码。核心文本是 1996 年发布的 RFC 2045 至 2049，其中讲注册流程的 RFC 2048 已被取代，现行流程见 RFC 6838。\n\n## 媒体类型\n\n`Content-Type` 的值形如 `类型/子类型; 参数`，例如 `text/html; charset=utf-8`、`image/png`、`application/json`。这套命名走出了邮件，今天正式称作媒体类型，日常仍叫 MIME 类型，由 IANA 统一登记；厂商自定义的子类型放在 `vnd.` 开头的分支下。`multipart` 是特殊的一类，用边界串把多个部分装进同一条消息，邮件附件和网页上传文件都靠它。\n\n## 在 HTTP 里\n\n服务器用 `Content-Type` 告诉浏览器该把响应当网页渲染、当图片显示还是交给下载；客户端用 `Accept` 表明能接受哪些类型。写错的后果很直观：样式表标成 `text/plain` 可能不生效，漏写字符集可能出现乱码。\n\n## 常见误解\n\n类型是发送方的声明，不由文件扩展名决定，也不保证与真实内容相符。浏览器有时会“嗅探”内容来猜测类型，WHATWG 专门写了一份标准来约束这种猜测，因为把用户上传的文本误认成网页会带来脚本执行风险。所以处理上传文件时，只检查客户端报来的类型是不够的。\n\n## 参考\n\n- [RFC 2045：MIME 第一部分](https://datatracker.ietf.org/doc/html/rfc2045)\n- [RFC 9110：HTTP 语义（8.3 节，Content-Type）](https://www.rfc-editor.org/rfc/rfc9110.html)\n- [WHATWG：MIME Sniffing Standard](https://mimesniff.spec.whatwg.org/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "application_tool",
+  "popular": 36
+}

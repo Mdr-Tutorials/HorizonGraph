@@ -1,0 +1,39 @@
+{
+  "id": "run-length-encoding",
+  "name": "Run-Length Encoding",
+  "aliases": [
+    "游程编码",
+    "行程编码",
+    "行程长度编码",
+    "RLE"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "graphics_gaming"
+  ],
+  "domains": [
+    "information-theory",
+    "data-structures-and-algorithms"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "information-theory-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "lossless-compression",
+      "context": "专门消除“同一取值连续重复”这一种冗余的无损压缩方法。"
+    }
+  ],
+  "summary": "把连续重复的值记为“次数加取值”的无损压缩方法。",
+  "description": "一行扫描图像里常有几百个连续的白点，逐个记录十分浪费。游程编码把一段连续相同的值称为一个“游程”，只记它的长度和取值，例如 AAAABBB 可以写成 4A3B。解码时照着次数重复输出即可，结果与原数据逐位一致。\n\n## 怎样处理不重复的数据\n\n若数据几乎没有重复，给每个值都配上次数反而会变长，所以实际格式往往准备两种模式。Windows 位图的 BI_RLE8 用两个字节表示一段重复像素，前一个是个数，后一个是颜色索引；遇到零散像素则切换到绝对模式，原样存放。Parquet 的做法相近，把游程与按位打包混合使用，由每段的头部说明采用哪一种。\n\n## 与其他方法配合\n\n早期传真标准 T.4 先把黑白像素变成交替出现的游程，再为各个长度分配变长码字，可见游程编码常作为前一级变换，后面再接熵编码。\n\n它只看相邻的相同取值，看不到隔一段再次出现的字符串，后者要靠 LZ77 一类的字典方法。因此数据的排列顺序会直接影响效果：同一列数据先排序再编码，游程通常更长。它也不同于列存里的字典编码，字典编码替换的是取值的表示，并不要求重复值相邻。\n\n## 参考\n\n- [Microsoft Learn：Bitmap Compression](https://learn.microsoft.com/en-us/windows/win32/gdi/bitmap-compression)\n- [Apache Parquet：Encodings](https://parquet.apache.org/docs/file-format/data-pages/encodings/)\n- [RFC 804：CCITT T.4 传真编码草案](https://www.rfc-editor.org/info/rfc804)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abbreviation": "RLE",
+  "abstraction_level": "theoretical",
+  "popular": 28
+}

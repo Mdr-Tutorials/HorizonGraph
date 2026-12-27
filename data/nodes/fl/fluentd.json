@@ -1,0 +1,58 @@
+{
+  "id": "fluentd",
+  "name": "Fluentd",
+  "aliases": [
+    "Fluentd 日志收集器",
+    "Fluentd 数据收集器"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "cloud_native",
+    "kubernetes-ecosystem",
+    "devops_tooling"
+  ],
+  "domains": [
+    "devops",
+    "data-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "ruby",
+      "context": "主体与插件以 Ruby gem 形式分发，性能敏感部分用 C 编写。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "cncf",
+      "context": "2016 年 11 月被基金会接纳，2019 年 4 月宣布毕业。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "json",
+      "context": "尽量把各处来的日志整理成 JSON 结构，方便下游按字段处理。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "kubernetes-daemonset",
+      "context": "在 Kubernetes 中以 DaemonSet 部署，使每个节点都有一个日志收集 Pod。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "logstash",
+      "context": "两者都以插件完成日志的采集、过滤和转发，常在同一位置二选一。"
+    }
+  ],
+  "summary": "用插件统一采集、过滤并转发日志的开源数据收集器。",
+  "description": "日志格式各异，目的地又可能是搜索引擎、对象存储或数据仓库。若每对来源与去向都单写一个脚本，很快就难以维护。Fluentd 充当中间层：来源只管交给它，去向由配置决定，项目方称之为“统一日志层”。\n\n## 事件如何流动\n\n进入 Fluentd 的每条记录都是一个事件，带有标签、时间和内容。配置文件里，`<source>` 声明从哪里读，`<filter>` 负责修改或丢弃，`<match>` 按标签把事件送往对应的输出。例如标签为 `app.access` 的事件写入 Elasticsearch，其余归档到文件。数据可在内存或磁盘上缓冲，下游短暂不可用时先存着再重试。\n\n## 来历\n\n2011 年由 Treasure Data 联合创始人古桥贞之（Sadayuki Furuhashi）开发并开源，现为云原生计算基金会的毕业项目，采用 Apache 2.0 许可。\n\n## 与 Fluent Bit 的关系\n\nFluent Bit 是同一项目体系下的轻量实现，用 C 编写，官方给出的内存占用约为几百 KB，而 Fluentd 需要数十 MB。常见的组合是在每个节点上放 Fluent Bit 采集，再由 Fluentd 集中处理；两者也可以单独使用。Fluent Bit 文档指出，近年云厂商多已转向它，新项目值得先比较插件是否够用。\n\n需要注意，Fluentd 只负责搬运和整理，不提供长期存储与搜索界面。\n\n## 参考\n\n- [Fluentd：What is Fluentd?](https://www.fluentd.org/architecture)\n- [Fluentd 文档：Life of a Fluentd event](https://docs.fluentd.org/quickstart/life-of-a-fluentd-event)\n- [Fluent Bit 手册：Fluentd and Fluent Bit](https://docs.fluentbit.io/manual/about/fluentd-and-fluent-bit)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.fluentd.org/",
+  "abstraction_level": "application_tool",
+  "popular": 28
+}

@@ -1,0 +1,48 @@
+{
+  "id": "p4-language",
+  "name": "P4",
+  "aliases": [
+    "P4 数据平面编程语言",
+    "P4 语言",
+    "Programming Protocol-Independent Packet Processors",
+    "P4-16"
+  ],
+  "type": "language",
+  "ecosystems": [
+    "networking_security"
+  ],
+  "domains": [
+    "networking",
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "systems-and-hardware-language"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "domain-specific-language",
+      "context": "只针对数据包处理设计，用解析器、匹配动作表等专门结构描述转发行为。"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "openflow",
+      "context": "原始论文指出 OpenFlow 支持的首部字段不断增多却仍不灵活，并把 P4 作为其未来演进方向的提案。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "linux-foundation",
+      "context": "2023 年底宣布随开放网络基金会的项目并入，成为 Linux 基金会托管的独立项目。"
+    }
+  ],
+  "summary": "描述交换机等设备如何解析、匹配和改写数据包的专用语言。",
+  "description": "传统交换芯片认识哪些协议，出厂时就定好了，想支持新的报文格式往往要等下一代芯片。P4 换了一种思路：由程序员写明数据包长什么样、该查哪些表、查到后做什么，再编译到设备上执行。\n\n一段 P4 程序大致包含三部分。解析器按顺序认出各层首部；匹配动作表规定用哪些字段查找，以及命中后转发、改写还是丢弃；最后把修改后的首部重新拼回数据包。表的结构写在程序里，表中的具体条目则由控制平面在运行时填入。\n\n2013 年公开的原始论文提出了三个目标：设备部署后仍可改变处理方式；不与特定协议绑定；程序不依赖某一种硬件。论文把它看作 OpenFlow 今后演进的一种设想。\n\n## 版本与运行目标\n\n语言有 P4-14 和 P4-16 两个版本，参考编译器 p4c 都支持。软件交换机 bmv2 适合学习和调试，项目说明它并非生产级产品，性能明显低于正式的软件交换机。“不依赖硬件”也不等于任何程序都能在所有设备上运行：各种目标的表容量、可用运算和处理级数不同，超出限制就无法编译或部署。\n\nP4 描述的是数据平面，不能替代 BGP 等路由协议。它也与版本控制软件 Perforce（同样简称 P4）无关。\n\n## 参考\n\n- [Programming Protocol-Independent Packet Processors（arXiv:1312.1719）](https://arxiv.org/abs/1312.1719)\n- [GitHub：p4lang/p4c 参考编译器](https://github.com/p4lang/p4c)\n- [ONF：P4 Becomes an Independent Project](https://opennetworking.org/news-and-events/blog/p4-becomes-an-independent-project-hosted-by-the-linux-foundation/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://p4.org/",
+  "abstraction_level": "hardware",
+  "popular": 16
+}

@@ -1,0 +1,37 @@
+{
+  "id": "spot-instance",
+  "name": "Spot Instance",
+  "aliases": [
+    "竞价实例",
+    "抢占式实例",
+    "竞价型实例",
+    "Spot VM",
+    "Spot 实例"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "public-cloud-ecosystem"
+  ],
+  "domains": [
+    "cloud-infrastructure"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cloud-computing-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "infrastructure-as-a-service",
+      "context": "它是云主机的一种供给与计费方式，脱离按需租用的虚拟机便无从谈起。"
+    }
+  ],
+  "summary": "以折扣价出售云厂商闲置算力、随时可能被收回的云主机。",
+  "description": "云厂商为应付高峰要预留大量服务器，平时会空出一部分。竞价实例就是把这部分闲置算力打折出售，条件是厂商需要容量时可以收回。它没有持续运行的保证，也可能一时买不到。中文资料里又称抢占式实例。\n\n## 各家做法不同\n\n- AWS 称 Spot Instance，终止或停止前约两分钟发出通知；若中断方式设为休眠，通知发出时休眠随即开始，没有这段缓冲。\n- Azure 称 Spot 虚拟机，驱逐前最多提前 30 秒通知，且不提供 SLA。\n- 谷歌云称 Spot VM，是早期 Preemptible VM 的后继版本，不再有 24 小时的运行上限；关停阶段最长 30 秒，创建时可另设 120 秒的抢占通知。\n\n通知大多是尽力而为，程序不能假定一定收得到。\n\n## “竞价”这个词\n\n名称源自用户出价的模式，如今未必真的拍卖。AWS 的现行价格由其按长期供需逐步调整，用户最多设置一个愿付上限；回收也不只因价格，容量不足同样会触发。\n\n## 适合什么\n\n批处理、持续集成、渲染、可断点续跑的训练任务以及无状态的横向扩展服务较为合适。单机数据库或不能中断的长任务则不宜。常见做法是分散到多种机型和可用区，定期保存进度，并保留少量按需实例兜底。\n\n## 参考\n\n- [AWS：Spot Instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html)\n- [Microsoft Learn：Azure Spot Virtual Machines](https://learn.microsoft.com/en-us/azure/virtual-machines/spot-vms)\n- [Google Cloud：Spot VMs](https://docs.cloud.google.com/compute/docs/instances/spot)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 40
+}

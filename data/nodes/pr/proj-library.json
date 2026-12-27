@@ -1,0 +1,47 @@
+{
+  "id": "proj-library",
+  "name": "PROJ",
+  "aliases": [
+    "PROJ 坐标转换库",
+    "PROJ.4",
+    "PROJ4",
+    "libproj"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "geospatial-ecosystem"
+  ],
+  "domains": [
+    "geospatial-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-data-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "map-projection",
+      "context": "提供上百种地图投影的正算与反算。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "coordinate-reference-system",
+      "context": "解析并构造坐标参考系定义，再为源与目标系统选择转换操作。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "geodetic-datum",
+      "context": "在不同大地基准之间换算坐标，必要时借助格网文件提高精度。"
+    }
+  ],
+  "summary": "在不同坐标参考系之间转换地理坐标的开源库。",
+  "description": "PROJ 是把坐标从一个坐标参考系转换到另一个的开源软件，包含 C/C++ 接口和命令行工具。地图数据来源不同，有的用经纬度，有的用某地的平面坐标，甚至所依据的地球基准也不一样；直接叠加会错位，需要由这类库换算。\n\n它最初只做地图投影，即在经纬度与平面坐标之间计算。后来逐步加入基准转换，如今一次转换可能由多个步骤串联而成：反投影、换椭球、应用基准参数或格网改正，再投影到目标系统。高精度的基准转换往往依赖专门的格网文件，而它们不一定随软件一起安装，例如 pyproj 的预编译包就不包含，缺少时只能采用较粗略的转换。\n\n软件由美国地质调查局（USGS）最早发布，后改用 MIT 许可证。很长时间里它叫 PROJ.4，第 5 版发布时版本号已不再是 4，项目便把名称与版本脱钩，直接称 PROJ。\n\nPython 用户通常通过 pyproj 调用它。常见陷阱是坐标轴顺序：某些参考系按“纬度、经度”定义，PROJ 会遵循定义，而不少旧代码默认经度在前。它只处理坐标数值，不读写 Shapefile 或影像，那是 GDAL 等工具的工作。\n\n## 参考\n\n- [PROJ 文档：About](https://proj.org/en/stable/about.html)\n- [PROJ 文档：FAQ（轴顺序与 PROJ.4 名称）](https://proj.org/en/stable/faq.html)\n- [pyproj 文档](https://pyproj4.github.io/pyproj/stable/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://proj.org/",
+  "abstraction_level": "framework_library",
+  "popular": 30
+}

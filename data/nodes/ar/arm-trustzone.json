@@ -1,0 +1,43 @@
+{
+  "id": "arm-trustzone",
+  "name": "Arm TrustZone",
+  "aliases": [
+    "Arm TrustZone 安全扩展",
+    "TrustZone",
+    "TrustZone 技术"
+  ],
+  "type": "architecture",
+  "ecosystems": [
+    "arm-ecosystem",
+    "embedded-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "computer-architecture",
+    "embedded-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "hardware-architecture-platform"
+    },
+    {
+      "relation_type": "extends",
+      "target_id": "arm",
+      "context": "在 Arm 处理器架构上增加安全与非安全两个世界的硬件隔离。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "arm-holdings"
+    }
+  ],
+  "summary": "Arm 处理器将系统划分为安全世界与非安全世界的硬件隔离技术。",
+  "description": "TrustZone 是 Arm 处理器内建的硬件隔离技术。手机、机顶盒这类设备既要运行功能庞大的通用操作系统，又要保管指纹认证、支付密钥等敏感数据；若全部放在同一个系统里，系统一旦被攻破，秘密也随之暴露。TrustZone 把同一颗芯片分成安全世界和非安全世界，普通系统运行在后者，无法直接访问前者的资源。\n\n隔离不只作用于 CPU，还延伸到内存、总线事务、中断和外设，因此芯片设计者可以把某块内存或某个外设划归安全世界。在 Cortex-A 处理器上，两个世界之间的切换由称为安全监控器的软件完成，安全世界里通常运行可信操作系统，构成可信执行环境（TEE），GlobalPlatform 为其制定了 API 与认证方案。常见用途有身份认证、支付、密钥保管和数字版权管理。Armv8-M 微控制器也有同名技术，面向小型物联网设备，开源的 Trusted Firmware-M 提供了相应的安全世界固件。\n\n## 需要分清的两点\n\nTrustZone 是一套硬件基础，不是现成的安全产品：安全世界里的固件和可信应用若有漏洞，照样可能被利用。它也和 Intel SGX 的思路不同，SGX 让每个应用各自创建飞地，TrustZone 则在系统层面只区分两个世界，能放什么进安全世界由设备厂商决定，普通开发者一般只能通过系统提供的接口间接使用。\n\n## 参考\n\n- [Arm：TrustZone for Cortex-A](https://www.arm.com/technologies/trustzone-for-cortex-a)\n- [Arm：TrustZone for Cortex-M](https://www.arm.com/technologies/trustzone-for-cortex-m)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.arm.com/technologies/trustzone-for-cortex-a",
+  "abstraction_level": "hardware",
+  "popular": 42
+}

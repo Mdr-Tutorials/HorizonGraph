@@ -1,0 +1,42 @@
+{
+  "id": "zabbix",
+  "name": "Zabbix",
+  "aliases": [
+    "Zabbix 监控系统",
+    "Zabbix 监控",
+    "Zabbix Server"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "devops_tooling",
+    "linux-gnu-ecosystem"
+  ],
+  "domains": [
+    "devops",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "alerting"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "snmp",
+      "context": "对交换机、路由器等无法安装代理的设备，用 SNMP 轮询指标或接收陷阱消息。"
+    }
+  ],
+  "summary": "开源的企业级监控系统，集采集、告警、绘图于一体。",
+  "description": "机房里有服务器、交换机、数据库和网站，运维人员需要一个地方看到它们的状态，并在出问题时收到通知。Zabbix 就是为此设计的一体化监控系统，由 Alexei Vladishev 创建，现由 Zabbix SIA 公司开发和支持，以 AGPLv3 许可开源。\n\n采集方式分两类。可以在主机上安装 Zabbix agent，由服务器来取数，称为被动检查，或由 agent 主动上报，称为主动检查；装不了 agent 的设备则走 SNMP、IPMI、JMX 等途径。远程分支机构可以部署 proxy，先在本地收集和缓存，再转交中心服务器，顺带分担负载。\n\n数据写入 MySQL 或 PostgreSQL 等关系数据库。用户在其上定义“触发器”，也就是判断异常的表达式；条件成立时产生问题事件，再按升级计划发送通知或执行远程命令。模板可以把一套监控项批量套用到同类设备。\n\n与 Prometheus 相比，Zabbix 自带界面、告警和权限管理，以主机为中心，适合相对固定的设备；Prometheus 以带标签的时间序列为中心，更贴合频繁伸缩的容器环境。规模增大后，数据库写入往往是 Zabbix 需要优先规划的部分。\n\n## 参考\n\n- [Zabbix 手册：What is Zabbix](https://www.zabbix.com/documentation/current/en/manual/introduction)\n- [Zabbix 手册：Proxy](https://www.zabbix.com/documentation/current/en/manual/concepts/proxy)\n- [Zabbix 手册：Agent](https://www.zabbix.com/documentation/current/en/manual/concepts/agent)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.zabbix.com/",
+  "abstraction_level": "application_tool",
+  "popular": 58
+}

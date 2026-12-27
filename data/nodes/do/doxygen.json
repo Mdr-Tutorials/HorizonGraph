@@ -1,0 +1,52 @@
+{
+  "id": "doxygen",
+  "name": "Doxygen",
+  "aliases": [
+    "Doxygen 文档生成器",
+    "Doxygen 文档生成工具"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "native-cpp-ecosystem",
+    "devops_tooling"
+  ],
+  "domains": [
+    "language-tooling",
+    "developer-environments"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "vcs-and-collaboration-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "api-documentation-generation",
+      "context": "从源码结构和注释提取信息，生成可浏览的接口文档。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "graphviz",
+      "context": "启用 HAVE_DOT 后调用 dot 工具绘制继承图、包含关系图和调用图。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "markdown",
+      "context": "允许在文档注释中使用 Markdown，并与 \\param 等专用命令混写。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "sphinx-documentation-generator",
+      "context": "都能产出 C++ 接口文档，Doxygen 直接解析源码，Sphinx 以独立文稿为中心。"
+    }
+  ],
+  "summary": "从源码注释与代码结构自动生成参考文档的开源工具，常用于 C++。",
+  "description": "Doxygen 从源代码及其注释中提取信息，生成带交叉链接的参考文档。接口说明写在代码旁边，修改函数时可以一并更新，比另外维护一份手册更不容易脱节。它常用于 C++ 项目，也能处理 C、Python、Java、C#、PHP、Fortran 等语言。\n\n## 如何生成\n\n项目用名为 Doxyfile 的配置文件指定输入目录、输出格式等设置。开发者在声明附近写特殊格式的注释，用 \\brief 写概要，用 \\param 和 \\return 说明参数与返回值，也可以使用 Markdown。输出格式包括 HTML、LaTeX（可再编译成 PDF）、RTF、XML 和 Unix 手册页；XML 适合交给其他程序继续加工。\n\n装有 Graphviz 时，Doxygen 还能绘制类继承图、头文件包含图以及函数调用图。\n\n## 两个常见困惑\n\n默认只收录写了文档的实体，所以第一次运行可能几乎是空的。把 EXTRACT_ALL 设为 YES，可以在没有注释的旧项目上先看清整体结构。\n\n自动生成能保证函数签名与源码一致，却不能补出设计意图、使用限制和示例。注释若只是复述函数名，得到的页面再多也帮不上读者；教程类内容仍需专门撰写。\n\n## 参考\n\n- [Doxygen：项目主页](https://www.doxygen.nl/)\n- [Doxygen Manual：Getting started](https://www.doxygen.nl/manual/starting.html)\n- [Doxygen Manual：Graphs and diagrams](https://www.doxygen.nl/manual/diagrams.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.doxygen.nl/",
+  "abstraction_level": "application_tool",
+  "popular": 42
+}

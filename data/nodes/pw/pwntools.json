@@ -1,0 +1,46 @@
+{
+  "id": "pwntools",
+  "name": "pwntools",
+  "aliases": [
+    "pwntools CTF 开发库",
+    "pwnlib"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "python-ecosystem",
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "library"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "python",
+      "context": "本身是 Python 库，5.0.0 起要求 Python 3.10 以上。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "elf",
+      "context": "从 ELF 文件读取符号、GOT 和 PLT 地址，避免在脚本中写死数值。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "return-oriented-programming",
+      "context": "rop 模块自动寻找 gadget，并按函数名拼接调用链。"
+    }
+  ],
+  "summary": "为 CTF 与漏洞利用开发准备的 Python 工具库。",
+  "description": "pwntools 是 Gallopsled 团队开发的开源 Python 库，定位是 CTF 框架和漏洞利用开发库。做二进制题目时，真正的难点在漏洞本身，但选手还得反复处理套接字收发、整数与字节互转、汇编和反汇编等琐事。pwntools 把这些动作封装成短小的函数，方便快速试验。\n\n通信部分称为 tubes：本地进程、远程 TCP 连接、SSH 会话和串口都用同一套收发接口，脚本先在本机调通，换一行就能改连远端。p32、u32 一类函数负责打包和解包；ELF 模块从程序中查符号和地址；ROP 模块查找 gadget 并组织调用链；shellcraft 生成常见 shellcode；gdb 模块可以带着断点脚本启动调试器。安装后还附带 checksec、cyclic 等命令行工具。\n\n## 使用中的细节\n\n通常写 from pwn import *，它会一次导入大量名称，并把终端切换到特殊模式，这是为比赛场景有意设计的；若要在普通程序里复用功能，应改用没有这些副作用的 pwnlib。官方对 64 位 Ubuntu 长期支持版的支持最好，其他类 POSIX 系统大多可用。它与 angr 分工不同：angr 帮助推算什么输入能触达目标，pwntools 负责把输入送进去并完成交互。\n\n## 参考\n\n- [pwntools 文档：About pwntools](https://docs.pwntools.com/en/stable/about.html)\n- [pwntools 文档：Getting Started](https://docs.pwntools.com/en/stable/intro.html)\n- [GitHub：Gallopsled/pwntools](https://github.com/Gallopsled/pwntools)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://github.com/Gallopsled/pwntools",
+  "abstraction_level": "framework_library",
+  "popular": 27
+}

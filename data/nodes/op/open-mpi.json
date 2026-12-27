@@ -1,0 +1,56 @@
+{
+  "id": "open-mpi",
+  "name": "Open MPI",
+  "aliases": [
+    "OpenMPI",
+    "OMPI"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "native-cpp-ecosystem",
+    "linux-gnu-ecosystem"
+  ],
+  "domains": [
+    "high-performance-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "systems-and-networking-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "mpi",
+      "context": "完整实现 MPI 3.1 标准，并包含 MPI 4.0 的许多内容。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "collective-communication",
+      "context": "以可替换组件提供广播、归约等集合操作的多种算法。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "infiniband",
+      "context": "检测到 InfiniBand 等高速网络时选用相应传输组件，而非普通 TCP。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "slurm",
+      "context": "在 Slurm 作业中可自动识别所分配的节点并启动进程。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ucx",
+      "context": "可在构建时启用 UCX，由它承担 InfiniBand 等高速网络上的点对点通信。"
+    }
+  ],
+  "summary": "由学术界与产业界共同维护的开源 MPI 标准实现。",
+  "description": "MPI 是一份写在纸上的规范，规定了进程之间怎样收发消息。要真正运行程序，需要有人把它做成库，Open MPI 就是这样一份实现，采用基于 BSD 的开源许可。安装后得到编译包装器 `mpicc` 和启动命令 `mpirun`，后者负责在本机或多台机器上拉起一组进程。\n\n## 由来\n\n它最初由几个已有的 MPI 实现合并而成：田纳西大学的 FT-MPI、洛斯阿拉莫斯国家实验室的 LA-MPI、印第安纳大学的 LAM/MPI。项目由学校、实验室和企业组成的联合体共同维护。\n\n## 组件式设计\n\n点对点传输、集合通信、进程启动等功能都拆成可插拔组件，运行时根据硬件选择。同一个程序在单机上可以走共享内存，在集群上可以走 InfiniBand 或以太网，源码不必改动。用户也能用 MCA 参数手动指定。\n\n## 不要弄混\n\n- OpenMP 只差一个字母，却是另一回事：它用编译指令在一台机器内开多线程，Open MPI 则让多个进程跨机器传消息。两者常在同一程序里配合使用。\n- MPICH 是另一个独立的 MPI 实现。源码通常可以在两者之间移植，但编译和运行必须用同一套，混用是初学者常见的出错原因。\n\n## 参考\n\n- [Open MPI 官网：项目与特性说明](https://www.open-mpi.org/)\n- [Open MPI FAQ：项目由来与常见问题](https://www.open-mpi.org/faq/?category=general)\n- [Open MPI 5.0 文档：Launching MPI applications](https://docs.open-mpi.org/en/v5.0.x/launching-apps/quickstart.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://www.open-mpi.org/",
+  "abstraction_level": "framework_library",
+  "popular": 30
+}

@@ -1,0 +1,31 @@
+{
+  "id": "loadable-kernel-module",
+  "name": "Loadable Kernel Module",
+  "abbreviation": "LKM",
+  "aliases": [
+    "可加载内核模块",
+    "内核模块",
+    "Kernel Module"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "linux-gnu-ecosystem"
+  ],
+  "domains": [
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "os-mechanism"
+    }
+  ],
+  "summary": "可在系统运行时装入或卸下内核的代码单元。",
+  "description": "可加载内核模块是能在系统运行期间装进内核、不用时再卸下的一段代码。如果没有它，每增加一种硬件或文件系统的支持，都得重新编译内核并重启，内核镜像也会越来越大。设备驱动是最常见的用途。\n\n## 装入时发生了什么\n\n模块编译后是一个 .ko 文件，格式为 ELF。insmod 或 modprobe 把它交给内核，内核装入代码后运行模块的初始化函数。modprobe 与 insmod 的差别在于它会先处理依赖的其他模块。lsmod 列出已装入的模块，rmmod 负责卸载。\n\n模块进入内核后与内核其余部分共享地址空间和权限，不存在隔离。写错一个指针，轻则报错，重则整个系统崩溃，这是它与用户态程序的根本差别。\n\n## 版本与签名\n\nLinux 不承诺稳定的内核内部接口，也没有固定的二进制接口。为某个内核编译的 .ko 换到另一个版本，往往因版本标记不符而被拒绝，源码也可能需要改动。随内核源码一起维护的驱动会跟着更新，树外驱动则要自己跟进。\n\n内核可以校验模块签名。宽松模式下仍允许装入未签名模块，但会把内核标记为“被污染”；强制模式下直接拒绝。\n\n## 与 eBPF 的取舍\n\n两者都能在运行时扩展内核。eBPF 程序要先通过验证器，只能使用受限接口，适合观测和网络处理；模块几乎什么都能做，风险也由编写者承担。\n\n## 参考\n\n- [The Linux Kernel Module Programming Guide](https://sysprog21.github.io/lkmpg/)\n- [Linux 内核文档：模块签名机制](https://docs.kernel.org/admin-guide/module-signing.html)\n- [Linux 内核文档：为何没有稳定的内核接口](https://docs.kernel.org/process/stable-api-nonsense.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "kernel_os",
+  "popular": 28
+}

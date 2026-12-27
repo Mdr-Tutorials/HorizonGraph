@@ -1,0 +1,41 @@
+{
+  "id": "xarray",
+  "name": "Xarray",
+  "aliases": [
+    "Xarray 多维标注数组库",
+    "xray"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "python-ecosystem",
+    "ai_data_science"
+  ],
+  "domains": [
+    "scientific-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-data-library"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "numpy",
+      "context": "默认以 NumPy 数组存放数据，并在其上附加维度名、坐标与属性。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "pandas",
+      "context": "属于必需依赖，坐标索引与时间序列处理沿用其能力。"
+    }
+  ],
+  "summary": "为多维数组加上维度名、坐标和属性的 Python 库。",
+  "description": "气温数据可能有时间、高度、纬度、经度四个维度。用普通数组处理时，得记住第几个轴代表什么，写错轴号往往不会报错。Xarray 给数组加上标签，让代码可以直接按维度名和坐标值来选取与计算，例如按“time”求平均，或选出某个纬度。\n\n## 数据模型\n\nDataArray 是一个带维度名、坐标和属性的数组；Dataset 把多个共享坐标的变量放在一起，类似多维版的数据框。两个数组相加时，Xarray 依据维度名广播，并按坐标标签对齐。它的必需依赖包括 NumPy 和 pandas。\n\n## 与 NetCDF、Dask 的关系\n\n它的数据模型来自地球科学常用的 NetCDF 文件格式，因此读写 NetCDF 十分自然，也支持 Zarr 等格式。这里要分清：NetCDF 是磁盘上的文件格式，Xarray 是内存中的数据结构与操作接口。数据太大时可以交给 Dask，切成小块后延迟计算并行执行；分块方式不合适，反而会拖慢速度。\n\n## 由来与取舍\n\n项目最初由 Climate Corporation 的研究人员编写，2014 年 5 月以 xray 之名开源，2016 年 1 月更名，2018 年起由 NumFOCUS 提供财务托管。\n\n如果数据本质上是一张二维表，用 pandas 更直接；没有坐标含义的纯数值运算，用 NumPy 就够了。\n\n## 参考\n\n- [Xarray 文档：为什么需要 Xarray](https://docs.xarray.dev/en/stable/getting-started-guide/why-xarray.html)\n- [Xarray 文档：使用 Dask 并行计算](https://docs.xarray.dev/en/stable/user-guide/dask.html)\n- [Xarray 源码仓库：项目历史](https://github.com/pydata/xarray/blob/main/README.md)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://docs.xarray.dev/en/stable/",
+  "abstraction_level": "framework_library",
+  "popular": 26
+}

@@ -1,0 +1,63 @@
+{
+  "id": "linpack-benchmark",
+  "name": "LINPACK Benchmark",
+  "aliases": [
+    "LINPACK 基准测试",
+    "Linpack 测试",
+    "HPL",
+    "High-Performance Linpack",
+    "高性能 Linpack"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "high-performance-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "testing-and-quality-tool"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "gaussian-elimination",
+      "context": "用带部分主元选取的 LU 分解求解稠密方程组，这是高斯消元的矩阵形式。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "blas",
+      "context": "HPL 的计算时间主要花在 BLAS 矩阵乘法上，所选 BLAS 库对成绩影响很大。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "mpi",
+      "context": "HPL 面向分布式内存机器，节点之间借助 MPI 交换矩阵块。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "flops",
+      "context": "把规定的浮点运算总量除以求解时间，得到每秒浮点运算次数。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "jack-dongarra",
+      "context": "他是该基准高性能实现 HPL 的作者之一。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "spec-cpu",
+      "context": "两者都用于比较计算性能：LINPACK 只解稠密线性方程组，SPEC CPU 覆盖多类真实程序。"
+    }
+  ],
+  "summary": "以求解稠密线性方程组的速度衡量计算机浮点性能。",
+  "description": "比较两台计算机谁算得快，需要一道公认的考题。LINPACK 基准测试选的是求解稠密线性方程组 Ax = b：随机生成矩阵，用带部分主元选取的 LU 分解求解，记下时间，再折算成每秒浮点运算次数。TOP500 就以它的成绩排名。\n\n## 一份附录的演变\n\nLINPACK 原本是一套 Fortran 线性代数程序库。1979 年的用户手册附了一张表，列出 23 种计算机求解 100 阶方程组的耗时，供用户估算运行时间，这便是测试的开端，推动者是 Jack Dongarra。后来又有了 1000 阶的版本，以及允许自行选择规模的版本。程序库本身后来由 LAPACK 接替，测试却一直沿用。\n\n## HPL\n\nHPL 是目前常用的实现，面向分布式内存机器，依赖 MPI 和 BLAS。矩阵按二维块循环方式分布到各进程。使用者要调整矩阵阶数 N、块大小 NB 和进程网格 P×Q，N 通常取内存能容纳的较大值。\n\n## 能说明什么\n\n这道题计算规整、数据复用充分，成绩容易接近硬件峰值，适合检验整机是否稳定、有无短板。许多实际应用的瓶颈在内存访问和通信，跑不到这么高的比例，因此另有 HPCG 等测试作为补充。面向 AI 的 HPL-MxP 使用混合精度，数值不能与 HPL 直接相比。\n\n## 参考\n\n- [Netlib：HPL 主页](https://www.netlib.org/benchmark/hpl/)\n- [Netlib：LINPACK Benchmark 常见问题](https://www.netlib.org/utk/people/JackDongarra/faq-linpack.html)\n- [HPCG Benchmark：与 HPL 的关系](https://www.hpcg-benchmark.org/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.netlib.org/benchmark/hpl/",
+  "abstraction_level": "application_tool",
+  "popular": 36
+}

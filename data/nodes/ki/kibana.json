@@ -1,0 +1,52 @@
+{
+  "id": "kibana",
+  "name": "Kibana",
+  "aliases": [
+    "Kibana 可视化平台",
+    "Kibana 数据可视化工具"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "devops_tooling",
+    "database-ecosystem"
+  ],
+  "domains": [
+    "devops",
+    "data-visualization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "elastic-stack",
+      "context": "在这套组合中担任查询、作图与管理的界面层。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "elastic",
+      "context": "由 Elastic 公司主导开发和发布。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "elasticsearch",
+      "context": "查询和展示的数据都存放在 Elasticsearch 中，两者的主版本须一致。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "elastic-license",
+      "context": "官方发行包依 Elastic License 2.0 发布，免费部分的源代码也可选择这一许可证。"
+    }
+  ],
+  "summary": "查询、分析并可视化 Elasticsearch 数据的网页界面。",
+  "description": "Elasticsearch 只提供接口，直接使用要手写 JSON 查询。Kibana 为它配上网页界面：输入条件就能搜日志，拖动字段就能画图，不会编程的人也能参与分析。\n\n## 常用的几块功能\n\n- Discover：逐条浏览原始数据，按时间和字段筛选。排查故障时，多半从这里开始。\n- 可视化与仪表板：把多张图表放在一起，点击某个区段，其他图表随之过滤。\n- 管理功能：查看集群状态，管理索引、权限和告警规则。\n\n搜索框默认使用 KQL（Kibana Query Language），写法如 `http.response.status_code: 500 AND service.name: \"order\"`。KQL 只做过滤，不会聚合、转换或排序；要统计或变换数据，可改用管道式的 ES|QL。它与微软的 Kusto 查询语言恰好缩写相同，语法却不通用。\n\n## 使用条件\n\nKibana 必须连接 Elasticsearch，本身不能替代数据库。官方建议二者版本相同；主版本不匹配，或 Kibana 的次版本比 Elasticsearch 新，都会报致命错误。界面上看不到数据，原因常在时间范围选错、数据视图不匹配或采集端未写入，未必是 Kibana 出了故障。\n\n## 和 Grafana 怎么选\n\n需要对日志做全文检索和逐条下钻，Kibana 更顺手；需要在一张面板上汇集 Prometheus、数据库等不同来源的指标，通常选 Grafana。不少团队两者并用。\n\n## 参考\n\n- [Elastic Docs：Explore and analyze data with Kibana](https://www.elastic.co/docs/explore-analyze)\n- [Elastic Docs：Kibana Query Language (KQL)](https://www.elastic.co/docs/explore-analyze/query-filter/languages/kql)\n- [GitHub：elastic/kibana](https://github.com/elastic/kibana)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.elastic.co/kibana",
+  "abstraction_level": "application_tool",
+  "popular": 41
+}

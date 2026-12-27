@@ -1,0 +1,47 @@
+{
+  "id": "css-box-model",
+  "name": "CSS Box Model",
+  "aliases": [
+    "CSS 盒模型",
+    "盒模型",
+    "CSS 框模型",
+    "Box Model"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "w3c-standards-ecosystem",
+    "web_frontend"
+  ],
+  "domains": [
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "web-frontend-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "css",
+      "context": "规定每个元素生成的矩形盒子如何由内容、内边距、边框和外边距组成。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "css-flexbox",
+      "context": "弹性布局分配的是盒子之间的空间，先要清楚一个盒子究竟占多大。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "css-grid",
+      "context": "网格轨道容纳的也是带边距和边框的盒子，尺寸算法以此为前提。"
+    }
+  ],
+  "summary": "CSS 中元素由内容、内边距、边框、外边距四层构成的模型。",
+  "description": "在 CSS 眼里，页面上的每个元素都是一个矩形盒子。盒模型说明这个盒子由哪几层组成，以及你写下的 `width` 究竟指哪一层。\n\n从里到外依次为：\n\n- 内容区：放文字、图片或子元素。\n- 内边距（padding）：内容与边框之间的留白，会显示元素自己的背景。\n- 边框（border）：包住内边距的一圈线。\n- 外边距（margin）：与其他盒子之间的距离，始终透明，可以取负值。\n\n## width 到底是谁的宽度\n\n默认的 `content-box` 算法里，`width` 只指内容区。设宽 350px、左右内边距各 25px、边框各 5px，盒子的可见宽度就是 350 + 50 + 10 = 410px，新手常因此发现布局被撑破。改用 `box-sizing: border-box` 后，`width` 包含内边距和边框，盒子保持 350px，内容区相应缩小。两种算法都不把外边距计入宽度。\n\n## 容易踩的坑\n\n- 外边距折叠：普通块级布局里，上下相邻的外边距会合并，两个 20px 相遇通常仍是 20px，而不是 40px。水平方向不折叠，弹性布局和网格布局的子项之间也不折叠。\n- 行内元素只适用一部分规则：`width` 和 `height` 对普通文本行内元素无效，上下内边距会画出来，却不推开周围的行。\n\n排查错位时，可以先在浏览器开发者工具里查看元素四层的尺寸。\n\n## 参考\n\n- [W3C：CSS Box Model Module Level 3](https://www.w3.org/TR/css-box-3/)\n- [MDN 学习区：盒模型](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Box_model)\n- [W3C CSS 2：Box model（含外边距折叠规则）](https://www.w3.org/TR/CSS2/box.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "framework_library",
+  "popular": 36
+}

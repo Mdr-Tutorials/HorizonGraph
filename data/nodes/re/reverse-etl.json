@@ -1,0 +1,39 @@
+{
+  "id": "reverse-etl",
+  "name": "Reverse ETL",
+  "aliases": [
+    "反向 ETL",
+    "逆向 ETL"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "big-data-ecosystem"
+  ],
+  "domains": [
+    "data-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-engineering-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "data-pipeline",
+      "context": "方向固定的一类数据管道：起点是数仓里的模型或查询结果，终点是业务系统的接口。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "data-warehouse",
+      "context": "以仓库中已经整合、计算好的表作为数据来源，用查询选出需要同步的记录。"
+    }
+  ],
+  "summary": "把数据仓库中加工好的结果同步回业务系统的过程。",
+  "description": "数据团队在仓库里算出了每位客户的流失风险，销售却整天待在 CRM 里，看不到这张表。反向 ETL 负责补上这最后一段：从数据仓库查询结果，再写入 CRM、广告平台、客服或营销工具，让一线人员在惯用的界面里用到这些数据。\n\n## 怎样工作\n\n使用者先指定一段查询或一个模型，并说明主键及字段与目标系统的映射。同步程序把本次结果与上次已同步的内容比较，只推送新增或变化的记录，以减少接口调用。之后按计划重复执行。\n\n## 难点与普通 ETL 不同\n\n写入数仓时，表结构归自己管，弄错了可以删掉重灌。写入第三方系统则不然：字段由对方规定，接口有各自的限制，错误数据可能立刻触发邮件或影响客户记录。因此去重、失败重试和字段校验格外要紧。\n\n## 名称容易误导\n\n“反向”指数据流向与常见的“业务系统到数仓”相反，并不是把 ETL 的三个步骤倒过来执行。它也不等于让业务系统直接查询数仓：反向 ETL 会在目标系统里留下一份副本，新鲜度取决于同步间隔。若需要对单个事件立即作出反应，事件流通常更合适。\n\n## 参考\n\n- [Hightouch：What is Reverse ETL?](https://hightouch.com/blog/reverse-etl)\n- [Twilio Segment 文档：Set up Reverse ETL](https://www.twilio.com/docs/segment/connections/reverse-etl/setup)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 34
+}

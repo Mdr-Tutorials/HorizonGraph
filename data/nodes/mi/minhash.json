@@ -1,0 +1,46 @@
+{
+  "id": "minhash",
+  "name": "MinHash",
+  "aliases": [
+    "最小哈希",
+    "最小独立置换哈希",
+    "Min-wise Hashing",
+    "MinHash 签名"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "data-structures-and-algorithms",
+    "information-retrieval"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "algorithm"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "locality-sensitive-hashing"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "hash-function",
+      "context": "用一组哈希函数近似随机置换，对每个函数保留集合元素的最小哈希值。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "simhash",
+      "context": "两者都用短指纹发现近重复文档，MinHash 对应集合的 Jaccard 相似度，SimHash 对应加权特征向量的夹角。"
+    }
+  ],
+  "summary": "用集合元素哈希值的最小值作签名，估计两个集合的 Jaccard 相似度。",
+  "description": "比较两篇长文档有多少重复，可以先把它们各自切成词片段的集合，再计算交集与并集大小之比，即 Jaccard 相似度。文档数量很大时，保存并两两比较完整集合代价过高，MinHash 用一小段定长签名代替整个集合。\n\n## 为什么取最小值\n\n设想把全集的元素随机重排，记下每个集合中排在最前面的元素。两个集合的并集中，每个元素成为第一名的机会相等，而两者的第一名相同，当且仅当这个元素落在交集中。因此“最小值相同”的概率恰好等于 Jaccard 相似度。实践中用哈希函数模拟随机重排，重复若干次，签名中对应位置相同的比例就是估计值；次数越多，估计的波动越小，签名也越长。\n\nAndrei Broder 在 1997 年的论文中用这类抽样草图衡量网页的相似与包含关系，并对 AltaVista 抓取的三千多万篇文档做了聚类。\n\n## 使用边界\n\nMinHash 看的是集合重合，不考虑元素次序，经典形式也不考虑出现次数，词片段的长度会明显影响结果。两个集合大小悬殊时，即使小集合完全包含在大集合中，Jaccard 值仍可能很低，此时应改为估计包含度。签名只压缩了单次比较的开销，若要避免两两比较，还需配合局部敏感哈希的分桶方法筛选候选。\n\n## 参考\n\n- [Broder：On the resemblance and containment of documents](https://www.cs.princeton.edu/courses/archive/spring13/cos598C/broder97resemblance.pdf)\n- [Broder 等：Min-Wise Independent Permutations](https://www.cs.princeton.edu/courses/archive/spr04/cos598B/bib/BroderCFM-minwise.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 34
+}

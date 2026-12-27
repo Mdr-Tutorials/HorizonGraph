@@ -1,0 +1,52 @@
+{
+  "id": "linkerd",
+  "name": "Linkerd",
+  "aliases": [
+    "Linkerd 服务网格",
+    "Linkerd2"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "kubernetes-ecosystem",
+    "rust-ecosystem"
+  ],
+  "domains": [
+    "networking",
+    "cloud-infrastructure"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "service-mesh",
+      "context": "以控制面加逐 Pod 代理的形式落地服务网格。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "mtls",
+      "context": "默认为网格内 Pod 之间的 TCP 流量自动启用双向 TLS。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "rust",
+      "context": "数据面代理 linkerd2-proxy 用 Rust 编写。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "cncf",
+      "context": "作为 CNCF 托管项目，于 2021 年 7 月宣布毕业。"
+    }
+  ],
+  "summary": "面向 Kubernetes 的服务网格，以 Rust 微代理接管服务间流量。",
+  "description": "微服务拆分之后，重试、超时、加密和指标采集若由每个服务各写一遍，既重复又难以统一。Linkerd 把这些能力移到应用旁边的代理里，业务代码无需改动。它最初由 Buoyant 公司创建，后来成为 CNCF 第一个达到“毕业”级别的服务网格项目。\n\n## 组成\n\n- 控制面：运行在独立命名空间中的一组服务。其中 destination 负责告诉代理请求该发往哪里、对端应具备什么身份、适用哪些策略。\n- 数据面：以边车形式部署在每个 Pod 里的 linkerd2-proxy，借助 iptables 规则透明截获进出流量。\n\n给命名空间或工作负载加上 `linkerd.io/inject: enabled` 注解，代理就会在 Pod 创建时自动注入；已经在运行的 Pod 需要重建才会生效。连接两端都有代理时，出站一侧负责服务发现、负载均衡、重试和熔断。\n\n## 与 Istio 的取舍\n\nIstio 使用通用代理 Envoy，Linkerd 则专门写了一个只服务于网格场景的小型代理，用较窄的功能面换取更小的资源占用和配置量。还要注意，“自动 mTLS”只覆盖双方都在网格内的连接；默认情况下，网格外发来的明文流量仍会被接受，想拒绝它们必须另配授权策略。\n\n## 参考\n\n- [Linkerd 文档：Architecture](https://linkerd.io/docs/reference/architecture/)\n- [Linkerd 文档：Automatic mTLS](https://linkerd.io/docs/features/automatic-mtls/)\n- [CNCF：Linkerd 毕业公告](https://www.cncf.io/announcements/2021/07/28/cloud-native-computing-foundation-announces-linkerd-graduation/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://linkerd.io/",
+  "abstraction_level": "application_tool",
+  "popular": 36
+}

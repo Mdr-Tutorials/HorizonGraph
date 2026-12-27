@@ -1,0 +1,33 @@
+{
+  "id": "separation-logic",
+  "name": "Separation Logic",
+  "aliases": [
+    "分离逻辑"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "formal-methods"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "formal-methods-concept"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "axiomatic-semantics",
+      "context": "Reynolds 将其定义为霍尔逻辑的扩展，使断言能够描述共享且可变的堆内存。"
+    }
+  ],
+  "summary": "扩展霍尔逻辑、用“互不重叠的内存”局部推理指针程序的逻辑。",
+  "description": "证明带指针的程序，难点在别名：修改 `*p` 时，`*q` 会不会也跟着变？用传统霍尔逻辑，必须到处写明“这些指针互不相等、那两个链表没有公共节点”，规约很快变得难以阅读。分离逻辑把“互不重叠”直接做成逻辑连接词。\n\n## 分离合取与框架规则\n\n`P * Q` 表示堆内存可以分成不相交的两块，一块满足 P，另一块满足 Q。普通的“P 且 Q”没有这层含义，两者可能说的是同一块内存。\n\n由此得到框架规则：如果一段代码只需要 P 描述的内存就能正确运行，那么旁边另有一块满足 R 的内存时，运行后 R 依然成立。证明因此可以只关注代码实际触及的部分，再拼成整体。\n\n## 发展与应用\n\nJohn Reynolds 与 Peter O'Hearn 等人发展了这一逻辑，其思想可追溯到 Burstall 的早期工作。静态分析工具 Infer 以它为理论基础，把对大程序的分析拆成对各个过程的分析。\n\n## 边界\n\n它是一套书写规约与证明的逻辑，不是现成的检查软件，也不会自动写出循环不变式。规约本身写错，证明通过也没有意义。它讨论的“分离”是内存区域不相交，与软件设计里的“关注点分离”无关。\n\n## 参考\n\n- [Reynolds：Separation Logic: A Logic for Shared Mutable Data Structures](https://www.cs.cmu.edu/~jcr/seplogic.pdf)\n- [Infer：分离逻辑与双向溯因](https://fbinfer.com/docs/separation-logic-and-bi-abduction/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 18
+}

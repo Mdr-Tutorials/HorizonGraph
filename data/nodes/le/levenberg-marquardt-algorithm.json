@@ -1,0 +1,39 @@
+{
+  "id": "levenberg-marquardt-algorithm",
+  "name": "Levenberg–Marquardt Algorithm",
+  "abbreviation": "LM",
+  "aliases": [
+    "列文伯格-马夸尔特算法",
+    "莱文贝格－马夸特算法",
+    "LM 算法",
+    "阻尼最小二乘法",
+    "Levenberg-Marquardt Algorithm"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "mathematical-optimization",
+    "computer-vision"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "optimization-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "gradient-descent",
+      "context": "阻尼系数较大时，更新接近沿负梯度方向的小步移动，用来在远离解时稳住迭代。"
+    }
+  ],
+  "summary": "求解非线性最小二乘的迭代法，用阻尼在梯度下降与高斯-牛顿间切换。",
+  "description": "拟合曲线时，常要调整参数，使模型预测与观测之差的平方和最小。模型对参数是线性的，一次求解就够；若参数出现在指数、三角函数等位置，便成了非线性最小二乘，只能反复修正。列文伯格-马夸尔特算法就是为这类问题设计的。\n\n它融合了两种思路。高斯-牛顿法把模型在当前点线性化，再解一个线性方程，接近答案时很快，离得远时却可能一步跨过头；梯度下降较稳，但后期缓慢。算法在方程中加入阻尼系数 λ：(JᵀJ+λI)h=Jᵀr，其中 J 是预测值对参数的雅可比矩阵，r 是观测值减去预测值的残差，h 是本次修正量。λ 大时步子小，方向接近负梯度；λ 小时则接近高斯-牛顿。一次更新若让误差变大，就拒绝它并调大 λ；若有改善，便调小 λ。\n\n另有一种常见变体用 JᵀJ 的对角元代替单位矩阵，以适应各参数量纲不同的情况。\n\n## 应当留意的地方\n\n算法找到的通常是局部极小，结果依赖初始猜测，可以从多个起点分别拟合再比较。它专门利用平方和结构，不是任意目标函数的通用优化器。计算机视觉中的相机标定和光束法平差都要最小化重投影误差，正属于它的典型用途。\n\n## 参考\n\n- [Gavin（杜克大学）：The Levenberg-Marquardt algorithm for nonlinear least squares curve-fitting problems](https://people.duke.edu/~hpgavin/lm.pdf)\n- [Wolfram MathWorld：Levenberg-Marquardt Method](https://mathworld.wolfram.com/Levenberg-MarquardtMethod.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 22
+}

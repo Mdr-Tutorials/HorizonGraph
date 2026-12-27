@@ -1,0 +1,55 @@
+{
+  "id": "greenplum",
+  "name": "Greenplum Database",
+  "abbreviation": "GPDB",
+  "aliases": [
+    "Greenplum 并行数据库",
+    "Greenplum",
+    "GPDB",
+    "Tanzu Greenplum"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "database-ecosystem",
+    "big-data-ecosystem"
+  ],
+  "domains": [
+    "databases",
+    "data-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-product"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "massively-parallel-processing",
+      "context": "表数据分布在各个 segment 上，协调节点生成计划后由它们同时执行。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "column-store",
+      "context": "追加优化表可以选择按列存放并压缩，适合只读取少数列的分析查询。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "volcano-iterator-model",
+      "context": "官方架构文档说明其执行引擎采用 Volcano 风格的物理算子树。"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "postgresql",
+      "context": "基于 PostgreSQL 开源代码修改而来，把多个 PostgreSQL 实例组织成一个数据库，第 7 版对应 PostgreSQL 12。"
+    }
+  ],
+  "summary": "基于 PostgreSQL 的大规模并行分析数据库，现归博通所有。",
+  "description": "Greenplum 是面向数据仓库和商业智能的分析型数据库。单台 PostgreSQL 处理多 TB 数据时受限于一台机器的 CPU、内存和磁盘，Greenplum 的办法是把许多 PostgreSQL 实例组合起来，对外仍表现为一个数据库。\n\n## 工作方式\n\n客户端连接到协调节点。它保存全局系统目录，负责解析 SQL 和生成并行计划，但不存放用户数据。数据按分布规则散落在多个 segment 上，每个 segment 处理自己的那一部分，通过内部网络交换中间结果。查询计划既可以由 PostgreSQL 传统优化器生成，也可以由 GPORCA 生成。表可以选择行存或列存。\n\n分布键选得不好，会让某些 segment 承担过多数据，整条查询就要等最慢的那个，这是使用中最常见的性能问题之一。\n\n## 归属与开源现状\n\nGreenplum 公司 2010 年被 EMC 收购，产品后来归入 Pivotal，2015 年开源；经 VMware 收购 Pivotal、博通收购 VMware 后，现由博通以 Tanzu Greenplum 的名称提供商业版。\n\n原开源仓库已于 2024 年 5 月归档，变为只读。由 Greenplum 原开发者创建的 Cloudberry 从开源版派生而来，后进入 Apache 孵化器，是另一个独立项目。\n\n## 参考\n\n- [Broadcom TechDocs：About the Greenplum Architecture](https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/7/greenplum-database/admin_guide-intro-arch_overview.html)\n- [GitHub：greenplum-db/gpdb-archive（已归档）](https://github.com/greenplum-db/gpdb-archive)\n- [Apache Cloudberry：Greenplum 沿革与分支说明](https://cloudberry.apache.org/blog/cloudberry-database-enters-the-apache-incubator/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/7/greenplum-database/admin_guide-intro-arch_overview.html",
+  "abstraction_level": "application_tool",
+  "popular": 40
+}

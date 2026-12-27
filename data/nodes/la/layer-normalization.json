@@ -1,0 +1,42 @@
+{
+  "id": "layer-normalization",
+  "name": "Layer Normalization",
+  "abbreviation": "LN",
+  "aliases": [
+    "层归一化",
+    "层规范化",
+    "LayerNorm"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "llm-agent-ecosystem"
+  ],
+  "domains": [
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "batch-normalization",
+      "context": "沿用归一化加可学习缩放平移的做法，把统计范围从批内改为单个样本内部，以摆脱对批大小的依赖。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "statistical-variance",
+      "context": "对单个样本在同一层内的各特征求均值与方差，再据此标准化。"
+    }
+  ],
+  "summary": "在单个样本内部对同层特征做标准化的网络层。",
+  "description": "批归一化要靠一批样本估计均值和方差，批太小、序列长短不一时都不好处理。Ba、Kiros 与 Hinton 在 2016 年换了统计方向：只看一个样本，用它在同一层里的所有特征计算均值和方差，归一化后再乘以可学习的增益、加上偏置。\n\n结果不受同批其他样本影响，批大小为 1 也能用，训练与推理执行同样的计算。论文最初关注循环网络，原版 Transformer 随后也采用了它；处理文本时，通常对每个 Token 的特征向量分别归一化。\n\n## 放在残差之前还是之后\n\n- **Post-LN**：先做残差相加，再归一化。原版 Transformer 属于这种，训练初期一般需要学习率预热。\n- **Pre-LN**：在进入注意力或前馈子层之前归一化，残差支路保持直通。2020 年的一项分析指出，它在初始化时梯度更平稳，可以去掉预热阶段。\n\n## RMSNorm\n\nRMSNorm 省去减均值的步骤，只除以特征的均方根，计算更简单。其作者的假设是，重新缩放比重新居中更重要。Llama 等大语言模型采用的就是这一变体，因此阅读模型代码时看到的“归一化层”未必是原始 LayerNorm。\n\n层归一化不是批归一化的全面替代：卷积视觉网络在批量充足时仍广泛使用后者。\n\n## 参考\n\n- [Ba、Kiros、Hinton：Layer Normalization](https://arxiv.org/abs/1607.06450)\n- [Xiong 等：On Layer Normalization in the Transformer Architecture](https://arxiv.org/abs/2002.04745)\n- [Zhang、Sennrich：Root Mean Square Layer Normalization](https://arxiv.org/abs/1910.07467)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 30
+}

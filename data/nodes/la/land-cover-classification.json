@@ -1,0 +1,47 @@
+{
+  "id": "land-cover-classification",
+  "name": "Land Cover Classification",
+  "aliases": [
+    "土地覆盖分类",
+    "地表覆盖分类",
+    "土地覆被分类",
+    "LULC 分类"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "geospatial-ecosystem"
+  ],
+  "domains": [
+    "remote-sensing",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "geospatial-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "remote-sensing",
+      "context": "以卫星或航空影像为主要输入，根据地物的光谱、纹理和时间变化判别类别。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "supervised-learning",
+      "context": "常见流程用已标注的样点训练分类器，再推广到整幅影像。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "random-forest",
+      "context": "随机森林是遥感分类中常用的分类器，综述比较中精度表现靠前。"
+    }
+  ],
+  "summary": "根据遥感影像判定每块地表属于森林、水体、建成区等哪一类的任务。",
+  "description": "一张卫星影像记录的只是各波段的亮度，规划部门想知道的却是哪里是林地、哪里是水面。土地覆盖分类就是把影像中的每个像元或地块标上类别，得到一张专题地图。\n\n## 覆盖不等于利用\n\n土地覆盖指地表上实际能看到的东西，例如草地、裸土、不透水面。土地利用指人们用这块地做什么。同样是草地，可能是牧场、球场或公园，影像上看起来差不多，用途却要靠规划资料或实地调查才能确定。许多论文把两者合写成 LULC，读结果时要看清类别表究竟按哪一种标准划分。\n\n## 一般流程\n\n先确定类别体系，例如联合国粮农组织的 LCCS 或美国 NLCD 的分级图例；再选取影像并做几何与大气校正；然后用标注样本训练分类器，如支持向量机、随机森林或神经网络；最后用独立样本检验精度。没有样本时，也可以先聚类再人工判读。\n\n欧洲空间局的 WorldCover 是现成产品的例子，它用 Sentinel-1 雷达和 Sentinel-2 光学数据制作了 2020、2021 年 10 米分辨率的全球地图。\n\n## 常见的坑\n\n- 一个像元里混有多种地物，边界处容易判错。\n- 作物、落叶林随季节变化，单张影像往往不够。\n- 总体精度高，不代表面积小的类别也准确，应分类别查看误差。\n- 两年的地图若类别体系或算法不同，直接相减会得到虚假的变化。\n\n## 参考\n\n- [NOAA：What is the difference between land cover and land use?](https://oceanservice.noaa.gov/facts/lclu.html)\n- [FAO：Land Cover Classification System（定义与概念）](https://www.fao.org/4/x0596e/x0596e01e.htm)\n- [Talukdar 等：Land-Use Land-Cover Classification by Machine Learning Classifiers](https://www.mdpi.com/2072-4292/12/7/1135)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 44
+}

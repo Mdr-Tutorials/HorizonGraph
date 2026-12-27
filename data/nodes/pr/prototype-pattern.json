@@ -1,0 +1,29 @@
+{
+  "id": "prototype-pattern",
+  "name": "Prototype Pattern",
+  "aliases": [
+    "原型模式",
+    "原型设计模式"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "software-design"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "design-pattern-concept"
+    }
+  ],
+  "summary": "通过复制现有对象来创建新对象的创建型模式。",
+  "description": "手里有一个配置了几十项参数的对象，想再要一个几乎一样的。逐个字段照抄会遇到两个麻烦：私有字段从外面读不到；而且必须知道它的具体类，代码就和那个类绑在一起了。\n\n原型模式把复制的责任交给对象自己。所有可复制的类实现同一个克隆方法，调用方只需说“给我一个你的副本”，不必关心对方究竟是哪个类。也可以预先准备一批配置好的样板对象放进登记表，需要时取出来复制，从而省掉许多只在初始参数上有差别的子类。《游戏编程模式》用怪物生成器举例：给生成器一只幽灵，它就能不断产出同样的幽灵。\n\n## 真正的难点：复制到多深\n\n- 浅拷贝只复制外层，内部引用仍指向原来的对象，改动副本里的列表会影响原件。\n- 深拷贝连同内部对象一起复制，但遇到循环引用可能陷入无限递归，也可能把本该共享的数据多复制一份。\n\n所以克隆方法要逐个字段想清楚：哪些该复制，哪些该共享，文件句柄、连接这类资源又该怎么处理。\n\n## 三个同名概念\n\nJavaScript 的原型是语言机制，对象在运行时沿原型链查找属性，属于基于原型的编程。产品设计中的原型是用来验证想法的样品。本条说的只是“复制对象”的设计手法。\n\n## 参考\n\n- [Refactoring.Guru：Prototype](https://refactoring.guru/design-patterns/prototype)\n- [Game Programming Patterns：Prototype](https://gameprogrammingpatterns.com/prototype.html)\n- [Python 文档：copy 模块的浅拷贝与深拷贝](https://docs.python.org/3/library/copy.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 32
+}

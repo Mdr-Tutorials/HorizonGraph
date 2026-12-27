@@ -1,0 +1,48 @@
+{
+  "id": "graphrag",
+  "name": "GraphRAG",
+  "aliases": [
+    "图检索增强生成",
+    "图谱增强 RAG",
+    "Graph RAG",
+    "基于图的 RAG"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "llm-agent-ecosystem",
+    "open-source-ai-ecosystem"
+  ],
+  "domains": [
+    "information-retrieval",
+    "knowledge-engineering",
+    "natural-language-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "information-retrieval-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "rag"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "knowledge-graph",
+      "context": "由语言模型从文档中抽取实体与关系，组成图索引供查询阶段使用。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "text-summarization",
+      "context": "为图中每个社区预先生成摘要，回答全局问题时再汇总各社区的部分答案。"
+    }
+  ],
+  "summary": "先把文档整理成实体关系图，再据此检索和生成答案的方法。",
+  "description": "普通 RAG 按相似度取出几段原文，适合回答“合同何时到期”这类答案集中在局部的问题。若问“这一千份访谈反复出现哪些主题”，没有哪几段能够代表整体。GraphRAG 就是为了补上这种全局视角。\n\n## 微软研究院的做法\n\n建索引时，语言模型逐块阅读文档，抽取实体、关系和事实陈述，合成一张图。随后用 Leiden 算法把联系紧密的节点划成多层社区，并提前为每个社区写好摘要。\n\n回答全局问题时，系统让每份社区摘要各自产生一个部分答案，再合并成最终回答，过程类似 map-reduce。论文在约一百万词元规模的语料上比较，发现答案的全面性和多样性优于向量 RAG。\n\n## 名称与边界\n\nGraphRAG 一词有两层用法：广义上指借助图结构检索的各种 RAG；狭义上指微软 2024 年论文及其同名开源库。那个库采用 MIT 许可证，仓库说明它是方法演示，不是微软正式支持的产品。\n\n代价主要在建索引：大量文本要经过模型抽取和摘要，仓库也特意提醒费用可能很高，应从小数据试起。抽取出的关系还会有遗漏或错误，并可能沿着摘要传到最终答案。如果问题大多是查找单条事实，普通检索往往更简单；论文的优势只针对全局归纳类问题，不能推广到所有场景。\n\n## 参考\n\n- [From Local to Global: A Graph RAG Approach to Query-Focused Summarization](https://arxiv.org/abs/2404.16130)\n- [microsoft/graphrag 仓库](https://github.com/microsoft/graphrag)\n- [GraphRAG 文档](https://microsoft.github.io/graphrag/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 44
+}

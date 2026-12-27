@@ -1,0 +1,46 @@
+{
+  "id": "client-side-prediction",
+  "name": "Client-Side Prediction",
+  "aliases": [
+    "客户端预测",
+    "客户端侧预测",
+    "Client Prediction"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "game-runtime-ecosystem"
+  ],
+  "domains": [
+    "game-development",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "game-runtime-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "game-state-synchronization",
+      "context": "以服务器下发的权威状态为准，对本地提前算出的结果进行校正。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "client-server",
+      "context": "依赖服务器持有最终裁决权的客户端—服务器结构，客户端只能提前猜测自己的结果。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "rollback-netcode",
+      "context": "两者都用预测掩盖延迟；回滚网络代码在对等各端重演整局状态，客户端预测以服务器的权威结果校正本地玩家。"
+    }
+  ],
+  "summary": "本地先执行玩家操作、收到服务器结果后再校正的延迟掩盖技术。",
+  "description": "网络游戏里按下前进键，如果要等服务器确认后角色才动，玩家就会觉得手感发黏。客户端预测的办法是先斩后奏：本地立即按同样的规则移动角色，同时把输入发给服务器，等权威结果回来再核对。\n\n## 服务器和解\n\n难点不在预测，而在纠错。假设往返延迟 200 毫秒，服务器发回的位置对客户端来说已经是过去的状态，直接套用会把角色拽回去。通行做法称为服务器和解（Server Reconciliation）：\n\n1. 客户端给每次输入编号，并缓存近期的输入与状态。\n2. 收到权威状态后，丢弃已被确认的旧记录。\n3. 从权威状态出发，把尚未确认的输入重新模拟一遍，得到新的当前位置。\n\n若两边规则一致，重算结果与原预测相同，玩家毫无察觉；若角色被击退或撞到别人，就会出现一次修正，通常再用平滑处理掩盖跳动。\n\n## 代价与边界\n\n每收到一次快照都可能要重跑若干帧，会消耗 CPU。预测通常只针对玩家自己的角色，因为别人的输入本地并不知道，其他角色多用插值显示。它也没有消除延迟，只是把延迟藏了起来：命中判定等由服务器裁决的结果仍需等待。\n\nJohn Carmack 在 QuakeWorld 开发时描述过这种改动。它与“让客户端说了算”有本质区别，服务器始终保留最终决定权，否则玩家可以谎报位置作弊。\n\n## 参考\n\n- [Glenn Fiedler：程序员需要了解的游戏网络知识](https://gafferongames.com/post/what_every_programmer_needs_to_know_about_game_networking/)\n- [Unity Netcode for Entities：预测简介](https://docs.unity3d.com/Packages/com.unity.netcode@1.5/manual/intro-to-prediction.html)\n- [Unreal Engine：角色移动组件的网络移动](https://dev.epicgames.com/documentation/en-us/unreal-engine/understanding-networked-movement-in-the-character-movement-component-for-unreal-engine)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 30
+}

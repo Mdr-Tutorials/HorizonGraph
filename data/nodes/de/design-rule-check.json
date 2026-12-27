@@ -1,0 +1,43 @@
+{
+  "id": "design-rule-check",
+  "name": "Design Rule Checking",
+  "abbreviation": "DRC",
+  "aliases": [
+    "设计规则检查",
+    "DRC",
+    "Design Rule Check",
+    "版图设计规则检查"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "digital-design",
+    "semiconductor-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "digital-design-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "process-design-kit",
+      "context": "线宽、间距等检查规则由代工厂随工艺设计套件给出，不同工艺各不相同。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "gdsii",
+      "context": "检查工具读入版图文件中的各层图形，再逐条对照晶圆厂给出的几何规则。"
+    }
+  ],
+  "summary": "检查芯片版图的几何图形是否满足制造工艺规则的验证步骤。",
+  "description": "设计规则检查（DRC）是流片前的一道版图验证：软件逐层检查图形的尺寸和相对位置，看是否符合代工厂规定的几何规则。光刻、刻蚀等工艺都有精度限制，线条画得太细可能断开，两条线靠得太近可能粘连，规则就是把这些制造能力翻译成可以自动判断的条件。\n\n## 规则长什么样\n\n基本规则包括最小线宽、最小间距和一层图形对另一层的包围量。以开源的 SKY130 工艺为例，文档按阱、扩散区、多晶硅、各层金属和通孔分别列出规则，还包括天线规则，防止制造过程中长导线积累电荷而损伤栅极。\n\n检查程序通常是一段脚本：先用布尔运算从原始图层推导出有意义的区域，例如“有源区与多晶硅重叠处就是栅极”，再对这些区域测量宽度和间距，把违规位置标记出来，供设计者逐个修改。\n\n## 通过 DRC 意味着什么\n\n只说明图形可以按该工艺制造，并不说明电路正确。漏接一根线、把两个信号接反，图形仍可能完全合规；连接是否与电路图相符，要靠版图与电路图一致性检查（LVS）。换一种工艺，规则随之改变，原来合格的版图也要重新检查。\n\n电路板设计软件里同样有名为 DRC 的功能，思路相近，只是检查对象换成走线、焊盘和钻孔。\n\n## 参考\n\n- [SkyWater SKY130 Process Design Rules](https://skywater-pdk.readthedocs.io/en/main/rules.html)\n- [KLayout 手册：Design Rule Checks (DRC) Basics](https://www.klayout.de/doc-qt5/manual/drc_basic.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 16
+}

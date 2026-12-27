@@ -1,0 +1,42 @@
+{
+  "id": "depth-estimation",
+  "name": "Depth Estimation",
+  "aliases": [
+    "深度估计",
+    "单目深度估计",
+    "Monocular Depth Estimation",
+    "MDE"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "computer-vision",
+    "autonomous-driving"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "computer-vision-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cnn",
+      "context": "2014 年 Eigen 等人的单目方法用一个卷积网络粗略预测全局深度，再用另一个作局部细化。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "stereo-vision",
+      "context": "输入为双目图像时，通过左右匹配得到视差并换算深度；双目图像对也可用来监督单目网络的训练。"
+    }
+  ],
+  "summary": "从图像推断每个像素到相机距离的视觉任务，常以单张图为输入。",
+  "description": "照片把三维场景压到平面上，距离信息随之丢失。深度估计要把它补回来，输出一张与图像对应的深度图。双目或多视图可以依靠几何三角化；单目深度估计只有一张图，必须借助透视、遮挡、物体常见大小、纹理疏密等线索，因而主要靠从数据中学习。\n\n## 相对深度与度量深度\n\n单张图存在尺度歧义：近处的小模型与远处的真房子可能拍出相同画面。相对深度只回答谁近谁远，或给出差一个未知缩放与平移的数值；度量深度则直接以米为单位。把相对深度图当成实际距离使用，是最常见的误用。\n\n训练数据也由此分成几路。激光雷达和深度相机能给出真值，但采集昂贵且往往稀疏；[自监督方法](https://arxiv.org/abs/1806.01260) 用预测的深度把一帧图像重投影到另一帧，以重建误差作信号，所需的只是双目图像或视频。MiDaS 设计了对深度范围和尺度不敏感的损失，使标注口径不同的数据集能够混合训练；[Depth Anything](https://arxiv.org/abs/2401.10891) 又加入约 6200 万张自动标注的图像来扩大覆盖面。\n\n结果看起来平滑，不代表数值可靠。镜面、玻璃、天空以及与训练数据差异较大的相机视角都容易出错，用于避障等安全场景时仍需测距传感器或几何方法校验。\n\n## 参考\n\n- [Depth Map Prediction from a Single Image using a Multi-Scale Deep Network](https://arxiv.org/abs/1406.2283)\n- [Towards Robust Monocular Depth Estimation（MiDaS）](https://arxiv.org/abs/1907.01341)\n- [Transformers 文档：单目深度估计](https://huggingface.co/docs/transformers/tasks/monocular_depth_estimation)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 34
+}

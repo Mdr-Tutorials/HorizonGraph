@@ -1,0 +1,46 @@
+{
+  "id": "bounding-volume-hierarchy",
+  "name": "Bounding Volume Hierarchy",
+  "aliases": [
+    "层次包围盒",
+    "包围体层次结构",
+    "包围盒层次结构",
+    "BVH",
+    "BVH 树"
+  ],
+  "type": "concept",
+  "abbreviation": "BVH",
+  "ecosystems": [
+    "graphics_gaming",
+    "gpu-computing"
+  ],
+  "domains": [
+    "graphics",
+    "data-structures-and-algorithms",
+    "game-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-structure"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "axis-aligned-bounding-box",
+      "context": "节点通常存放轴对齐包围盒，以极少的比较判断光线或物体能否跳过整棵子树。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "kd-tree",
+      "context": "两者都能加速光线求交：BVH 划分图元集合，k-d 树划分空间；BVH 构建更快，k-d 树的子区域互不重叠。"
+    }
+  ],
+  "summary": "把物体逐层装入包围体的树结构，用于加速光线求交与碰撞查询。",
+  "description": "一条光线可能要面对上百万个三角形，逐个求交代价太高。层次包围盒（BVH）把物体按远近分组：叶节点存放图元，每个内部节点记录一个能完整罩住其下所有图元的包围体，根节点罩住整个场景。查询时若光线没有碰到某节点的包围体，它下面的整棵子树都可以跳过。碰撞检测同理，只是把“光线”换成另一个物体的包围体。\n\n## 构建质量\n\n包围体可以是任意形状，实践中多用轴对齐包围盒，因为求交只需几次比较。真正影响速度的是如何分组：随意对半分会让兄弟节点大面积重叠，遍历时两边都得进。表面积启发式（SAH）依据“随机光线命中外层包围体后，再命中内层的概率等于两者表面积之比”来估算代价，选择较便宜的划分；线性 BVH 一类方法则牺牲部分质量，换取更快、更易并行的构建。\n\n## 与空间划分的差别\n\nk-d 树和八叉树切分的是空间，一个图元可能横跨多个区域而被重复测试；BVH 切分的是图元集合，每个图元只出现一次，所以节点数有上限：每叶一个图元的二叉 BVH 恰有 `2n−1` 个节点。代价是兄弟节点的包围体可以相交。按 PBRT 的说明，BVH 比 k-d 树建得更快，数值上也更稳健。\n\n另外，动作捕捉领域的 `.bvh` 文件是一种骨骼动画格式，只是缩写相同。\n\n## 参考\n\n- [PBRT 第 4 版：Bounding Volume Hierarchies](https://pbr-book.org/4ed/Primitives_and_Intersection_Acceleration/Bounding_Volume_Hierarchies)\n- [NVIDIA：Thinking Parallel, Part II: Tree Traversal on the GPU](https://developer.nvidia.com/blog/thinking-parallel-part-ii-tree-traversal-gpu/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

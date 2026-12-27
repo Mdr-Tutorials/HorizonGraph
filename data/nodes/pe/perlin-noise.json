@@ -1,0 +1,37 @@
+{
+  "id": "perlin-noise",
+  "name": "Perlin Noise",
+  "aliases": [
+    "柏林噪声",
+    "佩林噪声",
+    "Perlin 噪声"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "graphics_gaming"
+  ],
+  "domains": [
+    "graphics",
+    "game-development",
+    "creative-coding"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "algorithm"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "hash-function",
+      "context": "用排列表把整数格点坐标散列成索引，从而为每个格点取得固定的伪随机梯度。"
+    }
+  ],
+  "summary": "由 Ken Perlin 提出的梯度噪声算法，生成平滑连续的伪随机函数。",
+  "description": "逐点取随机数，得到的是电视雪花一样的画面，而云、大理石、起伏的地面需要“随机但相邻处相近”的数值。Perlin Noise 就是产生这种数值的函数：输入一个坐标，输出一个随位置平滑变化的数，同样的坐标永远得到同样的结果。中文常写作“柏林噪声”，名字来自作者 Ken Perlin，与柏林市无关。据 Perlin 本人记述，初版 1983 年开始使用，1985 年正式发表；1997 年他因此获美国电影艺术与科学学院的技术成就奖。\n\n## 怎样算出来\n\n在整数格点上各放一个伪随机梯度向量，格点坐标经排列表散列后决定取哪一个。对空间中任意一点，找出包围它的格点（三维是 8 个），用各格点的梯度与“格点到该点的位移”做点积，再用平滑曲线插值合并。所有格点处的噪声值因此都是 0。\n\n2002 年的改进版换掉了两处：插值曲线由 `3t²−2t³` 改为 `6t⁵−15t⁴+10t³`，消除格子边界上二阶导数的不连续；梯度改从 12 个固定方向中选取，减少方向性结块。\n\n## 使用时要留意\n\n单层噪声的起伏尺度大致单一，看上去像均匀的鼓包；地形、火焰等效果通常把多层不同频率、不同振幅的噪声相加，这种叠加是另外一步，不属于噪声函数本身。它也不同于直接在格点上放随机数再插值的“值噪声”。输出可由坐标重现，不能拿来生成密钥。\n\n## 参考\n\n- [Ken Perlin：Improving Noise](https://mrl.cs.nyu.edu/~perlin/paper445.pdf)\n- [GPU Gems 第 5 章：Implementing Improved Perlin Noise](https://developer.nvidia.com/gpugems/gpugems/part-i-natural-effects/chapter-5-implementing-improved-perlin-noise)\n- [Ken Perlin：Noise and Turbulence（获奖说明）](https://mrl.cs.nyu.edu/~perlin/doc/oscar.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 44
+}

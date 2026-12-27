@@ -1,0 +1,45 @@
+{
+  "id": "aloha-protocol",
+  "name": "ALOHA",
+  "aliases": [
+    "ALOHA 协议",
+    "ALOHA",
+    "纯 ALOHA",
+    "时隙 ALOHA",
+    "Slotted ALOHA",
+    "ALOHAnet"
+  ],
+  "type": "protocol",
+  "ecosystems": [
+    "networking_security"
+  ],
+  "domains": [
+    "networking",
+    "telecommunications",
+    "computer-history"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "network-protocol"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "automatic-repeat-request",
+      "context": "收不到确认就判定发生冲突，等待随机时间后重发。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "packet-switching",
+      "context": "各站把数据切成分组，在共享无线信道上独立发送。"
+    }
+  ],
+  "summary": "想发就发、冲突后随机等待重传的早期共享信道接入协议。",
+  "description": "ALOHA 出自夏威夷大学。那里的校区分散在各个岛上，Norman Abramson 领导的团队想用无线电让终端访问中心计算机。网络在 1971 年 6 月投入使用，留下的核心遗产是一条很简单的规则：不必事先分配信道，有数据就发，撞上了再说。\n\n## 纯 ALOHA 与时隙 ALOHA\n\n站点发送后等待确认，超时未收到就视为冲突，随机等待一段时间再重发；随机化是为了避免双方再次同时开口。\n\n一帧发送期间以及之前一个帧长内，只要有别的帧开始发送就会相撞，所以纯 ALOHA 的“脆弱期”是两个帧时。设总负载为 G，吞吐率为 S = G·e^(−2G)，最高约 18.4%。时隙 ALOHA 规定只能在时隙起点发送，脆弱期减半，公式变为 S = G·e^(−G)，上限翻倍到约 36.8%，代价是全网需要对齐时间。\n\n## 影响与局限\n\n以太网的设计者借用了其中的随机重传，并加入“先听再发、边发边听”，由此形成 CSMA/CD。ALOHA 完全不监听信道，负载升高后冲突重传会挤占容量，因此不适合持续的大流量；在用户多、各自只偶尔发一小段数据的场合，例如申请接入信道时，它仍然实用。上面的吞吐率以泊松到达和定长帧为前提，不能直接当成实际网络的指标。\n\n## 参考\n\n- [IEEE Spectrum：ALOHAnet 与随机接入协议](https://spectrum.ieee.org/alohanet-introduced-random-access-protocols-to-the-computing-world)\n- [CMU 无线网络课程讲义：MAC 与 ALOHA（PDF）](https://www.cs.cmu.edu/~prs/wirelessS21/handouts/L7-MAC.pdf)\n- [夏威夷大学：ALOHAnet 获 IEEE Milestone 认定](https://www.hawaii.edu/news/2020/10/13/alohanet-honored-as-engineering-milestone/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "kernel_os",
+  "popular": 30
+}

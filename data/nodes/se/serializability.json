@@ -1,0 +1,63 @@
+{
+  "id": "serializability",
+  "name": "Serializability",
+  "aliases": [
+    "可串行化",
+    "可序列化",
+    "串行化",
+    "可串行性",
+    "Serializable"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "domains": [
+    "databases",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "consistency-model",
+      "context": "它是面向多对象事务的一致性模型，要求存在一个能解释全部结果的串行顺序。"
+    },
+    {
+      "relation_type": "governs",
+      "target_id": "concurrency-control",
+      "context": "并发控制算法是否正确，通常以产生的调度是否可串行化来衡量。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "topological-sort",
+      "context": "冲突优先图无环时，对它做拓扑排序即可得到一个等价的串行顺序。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "snapshot-isolation",
+      "context": "两者是隔离强度上的取舍：快照隔离的读不被写阻塞，但允许写偏斜。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "two-phase-locking",
+      "context": "两阶段锁的规则正是为了保证冲突可串行化，先懂目标才懂规则。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "write-skew",
+      "context": "写偏斜之所以算异常，是因为结果不等价于任何一种串行执行，需要先有可串行化这把尺子。"
+    }
+  ],
+  "summary": "并发事务的结果等价于按某个顺序逐个执行的性质。",
+  "description": "一个事务单独运行时能保持数据正确，那么一个接一个地运行也不会出错。但逐个执行太慢，数据库要让它们交错进行。可串行化给出了判断交错是否安全的标准：只要最终效果与某一种“排队执行”的顺序相同，这次并发就算正确。至于是哪一种顺序，并不限定。\n\n## 如何判断\n\n常用的是冲突可串行化。两个事务访问同一数据且至少有一个是写，就构成冲突。以事务为点，从先访问的一方向后访问的一方画箭头，得到优先图；图中没有环，调度就是冲突可串行化的，按拓扑顺序排出来便是等价的串行顺序。视图可串行化的条件更宽，但实践中较少直接检查。\n\n## 与线性一致性的区别\n\n两个词常被混淆。可串行化针对事务，一个事务可以读写多个对象；它不要求遵守真实时间，先提交的写入，后开始的事务在理论上仍可能看不到。线性一致性针对单个对象上的单次操作，要求操作一旦完成，后续操作都能看到。两者同时满足时，叫严格可串行化。\n\n## 名称陷阱\n\nSQL 标准同时定义了名为 SERIALIZABLE 的隔离级别。有人以为没有脏读、不可重复读和幻读就等于可串行化，1995 年的论文专门指出这是误解：快照隔离下看不到严格意义上的这三种异常，却仍会出现写偏斜。\n\n## 参考\n\n- [Jepsen：Serializability](https://jepsen.io/consistency/models/serializable)\n- [Database System Concepts 第 7 版第 17 章课件：事务](https://www.db-book.com/slides-dir/PDF-dir/ch17.pdf)\n- [A Critique of ANSI SQL Isolation Levels（Berenson 等，1995）](https://arxiv.org/abs/cs/0701157)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 28
+}

@@ -1,0 +1,52 @@
+{
+  "id": "federated-learning",
+  "name": "Federated Learning",
+  "aliases": [
+    "联邦学习",
+    "联合学习",
+    "联邦机器学习"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "machine-learning",
+    "privacy-and-compliance",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "machine-learning-method"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "distributed-training",
+      "context": "同样由多方协作训练一个模型，特点是数据留在各参与方、分布不均且连接不稳定。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "stochastic-gradient-descent",
+      "context": "在联邦平均算法中，各参与方先在本地做若干步随机梯度下降，再上传更新。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "differential-privacy",
+      "context": "可对更新做裁剪并加噪，限制单个用户对最终模型的影响。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "secure-multi-party-computation",
+      "context": "可用安全聚合让服务器只看到更新之和，看不到某一方的更新。"
+    }
+  ],
+  "summary": "数据留在各参与方本地，只交换模型更新来共同训练模型的方法。",
+  "description": "手机里的输入记录、各家医院的病历对训练模型很有价值，却往往不便或不能集中到一处。联邦学习把方向反过来：不是把数据搬到模型那里，而是把模型发到数据所在之处。这个名称由 McMahan 等人在 2016 年公开的论文中提出。\n\n## 一轮训练\n\n中央服务器选出一批参与方并下发当前模型；各方用本地数据训练几步，只把参数更新传回；服务器加权平均后得到新模型，再开始下一轮。这就是联邦平均（FedAvg）。让本地多算几步，是为了减少通信轮数，因为通信往往才是瓶颈。\n\n参与方可以是大量手机（跨设备），也可以是少数机构（跨机构）。各方数据量悬殊、分布不同，是它有别于机房内分布式训练的主要难点。\n\n## 不共享原始数据不等于隐私达标\n\n模型更新本身携带训练数据的信息。美国国家标准与技术研究院（NIST）的文章指出，攻击者既可以针对训练中共享的更新下手，也可以从训练完成的模型中提取信息；已有研究在实验中仅凭梯度就还原出了训练图像和文本。因此通常要叠加安全聚合、差分隐私和访问控制。\n\n法律上也不能一概而论。更新是否属于个人信息、处理是否有合法依据、用户能否撤回同意，都要按所在法域和具体方案判断，采用联邦学习并不自动免除这些义务。此外，恶意参与方可能上传有毒更新，这也需要单独防范。\n\n## 参考\n\n- [McMahan 等：Communication-Efficient Learning of Deep Networks from Decentralized Data（arXiv）](https://arxiv.org/abs/1602.05629)\n- [NIST：Privacy Attacks in Federated Learning](https://www.nist.gov/blogs/cybersecurity-insights/privacy-attacks-federated-learning)\n- [Zhu 等：Deep Leakage from Gradients（arXiv）](https://arxiv.org/abs/1906.08935)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 44
+}

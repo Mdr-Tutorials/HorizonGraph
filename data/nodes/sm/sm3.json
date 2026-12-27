@@ -1,0 +1,42 @@
+{
+  "id": "sm3",
+  "name": "SM3",
+  "aliases": [
+    "SM3 密码杂凑算法",
+    "国密 SM3",
+    "国密算法",
+    "商密 SM3",
+    "GB/T 32905",
+    "GM/T 0004"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "cryptography-pki-ecosystem"
+  ],
+  "domains": [
+    "cryptography"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "supply-chain-specification"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "cryptographic-hash-function"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "wang-xiaoyun",
+      "context": "王小云等人设计了该算法，她也是 GB/T 32905-2016 的起草人之一。"
+    }
+  ],
+  "summary": "中国国家标准中的密码杂凑算法，输出 256 位摘要。",
+  "description": "SM3 把任意消息压缩成 256 位的杂凑值，用来检验数据是否被改动，也用于数字签名、消息认证码和随机数生成。中文标准把这类函数称为“杂凑算法”，与日常说的“哈希函数”是同一回事。\n\n它由王小云等人设计，2010 年公开，2012 年成为密码行业标准 GM/T 0004，2016 年发布为国家标准 GB/T 32905，之后也被纳入国际标准 ISO/IEC 10118-3。\n\n内部采用 Merkle–Damgård 结构：消息先填充到 512 位的整数倍，再逐块送入压缩函数，每一块都更新 256 位的链接变量，最后一次的结果就是摘要。整体骨架与 SHA-256 相近，但步函数更复杂，消息字之间的依赖也更强。\n\n两者摘要长度相同，却是不同的函数，同一输入得到的结果毫无关系，系统迁移时必须同时更换算法标识和校验值。还要注意，SM3 和其他通用杂凑函数一样以快为目标，直接拿来存储用户口令并不合适，那是 Argon2 一类慢函数的工作。\n\n## 参考\n\n- [IETF 草案：SM3 密码杂凑函数](https://datatracker.ietf.org/doc/html/draft-sca-cfrg-sm3-02)\n- [RFC 8998：SM 算法简介](https://www.rfc-editor.org/rfc/rfc8998.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "runtime_vm",
+  "popular": 42
+}

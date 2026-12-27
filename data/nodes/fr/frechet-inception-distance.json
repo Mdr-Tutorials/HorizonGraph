@@ -1,0 +1,42 @@
+{
+  "id": "frechet-inception-distance",
+  "name": "Fréchet Inception Distance",
+  "abbreviation": "FID",
+  "aliases": [
+    "弗雷歇起始距离",
+    "弗雷歇 Inception 距离",
+    "FID 分数"
+  ],
+  "type": "metric",
+  "ecosystems": [
+    "open-source-ai-ecosystem"
+  ],
+  "domains": [
+    "computer-vision",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ml-evaluation-metric"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "normal-distribution",
+      "context": "把真实图像与生成图像的 Inception 特征各自近似为多维高斯分布，只用均值和协方差计算距离。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "wasserstein-distance",
+      "context": "把两组特征各近似为高斯分布，计算二者之间二阶 Wasserstein 距离的平方。"
+    }
+  ],
+  "summary": "比较生成图像与真实图像特征分布差距的指标，越低越好。",
+  "description": "FID 给一批生成图像打分，而不是给某一张图打分。它问的是：这批图在特征空间里的分布，与真实图像的分布相差多远？数值越低表示越接近，两组统计量完全相同时为 0。\n\n计算分三步。先用在 ImageNet 上预训练的 Inception-v3 网络提取特征，再分别求真实图像与生成图像特征的均值和协方差，最后把两组特征都当作多维高斯分布，求二者之间弗雷歇距离（即二阶 Wasserstein 距离）的平方。该指标由 2017 年提出 TTUR 训练规则的论文引入，论文当时用 50,000 张生成图像估计统计量。\n\n## 读数时要小心\n\n- **样本量**：有限样本下的 FID 是有偏估计，偏差还随生成器而变。用 1 万张算出的值不能与用 5 万张算出的值直接比较，即使张数相同，也不能保证模型之间的比较公平。\n- **特征提取器**：分数依赖 Inception-v3 学到的特征。后续研究指出，它难以代表现代文生图模型的丰富内容，高斯假设也未必成立，有时会与人的判断相反。\n- **预处理**：缩放时是否抗锯齿、是否经过 JPEG 压缩，都会改变结果，见[关于图像缩放混叠的研究](https://arxiv.org/abs/2104.11222)。\n\nFID 也不检查图像是否符合提示词，因此评估文生图还需要图文一致性指标或人工评价。\n\n## 参考\n\n- [GANs Trained by a Two Time-Scale Update Rule Converge to a Local Nash Equilibrium](https://arxiv.org/abs/1706.08500)\n- [Effectively Unbiased FID and Inception Score and where to find them](https://arxiv.org/abs/1911.07023)\n- [Rethinking FID: Towards a Better Evaluation Metric for Image Generation](https://arxiv.org/abs/2401.09603)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

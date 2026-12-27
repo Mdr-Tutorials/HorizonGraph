@@ -1,0 +1,34 @@
+{
+  "id": "log-structured-file-system",
+  "name": "Log-Structured File System",
+  "abbreviation": "LFS",
+  "aliases": [
+    "日志结构文件系统",
+    "Log-Structured Filesystem"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "operating_systems"
+  ],
+  "domains": [
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "os-mechanism"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "file-system"
+    }
+  ],
+  "summary": "把所有修改顺序追加到一条日志中的文件系统设计。",
+  "description": "日志结构文件系统把数据和元数据的所有修改都按顺序追加到日志末尾，整块磁盘就是一条日志。John Ousterhout 与 Fred Douglis 在 1988 年的技术报告中论证了这一思路，Mendel Rosenblum 与 Ousterhout 随后做出原型 Sprite LFS，并在 1991 年的论文中介绍了完整设计。\n\n出发点是对负载的判断：内存越来越大，读请求大多能被缓存挡住，落到磁盘上的将以写为主；而传统文件系统写一个小文件要分别更新数据、inode、目录等多处，时间大半花在寻道上。把许多小修改攒起来一次顺序写出，就省掉了这些寻道。\n\n## 找回数据\n\n数据每次修改都写到新位置，inode 也跟着搬家。系统因此维护一张 inode 映射表，记录每个 inode 的最新地址；映射表本身也写进日志，它的位置由磁盘上固定的检查点区域指出。崩溃后只需从检查点出发检查最近一段日志，不必扫描全盘。\n\n## 清理的代价\n\n旧版本数据会留下空洞。磁盘被划成大段，清理程序读出几个段，把仍有效的数据紧凑地写到新段，再把旧段整体腾空。磁盘越满，每段里的有效数据越多，搬运成本越高，这是该设计的主要难点。\n\n## 别与这些混淆\n\next4、NTFS 属于日志文件系统（journaling），日志只临时记录修改，而且通常只记元数据，文件内容仍存放在日志之外；在 LFS 里日志就是数据的唯一归宿。它与管理大文件的 Git LFS 也只是缩写相同。面向闪存的 F2FS 沿用了这一思路，并着力降低清理开销。\n\n## 参考\n\n- [Rosenblum 与 Ousterhout：The Design and Implementation of a Log-Structured File System](https://people.eecs.berkeley.edu/~brewer/cs262/LFS.pdf)\n- [Ousterhout 与 Douglis（1988）：Beating the I/O Bottleneck](https://www2.eecs.berkeley.edu/Pubs/TechRpts/1988/5760.html)\n- [Linux 内核文档：F2FS](https://docs.kernel.org/filesystems/f2fs.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "kernel_os",
+  "popular": 18
+}

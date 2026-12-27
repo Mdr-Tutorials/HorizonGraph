@@ -1,0 +1,46 @@
+{
+  "id": "critical-rendering-path",
+  "name": "Critical Rendering Path",
+  "aliases": [
+    "关键渲染路径",
+    "浏览器渲染流程",
+    "关键呈现路径"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "browser-engine-ecosystem",
+    "web_frontend"
+  ],
+  "domains": [
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "web-frontend-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dom",
+      "context": "第一步把 HTML 解析成文档对象模型，后续步骤都以它为输入。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "css-box-model",
+      "context": "布局阶段按各层盒子的尺寸计算元素的大小和位置。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "largest-contentful-paint",
+      "context": "知道哪些资源会推迟首次渲染，才能解释并改善最大内容出现的时间。"
+    }
+  ],
+  "summary": "浏览器把 HTML、CSS 和脚本变成首屏像素所经过的步骤。",
+  "description": "输入网址到看见页面之间，浏览器要完成一连串工作。这条从代码到像素的必经之路叫关键渲染路径，首屏优化大多是在缩短它。\n\n主要步骤依次是：\n\n- 解析 HTML，建立文档对象模型（DOM）。\n- 解析 CSS，建立 CSS 对象模型（CSSOM）。\n- 执行会改动前两者的脚本。\n- 把两棵树合并成渲染树，`display: none` 的元素不会进入。\n- 布局：算出每个元素的大小和位置。\n- 绘制与合成：填充像素，再把各层叠到屏幕上。\n\nHTML 可以边收边解析，CSS 则不同。后面的规则可能覆盖前面的，浏览器通常要等样式处理完才开始渲染，所以说 CSS 会阻塞渲染；没有加 `defer` 或 `async` 的外部脚本还会暂停 HTML 解析。优化思路由此而来：减少首屏必需的资源，缩小它们的体积，推迟其余部分。\n\n## 回流与重绘\n\n页面显示之后，这条路径仍会被部分重走。改动宽高、字体或增删节点会触发重新布局，称为回流；只改颜色之类不影响几何尺寸的属性，跳过布局直接重画，称为重绘。回流之后往往还要重绘，开销更大。应把多次修改合并，并避免在循环里交替读写尺寸。动画优先使用 `transform` 和 `opacity`，它们通常只需合成。\n\n它描述的是首次渲染的过程，不包含全部加载工作：图片一般不会阻塞首次渲染，却可能决定主要内容何时出现。\n\n## 参考\n\n- [MDN：关键渲染路径](https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Critical_rendering_path)\n- [web.dev：理解关键路径](https://web.dev/learn/performance/understanding-the-critical-path)\n- [MDN 术语表：Reflow](https://developer.mozilla.org/en-US/docs/Glossary/Reflow)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "runtime_vm",
+  "popular": 28
+}

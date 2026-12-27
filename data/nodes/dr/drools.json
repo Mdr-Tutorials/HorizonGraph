@@ -1,0 +1,57 @@
+{
+  "id": "drools",
+  "name": "Drools",
+  "aliases": [
+    "Drools 规则引擎",
+    "Drools 业务规则引擎",
+    "JBoss Drools"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "jvm-ecosystem",
+    "enterprise_industry"
+  ],
+  "domains": [
+    "knowledge-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "rule-engine",
+      "context": "把工作内存中的事实与规则条件匹配，再执行规则动作。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "rete-algorithm",
+      "context": "默认的 Phreak 算法由 Rete 及其面向对象变体 ReteOO 演化而来。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "backward-chaining",
+      "context": "规则可通过查询以目标驱动方式求证，与前向链混合使用。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "java",
+      "context": "事实以 Java 对象插入会话，应用通过 Java API 调用引擎。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "apache-software-foundation",
+      "context": "作为 Apache KIE 的组成部分，在 Apache 孵化器中治理。"
+    }
+  ],
+  "summary": "Java 平台上的开源业务规则引擎，现属 Apache KIE 孵化项目。",
+  "description": "贷款审批、运费计算这类逻辑变化频繁，散落在代码的 if 语句里既难核对也难修改。Drools 把它们抽成独立的规则：每条写明条件和动作，由引擎判断何时触发。\n\n运行时有两块主要存储。规则放在生产内存；业务数据作为“事实”插入工作内存。引擎把两者匹配，条件满足的规则进入议程，按优先级等策略依次执行。执行中若改动了事实，可能又激活别的规则。除了专用的规则语言 DRL，它也支持决策表和 DMN 决策模型。\n\n## 匹配算法\n\n早期版本基于 Rete，后来改用 Phreak。Rete 一有数据变化就急着算出全部部分匹配；Phreak 则推迟计算，先挑出最可能执行的规则再求值，官方文档称它在大型系统中伸缩性更好。惰性求值也带来少数需要留意的行为差异，可用注解要求立即传播。\n\n## 项目归属\n\nDrools 与 jBPM、OptaPlanner、Kogito 同属 KIE 社区，该项目于 2023 年 1 月进入 Apache 孵化器，因此官网显示为 “Apache KIE (incubating)”。孵化状态说明其治理流程尚在过渡，并不直接反映代码成熟度。\n\n规则多了以后，彼此的触发关系会变得难以预料。只有几条稳定判断时，普通代码往往更清楚。\n\n## 参考\n\n- [Drools 文档：规则引擎](https://docs.drools.org/latest/drools-docs/drools/rule-engine/index.html)\n- [Apache 孵化器：KIE 状态](https://incubator.apache.org/projects/kie.html)\n- [Apache KIE 主页](https://kie.apache.org/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.drools.org/",
+  "abstraction_level": "application_tool",
+  "popular": 25
+}

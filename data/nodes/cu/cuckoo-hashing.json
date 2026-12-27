@@ -1,0 +1,40 @@
+{
+  "id": "cuckoo-hashing",
+  "name": "Cuckoo Hashing",
+  "aliases": [
+    "布谷鸟哈希",
+    "布谷鸟散列",
+    "杜鹃哈希",
+    "Cuckoo Hash"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "data-structures-and-algorithms"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-structure"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "hash-table"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "hash-function",
+      "context": "用两个独立选取的哈希函数为每个键给出两个候选位置，成环时更换函数重建。"
+    }
+  ],
+  "summary": "每个键只有两个候选位置、插入时可把旧键挤走的哈希表方案。",
+  "description": "链地址法和线性探测在平均情况下很快，但某些键的查找可能要走很长一段。布谷鸟哈希换来的是确定的查找上界：每个键只可能出现在两个位置，查找最多检查两处，删除也同样直接。Rasmus Pagh 与 Flemming Friche Rodler 于 2001 年提出该方案，期刊版发表于 2004 年。\n\n## 插入时的“挤占”\n\n基本形式使用两张表和两个哈希函数。新键先放进第一张表中自己的位置；如果那里已有别的键，就把它挤出来，让它去另一张表中的候选位置，若那里也被占用则继续挤下去。名称便取自布谷鸟雏鸟把其他蛋推出巢外的习性。\n\n这条链有可能绕成环，所以实现会设定最大步数，超过后换一组哈希函数重建整张表。只要表略少于半满，插入的期望时间仍是常数，只是偶尔的一次重建代价很高。\n\n## 取舍\n\n基本方案的空间利用率不到一半，常见的改进是增加哈希函数的个数，或让每个桶容纳多个键。两个候选位置在内存中相距较远，每次查找可能产生两次缓存未命中，而线性探测访问的是相邻单元，因此理论上的最坏保证并不等于平均速度最快。\n\n它是存放完整键的哈希表方案。布谷鸟过滤器借用了同样的挤占思路，但只保存短指纹，回答的是“可能存在”，两者不可混为一谈。\n\n## 参考\n\n- [Pagh、Rodler：Cuckoo Hashing（期刊版）](https://users.cs.utah.edu/~pandey/courses/cs6968/spring23/papers/cuckoo-jour.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 28
+}

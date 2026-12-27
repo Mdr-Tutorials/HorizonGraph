@@ -1,0 +1,59 @@
+{
+  "id": "blockchain-rollup",
+  "name": "Rollup",
+  "aliases": [
+    "卷叠扩容",
+    "卷叠",
+    "Rollup 扩容",
+    "Optimistic Rollup",
+    "乐观卷叠",
+    "ZK-Rollup",
+    "ZK Rollup",
+    "零知识卷叠"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "web3-blockchain-ecosystem"
+  ],
+  "domains": [
+    "blockchain-and-web3"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "blockchain-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "blockchain-layer-2"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "merkle-tree",
+      "context": "把账户状态组织成默克尔树，只将树根作为状态承诺写入主链合约。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "zkp",
+      "context": "ZK-Rollup 这一类为每批交易生成简洁的有效性证明，由主链合约验证。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "smart-contract",
+      "context": "主链上的卷叠合约保存状态根、接收批次，并处理存取款与争议。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "eip-4844",
+      "context": "以太坊上的 Rollup 可把交易数据放进 blob 发布，费用低于写入 calldata。"
+    }
+  ],
+  "summary": "链下批量执行交易，并把数据与状态承诺提交主链的二层方案。",
+  "description": "Rollup 把成百上千笔交易放到主链之外执行，压缩后成批“卷”进主链。主链不再逐笔计算，只接收重建状态所需的数据和一个状态承诺，于是固定开销由整批用户分摊。它是二层扩容的一种，与同名的前端打包工具 Rollup 无关。\n\n## 两种让主链相信结果的办法\n\n乐观卷叠先假定批次正确，把新状态根直接提交上去，同时留出一段挑战期。期间任何人都可以重算交易并提交欺诈证明；挑战成立，错误状态被撤销，提交者的押金会被罚没。代价是提款要等挑战期结束。\n\n零知识卷叠（ZK-Rollup）随批次附上有效性证明，主链合约验证通过才更新状态，因此无需等待别人来挑错，但生成证明的计算量较大。这里的“零知识”容易误导：多数方案借用的是证明短、验证快的特性，交易数据仍然公开，并不自动带来隐私。\n\n## 数据可用性为何重要\n\n两类方案都要把足以重建状态的数据发布到主链，在以太坊上可以放进 calldata 或 blob；blob 约 18 天后就会被节点清除，更早的数据要靠其他方存档。若不发布，运营者一旦消失，用户既无法证明自己的余额，也无法发起挑战。若证明上链而数据另存他处，则属于 Validium 之类的相邻设计，安全假设有所不同。\n\nArbitrum One 属于乐观一类，ZKsync Era 属于有效性证明一类。两类的界限并不固定：OP Mainnet 以乐观卷叠起步，2026 年 2 月官方宣布将引入有效性证明。\n\n## 参考\n\n- [ethereum.org：Optimistic Rollups](https://ethereum.org/developers/docs/scaling/optimistic-rollups/)\n- [ethereum.org：Zero-knowledge rollups](https://ethereum.org/developers/docs/scaling/zk-rollups/)\n- [Optimism：为 OP Stack 引入零知识有效性证明（2026-02-12）](https://www.optimism.io/blog/optimism-partners-with-succinct-as-preferred-provider-to-accelerate-zk-proving-on-the-superchain)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "framework_library",
+  "popular": 36
+}

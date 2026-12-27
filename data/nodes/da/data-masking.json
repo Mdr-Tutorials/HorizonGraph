@@ -1,0 +1,38 @@
+{
+  "id": "data-masking",
+  "name": "Data Masking",
+  "aliases": [
+    "数据脱敏",
+    "数据掩码",
+    "数据遮蔽",
+    "Data Obfuscation"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cybersecurity-ecosystem",
+    "database-ecosystem"
+  ],
+  "domains": [
+    "data-engineering",
+    "privacy-and-compliance"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "privacy-compliance-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "access-control",
+      "context": "动态脱敏依据查询者的角色或权限决定返回原值、部分遮盖值还是完全遮盖值。"
+    }
+  ],
+  "summary": "用遮盖、替换等方式让敏感数据不以原值示人的技术。",
+  "description": "客服需要核对手机号，看到“138****5678”就够了；测试人员需要像样的客户资料，却没有理由拿到真实姓名。数据脱敏处理的就是这类需求：保留数据的用途，减少原值暴露。\n\n## 静态与动态\n\n静态脱敏真正改写一份副本，常见流程是把生产库复制出来，替换敏感字段后再交给测试或分析环境。动态脱敏不改动存储的数据，只在查询返回时按使用者权限套用规则，SQL Server 和 Snowflake 都有这种功能。前者适合把数据交到别处，后者适合同一个库给不同的人看。\n\n## 常用手法\n\n包括部分遮盖、随机替换、打乱同列的值、日期或数值取整、散列，以及生成格式相似的假数据。选择时要兼顾可用性：跨表关联的字段必须前后替换一致，校验位和唯一约束也可能需要保留。\n\n## 脱敏不等于匿名\n\n微软文档明确提醒，动态脱敏不能阻止有权限的用户通过反复查询推断原值，应与审计、加密和行级权限配合使用。静态脱敏后，出生日期、邮编等组合仍可能指向某个人。至于处理结果在法律上是否还算个人信息，要按所在法域的标准判断，不能因为打了星号就认定已经匿名。\n\n## 参考\n\n- [Microsoft Learn：Dynamic Data Masking](https://learn.microsoft.com/en-us/sql/relational-databases/security/dynamic-data-masking)\n- [Oracle：Data Masking](https://docs.oracle.com/en/database/oracle/oracle-database/19/dmksb/data_masking.html)\n- [Snowflake：Understanding Dynamic Data Masking](https://docs.snowflake.com/en/user-guide/security-column-ddm-intro)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 52
+}

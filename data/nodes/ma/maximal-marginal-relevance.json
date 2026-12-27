@@ -1,0 +1,38 @@
+{
+  "id": "maximal-marginal-relevance",
+  "name": "Maximal Marginal Relevance",
+  "abbreviation": "MMR",
+  "aliases": [
+    "最大边际相关",
+    "最大边界相关",
+    "最大边际相关性",
+    "MMR"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "llm-agent-ecosystem"
+  ],
+  "domains": [
+    "information-retrieval",
+    "recommender-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "information-retrieval-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "reranking"
+    }
+  ],
+  "summary": "兼顾相关性与多样性、逐条挑选结果的重排方法。",
+  "description": "按相关性从高到低排列结果，有一个常见毛病：排在前面的几条内容几乎一样。用户多看几条也得不到新信息，检索增强生成里还会白白占用上下文。最大边际相关在挑选每一条时，除了问“它和查询有多相关”，还问“它和已经选中的有多重复”。\n\n## 计算方式\n\n从候选集中每次选出得分最高的一条，加入结果，再重新计算剩余各条，直到选够为止。某条候选的得分为：\n\n`λ × 与查询的相似度 − (1 − λ) × 与已选结果的最大相似度`\n\nλ 取 1 时退化为普通的相关性排序，取 0 时只追求彼此不同，中间值在两者之间折中。原论文建议，想概览一个主题时用较小的 λ（如 0.3），随后聚焦时换成较大的值（如 0.7）。两处相似度可以采用不同的度量。\n\n## 来源与应用\n\nCarbonell 与 Goldstein 在 1998 年的 SIGIR 会议上提出它，用于文档重排和自动摘要；按论文的说法，优势在多文档摘要中最明显，因为多篇报道往往反复陈述同一件事。如今不少向量检索接口也提供这一选项，例如 LangChain 的向量库接口会先取回较多候选，再用 MMR 选出最终几条。\n\n## 局限\n\n它是贪心算法，不保证选出的整个集合最优。效果依赖相似度是否可靠：若嵌入把“措辞相近但结论相反”的两段判为重复，其中一段就可能被丢掉。它也只能在已有候选里挑选，补不回初次召回漏掉的内容。\n\n## 参考\n\n- [Carbonell、Goldstein：The Use of MMR（1998）](https://www.cs.cmu.edu/~jgc/publication/The_Use_MMR_Diversity_Based_LTMIR_1998.pdf)\n- [LangChain 参考：max_marginal_relevance_search](https://reference.langchain.com/python/langchain-core/vectorstores/base/VectorStore/max_marginal_relevance_search)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 29
+}

@@ -1,0 +1,31 @@
+{
+  "id": "syntactic-sugar",
+  "name": "Syntactic Sugar",
+  "aliases": [
+    "语法糖",
+    "糖衣语法",
+    "Syntax Sugar"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "programming-languages",
+    "compilers"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "programming-language-concept"
+    }
+  ],
+  "summary": "不增加表达能力、只让已有功能更好写更好读的语法。",
+  "description": "`for` 循环遍历集合时，程序员不必亲自取迭代器、判断是否结束、再取下一个元素，但编译器仍要做这些事。这种能被改写成更基本写法的便利语法就是语法糖。彼得·兰丁（Peter Landin）1964 年的论文《The Mechanical Evaluation of Expressions》用这个说法指称可以还原为 λ 式表达式的记法，一般认为该词由此而来。\n\n## 脱糖\n\n把糖衣形式翻译成核心形式的过程叫脱糖（desugaring）。Rust 编译器在从语法树转到下一级中间表示时，会把 `for` 变成 `match` 与 `loop` 的组合。Haskell 语言报告更直接，用“翻译”规则定义列表推导等语法的含义。这样一来，后续的类型检查和优化只需处理较小的核心语言。\n\n## 代价\n\n脱糖会抹去源代码的原貌。如果类型检查在脱糖之后进行，报错可能提到程序员从未写过的结构。有些糖衣还会掩盖开销，例如看似简单的一行实际分配了临时对象。\n\n## 怎样算糖\n\n判断标准是能否只靠局部改写得到等价程序。需要整体变换控制流，或者需要运行时配合的特性，是否仍算语法糖常有争论。它也不是贬义词，日常使用的多数语法都带有糖的成分。\n\n## 参考\n\n- [Landin：The Mechanical Evaluation of Expressions（PDF）](https://jhc.sjtu.edu.cn/~yutingwang/files/fp/landin-1964.pdf)\n- [Rust Compiler Development Guide：AST lowering](https://rustc-dev-guide.rust-lang.org/hir/lowering.html)\n- [Inferring Type Rules for Syntactic Sugar](https://cs.brown.edu/~sk/Publications/Papers/Published/pk-resuarging-types/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 56
+}

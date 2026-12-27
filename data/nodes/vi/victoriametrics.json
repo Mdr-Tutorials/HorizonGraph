@@ -1,0 +1,47 @@
+{
+  "id": "victoriametrics",
+  "name": "VictoriaMetrics",
+  "aliases": [
+    "VictoriaMetrics 时序数据库",
+    "VM 时序数据库"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "cloud_native",
+    "database-ecosystem"
+  ],
+  "domains": [
+    "devops",
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-product"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "time-series-database",
+      "context": "专门存储带时间戳的指标样本，并按时间范围查询。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "promql",
+      "context": "其查询语言 MetricsQL 向后兼容 PromQL，并增加了函数。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "consistent-hashing",
+      "context": "集群版按指标名与标签做一致性哈希，把数据分散到各存储节点。"
+    }
+  ],
+  "summary": "兼容 Prometheus 生态、提供单机版与集群版的开源时序数据库。",
+  "description": "Prometheus 自带的存储适合保存近期数据，指标增多或需要保留多年时，人们会另找一个后端。VictoriaMetrics 是其中一种选择，特点是部署简单：单机版只有一个可执行文件，不依赖外部组件，数据集中放在一个目录里。\n\n## 接入与查询\n\n它可以接收 Prometheus 的远程写入，也能自己抓取指标，还支持 InfluxDB 行协议、Graphite 等多种写入格式。查询使用 MetricsQL，这种语言向后兼容 PromQL，原有的 Grafana 面板通常可以直接使用。\n\n不过兼容不等于逐位相同。官方文档列出了有意为之的差异，例如部分函数的计算方式与 Prometheus 不同，迁移告警规则前应核对结果。\n\n## 单机还是集群\n\n集群版分为三种服务：vminsert 接收写入并分发，vmstorage 保存数据，vmselect 从各存储节点取数并计算。存储节点之间互不通信，也不共享数据。\n\n文档建议，写入速率低于每秒一百万个数据点时使用单机版，因为它更容易配置和维护，选择集群版之前应当多想一想。\n\n## 与 Thanos、Mimir 的不同\n\n后两者把历史数据放在对象存储里，VictoriaMetrics 则写入本地目录或存储节点的磁盘，容量规划和备份方式因此不同。两个版本的核心代码以 Apache 2.0 许可发布，部分功能只在企业版中提供。官网上的性能对比出自厂商，选型时最好用自己的数据测试。\n\n## 参考\n\n- [VictoriaMetrics 文档：单机版](https://docs.victoriametrics.com/victoriametrics/)\n- [VictoriaMetrics 文档：Cluster version](https://docs.victoriametrics.com/victoriametrics/cluster-victoriametrics/)\n- [VictoriaMetrics 文档：MetricsQL](https://docs.victoriametrics.com/victoriametrics/metricsql/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://docs.victoriametrics.com/",
+  "abstraction_level": "application_tool",
+  "popular": 36
+}

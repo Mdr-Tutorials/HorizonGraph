@@ -1,0 +1,33 @@
+{
+  "id": "unified-memory-architecture",
+  "name": "Unified Memory Architecture",
+  "abbreviation": "UMA",
+  "aliases": [
+    "统一内存架构",
+    "统一内存",
+    "UMA 统一内存",
+    "Unified Memory"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot",
+    "gpu-computing"
+  ],
+  "domains": [
+    "computer-architecture"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "computer-architecture"
+    }
+  ],
+  "summary": "CPU 与 GPU 等处理单元共用同一片物理内存的硬件结构。",
+  "description": "传统独立显卡有自己的显存，CPU 准备好的数据要先经 PCIe 拷贝过去，GPU 算完再拷回来。统一内存架构取消了这种分隔：CPU、GPU 等单元直接访问同一片物理内存，同一份数据谁都能用。Apple 芯片是常见的例子，许多集成显卡和手机芯片也共用系统内存。\n\n## 带来的变化\n\n- 省去拷贝。Apple 的机器学习框架 MLX 创建数组时不必指明放在哪个设备，只在运算时指定由 CPU 还是 GPU 执行。\n- 容量灵活。GPU 可用的内存不再受独立显存大小限制，因此常被用来在个人电脑上运行较大的模型。\n- 带宽共享。所有单元争用同一套内存通道，与配有高带宽显存的独立显卡相比，速度未必更快。\n\n共享物理内存也不等于随意访问。Apple 的 Metal 仍要求为资源选择存储模式，有的资源 CPU 与 GPU 都能访问，有的只允许 GPU 访问；两边先后读写同一数据时还要做好同步。\n\n## 两个容易混淆的名称\n\nCUDA 的“统一内存”首先是编程模型：程序使用同一个地址空间，数据可以在主机内存与显存之间由系统迁移，底层既可能是两片独立的物理内存，也可能是 Grace Hopper 这样的硬件一致系统。\n\n另一个是缩写相同的“一致内存访问”（Uniform Memory Access），它指多处理器系统中各 CPU 访问内存的时间相同，与 NUMA 相对，和是否与 GPU 共享内存无关。\n\n## 参考\n\n- [MLX 文档：Unified Memory](https://ml-explore.github.io/mlx/build/html/usage/unified_memory.html)\n- [Apple：Choosing a resource storage mode for Apple GPUs](https://developer.apple.com/documentation/metal/choosing-a-resource-storage-mode-for-apple-gpus)\n- [NVIDIA CUDA 编程指南：Unified Memory](https://docs.nvidia.com/cuda/cuda-programming-guide/04-special-topics/unified-memory.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 46
+}

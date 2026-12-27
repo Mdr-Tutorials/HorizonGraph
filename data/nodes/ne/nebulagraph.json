@@ -1,0 +1,57 @@
+{
+  "id": "nebulagraph",
+  "name": "NebulaGraph",
+  "aliases": [
+    "NebulaGraph 图数据库",
+    "悦数图数据库",
+    "Nebula Graph"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "domains": [
+    "databases",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-product"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "graph-database",
+      "context": "以点和边为基本存储与查询对象，直接执行多跳遍历，而不是靠多次表连接。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "property-graph",
+      "context": "点可带一个或多个标签，边有类型，两者都能附加属性。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "rocksdb",
+      "context": "存储服务在 RocksDB 之上实现自己的键值层，每个节点以它作为本地存储引擎。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "raft",
+      "context": "存储分区的多个副本组成 Raft 组，以此保证强一致和故障切换。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "neo4j",
+      "context": "同为属性图数据库，NebulaGraph 以分布式存储为出发点，其查询语言 nGQL 兼容大部分 openCypher 查询语法。"
+    }
+  ],
+  "summary": "开源的分布式原生图数据库，以属性图存储海量点边关系。",
+  "description": "NebulaGraph 是一款用 C++ 编写的开源分布式图数据库，采用 Apache 2.0 许可证。它针对的是“关系本身就是数据”的场景，例如从一笔可疑交易出发，沿账户、设备和手机号查找几跳之内的关联。用关系表表达时，每多一跳就多一次连接；图数据库则把边和属性直接存下来，沿边访问。\n\n## 三类服务\n\n- Graph 服务解析并执行查询，本身不保存数据；\n- Storage 服务保存点和边，数据分成多个分区，副本之间用 Raft 同步；\n- Meta 服务管理图空间的结构定义、分区分布和用户权限。\n\n计算与存储是分开的进程，可以分别扩容。存储节点之间不共享磁盘，属于无共享架构。\n\n## 查询语言\n\n它的语言叫 nGQL，是声明式的，写法上有类似 SQL 的部分，也支持大部分 openCypher 9 的查询语法，但不支持 openCypher 的写入和控制语法。因此从 Neo4j 迁移时，MATCH 查询较容易复用，写数据的语句通常要改。\n\n## 名称\n\n“悦数图数据库”是悦数科技在开源 NebulaGraph 基础上开发的商业产品名称。查文档或比较功能时，要先确认说的是开源版还是商业版。\n\n## 参考\n\n- [NebulaGraph 手册：What is NebulaGraph](https://docs.nebula-graph.io/3.8.0/1.introduction/1.what-is-nebula-graph/)\n- [NebulaGraph 手册：Storage Service](https://docs.nebula-graph.io/3.8.0/1.introduction/3.nebula-graph-architecture/4.storage-service/)\n- [阿里云开发者社区：悦数图数据库与 NebulaGraph 的关系](https://developer.aliyun.com/article/1358272)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://www.nebula-graph.io/",
+  "abstraction_level": "application_tool",
+  "popular": 28
+}

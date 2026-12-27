@@ -1,0 +1,38 @@
+{
+  "id": "batch-normalization",
+  "name": "Batch Normalization",
+  "abbreviation": "BN",
+  "aliases": [
+    "批归一化",
+    "批量归一化",
+    "批量规范化",
+    "BatchNorm"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "dl-framework-ecosystem"
+  ],
+  "domains": [
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "statistical-variance",
+      "context": "训练时用当前小批量的均值与方差，对每个特征或通道做标准化。"
+    }
+  ],
+  "summary": "用小批量的均值和方差标准化中间特征的网络层。",
+  "description": "批归一化由 Ioffe 与 Szegedy 于 2015 年提出，用来让深层网络更容易训练：可以采用更高的学习率，对参数初始化也不那么敏感。\n\n## 计算过程\n\n训练时，它对每个特征统计当前小批量的均值与方差，先减均值、除以标准差，再乘上可学习的缩放系数 γ，加上可学习的平移量 β，使网络仍能表示原来的尺度。卷积层中，同一通道的所有空间位置共用一组统计量。推理时往往只有一个样本，结果也不应受同批其他样本影响，因此改用训练期间累积的滑动平均统计量。\n\n训练与推理行为不同，是使用中最常见的出错来源：忘记把模型切换到推理模式，同一输入会因同批样本不同而得到不同结果。\n\n## 为什么有效仍有争议\n\n原论文把效果归因于减少“内部协变量偏移”，即各层输入分布随训练不断变化。2018 年 Santurkar 等人的实验认为，分布稳定与其成功关系不大，更关键的是它让优化地形更平滑，梯度更可预测。\n\n它依赖批内统计，批太小时估计不可靠，也不便直接用于循环网络。层归一化改在单个样本内部统计，避开了这一限制。\n\n## 参考\n\n- [Ioffe、Szegedy：Batch Normalization](https://arxiv.org/abs/1502.03167)\n- [Santurkar 等：How Does Batch Normalization Help Optimization?](https://arxiv.org/abs/1805.11604)\n- [Dive into Deep Learning：Normalization Layers](https://d2l.ai/chapter_convolutional-modern/batch-norm.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

@@ -1,0 +1,48 @@
+{
+  "id": "variable-fonts",
+  "name": "Variable Fonts",
+  "aliases": [
+    "可变字体",
+    "OpenType 字体变体",
+    "OpenType Font Variations",
+    "Variable Font"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "web_frontend",
+    "graphics_gaming"
+  ],
+  "domains": [
+    "text-rendering",
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "text-layout-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "opentype",
+      "context": "由 OpenType 规范中的字体变体机制定义，变化信息存放在 fvar 等字体表中。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "numerical-interpolation",
+      "context": "根据轴坐标对默认字形与各变体数据加权，算出中间状态的轮廓。"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "truetype",
+      "context": "OpenType 规范说明，针对 TrueType 轮廓的变体机制最早见于苹果的 TrueType GX。"
+    }
+  ],
+  "summary": "在一个字体文件中沿字重、字宽等轴连续变化的字体机制。",
+  "description": "传统字体家族往往为常规、粗体、窄体等样式各准备一个文件。可变字体把这些设计合进同一个文件，并允许在它们之间连续取值：字重不必只有 400 和 700，也可以是 537。\n\n设计师先定义若干变化轴，再提供默认字形及其在各轴上的变化量。渲染时，字体引擎按请求的坐标计算出轮廓。文件中的 fvar 表列出有哪些轴、各自的范围和默认值，还可以给常用组合命名，如 Light 或 Semibold。变化的也不只是笔画，行高度量、字距定位等数据同样能随之调整。\n\n## 在网页中使用\n\n已注册的轴有五种：字重、字宽、倾斜、意大利体和光学尺寸，都能用相应的 CSS 属性控制。设计师还能用四字母标签定义专有轴，例如调节衬线或笔画对比。\n\n合并文件并不必然更小。它通常大于单个静态字体，但若页面本来就要加载好几种字重，总下载量可能持平或减少，请求数也更少；只用一种字重时，静态字体可能更合适。\n\n两点容易误会：并非所有字体都能随意拉出粗细，能变什么由设计师预先决定；浏览器对普通字体强行加粗属于合成效果，与可变字体按设计数据计算不同。\n\n## 参考\n\n- [OpenType 规范：字体变体概述](https://learn.microsoft.com/en-us/typography/opentype/spec/otvaroverview)\n- [MDN：可变字体指南](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Fonts/Variable_fonts)\n- [web.dev：网页可变字体简介](https://web.dev/articles/variable-fonts)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 44
+}

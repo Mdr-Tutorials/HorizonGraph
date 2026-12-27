@@ -1,0 +1,59 @@
+{
+  "id": "xnu",
+  "name": "XNU",
+  "aliases": [
+    "XNU 内核",
+    "Darwin 内核",
+    "Darwin",
+    "X is Not Unix"
+  ],
+  "type": "architecture",
+  "ecosystems": [
+    "macos-darwin-ecosystem",
+    "ios-ecosystem"
+  ],
+  "domains": [
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "operating-system-platform"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "operating-system"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "apple"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "mach-kernel",
+      "context": "承接 Mach 的任务、线程、端口消息与虚拟内存管理，并把它与 BSD 层、驱动框架放进同一个内核环境。"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "freebsd",
+      "context": "BSD 层主要取自 FreeBSD，提供进程模型、文件系统、网络与 POSIX 接口，补上 Mach 不负责的部分。"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "x86-64"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "arm"
+    }
+  ],
+  "summary": "Darwin 的混合内核，macOS 与 iOS 都建立在它之上。",
+  "description": "XNU 是苹果操作系统的内核，名字是“X is Not Unix”的缩写。它属于 Darwin——macOS 和 iOS 底层的那套核心系统。Darwin 除了内核还包括命令行工具、系统库等，所以两个名字不能互换：XNU 只指内核这一部分。\n\n## 三块拼成的内核\n\n官方说明称它为混合内核，由三种来源组合而成：\n\n- Mach：源自卡内基梅隆大学，管理处理器和内存、调度线程，并提供以端口和消息为中心的进程间通信。\n- BSD：主要来自 FreeBSD，提供进程号、信号、用户与权限、文件系统、网络和许多 POSIX 接口。\n- I/O Kit：用 C++ 编写驱动程序的框架。\n\n同一个进程因此有两副面孔：在 Mach 看来是拥有地址空间和端口权限的“任务”，在 BSD 看来是有进程号的“进程”。源码目录也照此划分，osfmk 放 Mach 相关子系统，bsd 放 BSD 子系统。\n\n## 容易误解的地方\n\n用了 Mach 不等于是微内核。微内核会把文件系统、网络等服务放到用户态，而 XNU 让 Mach、BSD、文件系统和网络组件同处内核环境，减少了跨任务传消息的开销，代价是这些部分之间没有地址空间隔离。\n\nXNU 源码公开，但 macOS 的图形界面与应用框架不在其中。苹果从 macOS 10.15 起提供运行在用户态的系统扩展，权限比能访问整个系统的内核扩展小得多。\n\n## 参考\n\n- [Apple：XNU 源码说明](https://github.com/apple-oss-distributions/xnu)\n- [Apple：Kernel Architecture Overview](https://developer.apple.com/library/archive/documentation/Darwin/Conceptual/KernelProgramming/Architecture/Architecture.html)\n- [Apple：macOS 中的系统扩展](https://support.apple.com/guide/deployment/system-extensions-in-macos-depa5fb8376f/web)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/apple-oss-distributions/xnu",
+  "abstraction_level": "kernel_os",
+  "popular": 36
+}

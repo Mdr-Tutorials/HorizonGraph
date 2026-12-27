@@ -1,0 +1,56 @@
+{
+  "id": "aws-glue",
+  "name": "AWS Glue",
+  "aliases": [
+    "AWS Glue 数据集成服务",
+    "Glue Data Catalog",
+    "Amazon Glue"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "public-cloud-ecosystem",
+    "big-data-ecosystem"
+  ],
+  "domains": [
+    "data-engineering",
+    "cloud-infrastructure"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cloud-and-infra-service"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "aws"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "etl"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "data-catalog",
+      "context": "Glue Data Catalog 集中登记表定义等元数据，供多种分析服务查询。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "apache-spark",
+      "context": "ETL 作业脚本在 Glue 托管的 Apache Spark 环境中执行。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "aws-step-functions",
+      "context": "Step Functions 的标准工作流可启动 Glue 作业并等待完成，把数据抽取转换步骤编入同一流程。"
+    }
+  ],
+  "summary": "AWS 的无服务器数据集成服务，含元数据目录与 ETL 作业。",
+  "description": "AWS Glue 这个名字下面其实有两样东西，用途不同，也常被分开使用。一是 Data Catalog，记录“数据在哪、长什么样”；二是 ETL 作业，负责“把数据搬过去并改好”。\n\n## 目录与爬虫\n\n爬虫连接数据源，按优先级逐个尝试分类器来判断格式和字段，然后在目录中建表。目录里只有定义，没有数据本身。每个 AWS 账户在每个区域有一个 Data Catalog，Athena、EMR 和 Redshift Spectrum 都可以直接使用，因此不少团队只用目录，并不跑 Glue 作业。\n\n## 作业与触发器\n\n作业由脚本、数据源和目标组成，脚本在托管的 Apache Spark 环境里运行，可以自己写，也可以在 Glue Studio 的画布上拖拽生成。触发器按时间表或事件启动作业。Glue 还定义了 DynamicFrame：每条记录自带结构描述，适合字段不齐的半结构化数据，需要时可与 Spark DataFrame 互相转换。\n\n## 容易忽略的地方\n\n爬虫的推断结果并不总是对的，类型混杂的列需要人工检查。流式数据源的表要手工定义，不能指望爬虫。“无服务器”指用户不管理机器，资源仍按用量收费。至于任务之间依赖很复杂的整条管线，往往还要配合专门的工作流编排工具。\n\n## 参考\n\n- [What is AWS Glue?](https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html)\n- [AWS Glue concepts](https://docs.aws.amazon.com/glue/latest/dg/components-key-concepts.html)\n- [Using crawlers to populate the Data Catalog](https://docs.aws.amazon.com/glue/latest/dg/add-crawler.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://aws.amazon.com/glue/",
+  "abstraction_level": "application_tool",
+  "popular": 42
+}

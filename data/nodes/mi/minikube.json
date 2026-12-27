@@ -1,0 +1,52 @@
+{
+  "id": "minikube",
+  "name": "minikube",
+  "aliases": [
+    "minikube 本地集群"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "kubernetes-ecosystem",
+    "container-ecosystem",
+    "devops_tooling"
+  ],
+  "domains": [
+    "containerization",
+    "developer-environments"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "kubernetes",
+      "context": "其用途就是下载并启动指定版本的 Kubernetes 组件。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "docker",
+      "context": "可用 Docker 驱动把集群节点运行在容器中，这是 Linux 上的首选驱动之一。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "kvm",
+      "context": "在 Linux 上可用 KVM2 驱动把节点运行在虚拟机里。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "hyper-v",
+      "context": "在 Windows 上可用 Hyper-V 驱动创建节点虚拟机。"
+    }
+  ],
+  "summary": "在个人电脑上快速启动本地 Kubernetes 集群的工具。",
+  "description": "学习 Kubernetes 不一定要先买云服务器。安装 minikube 后执行 minikube start，就能在自己的 Windows、macOS 或 Linux 电脑上得到一个可用的集群，适合练习命令、调试清单和试用新版本。\n\n它把集群节点放进虚拟机或容器，具体由“驱动”决定：Linux 上可用 Docker 或 KVM，Windows 上可用 Hyper-V 或 Docker，macOS 上也有相应选择。官方给出的最低配置是 2 个 CPU、2 GB 可用内存和 20 GB 磁盘。启动后，kubectl 会自动指向新集群，Ingress 控制器、仪表盘等组件可以作为插件开启。\n\n本地环境和真实集群有几处差别。访问 NodePort 服务常要借助 minikube service 命令，LoadBalancer 类型则要用 minikube tunnel，因为电脑上没有云厂商的负载均衡器。默认只有一个节点，练习调度或节点故障时，可以加 --nodes 参数创建多节点集群。\n\nminikube 面向学习和开发，不是用来承载生产业务的。在这里跑通的配置，到了正式集群还要重新核对存储类、网络插件、权限和资源限制。\n\n## 参考\n\n- [minikube：官方文档首页](https://minikube.sigs.k8s.io/docs/)\n- [minikube：安装与启动](https://minikube.sigs.k8s.io/docs/start/)\n- [minikube：驱动](https://minikube.sigs.k8s.io/docs/drivers/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://minikube.sigs.k8s.io/docs/",
+  "abstraction_level": "application_tool",
+  "popular": 34
+}

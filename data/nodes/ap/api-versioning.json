@@ -1,0 +1,46 @@
+{
+  "id": "api-versioning",
+  "name": "API Versioning",
+  "aliases": [
+    "API 版本管理",
+    "API 版本控制",
+    "接口版本管理"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "web_frontend",
+    "devops_tooling"
+  ],
+  "domains": [
+    "api-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "api-contract-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "semantic-versioning",
+      "context": "许多方案借用其中主版本号的含义，用主版本递增标示不兼容的变更。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "uri",
+      "context": "常见做法是把主版本写进请求路径，例如以 /v2/ 开头的地址。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "content-negotiation",
+      "context": "媒体类型版本化让客户端在 Accept 头中声明想要哪一版表示。"
+    }
+  ],
+  "summary": "让接口在发生不兼容变更时，新旧调用方仍能各自正常工作的做法。",
+  "description": "服务端可以随时重新部署，调用方却未必能同步升级。字段被删除或改名、结构被拆分之后，旧客户端就可能出错。API 版本管理要解决的，是让新旧两种约定在一段时间内并存，给调用方留出迁移余地。\n\n## 版本号放在哪里\n\n微软的 Web API 设计指南列出四种位置：写进 URI 路径、放在查询参数、使用自定义请求头，或写进媒体类型。路径方式直观，但版本一多，路由和维护都会变重；查询参数方式让同一资源保持同一个地址；请求头和媒体类型不改动地址，却要求客户端额外设置头字段。\n\n## 何时需要新版本\n\n并非每次改动都要升版本。新增一个可以被忽略的字段，通常不会破坏旧客户端；删除、重命名或改变结构则属于不兼容变更。谷歌的 AIP-185 要求接口提供 `v1` 这样的主版本号，不暴露次版本和修订号，兼容的改进直接在原版本上生效；它也收录了另一种策略，用 `2025-09-04` 这样的日期标识版本，由请求头或查询参数指定。它还要求同一 API 的不同版本能在一个客户端里共存一段合理时间，旧版本下线前要有充分告知的弃用期。\n\n## 边界\n\n版本号只是标记，不会自动带来兼容性。哪些变化算“不兼容”、旧版本保留多久，仍要由团队事先约定。它也不同于软件包版本：包的使用者可以停在旧版不动，在线接口的旧版却要由提供方持续运行。\n\n## 参考\n\n- [Google AIP-185：API Versioning](https://google.aip.dev/185)\n- [Microsoft Learn：Web API 设计最佳实践](https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "framework_library",
+  "popular": 50
+}

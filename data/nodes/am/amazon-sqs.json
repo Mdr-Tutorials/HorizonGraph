@@ -1,0 +1,56 @@
+{
+  "id": "amazon-sqs",
+  "name": "Amazon SQS",
+  "aliases": [
+    "亚马逊简单队列服务",
+    "Amazon Simple Queue Service",
+    "Simple Queue Service",
+    "SQS"
+  ],
+  "abbreviation": "SQS",
+  "type": "product",
+  "ecosystems": [
+    "public-cloud-ecosystem"
+  ],
+  "domains": [
+    "cloud-infrastructure",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cloud-and-infra-service"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "aws"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "message-queue"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "dead-letter-queue",
+      "context": "通过重驱动策略设定最大接收次数，超过后消息被移入指定的死信队列。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "aws-lambda",
+      "context": "Lambda 可轮询队列并成批取出消息，成功处理后再删除。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "rabbitmq"
+    }
+  ],
+  "summary": "AWS 的托管消息队列，让生产者与消费者异步解耦。",
+  "description": "网站收到上传后，不必让用户等转码完成：把任务写成一条消息放进队列，后台程序有空再取。SQS 托管的就是这个队列，使用者只通过 API 收发，不需要部署或扩容消息服务器。\n\n## 取走不等于删除\n\n消费者取到消息后，消息并没有离开队列，只是在“可见性超时”内对其他消费者隐藏，默认 30 秒。处理成功要显式删除；程序崩溃或超时未删，消息会重新出现，由别人再处理。反复失败的消息可以按设定次数转入死信队列，留待排查。\n\n## 两种队列\n\n- 标准队列吞吐量很高，保证至少投递一次，但可能重复，顺序也只是尽力而为。消费逻辑应当做成幂等。\n- FIFO 队列在同一消息组内保持顺序，并按去重标识消除重复发送，代价是吞吐受配额约束。\n\n单条消息最大 1 MiB，默认保留 4 天，最长 14 天，更大的内容通常放进 S3，只在消息里传引用。\n\n## 与 SNS 的区别\n\nSNS 是发布订阅：一条消息推送给主题的所有订阅者。SQS 是拉取式队列，一条消息通常只由一个消费者处理。要让多个系统各得一份，常见做法是让 SNS 主题向多个 SQS 队列扇出。若需要保留历史并反复重放，则应考虑流服务。\n\n## 参考\n\n- [AWS：What is Amazon Simple Queue Service?](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html)\n- [AWS：Amazon SQS queue types](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-queue-types.html)\n- [AWS：Amazon SQS message quotas](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/quotas-messages.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://aws.amazon.com/sqs/",
+  "abstraction_level": "application_tool",
+  "popular": 42
+}

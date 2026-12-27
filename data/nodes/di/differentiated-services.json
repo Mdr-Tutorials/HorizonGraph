@@ -1,0 +1,46 @@
+{
+  "id": "differentiated-services",
+  "name": "Differentiated Services",
+  "aliases": [
+    "区分服务",
+    "差分服务",
+    "DiffServ"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "networking-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "qos",
+      "context": "以少量流量类别和逐跳行为实现服务质量的一种体系结构。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "traffic-shaping",
+      "context": "边界节点的流量调节器可以对超出约定的流量整形，使其符合配置。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "ietf",
+      "context": "DS 字段与体系结构由 IETF 在 RFC 2474、RFC 2475 中定义。"
+    }
+  ],
+  "summary": "给数据包标记类别、由沿途节点按类别处理的服务质量体系。",
+  "description": "网络拥塞时，语音通话和后台备份不该受到同样对待。可是骨干路由器同时承载海量连接，若为每条流单独记录状态、预留资源，开销难以承受。区分服务的办法是把流量归并成少数几类，只在包头上写一个类别标记。\n\n## 边缘复杂，核心简单\n\n数据包进入网络时，边界节点负责分类、计量，并在必要时标记、整形或丢弃。内部节点只看标记，对同类流量执行同一种“逐跳行为”（PHB），例如优先转发或分配一定的缓冲与带宽。\n\n标记位于 IP 头部的 DS 字段，它重新定义了 IPv4 的 TOS 字节和 IPv6 的流量类别字节。其中 6 比特称为 DSCP，可表示 64 个码点；其余 2 比特当时留空，后来分配给了显式拥塞通知。\n\n## 与 IntServ 对照\n\n综合服务（IntServ）配合 RSVP，为每条流沿途预留资源，能给出更具体的承诺，但路由器要维护大量逐流状态。区分服务放弃了这种精细度，换取可扩展性。\n\n因此 DSCP 本身不保证任何带宽或时延，它只表示希望得到哪种处理。实际效果取决于每台设备的队列配置，跨越管理域时标记还可能被改写或忽略。\n\n## 参考\n\n- [RFC 2475：区分服务体系结构](https://www.rfc-editor.org/rfc/rfc2475.html)\n- [RFC 2474：DS 字段定义](https://www.rfc-editor.org/rfc/rfc2474.html)\n- [RFC 3168：IP 显式拥塞通知](https://www.rfc-editor.org/rfc/rfc3168.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 20,
+  "abbreviation": "DiffServ"
+}

@@ -1,0 +1,42 @@
+{
+  "id": "robolectric",
+  "name": "Robolectric",
+  "aliases": [
+    "Robolectric Android 测试框架",
+    "Robolectric 安卓本地测试框架"
+  ],
+  "type": "framework",
+  "ecosystems": [
+    "android-ecosystem",
+    "jvm-ecosystem"
+  ],
+  "domains": [
+    "software-testing",
+    "mobile-app-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "client-and-game-framework"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "jvm",
+      "context": "测试在开发机的 JVM 中执行，不需要启动模拟器或连接真机。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "google",
+      "context": "Android 开发者文档说明这一开源框架由 Google 维护。"
+    }
+  ],
+  "summary": "在 JVM 中模拟 Android 环境的测试框架，无需模拟器或真机即可运行测试。",
+  "description": "Android 代码依赖系统框架类，直接放到普通 JVM 上往往跑不起来；改用模拟器或真机，又要承担启动慢和不稳定的代价。Robolectric 在 JVM 内搭出一个模拟的 Android 环境，让这类测试像本地单元测试一样执行。\n\n## 影子对象\n\n运行环境中包含真实的 Android 框架代码，Robolectric 再用一组称为 Shadow 的类修改或扩展系统类的行为。某个 Android 类被实例化时，框架会查找对应的影子类，找到就创建影子对象与之关联；原生代码等部分由假实现替代。影子类还能提供测试专用的接口，例如伪造一次蓝牙连接。官方文档特别说明，影子既不完全等于代理，也不完全等于 Mock 或 Stub。\n\n## 适用边界\n\n它能运行多数界面测试，包括 Espresso 与 Compose 用例，但不是模拟器的完整替代品：没有真正的屏幕，部分 API 只有有限支持，涉及系统界面、WebView 或像素精度的场景仍要用设备验证。Android 官方还建议，如果架构本身可测，业务逻辑就不该依赖 Android 类，也就不必为单元测试引入 Robolectric；它更适合遗留代码和确实绕不开框架类的部分。\n\n## 参考\n\n- [Android Developers：Robolectric 策略](https://developer.android.com/training/testing/local-tests/robolectric)\n- [Robolectric 文档：Shadows](https://robolectric.org/extending/)\n- [Robolectric 文档：AndroidX Test](https://robolectric.org/androidx_test/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://robolectric.org/",
+  "abstraction_level": "framework_library",
+  "popular": 24
+}

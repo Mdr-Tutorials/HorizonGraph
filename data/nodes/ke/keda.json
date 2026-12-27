@@ -1,0 +1,51 @@
+{
+  "id": "keda",
+  "name": "KEDA",
+  "aliases": [
+    "KEDA 事件驱动自动伸缩器",
+    "Kubernetes Event-driven Autoscaling"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "kubernetes-ecosystem",
+    "edge-serverless-ecosystem"
+  ],
+  "domains": [
+    "containerization",
+    "cloud-infrastructure"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "microsoft",
+      "context": "项目最初由微软与红帽共同创建。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "kubernetes"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "horizontal-pod-autoscaler",
+      "context": "为目标负载创建并管理 HPA，把外部事件源的数值作为指标供其计算副本数。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "cncf",
+      "context": "2020 年进入 CNCF，2023 年 8 月成为毕业项目。"
+    }
+  ],
+  "summary": "按消息积压等外部事件伸缩 Kubernetes 工作负载，可缩到零。",
+  "description": "KEDA 让 Kubernetes 应用按“有多少活要干”来伸缩。只看 CPU 有时会误判：队列里积压了上万条消息，消费者却因为等待外部接口而 CPU 很低。KEDA 直接读取队列长度、数据库查询结果或定时计划等信号，用它们驱动副本数量。\n\n## 与 HPA 的分工\n\nKEDA 并不取代 Pod 水平自动扩缩器，而是扩充它的信息来源。用户创建 ScaledObject，写明要伸缩的负载和触发器；KEDA 的 operator 据此管理对应的 HPA，指标服务则把外部数值提供给它。一到多个副本之间由 HPA 计算；从零到一和从一到零，由 KEDA 自己处理。\n\n对于批处理任务，可以改用 ScaledJob：不增减常驻副本，而是随事件创建 Kubernetes Job，例如每条消息对应一个任务，适合不宜中途打断的长耗时工作。\n\n## 使用时要考虑\n\n缩到零能节省闲置资源，代价是下一个事件到来时要等待容器启动。事件源通常按间隔轮询，反应并非瞬时。KEDA 只调整 Pod 数量，集群没有空闲机器时，还需要节点自动伸缩配合。同一个负载也不要再另配 HPA，否则两套控制逻辑会相互干扰。项目由微软和红帽创建，现由 CNCF 托管。\n\n## 参考\n\n- [KEDA：Concepts](https://keda.sh/docs/latest/concepts/)\n- [KEDA：Scaling Deployments, StatefulSets & Custom Resources](https://keda.sh/docs/latest/concepts/scaling-deployments/)\n- [CNCF：KEDA](https://www.cncf.io/projects/keda/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://keda.sh/",
+  "abstraction_level": "application_tool",
+  "popular": 22
+}

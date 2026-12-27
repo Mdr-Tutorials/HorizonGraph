@@ -1,0 +1,48 @@
+{
+  "id": "vector-space-model",
+  "name": "Vector Space Model",
+  "abbreviation": "VSM",
+  "aliases": [
+    "向量空间模型",
+    "向量空间检索模型",
+    "VSM",
+    "Term Vector Model"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "information-retrieval",
+    "natural-language-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "information-retrieval-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "tf-idf",
+      "context": "各维度的取值通常是词项的 TF-IDF 权重，而不是原始词数。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cosine-similarity",
+      "context": "用查询向量与文档向量夹角的余弦打分，抵消文档长短带来的差异。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "vector-space",
+      "context": "把词表中的每个词项当作一个坐标轴，文档与查询都表示成其中的向量。"
+    }
+  ],
+  "summary": "把文档与查询表示为词项向量，按几何相似度排序的检索模型。",
+  "description": "向量空间模型是信息检索的经典模型。更早的布尔检索只能回答“符合或不符合条件”，结果无法分出高下；向量空间模型把相关性变成可以比较大小的分数，于是能够排序，也允许只匹配部分查询词。\n\n## 怎样运作\n\n词表里每个词对应一个维度。一篇文档就是一个向量，各分量表示相应词在文中的权重，查询也用同样的方式表示。两者方向越接近，就认为越相关，通常用余弦相似度计算。教材《Speech and Language Processing》用四部莎士比亚戏剧作示意：以“battle”和“fool”为坐标轴时，两部喜剧靠近“fool”轴，《亨利五世》与《裘力斯·凯撒》则靠近“battle”轴。\n\n真实系统的维度等于词表大小，但每篇文档只含其中很少的词，向量极为稀疏，因此可以借助倒排索引，只计算与查询有交集的文档。\n\n## 假设与局限\n\n- 词袋假设：忽略词序，“狗咬人”和“人咬狗”得到相同的向量。\n- 各词相互独立：同义词分属不同维度，彼此没有联系。\n- 用词相似即相关：这只是便于计算的近似。\n\n这一模型通常追溯到 Gerard Salton 与 SMART 检索系统。Lucene 早期的默认评分便以它为基础。现代稠密检索沿用了“比较向量”的框架，只是把词项维度换成神经网络学到的维度。它与线性代数的“向量空间”有关但不同：后者是满足加法与数乘公理的抽象结构。\n\n## 参考\n\n- [Speech and Language Processing 第 11 章：Representing documents as vectors](https://web.stanford.edu/~jurafsky/slp3/11.pdf)\n- [Lucene 文档：TFIDFSimilarity 与向量空间模型](https://lucene.apache.org/core/10_0_0/core/org/apache/lucene/search/similarities/TFIDFSimilarity.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 27
+}

@@ -1,0 +1,36 @@
+{
+  "id": "three-way-merge",
+  "name": "Three-way Merge",
+  "aliases": [
+    "三路合并",
+    "三方合并",
+    "3-way Merge"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "devops_tooling",
+    "git-ecosystem"
+  ],
+  "domains": [
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "version-control-concept"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "merge-conflict",
+      "context": "先明白合并要参照共同祖先，才能理解双方改动同一处时为何无法自动取舍。"
+    }
+  ],
+  "summary": "借助共同祖先版本，自动合并两份各自修改过的内容。",
+  "description": "甲的文件里有一行，乙的文件里没有。只看这两份，无法判断是甲加的还是乙删的。三路合并多看一份材料：两人开始修改之前的共同版本，也叫基准（base）。\n\n## 判断规则\n\n把两边分别与基准比较：\n\n- 只有一边改了，采用改过的内容。\n- 两边都没改，保持原样。\n- 两边改得完全相同，保留一份。\n- 两边在同一处改得不同，报告冲突，交给人处理。\n\n上面的例子里，若基准中有这一行，就是乙删了它；若基准中没有，就是甲新加的。\n\n## 在版本控制中\n\nGit 合并分支时，会先找出两个提交的最佳共同祖先作为基准。历史交叉合并时，这样的祖先可能不止一个，默认的 `ort` 策略会先把它们合成一棵临时的基准树，再用它做合并。`git merge-file` 则可以直接对三个文件执行同样的操作。\n\n## 能力边界\n\n常见实现按文本行比较，并不理解代码含义。没有报告冲突，不等于结果正确：一边改了函数的参数，另一边新增了一处旧式调用，文本能顺利合并，程序却会出错，仍需编译和测试把关。\n\n## 参考\n\n- [Git 文档：git-merge-file](https://git-scm.com/docs/git-merge-file)\n- [Git 文档：merge-strategies](https://git-scm.com/docs/merge-strategies)\n- [Git 文档：git-merge-base](https://git-scm.com/docs/git-merge-base)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 40
+}

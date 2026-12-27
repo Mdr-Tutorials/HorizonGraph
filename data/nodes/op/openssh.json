@@ -1,0 +1,51 @@
+{
+  "id": "openssh",
+  "name": "OpenSSH",
+  "display_primary": "OpenSSH",
+  "display_secondary": "SSH 协议的开源实现",
+  "aliases": [
+    "OpenSSH 安全外壳套件",
+    "OpenBSD Secure Shell",
+    "Portable OpenSSH"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "cybersecurity-ecosystem",
+    "linux-gnu-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "networking",
+    "terminal-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "security-and-network-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "ssh",
+      "context": "同时提供客户端 ssh 与服务端 sshd，只支持 SSH 2 协议。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "sftp",
+      "context": "套件自带 sftp 客户端和 sftp-server 服务端程序。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "public-key-cryptography",
+      "context": "可用密钥对代替口令登录，ssh-keygen 负责生成和管理密钥。"
+    }
+  ],
+  "summary": "OpenBSD 开发者维护的 SSH 工具套件，用于加密远程登录与传输。",
+  "description": "OpenSSH 是 SSH 协议的一套开源实现，由 OpenBSD 项目的开发者维护，采用 BSD 风格许可证。早期管理员用 telnet、rlogin 登录远程机器，口令和内容都在网络上明文传输；OpenSSH 让加密登录成为可以自由使用的常备工具，如今它随众多类 Unix 系统提供。\n\n## 套件里有什么\n\n- 远程操作：ssh 登录并执行命令，scp 与 sftp 传输文件。\n- 密钥管理：ssh-keygen 生成密钥，ssh-add 与 ssh-agent 保管解锁后的私钥，ssh-keyscan 收集主机公钥。\n- 服务端：sshd 监听连接，sftp-server 处理文件传输请求。\n\n除登录外，它还能建立加密隧道，转发其他程序的端口流量。\n\n## 来历\n\n1999 年，OpenBSD 开发者从 Tatu Ylönen 早期仍可自由使用的 ssh 1.2.12 一系代码出发，修复缺陷并替换受限部分，随 OpenBSD 2.6 首次发布。团队在 OpenBSD 上开发核心版本，另设可移植版供 Linux 等系统使用，版本号带“p”后缀的就是后者。\n\n## 协议与实现要分清\n\nSSH 是协议，OpenSSH 只是其中一种实现，PuTTY 等软件也能与它互通。某个 OpenSSH 版本出现漏洞，不等于协议本身有缺陷。首次连接时出现的主机指纹提示也不宜随手确认，它是发现中间人的重要环节。\n\n## 参考\n\n- [OpenSSH 官网](https://www.openssh.com/)\n- [OpenSSH：项目历史](https://www.openssh.com/history.html)\n- [OpenSSH：项目目标（协议版本与支持范围）](https://www.openssh.com/goals.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "official_site": "https://www.openssh.com/",
+  "abstraction_level": "application_tool",
+  "popular": 50
+}

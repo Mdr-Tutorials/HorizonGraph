@@ -1,0 +1,36 @@
+{
+  "id": "volcano-iterator-model",
+  "name": "Volcano Iterator Model",
+  "aliases": [
+    "火山模型",
+    "迭代器执行模型",
+    "Volcano 模型",
+    "Iterator Execution Model"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "domains": [
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "iterator-pattern",
+      "context": "每个算子都以统一的 open、next、close 接口逐条交出结果，调用者不必知道内部实现。"
+    }
+  ],
+  "summary": "算子统一实现 open、next、close，由上层逐行向下拉取的查询执行模型。",
+  "description": "SQL 会被转换成一棵算子树，例如“扫描 → 过滤 → 连接 → 聚合”。火山模型规定每个算子都实现同样的三个操作：open 做准备，next 返回下一行，close 清理资源。执行时从最顶层的算子反复调用 next，它再向自己的输入要数据，请求一路传到底层扫描，数据则一行行向上返回。\n\n名称来自 Goetz Graefe 的 Volcano 查询系统，相关论文 1994 年发表于 IEEE 期刊。迭代器式的执行在它之前已有，是 Volcano 让这种形式广为人知。\n\n## 好处\n\n- 算子不关心输入来自扫描还是另一棵子树，可以自由组合，增加新算子也容易。\n- 数据边取边算，许多算子不用保存完整的中间结果。排序、哈希连接的建表阶段是例外，要先读完输入。\n- Volcano 用一个 exchange 算子封装并行，其他算子不必改动。\n\nPostgreSQL 的执行器就是这种按需拉取的流水线：每个计划节点被调用一次，交出一行，或报告没有更多行。\n\n## 代价与改进\n\n每处理一行、每经过一个算子，都要发生一次函数调用，而且通常是间接调用。过去磁盘读取是主要瓶颈，这点开销不显眼；数据都在内存里时，它就占到可观的比例，也妨碍编译器优化。后来的两条改进路线是向量化执行，即每次传一批值，以及把查询编译成紧凑的机器码。\n\n它与 Kubernetes 上的批处理调度器 Volcano、火山引擎云服务都只是重名。\n\n## 参考\n\n- [Volcano：An Extensible and Parallel Query Evaluation System](https://cs-people.bu.edu/mathan/reading-groups/papers-classics/volcano.pdf)\n- [Efficiently Compiling Efficient Query Plans（VLDB）](https://www.vldb.org/pvldb/vol4/p539-neumann.pdf)\n- [PostgreSQL 文档：Executor](https://www.postgresql.org/docs/current/executor.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 20
+}

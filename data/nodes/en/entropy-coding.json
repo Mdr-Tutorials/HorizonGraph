@@ -1,0 +1,40 @@
+{
+  "id": "entropy-coding",
+  "name": "Entropy Coding",
+  "aliases": [
+    "熵编码",
+    "熵编码器",
+    "Entropy Encoding"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "information-theory",
+    "multimedia-codecs"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "information-theory-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "lossless-compression"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "shannon-entropy",
+      "context": "按符号概率分配码长，平均码长以信源的熵为下限。"
+    }
+  ],
+  "summary": "按符号出现概率分配比特的无损编码：常见的用短码，罕见的用长码。",
+  "description": "一篇英文里字母 e 很常见，q 很少见，若每个字母都占 8 比特，就浪费了这种不均匀。熵编码利用的正是概率差异：出现越频繁的符号，分到的比特越少，而且解码后能一字不差地还原。\n\n## 理论下限\n\n概率为 p 的符号，理想码长是 log2(1/p) 比特。对所有符号求平均，就得到信息熵，它是在给定概率模型下平均码长的下限，熵编码因此得名。例如四种符号的概率为 1/2、1/4、1/8、1/8，平均只需 1.75 比特，而等长编码要 2 比特。\n\n## 三种主要方法\n\n- 霍夫曼编码：给每个符号一个整数长度的码字，简单且快；某个符号概率很高时会吃亏，因为码字不能短于 1 比特。\n- 算术编码与区间编码：把整条消息映射到一个区间，相当于允许小数比特，更接近下限，运算也更多。\n- 非对称数字系统：用一个整数状态达到接近算术编码的压缩率，速度更快。\n\n## 在压缩流程中的位置\n\n熵编码一般是最后一步。前面的环节先把数据变得“更好压”：DEFLATE 用 LZ77 找出重复片段，再做霍夫曼编码；Opus 音频先对信号建模并量化，再用区间编码器写出结果。有损压缩丢失的信息发生在量化阶段，不在这一步。\n\n压缩效果取决于概率模型是否贴近数据。对已经压缩或加密的内容，符号分布接近均匀，再做熵编码几乎没有收益。\n\n## 参考\n\n- [RFC 1951：DEFLATE Compressed Data Format](https://www.rfc-editor.org/rfc/rfc1951.html)\n- [斯坦福数据压缩课程讲义：Huffman coding](https://stanforddatacompressionclass.github.io/notes/lossless_iid/huffman.html)\n- [RFC 6716：Opus 音频编解码（Range Decoder 一节）](https://www.rfc-editor.org/rfc/rfc6716.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

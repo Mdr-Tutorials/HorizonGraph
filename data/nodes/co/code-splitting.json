@@ -1,0 +1,42 @@
+{
+  "id": "code-splitting",
+  "name": "Code Splitting",
+  "aliases": [
+    "代码分割",
+    "代码拆分",
+    "代码分包",
+    "Bundle Splitting"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "web_frontend",
+    "node-js-ecosystem"
+  ],
+  "domains": [
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "web-frontend-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "module-bundler",
+      "context": "由打包器分析依赖关系，决定模块归入哪个文件并处理加载。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "es-modules",
+      "context": "以标准模块语法中的动态 import() 标出可以延后加载的位置。"
+    }
+  ],
+  "summary": "把前端脚本拆成多个文件，使页面先加载必需部分的技术。",
+  "description": "打包工具默认会把整个应用合成一个脚本文件。应用变大以后，用户只想看登录页，也得先下载图表、编辑器和后台管理的全部代码，还要等浏览器解析执行。代码分割把产物切成若干块，让首屏只带上必需的那部分。\n\n常见的切法有三种：\n\n- 按入口：为不同页面配置各自的入口文件。做法直观，但公共模块可能被重复打包。\n- 提取公共依赖：把多处共用的库单独成块，既去重，又便于浏览器长期缓存。\n- 按动态导入：在代码里写 `import(\"./chart.js\")`，打包器据此自动切出一块，运行到这里时才请求。\n\n## 与懒加载的分工\n\n代码分割决定“怎么切”，懒加载决定“什么时候取”。切好的文件若仍在页面打开时全部下载，首屏并不会变轻；等到用户点击按钮或进入某个路由再请求，效果才显现。React 的 `lazy` 配合 `Suspense` 就是把二者连在一起的写法：组件首次渲染时加载代码，等待期间显示占位内容。\n\n## 切多细合适\n\n不是越碎越好。块太多会增加请求和依赖查找的开销，压缩率也会下降；用户点击后才开始下载，还可能感到一次明显停顿，可以在空闲时预取。通常先从路由和体积较大的第三方库入手，再用打包分析工具核对效果。\n\n它也不同于摇树优化：后者删除从未用到的代码，前者保留全部代码，只调整加载的时机。\n\n## 参考\n\n- [webpack：Code Splitting](https://webpack.js.org/guides/code-splitting/)\n- [web.dev：拆分 JavaScript 代码](https://web.dev/learn/performance/code-split-javascript)\n- [React 文档：lazy](https://react.dev/reference/react/lazy)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 27
+}

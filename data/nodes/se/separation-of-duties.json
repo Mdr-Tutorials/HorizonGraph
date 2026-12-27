@@ -1,0 +1,39 @@
+{
+  "id": "separation-of-duties",
+  "name": "Separation of Duties",
+  "aliases": [
+    "职责分离",
+    "职务分离",
+    "Segregation of Duties",
+    "Separation of Duty"
+  ],
+  "abbreviation": "SoD",
+  "type": "concept",
+  "ecosystems": [
+    "enterprise_industry",
+    "iam-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "privacy-and-compliance"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "access-control",
+      "context": "通过互斥的权限和审批规则，让系统拒绝同一人包办整条流程。"
+    }
+  ],
+  "summary": "把关键事务拆给不同的人，使任何一人都无法独自完成舞弊。",
+  "description": "能编制工资单的人，不应同时有权批准发放。这条朴素的规矩就是职责分离：把一件可能被滥用的事拆成几步，交给不同的人，单独一人即使起了歹心或犯了错，也难以走完全程而不被发现。它源自财务与内部控制，后来成为信息系统权限设计的常用原则。\n\n## 在系统中落实\n\n静态分离在分配权限时就排除冲突，例如“采购申请”与“付款审批”不能授予同一个账户。动态分离允许一人同时拥有两种资格，但处理同一笔业务时只能使用其中一种。双人规则是典型例子：第一个操作者可以是任何获准的人，第二个必须是另一个人。\n\n基于角色的访问控制天然适合表达这些限制，相关标准把静态和动态两种职责分离都列为模型的组成部分。\n\n软件团队里也能见到它的影子：代码作者不能自己批准合并，开发者不直接持有生产环境的写权限，管理访问控制的人不同时管理审计功能。\n\n## 局限\n\n它防的是单人作案，几个人串通仍可绕过，所以还需要日志、抽查和轮岗配合。小团队人手不够时难以全部拆开，常以事后独立复核来弥补。还要留意跨系统的冲突，两个系统各自看都没问题，合起来却可能让一个人掌握完整流程。\n\n最小权限限制的是一个人能拿到多少权限，职责分离限制的是哪些权限不能集中在同一人手中。它也与软件设计中的“关注点分离”无关，后者讲的是模块如何划分。\n\n## 参考\n\n- [NIST CSRC 术语表：职责分离](https://csrc.nist.gov/glossary/term/separation_of_duty)\n- [NIST CSRC：基于角色的访问控制常见问题](https://csrc.nist.gov/projects/role-based-access-control/faqs)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 42
+}

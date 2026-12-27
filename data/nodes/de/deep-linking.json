@@ -1,0 +1,44 @@
+{
+  "id": "deep-linking",
+  "name": "Deep Linking",
+  "aliases": [
+    "移动应用深度链接",
+    "深度链接",
+    "深层链接",
+    "Deep Link",
+    "App 深链"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "android-ecosystem",
+    "ios-ecosystem"
+  ],
+  "domains": [
+    "mobile-app-development",
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "web-graphics-hci-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "uri",
+      "context": "用自定义方案或普通网址定位应用中的某个页面，并携带参数。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "https",
+      "context": "经验证的网页型链接要求网站通过 HTTPS 提供关联文件。"
+    }
+  ],
+  "summary": "让一个链接直接打开应用内指定页面的机制。",
+  "description": "点开朋友分享的商品，希望看到的是那件商品，而不是应用首页。深度链接就是把“应用里的某个位置”写成地址，由操作系统负责交给对应应用。\n\n## 两代做法\n\n自定义 URI 方案形如 `myapp://item/42`，由应用向系统登记前缀。它实现简单，但前缀没有归属证明，别的应用也能登记同名方案；用户没装应用时，这个地址通常也无处可去。\n\n较新的做法直接使用网站的 HTTPS 地址。安卓称为 Android App Links，系统读取域名下 `/.well-known/assetlinks.json` 核对应用与网站的关系，通过后点击即可进入应用，不再弹出选择框。苹果称为 Universal Links，同样依赖放在网站上的关联文件。若应用未安装，网址会照常在浏览器打开，内容不会断档。\n\n## 实现时留意\n\n链接参数来自外部，必须当作不可信输入校验，也不应让一次点击直接执行删除、付款等敏感操作。返回键的去向、未登录时如何暂存目的地，都要提前设计。\n\n“安装应用后再跳到原先内容”一般叫延迟深度链接，需要额外的归因或服务支持，不是上述系统机制自带的能力。编译过程中的“链接”与此无关。\n\n## 参考\n\n- [Android 开发者文档：About deep links](https://developer.android.com/training/app-links)\n- [Android 开发者文档：Verify App Links](https://developer.android.com/training/app-links/verify-applinks)\n- [Apple：Allowing apps and websites to link to your content](https://developer.apple.com/documentation/xcode/allowing-apps-and-websites-to-link-to-your-content)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 34
+}

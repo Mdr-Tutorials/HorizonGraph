@@ -1,0 +1,37 @@
+{
+  "id": "packet-loss",
+  "name": "Packet Loss",
+  "aliases": [
+    "丢包率",
+    "丢包",
+    "Packet Loss Rate",
+    "Packet Loss Ratio"
+  ],
+  "type": "metric",
+  "ecosystems": [
+    "networking_security",
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "system-performance-metric"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "congestion-control",
+      "context": "许多拥塞控制算法把丢包当作网络过载的信号，先弄懂丢包才好理解它们为何降速。"
+    }
+  ],
+  "summary": "发出的数据包中未能到达的比例，衡量网络传输质量。",
+  "description": "视频通话突然卡住、游戏人物瞬移，常见原因之一是有些数据包没有送到。丢包率就是丢失的包数除以发出的包数：发出 1000 个，有 990 个到达，丢包率为 1%。\n\n包会在哪里丢？路由器或交换机的队列满了，只能扔掉新来的包；无线信号差、线路有误码，包也会因校验不通过而被丢弃；此外还有路由变化、设备故障和人为限速。\n\n## 怎样才算“丢”\n\n测量时必须约定等多久。IETF 的 RFC 7680 把等待上限列为单向丢包指标的参数，具体取多久由测量者选定并写明，超过时限还没到就记为丢失；到达但内容已损坏的，同样算丢失；重复到达的只算收到。时限设得太短，迟到的包会被误算进去。\n\n单向与往返也要分清。`ping` 看的是一来一回，去程或回程任意一处丢了都会计入，单凭它不能断定是哪个方向出了问题。\n\n## 同样的比例，影响可能不同\n\n丢包率是平均值，掩盖了分布。零星丢一个包，语音软件往往能补过去；连续丢几十个，就会听到明显中断。RFC 3357 为此另外定义了描述丢包间隔和连续长度的指标。\n\n对 TCP 应用来说，丢失的数据会重传，用户看到的是变慢而不是缺内容；直接使用 UDP 的应用则要自己决定重传、纠错还是跳过。报告结果时，应同时写明方向、包长、速率和测量时段。\n\n## 参考\n\n- [RFC 7680：A One-Way Loss Metric for IPPM](https://www.rfc-editor.org/info/rfc7680/)\n- [RFC 6673：Round-Trip Packet Loss Metrics](https://www.rfc-editor.org/rfc/rfc6673.txt)\n- [RFC 3357：One-way Loss Pattern Sample Metrics](https://www.rfc-editor.org/rfc/rfc3357.txt)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 50
+}

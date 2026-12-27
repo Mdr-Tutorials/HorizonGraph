@@ -1,0 +1,59 @@
+{
+  "id": "k3s",
+  "name": "K3s",
+  "aliases": [
+    "K3s 轻量集群",
+    "轻量级 Kubernetes",
+    "轻量 Kubernetes 发行版",
+    "Lightweight Kubernetes"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "kubernetes-ecosystem",
+    "edge-serverless-ecosystem"
+  ],
+  "domains": [
+    "edge-computing",
+    "containerization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "kubernetes",
+      "context": "它是上游 Kubernetes 的发行版，把控制平面各组件打包进同一个程序运行。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sqlite",
+      "context": "单服务器部署时默认用它保存集群状态，取代需要单独维护的 etcd。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "containerd",
+      "context": "安装包自带该运行时，用来拉取镜像并管理节点上的容器。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "traefik",
+      "context": "默认安装它作为入口控制器，不需要时可以停用。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "cncf",
+      "context": "2020 年 8 月以沙箱项目身份进入该基金会，由其提供中立托管。"
+    }
+  ],
+  "summary": "打包为单个程序、面向边缘与小型环境的 Kubernetes 发行版。",
+  "description": "标准的 Kubernetes 由多个组件拼成，安装和维护都要花不少力气，对一台树莓派或门店里的小主机来说偏重。K3s 把这些组件连同常用依赖装进一个不到 100 MB 的可执行文件，一条命令就能启动集群。它[最初是 Rancher Labs 的项目](https://www.suse.com/products/k3s/)，2020 年 8 月被 CNCF 接纳为沙箱项目；Rancher Labs 后来并入 SUSE。官方列出的用途包括边缘计算、家庭实验室、物联网、持续集成和离线环境。\n\n## 轻在哪里\n\n控制平面的多个组件在同一个进程里运行，省下了各自独立运行的内存开销。单服务器部署默认用 SQLite 保存集群状态，不必另外维护 etcd。安装包已带有 containerd、Flannel 网络、CoreDNS 和 Traefik 入口等，不需要的可以关闭或替换。\n\n## 节点结构\n\n节点分为两种角色：server 运行控制平面，agent 只运行工作负载。要实现高可用，可以用至少三个 server 配合内嵌的 etcd，也可以用至少两个 server 连接外部的 MySQL、PostgreSQL 或 etcd。\n\n## 它与 Kubernetes 的关系\n\nK3s 是发行版，不是分叉，也不是功能删减的仿制品。项目说明称它完全符合 Kubernetes 规范，只维护少量补丁，因此 kubectl 和 Helm 图表照常可用。取舍在于默认组件已替你选定，SQLite 单机模式也没有冗余，服务器损坏时控制平面会随之中断。名称没有全称：K8s 代表 10 个字母的单词，作者希望内存占用减半，便按 5 个字母写成 K3s。\n\n## 参考\n\n- [K3s 官方文档：Lightweight Kubernetes](https://docs.k3s.io/)\n- [K3s 官方文档：Architecture](https://docs.k3s.io/architecture)\n- [CNCF：k3s 项目页](https://www.cncf.io/projects/k3s/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://k3s.io/",
+  "abstraction_level": "application_tool",
+  "popular": 42
+}

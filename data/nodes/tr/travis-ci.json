@@ -1,0 +1,41 @@
+{
+  "id": "travis-ci",
+  "name": "Travis CI",
+  "aliases": [
+    "Travis CI 持续集成服务",
+    "Travis"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "cicd-ecosystem",
+    "devops_tooling"
+  ],
+  "domains": [
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "saas"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "continuous-integration",
+      "context": "代码变更后自动克隆仓库、构建并运行测试，再反馈结果。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "yaml",
+      "context": "构建流程写在仓库根目录的 .travis.yml 文件中。"
+    }
+  ],
+  "summary": "用仓库内 .travis.yml 描述构建与测试的托管式持续集成服务。",
+  "description": "Travis CI 是一项托管式持续集成服务。开发者把代码推送到仓库后，它会在全新的虚拟环境里克隆代码、安装依赖、执行测试，并把通过与否反馈回来，团队不必自己准备和维护构建服务器。\n\n## 配置模型\n\n全部流程写在仓库的 `.travis.yml` 里，与代码一起提交和评审。一次构建（build）由若干任务（job）组成，任务又依次经过安装、脚本、部署等阶段（phase），还可以用 stage 把多个任务分成先后几组。构建矩阵能把一份配置展开成多个并行任务，例如让同一套测试在几个语言版本上各跑一遍，这对需要兼容多环境的开源库很实用。\n\n退出码的含义有区别：安装阶段的命令失败，任务标记为 errored 并立即停止；脚本阶段的命令失败，任务标记为 failed，但剩余命令会继续执行到结束。排查红色构建时，先看是哪一种能省不少时间。\n\n## 历史与现状\n\n它由柏林的团队创建，早年在 GitHub 开源项目中使用广泛。2019 年 1 月，公司被 Idera 收购。面向开源项目的旧站 travis-ci.org 自 2021 年 6 月起停用，服务统一到 travis-ci.com。阅读旧教程或旧徽章链接时要留意这一变化，指向 .org 的构建地址已不再更新。\n\n## 参考\n\n- [Travis CI 文档：初学者核心概念](https://docs.travis-ci.com/user/for-beginners/)\n- [Travis CI 文档：迁移到 travis-ci.com](https://docs.travis-ci.com/user/migrate/open-source-repository-migration)\n- [TechCrunch：Idera acquires Travis CI](https://techcrunch.com/2019/01/23/idera-acquires-travis-ci/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://www.travis-ci.com/",
+  "abstraction_level": "application_tool",
+  "popular": 30
+}

@@ -1,0 +1,49 @@
+{
+  "id": "model-predictive-control",
+  "name": "Model Predictive Control",
+  "abbreviation": "MPC",
+  "aliases": [
+    "模型预测控制",
+    "预测控制",
+    "滚动时域控制",
+    "Receding Horizon Control"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "robotics-ecosystem",
+    "industrial-automation-ecosystem"
+  ],
+  "domains": [
+    "control-theory",
+    "mathematical-optimization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "robotics-method"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "quadratic-programming",
+      "context": "线性模型配合二次代价和线性约束时，每个控制周期求解一个二次规划。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "state-space-representation",
+      "context": "常用状态空间模型从当前状态出发预测未来若干步的输出。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "optimal-control",
+      "context": "在每个时刻在线求解一段有限时域的最优控制问题，只执行开头的控制量。"
+    }
+  ],
+  "summary": "每一步用模型预测未来并求解优化，只执行第一步的控制方法。",
+  "description": "模型预测控制的做法很像开车：看着前方一段路规划动作，走一小步，再根据新情况重新规划。控制器内部有一个对象模型，在每个控制周期重复三件事：估计当前状态；计算未来一段时间内代价最小且满足约束的动作序列；只执行其中第一个动作。这段向前移动的时间窗口称为预测时域，因此它也叫滚动时域控制。\n\n## 为什么受欢迎\n\n执行器有上限，温度和压力有安全范围，而经济效益最好的工作点常常紧贴这些界限。多数控制方法要在事后另加限幅，MPC 则把约束直接写进优化问题，还能同时协调多个输入输出，并利用已知的未来参考值。这项技术起先服务于发电厂和炼油厂，壳牌的工程师在 1973 年就有了早期应用，后来扩展到化工、汽车和航空航天。\n\n## 代价与局限\n\n每个周期都要在线求解优化问题，计算量是主要门槛，快速系统需要专门的求解器或预先算好的显式解。模型不准会使预测失真；时域太短可能造成不稳定，常要加入终端代价或终端约束；约束互相冲突时还可能无解，工程上会把一部分改为可放宽的软约束。\n\n## 缩写提醒\n\n密码学中的安全多方计算（Secure Multi-Party Computation）也缩写为 MPC，两者没有关系，要看上下文区分。\n\n## 参考\n\n- [Qin 与 Badgwell：工业模型预测控制技术综述](https://skoge.folk.ntnu.no/prost/publications_various/mpc_survey_qin.pdf)\n- [MathWorks：什么是模型预测控制](https://www.mathworks.com/help/mpc/gs/what-is-mpc.html)\n- [Rawlings、Mayne 与 Diehl：MPC 教材主页](https://sites.engineering.ucsb.edu/~jbraw/mpc/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

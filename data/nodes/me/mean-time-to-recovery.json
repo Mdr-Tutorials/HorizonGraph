@@ -1,0 +1,33 @@
+{
+  "id": "mean-time-to-recovery",
+  "name": "Mean Time to Recovery",
+  "abbreviation": "MTTR",
+  "aliases": [
+    "平均恢复时间",
+    "平均修复时间",
+    "平均故障恢复时间",
+    "MTTR",
+    "Mean Time to Repair",
+    "Mean Time to Restore"
+  ],
+  "type": "metric",
+  "ecosystems": [
+    "devops_tooling"
+  ],
+  "domains": [
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "system-performance-metric"
+    }
+  ],
+  "summary": "从故障发生到恢复正常平均所需的时间，缩写 MTTR，R 有多种含义。",
+  "description": "平均恢复时间（MTTR）回答的是“出了故障，平均多久能恢复”。NIST 把它定义为从产品或系统故障中恢复所需的平均时间。计算时把统计期内各次故障的恢复时长相加，再除以次数：两次故障分别用了 30 分钟和 90 分钟，MTTR 就是 60 分钟。\n\n## 先确认 R 是什么\n\n同一个缩写至少有四种常见解释，计时的起止点各不相同：\n\n- 恢复（recovery / restore）：从故障发生到服务完全可用，覆盖整个中断过程；\n- 修复（repair）：从动手修理到修好并测试通过，不含发现和等待的时间；\n- 响应（respond）：从收到告警到恢复，不含告警系统本身的延迟；\n- 解决（resolve）：除恢复服务外，还包括防止再次发生的后续工作。\n\n本条目以第一种为准。跨团队或跨厂商比较数字之前，必须先对齐口径。\n\n## 局限\n\n平均值容易被少数超长事故带偏，事故数量少时波动更大。Google 工程师 Štěpán Davidovič 用蒙特卡洛模拟说明，MTTR 这类统计量不适合用来判断生产事故的改进效果或趋势。实际使用时，最好同时查看时长分布和单次事故的经过。\n\nDORA 早期也用过 MTTR，后来发现它没有区分变更引发的故障与机房断电等外部原因，于是在 2023 年改为只统计失败部署的恢复时间。两者不可互换。\n\n## 参考\n\n- [NIST 术语表：mean time to recovery](https://csrc.nist.gov/glossary/term/mean_time_to_recovery)\n- [Google SRE：Incident Metrics in SRE](https://sre.google/resources/practices-and-processes/incident-metrics-in-sre/)\n- [DORA：交付指标的演变](https://dora.dev/insights/dora-metrics-history/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "popular": 42
+}

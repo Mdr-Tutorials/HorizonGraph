@@ -1,0 +1,52 @@
+{
+  "id": "slh-dsa",
+  "name": "SLH-DSA",
+  "aliases": [
+    "无状态哈希数字签名标准",
+    "无状态哈希签名",
+    "Stateless Hash-Based Digital Signature Algorithm",
+    "FIPS 205",
+    "SPHINCS+"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "cryptography-pki-ecosystem"
+  ],
+  "domains": [
+    "cryptography"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "supply-chain-specification"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "digital-signature"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "post-quantum-cryptography"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "merkle-tree",
+      "context": "以多层 Merkle 树组成超树，由顶层根值认证底部的大量签名密钥。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "nist",
+      "context": "由 NIST 于 2024 年以 FIPS 205 发布并维护。"
+    }
+  ],
+  "summary": "NIST FIPS 205 规定的抗量子签名标准，安全性只建立在哈希函数上。",
+  "description": "大规模量子计算机一旦出现，RSA 与椭圆曲线签名赖以成立的数学难题会被有效求解。SLH-DSA 选择了一条保守的退路：不引入新的代数难题，只要求哈希函数难以求逆并满足若干相关性质。它以 SPHINCS+ 规范 3.1 版为基础，与 NIST 评选第三轮时提交的第 3 版相比有少量修改，2024 年 8 月 13 日作为 FIPS 205 发布。\n\n## 如何搭建\n\n一次性签名每把密钥只能用一回，Merkle 树则可以把许多这样的公钥归到一个根下。SLH-DSA 把多层树叠成“超树”，最底层再用 FORS 这种少次签名去签消息摘要。全部私有值都从短种子重新推导，不必逐一保存。\n\n“无状态”是它与 XMSS、LMS 等方案的主要区别：后者必须准确记录哪些密钥已经用过，备份恢复或虚拟机回滚都可能造成重用。SLH-DSA 靠足够多的底层密钥降低碰撞机会，签名者无需维护计数器。\n\n## 体积与速度的取舍\n\n标准给出 12 组参数。公钥只有 32 至 64 字节，签名却长达 7856 至 49856 字节；名称带 s 的参数签名较小，带 f 的签名生成较快。相比之下，同为 NIST 标准的 ML-DSA 签名更短，适合大多数通用场景；SLH-DSA 的意义更多在于，一旦格密码出现意外进展，还有基于不同假设的方案可用。部署时要使用标准版本，它与早期 SPHINCS+ 实现未必兼容。\n\n## 参考\n\n- [FIPS 205：Stateless Hash-Based Digital Signature Standard](https://csrc.nist.gov/pubs/fips/205/final)\n- [FIPS 205 全文（PDF）](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "first_released": "2024-08-13",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://csrc.nist.gov/pubs/fips/205/final",
+  "abstraction_level": "theoretical",
+  "popular": 20
+}

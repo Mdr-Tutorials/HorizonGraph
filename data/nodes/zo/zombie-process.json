@@ -1,0 +1,31 @@
+{
+  "id": "zombie-process",
+  "name": "Zombie Process",
+  "aliases": [
+    "僵尸进程",
+    "僵死进程",
+    "Defunct Process"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "linux-gnu-ecosystem",
+    "operating_systems"
+  ],
+  "domains": [
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "os-mechanism"
+    }
+  ],
+  "summary": "已经终止、但父进程尚未读取其退出状态的进程。",
+  "description": "僵尸进程是已经结束运行、却还在进程表里留着一条记录的子进程。这条记录不是故障，而是 Unix 的设计：父进程可能想知道子进程成功还是失败，内核便保留它的进程号、退出状态和资源使用情况，等父进程调用 wait 或 waitpid 取走后再清除。\n\n所以短暂的僵尸状态很正常，真正的问题是父进程一直不来取。\n\n## 有什么危害\n\n僵尸进程的内存和文件早已释放，几乎不耗资源，但会占住进程表中的一项。积累太多时，系统将无法创建新进程。\n\n对它发送 kill -9 没有用，因为它已经终止，没有代码可以响应信号。应当处理的是父进程：修正程序，让它在收到 SIGCHLD 后循环调用 waitpid；或者结束父进程，僵尸会转由 init 收养并清理。程序若不关心退出状态，也可以把 SIGCHLD 明确设为忽略，这样子进程退出后不会变成僵尸。\n\n## 与孤儿进程的区别\n\n孤儿进程正好相反：父进程先退出，子进程还在正常运行。它会被 init 或指定的“子收割者”接管，退出时由接管者回收，本身无害。\n\n## 容器里的常见问题\n\n在独立的进程号命名空间中，孤儿归该空间的 1 号进程管。如果 1 号进程是一个从不调用 wait 的普通应用，僵尸就会越积越多，所以有些镜像会放一个很小的 init 程序来负责回收。\n\n用 ps 查看时，僵尸的状态列显示为 Z，名称后常带 defunct 字样。\n\n## 参考\n\n- [wait(2) 手册页](https://man7.org/linux/man-pages/man2/wait.2.html)\n- [pid_namespaces(7) 手册页](https://man7.org/linux/man-pages/man7/pid_namespaces.7.html)\n- [PR_SET_CHILD_SUBREAPER(2const) 手册页](https://man7.org/linux/man-pages/man2/PR_SET_CHILD_SUBREAPER.2const.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "kernel_os",
+  "popular": 42
+}

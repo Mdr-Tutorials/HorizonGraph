@@ -1,0 +1,49 @@
+{
+  "id": "scrapy",
+  "name": "Scrapy",
+  "aliases": [
+    "Scrapy 爬虫框架",
+    "Scrapy 网络爬虫框架"
+  ],
+  "type": "framework",
+  "ecosystems": [
+    "python-ecosystem"
+  ],
+  "domains": [
+    "data-engineering",
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "framework"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "web-crawler"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "python"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "robots-txt",
+      "context": "内置中间件会先取得站点的 robots.txt，启用 ROBOTSTXT_OBEY 后过滤其中禁止抓取的请求。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "xpath",
+      "context": "选择器支持用 XPath 从 HTML 或 XML 中定位并提取字段，也可换用 CSS 选择器。"
+    }
+  ],
+  "summary": "用于抓取网站并提取结构化数据的 Python 应用框架。",
+  "description": "用请求库加解析库写几十行脚本，就能抓下一个页面；要抓几万个页面，就得考虑并发、去重、重试、限速和导出。Scrapy 把这些环节组织成框架，开发者主要编写“蜘蛛”（Spider）：从哪里开始、页面里取什么、接着跟进哪些链接。\n\n## 数据怎样流动\n\n引擎向调度器取出请求，经下载器中间件交给下载器；响应返回后由 Spider 解析，产出的数据项进入管道做清洗、校验或入库，新的链接则回到调度器排队。网络部分基于 Twisted 这一事件驱动框架，所以单个进程也能同时处理许多请求。结果可直接导出为 JSON、CSV 或 XML。\n\n## 局限\n\n它下载的是服务器返回的内容，不会像浏览器那样自动执行页面脚本。遇到靠 JavaScript 加载的数据，通常先找页面背后的数据接口，实在不行再接入无头浏览器。\n\n## 抓取礼仪与合规\n\n框架提供下载延迟、单域名并发上限和自动限速扩展，用来减轻对方服务器的压力。ROBOTSTXT_OBEY 控制是否遵守 robots.txt；开启它只说明程序尊重站点声明的抓取偏好，不代表已经获得授权，著作权、个人信息和网站条款仍要另行判断。\n\n## 参考\n\n- [Scrapy 文档：Architecture overview](https://docs.scrapy.org/en/latest/topics/architecture.html)\n- [Scrapy 文档：Scrapy at a glance](https://docs.scrapy.org/en/latest/intro/overview.html)\n- [Scrapy 文档：Settings](https://docs.scrapy.org/en/latest/topics/settings.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://docs.scrapy.org/en/latest/",
+  "abstraction_level": "framework_library",
+  "popular": 55
+}

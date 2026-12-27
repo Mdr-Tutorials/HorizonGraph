@@ -1,0 +1,52 @@
+{
+  "id": "qml",
+  "name": "QML",
+  "aliases": [
+    "QML 界面语言",
+    "Qt Modeling Language"
+  ],
+  "type": "language",
+  "ecosystems": [
+    "native-cpp-ecosystem",
+    "embedded-ecosystem"
+  ],
+  "domains": [
+    "desktop-application-development",
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "query-and-markup-dsl"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "qt",
+      "context": "语言与引擎由 Qt 框架的 Qt Qml 模块定义和实现。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "declarative-programming",
+      "context": "以对象树和属性绑定声明界面应有的状态，由引擎负责更新。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "javascript",
+      "context": "属性绑定和事件处理中的表达式使用 JavaScript 编写。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "xaml",
+      "context": "同为声明式界面语言，QML 服务于 Qt 的跨平台界面，XAML 用于微软的界面框架。"
+    }
+  ],
+  "summary": "Qt 用来声明界面结构、绑定与交互的语言。",
+  "description": "QML 是 Qt 框架中的声明式语言，用来描述界面由哪些对象组成、彼此如何关联。写法类似 JSON：一个矩形里嵌一个按钮，再写明宽高、颜色和点击后的行为。相比在 C++ 中逐个创建控件，它更适合动画多、经常调整外观的界面，也用于嵌入式设备。\n\n## 属性绑定\n\n把子元素的高度写成 parent.height / 2，得到的不是一次性计算的结果，而是一条持续有效的关系：父元素高度改变，子元素随之更新。引擎会记录表达式用到了哪些属性，在它们变化时重新求值。初学者常踩的坑是，在 JavaScript 代码里直接给该属性赋新值，原来的绑定就被替换掉了。\n\n## QML、Qt Quick 与 C++\n\n- QML 是语言，由 Qt Qml 模块提供语法与引擎。\n- Qt Quick 是用它编写界面时的标准库，提供矩形、文字、布局、动画和输入处理等类型。\n- C++ 常负责数据与业务逻辑，可以把自己的类型注册给 QML 使用。\n\n所以“用 QML 写界面”通常意味着同时用到 Qt Quick，但两者不是同一个东西。\n\n绑定和函数使用 JavaScript 表达式，不过运行环境是 Qt 的引擎，没有浏览器的 DOM。Qt Quick Compiler 能在构建时把部分代码编译为 C++，其余部分仍由字节码解释或即时编译执行，复杂计算宜放在 C++ 一侧。\n\n## 参考\n\n- [Qt 文档：QML 与 Qt Quick 入门](https://doc.qt.io/qt-6/qmlapplications.html)\n- [Qt 文档：Property Binding](https://doc.qt.io/qt-6/qtqml-syntax-propertybinding.html)\n- [Qt 文档：Qt Quick Compiler](https://doc.qt.io/qt-6/qtqml-qtquick-compiler-tech.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://doc.qt.io/qt-6/qtqml-index.html",
+  "abstraction_level": "application_tool",
+  "popular": 32
+}

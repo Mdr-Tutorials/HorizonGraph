@@ -1,0 +1,65 @@
+{
+  "id": "alexnet",
+  "name": "AlexNet",
+  "aliases": [
+    "AlexNet 卷积神经网络"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "computer-vision",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "cnn",
+      "context": "是包含五个卷积层和三个全连接层的具体卷积网络结构。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "geoffrey-hinton",
+      "context": "论文作者之一，与 Krizhevsky、Sutskever 共同完成。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "ilya-sutskever",
+      "context": "论文第二作者，与 Krizhevsky、Hinton 共同完成。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "university-of-toronto",
+      "context": "2012 年由该校研究生克里热夫斯基、苏茨克维与导师辛顿完成。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "relu",
+      "context": "以 ReLU 代替 tanh 等饱和激活函数，加快大网络的训练。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dropout-regularization",
+      "context": "在前两个全连接层随机置零一半神经元，以减轻过拟合。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "data-augmentation",
+      "context": "训练时对图像做随机裁剪、水平翻转和颜色扰动，以减轻过拟合。"
+    }
+  ],
+  "summary": "2012 年 ImageNet 竞赛夺冠的深层卷积神经网络。",
+  "description": "2012 年以前，大规模图像识别的主流是手工设计特征再接分类器。Alex Krizhevsky、Ilya Sutskever 与 Geoffrey Hinton 训练的这个网络参加当年的 ImageNet 竞赛，前五错误率为 15.3%，第二名为 26.2%。竞赛组织者把这一年称作大规模物体识别的转折点，次年的参赛者绝大多数都改用了深度卷积网络。\n\n## 结构与做法\n\n网络有五个卷积层、三个全连接层，约 6000 万个参数。论文归纳的几项选择都服务于“训得动、不过拟合”：\n\n- 用 ReLU 激活函数，训练速度比 tanh 快数倍；\n- 用随机裁剪、水平翻转和颜色扰动扩充数据；\n- 在全连接层使用 Dropout；\n- 把网络拆到两块显存各 3 GB 的 GTX 580 显卡上，训练五到六天。\n\n## 如何看待它\n\n卷积网络、反向传播和 ReLU 都不是它首创，它的贡献在于证明：足够多的标注数据加上 GPU 算力，能让已有思路在困难任务上大幅领先。15.3% 也不是单个网络的成绩，而是七个网络预测平均后的结果，其中两个还先用竞赛以外的 ImageNet 图像做过预训练。\n\n论文使用的局部响应归一化后来很少再用，VGG、ResNet 等更深的网络在精度上早已超过它。今天它主要用于教学，以及作为历史对照的基线。\n\n## 参考\n\n- [Krizhevsky 等：ImageNet Classification with Deep CNNs（论文 PDF）](https://proceedings.neurips.cc/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf)\n- [Russakovsky 等：ImageNet Large Scale Visual Recognition Challenge](https://arxiv.org/abs/1409.0575)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "official_site": "https://proceedings.neurips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html",
+  "abstraction_level": "theoretical",
+  "popular": 55
+}

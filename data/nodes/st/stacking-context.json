@@ -1,0 +1,35 @@
+{
+  "id": "stacking-context",
+  "name": "Stacking Context",
+  "aliases": [
+    "层叠上下文",
+    "堆叠上下文"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "w3c-standards-ecosystem",
+    "browser-engine-ecosystem"
+  ],
+  "domains": [
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "web-frontend-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "css",
+      "context": "由 CSS 的绘制顺序规则定义，决定元素在垂直于屏幕方向上的先后。"
+    }
+  ],
+  "summary": "CSS 中一组元素作为整体参与前后遮挡排序的独立范围。",
+  "description": "页面上的元素可能互相重叠，浏览器需要决定谁画在上面。层叠上下文就是为此划出的范围：范围内的元素先彼此排好顺序，再作为一个整体，与外面的兄弟范围比较。\n\n## 为什么 z-index: 9999 会失效\n\n`z-index` 只在所属的层叠上下文内有意义。假设父元素甲的层级是 1，父元素乙是 2，且各自形成上下文，那么甲里面的子元素即使写成 9999，也仍被乙压住。遇到弹窗被遮住时，应先找出祖先中谁建立了上下文，而不是继续加大数字。\n\n## 哪些情况会建立\n\n文档根元素本身就是一个。常见的触发条件还有：\n\n- 相对或绝对定位，且 `z-index` 不是 `auto`；\n- 固定定位或粘性定位；\n- `opacity` 小于 1；\n- 弹性或网格子项设置了 `z-index`；\n- `isolation: isolate`，它的用途就是明确建立一个新的上下文。\n\n因此，加一个透明度动画也可能意外改变遮挡关系。\n\n它与 CSS 名称中的“层叠”（cascade）不同：后者讨论多条样式规则冲突时哪条生效，这里讨论的是绘制的前后次序。\n\n## 参考\n\n- [MDN：Stacking context](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Positioned_layout/Stacking_context)\n- [CSS 2.2 附录 E：层叠上下文的详细说明](https://www.w3.org/TR/CSS22/zindex.html)\n- [MDN：isolation](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/isolation)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 28
+}

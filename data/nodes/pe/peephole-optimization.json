@@ -1,0 +1,41 @@
+{
+  "id": "peephole-optimization",
+  "name": "Peephole Optimization",
+  "aliases": [
+    "窥孔优化",
+    "Peephole Optimizer",
+    "窥孔优化器"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "llvm-ecosystem",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "compilers"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-mechanism"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ir",
+      "context": "可在中间表示或目标指令序列上滑动小窗口进行模式匹配。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "constant-folding",
+      "context": "把相邻指令里的常量合并计算，例如将两次加一并为一次加二。"
+    }
+  ],
+  "summary": "每次只看相邻几条指令，按模式替换成更优写法的优化。",
+  "description": "窥孔优化像透过一个小孔看程序：一次只观察很短的一段指令，若与某个已知的低效模式相符，就换成等价但更短或更快的写法。常见替换包括删掉刚存入又立即读回的多余操作、去掉加零乘一、把乘以二的幂改为移位、合并连续的常量加法。\n\n## 为什么需要它\n\n编译器往往按语句或语法结构分别生成代码，每一段单看都合理，拼接之后却在接缝处留下冗余。窥孔优化不必理解整个函数，就能清理这些痕迹。一次替换还可能造出新的可匹配模式，因此通常会重复进行，直到没有变化。\n\n## 在真实编译器中\n\nGCC 允许后端作者在机器描述文件里声明这类规则。较新的 define_peephole2 用新的指令模式替换旧模式，在寄存器分配之后、指令调度之前运行；旧的 define_peephole 在输出汇编时直接替换文本，已不建议使用。\n\nLLVM 的 instcombine 把同样的局部改写思路用在中间表示上，例如将 `x + 1 + 1` 合并为 `x + 2`。它沿数据依赖寻找相关指令，并不要求它们紧挨在一起，还承担着把代码整理成规范形式的职责。\n\n## 能力边界\n\n窗口很小，看不到远处的重复计算，也不处理循环结构，那些工作要交给全局优化。规则虽然简短，却容易在溢出、标志位或未定义行为上出错，每一条都得确认对所有输入等价。\n\n## 参考\n\n- [GCC Internals：机器相关的窥孔优化](https://gcc.gnu.org/onlinedocs/gccint/Peephole-Definitions.html)\n- [LLVM：分析与变换趟](https://llvm.org/docs/Passes.html)\n- [GCC：优化选项](https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "runtime_vm",
+  "popular": 20
+}

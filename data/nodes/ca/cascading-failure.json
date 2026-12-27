@@ -1,0 +1,47 @@
+{
+  "id": "cascading-failure",
+  "name": "Cascading Failure",
+  "aliases": [
+    "级联故障",
+    "级联失效",
+    "连锁故障",
+    "服务雪崩"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cloud_native"
+  ],
+  "domains": [
+    "distributed-systems",
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-systems"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "circuit-breaker",
+      "context": "了解故障怎样沿调用链扩散，才能明白为何要主动切断对故障依赖的调用。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "bulkhead-pattern",
+      "context": "了解线程等共享资源耗尽会殃及全局，才能明白隔离资源池的用意。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "load-shedding",
+      "context": "先了解过载如何经重试和流量转移蔓延，才能明白为何宁可提前拒绝一部分请求。"
+    }
+  ],
+  "summary": "局部故障使其余部分负担加重，进而接连失效的过程。",
+  "description": "某服务有十个副本，其中一个因过载崩溃，流量转给剩下九个，它们也变得更忙，于是第二个、第三个接连倒下。谷歌 SRE 一书把级联故障定义为因正反馈而不断扩大的故障：一部分失效，会提高其他部分失效的概率。中文里常称“服务雪崩”。\n\n## 常见的放大途径\n\n- 负载转移：副本减少后，每个幸存者承担更多请求。\n- 资源耗尽：响应变慢使请求堆积，占满内存和线程，健康检查随之失败。\n- 重试：调用方失败后立即重试，把额外流量压向已经过载的服务。\n- 冷启动：重启后的实例缓存为空，处理能力低于平时。\n\n## 为什么难以恢复\n\n触发原因消失后，系统未必自行好转。书中举例说，一项服务平时能承受每秒一万次请求，在一万一千次时开始崩溃；此时降到九千次通常仍不够，因为健康的副本只剩一小部分；假如只有一成副本还能处理请求，就要降到约一千次才能稳定下来。\n\n## 应对\n\n预防手段包括压力测试、尽早拒绝多余请求、返回降级结果，以及限制重试次数并加入随机间隔。容量规划能降低发生概率，但不能单独防住它。\n\n密码学中的“雪崩效应”指输入微小变化引起输出大幅改变，与此无关。\n\n## 参考\n\n- [Google SRE Book：Addressing Cascading Failures](https://sre.google/sre-book/addressing-cascading-failures/)\n- [AWS：Timeouts, retries, and backoff with jitter](https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 46
+}

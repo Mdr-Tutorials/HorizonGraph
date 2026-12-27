@@ -1,0 +1,33 @@
+{
+  "id": "homogeneous-coordinates",
+  "name": "Homogeneous Coordinates",
+  "aliases": [
+    "齐次坐标",
+    "齐次坐标系",
+    "射影坐标",
+    "Projective Coordinates"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "graphics_gaming"
+  ],
+  "domains": [
+    "graphics",
+    "mathematics",
+    "computer-vision"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "mathematical-foundations"
+    }
+  ],
+  "summary": "给坐标多加一维，使平移与透视投影也能用矩阵乘法表示。",
+  "description": "三维空间里的旋转和缩放可以写成 3×3 矩阵，平移却不行，因为矩阵乘法总把原点变到原点。齐次坐标的办法是多带一个分量：点 (x, y, z) 写成 (x, y, z, 1)，平移量放进 4×4 矩阵的最后一列，于是平移也成了一次矩阵乘法，一长串变换可以预先相乘成一个矩阵。\n\n## 第四个分量 w\n\n同一个点有无穷多种写法：只要 k 不为零，(kx, ky, kz, k) 都表示 (x, y, z)，除以最后一个分量即可还原。w 为 0 时无法还原，它表示的是方向，也就是无穷远处的点。这带来一个方便的约定：位置取 w = 1，会受平移影响；方向向量取 w = 0，平移对它不起作用。\n\n透视投影也靠 w 完成。投影矩阵把深度写进 w，GPU 随后执行透视除法，用裁剪坐标的 x、y、z 除以 w，得到归一化设备坐标，远处物体因此变小。\n\n## 容易弄错的地方\n\n除以 w 是非线性的，所以裁剪通常安排在除法之前；经过透视投影后 w 一般不再是 1，忘记做除法会得到错误的位置。法线虽然是方向，在非均匀缩放下也不能直接套用物体的变换矩阵，应当使用其逆转置。计算机视觉中的相机投影与单应变换沿用同一种写法，这时等式往往只在相差一个比例系数的意义下成立。\n\n## 参考\n\n- [PBRT 第 4 版：Transformations](https://pbr-book.org/4ed/Geometry_and_Transformations/Transformations)\n- [MathWorld：Homogeneous Coordinates](https://mathworld.wolfram.com/HomogeneousCoordinates.html)\n- [Vulkan 规范：Fixed-Function Vertex Post-Processing](https://docs.vulkan.org/spec/latest/chapters/vertexpostproc.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 35
+}

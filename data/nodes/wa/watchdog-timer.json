@@ -1,0 +1,37 @@
+{
+  "id": "watchdog-timer",
+  "name": "Watchdog Timer",
+  "aliases": [
+    "看门狗定时器",
+    "看门狗",
+    "硬件看门狗",
+    "Watchdog"
+  ],
+  "abbreviation": "WDT",
+  "type": "concept",
+  "ecosystems": [
+    "embedded-ecosystem"
+  ],
+  "domains": [
+    "embedded-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "embedded-systems-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "clock-signal",
+      "context": "计数器由时钟驱动递减，归零前未被重置就认定软件异常。"
+    }
+  ],
+  "summary": "软件若未按时重置就自动复位系统的硬件定时器。",
+  "description": "太空探测器死机了没人能去按重启键，路边的设备也一样。看门狗定时器就是替人按键的那个电路：它从某个初值开始倒数，正常运行的程序要定期把计数重置，俗称“喂狗”；一旦程序卡死、没人喂狗，计数归零，它就拉动复位信号让处理器重新启动。\n\n## 喂狗放在哪里\n\n位置选得不好，看门狗就形同虚设。若在定时器中断里喂，主程序早已死循环而中断照常触发，故障就被掩盖了。多任务系统里更稳妥的做法是让各个关键任务分别报到，全部正常才喂一次。超时时间也要拿捏：太短会误伤耗时操作，太长则迟迟不恢复。为防止跑飞的程序碰巧喂到狗，不少芯片要求按顺序写入两个以上的特定值，启用之后也不允许再关闭。\n\n## 在 Linux 上\n\nLinux 把它抽象成设备文件 /dev/watchdog：用户态守护进程定期写入，驱动再去通知硬件。守护进程停止写入，机器就会在超时后重启。\n\n## 它解决不了什么\n\n看门狗只能让系统从暂时性故障中恢复，不会修复缺陷。若硬件损坏，设备会反复重启，所以最好记录复位原因和次数，超过限度就停在安全状态。它监督的是“有没有按时报到”，结果算错了它并不知道。\n\n## 参考\n\n- [Linux 内核文档：Watchdog driver API](https://docs.kernel.org/watchdog/watchdog-api.html)\n- [Murphy 与 Barr：Watchdog Timers（Embedded Systems Programming，2001，PDF）](https://webpages.charlotte.edu/~jmconrad/ECGR4101Common/notes/Watchdog%20Timer%20-%20bcorner.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 36
+}

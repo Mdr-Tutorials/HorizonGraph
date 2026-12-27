@@ -1,0 +1,32 @@
+{
+  "id": "builder-pattern",
+  "name": "Builder Pattern",
+  "aliases": [
+    "建造者模式",
+    "生成器模式",
+    "构建器模式",
+    "Builder"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes",
+    "jvm-ecosystem"
+  ],
+  "domains": [
+    "software-design"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "design-pattern-concept"
+    }
+  ],
+  "summary": "把复杂对象的构造拆成若干步骤，由专门的建造者逐步完成。",
+  "description": "一个对象有十来个可选参数时，构造函数会变得难读：调用处只见一串数字和 null，漏一个、错一位都不易发现。建造者模式把构造过程移到单独的对象里，一步设一项，最后再取出成品。\n\n《设计模式》中的版本强调“同样的步骤、不同的表示”：建造者接口声明各个步骤，具体建造者给出不同实现，可选的“指挥者”规定步骤顺序。同一套流程因此能造出不同产物。指挥者并非必需，调用方也可以自己安排步骤。\n\n## 日常代码里的另一种形态\n\n更常见的是链式写法：`newBuilder()` 之后连续调用若干设置方法，以 `build()` 收尾。《Effective Java》建议在构造参数很多时考虑它。Protocol Buffers 生成的 Java 消息类就是如此：消息对象不可变，要先通过配套的 Builder 填好字段再生成。这种形态重在可读性与不可变性，一般没有指挥者，也不追求多种表示。\n\n工厂方法一次调用就返回产品，关心“造哪一种”；建造者分多步，关心“怎样一步步造好”。代价是每种产品都要多写一个类。Python、Kotlin 等支持命名参数和默认值的语言，很多场合用不着它。中文里它有时译作“生成器模式”，别与能逐个产出值的生成器函数混为一谈。\n\n## 参考\n\n- [Refactoring.Guru：Builder](https://refactoring.guru/design-patterns/builder)\n- [Protocol Buffers：Java Generated Code Guide](https://protobuf.dev/reference/java/java-generated/)\n- [Effective Java 第 3 版目录（InformIT）](https://www.informit.com/store/effective-java-9780134686059)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "framework_library",
+  "popular": 30
+}

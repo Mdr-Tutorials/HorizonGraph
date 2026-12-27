@@ -1,0 +1,50 @@
+{
+  "id": "page-replacement-algorithm",
+  "name": "Page Replacement Algorithm",
+  "aliases": [
+    "页面置换算法",
+    "页面替换算法",
+    "页面淘汰算法",
+    "页面置换策略",
+    "Page Replacement Policy"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "operating_systems"
+  ],
+  "domains": [
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "os-mechanism"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "virtual-memory"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "lru",
+      "context": "以最近最少使用作为候选策略之一，实际内核多采用其近似而非逐次精确排序。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "page-table",
+      "context": "时钟类算法读取并清除页表项中的访问位和修改位，据此挑选牺牲页。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "thrashing-virtual-memory"
+    }
+  ],
+  "summary": "物理内存不足时，决定把哪一页换出以腾出页框的策略。",
+  "description": "物理内存装不下所有进程需要的页时，操作系统必须先腾出页框，才能装入新页。页面置换算法回答的就是“牺牲哪一页”。选错的代价很高：刚换出的页若马上又被访问，就要再等一次磁盘读取。\n\n## 常见策略\n\n- **OPT（最优）**：换出将来最晚才会用到的页，缺页次数最少。它需要预知未来，因此只用作衡量其他算法的标尺，由 Belady 提出。\n- **FIFO**：换出最早进入内存的页。实现简单，但不看使用情况，还可能出现 Belady 异常，即页框增多而命中率反而下降。\n- **LRU**：换出最久未被访问的页。它具有栈性质，内存变大时命中率不会变差。\n- **Clock（时钟）**：把页排成环，指针依次检查硬件置位的访问位；为 1 就清零放过，为 0 就选中。这是对 LRU 的低成本近似。\n\n精确 LRU 要在每次访存时更新次序，或在换页时扫描全部页框，开销难以接受，所以真实系统多用近似方法。改进版时钟还会看修改位，优先换出未修改的干净页，省去一次写回。\n\n置换算法只决定换出谁；何时装入属于调页策略。它也救不了严重的内存不足：若各进程活跃页的总量超过物理内存，系统会不停换页，这种现象叫抖动，此时应减少并发负载或增加内存。\n\n## 参考\n\n- [OSTEP 第 22 章：Beyond Physical Memory: Policies（PDF）](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys-policy.pdf)\n- [Linux 内核文档：Multi-Gen LRU](https://docs.kernel.org/admin-guide/mm/multigen_lru.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "kernel_os",
+  "popular": 38
+}

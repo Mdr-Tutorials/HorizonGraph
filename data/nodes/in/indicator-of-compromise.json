@@ -1,0 +1,39 @@
+{
+  "id": "indicator-of-compromise",
+  "name": "Indicator of Compromise",
+  "abbreviation": "IoC",
+  "aliases": [
+    "失陷指标",
+    "失陷标示",
+    "入侵指标",
+    "攻陷指标",
+    "IoC",
+    "Indicators of Compromise"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cryptographic-hash-function",
+      "context": "常以恶意文件的哈希值作指标，与主机上文件的哈希比对即可命中同一份文件。"
+    }
+  ],
+  "summary": "提示系统可能已被入侵的可观测痕迹，如恶意文件哈希或域名。",
+  "description": "在网络安全语境中，失陷指标（IoC）是一类能提示“这里可能发生过或正在发生入侵”的可观测痕迹。它与软件设计里的控制反转（IoC）、交易委托里的 IOC 订单只是缩写相同。\n\n防守方很难从零识别每次攻击，但同一伙攻击者常重复使用文件、服务器和手法。把一次事件中留下的痕迹提取出来分享，别的组织就能在日志、流量和终端上比对，发现同类入侵或提前拦截。\n\n## 从易变到难变\n\n常见指标包括文件哈希、IP 地址、域名、网络与主机痕迹、攻击工具，以及攻击者的战术、技术与过程（TTP）。RFC 9424 用“痛苦金字塔”排列它们：\n\n- 底层的哈希最精确，但重新编译一次文件就会失效；\n- IP 与域名更换起来稍费事；\n- 顶层的工具与 TTP 反映攻击者的做事方式，改变代价最大，防守方提取和检测也最费力。\n\n## 使用时的误区\n\n命中不等于确认失陷：共享主机的 IP 可能同时承载正常网站，需要结合上下文研判。没有命中也不代表安全，新样本和新基础设施本来就不在列表里。指标还会过期，所以分享时应附上来源、时间和置信度，并定期清理。\n\n## 参考\n\n- [RFC 9424：失陷指标及其在攻击防御中的作用](https://www.rfc-editor.org/rfc/rfc9424.html)\n- [NIST SP 800-150：网络威胁信息共享指南](https://csrc.nist.gov/pubs/sp/800/150/final)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 25
+}

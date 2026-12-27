@@ -1,0 +1,45 @@
+{
+  "id": "mujoco",
+  "name": "MuJoCo",
+  "aliases": [
+    "MuJoCo 物理仿真引擎",
+    "Multi-Joint dynamics with Contact"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "robotics-ecosystem"
+  ],
+  "domains": [
+    "reinforcement-learning",
+    "robotics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-and-content-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "physics-engine"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "google-deepmind",
+      "context": "DeepMind 于 2021 年收购并在次年开源，此后由其维护代码仓库与版本发布；最初开发者为 Roboti LLC。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "urdf",
+      "context": "除自有的 MJCF 外，也可以载入 URDF 机器人模型文件。"
+    }
+  ],
+  "summary": "擅长关节与接触动力学的开源物理引擎，常用于机器人研究。",
+  "description": "让仿真机器人学走路，难点在脚与地面反复接触：算得粗会穿模或抖动，算得细又太慢。MuJoCo 是为这类带关节、多接触的系统设计的通用物理引擎，名称取自 Multi-Joint dynamics with Contact。\n\n## 设计\n\n传统机器人引擎多用关节坐标，精确高效，却不擅长处理接触；游戏引擎善于求解接触，但用约束拼接关节，复杂机构容易失稳。MuJoCo 把关节坐标与基于优化的接触求解结合起来，并将接触表述为凸优化问题，因而解唯一，也便于做逆动力学计算。接触允许轻微柔软，参数可调。\n\n模型用 MJCF（一种 XML 格式）描述，也能载入 URDF 文件。核心是 C/C++ 库，附带 Python 接口和可视化界面；面向加速器的 MuJoCo XLA 等接口可以并行运行大量仿真。\n\n## 沿革与边界\n\n它最初由 Roboti LLC 开发，DeepMind 于 2021 年 10 月收购并免费提供，2022 年 5 月开放源代码。\n\n它主要负责动力学计算，不像 Gazebo 那样提供完整的机器人软件集成环境，画面真实感也不是重点。仿真里学到的策略要用在真机上，仍需处理质量、摩擦、延迟等参数的偏差；柔软接触是便于计算的近似，并不等于真实材料的形变。\n\n## 参考\n\n- [MuJoCo 文档：Overview](https://mujoco.readthedocs.io/en/stable/overview.html)\n- [DeepMind：Opening up a physics simulator for robotics](https://deepmind.google/blog/opening-up-a-physics-simulator-for-robotics/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://mujoco.org/",
+  "abstraction_level": "application_tool",
+  "popular": 36
+}

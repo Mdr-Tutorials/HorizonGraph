@@ -1,0 +1,44 @@
+{
+  "id": "starlette",
+  "name": "Starlette",
+  "aliases": [
+    "Starlette ASGI 框架",
+    "Starlette 工具包"
+  ],
+  "type": "framework",
+  "ecosystems": [
+    "python-ecosystem"
+  ],
+  "domains": [
+    "web-services"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "web-backend-framework"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "asgi",
+      "context": "应用对象遵循 ASGI 接口，可交给任意 ASGI 服务器运行。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "python"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "uvicorn",
+      "context": "自身不含网络服务器，文档示例用 Uvicorn 启动应用。"
+    }
+  ],
+  "summary": "轻量的 Python ASGI 框架与工具包，提供异步 Web 基本部件。",
+  "description": "Starlette 为 Python 异步 Web 服务提供一组基础部件：路由、请求与响应对象、中间件、WebSocket、后台任务、静态文件和测试客户端。它既能当作完整的小框架使用，也能只取其中一部分，因为各个组件都遵循 ASGI 接口，可以和其他 ASGI 应用混用。\n\n## 在技术栈中的位置\n\n- 下方是 Uvicorn 等 ASGI 服务器，负责监听端口、解析 HTTP，并调用应用。\n- 上方可以是 FastAPI。FastAPI 的 Web 部分建立在 Starlette 上，再加入基于类型注解的参数校验和接口文档生成。\n\n所以，在 FastAPI 项目里看到的 `Request`、中间件或后台任务，许多行为其实要到 Starlette 文档中查找。\n\n## 范围与限制\n\n它的硬性依赖很少，核心只需要 AnyIO；模板、表单解析、会话等功能要安装相应的可选包。它不包含 ORM、后台管理或用户系统，需要整套功能时，Django 更省事；需要自动校验和接口文档时，直接选 FastAPI 更合适。\n\n- 后台任务在当前进程内运行，进程退出就会丢失，不能代替可靠的任务队列。\n- 在 `async` 处理函数中调用阻塞代码，会卡住事件循环；应改用异步库，或放到线程中执行。\n\n项目以 BSD 许可证发布。\n\n## 参考\n\n- [Starlette 文档：Introduction](https://starlette.dev/)\n- [Starlette 仓库](https://github.com/Kludex/starlette)\n- [FastAPI 首页（依赖说明）](https://fastapi.tiangolo.com/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://starlette.dev/",
+  "abstraction_level": "framework_library",
+  "popular": 28
+}

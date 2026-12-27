@@ -1,0 +1,57 @@
+{
+  "id": "lasso-regression",
+  "name": "Lasso",
+  "aliases": [
+    "LASSO 回归",
+    "套索回归",
+    "Least Absolute Shrinkage and Selection Operator",
+    "L1 正则化线性回归"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "machine-learning",
+    "statistics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "machine-learning-method"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "linear-regression",
+      "context": "在平方误差之外加上系数绝对值之和的惩罚。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "regularization",
+      "context": "以 L1 惩罚限制系数大小，惩罚越强，变为零的系数越多。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "coordinate-descent",
+      "context": "每次只优化一个系数即可求解，scikit-learn 的实现就采用这种算法。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "proximal-gradient-method",
+      "context": "L1 惩罚不可导，可用梯度步加软阈值的迭代（ISTA）求解。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "ridge-regression",
+      "context": "岭回归用平方惩罚把系数整体缩小但一般不为零，Lasso 会直接剔除一部分特征。"
+    }
+  ],
+  "summary": "带 L1 惩罚的线性回归，能把部分系数压到恰好为零。",
+  "description": "候选变量很多时，普通最小二乘会给每个变量都分配一个系数，既不稳定又难解释。Tibshirani 在 1996 年提出 Lasso：在最小化误差平方和的同时，限制所有系数绝对值之和。结果是预测与筛选一步完成，许多系数恰好等于零，剩下的就是模型真正使用的特征。\n\n## 为什么会出现零\n\n只有两个系数时可以画图理解：绝对值之和的约束是一个带尖角的菱形，误差的等高线向它靠近时常常先碰到尖角，而尖角处有一个系数为零。岭回归的约束是没有尖角的圆，系数只会变小，很少正好为零。\n\n## 惩罚强度\n\n强度为零时退回普通最小二乘；逐渐加大，越来越多的系数归零。取值一般用交叉验证来选。惩罚直接作用在系数大小上，因此各特征应先标准化，否则单位不同就会受到不公平的对待。\n\n## 弹性网络与局限\n\n几个特征高度相关时，Lasso 往往近乎随意地留下其中一个，换一批样本，选中的可能就不同。弹性网络把 L1 与 L2 惩罚按比例混合，倾向于让相关特征一起保留，稳定性更好。\n\n另外，保留下来的系数也被压小了，不能当作无偏的效应估计；某个特征系数为零，只说明在当前惩罚下它没有带来足够的改进，不能证明它与目标无关。\n\n## 参考\n\n- [Tibshirani：The Lasso Page](https://tibshirani.su.domains/lasso.html)\n- [scikit-learn 用户指南：Linear Models](https://scikit-learn.org/stable/modules/linear_model.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 33
+}

@@ -1,0 +1,51 @@
+{
+  "id": "catch2",
+  "name": "Catch2",
+  "aliases": [
+    "Catch2 C++ 测试框架",
+    "Catch2 单元测试框架",
+    "Catch C++ 测试库"
+  ],
+  "type": "framework",
+  "ecosystems": [
+    "native-cpp-ecosystem",
+    "devops_tooling"
+  ],
+  "domains": [
+    "software-testing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "client-and-game-framework"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "unit-testing"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "cpp",
+      "context": "v3 以 C++14 为最低语言标准，更早的标准由旧分支支持。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "bdd",
+      "context": "提供 SCENARIO、GIVEN、WHEN、THEN 宏，把场景式写法映射到普通用例与小节。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "googletest",
+      "context": "两者都是 C++ 项目常选的单元测试框架，在断言写法和用例组织上各有取舍。"
+    }
+  ],
+  "summary": "面向 C++ 的单元测试框架，用普通表达式写断言，用小节组织共享准备代码。",
+  "description": "Catch2 是用现代 C++ 编写的测试框架，主要用于单元测试，也带有基础的微基准功能和简单的 BDD 宏。它想减少写测试时的仪式感：用例名是一段自由文本，不必是合法标识符；断言看起来就是普通的 C++ 布尔表达式。\n\n## 用小节代替夹具\n\n传统 xUnit 框架靠夹具类共享准备与清理代码，Catch2 虽然支持这种写法，却更推荐在 `TEST_CASE` 里嵌套 `SECTION`。用例会为每个叶子小节从头执行一遍，因此写在小节之前的准备代码每次都重新运行，各分支互不污染。用例还可以附加方括号标签，方便在命令行中筛选。`SCENARIO`、`GIVEN`、`WHEN`、`THEN` 只是映射到用例与小节的宏，并不解析自然语言。\n\n## 版本差异\n\n很多旧教程把它介绍为“只需包含一个头文件”的库，这只适用于 v2 及更早版本。v3 拆成多个头文件并编译为静态库，最低要求 C++14，主要理由是缩短编译时间。需要 C++11 的项目可留在 v2.x 分支，C++03 则对应 Catch1.x 分支。\n\n## 参考\n\n- [Catch2 项目说明](https://github.com/catchorg/Catch2)\n- [Catch2 教程：用例与小节](https://github.com/catchorg/Catch2/blob/devel/docs/tutorial.md)\n- [Catch2 文档：从 v2 迁移到 v3](https://github.com/catchorg/Catch2/blob/devel/docs/migrate-v2-to-v3.md)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/catchorg/Catch2",
+  "abstraction_level": "framework_library",
+  "popular": 30
+}

@@ -1,0 +1,48 @@
+{
+  "id": "lagrange-multiplier",
+  "name": "Lagrange Multiplier",
+  "aliases": [
+    "拉格朗日乘数法",
+    "拉格朗日乘子法",
+    "拉格朗日乘子",
+    "Lagrange Multipliers",
+    "Method of Lagrange Multipliers"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "mathematical-optimization",
+    "mathematics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "optimization-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "lagrangian",
+      "context": "把目标与乘以 λ 的约束合成一个函数，再令其各偏导数为零。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "gradient-mathematics",
+      "context": "核心条件是目标与约束在极值点处的梯度方向平行。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "kkt-conditions",
+      "context": "先理解等式约束下的乘子条件，再推广到含不等式约束的情形。"
+    }
+  ],
+  "summary": "求等式约束下函数极值的方法，利用极值点处梯度平行的条件列方程。",
+  "description": "许多问题要在限制条件下求最大或最小，例如周长固定时怎样围出最大的矩形。简单情形可以把约束代入目标消去变量，约束复杂时往往解不出来。拉格朗日乘数法不必消元，而是为每个等式约束引入一个新未知数 λ，把问题化为解方程组。\n\n## 几何直觉\n\n设要在 `g(x, y) = 0` 上求 `f(x, y)` 的极值。沿约束曲线走，只要曲线还在穿过 f 的等高线，函数值就能继续变大或变小；到了极值点，两条曲线相切，于是两者的梯度平行：`∇f = λ∇g`。把它与约束方程联立，就得到候选点。\n\n例如在 `x + y = 10` 下最大化 `xy`：由梯度条件得 `y = λ`、`x = λ`，代入约束得 `x = y = 5`，最大值 25。\n\n## 乘子的含义\n\nλ 不只是中间变量。在适当条件下，它表示约束右端放宽一点时最优值的变化率。上例中 λ 为 5：把 10 改为 10.1，最大值约增加 0.5。经济学中的“影子价格”就是这个意思。\n\n## 适用条件\n\n- 目标和约束要可微，且约束在该点的梯度不为零（多个约束时要求各梯度线性无关），否则可能漏掉极值点。\n- 解出的只是候选点，还需比较函数值或用二阶条件判断是最大、最小还是都不是。\n- 本方法处理等式约束；含不等式约束时要用 KKT 条件。把目标和约束合写成的函数叫拉格朗日函数，由它构造的下界问题属于拉格朗日对偶，都与方法本身有别。\n\n## 参考\n\n- [OpenStax《Calculus Volume 3》4.8 Lagrange Multipliers](https://openstax.org/books/calculus-volume-3/pages/4-8-lagrange-multipliers)\n- [Paul's Online Notes：Lagrange Multipliers](https://tutorial.math.lamar.edu/Classes/CalcIII/LagrangeMultipliers.aspx)\n- [MIT OCW 18.02SC：Session 39](https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/pages/2.-partial-derivatives/part-c-lagrange-multipliers-and-constrained-differentials/session-39-statement-of-lagrange-multipliers-and-example/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 55
+}

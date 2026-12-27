@@ -1,0 +1,38 @@
+{
+  "id": "fisher-information",
+  "name": "Fisher Information",
+  "aliases": [
+    "费雪信息",
+    "费希尔信息",
+    "Fisher 信息量",
+    "Fisher Information Matrix",
+    "费雪信息矩阵"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "statistics",
+    "information-theory"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "statistical-method"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "hessian-matrix",
+      "context": "多参数情形可由对数似然的黑塞矩阵取期望再加负号得到费雪信息矩阵。"
+    }
+  ],
+  "summary": "度量一份数据平均携带多少关于未知参数信息的量，由模型和参数决定。",
+  "description": "费雪信息衡量观测数据对未知参数能提供多少信息。直观地看，如果参数稍微改变，数据的似然就明显变化，那么数据对参数很敏感，参数容易估准；如果似然几乎不动，再好的估计方法也难以分辨。\n\n对单个参数，它定义为对数似然对参数求导所得“得分”的方差；在正则条件下，也等于对数似然二阶导数期望的相反数，即似然曲线在真值附近的平均弯曲程度。多个参数时，它成为一个矩阵。独立同分布样本的信息可以相加，n 个观测的信息是单个观测的 n 倍。\n\n## Cramér–Rao 下界\n\n费雪信息直接给出估计精度的极限：在正则条件下，任何无偏估计量的方差都不小于 1/(n·I(θ))。达到这个下界的无偏估计称为有效估计，正态分布的样本均值就是例子。最大似然估计在大样本下近似服从正态分布，方差趋于该下界，所以称为渐近有效；样本较少时它未必达到下界，甚至可能有偏。\n\n这个下界针对无偏估计，有偏估计要用另外的形式，因此“方差低于 1/(n·I(θ))”并不自动说明推导有错。它与香农熵也不是一回事：熵描述随机变量的不确定性，费雪信息描述分布对参数变化的敏感度。\n\n## 参考\n\n- [Stanford STATS 200 Lecture 15：Fisher information and the Cramér–Rao bound](https://web.stanford.edu/class/archive/stats/stats200/stats200.1172/Lecture15.pdf)\n- [Berkeley STAT 135：Proof of the Cramér-Rao Inequality](https://stat135.berkeley.edu/spring-2026/lectures/lecture-17.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 20
+}

@@ -1,0 +1,40 @@
+{
+  "id": "isolation-forest",
+  "name": "Isolation Forest",
+  "aliases": [
+    "孤立森林",
+    "隔离森林",
+    "iForest"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "machine-learning-method"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "anomaly-detection",
+      "context": "以“容易被随机切分孤立出来”作为判定离群点的依据。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ensemble-learning",
+      "context": "对许多棵随机隔离树的路径长度取平均，得到稳定的异常分数。"
+    }
+  ],
+  "summary": "用随机切分把样本逐个隔开，越快被隔开的越可能是异常。",
+  "description": "多数异常检测方法先刻画“正常”是什么样，再把不符合的挑出来。Fei Tony Liu、Kai Ming Ting 与周志华在 2008 年的论文中换了一个角度：异常点数量少，取值又与众不同，那么随机切几刀就容易把它们单独切出来；正常点挤在一起，要切很多刀才能分开。\n\n## 做法\n\n从数据中抽取一小份样本，随机选一个特征，再在它的最小值与最大值之间随机选一个切分点，把数据分成两半；如此递归，直到样本被隔开或树达到限定高度。某个样本从树根走到叶子经过的边数，就是它的路径长度。建许多棵这样的树，对路径长度取平均并归一化为分数：平均路径越短，越可疑。\n\n## 为什么省资源\n\n它不计算任何两点间的距离，也不估计密度，每棵树又只用一小份子样本，因而时间复杂度是线性的，内存占用也低。子采样还有额外的好处：异常点聚成一团时会互相掩护，抽稀之后反而更容易被发现。\n\n## 注意\n\n与随机森林名字相近，用途却不同：随机森林用标签训练分类或回归，孤立森林的切分完全随机，不需要标签。分数只给出排序，多少比例算异常要由使用者设定阈值。另外，“少见”不等于“有害”，罕见但正当的行为同样会得高分，需要结合业务复核。\n\n## 参考\n\n- [Liu、Ting 与 Zhou：Isolation Forest（ICDM 2008，PDF）](https://cs.nju.edu.cn/zhouzh/zhouzh.files/publication/icdm08b.pdf)\n- [scikit-learn 用户指南：Novelty and Outlier Detection](https://scikit-learn.org/stable/modules/outlier_detection.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 28
+}

@@ -1,0 +1,32 @@
+{
+  "id": "priority-inheritance",
+  "name": "Priority Inheritance",
+  "aliases": [
+    "优先级继承",
+    "优先级继承协议",
+    "Priority Inheritance Protocol"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "operating_systems",
+    "embedded-ecosystem"
+  ],
+  "domains": [
+    "operating-systems",
+    "embedded-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "os-mechanism"
+    }
+  ],
+  "summary": "持锁者临时获得等待者较高优先级的加锁协议。",
+  "description": "优先级继承是一种锁协议：高优先级任务被锁挡住时，把自己的优先级临时借给持锁的低优先级任务，让后者尽快做完临界区并放锁。它针对的是优先级反转中最糟的情形，即中等优先级任务不断抢占持锁者，使高优先级任务等待的时间没有上限。\n\n## 怎样运作\n\n设 A、B、C 优先级依次降低，C 持有锁。A 来申请锁时被阻塞，C 随即以 A 的优先级运行，B 就绪也抢不走处理器；C 放锁后恢复原来的优先级，A 接着执行。\n\n如果 C 自己又在等另一把锁，提升的优先级要沿等待链继续传给下一个持有者，POSIX 对此有明确要求。这也是实现较复杂的原因。\n\n## 与优先级天花板的比较\n\n另一种做法是给每把锁预先设定“天花板”，任务只要拿到锁，无论有没有人等待，立刻按天花板优先级运行。它在 POSIX 中对应 PTHREAD_PRIO_PROTECT，继承则对应 PTHREAD_PRIO_INHERIT。\n\n天花板需要事先知道哪些任务会用这把锁，适合静态设计的嵌入式系统；继承不需要这类信息，只在真正发生争用时才起作用。\n\n## Linux 的支持\n\n内核提供 rtmutex 和 PI futex。用户态的加锁、解锁在无争用时只是一次原子操作，发生争用才进入内核处理继承。这种锁只允许单一持有者，并由持有者解锁。\n\n它能限制的只是无关任务造成的拖延。临界区本身写得太长，或者多把锁加锁次序混乱造成死锁，都不能靠它解决。\n\n## 参考\n\n- [Linux 内核文档：RT-mutex 实现设计](https://docs.kernel.org/locking/rt-mutex-design.html)\n- [Linux 内核文档：Lightweight PI-futexes](https://docs.kernel.org/locking/pi-futex.html)\n- [POSIX：pthread_mutexattr_getprotocol](https://pubs.opengroup.org/onlinepubs/9799919799/functions/pthread_mutexattr_getprotocol.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "kernel_os",
+  "popular": 18
+}

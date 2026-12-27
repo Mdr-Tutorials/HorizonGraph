@@ -1,0 +1,56 @@
+{
+  "id": "mypy",
+  "name": "mypy",
+  "aliases": [
+    "mypy 静态类型检查器",
+    "Mypy 类型检查器"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "python-ecosystem"
+  ],
+  "domains": [
+    "language-tooling",
+    "software-quality"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "testing-and-quality-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "gradual-typing",
+      "context": "没有注解的函数按动态类型对待，加上注解后才逐步纳入检查。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "type-checking",
+      "context": "不运行程序，按注解核对调用、赋值与返回值的类型。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "python",
+      "context": "检查器面向 Python 源码，自身也以 Python 编写并通过 pip 安装。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "type-inference",
+      "context": "局部变量没有写注解时，根据赋值右侧推断其类型。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "pyright",
+      "context": "同为 Python 静态类型检查器，但对未注解代码、联合类型等采取不同策略。"
+    }
+  ],
+  "summary": "Python 的静态类型检查器，运行前依据类型注解找出类型错误。",
+  "description": "Python 在运行时才检查类型，把字符串传给只接受整数的函数，往往要等代码执行到那一行才报错。mypy 在运行之前读取源码和类型注解，找出这类不一致。它只报告问题，不改变程序行为：即使 mypy 报错，解释器仍然可以照常执行该文件。\n\n## 渐进地加类型\n\n默认情况下，mypy 基本不检查没有注解的函数体，所以在旧项目上第一次运行，报错可能很少。这是有意的设计：团队可以一个模块一个模块地补注解。想收紧时，用 `--check-untyped-defs` 检查未注解函数的内部，用 `--disallow-untyped-defs` 禁止出现未注解的函数，或直接打开 `--strict`。\n\n例如函数声明为 `def greet(name: str) -> str`，调用 `greet(3)` 会被指出实参类型不符，而代码并没有真正运行。\n\n## 来历与边界\n\n项目由 Jukka Lehtosalo 于 2012 年开始，当时他在剑桥大学读博士。早期版本有自己的语法，后来在 Guido van Rossum 的建议下改用标准 Python 语法。注解写法由 PEP 484 等规范约定，mypy 只是检查器之一。\n\n它与 Pylint、Ruff 这类检查器的侧重点不同：后者主要看代码风格和常见错误模式，mypy 则关心值的类型在整个程序里是否说得通。通过检查也不代表逻辑正确；使用 `Any` 或缺少类型信息的第三方库，都会留下检查不到的地方。同一仓库中的 mypyc 则利用类型信息把模块编译为 C 扩展。\n\n## 参考\n\n- [mypy 文档：Getting started](https://mypy.readthedocs.io/en/stable/getting_started.html)\n- [mypy：项目历史与团队](https://mypy-lang.org/about.html)\n- [Dropbox：四百万行 Python 的类型检查历程](https://dropbox.tech/application/our-journey-to-type-checking-4-million-lines-of-python)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://mypy-lang.org/",
+  "abstraction_level": "application_tool",
+  "popular": 45
+}

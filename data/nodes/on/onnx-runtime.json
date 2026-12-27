@@ -1,0 +1,52 @@
+{
+  "id": "onnx-runtime",
+  "name": "ONNX Runtime",
+  "aliases": [
+    "ONNX Runtime 推理引擎",
+    "onnxruntime"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "open-source-ai-ecosystem",
+    "dl-framework-ecosystem"
+  ],
+  "domains": [
+    "mlops",
+    "machine-learning",
+    "high-performance-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-serving-and-app-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "onnx",
+      "context": "读取并执行以该格式保存的模型计算图。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "microsoft"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "tensorrt",
+      "context": "可作为执行提供程序，接管计算图中适合在 NVIDIA GPU 上加速的部分。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "pytorch",
+      "context": "PyTorch 模型可导出为 ONNX 后交由 ONNX Runtime 推理。"
+    }
+  ],
+  "summary": "跨平台的机器学习模型执行引擎，用于加速 ONNX 模型推理。",
+  "description": "模型常用 Python 训练，上线时却可能要跑在 C# 服务、手机或浏览器里，硬件也各不相同。ONNX Runtime 负责其中的执行环节：加载导出为 ONNX 格式的模型，针对当前硬件优化并运行，业务代码不必依赖原来的训练框架。\n\n## 工作方式\n\n1. 图优化：加载后先对计算图做等价变换，例如删除多余节点、合并可融合的算子、调整数据布局。\n2. 划分：通过执行提供程序（Execution Provider）接口询问各硬件后端能处理哪些节点，把子图分派给它们。\n3. 执行：后端可以是 CUDA、TensorRT、OpenVINO、DirectML、CoreML 等，切换硬件时上层接口基本不变。\n\n它提供 Python、C++、C#、Java、JavaScript 等语言接口。微软于 2018 年 12 月 4 日宣布将其开源。项目后来也加入了训练加速功能，但多数人接触到的是推理部分。\n\n## 边界\n\n- ONNX 是模型的存储与交换格式，ONNX Runtime 是运行它的软件，两者不可互换。\n- 它不是完整的模型服务平台，不负责流量路由、版本发布或自动扩缩容。\n- 能否加速取决于模型算子与后端的支持情况。切换后端后，应核对输出误差并实测延迟。\n- 官方文档提醒，运行来源不可信的模型前应先检查并在安全环境中测试。\n\n## 参考\n\n- [ONNX Runtime：Execution Providers](https://onnxruntime.ai/docs/execution-providers/)\n- [ONNX Runtime：文档总览（含不可信模型提示）](https://onnxruntime.ai/docs/)\n- [Microsoft Azure：ONNX Runtime is now open source](https://azure.microsoft.com/en-us/blog/onnx-runtime-is-now-open-source/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://onnxruntime.ai/",
+  "abstraction_level": "runtime_vm",
+  "popular": 36
+}

@@ -1,0 +1,56 @@
+{
+  "id": "segment-anything-model",
+  "name": "Segment Anything Model",
+  "abbreviation": "SAM",
+  "aliases": [
+    "SAM 分割一切模型",
+    "分割一切模型",
+    "Segment Anything",
+    "SAM 2",
+    "SAM 3"
+  ],
+  "type": "model_family",
+  "ecosystems": [
+    "ai_data_science",
+    "open-source-ai-ecosystem"
+  ],
+  "domains": [
+    "computer-vision",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "model-family"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "meta"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "image-segmentation",
+      "context": "SAM 根据点、框等提示输出像素级掩码，把图像分割做成可交互的通用模型。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "pytorch",
+      "context": "官方推理代码以 PyTorch 和 TorchVision 为运行前提。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "vision-transformer",
+      "context": "初代 SAM 的图像编码器是经 MAE 预训练的 Vision Transformer，负责一次性算出可复用的图像嵌入。"
+    }
+  ],
+  "summary": "Meta 的可提示分割模型族，按点、框等提示输出物体掩码。",
+  "description": "Segment Anything Model 是 Meta 的分割模型族。以往想从图片里抠出某类对象，往往要为该任务标注数据、单独训练；SAM 把问题改写为“可提示分割”：用户用一个点、一个框或一张粗略掩码指明目标，模型返回对应区域，不必事先知道它叫什么。\n\n## 初代设计\n\n2023 年 4 月的论文把模型拆成三部分：较重的图像编码器先算出整幅图的嵌入，轻量的提示编码器和掩码解码器再据此给出结果。图像嵌入可以复用，论文称后两步在浏览器中约需 50 毫秒，因此适合交互。一个点可能同时指向衬衫和穿衬衫的人，模型会给出多个候选掩码来应对这种歧义。配套数据集 SA-1B 含 1100 万张图像和超过 10 亿个掩码。\n\n## 后续版本\n\n- SAM 2（2024）加入流式记忆，把可提示分割扩展到视频。\n- SAM 3（2025）支持用简短名词短语或示例图指定概念，找出并跟踪所有匹配的实例。\n\n## 使用时的误解\n\n初代 SAM 输出的是没有类别名的掩码，不能直接当作语义分割或目标检测模型；文本提示在当时只有初步实验。论文也承认它会遗漏细小结构，偶尔产生零碎的错误区域。生物信息学的 SAM/BAM 文件格式与它只是缩写相同。\n\n## 参考\n\n- [Segment Anything（原始论文）](https://arxiv.org/abs/2304.02643)\n- [SAM 2: Segment Anything in Images and Videos](https://arxiv.org/abs/2408.00714)\n- [SAM 3: Segment Anything with Concepts](https://arxiv.org/abs/2511.16719)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/facebookresearch/segment-anything",
+  "abstraction_level": "theoretical",
+  "first_released": "2023-04-05",
+  "popular": 40
+}

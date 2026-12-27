@@ -1,0 +1,41 @@
+{
+  "id": "odbc",
+  "name": "ODBC",
+  "aliases": [
+    "开放数据库连接",
+    "Open Database Connectivity"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "database-ecosystem",
+    "windows-ecosystem"
+  ],
+  "domains": [
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "api-specification"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "microsoft"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sql",
+      "context": "应用通过 ODBC 函数提交 SQL 语句并取回结果，驱动会在必要时改写成目标数据库支持的语法。"
+    }
+  ],
+  "summary": "用统一的函数接口访问不同数据库的 API 规范，由各数据库的驱动实现。",
+  "description": "ODBC 首先是一份数据库 API 规范，不是某个软件。早期的应用要连几种数据库，就得为每种数据库写一套访问代码；报表、电子表格这类桌面工具尤其受困于此。ODBC 让应用只面对一组固定的函数，数据库差异交给驱动处理。\n\n## 四个组成部分\n\n- 应用程序：调用 ODBC 函数，提交 SQL，读取结果。\n- 驱动管理器：替应用加载和卸载驱动，并转发函数调用。\n- 驱动：把调用变成对具体数据源的请求，必要时改写 SQL 语法。\n- 数据源：要访问的数据，以及它所在的数据库、操作系统和网络。\n\n应用可以同时加载多个驱动，因而能在一个程序里访问多种数据库。\n\n## 标准与平台\n\nODBC 以 Open Group 与 ISO/IEC 的 SQL 调用级接口（CLI）规范为基础，3.x 版实现了这两份规范，并增加了可滚动游标等功能。接口在 Windows 上最常见，macOS 和各类 UNIX 上也有驱动和应用。\n\n## 边界\n\nODBC 只暴露数据库已有的能力，不会给功能简单的数据源补上完整的关系引擎，也不负责跨库连接或分布式事务。应用里写了某家数据库的专有 SQL，换驱动后仍可能不能运行。JDBC 是 Java 平台上角色相同的接口，两者的驱动不能直接互换。\n\n## 参考\n\n- [Microsoft Learn：What Is ODBC?](https://learn.microsoft.com/en-us/sql/odbc/reference/what-is-odbc?view=sql-server-ver17)\n- [Microsoft Learn：ODBC Architecture](https://learn.microsoft.com/en-us/sql/odbc/reference/odbc-architecture?view=sql-server-ver17)\n- [Microsoft Learn：ODBC and the Standard CLI](https://learn.microsoft.com/en-us/sql/odbc/reference/odbc-and-the-standard-cli?view=sql-server-ver17)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://learn.microsoft.com/en-us/sql/odbc/reference/what-is-odbc?view=sql-server-ver17",
+  "abstraction_level": "framework_library",
+  "popular": 48,
+  "abbreviation": "ODBC"
+}

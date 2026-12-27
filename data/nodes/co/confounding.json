@@ -1,0 +1,43 @@
+{
+  "id": "confounding",
+  "name": "Confounding",
+  "aliases": [
+    "混杂因素",
+    "混杂变量",
+    "混淆变量",
+    "混杂偏倚",
+    "Confounder",
+    "Confounding Variable"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "statistics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "statistical-method"
+    },
+    {
+      "relation_type": "can_bias",
+      "target_id": "causal-inference",
+      "context": "同时影响处理与结果的因素未被控制时，两组本不可比，效应估计会混入它的作用。"
+    },
+    {
+      "relation_type": "can_bias",
+      "target_id": "difference-in-differences",
+      "context": "若某因素随时间变化且只影响其中一组，平行趋势不再成立，估计值会包含它的影响。"
+    }
+  ],
+  "summary": "同时影响原因与结果的因素，使两者出现误导性的关联。",
+  "description": "假设某份数据显示喝咖啡的人肺癌更多，原因可能只是喝咖啡的人里吸烟者更多。吸烟既与喝咖啡有关，又会导致肺癌，于是在两者之间造出了虚假的联系。这种现象称为混杂，吸烟就是混杂因素。\n\n## 辛普森悖论\n\n混杂有时会让结论反转。伯克利研究生录取数据（Bickel 等人 1975 年分析）里，男生总录取率更高，逐个院系看却找不到偏向男生的证据，因为女生更多申请了竞争激烈的院系。总体与分组结论不一致，被称为辛普森悖论。该看总体还是分组，取决于变量之间的因果关系，计算本身给不出答案。\n\n## 如何处理\n\n- **设计阶段**：随机分配能切断处理与其他因素的联系，包括没有想到的因素。\n- **分析阶段**：对已测量的混杂因素做分层、匹配、回归调整或加权。没有测量到的无法这样消除，只能评估它要多强才会推翻结论。\n\n## 并非控制得越多越好\n\n处于因果链中间的变量不是混杂因素，控制它会抹掉一部分真实效应；对原因与结果共同导致的变量做控制，反而会凭空造出关联。混杂也不能只靠统计检验识别，必须借助对因果结构的判断。“混杂”已有清晰的反事实定义，而怎样定义单个“混杂因素”，学界曾提出多种方案。\n\n## 参考\n\n- [VanderWeele、Shpitser：On the definition of a confounder](https://arxiv.org/abs/1304.0564)\n- [斯坦福哲学百科：Simpson’s Paradox](https://plato.stanford.edu/entries/paradox-simpson/)\n- [Pearl：Causal inference in statistics: An overview（PDF）](https://www.cs.columbia.edu/%7Eblei/fogm/2023F/readings/Pearl2009a.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 35
+}

@@ -1,0 +1,40 @@
+{
+  "id": "pessimistic-locking",
+  "name": "Pessimistic Locking",
+  "aliases": [
+    "悲观锁",
+    "悲观并发控制",
+    "悲观锁定",
+    "Pessimistic Concurrency Control"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "domains": [
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "concurrency-control"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "transactions",
+      "context": "行锁通常持有到事务提交或回滚，因此事务边界决定了他人要等多久。"
+    }
+  ],
+  "summary": "假定冲突会发生，先锁住数据再读写，让其他修改者等待。",
+  "description": "扣减库存时，若两个请求都先读到“剩 1 件”再各自减一，就会超卖。悲观锁的做法是在读取时就锁住这一行，直到事务结束；另一个请求只能等待，等到时读到的已是最新值。\n\n## 在 SQL 中的写法\n\n`SELECT … FOR UPDATE` 取得行上的排他锁，其他事务对这些行的修改和同类加锁读都要等待。`FOR SHARE` 则允许多方共同读取，但阻止修改。普通的 SELECT 在多版本数据库里一般不受影响，所以不能指望一方加锁就挡住所有读者。加锁必须放在事务里，自动提交模式下，语句一结束锁便释放。\n\n## 等待带来的问题\n\n- 死锁：两个事务以相反顺序锁住两行，会互相等待。数据库能检测到并中止其中一个；更好的办法是让所有代码按一致的顺序加锁，并准备好重试。\n- 长事务：持锁期间等待用户输入或调用外部接口，会拖住一串请求。\n- 锁的范围：InnoDB 按扫描到的索引记录加锁，条件缺少合适的索引时，被锁住的行可能远多于预期。\n\n不愿等待时，可以用 NOWAIT 立即报错，或用 SKIP LOCKED 跳过已锁的行，后者常用于把表当作任务队列。\n\n## 如何取舍\n\n冲突频繁、失败后重做代价高时，悲观锁更合适；冲突稀少，或者编辑过程跨越多次请求时，乐观并发控制通常更轻便。\n\n## 参考\n\n- [PostgreSQL 文档：显式加锁](https://www.postgresql.org/docs/current/explicit-locking.html)\n- [MySQL 8.4 手册：锁定读](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html)\n- [MySQL 8.4 手册：各类 SQL 语句所加的锁](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "framework_library",
+  "popular": 33
+}

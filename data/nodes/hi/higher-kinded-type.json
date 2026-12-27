@@ -1,0 +1,37 @@
+{
+  "id": "higher-kinded-type",
+  "name": "Higher-Kinded Type",
+  "aliases": [
+    "高阶类型",
+    "高阶类类型",
+    "Higher-Kinded Types",
+    "类型构造器多态"
+  ],
+  "abbreviation": "HKT",
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "type-system"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "polymorphism",
+      "context": "把参数多态从“对类型抽象”推进到“对类型构造器抽象”。"
+    }
+  ],
+  "summary": "以类型构造器为参数的类型，可对 List 这类“容器”抽象。",
+  "description": "普通泛型能对元素类型抽象：`List<T>` 里的 T 可以换成任何类型。但如果想把 List 本身也换掉，写一段对列表、可空值、异步结果都成立的代码，普通泛型就不够了。高阶类型允许把 List 这样“还缺一个参数的类型”当作参数传递。\n\n区分它们要用到“种类”（kind），可以理解为类型的类型。Int 是完整的类型，在 Haskell 报告里种类记作 `*`；Maybe 要再给一个类型才完整，种类是 `* -> *`。编译器检查种类，就能拒绝 `Maybe Maybe` 这样拼错的写法。接收 `* -> *` 作参数的抽象，便属于高阶类型。\n\n典型用途是给一族容器定义统一接口，例如 Functor 要求参数 F 是一元类型构造器，并提供 map 操作。Haskell 的构造器类和 Scala 的 `F[_]` 写法都支持这种表达。Java 5 与 C# 2.0 引入的泛型是一阶的，做不到这一点；Scala 从 2007 年的 2.5 版开始加入。\n\n它与高阶函数只是名称相似：高阶函数在运行时接收函数，高阶类型则是编译期对类型的抽象。它的代价是类型推断和报错信息更复杂，所以有些语言选择不提供。\n\n## 参考\n\n- [Moors 等：Generics of a Higher Kind（论文 PDF）](https://lirias.kuleuven.be/retrieve/96163)\n- [Haskell 2010 报告：种类](https://www.haskell.org/onlinereport/haskell2010/haskellch4.html)\n- [Scala 3 参考：种类多态](https://docs.scala-lang.org/scala3/reference/other-new-features/kind-polymorphism.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 20
+}

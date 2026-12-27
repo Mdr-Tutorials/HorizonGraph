@@ -1,0 +1,53 @@
+{
+  "id": "real-time-bidding",
+  "name": "Real-Time Bidding",
+  "abbreviation": "RTB",
+  "aliases": [
+    "实时竞价",
+    "实时出价",
+    "RTB",
+    "程序化实时竞价"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "platform-commerce-ecosystem"
+  ],
+  "domains": [
+    "recommender-systems",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "recommender-system-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "computational-advertising",
+      "context": "它是计算广告中按单次展示进行买卖的交易机制。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ctr-prediction",
+      "context": "需求方通常结合预估的点击或转化概率，计算这次展示值多少钱再出价。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cost-per-mille",
+      "context": "OpenRTB 的底价等价格以千次展示成本计量，即使成交的只是一次展示。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "vickrey-auction",
+      "context": "部分交易采用第二价格规则；OpenRTB 用字段区分第一价格与第二价格加价，两类都在使用。"
+    }
+  ],
+  "summary": "用户打开页面的瞬间，对单次广告展示进行拍卖的程序化交易方式。",
+  "description": "过去媒体把广告位成批打包出售，广告主买到的是“这个网站的一百万次展示”。实时竞价把买卖单位缩小到一次展示：用户打开页面的同时，系统为这个空位办一场拍卖，不同的人看到的广告因此可以不同。\n\n## 参与方与流程\n\n- 供应方平台（SSP）替媒体管理广告位。\n- 广告交易平台（ADX）汇集供需并主持拍卖。\n- 需求方平台（DSP）替广告主管理投放，用算法对每个请求决定是否出价、出多少。\n\n页面加载时，交易平台把广告位和上下文信息写入竞价请求，发给多个需求方；对方在时限内返回价格与素材，胜者的广告随即展示。2017 年出版的相关专著称，整个过程通常在 100 毫秒以内。IAB 技术实验室维护的 OpenRTB 规范统一了请求与响应格式，其中 tmax 字段给出允许的最长等待时间。\n\n## 边界\n\n程序化广告的范围更大，还包括不经公开拍卖的保量或优先交易，实时竞价只是其中一种。竞价请求可能携带设备与兴趣信息并同时发给许多公司，由此引出个人信息保护问题。这里的竞价对象是广告展示，与证券市场的集合竞价没有关系。\n\n## 参考\n\n- [Wang、Zhang、Yuan：Display Advertising with Real-Time Bidding](https://arxiv.org/abs/1610.03013)\n- [IAB Tech Lab：OpenRTB](https://iabtechlab.com/standards/openrtb/)\n- [OpenRTB 2.6 规范正文](https://github.com/InteractiveAdvertisingBureau/openrtb2.x/blob/main/2.6.md)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 45
+}

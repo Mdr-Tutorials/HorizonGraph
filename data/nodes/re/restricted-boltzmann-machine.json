@@ -1,0 +1,47 @@
+{
+  "id": "restricted-boltzmann-machine",
+  "name": "Restricted Boltzmann Machine",
+  "abbreviation": "RBM",
+  "aliases": [
+    "受限玻尔兹曼机",
+    "受限波尔兹曼机",
+    "限制玻尔兹曼机",
+    "RBM"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "deep-learning",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "probabilistic-graphical-model"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sigmoid-function",
+      "context": "二值单元以逻辑斯谛函数给出的概率决定开或关。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "gibbs-sampling",
+      "context": "训练时在可见层与隐藏层之间交替采样，以估计模型一侧的统计量。"
+    }
+  ],
+  "summary": "可见层与隐藏层相连、层内互不相连的概率生成模型。",
+  "description": "玻尔兹曼机是一种由对称连接的随机二值单元组成的网络。每种整体状态都有一个“能量”，能量越低，出现的概率越大；学习就是调整权重，让训练数据所在的状态能量变低。它的困难在于，单元可以任意相连时，每更新一次权重都要做漫长的采样。\n\n“受限”指的正是删掉一部分连接：只保留可见层（数据）与隐藏层（特征）之间的边，同层单元互不相连。这样一来，给定可见层，所有隐藏单元条件独立，可以一次并行采样；反过来也成立。\n\n## 对比散度\n\n权重梯度等于两项相关性之差：数据驱动时可见单元与隐藏单元同时激活的程度，减去模型自由运行时的同一统计量。后者需要采样到平衡，代价很高。实践中多用对比散度：从真实样本出发，只来回采样几步就拿结果作近似。它不是对数似然的精确梯度，但通常足以学到有用的特征。\n\n## 与深度置信网络的关系\n\n把一个 RBM 学到的隐藏激活当作下一个 RBM 的训练数据，逐层堆叠，就得到深度置信网络。Hinton、Osindero 与 Teh 在 2006 年给出了这种贪心逐层学习算法；学到的权重还可以作为多层网络的起点，再用反向传播微调。\n\n注意深度置信网络并不是“多层的玻尔兹曼机”：它只有最上面两层是无向连接，下面各层是自上而下的有向连接。\n\n## 参考\n\n- [Hinton：Boltzmann machine（Scholarpedia）](http://www.scholarpedia.org/article/Boltzmann_machine)\n- [Hinton：Deep belief networks（Scholarpedia）](http://www.scholarpedia.org/article/Deep_belief_networks)\n- [Hinton：RBM 训练实用指南](https://www.cs.toronto.edu/~hinton/absps/guideTR.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 33
+}

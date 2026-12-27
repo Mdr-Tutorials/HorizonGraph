@@ -1,0 +1,36 @@
+{
+  "id": "back-face-culling",
+  "name": "Back-Face Culling",
+  "aliases": [
+    "背面剔除",
+    "背面消隐",
+    "Backface Culling"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "graphics-api-ecosystem"
+  ],
+  "domains": [
+    "graphics",
+    "real-time-rendering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "real-time-rendering-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "graphics-pipeline",
+      "context": "作为图元装配之后、生成片元之前的固定功能步骤，由管线状态决定是否启用。"
+    }
+  ],
+  "summary": "按朝向丢弃背对相机的三角形，省去后续光栅化和着色。",
+  "description": "一个不透明的封闭模型，朝向相机的表面总会挡住背后的那一面。既然看不见，背对相机的三角形就不必送去光栅化。对球体这类形状，被丢掉的约占一半。\n\n## GPU 如何分辨正反\n\n判断依据是顶点的绕序，而不是法线。三角形投影到帧缓冲后，用三个顶点坐标算出带符号的面积，符号代表顺时针还是逆时针，应用再约定哪一种算正面。Vulkan 规定面积为零的三角形也归为背面。整个判断是固定功能，应用只需设置绕序和剔除模式；OpenGL 默认不开启，开启后的初始设置是剔除背面。\n\n因为绕序由顶点顺序决定，用负数缩放做镜像会让它反转，模型便出现“里外翻面”的样子，导入坐标系不同的资产时也常遇到这一问题。\n\n## 哪些情况要关掉\n\n树叶、布料、纸片只有一层面，从反面看就会消失，应设为双面材质；glTF 的 `doubleSided` 属性就用来声明这一点。半透明物体、开口的模型以及钻进模型内部的相机，同样可能暴露背面。\n\n它与另外两种剔除各管一段：视锥剔除去掉画面之外的物体，遮挡剔除去掉被别的物体挡住的部分。背面剔除只看单个三角形自身的朝向，不判断它是否被遮住，而且发生在顶点处理之后，不能节省那部分工作。\n\n## 参考\n\n- [Vulkan 规范：Rasterization（Basic Polygon Rasterization）](https://docs.vulkan.org/spec/latest/chapters/primsrast.html)\n- [OpenGL 4 参考页：glCullFace](https://registry.khronos.org/OpenGL-Refpages/gl4/html/glCullFace.xhtml)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 35
+}

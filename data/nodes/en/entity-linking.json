@@ -1,0 +1,48 @@
+{
+  "id": "entity-linking",
+  "name": "Entity Linking",
+  "aliases": [
+    "实体链接",
+    "实体消歧",
+    "命名实体消歧",
+    "Entity Disambiguation",
+    "Named Entity Disambiguation"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "natural-language-processing",
+    "knowledge-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "natural-language-processing-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "knowledge-base",
+      "context": "以知识库条目作为链接目标，并利用条目的描述与关系来判断。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "named-entity-recognition",
+      "context": "流水线做法先识别文中的人名、地名、机构名，再为每处提及寻找条目。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "reranking",
+      "context": "先快速召回若干候选条目，再用更精细的模型重新排序。"
+    }
+  ],
+  "summary": "把文本中的实体提及对应到知识库里的唯一条目。",
+  "description": "新闻里出现“迈克尔·乔丹”，说的是篮球运动员，还是那位机器学习学者？实体链接结合上下文作出判断，并给出知识库中的确定编号，例如某个维基百科页面。文字从此与结构化知识接通：可以查到此人的生平，也可以准确统计他被提到多少次。\n\n## 典型流程\n\n1. 找出文中的实体提及。\n2. 根据名称、别名或向量相似度，从知识库取回一批候选。\n3. 比较上下文与候选条目的描述，选出最合适的一个。\n4. 都不合适时判为 NIL，表示知识库里没有。\n\n较早的 TAGME 综合两种信号：一是维基百科链接文字的统计，即某个词最常被链接到哪个页面；二是候选条目与文中其他实体的关联程度，用来纠正只看常见义项造成的误判。BLINK 则只依赖条目的文字描述，先用双编码器快速召回，再用交叉编码器细排，因此能处理训练时没见过的实体。\n\n第四步常被忽视。知识库总有缺漏，强行挑一个最像的条目，会把无名人物的言行记到名人头上。\n\n相邻任务的分工是：命名实体识别只圈出“这是一个人名”；共指消解判断文中几处说法是否同指；实体解析通常面对数据库记录，合并描述同一对象的重复行。“实体消歧”一词在文献中用法不一，有时单指上面的第三步。\n\n## 参考\n\n- [Neural Entity Linking: A Survey of Models Based on Deep Learning](https://arxiv.org/abs/2006.00575)\n- [Scalable Zero-shot Entity Linking with Dense Entity Retrieval（BLINK）](https://arxiv.org/abs/1911.03814)\n- [Speech and Language Processing 第 24 章：Coreference Resolution and Entity Linking](https://web.stanford.edu/~jurafsky/slp3/24.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 25
+}

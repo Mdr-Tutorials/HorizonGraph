@@ -1,0 +1,46 @@
+{
+  "id": "sui-blockchain",
+  "name": "Sui",
+  "aliases": [
+    "Sui 区块链",
+    "Sui 网络",
+    "Sui Network"
+  ],
+  "type": "protocol",
+  "ecosystems": [
+    "web3-blockchain-ecosystem"
+  ],
+  "domains": [
+    "blockchain-and-web3"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "blockchain-protocol"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "proof-of-stake",
+      "context": "持币人把 SUI 委托给验证者，质押量决定各验证者在一个纪元内的投票权。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "move-language",
+      "context": "链上合约以 Move 包的形式发布，使用面向对象存储改造过的 Sui Move 方言。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "directed-acyclic-graph",
+      "context": "共识协议 Mysticeti 让多个验证者并行提出区块，区块间的引用构成有向无环图。"
+    }
+  ],
+  "summary": "以对象而非账户组织链上状态的一层公链。",
+  "description": "多数智能合约平台把状态记在账户或合约名下：代币合约里有一张大表，谁持有多少都写在表里。Sui 换了切分方式，链上的每一份资产、数据乃至合约包都是独立对象，有全局唯一 ID、所有者和版本号。\n\n## 对象模型带来什么\n\n交易必须预先列明要用到哪些对象，因此网络能看出哪些交易互不相干，并把它们并行执行。所有权还决定了排序方式：地址独占的对象由发送者在引用中写明版本，不必等待共识分配；共享对象谁都能访问，并发读写的先后须由共识确定。把热门状态做成一个共享对象，仍会形成争用。\n\n共识层采用 [Mysticeti](https://docs.sui.io/develop/sui-architecture/consensus)，法定人数要求超过总投票权的三分之二，纪元约 24 小时，验证者集合在纪元边界更换。\n\n## 与 Aptos 的差别\n\n两条链都使用源自 Diem 项目的 Move，但语言层面已经分开。Aptos 保留了全局存储，由 Block-STM 在运行时推断并行度；Sui 去掉了 `move_to`、`borrow_global` 等全局存储操作，要求事先声明所访问的对象。为一条链写的 Move 模块通常不能原样搬到另一条链。SUI 则是这条链的原生代币，用于付 Gas、质押和治理投票。\n\n## 参考\n\n- [Sui 文档：Object Model](https://docs.sui.io/develop/sui-architecture/object-model)\n- [Sui 文档：Move Concepts](https://docs.sui.io/develop/write-move/sui-move-concepts)\n- [Aptos 文档：Move 与其他虚拟机的比较](https://aptos.dev/network/blockchain/move)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://www.sui.io",
+  "abstraction_level": "runtime_vm",
+  "popular": 34
+}

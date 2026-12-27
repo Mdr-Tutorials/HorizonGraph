@@ -1,0 +1,39 @@
+{
+  "id": "routing-table",
+  "name": "Routing Table",
+  "aliases": [
+    "路由表",
+    "IP 路由表"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "networking-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cidr",
+      "context": "表项以 CIDR 前缀表示目的网段，查找时在命中的前缀里取最长的一条。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "dynamic-routing",
+      "context": "动态路由协议的产出就是表项的增删改，先认识表的结构才能理解协议在维护什么。"
+    }
+  ],
+  "summary": "记录“去往哪个网段、下一跳交给谁”的表，主机和路由器转发 IP 包时查它。",
+  "description": "一台路由器收到 IP 包后，并不知道通往目的地的完整路径，它只需决定下一步交给谁。路由表保存的就是这种局部知识：每一行大致包含目的前缀、下一跳地址、出接口和优先级一类的属性。普通电脑和手机里同样有一张，只是行数很少，通常是本地网段加一条默认路由。\n\n## 查表的规则\n\n同一个目的地址可能同时命中多行。例如表里既有 `10.0.0.0/8` 又有 `10.1.0.0/16`，发往 10.1.2.3 的包应当走后者，因为它的前缀更长、描述更具体，这叫最长前缀匹配。默认路由 `0.0.0.0/0` 前缀长度为零，能匹配任何地址，所以总是最后的选择。\n\n## 表项从哪来\n\n来源有三种：接口配置地址后自动出现的直连路由、管理员手写的静态路由、路由协议学来的动态路由。几种来源给出同一前缀时，Cisco 设备先比较来源的可信度（管理距离），同一协议内部再比较度量值，胜出的才装进表里。注意顺序：管理距离决定“谁能进表”，最长匹配决定“查表时选谁”。\n\n## 容易混淆\n\n交换机的 MAC 地址表按二层地址精确查找，记录的是设备接在哪个端口；路由表按三层前缀查找，记录的是下一跳。RFC 1812 把真正用于转发查询的那份数据称为转发信息库（FIB），高端设备常把它与控制面汇总路由的表分开存放。一台机器也可以有多张表：Linux 允许按策略选择查哪一张。\n\n## 参考\n\n- [RFC 1812：IPv4 路由器要求（5.2.4 节，下一跳选择）](https://datatracker.ietf.org/doc/html/rfc1812)\n- [Cisco：路由器的选路过程](https://www.cisco.com/c/en/us/support/docs/ip/enhanced-interior-gateway-routing-protocol-eigrp/8651-21.html)\n- [Linux 手册：ip-route(8)](https://man7.org/linux/man-pages/man8/ip-route.8.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "kernel_os",
+  "popular": 42
+}

@@ -1,0 +1,47 @@
+{
+  "id": "normalizing-flow",
+  "name": "Normalizing Flow",
+  "aliases": [
+    "归一化流",
+    "标准化流",
+    "流模型",
+    "Flow-based Model"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "deep-learning",
+    "statistics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "jacobian-matrix",
+      "context": "变量替换后的密度要乘上变换雅可比行列式绝对值的修正项。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "maximum-likelihood-estimation",
+      "context": "由于密度可以精确计算，常直接最大化训练数据的似然。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "variational-autoencoder",
+      "context": "同为生成模型，流模型给出精确似然，但要求变换可逆且维度不变。"
+    }
+  ],
+  "summary": "用一串可逆变换把简单分布变成复杂分布的模型。",
+  "description": "归一化流从一个容易处理的分布出发，例如高斯分布，经过一连串可逆且可微的变换，逐步得到形状复杂的目标分布。沿正方向走可以生成样本，沿反方向走可以算出任意样本的概率密度。\n\n能算出密度，靠的是变量替换公式：变换把局部空间拉伸或压缩了多少，密度就要相应修正多少，修正量由雅可比行列式给出。一般矩阵的行列式计算昂贵，所以流模型的设计重点是让它好算。Real NVP 的耦合层每次只改动一部分维度，得到三角形的雅可比矩阵，行列式就是对角元素之积，而缩放和平移函数本身可以是任意复杂的网络。\n\n可逆性也带来限制，输入与输出必须维度相同，不能像变分自编码器那样压缩到低维。把离散的变换步骤换成连续时间的微分方程，就得到连续归一化流；流匹配通过回归速度场来训练它，不必在训练中反复模拟整个过程。\n\n名称里的“归一化”指概率密度的变换关系，与批归一化、层归一化这些稳定训练的网络层无关。\n\n## 参考\n\n- [Normalizing Flows for Probabilistic Modeling and Inference](https://arxiv.org/abs/1912.02762)\n- [Density estimation using Real NVP](https://arxiv.org/abs/1605.08803)\n- [Flow Matching for Generative Modeling](https://arxiv.org/abs/2210.02747)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 20
+}

@@ -1,0 +1,54 @@
+{
+  "id": "signal-protocol",
+  "name": "Signal Protocol",
+  "aliases": [
+    "Signal 协议"
+  ],
+  "type": "protocol",
+  "ecosystems": [
+    "cryptography-pki-ecosystem"
+  ],
+  "domains": [
+    "cryptography",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "security-protocol"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "end-to-end-encryption"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "forward-secrecy",
+      "context": "消息密钥用过即删，单向推进的密钥链使旧消息无法由当前状态解开。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "diffie-hellman",
+      "context": "会话双方不断更换临时密钥对，并把新的 DH 输出混入根密钥链。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "hkdf",
+      "context": "规范建议用它从根密钥和 DH 输出中派生新的链密钥。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ml-kem",
+      "context": "后量子扩展用它协商附加的共享秘密，与椭圆曲线结果混合。"
+    }
+  ],
+  "summary": "为异步即时通信设计的端到端加密协议，以双棘轮不断更换密钥。",
+  "description": "即时通信有两个麻烦：对方常常不在线，会话又可能持续几年。Signal 协议针对这种情形，把“离线也能建立会话”与“每条消息换一把密钥”结合起来。它是一套协议，不等于名为 Signal 的聊天应用；WhatsApp 等其他产品也采用了它。\n\n## 建立会话\n\n用户事先把一批公钥放到服务器上。发起者取来这些预密钥，独自完成几次 Diffie-Hellman 计算，便可发出第一条密文，这一步称为 X3DH。较新的 PQXDH 加入抗量子的密钥封装，防止有人现在截获流量、将来再用量子计算机解密。\n\n## 双棘轮\n\n- **对称棘轮**：每收发一条消息，链密钥就向前推进一步，派生出只用一次的消息密钥。旧密钥删除后不能倒推，过去的消息由此得到保护。\n- **DH 棘轮**：双方在往来中轮流更换密钥对。即便某一刻的状态被窃取，只要之后混入了攻击者不知道的新秘密，后续消息会重新变得安全。\n\n2025 年 10 月，Signal 公布了附加的后量子棘轮，与双棘轮合称三重棘轮。\n\n## 保护范围\n\n它保护消息内容，谁在何时与谁联系等元数据需要另外的设计来减少。手机被控制时，屏幕上的明文同样会泄露。首次通信时还应核对安全码，以排除服务器替换公钥的可能。\n\n## 参考\n\n- [Signal：The Double Ratchet Algorithm](https://signal.org/docs/specifications/doubleratchet/)\n- [Signal：The PQXDH Key Agreement Protocol](https://signal.org/docs/specifications/pqxdh/)\n- [Signal Protocol and Post-Quantum Ratchets](https://signal.org/blog/spqr/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "official_site": "https://signal.org/docs/",
+  "abstraction_level": "application_tool",
+  "popular": 54
+}

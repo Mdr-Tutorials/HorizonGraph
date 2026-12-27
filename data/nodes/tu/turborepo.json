@@ -1,0 +1,47 @@
+{
+  "id": "turborepo",
+  "name": "Turborepo",
+  "aliases": [
+    "Turborepo 单仓构建系统",
+    "Turborepo 构建系统"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "node-js-ecosystem",
+    "devops_tooling",
+    "cicd-ecosystem"
+  ],
+  "domains": [
+    "web-development",
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-and-build-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "build-system",
+      "context": "依据 turbo.json 中声明的任务关系安排执行顺序，并缓存结果。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "vercel"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "directed-acyclic-graph",
+      "context": "用有向无环图表示任务之间的先后依赖，据此决定哪些任务可以并行。"
+    }
+  ],
+  "summary": "为 JavaScript 单仓编排任务并缓存执行结果的构建系统。",
+  "description": "单仓里每个包都有自己的构建、测试和检查脚本，数量多了以后，手工安排顺序既慢又容易出错。Turborepo 不替换这些脚本，而是读取已有的 `package.json`，加上一个 `turbo.json`，就能接管调度。\n\n## 调度\n\n包图由包管理器的依赖声明得出，任务图由 `turbo.json` 描述。`\"dependsOn\": [\"^build\"]` 的意思是：先完成所依赖各包的构建，再构建自己。没有先后关系的任务会分配到可用的处理器核心上同时运行。\n\n## 缓存\n\n每个任务的输入会被算成指纹。指纹没变时，直接恢复上次的输出和日志，不再执行。结果默认存放在本机的 `.turbo/cache` 目录；开启远程缓存后，同事和持续集成机器可以共用。文档明确说明，这套机制假定任务是确定性的：同样的输入若会产生不同输出，或者脚本依赖了没有声明的环境变量，缓存就可能给出错误结果。\n\n## 容易混淆的地方\n\n- Turborepo 决定何时运行哪些任务，Turbopack 才是打包代码的工具，两者名字相近但职责不同。\n- 它不负责安装依赖，仍要配合 npm、Yarn 或 pnpm。\n- 单包项目也能使用，只是主要受益于缓存。\n\n与 Nx 相比，它主要集中在任务运行和缓存上。它也自带代码生成命令 `turbo gen`，以及仍标为实验性的包边界检查 `turbo boundaries`，不能简单地说这些只有 Nx 才有。\n\n## 参考\n\n- [Turborepo 文档：Caching](https://github.com/vercel/turborepo/blob/main/apps/docs/content/docs/crafting-your-repository/caching.mdx)\n- [Turborepo 文档：Package and Task Graphs](https://github.com/vercel/turborepo/blob/main/apps/docs/content/docs/core-concepts/package-and-task-graph.mdx)\n- [Turborepo 文档：Introduction](https://github.com/vercel/turborepo/blob/main/apps/docs/content/docs/index.mdx)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://turborepo.com/",
+  "abstraction_level": "application_tool",
+  "popular": 30
+}

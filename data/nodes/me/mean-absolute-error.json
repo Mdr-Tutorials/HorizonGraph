@@ -1,0 +1,41 @@
+{
+  "id": "mean-absolute-error",
+  "name": "Mean Absolute Error",
+  "abbreviation": "MAE",
+  "aliases": [
+    "平均绝对误差",
+    "绝对误差均值"
+  ],
+  "type": "metric",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "machine-learning",
+    "statistics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ml-evaluation-metric"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "expected-value",
+      "context": "作为风险指标，它在样本上估计绝对误差损失的期望。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "mean-squared-error",
+      "context": "都用于评估回归预测：平均绝对误差按误差大小线性计入，均方误差平方后放大大误差。"
+    }
+  ],
+  "summary": "预测值与真实值之差取绝对值后再求平均的回归指标。",
+  "description": "预测房价时，三套房分别差了 2 万、5 万、8 万，平均绝对误差就是 5 万。它的计算只有三步：逐个求误差、去掉正负号、取平均。结果与被预测的量单位相同，可以直接读作“平均差多少”，向非技术人员说明时很方便。数值越小越好，0 表示全部预测准确。\n\n## 与均方误差怎么选\n\n均方误差先平方再平均，一个大错会占去总分的大部分；平均绝对误差按误差大小成比例计入，受少数离群值的影响较小。反过来说，如果业务上无法承受偶尔的大错，后者可能掩盖问题。\n\n两者还对应不同的误差假设：误差服从正态分布时，均方根误差是更合适的选择；误差服从拉普拉斯分布时，平均绝对误差更合适。用哪一个训练，模型学到的东西也不同，最小化平方误差趋向条件均值，最小化绝对误差趋向条件中位数。\n\n## 注意\n\n- 它不显示方向，整体偏高和整体偏低会得到同样的分数，需要另看平均偏差。\n- 不同量纲的任务不能直接比较数值大小。\n- 绝对值函数在零点不可导，作为训练损失时常换用次梯度或平滑的变体。\n- 缩写 MAE 也指计算机视觉中的掩码自编码器（Masked Autoencoder），要按上下文分辨。\n\n## 参考\n\n- [Hodson：RMSE or MAE — when to use them or not（GMD，2022）](https://gmd.copernicus.org/articles/15/5481/2022/)\n- [scikit-learn 文档源文件：模型评估](https://github.com/scikit-learn/scikit-learn/blob/main/doc/modules/model_evaluation.rst)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 42
+}

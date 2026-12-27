@@ -1,0 +1,41 @@
+{
+  "id": "hikaricp",
+  "name": "HikariCP",
+  "aliases": [
+    "HikariCP 数据库连接池",
+    "Hikari 连接池",
+    "Hikari"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "jvm-ecosystem",
+    "database-ecosystem"
+  ],
+  "domains": [
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-data-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "connection-pooling"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "jdbc",
+      "context": "通过 JDBC 驱动建立真实连接，并以标准 DataSource 接口把池化连接交给应用。"
+    }
+  ],
+  "summary": "面向 Java 应用的轻量级高性能 JDBC 连接池。",
+  "description": "建立一次数据库连接要经过网络握手和身份验证，若每次请求都重来一遍，时间会白白耗掉。连接池事先保留一批连接反复借还；HikariCP 是这一思路在 Java 世界的具体实现，名字取自日语的“光”。\n\n## 快在哪里\n\n项目文档解释，池本身的借还次数其实不多，更多开销出在对 Connection、Statement 等对象的包装上。因此作者从字节码层面精简代理对象，用自制列表代替 ArrayList 来跟踪语句，并以无锁集合 ConcurrentBag 管理连接。README 中的基准图是作者用较早版本测得的，可作参考，不能直接当作自己系统的预期收益。\n\n在 Spring Boot 中，引入 JDBC 或 JPA 的 starter 会自动带上它，只要类路径上有它就优先选用。所以许多人没有主动配置过，却在日志里见过 HikariPool。\n\n## 池不是越大越好\n\n常见误区是把上限调到几百。数据库能同时干活的线程受 CPU 与磁盘限制，连接过多只会增加切换和排队。官方 Wiki 建议从较小的数值起步，再用压测调整。\n\n出现“获取连接超时”时，先查慢 SQL、长事务和忘记归还的连接，再考虑扩容。它也不支持 XA 数据源，分布式事务要另选方案。\n\n## 参考\n\n- [HikariCP Wiki：Down the Rabbit Hole](https://github.com/brettwooldridge/HikariCP/wiki/Down-the-Rabbit-Hole)\n- [HikariCP Wiki：About Pool Sizing](https://github.com/brettwooldridge/HikariCP/wiki/About-Pool-Sizing)\n- [Spring Boot 文档：SQL Databases](https://docs.spring.io/spring-boot/reference/data/sql.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/brettwooldridge/HikariCP",
+  "abstraction_level": "framework_library",
+  "popular": 44
+}

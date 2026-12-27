@@ -1,0 +1,38 @@
+{
+  "id": "bresenham-line-algorithm",
+  "name": "Bresenham's Line Algorithm",
+  "aliases": [
+    "布雷森汉姆画线算法",
+    "Bresenham 画线算法",
+    "布雷森汉姆直线算法",
+    "Bresenham 算法",
+    "Bresenham's Algorithm"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "graphics_gaming"
+  ],
+  "domains": [
+    "graphics",
+    "data-structures-and-algorithms"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "algorithm"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "rasterization",
+      "context": "专门处理直线段这一种图元，逐列选出离理想直线最近的像素。"
+    }
+  ],
+  "summary": "只用整数加减和比较，逐像素画出近似直线的光栅化算法。",
+  "description": "屏幕由方格像素组成，斜线无法精确落在格子上，只能挑选一串最接近的像素。直接按直线方程计算，每一步都要做小数运算和取整。Bresenham 算法把它化简成整数加减法和一次正负判断。\n\n## 核心思路\n\n先看斜率在 0 到 1 之间的情况。x 每次前进一格，y 要么不变，要么加一。算法维护一个误差量，表示当前像素与理想直线偏离多少：\n\n```text\ndx = x1 - x0;  dy = y1 - y0\np = 2*dy - dx;  y = y0\nfor x = x0 .. x1:\n    画点(x, y)\n    if p > 0: y += 1;  p += 2*dy - 2*dx\n    else:     p += 2*dy\n```\n\n把误差整体乘以 2 倍的 dx，就消去了分数。斜率更陡时交换 x 与 y 的角色，方向相反时改变步进符号，由此覆盖全部八个方向区间。同样的误差累积办法还能推广到圆和椭圆。\n\n## 来历\n\nJack Bresenham 在 IBM 工作时为数字绘图仪编写了它，据他回忆，1962 年夏天已投入使用；论文 1965 年发表在《IBM Systems Journal》。\n\n## 今天还用吗\n\n它仍是图形学课程的入门内容，也用于单片机小屏幕、绘图机，以及格子地图上的视线判断。现代 CPU 和 GPU 上小数运算不再昂贵，简单的线性插值往往一样快。它输出的线有明显锯齿，需要平滑边缘时应改用带覆盖率计算的抗锯齿画法。\n\n## 参考\n\n- [NIST 算法与数据结构词典：Bresenham 算法](https://xlinux.nist.gov/dads/HTML/bresenham.html)\n- [澳大利亚国立大学 COMP4610：画线算法伪代码（PDF）](https://comp.anu.edu.au/courses/comp4610/assets/notes/slides_week_2b.pdf)\n- [Alois Zingl：Bresenham 算法的多种曲线实现](https://zingl.github.io/bresenham.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 33
+}

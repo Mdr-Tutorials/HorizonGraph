@@ -1,0 +1,37 @@
+{
+  "id": "semantic-layer",
+  "name": "Semantic Layer",
+  "aliases": [
+    "语义层",
+    "指标层",
+    "指标语义层",
+    "Metrics Layer",
+    "Metrics Store"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "big-data-ecosystem"
+  ],
+  "domains": [
+    "data-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-engineering-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "data-warehouse",
+      "context": "语义定义映射到仓库中的物理表，查询时再翻译成针对这些表的 SQL。"
+    }
+  ],
+  "summary": "在数据表与使用者之间统一定义指标、维度和关联的一层。",
+  "description": "同一个“月活跃用户”，市场部算出 120 万，财务算出 98 万，多半不是谁算错了，而是过滤条件和去重口径不同。语义层把这类定义从各张报表里抽出来，集中写一次，让所有工具引用同一份。\n\n## 里面放什么\n\n典型内容包括实体之间如何关联、哪些字段可作为维度、指标怎样聚合，以及面向业务的名称和访问权限。使用者提出“按地区看上季度收入”，语义层据此生成 SQL，不需要知道底层有几张表、该用哪个键连接。\n\n## 放在哪里\n\n它可以内置于 BI 工具，例如 Looker 用 LookML 描述维度、度量与关联，Power BI 则称为语义模型；也可以独立于某个报表工具，例如 dbt 的语义层由 MetricFlow 支撑，让不同下游应用共用一套指标。后一种常被称为“指标层”，不过各厂商对这两个词的划分并不一致。\n\n## 边界\n\n语义层统一的是定义，不会替你清洗数据：源表有错，指标仍然会错。它也不同于数据目录，后者帮助人们查找和了解数据，前者要能真正参与查询计算。另外，这里的“语义”与万维网领域的语义网、RDF 没有关系。\n\n## 参考\n\n- [dbt：dbt Semantic Layer](https://docs.getdbt.com/docs/use-dbt-semantic-layer/dbt-sl)\n- [Google Cloud：Introduction to LookML](https://docs.cloud.google.com/looker/docs/what-is-lookml)\n- [Azure Architecture Center：Online analytical processing](https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/online-analytical-processing)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 45
+}

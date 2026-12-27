@@ -1,0 +1,51 @@
+{
+  "id": "vmware-vsphere",
+  "name": "VMware vSphere",
+  "aliases": [
+    "vSphere",
+    "VMware ESXi",
+    "ESXi",
+    "VMware ESX",
+    "vCenter Server",
+    "vCenter"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "virtualization-ecosystem",
+    "enterprise_industry"
+  ],
+  "domains": [
+    "virtualization",
+    "cloud-infrastructure"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cloud-and-infra-service"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "vmware",
+      "context": "由 VMware 开发，公司并入博通后以 VMware by Broadcom 的名义继续提供。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "hypervisor",
+      "context": "ESXi 直接安装在物理服务器上，负责运行和隔离虚拟机。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "live-migration",
+      "context": "vMotion 在主机之间迁移运行中的虚拟机，用于维护和负载调整。"
+    }
+  ],
+  "summary": "VMware 的服务器虚拟化平台，核心是 ESXi 与 vCenter。",
+  "description": "vSphere 是一套用于数据中心的虚拟化平台，把物理服务器的计算、存储和网络资源分给多台虚拟机使用，并对它们集中管理。它不是单个程序，主要由两部分组成。\n\nESXi 是虚拟机监控器，直接装在物理服务器上，取代通用操作系统的位置，属于裸机型（Type 1）。vCenter Server 是管理中心，把多台 ESXi 主机纳入同一套清单，处理权限、资源分配、监控与自动化。只有一两台主机时可以单独管理 ESXi，但跨主机的功能大多离不开 vCenter。\n\n这些功能包括：vMotion 在主机间迁移运行中的虚拟机；vSphere HA 在主机故障后，把受影响的虚拟机在其他主机上重新启动；Fault Tolerance 则维持一份同步运行的副本，以减少中断。HA 需要重启，因此会有短暂停机，不能与 Fault Tolerance 混为一谈。\n\n命名上容易迷惑。早期产品叫 ESX，后来由更精简的 ESXi 接替；而 vSphere 9.0 的文档又改用 ESX 这一写法，读资料时要留意版本。它也不同于 VMware Workstation，后者装在桌面操作系统之上，供个人运行虚拟机。博通完成收购后，vSphere 改为以订阅方式提供，并被纳入 VMware Cloud Foundation 等套件。\n\n## 参考\n\n- [Broadcom TechDocs：How vSphere HA Works](https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-availability/creating-and-using-vsphere-ha-clusters/how-vsphere-ha-works.html)\n- [Broadcom TechDocs：How Fault Tolerance Works](https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-availability/providing-fault-tolerance-for-virtual-machines/how-fault-tolerance-works.html)\n- [IBM：What Is VMware?](https://www.ibm.com/think/topics/vmware)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "official_site": "https://www.vmware.com/products/cloud-infrastructure/vsphere",
+  "abstraction_level": "kernel_os",
+  "popular": 52
+}

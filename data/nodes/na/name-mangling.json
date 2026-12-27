@@ -1,0 +1,37 @@
+{
+  "id": "name-mangling",
+  "name": "Name Mangling",
+  "aliases": [
+    "名字修饰",
+    "符号修饰",
+    "名称修饰",
+    "Name Decoration"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "native-cpp-ecosystem",
+    "rust-ecosystem"
+  ],
+  "domains": [
+    "compilers"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-mechanism"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "abi",
+      "context": "外部名称的编码规则是 C++ 二进制接口约定的一部分。"
+    }
+  ],
+  "summary": "把函数的作用域、参数类型等信息编码进链接符号名的做法。",
+  "description": "链接器主要靠名字匹配符号，但 C++ 允许同名函数有不同的参数，也允许同名函数出现在不同的类和命名空间里。为了让它们在目标文件中各有唯一的名字，编译器把这些信息一并编进符号，这就是名字修饰。微软文档称之为“修饰名”。\n\n## 看起来是什么样\n\n规则由具体的 ABI 决定。许多平台上的编译器采用 Itanium C++ ABI，修饰后的函数名以 `_Z` 开头；MSVC 自成一套，`int a(char)` 会变成 `?a@@YAHD@Z`，其中编入了调用约定和返回类型。Rust 也会修饰名字，稳定的方案称为 v0。\n\n调试器和崩溃报告里出现的长串字符多半由此而来，可以用 c++filt、undname 或 rustfilt 之类的工具还原。\n\n## 跨语言调用\n\nC 没有重载，符号基本保持原名，只是某些平台会加下划线等简单标记。要让 C 程序调用 C++ 函数，需要用 `extern \"C\"` 声明，使函数采用 C 的链接方式；Rust 则用 `no_mangle` 属性保留原名，并同样以 `extern \"C\"` 指定调用约定。忘记这样做，常见的后果就是“未定义的引用”。\n\n修饰规则不一致也是不同编译器生成的 C++ 库难以互相链接的原因之一。反过来，名字对得上并不保证兼容，对象布局和异常处理等约定同样要一致。\n\n名字修饰不等于代码混淆：它的目的是区分同名实体，而不是隐藏信息，用工具就能还原。各家规则的公开程度不同，Itanium 与 Rust v0 有完整的格式说明，微软则称修饰名中除函数名和类名外的编码只对编译器与链接器有意义。\n\n## 参考\n\n- [Itanium C++ ABI：外部名称](https://itanium-cxx-abi.github.io/cxx-abi/abi.html)\n- [Microsoft Learn：修饰名](https://learn.microsoft.com/en-us/cpp/build/reference/decorated-names)\n- [rustc 手册：符号修饰](https://doc.rust-lang.org/rustc/symbol-mangling/index.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "runtime_vm",
+  "popular": 24
+}

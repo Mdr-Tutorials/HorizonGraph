@@ -1,0 +1,50 @@
+{
+  "id": "x64dbg",
+  "name": "x64dbg",
+  "aliases": [
+    "x64dbg 调试器"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "windows-ecosystem",
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "security-and-network-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "debugger",
+      "context": "可对 EXE 与 DLL 下断点、单步执行并查看寄存器和内存。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "qt",
+      "context": "图形界面使用 C++ 与 Qt 编写。"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "windows",
+      "context": "只面向 Windows，分别提供 32 位与 64 位程序的调试入口。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "yara",
+      "context": "集成 YARA 引擎，可用规则在被调试程序中匹配特征。"
+    }
+  ],
+  "summary": "面向 Windows 的开源二进制调试器，常用于逆向分析。",
+  "description": "x64dbg 是 Windows 上的开源调试器，专为没有源代码的程序设计。Visual Studio 一类的开发调试器以源码为中心，分析陌生程序时却只有机器指令可看，x64dbg 的界面就围绕反汇编、寄存器、栈和内存来组织。项目给出的主要用途是恶意软件分析和可执行文件的逆向工程。\n\n## 主要能力\n\n使用者可以在指令上设断点、单步跟踪、修改寄存器与内存，并把改动保存成补丁。界面提供内存映射、线程、符号和控制流图等视图，注释、标签和书签会存进数据库，下次打开仍然可用。它带有可调试的脚本语言和插件接口，能把重复步骤自动化。\n\n程序包里有两个可执行文件：x32dbg 调试 32 位程序，x64dbg 调试 64 位程序，界面一致；不确定时可以用 x96dbg 选择。调试核心来自 TitanEngine，反汇编由 Zydis 完成，导入表重建由 Scylla 完成。\n\n## 与同类工具的分工\n\n静态工具如 IDA、Ghidra 适合通读整体结构，x64dbg 则用来观察程序真正运行时的取值，两类工具通常配合使用。\n\n## 边界\n\n它工作在用户态，调试的是普通应用程序，不适合分析内核驱动。调试等于真实执行，可疑样本必须放在隔离的虚拟机里运行。许多恶意程序会检测调试器并改变行为，所以看到的过程未必是它平时的表现。\n\n## 参考\n\n- [x64dbg 项目主页](https://x64dbg.com/)\n- [x64dbg Documentation：Introduction](https://help.x64dbg.com/en/latest/introduction/index.html)\n- [GitHub：x64dbg/x64dbg](https://github.com/x64dbg/x64dbg)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://x64dbg.com/",
+  "abstraction_level": "application_tool",
+  "popular": 26
+}

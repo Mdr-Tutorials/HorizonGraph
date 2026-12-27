@@ -1,0 +1,38 @@
+{
+  "id": "composition-over-inheritance",
+  "name": "Composition over Inheritance",
+  "aliases": [
+    "组合优于继承",
+    "合成复用原则",
+    "多用组合少用继承",
+    "Composite Reuse Principle",
+    "Favor Composition over Inheritance"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "devops_tooling",
+    "languages_runtimes"
+  ],
+  "domains": [
+    "software-design"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "software-design-principle"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "inheritance-oop",
+      "context": "两者都是复用已有实现的途径，本原则主张在没有真正子类型关系时改用持有与委托。"
+    }
+  ],
+  "summary": "复用代码时优先持有并委托给其他对象，而非扩展父类。",
+  "description": "面向对象语言提供两条复用实现的路：继承一个类，或者在自己内部持有一个对象并把工作转交给它。这条原则建议，在没有明确理由选择继承时，先考虑后者。\n\n## 继承的隐患\n\n子类依赖父类的实现细节，等于突破了封装。一个常见的教学例子是给列表类加“累计添加次数”的功能：子类同时覆盖添加单个元素和批量添加两个方法，而父类的批量方法内部恰好会调用单个添加，于是次数被重复计算。父类内部写法一变，子类就可能出错。\n\n改用组合时，新类持有一个原有接口的对象，把调用逐一转发，再加上自己的计数逻辑。它只依赖公开接口，还能在构造时换入不同实现。缺点是要写一些转发代码。\n\n## 并非禁止继承\n\n若子类确实可以在任何场合替代父类，且父类本来就为扩展而设计，继承仍然合适。有的社区态度更明确：React 旧版文档就建议用组件组合而不是组件继承来共享代码。\n\n注意这里的“组合”泛指对象持有与委托，不限于 UML 中表示整体与部分同生命周期的组合关系。\n\n## 参考\n\n- [MIT 6.005：Inheritance & Composition](https://web.mit.edu/6.005/www/fa14/classes/14-inheritance/)\n- [Northeastern CS3500：The Perils of Inheritance](https://course.ccs.neu.edu/cs3500/lec_inheritance_notes.html)\n- [React：Composition vs Inheritance](https://legacy.reactjs.org/docs/composition-vs-inheritance.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 55
+}

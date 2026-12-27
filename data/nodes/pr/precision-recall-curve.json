@@ -1,0 +1,48 @@
+{
+  "id": "precision-recall-curve",
+  "name": "Precision–Recall Curve",
+  "aliases": [
+    "精确率-召回率曲线",
+    "PR 曲线",
+    "P-R 曲线",
+    "Precision-Recall Curve",
+    "查准率-查全率曲线"
+  ],
+  "type": "metric",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "machine-learning",
+    "information-retrieval"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ml-evaluation-metric"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "classification-precision",
+      "context": "纵轴取各个阈值下的精确率。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "classification-recall",
+      "context": "横轴取各个阈值下的召回率，AP 以其增量作权重。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "roc-auc",
+      "context": "都考察跨阈值的分类表现；正例稀少时，PR 曲线对误报更敏感。"
+    }
+  ],
+  "summary": "随判定阈值变化，描绘精确率与召回率此消彼长的曲线。",
+  "description": "多数分类器输出的是分数，要划一条阈值才能变成“是”或“否”。阈值放低，漏掉的正例减少，误报通常随之增多。PR 曲线把每个阈值下的召回率画在横轴、精确率画在纵轴，让人一次看清所有取舍，而不必先选定某个阈值。曲线越靠近右上角越好。\n\n召回率随阈值降低只增不减，精确率却可能上下波动，所以曲线常呈锯齿状。\n\n## 汇总成一个数\n\n曲线下面积记作 AUPRC。实践中常用平均精度（Average Precision，AP）来概括：以相邻阈值间召回率的增量为权重，对精确率加权求和。它与用梯形法求出的面积并不相同，因为在 PR 空间里直接连线插值会得到过于乐观的结果。报告时应写明采用哪种算法。目标检测中的 mAP 以 AP 为基础，另有按类别和重叠阈值平均的规则。\n\n## 与 ROC 曲线的关系\n\n两者包含的信息相通：一条曲线在 ROC 空间全面占优，当且仅当它在 PR 空间也全面占优。差别在于正例稀少时，ROC 曲线的假正率分母是大量负例，图形可能显得很好看；PR 曲线不计真负例，更能暴露误报问题，因此类别严重不均衡时常看它。\n\n随机猜测的基线等于正例所占比例，正例比例不同的数据集之间，AP 不能直接比较。\n\n## 参考\n\n- [Davis 与 Goadrich：The Relationship Between Precision-Recall and ROC Curves（论文页）](https://pages.cs.wisc.edu/~shavlik/abstracts/davis.icml06.abstract.html)\n- [scikit-learn 文档源文件：模型评估](https://github.com/scikit-learn/scikit-learn/blob/main/doc/modules/model_evaluation.rst)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

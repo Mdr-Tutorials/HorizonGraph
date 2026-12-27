@@ -1,0 +1,45 @@
+{
+  "id": "alsa",
+  "name": "ALSA",
+  "display_primary": "ALSA",
+  "display_secondary": "Linux 高级音频架构",
+  "aliases": [
+    "Linux 高级音频架构",
+    "高级 Linux 声音体系",
+    "Advanced Linux Sound Architecture",
+    "alsa-lib"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "linux-gnu-ecosystem"
+  ],
+  "domains": [
+    "audio-and-speech-processing",
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "systems-and-networking-library"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "linux-kernel",
+      "context": "内核部分随 Linux 提供，用户态 alsa-lib 通过它的接口访问声卡。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "pulse-code-modulation",
+      "context": "录放接口以 PCM 采样帧为单位，经环形缓冲区与硬件交换数据。"
+    }
+  ],
+  "summary": "Linux 的音频驱动框架与配套用户态库。",
+  "description": "应用要在 Linux 上录音或放音，需要有人负责与声卡打交道。ALSA 就是这一层，全称 Advanced Linux Sound Architecture。它由两部分组成：内核中的声卡驱动与接口，以及用户态的 alsa-lib。官方文档建议应用使用后者，因为库在保留全部功能的同时简化了调用，也便于在库中处理兼容问题。\n\n## 主要接口\n\nPCM 接口负责数字音频流，应用与硬件通过环形缓冲区交换数据，并按周期通知进度；控制与混音接口管理音量、静音和通道；另有 MIDI、定时器和音序器接口。alsa-lib 还提供插件：`hw` 直连硬件而不做转换，`plug` 自动转换采样率、格式和声道，`dmix` 让多个程序的声音混合播放。面向嵌入式芯片的 ASoC 层则把编解码芯片、处理器接口与板级连接拆成可复用的驱动。\n\n## 与音频服务的分工\n\nPipeWire 之类的守护进程位于其上，管理多个应用的路由、混音和权限，再经 ALSA 到达声卡；安装了它们并不意味着 ALSA 被取代。排查无声问题时，应先确认内核是否识别声卡，再看音频服务和应用设置。更早的 OSS 接口仍可通过内核中的仿真模块得到一定兼容。\n\n## 参考\n\n- [ALSA C library reference](https://www.alsa-project.org/alsa-doc/alsa-lib/)\n- [Linux Sound Subsystem Documentation](https://www.kernel.org/doc/html/latest/sound/index.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.alsa-project.org/",
+  "abstraction_level": "kernel_os",
+  "popular": 30
+}

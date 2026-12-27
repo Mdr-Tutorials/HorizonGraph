@@ -1,0 +1,50 @@
+{
+  "id": "single-cell-rna-sequencing",
+  "name": "Single-Cell RNA Sequencing",
+  "aliases": [
+    "单细胞 RNA 测序",
+    "单细胞转录组测序",
+    "scRNA-seq"
+  ],
+  "abbreviation": "scRNA-seq",
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "bioinformatics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "bioinformatics-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "rna-seq"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dimensionality-reduction",
+      "context": "先把上万个基因的表达量压缩到少数维度，再计算细胞间的距离或作图。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cluster-analysis",
+      "context": "按表达谱把细胞分群，再借助标志基因判断每一群是什么细胞类型。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "seurat",
+      "context": "先了解单细胞测序怎样得到稀疏的“基因 × 细胞”计数表，才能理解 Seurat 各分析步骤的用意。"
+    }
+  ],
+  "summary": "分别测定每个细胞的转录本，用来分辨样本中细胞差异的方法。",
+  "description": "常规 RNA 测序把成千上万个细胞混在一起，得到的是平均表达量。如果某个基因只在少数细胞里高表达，平均之后就看不出来。单细胞 RNA 测序先把细胞分开，为每个细胞的转录本打上标记，因此能说明样本里有哪些类型的细胞、各占多少、处于什么状态。\n\n## 两种关键标签\n\n- 细胞条形码：同一个细胞的分子带有相同的短序列，混合测序后可以据此认回各自的细胞。\n- 唯一分子标识符（UMI）：扩增之前给每个分子加上随机序列，扩增出的多份拷贝只计一次，减少扩增偏差。\n\n2009 年已有工作测定单个小鼠卵裂球的转录组，当时靠显微操作逐个挑取细胞。后来的液滴平台把单个细胞与带条形码的微珠包进同一液滴，一次实验可以处理数千至数万个细胞。\n\n## 数据有什么不同\n\n每个细胞的 RNA 很少，捕获效率有限，许多实际存在的转录本没有被测到，称为丢失事件（dropout），所以表达矩阵中有大量的零。一个液滴有时混进两个细胞，形成“双细胞”；破损细胞也会干扰结果。正式分析前需要质量控制和标准化，不同批次的数据合并时还要校正批次差异。\n\n## 局限\n\n细胞分离后，原来在组织中的位置就丢失了，要研究空间分布需配合空间转录组等技术。分群结果依赖参数选择，一个聚类不一定就是一种真实的细胞类型。若只关心整体的表达变化，常规测序通常更便宜、灵敏度也更高。\n\n## 参考\n\n- [Single-Cell RNA-Seq Technologies and Related Computational Data Analysis](https://www.frontiersin.org/journals/genetics/articles/10.3389/fgene.2019.00317/full)\n- [Dissecting Cellular Heterogeneity Using Single-Cell RNA Sequencing](https://pmc.ncbi.nlm.nih.gov/articles/PMC6449718/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 46
+}

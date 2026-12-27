@@ -1,0 +1,61 @@
+{
+  "id": "amazon-ecs",
+  "name": "Amazon Elastic Container Service",
+  "abbreviation": "Amazon ECS",
+  "aliases": [
+    "亚马逊弹性容器服务",
+    "Amazon ECS",
+    "AWS ECS",
+    "Elastic Container Service",
+    "EC2 Container Service"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "public-cloud-ecosystem",
+    "container-ecosystem",
+    "cloud_native"
+  ],
+  "domains": [
+    "cloud-infrastructure",
+    "containerization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cloud-and-infra-service"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "aws"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "container-orchestration",
+      "context": "由 AWS 托管调度器，负责放置任务、维持服务副本数和滚动更新。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "autoscaling",
+      "context": "服务自动伸缩调整任务数量，集群自动伸缩调整所用的 EC2 容量。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "aws-fargate",
+      "context": "任务可以交给 Fargate 运行，用户无须管理承载容器的虚拟机。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "aws-eks",
+      "context": "同为 AWS 托管的容器编排服务，ECS 使用自有的任务与服务模型，EKS 提供 Kubernetes API。"
+    }
+  ],
+  "summary": "AWS 自有的托管容器编排服务，以任务和服务运行容器。",
+  "description": "Amazon Elastic Container Service（Amazon ECS）是 AWS 的托管容器编排服务。只有几个容器时可以手工启动；数量一多，就需要有人决定容器放在哪台机器、失败后如何补上、新版本怎样逐步替换。ECS 承担这些工作，控制平面由 AWS 运行。\n\n## 几个核心对象\n\n任务定义是一份 JSON 蓝图，写明使用哪些镜像、多少资源和哪些端口。按蓝图启动的实例叫任务，适合跑完即止的批处理；服务则让指定数量的任务长期运行。集群是任务所在的基础设施范围，底层容量可以来自自行管理的 EC2、由 AWS 代管的实例或 Fargate，也可以通过 ECS Anywhere 登记本地机器。\n\n## 与近邻的区别\n\nECS 不是 Kubernetes，它的任务定义不能直接当作 Kubernetes 清单使用。团队若需要 Kubernetes API 和相应生态，对应的 AWS 产品是 EKS；若只在 AWS 上运行，ECS 的概念更少。\n\n这个缩写还容易撞名：阿里云和华为云的 ECS 都指云服务器，游戏开发中的 ECS 则是实体组件系统，三者与容器编排无关。Fargate 也不是 ECS 的竞争品，它只提供运行容器的计算容量。\n\n## 参考\n\n- [AWS：What is Amazon Elastic Container Service?](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html)\n- [AWS：Amazon ECS task definitions](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definitions.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://aws.amazon.com/ecs/",
+  "abstraction_level": "application_tool",
+  "popular": 50
+}

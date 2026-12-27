@@ -1,0 +1,39 @@
+{
+  "id": "directed-acyclic-graph",
+  "name": "Directed Acyclic Graph",
+  "abbreviation": "DAG",
+  "aliases": [
+    "有向无环图",
+    "DAG",
+    "有向非循环图",
+    "Acyclic Digraph"
+  ],
+  "type": "concept",
+  "domains": [
+    "mathematics",
+    "data-structures-and-algorithms"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-structure"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "directed-graph",
+      "context": "在有向图上附加“不含有向环”的限制。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "topological-sort",
+      "context": "有向图存在拓扑序当且仅当它无环，学排序前需先理解这一条件。"
+    }
+  ],
+  "summary": "边有方向、且沿边前进永远回不到起点的图。",
+  "description": "先修课安排里，学高等数学要在学概率论之前；如果又规定概率论必须先于高等数学，就谁也没法先学。把“先后”画成箭头，合理的安排恰好对应一张没有回路的图，这就是有向无环图。它的定义只有一句：从任何顶点出发，沿箭头方向走，都不可能回到该顶点。\n\n## 为什么有用\n\n无环保证了总能排出先后。有向图存在拓扑序，当且仅当它是有向无环图；按拓扑序逐个处理顶点，就能保证处理某一项时它依赖的都已完成。许多在一般图上麻烦的计算，在这里扫一遍就够了，例如求最长路径。\n\n反过来，发现环往往意味着错误：构建工具报告的“循环依赖”就是这样来的。用深度优先搜索可以在线性时间内检测环。\n\n## 常见的身影\n\nGit 的提交通过父提交相连，构成一张有向无环图。编译器、构建系统和数据流水线也用它表示依赖。\n\n## 两点澄清\n\n它不等于树：一个顶点可以有多个前驱，从一点到另一点也可以有多条路。去掉箭头后，图里甚至可能出现环。\n\n在数据工程语境中，人们常说“写一个 DAG”，指 Airflow 之类工具里的一个工作流。Airflow 文档特意说明，这个词在它那里的含义已远超数学定义，还包括调度、重试等设置。\n\n## 参考\n\n- [普林斯顿 Algorithms 4e：Directed Graphs](https://algs4.cs.princeton.edu/42digraph/)\n- [Git 官方术语表](https://git-scm.com/docs/gitglossary)\n- [Apache Airflow 文档：Dags](https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dags.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 5,
+  "popular": 45
+}

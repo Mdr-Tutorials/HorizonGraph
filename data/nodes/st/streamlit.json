@@ -1,0 +1,51 @@
+{
+  "id": "streamlit",
+  "name": "Streamlit",
+  "aliases": [
+    "Streamlit 数据应用框架"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "python-ecosystem"
+  ],
+  "domains": [
+    "data-visualization",
+    "machine-learning",
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-data-library"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "python",
+      "context": "应用就是普通 Python 脚本，由 streamlit run 启动。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "starlette",
+      "context": "当前服务端建立在 Starlette 之上，并由 Uvicorn 运行。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "websocket",
+      "context": "浏览器与服务器保持双向连接，每个标签页对应一个会话。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "snowflake",
+      "context": "Snowflake 于 2022 年收购 Streamlit，此后源码版权声明由其署名。"
+    }
+  ],
+  "summary": "用 Python 脚本快速搭建交互式数据网页应用的库。",
+  "description": "数据分析师做出图表或模型后，常需要一个能让同事点选参数、查看结果的网页，却未必会写前端。Streamlit 让这件事留在 Python 里完成：在脚本中调用 `st.line_chart`、`st.slider` 等函数，运行 `streamlit run` 后浏览器便出现对应的图表和控件。\n\n## 重新运行是核心规则\n\n默认情况下，每当用户操作控件，整个脚本就从头到尾再执行一遍，因此代码读起来与普通脚本一样，不必编写事件回调。代价是普通变量会被重置，耗时操作也可能反复执行。需要跨次保留的值应放进 Session State，数据加载和计算可用缓存装饰器复用，片段与表单则能缩小重跑范围。\n\n## 适用范围\n\n它适合内部工具、数据看板和模型演示。若需要精细控制页面布局、复杂前端交互或海量并发，专门的 Web 框架更合适。每个浏览器标签页都有独立会话，部署多个副本时，部分功能要求同一用户始终连到同一台服务器。Streamlit 由同名公司创建，2022 年被 Snowflake 收购，代码采用 Apache 2.0 许可证，不使用 Snowflake 产品也可以单独运行。\n\n## 参考\n\n- [Basic concepts of Streamlit](https://docs.streamlit.io/get-started/fundamentals/main-concepts)\n- [Understanding Streamlit’s client-server architecture](https://docs.streamlit.io/develop/concepts/architecture/architecture)\n- [Snowflake acquires Streamlit](https://techcrunch.com/2022/03/02/snowflake-acquires-streamlit-for-800m-to-help-customers-build-data-based-apps/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://streamlit.io",
+  "abstraction_level": "framework_library",
+  "popular": 45
+}

@@ -1,0 +1,50 @@
+{
+  "id": "rosetta-2",
+  "name": "Rosetta 2",
+  "aliases": [
+    "Rosetta 2 转译层",
+    "Rosetta",
+    "Rosetta 转译环境"
+  ],
+  "type": "architecture",
+  "ecosystems": [
+    "macos-darwin-ecosystem",
+    "arm-ecosystem"
+  ],
+  "domains": [
+    "virtualization",
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "operating-system-platform"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "macos"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "apple"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "apple-silicon"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "binary-translation",
+      "context": "把 x86_64 可执行文件的指令翻译成 Apple 芯片可以执行的 arm64 指令。"
+    }
+  ],
+  "summary": "让 Intel 版 Mac 应用在 Apple 芯片上运行的指令转译层。",
+  "description": "Rosetta 2 是 macOS 中的转译环境，让只含 x86_64 指令的 Mac 应用能在 Apple 芯片上运行。Apple 在 2020 年宣布 Mac 转向自研芯片，它的作用是给开发者留出迁移时间。Apple 的文档一般只称 Rosetta，“2”用来区别于早年的同名技术。\n\n## 怎样工作\n\n系统发现程序只有 Intel 指令时，会自动启动 Rosetta 完成翻译，再运行译后的程序，用户因此可能觉得启动或运行有时偏慢。转译以进程为单位，同一进程不能混用 arm64 与 x86_64 代码，所以一个只有 Intel 版的插件，可能迫使整个宿主应用改用转译方式运行。\n\n它能处理带即时编译器的应用，但不支持内核扩展、用来虚拟化 x86_64 计算机的软件，也不支持 AVX-512 指令。\n\n## 支持期限\n\nApple 说明，macOS 27 是把 Rosetta 作为通用工具提供的最后一个版本。从 macOS 28 起，只为部分依赖 Intel 框架、已无人维护的旧游戏保留一部分功能，其余仅有 Intel 版本的应用需要更新。\n\n## 初代 Rosetta\n\n初代随 2006 年的 Intel Mac 推出，方向是让 PowerPC 程序在 Intel 处理器上运行。两代目的相同，源架构和目标架构都不同。它们都只翻译应用，不模拟整台电脑。\n\n## 参考\n\n- [Apple 开发者文档：About the Rosetta translation environment](https://developer.apple.com/documentation/apple-silicon/about-the-rosetta-translation-environment)\n- [Apple 支持：在 Apple 芯片 Mac 上使用 Intel 应用](https://support.apple.com/en-us/102527)\n- [Apple 新闻稿：首款 Intel iMac 与初代 Rosetta（2006）](https://www.apple.com/newsroom/2006/01/10Apple-Unveils-New-iMac-with-Intel-Core-Duo-Processor/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://developer.apple.com/documentation/apple-silicon/about-the-rosetta-translation-environment",
+  "abstraction_level": "runtime_vm",
+  "popular": 55
+}

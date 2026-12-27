@@ -1,0 +1,38 @@
+{
+  "id": "text-to-sql",
+  "name": "Text-to-SQL",
+  "aliases": [
+    "自然语言转 SQL",
+    "NL2SQL",
+    "文本转 SQL",
+    "Text2SQL"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "database-ecosystem"
+  ],
+  "domains": [
+    "natural-language-processing",
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "natural-language-processing-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "natural-language-processing",
+      "context": "属于语义解析方向：把一句提问解析成可在数据库上执行的形式化查询。"
+    }
+  ],
+  "summary": "把自然语言提问翻译成可在指定数据库上执行的 SQL 查询。",
+  "description": "业务人员知道想问什么，却未必会写 SQL。Text-to-SQL 研究的就是这段翻译：输入一句自然语言提问和目标数据库的模式信息，输出一条能在该库上执行的查询。\n\n它的难点不只在语法。系统要先判断“销售额”“上个季度”分别对应哪张表的哪一列，这一步称为模式链接；还要推断表之间如何连接、是否需要嵌套或聚合。换一个没见过的数据库，列名和关联全变，模型仍要能泛化。\n\n## 两个常用基准\n\n- Spider：10181 个问题、5693 条不同的复杂 SQL，覆盖 200 个数据库、138 个领域。训练集与测试集使用不同的数据库，专门考察跨库泛化。\n- BIRD：12751 组问答与 95 个数据库，总量 33.4 GB，强调真实数据中的脏值、回答问题所需的外部知识以及 SQL 的执行效率。\n\n## 使用时的边界\n\n查询能跑通不代表答对：漏掉一个过滤条件，照样会返回一张看似合理的表。评测因此常比较执行结果，而不只看字符串是否一致。接入生产库时，通常还应限定只读权限并让使用者看到生成的语句。它也不同于检索文档的问答系统，答案来自对结构化数据的计算。\n\n## 参考\n\n- [Spider: A Large-Scale Human-Labeled Dataset for Text-to-SQL](https://arxiv.org/abs/1809.08887)\n- [BIRD: A Big Bench for Large-Scale Database Grounded Text-to-SQLs](https://arxiv.org/abs/2305.03111)\n- [RAT-SQL: Relation-Aware Schema Encoding and Linking](https://arxiv.org/abs/1911.04942)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 38
+}

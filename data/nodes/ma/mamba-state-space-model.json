@@ -1,0 +1,44 @@
+{
+  "id": "mamba-state-space-model",
+  "name": "Mamba",
+  "aliases": [
+    "Mamba 状态空间模型",
+    "选择性状态空间模型",
+    "Selective State Space Model",
+    "Mamba SSM"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "open-source-ai-ecosystem",
+    "llm-agent-ecosystem"
+  ],
+  "domains": [
+    "deep-learning",
+    "natural-language-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "state-space-representation",
+      "context": "借用连续系统的状态方程描述隐藏状态，再离散化成可计算的递推。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "transformer",
+      "context": "同为通用序列骨干，以选择性状态空间层取代注意力层。"
+    }
+  ],
+  "summary": "用选择性状态空间层建模长序列的神经网络架构。",
+  "description": "Transformer 的注意力开销随序列长度平方增长。Mamba 走另一条路：用固定大小的隐藏状态逐步吸收输入，计算量随长度线性增长，生成时也不必保存不断变长的键值缓存。它由 Albert Gu 与 Tri Dao 在 2023 年的论文中提出。\n\n此前的结构化状态空间模型使用不随输入变化的参数，难以根据内容决定记住什么。Mamba 让部分参数由当前输入算出，模型因而能选择保留或忽略某个词元，这就是“选择性”的含义。参数随输入变化后不能再用卷积快速计算，作者便设计了面向 GPU 的并行扫描算法。后续的 Mamba-2 进一步从理论上建立了状态空间模型与注意力之间的联系。\n\n固定大小的状态意味着历史被压缩保存，而不是逐个词元留存，长上下文效果应按具体任务实测。这里的状态空间源自控制理论，但参数由数据学习得到，并非用来描述某个物理系统。另有一个同名软件 mamba，是与 conda 兼容的包管理器，和本词条无关。\n\n## 参考\n\n- [Mamba: Linear-Time Sequence Modeling with Selective State Spaces](https://arxiv.org/abs/2312.00752)\n- [Transformers are SSMs（Mamba-2）](https://arxiv.org/abs/2405.21060)\n- [state-spaces/mamba：GitHub 仓库](https://github.com/state-spaces/mamba)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/state-spaces/mamba",
+  "abstraction_level": "theoretical",
+  "popular": 30
+}

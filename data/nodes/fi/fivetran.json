@@ -1,0 +1,40 @@
+{
+  "id": "fivetran",
+  "name": "Fivetran",
+  "aliases": [
+    "Fivetran 数据集成服务",
+    "Fivetran 数据同步平台"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "big-data-ecosystem"
+  ],
+  "domains": [
+    "data-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "saas"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "elt",
+      "context": "先把源数据按规范模式载入目标仓库，再在仓库内完成转换。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cdc",
+      "context": "数据库连接器借助源库原生的变更捕获等机制，只提取上次同步后的增删改。"
+    }
+  ],
+  "summary": "以托管连接器把各类数据源自动同步到数仓的云服务。",
+  "description": "一家公司的数据往往散落在业务数据库、CRM、广告后台和支付平台里。逐个编写接口程序不算难，难的是长期维护：对方改了字段或接口，管道就会断。Fivetran 把这件事做成服务，用户选择数据源、授权、指定目标仓库，连接器便按计划运行。\n\n## 一次同步的过程\n\n首次运行会做历史同步，读取选定表的全部数据；此后转为增量同步，只取新增和变化的部分，并用游标记录进度。无法增量获取时会重新导入整张表，部分连接器每天还会回查较长的时间窗口，以补上迟到的改动。\n\n## 责任划分\n\n它遵循先载入、后转换的 ELT 思路。按官方文档的说法，平台负责维护连接器，并把数据整理成规范化模式；针对具体业务的指标与模型则由客户自己用 SQL 编写。换句话说，买到的是“搬运”，不是现成的分析结论。\n\n## 选用时要看的\n\n连接器由厂商维护，省去了人力，代价是定制余地较小；数据是否会离开自有环境与部署方式有关，涉及敏感信息时要事先核对。目标端以分析型仓库和数据湖为主，不应把它当作业务系统之间的实时消息通道。\n\n## 参考\n\n- [Fivetran 文档：How Fivetran Works](https://fivetran.com/docs/core-concepts)\n- [Fivetran 文档：Sync overview](https://fivetran.com/docs/core-concepts/syncoverview)\n- [Fivetran 文档：Database Connectors](https://fivetran.com/docs/connectors/databases)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://fivetran.com/docs/core-concepts",
+  "abstraction_level": "application_tool",
+  "popular": 36
+}

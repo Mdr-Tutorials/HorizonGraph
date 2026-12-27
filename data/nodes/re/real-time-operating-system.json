@@ -1,0 +1,46 @@
+{
+  "id": "real-time-operating-system",
+  "name": "Real-Time Operating System",
+  "aliases": [
+    "实时操作系统",
+    "实时系统内核"
+  ],
+  "abbreviation": "RTOS",
+  "type": "concept",
+  "ecosystems": [
+    "embedded-ecosystem"
+  ],
+  "domains": [
+    "embedded-systems",
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "embedded-systems-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "operating-system",
+      "context": "同样负责调度与资源管理，但以响应时间可预测为首要设计目标。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "real-time-scheduling",
+      "context": "多采用按优先级调度，使紧急任务在规定时限内得到处理器。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "preemptive-multitasking",
+      "context": "高优先级任务就绪后可立即打断低优先级任务，缩短响应时间。"
+    }
+  ],
+  "summary": "保证关键操作在已知时限内完成的操作系统。",
+  "description": "“实时”说的不是快，而是准时。安全气囊弹出过早或过晚都可能伤人，设计者必须知道最坏情况下要等多久。实时操作系统为此设计：系统调用、中断响应、任务切换等关键操作的耗时上限是已知的。\n\n## 硬实时与软实时\n\nNI 的技术说明这样划分：能绝对保证最长时间的叫硬实时，只能在大多数情况下保证的叫软实时。前者见于气囊、飞行控制，后者见于视频播放，偶尔错过期限只影响体验。衡量时常看抖动，也就是同一任务每次执行时间的偏差。\n\n## 如何做到\n\n典型的内核按优先级抢占调度，最重要的就绪任务总能先运行；任务之间用信号量、消息队列和互斥锁协作。为了避免低优先级任务占着锁拖住高优先级任务，许多内核提供优先级继承。面向单片机的 RTOS 往往只是一个小型内核，与应用一起编译成单个固件，没有桌面系统那样的文件管理器和应用商店。\n\n## 选用时的误解\n\n- 用了 RTOS 并不会自动满足时限，任务划分、优先级和最坏执行时间仍需要分析。\n- 通用系统追求整体吞吐与公平，平均性能可能更高，但不承诺最坏情况。\n- 功能很少的设备可以不用它，主循环加中断往往已经够用。\n\nFreeRTOS、RT-Thread、VxWorks、QNX 都是具体产品，本词条讲它们共同的类别。\n\n## 参考\n\n- [NI：What Is a Real-Time Operating System (RTOS)?](https://www.ni.com/en/shop/data-acquisition-and-control/add-ons-for-data-acquisition-and-control/what-is-labview-real-time-module/what-is-a-real-time-operating-system--rtos--.html)\n- [IBM：What is a real-time operating system?](https://www.ibm.com/think/topics/real-time-operating-system)\n- [Arm：CMSIS-RTOS2 通用 RTOS 接口](https://arm-software.github.io/CMSIS_6/latest/RTOS2/index.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "kernel_os",
+  "popular": 54
+}

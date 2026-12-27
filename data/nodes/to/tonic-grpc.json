@@ -1,0 +1,46 @@
+{
+  "id": "tonic-grpc",
+  "name": "Tonic",
+  "aliases": [
+    "Tonic Rust gRPC 库",
+    "tonic crate"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "rust-ecosystem"
+  ],
+  "domains": [
+    "web-services",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "systems-and-networking-library"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "tokio",
+      "context": "默认的传输层基于 hyper、tower 和 Tokio 异步运行时。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "grpc",
+      "context": "在 Rust 中原生实现 gRPC 的调用约定，提供客户端与服务端。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "protocol-buffers",
+      "context": "通常由 proto 定义生成消息类型以及客户端、服务端代码。"
+    }
+  ],
+  "summary": "Rust 的 gRPC 客户端与服务端库，以 async/await 编写。",
+  "description": "Tonic 让 Rust 程序能够提供或调用 gRPC 服务。gRPC 用接口定义描述远程方法，Tonic 则把这些方法变成 Rust 的异步函数和 trait。\n\n## 三个组成部分\n\n- 通用的 gRPC 层：处理消息分帧、状态码、元数据和流，编码方式可以替换。\n- HTTP/2 传输层：基于 hyper，运行在 Tokio 之上，可通过 rustls 启用 TLS。\n- 代码生成：常见做法是在构建脚本中读取 `.proto` 文件，用 prost 生成消息类型，同时生成客户端以及需要由开发者实现的服务 trait。\n\n一元调用和各种流式调用都受支持，双向流以异步流的形式读写。健康检查、服务反射、浏览器所用的 gRPC-Web 等能力放在配套的独立 crate 中，按需引入。\n\n## 使用时注意\n\n- 部分 API 要求机器上装有 `protoc` 编译器，缺少时会在构建阶段报错。\n- 传输、TLS 等功能由 Cargo feature 控制，关闭默认特性后要自行补齐。\n- 在异步方法中执行长时间计算或阻塞调用，会占住运行时线程，应移到专门的线程池。\n\n项目以 MIT 许可证发布，仓库现位于 grpc 组织下的 grpc-rust。主分支可能包含尚未发布的破坏性改动，查文档时应核对所用的版本号。\n\n## 参考\n\n- [grpc-rust（Tonic）仓库](https://github.com/grpc/grpc-rust)\n- [tonic API 文档](https://docs.rs/tonic/latest/tonic/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://github.com/grpc/grpc-rust",
+  "abstraction_level": "framework_library",
+  "popular": 20
+}

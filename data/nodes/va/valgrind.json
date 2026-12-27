@@ -1,0 +1,48 @@
+{
+  "id": "valgrind",
+  "name": "Valgrind",
+  "aliases": [
+    "Valgrind 动态分析工具",
+    "Valgrind 内存检测工具"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "native-cpp-ecosystem",
+    "linux-gnu-ecosystem"
+  ],
+  "domains": [
+    "language-tooling",
+    "systems-programming",
+    "software-testing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "testing-and-quality-tool"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "jit",
+      "context": "把待测程序的机器码按需翻译并插入检查代码，再交由处理器执行。"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "linux-kernel",
+      "context": "Linux 是主要支持平台，AMD64/Linux 是首要开发目标。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "dynamic-program-analysis",
+      "context": "接管可执行文件的运行并加入检查代码，从实际执行中发现内存错误。"
+    }
+  ],
+  "summary": "动态分析工具集，运行时检测内存错误、泄漏与线程问题。",
+  "description": "C 和 C++ 程序写越界一个字节，可能当场没有症状，过很久才在别处崩溃。Valgrind 让程序在它提供的“合成 CPU”上运行，边执行边检查，在错误发生的那一刻就报出位置和调用栈。被测程序不必修改，也不必重新编译或链接；不过用 `-g` 编译才能看到准确的源码行号。\n\n## 一组共用内核的工具\n\nValgrind 的核心负责接管程序并翻译指令，具体检查由不同工具完成：\n\n- Memcheck：默认工具，查非法读写、使用未初始化的值、重复释放和内存泄漏。\n- Helgrind 与 DRD：查使用 POSIX 线程的程序中的数据竞争和加锁错误。\n- Cachegrind 与 Callgrind：统计指令数、缓存行为和调用关系。\n- Massif 与 DHAT：分析堆内存的使用情况。\n\n最常见的命令是 `valgrind --leak-check=yes ./prog`。\n\n## 代价与盲区\n\n主要代价是慢。官方介绍给出的减速范围约为 5 到 100 倍，Memcheck 通常慢 10 到 30 倍，因此多用于测试环境。Memcheck 不对全局数组和栈上数组做边界检查，这类越界可能漏掉；它也只能看到本次运行实际走过的路径。\n\n它由 Julian Seward 发起，1.0 版于 2002 年 7 月发布。许多人口中的“Valgrind”其实专指 Memcheck，但前者是整个框架，后者只是其中一个工具。\n\n## 参考\n\n- [Valgrind：工具集介绍](https://valgrind.org/info/tools.html)\n- [Valgrind：关于与性能代价](https://valgrind.org/info/about.html)\n- [Nicholas Nethercote：Valgrind 二十年](https://nnethercote.github.io/2022/07/27/twenty-years-of-valgrind.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://valgrind.org/",
+  "abstraction_level": "application_tool",
+  "popular": 46
+}

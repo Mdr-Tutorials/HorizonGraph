@@ -1,0 +1,38 @@
+{
+  "id": "polyhedral-model",
+  "name": "Polyhedral Model",
+  "aliases": [
+    "多面体模型",
+    "多面体编译",
+    "Polyhedral Compilation",
+    "Polytope Model"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "llvm-ecosystem",
+    "gpu-computing"
+  ],
+  "domains": [
+    "compilers",
+    "high-performance-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-mechanism"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "integer-programming",
+      "context": "部分调度算法把依赖约束与性能目标写成整数线性规划求解。"
+    }
+  ],
+  "summary": "用整数点集与仿射函数描述并变换嵌套循环的数学框架。",
+  "description": "对嵌套循环做交换、倾斜、分块时，若逐个套用变换，每一步都要检查合法性，组合方式也多得难以枚举。多面体模型换了一种看法：把循环的每次迭代看作空间中的一个整数点，下标是坐标，循环上下界围成一个多面体。此后变换循环就等于给这些点重新安排执行次序。\n\n## 几个组成部分\n\n- **迭代域**：某条语句全部动态执行实例的集合。\n- **访问函数**：从迭代坐标到数组下标的映射。\n- **依赖多面体**：记录哪些实例必须先于哪些实例执行。\n- **调度**：给每个实例分配一个时间戳，决定新的次序。\n\n只要新调度不违反依赖，变换就是合法的。于是寻找好的循环结构变成在约束下求最优的问题，一次就能得到若干变换的组合，兼顾并行性与数据局部性。\n\n## 在哪里能见到\n\nLLVM 的 Polly、GCC 的 Graphite 都依此优化循环。MLIR 的 affine 方言借用了多面体编译的技术，使依赖分析和循环变换更可靠。\n\n## 适用范围\n\n模型要求循环边界和数组下标都是外层循环变量与参数的仿射表达式，满足条件的代码片段称为静态控制部分（SCoP）。`a[b[i]]` 这类间接访问，或次数取决于数据的 while 循环，一般超出基本模型的处理范围。求解开销也可能较高。\n\n这里的“多面体”指迭代空间的形状，与三维建模中的多边形网格没有关系。\n\n## 参考\n\n- [A Performance Vocabulary for Affine Loop Transformations](https://arxiv.org/abs/1811.06043)\n- [MLIR：affine 方言](https://mlir.llvm.org/docs/Dialects/Affine/)\n- [Polly：架构](https://polly.llvm.org/docs/Architecture.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 12
+}

@@ -1,0 +1,51 @@
+{
+  "id": "nvidia-gpu-operator",
+  "name": "NVIDIA GPU Operator",
+  "aliases": [
+    "GPU Operator",
+    "英伟达 GPU Operator",
+    "NVIDIA GPU 运维控制器"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "kubernetes-ecosystem",
+    "gpu-computing"
+  ],
+  "domains": [
+    "containerization",
+    "high-performance-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "kubernetes-operator",
+      "context": "用自定义资源描述期望状态，由控制器部署并维护各节点的 GPU 软件。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "nvidia"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "kubernetes"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "multi-instance-gpu",
+      "context": "部署 MIG Manager，按节点配置把支持的 GPU 切成相互隔离的实例。"
+    }
+  ],
+  "summary": "自动部署和维护 Kubernetes 节点上 GPU 驱动与配套组件的工具。",
+  "description": "NVIDIA GPU Operator 用来把装有 GPU 的机器变成 Kubernetes 可以调度的节点。Kubernetes 本身不认识 GPU，要让一个 Pod 用上显卡，节点上至少需要驱动、能把设备送进容器的运行时组件，以及向集群上报数量的设备插件，而且版本必须相互匹配。节点一多，手工维护很容易出错。\n\n## 它管理哪些部件\n\n- NVIDIA 驱动，为 CUDA 程序提供支持。\n- NVIDIA Container Toolkit，让容器能够访问 GPU。\n- Kubernetes 设备插件，把 GPU 登记为可申请的资源。\n- GPU Feature Discovery，为节点打上型号等标签。\n- 基于 DCGM 的监控组件。\n\n这些部件以容器形式运行在 GPU 节点上，由控制器按照 ClusterPolicy 资源检查并维持状态。新节点加入后可以自动补齐软件，管理员不必为它单独制作系统镜像。对支持 MIG 的显卡，它还能管理切分方案。\n\n## 不负责的部分\n\nGPU Operator 解决“节点能否提供 GPU”，不决定“哪个训练任务先用 GPU”。排队、成组调度和配额属于调度系统，例如 Volcano。它也不会自动扩充机器。若节点已经预装驱动，应在安装时关闭对应组件，以免冲突；用 ClusterPolicy 管理驱动容器时，GPU 工作节点还要使用相同的操作系统版本，部署前应核对官方支持矩阵。\n\n## 参考\n\n- [NVIDIA：About the NVIDIA GPU Operator](https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/index.html)\n- [NVIDIA：Installing the NVIDIA GPU Operator](https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/getting-started.html)\n- [NVIDIA：GPU Operator with MIG](https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/gpu-operator-mig.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/index.html",
+  "abstraction_level": "application_tool",
+  "popular": 22
+}

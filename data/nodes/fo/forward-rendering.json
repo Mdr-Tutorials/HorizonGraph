@@ -1,0 +1,38 @@
+{
+  "id": "forward-rendering",
+  "name": "Forward Rendering",
+  "aliases": [
+    "前向渲染",
+    "正向渲染",
+    "前向着色",
+    "Forward Shading"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "graphics-api-ecosystem",
+    "unity-ecosystem"
+  ],
+  "domains": [
+    "graphics",
+    "real-time-rendering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "real-time-rendering-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "fragment-shader",
+      "context": "材质求值与灯光循环都写在物体自身的片元着色器中，一次绘制即输出最终颜色。"
+    }
+  ],
+  "summary": "绘制每个物体时当场完成材质与光照计算的渲染路径。",
+  "description": "前向渲染是最直接的画法：依次提交物体，顶点变换到屏幕，片元着色器读取材质、遍历灯光、算出最终颜色并写入目标，画完一个再画下一个。初学图形编程时写出的第一个带光照的程序，通常就是它。\n\n## 瓶颈在灯光数量\n\n如果每个片元都检查所有灯，成本大致随“着色片元数 × 灯光数”增长。更浪费的是，被后来物体覆盖的片元也已经算过一遍。常用的缓解办法有三种：由近到远绘制不透明物体；先只写一遍深度，再对可见表面着色；给每个物体只分配影响最大的几盏灯。\n\nForward+ 走得更远。它把屏幕分成小块，用计算着色器找出每块涉及哪些灯，着色时只遍历该块的灯光列表，因此能在保留前向流程的同时处理较多灯光。\n\n## 为什么仍在使用\n\n不需要存放 G-buffer，带宽压力小；每种材质可以采用完全不同的光照公式；半透明物体能沿用同一套着色代码；MSAA 也能直接启用。Unreal Engine 提供前向渲染器并推荐 VR 项目考虑，看重的就是更快的基础开销和更清晰的抗锯齿。\n\n“前向”只是说明光照在绘制几何时完成，与画质高低无关，也不代表过时。许多引擎同时使用两条路径：不透明物体走延迟渲染，透明物体再用前向方式补上。\n\n## 参考\n\n- [Harada 等：Forward+: Bringing Deferred Lighting to the Next Level](https://takahiroharada.wordpress.com/wp-content/uploads/2015/04/forward_plus.pdf)\n- [Unreal Engine：Forward Shading Renderer](https://dev.epicgames.com/documentation/en-us/unreal-engine/forward-shading-renderer-in-unreal-engine)\n- [Unity 手册：内置渲染管线的渲染路径](https://docs.unity3d.com/Manual/RenderingPaths.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 40
+}

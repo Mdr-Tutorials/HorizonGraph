@@ -1,0 +1,46 @@
+{
+  "id": "master-data-management",
+  "name": "Master Data Management",
+  "aliases": [
+    "主数据管理",
+    "MDM"
+  ],
+  "type": "concept",
+  "abbreviation": "MDM",
+  "ecosystems": [
+    "enterprise_industry",
+    "database-ecosystem"
+  ],
+  "domains": [
+    "data-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-engineering-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "entity-resolution",
+      "context": "判断不同系统中的记录是否指同一客户或商品，再合并为一条。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "data-governance",
+      "context": "由治理规则确定谁有权修改主数据，以及冲突时以哪个来源为准。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "data-quality",
+      "context": "合并前后检查完整性、一致性与重复率，决定记录能否发布。"
+    }
+  ],
+  "summary": "统一维护客户、产品等核心业务实体数据的方法与流程。",
+  "description": "销售系统里的“北京某某科技”，财务系统里写成“某某科技（北京）有限公司”，发货系统又有第三种地址。三条记录其实是同一家客户，账单和报表却因此对不上。主数据管理（MDM）要解决的，就是让这类核心实体在全企业只有一个公认的版本。\n\n## 什么算主数据\n\n主数据描述业务围绕着谁和什么运转，例如客户、产品、供应商、地点。它变化较慢，被许多系统反复引用。订单、付款属于交易数据；币种和国家代码这类分类用的取值，一般称为参考数据。\n\n## 黄金记录\n\n典型流程是从各系统汇集记录，清洗并标准化，匹配出指向同一实体的条目，再按规则合并成“黄金记录”，最后分发回业务系统。合并规则需要事先约定，例如地址信物流系统，税号信财务系统。拿不准的匹配应交给人工复核，错误合并两个客户往往比漏掉一次合并更难补救。\n\n## 不只是软件\n\nMDM 同时是一门管理工作和一类产品。工具能自动匹配和分发，但“产品”的定义由谁批准，要靠数据治理来回答。它也不等于数据仓库：仓库汇总历史供分析，主数据要服务于日常运行的业务系统。\n\n另外，移动设备管理（Mobile Device Management）也缩写为 MDM，指对手机、平板的集中配置与管控，两者没有关系。\n\n## 参考\n\n- [IBM：What is master data management?](https://www.ibm.com/think/topics/master-data-management)\n- [Informatica：Master Data Management](https://www.informatica.com/resources/articles/what-is-master-data-management.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 40
+}

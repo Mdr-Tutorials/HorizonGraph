@@ -1,0 +1,49 @@
+{
+  "id": "unified-diagnostic-services",
+  "name": "Unified Diagnostic Services",
+  "aliases": [
+    "统一诊断服务",
+    "UDS",
+    "ISO 14229",
+    "UDS 诊断协议"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "hardware_iot",
+    "embedded-ecosystem"
+  ],
+  "domains": [
+    "embedded-systems",
+    "autonomous-driving"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "automotive-specification"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "client-server",
+      "context": "诊断仪充当客户端发出请求，车上的控制器作为服务器逐条应答。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "can",
+      "context": "最常见的承载方式是 CAN，长报文经 ISO 15765-2 传输层拆成多帧发送。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "iso",
+      "context": "以 ISO 14229 系列标准发布，第 1 部分规定应用层服务。"
+    }
+  ],
+  "summary": "诊断仪与车内控制器交互的应用层标准，即 ISO 14229。",
+  "description": "车辆进厂检修时，技师要读故障码、查传感器数值，有时还要给控制器刷新软件。统一诊断服务规定了诊断仪与车内控制器之间怎样对话，让不同供应商的控制器能用同一套命令操作。标准编号为 ISO 14229。\n\n## 一问一答\n\n诊断仪是客户端，控制器是服务器。请求以一个字节的服务编号开头，例如 0x22 表示按标识符读取数据，成功时对应的应答是 0x62；失败则返回以 0x7F 开头的否定响应，并附上原因代码。\n\n常用服务可以分成几类：切换诊断会话、复位控制器、读写数据、读取和清除故障码、控制例程，以及下载新固件。敏感操作通常要先切换到特定会话，再通过安全访问或基于证书的认证。\n\n## 与下层网络无关\n\n第 1 部分只管应用层，不限定底层网络。实际应用中 CAN 最普遍，也可以运行在以太网、LIN 或 FlexRay 上，各有配套部分说明映射方式。\n\n## 容易混淆的概念\n\nOBD 主要服务于法规要求的排放诊断，读取的内容较为统一；UDS 面向厂商的完整诊断，标准只定命令格式，数据标识符的含义多由车企自行规定。它与操作系统里同样缩写为 UDS 的 Unix 域套接字毫无关系。\n\n## 参考\n\n- [iTeh：ISO 14229-1:2020 标准说明](https://standards.iteh.ai/catalog/standards/iso/5806338c-5bcf-4c4d-805a-62301d9399f4/iso-14229-1-2020)\n- [CSS Electronics：UDS Explained](https://www.csselectronics.com/pages/uds-protocol-tutorial-unified-diagnostic-services)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abbreviation": "UDS",
+  "abstraction_level": "application_tool",
+  "popular": 26
+}

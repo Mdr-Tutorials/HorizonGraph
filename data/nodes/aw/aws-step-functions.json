@@ -1,0 +1,41 @@
+{
+  "id": "aws-step-functions",
+  "name": "AWS Step Functions",
+  "aliases": [
+    "Step Functions 工作流服务",
+    "Step Functions",
+    "AWS 状态机服务"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "public-cloud-ecosystem",
+    "edge-serverless-ecosystem"
+  ],
+  "domains": [
+    "cloud-infrastructure",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cloud-and-infra-service"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "aws"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "workflow-engine"
+    }
+  ],
+  "summary": "AWS 的托管工作流服务，用状态机编排多个服务调用。",
+  "description": "一个订单流程要依次扣款、减库存、发通知，把“下一步做什么、失败了怎么办”写在各个函数里，逻辑很快会散落难查。Step Functions 把流程单独描述成状态机：每个状态是一步，负责执行任务、分支、并行、循环或等待，服务记录执行到了哪里。\n\n## 如何定义\n\n流程用基于 JSON 的 Amazon States Language 书写，也可以在控制台可视化编辑。任务状态能直接调用 Lambda 和其他 AWS 服务的接口，标准工作流中的任务还可以暂停，等外部系统或人工带着令牌回调后再继续。失败后的重试和转向写在 Retry 与 Catch 字段中，不必在业务代码里重复实现。跨服务事务也常借此落地：某步失败时转入一串补偿步骤，即 Saga 的编排式做法。\n\n## 两种类型，创建后不能改\n\n- 标准工作流最长可运行一年，每步在未配置重试时只执行一次，按状态转换次数计费，适合付款这类非幂等操作。\n- 快速（Express）工作流最长五分钟，异步启动时至少执行一次、可能重复，按执行次数、时长和内存计费，适合大量短小事件，步骤最好是幂等的。\n\n它负责协调，不负责计算；复杂的数据处理仍应交给被调用的服务。\n\n## 参考\n\n- [AWS：What is Step Functions?](https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html)\n- [AWS：Choosing workflow type in Step Functions](https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html)\n- [AWS Prescriptive Guidance：Saga orchestration pattern](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://aws.amazon.com/step-functions/",
+  "abstraction_level": "application_tool",
+  "popular": 31
+}

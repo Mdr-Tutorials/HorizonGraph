@@ -1,0 +1,57 @@
+{
+  "id": "fluent-bit",
+  "name": "Fluent Bit",
+  "aliases": [
+    "Fluent Bit 日志处理器",
+    "Fluent Bit 遥测代理"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "cloud_native",
+    "devops_tooling"
+  ],
+  "domains": [
+    "devops",
+    "data-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "opentelemetry-protocol",
+      "context": "原生支持以 OTLP 接收和发送遥测数据。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "cncf",
+      "context": "作为 Fluentd 旗下的子项目由 CNCF 托管，属于已毕业项目。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "backpressure",
+      "context": "缓冲达到内存上限时暂停对应的输入插件，待数据写出后再恢复。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "fluentd",
+      "context": "两者都能担任转发端或汇聚端；Fluent Bit 体积更小、内置插件，Fluentd 的外部插件更丰富。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "prometheus",
+      "context": "可处理指标数据，并与 Prometheus 生态对接。"
+    }
+  ],
+  "summary": "用 C 编写的轻量遥测代理，采集、处理并转发日志与指标等。",
+  "description": "2014 年，Treasure Data 的 Fluentd 团队发现，嵌入式 Linux 和网关这类设备资源有限，需要一个更小的日志处理程序，Eduardo Silva 因此写出了 Fluent Bit。后来容器环境也看中它的体积，用途逐渐扩展到普通服务器和云平台，处理对象从日志扩大到指标、追踪和性能剖析数据。\n\n## 数据怎样流过\n\n输入插件从文件、系统或网络取得数据；解析器把纯文本变成带字段的记录；过滤器增删改内容；缓冲区在内存或磁盘上暂存；路由按标签匹配规则，把数据交给一个或多个输出插件。\n\n下游变慢时，内存缓冲会到达上限，Fluent Bit 便暂停相应的输入。暂停期间的数据会不会丢，取决于来源能否重读，要求可靠时应启用文件系统缓冲。\n\n## 与 Fluentd 如何分工\n\n两者同属一个生态，设计思路相近，但不是同一程序的大小两版。Fluentd 用 C 和 Ruby 编写，外部插件超过一千个；Fluent Bit 用 C 编写，官方给出的内存占用约 450 KB，插件多为内置。它们既能单独使用，也能搭配：例如在每台机器上放 Fluent Bit，再由 Fluentd 汇总加工。官方文档称，近年云厂商已逐步从 Fluentd 转向 Fluent Bit。\n\n## 参考\n\n- [Fluent Bit 文档：What is Fluent Bit?](https://docs.fluentbit.io/manual/about/what-is-fluent-bit)\n- [Fluent Bit 文档：Fluentd 与 Fluent Bit](https://docs.fluentbit.io/manual/about/fluentd-and-fluent-bit)\n- [Fluent Bit 文档：背压](https://docs.fluentbit.io/manual/administration/backpressure)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://fluentbit.io/",
+  "abstraction_level": "application_tool",
+  "popular": 20
+}

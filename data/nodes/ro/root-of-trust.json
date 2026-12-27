@@ -1,0 +1,34 @@
+{
+  "id": "root-of-trust",
+  "name": "Root of Trust",
+  "aliases": [
+    "信任根",
+    "可信根",
+    "硬件信任根",
+    "Hardware Root of Trust"
+  ],
+  "abbreviation": "RoT",
+  "type": "concept",
+  "ecosystems": [
+    "embedded-ecosystem",
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "embedded-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    }
+  ],
+  "summary": "系统中被无条件信任、其余安全判断都由它推出的最小组件。",
+  "description": "检查一段程序是否被篡改，需要另一段程序来检查；检查者本身又由谁来检查？这样追问下去必须停在某处。停下的地方就是信任根：它的正确性无法再由系统中的其他部分证明，只能靠设计、制造和审查来保证。\n\nNIST 的说法是，信任根是执行特定关键安全功能的高可靠硬件、固件和软件组件；由于它们天然被信任，设计上就必须安全。\n\n## 它负责什么\n\n常见职责有几类：在启动时最先运行，验证下一段代码的签名；度量加载过的组件并记下结果；保管密钥，使其不能被直接读出；对外报告平台状态。一台设备可以有好几个信任根，分别承担不同职责。\n\n实现形式也不止一种，可以是芯片内出厂后不能改写的启动代码和熔丝中的公钥摘要，也可以是可信平台模块或处理器里的安全区域。放在硬件中，是因为运行在上层的恶意软件更难改动它。\n\n从信任根开始，每一级验证下一级之后才移交控制权，由此形成信任链。NIST SP 800-193 在此基础上要求平台固件具备保护、检测和恢复三方面的能力。\n\n## 需要留意\n\n信任根越小越好审查，功能塞得越多，出错的机会也越多。它一旦有缺陷，上面的检查便都失去依据，而写死在硬件中的部分往往难以修补。\n\n公钥基础设施里的根证书也叫信任锚，它解决的是“相信哪家证书机构”，属于证书信任的起点；这里讨论的是设备自身软硬件的起点。\n\n## 参考\n\n- [NIST CSRC：信任根项目](https://csrc.nist.gov/projects/hardware-roots-of-trust)\n- [NIST SP 800-193：平台固件韧性指南](https://csrc.nist.gov/pubs/sp/800/193/final)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 32
+}

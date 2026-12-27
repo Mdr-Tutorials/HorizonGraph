@@ -1,0 +1,31 @@
+{
+  "id": "immutability",
+  "name": "Immutability",
+  "aliases": [
+    "不可变性",
+    "不可变对象",
+    "Immutable Object",
+    "不可变数据"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "programming-language-concept"
+    }
+  ],
+  "summary": "对象或数据创建后状态不再改变，修改时另造新值。",
+  "description": "一个对象创建之后状态再也不会改变，就称它不可变。Java 的 `String`、Python 的元组和数字都是这样：看似在修改，其实是造出一个新值，原来的那份纹丝不动。\n\n这样约束能省去许多顾虑。把对象交给别的函数，不用担心回来时内容变了；多个线程同时读取，也不会看到改到一半的状态，因此不必为它加锁。用作哈希表的键时，值不变才能保证以后还找得到。\n\n代价是每次“修改”都要创建对象。Oracle 的 Java 教程认为这笔开销常被高估，而且会被垃圾回收负担减轻、保护代码减少等好处抵消一部分。数据较大又频繁更新时，仍需实际测量，或采用能共享未变部分的数据结构。\n\n## 不可变的是谁\n\n最常见的误会是把“变量不能重新赋值”当成“对象不能改”。JavaScript 的 `const` 只固定名字与值的绑定，数组内容照样可以增删；Java 的 `final` 字段若指向一个可变列表，列表本身仍能变化。反过来，JavaScript 的字符串不可变，但保存它的变量可以换成另一个字符串。\n\n不可变也分深浅。Python 元组里若放了一个列表，元组所含的引用不会变，列表的内容却可以变。想让整个对象可靠地保持不变，要连同内部引用的可变对象一起处理，例如存取时都复制一份。\n\n运维中的“不可变基础设施”借用了同样的思路，说的却是服务器部署方式。\n\n## 参考\n\n- [Java 教程：不可变对象](https://docs.oracle.com/javase/tutorial/essential/concurrency/immutable.html)\n- [Python 语言参考：对象、值与类型](https://docs.python.org/3/reference/datamodel.html#objects-values-and-types)\n- [MDN 术语表：Immutable](https://developer.mozilla.org/en-US/docs/Glossary/Immutable)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "runtime_vm",
+  "popular": 34
+}

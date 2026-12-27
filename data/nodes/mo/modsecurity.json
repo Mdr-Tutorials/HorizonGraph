@@ -1,0 +1,46 @@
+{
+  "id": "modsecurity",
+  "name": "ModSecurity",
+  "aliases": [
+    "ModSecurity Web 应用防火墙引擎",
+    "ModSec"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "web-services"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "security-and-network-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "web-application-firewall",
+      "context": "按规则检查 HTTP 请求与响应，对匹配的流量记录或阻断。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "owasp",
+      "context": "项目于 2024 年由 Trustwave 移交给 OWASP，此后由其社区维护。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "nginx",
+      "context": "3.x 版本通过独立维护的连接器接入 Nginx。"
+    }
+  ],
+  "summary": "开源的 Web 应用防火墙引擎，按规则检查 HTTP 流量。",
+  "description": "ModSecurity 是一个开源的 Web 应用防火墙引擎，部署在 Web 服务器里，逐条检查进出的 HTTP 内容。普通防火墙主要看地址和端口，攻击者却可以把注入语句放在完全合法的表单请求中，ModSecurity 要补上的就是应用层这一段。\n\n## 引擎与规则分离\n\n引擎自己并不知道什么是攻击，判断依据来自用 SecRules 语言编写的规则。实际部署时通常搭配 OWASP CRS，这是一套通用的攻击检测规则。除了拦截，它还能完整记录 HTTP 流量，用于监控、审计和加固。\n\n## 两条版本线\n\n项目始于 2002 年，起初只是 Apache 的一个模块，所以 2.x 与 Apache 关系紧密。3.x 是重写版本，核心变成独立的库 libmodsecurity，不再依赖 Apache，由各个连接器对接具体的服务器，例如 Nginx 连接器就是单独的项目。查阅配置教程时，要先确认它针对的是哪条线。\n\n项目原先由 Trustwave 维护，2024 年移交 OWASP，仍在发布更新。\n\n## 边界\n\nWAF 属于补偿措施，可以为修补漏洞争取时间，却不能替代参数化查询、输出编码等代码层面的修复。规则过严会误伤正常请求，过松又会漏过变形攻击，因此上线前一般先只检测不阻断，根据日志调整之后再启用拦截。引擎自身也会出现安全漏洞，需要及时升级。\n\n## 参考\n\n- [OWASP：OWASP ModSecurity](https://owasp.org/www-project-modsecurity/)\n- [GitHub：owasp-modsecurity/ModSecurity](https://github.com/owasp-modsecurity/ModSecurity)\n- [ModSecurity 项目主页](https://modsecurity.org/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://modsecurity.org/",
+  "abstraction_level": "application_tool",
+  "popular": 30
+}

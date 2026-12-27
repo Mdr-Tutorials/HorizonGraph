@@ -1,0 +1,42 @@
+{
+  "id": "fully-convolutional-network",
+  "name": "Fully Convolutional Network",
+  "aliases": [
+    "全卷积网络",
+    "全卷积神经网络",
+    "Fully Convolutional Networks"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "computer-vision",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "cnn",
+      "context": "是把全连接层全部改写为卷积、从而输出空间得分图的卷积网络。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "vggnet",
+      "context": "论文把 VGG 等分类网络改造成全卷积形式，并沿用其预训练权重微调。"
+    }
+  ],
+  "abbreviation": "FCN",
+  "summary": "不含固定尺寸全连接层、可对任意大小图像逐像素预测的卷积网络。",
+  "description": "图像分类网络末尾通常是全连接层，输入尺寸因此被固定，空间位置也在这里丢失。全卷积网络（FCN）把这些层改写成等价的卷积，于是网络可以接受任意大小的图像，并输出一张保留位置关系的得分图。\n\n2014 年公开的论文把 AlexNet、VGG 和 GoogLeNet 改造成这种形式，用分类任务学到的权重微调，端到端地训练语义分割。得分图比原图粗糙得多，所以还要在网络内部上采样回原尺寸，论文用的是可学习的反卷积（转置卷积）层。\n\n## 兼顾类别与位置\n\n深层特征知道“是什么”，浅层特征知道“在哪里”。论文用跳跃连接把两者的预测相加：只用最后一层得到 FCN-32s，加入 pool4 得到 FCN-16s，再加入 pool3 得到 FCN-8s，边界逐级变细。\n\n缩写 FCN 容易与全连接网络（常写作 FC 或 FCN）混淆，两者含义恰好相反：一个去掉全连接层，一个全由全连接层组成。另外，FCN 只给每个像素分类别，不区分同类的不同个体，后者属于实例分割。\n\n## 参考\n\n- [Fully Convolutional Networks for Semantic Segmentation](https://arxiv.org/abs/1411.4038)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

@@ -1,0 +1,52 @@
+{
+  "id": "asgi",
+  "name": "ASGI",
+  "aliases": [
+    "Python 异步服务器网关接口",
+    "异步服务器网关接口",
+    "Asynchronous Server Gateway Interface"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "python-ecosystem"
+  ],
+  "domains": [
+    "web-services"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "api-specification"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "python",
+      "context": "应用是 Python 协程，事件以 Python 字典表示，接口本身由这门语言的特性定义。"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "wsgi",
+      "context": "官方文档称其为 WSGI 精神上的继任者，把同步的单次调用改为异步事件收发。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "async-await",
+      "context": "规定应用必须是可以等待的异步可调用对象，收发消息都通过 await 完成。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "websocket",
+      "context": "为其定义了连接、收发和断开等事件格式，这类长连接正是旧接口无法表达的场景。"
+    }
+  ],
+  "summary": "Python 异步 Web 服务器与应用之间的标准接口规范。",
+  "description": "WSGI 把一次请求看成一次函数调用：传入请求，返回响应，结束。这对普通网页够用，但 WebSocket 连接会持续很久，双方随时可能发消息，套不进这个模型。ASGI 重新定义了接口，让服务器和应用可以在一条连接上多次收发事件。\n\n## 接口形态\n\n应用是一个异步可调用对象：`async def app(scope, receive, send)`。\n\n- `scope`：字典，描述这条连接，例如协议类型、路径和头部。\n- `receive`：等待下一个来自客户端的事件。\n- `send`：向客户端发出一个事件。\n\n每个事件都是带 `type` 键的字典，如 `http.request`、`websocket.send`。HTTP 下一次请求对应一次调用，WebSocket 下则是整条连接对应一次调用。规范 3.0 版把早期的两段式调用简化成了现在的单个调用。\n\n## 分工\n\nUvicorn 等服务器负责监听端口、解析协议；FastAPI、Django 等框架负责业务。只要都遵守接口，两侧可以自由替换。\n\n## 需要注意\n\n用上 ASGI 不会自动变快。协程里若调用了阻塞的数据库驱动，整个事件循环都会停住，应改用异步驱动，或把阻塞操作放进线程池。已有的 WSGI 应用可以通过转换层运行在 ASGI 服务器上。\n\n## 参考\n\n- [ASGI：Introduction](https://asgi.readthedocs.io/en/latest/introduction.html)\n- [ASGI：Specification](https://asgi.readthedocs.io/en/latest/specs/main.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abbreviation": "ASGI",
+  "official_site": "https://asgi.readthedocs.io/en/latest/",
+  "abstraction_level": "framework_library",
+  "popular": 28
+}

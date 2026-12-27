@@ -1,0 +1,56 @@
+{
+  "id": "text-classification",
+  "name": "Text Classification",
+  "aliases": [
+    "文本分类",
+    "文本归类",
+    "Text Categorization",
+    "Document Classification"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "natural-language-processing",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "natural-language-processing-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "natural-language-processing"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "supervised-learning",
+      "context": "常见做法是用人工标好类别的文本训练分类器，再预测新文本的类别。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "logistic-regression",
+      "context": "把词频等特征加权求和并换算成类别概率，是便于解释的常用基线。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "naive-bayes",
+      "context": "假设各词在给定类别下相互独立，用词频快速估计文本所属类别。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "tf-idf",
+      "context": "传统文本分类常把文档转成 TF-IDF 加权的词向量，再交给线性模型或朴素贝叶斯等分类器。"
+    }
+  ],
+  "summary": "把一段文本归入预先定义好的一个或多个类别的任务。",
+  "description": "邮箱判断垃圾邮件、客服系统分派工单、程序识别一段话是哪种语言，背后是同一个问题：输入一段文本，从事先列好的类别中选出答案。类别由人规定，这一点使它有别于聚类，后者没有现成标签，要自己发现分组。\n\n## 三条路线\n\n手写规则最直观，例如标题含某些词就判为广告。规则容易解释，但语言和数据一变就失效，也难以穷尽词语之间的搭配。\n\n监督学习用标注样本训练分类器。传统流程先把文本变成词频或 TF-IDF 特征，再用朴素贝叶斯、逻辑回归或支持向量机；神经方法自行学习表示，常见做法是微调预训练编码器。\n\n第三条是直接提示大语言模型给出标签，省去训练，但模型可能不按规定的类别回答，也未必能说明真实依据。\n\n## 别只看准确率\n\n一千封邮件里只有十封垃圾邮件时，全部判为正常也有 99% 的准确率，却毫无用处，因此要同时看精确率、召回率和 F1。类别若可以同时成立，应作为多标签问题处理。\n\n标签带来的后果也要考虑。研究发现，一些毒性检测分类器会把仅仅提到特定群体身份的普通句子误判为有害内容，偏差可能来自训练数据、标注者或模型本身。\n\n## 参考\n\n- [Jurafsky 与 Martin：Logistic Regression and Text Classification（第 4 章）](https://web.stanford.edu/~jurafsky/slp3/4.pdf)\n- [Jurafsky 与 Martin：Naive Bayes, Text Classification, and Sentiment（附录 B）](https://web.stanford.edu/~jurafsky/slp3/B.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 46
+}

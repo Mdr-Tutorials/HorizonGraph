@@ -1,0 +1,47 @@
+{
+  "id": "external-sorting",
+  "name": "External Sorting",
+  "aliases": [
+    "外部排序",
+    "外排序",
+    "外部归并排序",
+    "External Merge Sort"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem",
+    "big-data-ecosystem"
+  ],
+  "domains": [
+    "data-structures-and-algorithms",
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "algorithm"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "sorting-algorithm"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "merge-sort",
+      "context": "先生成多个有序段，再用多路归并逐趟合并成一个有序文件。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "heap",
+      "context": "多路归并时用堆维护各段的当前元素，快速取出最小者。"
+    }
+  ],
+  "summary": "数据超出内存容量时，借助磁盘等外部存储完成的排序。",
+  "description": "待排序的数据装不进内存时，常规排序算法会频繁地随机访问磁盘，慢得难以接受。外部排序改变数据的读写方式，让磁盘尽量按顺序成块读写。\n\n## 最常见的做法：外部归并\n\n1. 每次读入内存放得下的一批数据，排好序后写回磁盘，形成一个有序段。\n2. 同时打开多个有序段，各留一小块内存缓冲，反复取出各段当前最小的元素写入输出。\n3. 若段太多，一次归并不完，就分几趟进行，直到只剩一段。\n\n每趟都要把全部数据读写一遍，所以减少趟数是关键。内存越大，初始段越长、能同时归并的路数越多，趟数就越少。选出多路中的最小值通常借助堆或败者树。\n\n## 在哪里会遇到\n\n数据库执行排序、归并连接或建索引时，数据可能超过允许的内存。PostgreSQL 用 `work_mem` 限制单个排序操作可用的内存，超过后就把有序段写入临时文件，再做多路归并。因此同一条查询在调大内存后，可能从磁盘排序变为内存排序。\n\n## 边界\n\n- 衡量它的主要指标是磁盘读写量，而不是比较次数。\n- 只是从磁盘读入数据、在内存中排好再写回，不算外部排序；关键在于排序过程中使用外部存储。\n- 依靠操作系统的虚拟内存也能勉强排完，但数据远大于内存时，专门的外部排序可能快得多。\n\n## 参考\n\n- [NIST 算法与数据结构词典：external sort](https://xlinux.nist.gov/dads/HTML/externalsort.html)\n- [PostgreSQL 源码 tuplesort.c 的算法说明](https://raw.githubusercontent.com/postgres/postgres/master/src/backend/utils/sort/tuplesort.c)\n- [PostgreSQL 文档：资源消耗（work_mem）](https://www.postgresql.org/docs/current/runtime-config-resource.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

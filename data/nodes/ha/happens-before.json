@@ -1,0 +1,45 @@
+{
+  "id": "happens-before",
+  "name": "Happens-Before",
+  "aliases": [
+    "先行发生关系",
+    "happens-before 关系",
+    "先行发生原则",
+    "先于关系",
+    "Happened-Before",
+    "Happened-Before Relation"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes",
+    "cloud_native"
+  ],
+  "domains": [
+    "distributed-systems",
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-systems"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "chandy-lamport-algorithm",
+      "context": "先理解事件间的因果先后，才能看懂为何快照不能包含“已收到却未发送”的消息。"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "partial-order",
+      "context": "以传递性规定事件先后，允许并发事件互不可比，是事件集合上的一种严格偏序。"
+    }
+  ],
+  "summary": "判定两个事件或内存操作能否确定先后的偏序关系。",
+  "description": "两台机器的时钟不会完全一致，两个线程的执行也会交错，因此“谁先谁后”不能简单地看时间。先行发生关系换了一种问法：不问钟表读数，只问前一件事有没有可能影响后一件事。\n\n## 分布式系统中的定义\n\nLeslie Lamport 在 1978 年的论文中用三条规则定义它：同一进程内，先执行的事件先于后执行的；一条消息的发送先于它的接收；关系可以传递。如果两个事件互相都推不出先后，就称它们并发。这里的并发表示因果上无法比较，不表示在同一时刻发生。所以它是偏序，而不是把所有事件排成一队。\n\n## 内存模型中的用法\n\n编程语言把同一思路用到了共享内存上。Java 语言规范规定，若操作 x 先行发生于 y，则 x 的结果对 y 可见，且排在 y 之前。这种关系来自线程内的程序顺序，以及解锁与随后加锁之类的同步动作。Go 内存模型也有对应定义，例如向通道发送数据，同步先于对应接收的完成。两个冲突的访问之间若没有这种关系，就构成数据竞争。\n\n## 常见误解\n\n“先行发生”不等于“先执行”。Java 规范说明，只要结果与合法执行一致，实现仍可重排这些操作。反过来，某个操作在墙上时钟里更早，也不代表另一个线程一定看得到它的结果。\n\n## 参考\n\n- [Lamport：Time, Clocks, and the Ordering of Events in a Distributed System（1978）](https://lamport.azurewebsites.net/pubs/time-clocks.pdf)\n- [Java 语言规范 SE 21 第 17 章：Threads and Locks](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html)\n- [The Go Memory Model](https://go.dev/ref/mem)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 38
+}

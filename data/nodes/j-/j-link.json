@@ -1,0 +1,48 @@
+{
+  "id": "j-link",
+  "name": "SEGGER J-Link",
+  "aliases": [
+    "J-Link 调试器",
+    "J-Link 仿真器",
+    "J-Link",
+    "SEGGER J-Link 调试探针"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "embedded-ecosystem",
+    "arm-ecosystem"
+  ],
+  "domains": [
+    "embedded-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "hardware-product"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "serial-wire-debug",
+      "context": "连接 Arm 等目标芯片时，可选择两线 SWD 作为目标侧调试接口。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "jtag",
+      "context": "目标侧同样支持 JTAG，可访问扫描链上的器件。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "openocd",
+      "context": "OpenOCD 带有 jlink 驱动，可把探针当作 JTAG 或 SWD 适配器使用。"
+    }
+  ],
+  "summary": "SEGGER 的调试探针，把电脑上的调试器接到目标芯片。",
+  "description": "J-Link 是德国 SEGGER 公司的调试探针系列。单片机没有屏幕和键盘，开发者要下载程序、设断点、看寄存器，就得有一个硬件在电脑与芯片的调试引脚之间做转换，J-Link 承担的正是这个角色：一端走 USB（部分型号还有以太网或 Wi-Fi），另一端接 JTAG、SWD 等目标接口。\n\n## 能做什么\n\n除了单步和断点，它内置针对各类芯片的 Flash 下载算法，并可在 Flash 中设置数量不受硬件断点单元限制的断点（入门的 BASE 型号默认不含此项）。使用 GDB 的工程可运行 J-Link GDB Server，它在 TCP 端口上接收 GDB 命令，再经探针操作芯片。\n\nRTT 是另一项常用功能：固件把日志写进目标内存里的环形缓冲区，探针在后台读取，不必占用串口，程序也不用停下。前提是芯片允许在运行时访问内存，并且固件里加入了 RTT 代码。\n\n## 边界\n\nJ-Link 只负责连接与传输，源码级界面由 IDE 或调试器提供。它的指令跟踪能力也有限：芯片带有 ETB 时，可以读出片内缓冲区里很短的一段记录；要从跟踪引脚持续采集 ETM 数据，则需要另一条产品线 J-Trace。改用 OpenOCD 驱动 J-Link 时，SEGGER 自家的 Flash 断点、高速下载等能力不会生效。\n\n## 参考\n\n- [SEGGER：J-Link Debug Probes](https://www.segger.com/products/debug-probes/j-link/)\n- [SEGGER 知识库：J-Link GDB Server](https://kb.segger.com/J-Link_GDB_Server)\n- [SEGGER：J-Link RTT](https://www.segger.com/products/debug-probes/j-link/technology/about-real-time-transfer/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.segger.com/products/debug-probes/j-link/",
+  "abstraction_level": "hardware",
+  "popular": 30
+}

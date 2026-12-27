@@ -1,0 +1,34 @@
+{
+  "id": "visitor-pattern",
+  "name": "Visitor Pattern",
+  "aliases": [
+    "访问者模式"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "software-design",
+    "compilers"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "design-pattern-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dynamic-dispatch",
+      "context": "先按元素类型分派 accept，再按访问者类型分派 visit，用两次单分派凑成双重分派。"
+    }
+  ],
+  "summary": "把作用于多种类型的操作移出这些类，集中写成访问者。",
+  "description": "编译器的语法树有几十种节点：加法、赋值、函数调用等等。类型检查、代码生成、格式化打印都要对每种节点做不同的事。若把这些操作全写成节点类的方法，每加一项功能就要改遍所有节点类，互不相干的逻辑也混在一起。访问者模式反过来组织：一项操作写成一个访问者类，里面为每种节点准备一个方法。\n\n## 双重分派\n\n该执行哪段代码，取决于节点和操作两个类型，而 Java、C++ 这类语言的虚方法调用只看接收者一个。访问者用两步解决：\n\n1. 调用 node.accept(visitor)，运行时按节点的实际类型选中对应的 accept。\n2. 该 accept 内部调用 visitor.visitAdd(this) 之类的方法，再按访问者的实际类型选中实现。\n\naccept 看起来多余，其实正是它把“我是哪种节点”告诉了访问者。\n\n## 它不等于遍历\n\n访问者常与树一起出现，于是有人以为模式讲的是遍历。《Crafting Interpreters》专门纠正过这一点：对单个对象它同样成立，怎样走遍整棵树是另一个问题。Python 的 ast.NodeVisitor 和 Clang 的 RecursiveASTVisitor 则把遍历与按节点类型回调打包在一起，方便分析代码。\n\n## 适用条件\n\n增加操作很容易，增加节点类型却要修改所有访问者。因此它适合类型稳定、操作常变的结构，反过来就不合适。\n\n## 参考\n\n- [Crafting Interpreters：Representing Code](https://craftinginterpreters.com/representing-code.html)\n- [Refactoring.Guru：Visitor and Double Dispatch](https://refactoring.guru/design-patterns/visitor-double-dispatch)\n- [Python 文档：ast.NodeVisitor](https://docs.python.org/3/library/ast.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "framework_library",
+  "popular": 35
+}

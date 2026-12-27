@@ -1,0 +1,45 @@
+{
+  "id": "apache-tomcat",
+  "name": "Apache Tomcat",
+  "aliases": [
+    "Tomcat",
+    "Tomcat 服务器",
+    "Tomcat Servlet 容器"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "jvm-ecosystem"
+  ],
+  "domains": [
+    "web-services"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cloud-and-infra-service"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "apache-software-foundation"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "java-servlet",
+      "context": "最初是该规范的参考实现，各大版本对应不同的规范版本。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "java",
+      "context": "自身以 Java 编写，每个大版本都规定了最低 Java 版本。"
+    }
+  ],
+  "summary": "Apache 软件基金会的开源 Servlet 容器与 Web 服务器。",
+  "description": "写好的 Java Web 应用需要一个程序来加载它、监听端口、把请求分派给对应的 Servlet，Tomcat 就是这样的容器。它起源于 Sun 公司内部，作为 Servlet 和 JSP 规范的参考实现开发，1999 年捐给 Apache 软件基金会，首个 Apache 版本是 3.0。\n\n## 内部结构\n\n配置文件里的层级与处理流程一致：连接器（Connector）负责接收 HTTP 或 AJP 连接，引擎（Engine）处理请求，主机（Host）对应域名，上下文（Context）对应一个具体应用。\n\n## 选版本要看包名\n\nTomcat 9 实现 Java EE 8 时代的规范，使用 `javax.*` 包名；Tomcat 10 起改用 `jakarta.*`。老应用直接放到 10 以上版本通常无法运行，官方提供了转换工具协助迁移。\n\n## 边界\n\n- 它只实现了 Servlet、JSP、表达式语言、WebSocket 等部分规范，不是完整的 Jakarta EE 平台，企业 Bean 等功能需要另选服务器。\n- 它本身就能提供 HTTP 服务，前面再放一台反向代理是为了集中处理证书、静态文件或负载均衡，并非必需。\n- 使用 Spring Boot 时，它常以内嵌方式随应用一起启动，因此不必单独安装。\n\n## 参考\n\n- [Apache Tomcat：Heritage](https://tomcat.apache.org/heritage.html)\n- [Apache Tomcat：Which Version Do I Want?](https://tomcat.apache.org/whichversion.html)\n- [Apache Tomcat 11：Architecture Overview](https://tomcat.apache.org/tomcat-11.0-doc/architecture/overview.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://tomcat.apache.org/",
+  "abstraction_level": "application_tool",
+  "popular": 52
+}

@@ -1,0 +1,48 @@
+{
+  "id": "time-series-database",
+  "name": "Time Series Database",
+  "abbreviation": "TSDB",
+  "aliases": [
+    "时序数据库",
+    "时间序列数据库",
+    "TSDB",
+    "Time-Series Database"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem",
+    "big-data-ecosystem"
+  ],
+  "domains": [
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "database-management-system",
+      "context": "它是面向按时间排列的数据而专门优化的一类数据库管理系统。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "time-series",
+      "context": "以时间序列作为基本的数据组织单位，写入与查询都围绕时间戳展开。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "promql",
+      "context": "先了解时间戳、标签与序列的数据模型，才能看懂 PromQL 的选择器与区间查询。"
+    }
+  ],
+  "summary": "专门存储和查询按时间排列的数据点的数据库类别。",
+  "description": "服务器每隔十几秒上报一次 CPU 使用率，工厂传感器每秒回传温度，这类数据有共同特点：源源不断地新增，几乎从不修改；查询多是“过去一小时的平均值”，很少只看某一个点；数据越旧，被查询的机会通常越少。普通关系型数据库也能存，但数据量上去以后，写入、索引和清理都会变得吃力。时序数据库就是针对这种访问方式设计的。\n\n## 数据怎么组织\n\n一个数据点通常包含时间戳、数值，以及指标名和若干标签，例如指标“温度”、标签“车间=3 号”。指标与标签的每一种组合构成一条独立的序列。写入以追加为主，查询则提供按时间窗口聚合等功能；过期数据可按保留策略自动删除，或者降低精度后再长期保存。\n\n## 取舍与坑\n\n为了写得快、查得快，这类产品常常放弃一些通用能力。InfluxDB 2.x 的设计说明就写明，它严格限制更新和删除，并且优先保证读写请求而不是强一致，因此不适合拿来存订单或账户余额。\n\n使用中最常见的问题是标签取值过多。每出现一种新组合就会多出一条序列，如果把用户 ID、邮箱这类取值没有上限的字段做成标签，序列数量会急剧膨胀，Prometheus 文档明确不建议这样做。\n\n另外，“时间序列”本身是一种数据形态，也是统计分析的对象，时序数据库只负责存取，不等于预测工具。\n\n## 参考\n\n- [AWS：什么是时间序列数据库](https://aws.amazon.com/what-is/time-series-database/)\n- [InfluxDB 2.x 文档：设计原则](https://docs.influxdata.com/influxdb/v2/reference/key-concepts/design-principles/)\n- [Prometheus：指标与标签命名](https://prometheus.io/docs/practices/naming/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "application_tool",
+  "popular": 36
+}

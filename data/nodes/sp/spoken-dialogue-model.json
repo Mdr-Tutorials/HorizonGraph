@@ -1,0 +1,42 @@
+{
+  "id": "spoken-dialogue-model",
+  "name": "Spoken Dialogue Model",
+  "aliases": [
+    "端到端语音对话模型",
+    "语音对话大模型",
+    "语音到语音对话模型",
+    "Speech-to-Speech Dialogue Model"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "llm-agent-ecosystem"
+  ],
+  "domains": [
+    "audio-and-speech-processing",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "audio-speech-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "dialogue-system",
+      "context": "以语音作为模型直接输入与输出的一类对话系统。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "neural-audio-codec",
+      "context": "Moshi 等模型先把语音变成编解码器的离散词元，预测后再解码成声音。"
+    }
+  ],
+  "summary": "直接听语音、直接用语音回答的对话模型。",
+  "description": "常见语音助手是一条接力链：先检测对方是否说完，再把语音识别成文字，交给语言模型回答，最后合成语音。端到端语音对话模型把“听”和“说”放进同一个模型，输入和输出都是语音表示，不必在中间完全压成文字。\n\n## 想解决什么\n\n级联方案各环节的等待时间会相加；转成文字后，语气、情绪、笑声等信息随之丢失；按轮次切分也难以应对插话、附和与重叠说话。Moshi 的做法是把用户和自己的声音当成两条并行的词元流，持续地听也持续地生成，从而支持全双工对话；它同时预测与语音对齐的文字，借此提高语言质量，论文给出的实测延迟约为 200 毫秒。GPT-4o 的系统说明也称其由同一网络处理文本、视觉与音频。\n\n## 与级联方案的取舍\n\n端到端并不总是更好。级联链路的每一段都能单独替换、查看文字日志、做内容审核和接入工具，更易排查问题；一体化模型反应更自然，却更难定位错误，还要额外防范模仿特定人声等风险。“语音对话”也不必然是端到端：产品能用语音交谈，内部仍可能是识别、语言模型与合成的组合。\n\n## 参考\n\n- [Moshi: a speech-text foundation model for real-time dialogue](https://arxiv.org/abs/2410.00037)\n- [GPT-4o System Card](https://arxiv.org/abs/2410.21276)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 38
+}

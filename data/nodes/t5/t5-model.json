@@ -1,0 +1,63 @@
+{
+  "id": "t5-model",
+  "name": "T5",
+  "aliases": [
+    "T5 文本到文本模型",
+    "Text-to-Text Transfer Transformer",
+    "文本到文本迁移变换器"
+  ],
+  "type": "model_family",
+  "ecosystems": [
+    "open-source-ai-ecosystem",
+    "google-ai-ecosystem"
+  ],
+  "domains": [
+    "natural-language-processing",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "model-family"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "google"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "encoder-decoder-architecture",
+      "context": "编码器读入带任务前缀的文本，解码器逐词写出答案。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "transformer",
+      "context": "整体接近最初的 Transformer 编码器-解码器设计。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "noam-shazeer",
+      "context": "他是 T5 论文的合著者之一。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "common-crawl",
+      "context": "预训练语料 C4 由 Common Crawl 网页文本清洗而来。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sentencepiece",
+      "context": "用 SentencePiece 训练并切分约 3.2 万个词片的词表。"
+    }
+  ],
+  "summary": "Google 的编码器-解码器预训练模型，把各类任务统一为文本到文本。",
+  "description": "翻译输出句子，分类输出标签，语义相似度输出数字，过去这些任务各配一套输出层。T5 的办法是全部改写成“输入一段文字，输出一段文字”：输入前加上 `translate English to German:` 或 `summarize:` 之类的前缀，分类就让模型写出标签单词，连相似度分数也写成“2.6”这样的字符串。\n\n统一格式之后，同一个模型、同一种损失函数便能应对所有任务，也方便公平比较。论文的大部分篇幅正是这种系统对比，考察了预训练目标、网络结构、语料和迁移方式，最后把较优的组合放大到 110 亿参数。\n\n预训练采用“片段还原”：随机抽掉约 15% 的词元，把每段连续缺口换成一个哨兵标记，让解码器只写出被抽走的内容。语料 C4 从 Common Crawl 的网页文本清洗得到，规模为数百 GB 的英文。\n\n后续工作中，Flan-T5 在它的基础上做了大规模指令微调；官方仓库则建议新用户改用 JAX 实现 T5X。\n\n它与两个常见模型的差别在结构：BERT 只有编码器，GPT 只有解码器，T5 两者都有。原始检查点主要做过片段还原，不能指望它像聊天模型那样直接听从任意指令。\n\n## 参考\n\n- [Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer](https://arxiv.org/abs/1910.10683)\n- [T5 官方仓库](https://github.com/google-research/text-to-text-transfer-transformer)\n- [Scaling Instruction-Finetuned Language Models（Flan-T5）](https://arxiv.org/abs/2210.11416)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/google-research/text-to-text-transfer-transformer",
+  "abstraction_level": "framework_library",
+  "first_released": "2019-10-23",
+  "popular": 37
+}

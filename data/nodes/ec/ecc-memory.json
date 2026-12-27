@@ -1,0 +1,47 @@
+{
+  "id": "ecc-memory",
+  "name": "ECC Memory",
+  "abbreviation": "ECC",
+  "aliases": [
+    "ECC 内存",
+    "纠错内存",
+    "错误校正码内存",
+    "Error-Correcting Code Memory"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "computer-architecture"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "computer-architecture"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "hamming-code",
+      "context": "常以扩展汉明码一类的编码生成校验位，据此定位并翻转出错的单个比特。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dram",
+      "context": "在存放数据的 DRAM 之外增加用于保存校验位的存储位宽。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "memory-controller",
+      "context": "写入时由内存控制器计算校验位，读出时由它核对并完成纠正。"
+    }
+  ],
+  "summary": "附带校验位，能检测并纠正部分比特错误的内存。",
+  "description": "内存中的比特偶尔会自己翻转：可能是宇宙射线等外部干扰造成的偶发错误，也可能是芯片本身有缺陷。普通内存对此毫无察觉，结果是程序崩溃，或者更糟，数据悄悄变错。ECC 内存多存一些校验位，让系统能发现并修正其中一部分错误。这里的 ECC 是“错误校正码”，与椭圆曲线密码的缩写相同但毫无关系。\n\n## 工作方式\n\n常见的安排是每 64 位数据配 8 位校验，总宽 72 位。写入时内存控制器按编码规则算出校验位一并存下；读出时重新计算并比较，若不一致，就根据差异判断是哪一位出错。服务器上普遍使用的 SECDED 编码能纠正单比特错误、检测双比特错误；更强的 chipkill 类编码能应付一颗 DRAM 芯片整体失效。\n\n操作系统把结果分成两类：已纠正错误（CE）对程序透明，但反复出现说明内存条可能要坏；不可纠正错误（UE）往往导致停机，以免继续使用错误数据。\n\n## 错误有多常见\n\nGoogle 与多伦多大学 2009 年发表的研究统计了大量服务器约两年半的数据，每年有超过 8% 的内存条出现过错误，且以硬件缺陷引起的硬错误为主，频率远高于此前的估计。这是当时设备上的结果，不能直接套用到今天的内存。\n\nECC 只保护它覆盖的那段数据，超出编码能力的多比特错误仍可能漏过，也不能代替备份。启用它还需要处理器、主板与内存条共同支持。\n\n## 参考\n\n- [Linux 内核文档：Reliability, Availability and Serviceability](https://docs.kernel.org/admin-guide/RAS/main.html)\n- [DRAM Errors in the Wild: A Large-Scale Field Study](https://www.cs.toronto.edu/~bianca/papers/sigmetrics09.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 42
+}

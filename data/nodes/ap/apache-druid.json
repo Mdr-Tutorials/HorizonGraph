@@ -1,0 +1,63 @@
+{
+  "id": "apache-druid",
+  "name": "Apache Druid",
+  "aliases": [
+    "Druid 实时分析数据库",
+    "Druid",
+    "Druid OLAP 数据库"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "database-ecosystem",
+    "big-data-ecosystem"
+  ],
+  "domains": [
+    "databases",
+    "data-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-product"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "column-store",
+      "context": "每一列单独存放并按数据类型压缩，查询只加载用到的列。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "apache-software-foundation",
+      "context": "以 Apache 顶级项目的形式开发和发布，由基金会托管。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "bitmap-index",
+      "context": "为字符串维度的每个取值保存一张位图，用与、或运算快速筛选行。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "apache-zookeeper",
+      "context": "用它完成 Coordinator 与 Overlord 的选主，以及各服务的上线通告和发现。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "roaring-bitmap",
+      "context": "默认以 Roaring 压缩字符串列和数值空值的位图索引。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "kafka",
+      "context": "通过 Kafka 摄取任务持续消费主题，数据到达后即可查询。"
+    }
+  ],
+  "summary": "面向事件数据的实时分析数据库，边摄取边做低延迟聚合查询。",
+  "description": "Apache Druid 是一个实时分析数据库，适合对大量带时间戳的事件做切片、下钻和聚合，例如点击流、网络监控和应用性能指标。它常作为分析界面或高并发查询接口的后端：数据还在流入，用户已经在按维度筛选和统计。\n\n## 数据如何组织\n\nDruid 把数据按时间切成称为 segment 的文件，每一列分开存放。字符串维度同时保存字典、编码后的取值和位图，过滤时先在位图上运算，再读取需要的列。写入完成的 segment 会存入深度存储（通常是云存储、HDFS 或共享文件系统），Historical 服务再把它们缓存到本地磁盘供查询使用。因此本地节点损坏时，数据仍可从深度存储恢复。\n\n集群按职责拆成多种服务：Coordinator 管理 segment 分布，Overlord 分配摄取任务，Broker 接收并拆分查询，Historical 负责历史数据。这让各部分能单独扩容，也意味着部署和运维比单进程数据库复杂。\n\n## 适用边界\n\nDruid 面向追加写入的事件和聚合分析，不适合当作频繁更新单行、依赖多行事务的业务库。\n\n另有一个同名项目：阿里巴巴开源的 Druid 是 Java 的 JDBC 连接池和 SQL 解析器，运行在应用进程里，与这里的分析数据库没有关系。搜索资料时可以看包名或仓库地址加以区分。\n\n## 参考\n\n- [Druid 文档：Introduction to Apache Druid](https://druid.apache.org/docs/latest/design/)\n- [Druid 文档：Segments](https://druid.apache.org/docs/latest/design/segments/)\n- [alibaba/druid（同名的 Java 连接池）](https://github.com/alibaba/druid)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://druid.apache.org/",
+  "abstraction_level": "application_tool",
+  "popular": 38
+}

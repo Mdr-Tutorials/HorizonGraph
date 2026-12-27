@@ -1,0 +1,44 @@
+{
+  "id": "nifti",
+  "name": "NIfTI",
+  "aliases": [
+    "NIfTI 神经影像格式",
+    "Neuroimaging Informatics Technology Initiative",
+    "NIfTI-1",
+    "NIfTI-2",
+    ".nii",
+    ".nii.gz"
+  ],
+  "type": "format",
+  "ecosystems": [
+    "medical-informatics-ecosystem"
+  ],
+  "domains": [
+    "medical-informatics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "format"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "affine-transform",
+      "context": "头信息用仿射矩阵把体素下标映射到空间坐标。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "quaternion",
+      "context": "qform 用四元数的三个分量记录图像朝向，再结合体素尺寸还原变换矩阵。"
+    }
+  ],
+  "summary": "保存三维或四维神经影像及其空间坐标信息的文件格式。",
+  "description": "NIfTI 最初为功能磁共振研究设计，目的是让不同的分析软件能互相读懂文件。它改自当时通用的 ANALYZE 7.5 格式，利用旧文件头中的空闲字段加入新信息，以便不认识 NIfTI 的老软件仍有机会读取。AFNI、FSL、SPM 等软件的作者当时承诺支持它。\n\n## 文件里有什么\n\n一个文件由头信息和体素数组组成，可以存成单个 .nii，也可以拆成 .hdr 与 .img 两个文件；.nii.gz 是压缩后的单文件。头信息记录维度、数据类型和体素尺寸，最关键的是从体素下标到空间坐标的仿射变换。这个变换有两种写法：sform 直接保存矩阵的前三行，qform 则用四元数、偏移量和体素尺寸来表示。两者可以同时存在，配套的代码字段说明坐标属于扫描仪空间还是某个标准脑图谱空间。\n\n## NIfTI-1 与 NIfTI-2\n\nNIfTI-2 是略作简化的后继版本：把 32 位浮点字段换成 64 位，并加宽部分整数字段，头长度由 348 字节变为 540 字节。按 NiBabel 文档的说法，实际中 NIfTI-1 仍常见得多。\n\n## 使用时的坑\n\n只读像素数组而忽略仿射信息，会让左右或层间方向出错。它也不承担临床影像的患者管理和传输，这些属于 DICOM 的范围；格式转换时部分元数据会丢失。\n\n## 参考\n\n- [NIH：NIfTI-1 Data Format](https://nifti.nimh.nih.gov/nifti-1/)\n- [NiBabel：Working with NIfTI images](https://nipy.org/nibabel/nifti_images.html)\n- [NiBabel：nifti2 模块说明](https://nipy.org/nibabel/reference/nibabel.nifti2.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://nifti.nimh.nih.gov/nifti-1/",
+  "abstraction_level": "framework_library",
+  "popular": 30
+}

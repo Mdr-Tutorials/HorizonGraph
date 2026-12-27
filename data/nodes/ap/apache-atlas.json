@@ -1,0 +1,58 @@
+{
+  "id": "apache-atlas",
+  "name": "Apache Atlas",
+  "aliases": [
+    "Atlas 元数据治理平台",
+    "Atlas 数据治理平台"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "big-data-ecosystem"
+  ],
+  "domains": [
+    "data-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-and-content-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "data-catalog"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "data-lineage"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "kafka",
+      "context": "以 Kafka 主题传递钩子上报的元数据，并对外发布元数据变更事件。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "apache-software-foundation",
+      "context": "作为 Apache 顶级项目由其项目管理委员会治理。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "apache-hive",
+      "context": "内置 Hive 元数据模型，并通过钩子采集表和处理过程的变更。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "datahub-project",
+      "context": "同为可自行部署的元数据平台，在目录与血缘功能上重叠。"
+    }
+  ],
+  "summary": "源自 Hadoop 生态的元数据管理与数据治理平台。",
+  "description": "集群里有成千上万张表之后，合规人员会追问：某列含有身份证号的数据，被哪些作业加工过，又流向了哪里？Apache Atlas 就是为 Hadoop 环境回答这类问题而建的，它收集元数据，记录血缘，并允许给数据打上治理标签。\n\n## 类型、实体与图\n\nAtlas 先让用户用“类型”定义要管理的对象，再把具体对象存成“实体”，例如 Hive 表就是一种内置类型。这套类型系统不限于技术元数据，也可以描述业务术语。实体及其关系以图的形式保存，底层使用 JanusGraph，因此沿着关系追查上下游比较自然。\n\n元数据有两条进入途径：调用 REST API，或经由 Kafka。Hive 等组件里的钩子把变更写入 Kafka 主题，Atlas 消费后更新图，同时把变更事件发布给下游。\n\n## 与权限系统的分工\n\nAtlas 自己不拦截查询。典型做法是在 Atlas 中给列打上敏感标签，由 Apache Ranger 订阅变更，再依据标签执行访问策略。\n\n## 选型提示\n\n它的内置集成以 Hive、HBase、Sqoop、Storm、Kafka 等 Hadoop 周边组件为主，源码仓库中还有 Impala、Trino 等采集模块；以云数仓为主的团队需要自行确认采集能力。MongoDB Atlas 是托管数据库云服务，与本项目仅同名。\n\n## 参考\n\n- [Apache Atlas 架构](https://atlas.apache.org/2.0.0/Architecture.html)\n- [Apache Atlas 源码仓库](https://github.com/apache/atlas)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://atlas.apache.org/",
+  "abstraction_level": "application_tool",
+  "popular": 26
+}

@@ -1,0 +1,36 @@
+{
+  "id": "memory-leak",
+  "name": "Memory Leak",
+  "aliases": [
+    "内存泄漏",
+    "内存泄露"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "systems-programming",
+    "software-quality"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-mechanism"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "software-bug",
+      "context": "一类具体的程序缺陷：不再需要的内存没有被释放。"
+    }
+  ],
+  "summary": "程序不再需要的内存没有释放，占用随运行不断累积。",
+  "description": "内存泄漏指程序申请了内存，用完后却没有归还，这部分空间也就无法再分配给别人。单次泄漏往往看不出影响，但如果发生在循环或长期运行的服务里，占用会持续上涨，最终拖慢系统或导致分配失败。\n\n在 C 这类手动管理内存的语言里，典型原因是漏写 free、出错提前返回时跳过了清理，或者唯一指向某块内存的指针被覆盖。Valgrind 的 Memcheck 会在程序退出时按可达性分类：找不到任何指针的块报为“确定丢失”；仍有指针指向的块属于“仍可达”，默认只计入汇总，不逐条列出。\n\n有自动回收机制也不能完全避免。引用计数遇到循环引用时，计数永远降不到零，Rust 官方教程就演示了用 Rc 与 RefCell 构造的这种泄漏。追踪式垃圾回收能处理环，却不会回收仍然可达的对象，例如忘记清理的全局缓存或未注销的监听器。\n\n判断时要留意两点。内存占用高不等于泄漏，分配器可能保留空闲内存备用，关键看负载稳定后是否仍持续增长。此外，CWE 指出“memory leak”有时也被用来指敏感信息从内存中泄露，那是另一类安全问题。\n\n## 参考\n\n- [CWE-401：Missing Release of Memory after Effective Lifetime](https://cwe.mitre.org/data/definitions/401.html)\n- [Valgrind 手册：Memcheck 的泄漏检测](https://valgrind.org/docs/manual/mc-manual.html)\n- [The Rust Programming Language：Reference Cycles Can Leak Memory](https://doc.rust-lang.org/book/ch15-06-reference-cycles.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "runtime_vm",
+  "popular": 56
+}

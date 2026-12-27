@@ -1,0 +1,54 @@
+{
+  "id": "practical-byzantine-fault-tolerance",
+  "name": "Practical Byzantine Fault Tolerance",
+  "abbreviation": "PBFT",
+  "aliases": [
+    "实用拜占庭容错",
+    "PBFT",
+    "实用拜占庭容错算法",
+    "PBFT 算法"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "web3-blockchain-ecosystem",
+    "cloud_native"
+  ],
+  "domains": [
+    "distributed-systems",
+    "blockchain-and-web3"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-systems"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "consensus",
+      "context": "在部分节点可能伪造或发送矛盾消息的条件下，让其余节点对请求顺序达成一致。"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "state-machine-replication",
+      "context": "在部分副本可能任意作恶的条件下，仍让正常副本按同一顺序执行确定性操作。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "barbara-liskov",
+      "context": "与 Miguel Castro 在 1999 年的 OSDI 论文中共同提出。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "message-authentication-code",
+      "context": "正常流程以消息认证码代替数字签名验证多数消息，减少公钥运算的开销。"
+    }
+  ],
+  "summary": "以 3f+1 个副本容忍 f 个任意作恶节点的状态机复制算法。",
+  "description": "一般的共识算法假设节点只会停机，不会说谎。如果机器被入侵或软件出错，它可能对不同的同伴说不同的话，这类故障称为拜占庭故障。PBFT 要在这种条件下让正常副本仍按同一顺序执行请求。它由 Miguel Castro 与 Barbara Liskov 在 1999 年提出，论文称此前的算法要么依赖同步假设，要么慢得难以实用。\n\n## 三阶段协议\n\n主节点收到请求后先发送预准备消息，为请求分配序号。各副本随后互发准备消息，确认大家看到的是同一请求、同一序号，再互发提交消息，确保换主之后顺序仍然有效。客户端收到 f+1 个相同答复就可采信，因为其中至少有一个来自正常副本。若主节点失职，副本超时后会执行视图切换，由下一个副本接任。\n\n## 为什么是 3f+1\n\n系统最多只能等到 n−f 个答复，因为有 f 个副本可能不回应；而在已答复者中，仍可能混有 f 个作恶者。要让诚实的答复占多数，副本总数就必须大于 3f。四个副本能容忍一个，七个能容忍两个。\n\n## 边界\n\n安全性不依赖消息何时到达，但要持续推进，仍需假设网络延迟不会无限增长。准备与提交阶段都要求副本两两通信，消息数随节点数按平方增长，所以它适合成员已知、规模不大的场合，例如部分联盟链，难以直接用于任何人都可加入的公链。它也不保证数据保密：作恶的副本仍可能泄露自己看到的内容。\n\n## 参考\n\n- [Castro、Liskov：Practical Byzantine Fault Tolerance（OSDI 1999 论文全文）](https://css.csail.mit.edu/6.824/2014/papers/castro-practicalbft.pdf)\n- [USENIX：OSDI 1999 论文页面](https://www.usenix.org/conference/osdi-99/practical-byzantine-fault-tolerance)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

@@ -1,0 +1,47 @@
+{
+  "id": "tensorboard",
+  "name": "TensorBoard",
+  "aliases": [
+    "TensorBoard 训练可视化工具",
+    "TensorFlow 可视化工具包"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "dl-framework-ecosystem",
+    "python-ecosystem"
+  ],
+  "domains": [
+    "deep-learning",
+    "mlops",
+    "data-visualization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-and-content-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "experiment-tracking",
+      "context": "记录并对比各次运行的损失、准确率等指标曲线。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "tensorflow",
+      "context": "最初作为其可视化工具包提供，通过摘要操作写出日志。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "weights-and-biases"
+    }
+  ],
+  "summary": "查看训练曲线、模型图与嵌入分布的网页工具。",
+  "description": "训练一个网络可能要跑几小时，只盯着终端里滚动的数字，很难判断损失是否收敛、权重是否异常。TensorBoard 把训练过程写出的日志变成网页图表，方便在运行中观察，也方便在多次运行之间比较。\n\n工作方式分成写和读两端。训练代码把标量、直方图、图像、文本、计算图或嵌入向量写入日志目录中的事件文件；TensorBoard 进程扫描这个目录并在本地启动网页服务，默认端口为 6006。它不会介入训练本身，所以把旧日志拷到另一台机器同样能打开。\n\n它起源于 TensorFlow，但并不绑定该框架，PyTorch 自带的 SummaryWriter 就能写出同样格式的日志。与 Weights & Biases 这类平台相比，TensorBoard 可以完全离线运行、无需账号，不过团队协作、权限管理和模型版本登记不是它的主要职责。另一个常见问题是把多次实验写进同一目录，曲线会互相缠绕；给每次运行单独建子目录即可避免。\n\n## 参考\n\n- [TensorBoard 官方页面](https://www.tensorflow.org/tensorboard?hl=en)\n- [TensorBoard：GitHub 仓库说明](https://github.com/tensorflow/tensorboard)\n- [How to use TensorBoard with PyTorch](https://docs.pytorch.org/tutorials/recipes/recipes/tensorboard_with_pytorch.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.tensorflow.org/tensorboard",
+  "abstraction_level": "application_tool",
+  "popular": 42
+}

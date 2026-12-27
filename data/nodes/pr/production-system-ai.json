@@ -1,0 +1,41 @@
+{
+  "id": "production-system-ai",
+  "name": "Production System",
+  "display_secondary": "Production System (Artificial Intelligence)",
+  "aliases": [
+    "产生式系统",
+    "产生式规则系统",
+    "Production Rule System"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "knowledge-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "knowledge-representation-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "forward-chaining",
+      "context": "循环地用工作内存中的事实匹配规则条件并触发动作，这种运行方式属于前向链推理。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "rete-algorithm",
+      "context": "OPS5 等产生式系统的解释器用它找出条件已满足的产生式。"
+    }
+  ],
+  "summary": "以条件—动作规则和工作内存循环运行的推理模型。",
+  "description": "产生式系统是人工智能中的一种计算模型，把知识写成大量彼此独立的“如果……就……”规则，由统一的循环决定何时执行。它让专家经验可以逐条增删，而不必改写整个程序流程。\n\n## 三个组成部分\n\n- 规则库：每条规则由条件和动作两部分组成，相对稳定，相当于长期记忆。\n- 工作内存：当前已知的事实，运行中不断变化，相当于短期记忆。\n- 控制策略：决定匹配和执行的顺序。\n\n## 识别—动作循环\n\n系统先找出条件被当前事实满足的全部规则，组成冲突集；再按策略挑出一条执行，例如优先选择条件更具体的，或优先选用到最新事实的；动作会添加、修改或删除事实，随后进入下一轮，直到没有规则可用。执行顺序可能改变结果，因为先执行的规则也许删掉了另一条规则依赖的事实。\n\n规则很多时，每轮重新匹配代价高昂。Rete 算法把各规则的共同条件合并成网络，只重新计算受变化影响的部分，OPS5 即采用这一方法。由 NASA 约翰逊航天中心开发的 CLIPS，名称中的 PS 就是 Production System。\n\n## 易混概念\n\n产生式规则的动作可以改写状态，逻辑蕴涵式只陈述真假关系，两者写法相似而含义不同。前向链是它常见的推理方向，规则引擎则是把这类思想做成可用软件的统称。日常所说的“生产系统”（线上运行环境）和工厂的制造系统，与本条目无关。\n\n## 参考\n\n- [匹兹堡大学 CS 2740 课件：Production systems](https://people.cs.pitt.edu/~milos/courses/cs2740-Spring2007/Lectures/class11.pdf)\n- [布法罗大学 CSE 563 课件第 12 章：Production Systems](https://cse.buffalo.edu/~shapiro/Courses/CSE563/Slides/chap12.pdf)\n- [CLIPS: A Tool for Building Expert Systems](https://www.clipsrules.net/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 15
+}

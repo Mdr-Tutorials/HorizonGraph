@@ -1,0 +1,39 @@
+{
+  "id": "symmetric-multiprocessing",
+  "name": "Symmetric Multiprocessing",
+  "abbreviation": "SMP",
+  "aliases": [
+    "对称多处理",
+    "SMP",
+    "对称多处理器",
+    "Symmetric Multiprocessor"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot",
+    "operating_systems"
+  ],
+  "domains": [
+    "computer-architecture",
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "computer-architecture"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cache-coherence",
+      "context": "各处理器都有私有缓存，要靠硬件一致性机制让它们对共享内存看到一致的数据。"
+    }
+  ],
+  "summary": "多个相同处理器平等共享内存、设备与操作系统的结构。",
+  "description": "想让一台机器同时做更多事，可以装上几颗相同的处理器，让它们共用一份内存，由同一个操作系统管理。“对称”的意思是地位平等：每颗处理器都能访问全部内存和设备，都能运行内核代码和用户程序，没有哪一颗专门负责发号施令。\n\n## 特点\n\n所有处理器看到同一个地址空间，访问内存的时间也基本相同，因此又常被归为一致内存访问（UMA）。线程之间直接读写共享变量就能通信，编程比靠消息传递的集群简单。调度器可以把任务放到任意处理器上，并在它们之间平衡负载。\n\n## 瓶颈\n\n处理器增多后，共享的内存带宽会先成为限制；每个处理器又有自己的缓存，维持一致性也要消耗通信。更大的系统因此常把若干个 SMP 节点连接起来，访问本节点内存快、访问其他节点慢，这就是 NUMA。\n\n## 与 SMT 区分\n\nSMP 和 SMT 只差一个字母，含义完全不同。SMP 说的是多个完整的处理器或核心；SMT（同时多线程，Intel 称为超线程）是一个物理核心同时执行多个线程，这些线程共用运算单元。Linux 在构建调度域时也把两者分为不同层级：SMT 一层是同一核心的兄弟线程，SMP 一层是节点内的各个物理 CPU。\n\n如今的多核处理器可以看作做在一颗芯片上的 SMP，但若核心大小不同，例如性能核搭配能效核，就不再严格对称。\n\n## 参考\n\n- [LLNL：Introduction to Parallel Computing Tutorial](https://hpc.llnl.gov/documentation/tutorials/introduction-parallel-computing-tutorial)\n- [Linux 内核文档：Scheduler Domains](https://docs.kernel.org/scheduler/sched-domains.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 30
+}

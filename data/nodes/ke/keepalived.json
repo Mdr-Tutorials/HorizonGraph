@@ -1,0 +1,46 @@
+{
+  "id": "keepalived",
+  "name": "Keepalived",
+  "aliases": [
+    "Keepalived 高可用软件"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "linux-gnu-ecosystem",
+    "networking_security"
+  ],
+  "domains": [
+    "networking",
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "security-and-network-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "vrrp",
+      "context": "实现 VRRP 第 2 版与第 3 版，让多台主机共同守护一个虚拟地址。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "failover",
+      "context": "主节点失效时由备用节点接管虚拟 IP，客户端仍访问原来的地址。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "linux-virtual-server",
+      "context": "负载均衡功能建立在内核的 IPVS 模块上，由 Keepalived 统一下发和维护规则。"
+    }
+  ],
+  "summary": "为 Linux 提供虚拟 IP 主备切换与四层负载均衡管理的软件。",
+  "description": "只有一台负载均衡器时，它一坏，后面的服务器再多也没用。Keepalived 常用来补上这个缺口：两台机器共用一个对外的虚拟 IP，平时由主机持有，主机失联后由备机接过去，访问者不用改地址。\n\n这部分靠 VRRP 完成。节点之间发送通告来确认主节点是否还在，优先级决定谁来接管。Keepalived 支持 VRRP v2 和 v3，也实现了 BFD，可以更快地发现链路或对端故障。\n\n它的另一半功能是管理 IPVS，也就是 Linux 内核里的四层负载均衡。Keepalived 按配置写入转发规则，并对后端做从四层到七层的健康检查，把没有响应的服务器移出，恢复后再放回来。两部分可以单独使用，例如只用它给 Nginx 或 HAProxy 提供主备切换。\n\n## 需要留意的情况\n\n如果主备两台机器彼此收不到通告，而各自又都正常，就可能同时认为自己该当主机，也就是所谓脑裂。部署时要确认通告报文能在两者之间通过。\n\n此外，虚拟 IP 转移只解决“由谁接流量”，不会同步应用数据。数据库这类有状态服务，还需要另外的复制和一致性方案。\n\n## 参考\n\n- [Keepalived 官网](https://www.keepalived.org/)\n- [Keepalived User Guide：Introduction](https://www.keepalived.org/documentation/user-guide/introduction/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.keepalived.org/",
+  "abstraction_level": "application_tool",
+  "popular": 22
+}

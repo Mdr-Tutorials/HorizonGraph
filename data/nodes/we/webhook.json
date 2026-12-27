@@ -1,0 +1,47 @@
+{
+  "id": "webhook",
+  "name": "Webhook",
+  "aliases": [
+    "网络钩子",
+    "网络回调",
+    "Web Hook",
+    "HTTP 回调"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "devops_tooling",
+    "enterprise_industry"
+  ],
+  "domains": [
+    "api-engineering",
+    "web-services"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "web-service-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "http",
+      "context": "事件发生后，发送方向订阅者登记的地址发起一次 HTTP 请求，把事件数据放在请求体里。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "hmac",
+      "context": "发送方常用共享密钥对请求体计算 HMAC 签名并放进请求头，接收方据此核实来源和完整性。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "idempotency",
+      "context": "不少服务会重试失败的投递，人工重发也会造成重复，接收方要用事件标识去重，避免同一事件被处理两次。"
+    }
+  ],
+  "summary": "事件发生时由服务方主动向预先登记的网址发送 HTTP 请求的通知机制。",
+  "description": "想知道代码仓库有没有新提交，可以每隔一会儿去问一次接口，这叫轮询；也可以留下一个网址，让对方有事时来通知你，这就是 Webhook。订阅只需登记一次，之后有事件才有请求，省掉了大量“没有变化”的空问答。\n\n## 一次投递的过程\n\n订阅者在服务方后台填写接收地址并勾选关心的事件。事件发生后，服务方向该地址发出 HTTP 请求（通常是 POST），请求体携带事件数据。接收端返回 2xx 状态码表示收到。常见用途有推送代码后触发构建、支付完成后更新订单、告警送入聊天群。\n\n## 接收端要处理的麻烦\n\n- 真伪：地址是公开的，任何人都能往里发数据，所以要校验签名；若签名覆盖了时间戳，还应拒绝过旧的请求，以防重放。\n- 重复与遗漏：许多服务会自动重试失败的投递，同一事件可能到达多次，应按事件标识去重。GitHub 则不会自动重发，接收端恢复后要自己找出漏掉的投递并重新触发。\n- 超时：GitHub 要求 10 秒内响应，耗时工作宜先入队再异步执行。\n\n## 边界\n\nWebhook 是一种约定俗成的做法，并没有各家共同遵守的统一标准，请求头、签名方式和重试策略都因服务而异；Standard Webhooks 是社区为此提出的一份规范。它也不同于 WebSocket：前者每次事件是一次独立请求，要求接收方有可被访问的服务端地址；后者维持一条双向长连接。\n\n## 参考\n\n- [GitHub Docs：About webhooks](https://docs.github.com/en/webhooks/about-webhooks)\n- [GitHub Docs：Best practices for using webhooks](https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks)\n- [Standard Webhooks 规范](https://github.com/standard-webhooks/standard-webhooks/blob/main/spec/standard-webhooks.md)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "popular": 46
+}

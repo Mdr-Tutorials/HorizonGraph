@@ -1,0 +1,46 @@
+{
+  "id": "qcow2",
+  "name": "qcow2",
+  "aliases": [
+    "qcow2 虚拟磁盘格式",
+    "QEMU Copy-On-Write 2",
+    "QCOW2 镜像"
+  ],
+  "type": "format",
+  "ecosystems": [
+    "virtualization-ecosystem"
+  ],
+  "domains": [
+    "virtualization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "serialization-format"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "copy-on-write",
+      "context": "写入叠加镜像时才为改动分配新簇，未改动的数据继续从后备文件读取。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "reference-counting",
+      "context": "以引用计数记录每个簇的使用情况，使快照能够共享数据簇。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "vhdx",
+      "context": "两者都是可动态增长的虚拟磁盘格式，qcow2 来自 QEMU，VHDX 主要用于 Hyper-V。"
+    }
+  ],
+  "summary": "QEMU 使用的虚拟磁盘格式，支持按需分配、快照与后备文件。",
+  "description": "qcow2 是 QEMU 的虚拟磁盘镜像格式。客体看到的是一块固定容量的硬盘，宿主机上则是一个普通文件，只为真正写过的部分占用空间。名称中的 cow 指写时复制（copy-on-write）。\n\n## 内部结构\n\n文件按固定大小的“簇”划分。读写某个虚拟磁盘位置时，先查一级表，再查二级表，得到该簇在文件中的偏移；没有映射的簇就还没有分配。另有引用计数表记录每个簇被使用的次数，内部快照靠它与当前磁盘共享数据。\n\n镜像可以指定一个后备文件。新镜像只保存与后备文件不同的内容，于是一份基础系统可以派生出许多台虚拟机。格式还支持压缩簇（deflate 或 zstd）和 LUKS 加密。\n\n## 与 raw 的取舍\n\nraw 是逐字节对应的磁盘内容，结构简单，额外开销小，但格式本身没有快照和后备文件。qcow2 用多一层元数据换来这些功能。\n\n## 使用注意\n\n- 后备文件一旦被直接修改，依赖它的镜像就可能损坏。\n- 镜像看似很小，写满后会增长到标称容量，加上元数据和内部快照还可能更大，超额分配时要监控宿主机空间。\n- 文件头中的版本号有 2 和 3 两种取值，版本 3 仍属于 qcow2 格式，有人口头称它 qcow3，但那不是另一种格式。\n\n## 参考\n\n- [QEMU 文档：Qcow2 Image File Format](https://www.qemu.org/docs/master/interop/qcow2.html)\n- [QEMU 文档：Disk Images](https://www.qemu.org/docs/master/system/images.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.qemu.org/docs/master/interop/qcow2.html",
+  "abstraction_level": "application_tool",
+  "popular": 30
+}

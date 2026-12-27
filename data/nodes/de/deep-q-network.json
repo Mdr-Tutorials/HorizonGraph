@@ -1,0 +1,54 @@
+{
+  "id": "deep-q-network",
+  "name": "Deep Q-Network",
+  "abbreviation": "DQN",
+  "aliases": [
+    "深度 Q 网络",
+    "深度Q网络",
+    "Deep Q-Learning",
+    "深度 Q 学习"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "open-source-ai-ecosystem"
+  ],
+  "domains": [
+    "reinforcement-learning",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "reinforcement-learning-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "q-learning",
+      "context": "沿用 Q 学习的更新目标，把逐项存储的 Q 表换成深度神经网络。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "google-deepmind",
+      "context": "方法由当时的 DeepMind 团队提出，该团队后来并入 Google DeepMind。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cnn",
+      "context": "原始工作以卷积网络直接读取 Atari 游戏画面，输出各个动作的价值。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "experience-replay",
+      "context": "从回放记忆中随机抽取小批量转移样本，减弱相邻画面的相关性并重复利用数据。"
+    }
+  ],
+  "summary": "用深度神经网络近似动作价值函数的 Q 学习方法。",
+  "description": "DQN 把 Q 学习与深度神经网络结合起来。传统 Q 学习用一张表记录“在某状态做某动作值多少分”，可游戏画面有天文数字种可能，表根本存不下。DQN 改用神经网络，输入画面，输出每个动作的估计价值，再选分数最高的动作。\n\nDeepMind 在 2013 年的论文中让同一套网络结构和学习算法直接从像素学习七款 Atari 2600 游戏，不为单个游戏调整，其中六款超过了此前的方法。\n\n## 为什么不能直接套用\n\n连续画面高度相似，会让训练样本彼此相关；而且网络一更新，它自己给出的学习目标也跟着变，容易震荡甚至发散。经验回放把经历存起来随机抽取，打散相关性并重复利用数据。目标网络则是一份定期才更新的网络副本，用来计算较稳定的目标；它出现在后续的完整版本中，2013 年的论文只有经验回放。\n\n## 局限与改进\n\nDQN 要逐个比较动作，所以适合动作数量有限的问题，机械臂力矩这类连续动作需要别的方法。取最大值还会造成价值高估，Double DQN 把“选动作”和“评价动作”分开来减轻这一问题。它通常需要大量交互数据，实现细节对结果影响也很大。\n\n## 参考\n\n- [Mnih 等：Playing Atari with Deep Reinforcement Learning](https://arxiv.org/abs/1312.5602)\n- [van Hasselt 等：Deep Reinforcement Learning with Double Q-learning](https://arxiv.org/abs/1509.06461)\n- [Sutton 与 Barto：Reinforcement Learning: An Introduction（第 2 版，全文可下载） 第 16.5 节](http://incompleteideas.net/book/the-book-2nd.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 46
+}

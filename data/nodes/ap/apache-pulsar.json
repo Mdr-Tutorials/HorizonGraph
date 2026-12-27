@@ -1,0 +1,57 @@
+{
+  "id": "apache-pulsar",
+  "name": "Apache Pulsar",
+  "aliases": [
+    "Pulsar 消息流平台",
+    "Pulsar",
+    "Apache Pulsar 消息系统"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "big-data-ecosystem",
+    "cloud_native",
+    "jvm-ecosystem"
+  ],
+  "domains": [
+    "distributed-systems",
+    "data-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cloud-and-infra-service"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "yahoo"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "publish-subscribe-pattern",
+      "context": "生产者向主题发布消息，消费者通过订阅接收，多种订阅类型决定消息如何在消费者间分配。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "apache-software-foundation",
+      "context": "2018 年 9 月成为 Apache 顶级项目，由基金会的项目管理委员会负责治理。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "kafka"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "apache-zookeeper",
+      "context": "可选用 ZooKeeper 作为集群的元数据存储，也支持 Oxia 等其他后端。"
+    }
+  ],
+  "summary": "计算与存储分层的开源分布式消息与流平台，支持多租户。",
+  "description": "Apache Pulsar 是一个分布式发布订阅消息与流平台。它最初由 Yahoo 开发，2017 年 6 月进入 Apache 孵化器，2018 年 9 月成为顶级项目。\n\nPulsar 最明显的特点是把“收发消息”和“保存消息”分成两层。Broker 处理生产者和消费者的连接，自身不长期保存数据；消息持久化交给 Apache BookKeeper 集群，其中的存储节点叫 bookie；租户、主题归属等元数据则放在单独的元数据存储里，可以用 ZooKeeper，也可以用 Oxia。这样 Broker 坏了只需让别的 Broker 接管主题，不必先搬数据；存储不够时也能单独增加 bookie。代价是要运维的组件更多。\n\n在使用模型上，主题按“租户/命名空间/主题”分级，便于多个团队共用一套集群。同一主题可以有多个订阅，每个订阅独立记录消费进度。订阅类型决定消息如何分给消费者：独占和灾备类型适合要求有序的场景，共享类型把消息分散给多个消费者以提高并行度，Key_Shared 则让相同键的消息由同一消费者处理。集群之间还可以做跨地域复制。\n\n它与 Kafka 常被放在一起比较。二者都能保存并重放消息流，主要差别在架构：经典的 Kafka 由 Broker 直接保管分区日志，Pulsar 把存储拆给 BookKeeper。选型时应结合团队运维能力和生态来看，而不是只比吞吐数字。\n\n## 参考\n\n- [Apache Pulsar 文档：架构概览](https://pulsar.apache.org/docs/5.0.x/concepts-architecture-overview/)\n- [Apache Pulsar 文档：消息模型与订阅类型](https://pulsar.apache.org/docs/5.0.x/concepts-messaging/)\n- [Apache 软件基金会：Pulsar 成为顶级项目（2018-09-25）](https://news.apache.org/foundation/entry/the-apache-software-foundation-announces39)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://pulsar.apache.org/",
+  "abstraction_level": "application_tool",
+  "popular": 33
+}

@@ -1,0 +1,37 @@
+{
+  "id": "predicate-pushdown",
+  "name": "Predicate Pushdown",
+  "aliases": [
+    "谓词下推",
+    "过滤下推",
+    "Filter Pushdown",
+    "条件下推"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem",
+    "big-data-ecosystem"
+  ],
+  "domains": [
+    "databases",
+    "data-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "query-optimization"
+    }
+  ],
+  "summary": "把过滤条件尽量移到靠近数据源处执行，减少读取和传输的优化。",
+  "description": "谓词就是 WHERE 里的判断条件。最朴素的执行方式是先把整张表读出来，再逐行过滤。谓词下推把条件提前到读取数据的位置，不需要的行尽早丢掉，后面的连接、聚合和网络传输都随之变轻。\n\n## 推到哪里\n\n- 计划内部：过滤从连接之后移到连接之前。\n- 外部数据源：Trino 这类联邦引擎把条件交给连接器，由底层数据库自己过滤，只传回结果。\n- 列式文件：Parquet 按行组保存最小值、最大值等统计信息，条件不可能命中的行组可以整段跳过；更细的做法是先解码过滤列，再只解码命中行的其他列。\n\nSQL 的写法不必改变，优化由引擎完成。以 Trino 为例，成功下推后，执行计划里不再出现对应的过滤节点，可以用 EXPLAIN 查看。\n\n## 什么时候推不下去\n\n条件能否下推取决于数据源是否支持，且不能改变结果。条件里有数据源不认识的函数，或者把列包在复杂表达式里，往往只能留在引擎中执行。外连接的条件也不能随意移动，把右表的过滤条件从连接后挪到连接前，结果可能不同。\n\n## 不要误解\n\n下推减少的是工作量，不保证每次都更快。条件几乎保留所有行时，先解码过滤列、再解码一次输出列的做法反而多做了工作。数据没有按过滤列聚集时，每个行组的取值范围都很宽，统计信息也帮不上忙。与它并列的投影下推，减少的是读取的列。\n\n## 参考\n\n- [Trino 文档：Pushdown](https://trino.io/docs/current/optimizer/pushdown.html)\n- [Apache DataFusion 博客：Parquet 过滤下推](https://datafusion.apache.org/blog/2025/03/21/parquet-pushdown/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 26
+}

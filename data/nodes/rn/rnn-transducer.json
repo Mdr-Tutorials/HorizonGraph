@@ -1,0 +1,48 @@
+{
+  "id": "rnn-transducer",
+  "name": "RNN Transducer",
+  "abbreviation": "RNN-T",
+  "aliases": [
+    "循环神经网络转导器",
+    "RNN-T 流式识别模型",
+    "RNN-T",
+    "Recurrent Neural Network Transducer"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "dl-framework-ecosystem"
+  ],
+  "domains": [
+    "audio-and-speech-processing",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "audio-speech-concept"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "connectionist-temporal-classification",
+      "context": "原论文明确把它表述为对 CTC 的扩展，补上输出之间的依赖并放开输出长度限制。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "rnn",
+      "context": "最初的转录网络与预测网络都由循环神经网络构成。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "beam-search",
+      "context": "解码时用束搜索在大量对齐与输出组合中保留高概率候选。"
+    }
+  ],
+  "summary": "边听边输出、无需预先对齐的序列转导模型。",
+  "description": "语音帧很多，文字很少，训练数据又通常不会标明每个字从哪一帧开始。RNN-T 由 Alex Graves 在 2012 年提出，它把所有可能的对齐方式一并计入概率，直接从输入序列学习到输出序列，不要求事先给出对齐。\n\n## 三个部分\n\n转录网络处理声学输入，预测网络只看已经输出的符号，二者的结果合在一起，给出下一步输出哪个符号或输出“空”。输出空表示当前音频帧没有新内容，应前进到下一帧；输出文字则留在当前帧继续判断。只要转录网络不依赖未来音频，模型就能随声音到达逐步出字，因而适合手机听写等流式场景。\n\n## 与 CTC 的差别\n\nCTC 同样使用空符号汇总对齐，但它假定给定输入后各输出彼此独立，输出长度也不能超过输入长度。RNN-T 的预测网络显式利用前文，两个限制都不再存在，训练时则要在“输入时间 × 输出长度”的网格上，用前向—后向算法对全部对齐求和。名称中的 RNN 反映最初的实现；后来的转录网络也可换成 Transformer 类编码器，仍沿用转导器的训练目标。\n\n## 参考\n\n- [Sequence Transduction with Recurrent Neural Networks](https://arxiv.org/abs/1211.3711)\n- [Streaming End-to-End Speech Recognition for Mobile Devices](https://arxiv.org/abs/1811.06621)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 18
+}

@@ -1,0 +1,45 @@
+{
+  "id": "model-based-reinforcement-learning",
+  "name": "Model-Based Reinforcement Learning",
+  "aliases": [
+    "基于模型的强化学习",
+    "有模型强化学习",
+    "Model-Based RL"
+  ],
+  "abbreviation": "MBRL",
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "reinforcement-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "reinforcement-learning-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "reinforcement-learning"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "world-model",
+      "context": "在图像等高维观测任务中，先学得紧凑的世界模型，再在其潜空间里想象轨迹来改进策略。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "markov-decision-process",
+      "context": "所学或给定的环境模型就是其转移与奖励规律，规划计算在这一形式上展开。"
+    }
+  ],
+  "summary": "借助环境动力学模型进行规划或生成经验的强化学习方法。",
+  "description": "这里的“模型”不是泛指神经网络，而是环境动力学模型：给定当前状态和动作，它能预测下一状态与奖励。智能体可以在真正行动之前，用模型推演若干可能的未来。不使用这类模型、单靠试错更新价值或策略的方法，称为无模型（model-free）强化学习。\n\n## 模型从哪里来、怎么用\n\n模型可以事先已知，例如棋类规则；也可以从交互数据中学出来。使用方式同样不止一种：在决策时向前搜索；把模型生成的模拟转移当作额外训练数据，经典的 Dyna 就在每步真实交互之后，再用学得的模型做许多步推演来更新价值；或者像 Dreamer 那样，在学得的世界模型的紧凑状态空间中想象轨迹，并沿轨迹回传价值梯度。\n\n## 主要取舍\n\n模型能让有限的真实交互发挥更大作用，却会带来偏差：策略若在模型出错的区域里训练，学到的就是错误世界里的好办法。MBPO 论文讨论的正是数据易得与模型偏差之间的权衡，它的做法是从真实数据出发，只做较短的模型推演。\n\n“基于模型”与“离线”“同策略”是不同维度的划分，可以任意组合。它也不等同于世界模型：后者是可学习的预测部件，前者是围绕这类部件组织学习与规划的一族方法。\n\n## 参考\n\n- [Moerland 等：Model-based Reinforcement Learning: A Survey](https://arxiv.org/abs/2006.16712)\n- [Janner 等：When to Trust Your Model（MBPO）](https://arxiv.org/abs/1906.08253)\n- [Hafner 等：Dream to Control（Dreamer）](https://arxiv.org/abs/1912.01603)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 38
+}

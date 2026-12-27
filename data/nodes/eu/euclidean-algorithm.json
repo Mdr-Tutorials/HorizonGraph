@@ -1,0 +1,33 @@
+{
+  "id": "euclidean-algorithm",
+  "name": "Euclidean Algorithm",
+  "aliases": [
+    "欧几里得算法",
+    "辗转相除法",
+    "Euclid's Algorithm"
+  ],
+  "type": "concept",
+  "domains": [
+    "mathematics",
+    "data-structures-and-algorithms",
+    "cryptography"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "algorithm"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "number-theory"
+    }
+  ],
+  "summary": "反复取余，直到余数为零，以求两整数最大公约数的算法。",
+  "description": "求 1071 和 462 的最大公约数，不必分解质因数：1071 除以 462 余 147，462 除以 147 余 21，147 除以 21 余 0，答案就是 21。这种“用除数和余数替换原来两数”的过程就是辗转相除法。\n\n它成立的原因是：若 a = bq + r，则 a、b 的公约数与 b、r 的公约数完全相同，最大者自然也相同。余数每步严格变小且不为负，所以过程一定结束。每经过两步，数值至少减半，因此即使整数有几百位也很快；在大小相近的输入中，连续两个斐波那契数所需步数最多。\n\n## 扩展形式\n\n把每一步的商回代，还能得到整数 x、y，使 ax + by 等于最大公约数。当 a 与模数 n 互质时，这里的 x 就给出 a 在模 n 下的乘法逆元。FIPS 186-5 附录中计算模逆的参考算法就是这种带系数的迭代；标准同时说明可以换用结果等价的常数时间算法。处理秘密数据时这一点很重要：直接实现的耗时会随输入变化，可能泄露信息。\n\n相关记载见于《几何原本》第七卷，原文用线段的反复相减来叙述，现代写法把连续的减法合并为一次取余。它求的是最大公约数，并不能分解整数；RSA 所依赖的困难问题是后者。\n\n## 参考\n\n- [NIST DADS：Euclid's algorithm](https://xlinux.nist.gov/dads/HTML/euclidalgo.html)\n- [Euclid's Elements, Book VII, Proposition 2](https://mathcs.clarku.edu/~djoyce/java/elements/bookVII/propVII2.html)\n- [NIST FIPS 186-5（附录 B.1 模逆计算）](https://csrc.nist.gov/pubs/fips/186-5/final)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 50
+}

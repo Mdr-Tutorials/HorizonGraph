@@ -1,0 +1,48 @@
+{
+  "id": "libsodium",
+  "name": "libsodium",
+  "aliases": [
+    "libsodium 密码库",
+    "Sodium",
+    "Sodium crypto library"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "cryptography-pki-ecosystem",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "cryptography",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "systems-and-networking-library"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "x25519",
+      "context": "密封盒等公钥加密接口用 X25519 协商密钥，调用者不必自己处理曲线运算。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "argon2",
+      "context": "口令散列接口以 Argon2 为算法，由内存与运算量两个参数控制代价。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ed25519",
+      "context": "crypto_sign 系列签名接口采用 Ed25519，分段签名时改用其预散列变体。"
+    }
+  ],
+  "summary": "以易用和不易误用为目标的跨平台密码库，源自 NaCl。",
+  "description": "许多加密漏洞并非算法被攻破，而是开发者选错了模式、重复使用随机数或忘了校验完整性。libsodium 的思路是把这些选择提前做好，只暴露面向任务的函数，例如“用密钥加密这条消息”“给口令做散列”。\n\n它是密码库 NaCl 的一个分支。libsodium 与 NaCl 的接口保持兼容，同时扩充了功能，并着重解决跨平台构建、安装和打包。它用 C 编写，可在 Windows、iOS、Android 等平台使用，也有 JavaScript 与 WebAssembly 版本和众多语言绑定。\n\n功能包括对称加密、公钥加密、签名、散列、口令散列和密钥派生。以“密封盒”为例，发送者只需对方公钥就能匿名加密，接收者能确认内容没被改动，却无法得知是谁发来的。文档同时提醒，密封盒基于 X25519，不能抵御量子计算机。\n\n它不是 TLS 库，不处理证书和网络握手，要建立 HTTPS 连接仍应使用 OpenSSL、Rustls 等。易用接口也不能代替密钥保管，密钥泄露后再好的封装也无济于事。\n\n## 参考\n\n- [libsodium 文档：简介](https://libsodium.gitbook.io/doc)\n- [libsodium 文档：密封盒](https://libsodium.gitbook.io/doc/classical_cryptography/sealed_boxes)\n- [libsodium 文档：口令散列](https://libsodium.gitbook.io/doc/password_hashing/default_phf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://libsodium.gitbook.io/doc",
+  "abstraction_level": "framework_library",
+  "popular": 45
+}

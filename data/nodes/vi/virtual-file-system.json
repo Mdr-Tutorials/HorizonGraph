@@ -1,0 +1,42 @@
+{
+  "id": "virtual-file-system",
+  "name": "Virtual File System",
+  "abbreviation": "VFS",
+  "aliases": [
+    "虚拟文件系统",
+    "VFS",
+    "虚拟文件系统交换层",
+    "Virtual Filesystem Switch"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "operating_systems",
+    "linux-gnu-ecosystem"
+  ],
+  "domains": [
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "os-mechanism"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "operating-system"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "file-descriptor",
+      "context": "打开文件时建立文件对象并放入进程的描述符表，之后的读写由描述符找到它。"
+    }
+  ],
+  "summary": "内核中统一各种文件系统接口的抽象层。",
+  "description": "同一条 `cat` 命令能读 ext4 分区、网络共享，也能读 `/proc` 里并不存在于磁盘的内容，靠的就是虚拟文件系统。VFS 是内核里的一层软件：对上提供 `open`、`read`、`write`、`stat` 等统一的系统调用，对下规定一组操作函数，由各个具体文件系统填写，因此多种文件系统可以在同一棵目录树中共存。\n\nLinux 的 VFS 围绕四类对象展开：\n\n- **超级块**：代表一个已挂载的文件系统。\n- **inode**：代表一个文件或目录本身。\n- **dentry**：把路径中的一个名字对应到 inode，缓存在内存中以加速查找，不写回磁盘。\n- **file**：代表一次打开，记录读写位置，并指向该文件系统的操作函数。\n\n调用 `read` 时，内核先由文件描述符找到 file 对象，再调用其中登记的函数，真正干活的是 ext4、NFS 或 FUSE 等实现。新的文件系统向内核注册自己的类型，挂载后即可使用，应用程序无需修改。\n\n不要被名字误导：VFS 本身不存储数据，也没有磁盘格式，它是接口层而不是“又一种文件系统”。`/proc` 这类没有磁盘存储的文件系统通常叫伪文件系统，它们也是挂在 VFS 下面的实现。应用软件里有时也把自带的文件抽象称作“虚拟文件系统”，那与内核的 VFS 是两回事。\n\n## 参考\n\n- [Linux 内核文档：Overview of the Linux Virtual File System](https://docs.kernel.org/filesystems/vfs.html)\n- [Linux 内核文档：Pathname lookup](https://docs.kernel.org/filesystems/path-lookup.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "kernel_os",
+  "popular": 30
+}

@@ -1,0 +1,39 @@
+{
+  "id": "membership-inference-attack",
+  "name": "Membership Inference Attack",
+  "abbreviation": "MIA",
+  "aliases": [
+    "成员推断攻击",
+    "成员推理攻击",
+    "MIA"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cybersecurity-ecosystem",
+    "ai_data_science"
+  ],
+  "domains": [
+    "ai-safety",
+    "privacy-and-compliance",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-safety-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "loss-function",
+      "context": "基于损失的变体计算目标样本在模型上的损失，低于阈值就判定为训练成员。"
+    }
+  ],
+  "summary": "根据模型对某条记录的反应，判断该记录是否参与过训练的隐私攻击。",
+  "description": "成员推断攻击回答一个是非题：手头这条记录，是否在某个模型的训练集里？答案本身就可能泄露隐私。假如模型是用某种罕见病患者的病历训练的，确认一个人“在其中”，就等于得知了他的病情。\n\n## 利用了什么信号\n\n模型对见过的样本往往更有把握，损失也更低，过拟合越重，这种差距通常越明显。最简单的攻击直接设一个损失阈值，低于阈值就判为成员。Shokri 等人的黑盒攻击则先训练一批模仿目标模型的“影子模型”，因为影子模型的训练集由攻击者掌握，便可以拿它们的输出训练一个专门区分成员与非成员的分类器。\n\n## 怎样算攻击成功\n\n只看平均准确率会误导人。Carlini 等人主张考察极低误报率（例如低于 0.1%）下能认出多少成员，因为真正有危害的是“非常确定地指认出某几个人”。他们据此提出似然比攻击 LiRA，并发现许多早期攻击在这一标准下表现不佳。\n\n## 边界\n\n成员推断需要攻击者已经拿着候选记录，只判断“在不在”；模型反演则试图从模型中还原未知的输入或属性，两者目标不同。差分隐私训练限制单条记录对模型的影响，能从原理上压低这类攻击的成功率，代价往往是模型精度。反过来，这种攻击也被用作审计工具，检验一个声称保护隐私的模型实际泄露了多少。\n\n## 参考\n\n- [Shokri 等：针对机器学习模型的成员推断攻击](https://arxiv.org/abs/1610.05820)\n- [Carlini 等：Membership Inference Attacks From First Principles](https://arxiv.org/abs/2112.03570)\n- [NIST AI 100-2 E2025：对抗机器学习分类与术语](https://csrc.nist.gov/pubs/ai/100/2/e2025/final)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 30
+}

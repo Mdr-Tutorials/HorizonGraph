@@ -1,0 +1,41 @@
+{
+  "id": "program-slicing",
+  "name": "Program Slicing",
+  "aliases": [
+    "程序切片",
+    "程序切片技术"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "devops_tooling",
+    "languages_runtimes"
+  ],
+  "domains": [
+    "language-tooling",
+    "software-quality"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "language-tooling-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "data-flow-analysis",
+      "context": "经典的静态切片算法通过迭代求解数据流方程，找出影响目标变量的语句。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dynamic-program-analysis",
+      "context": "动态切片针对一次具体执行，只保留该次运行中真正起作用的语句。"
+    }
+  ],
+  "summary": "从程序中抽出可能影响某处取值的那部分语句。",
+  "description": "调试时常有这样的疑问：第 80 行的 total 算错了，前面几百行里到底哪些和它有关？程序切片就是自动回答这个问题的技术。给定一个关注点，它把无关语句去掉，留下的部分称为切片。\n\n## 切片准则\n\n关注点叫切片准则，通常写成“行号加变量”。比如一段循环同时计算总和 sum 与乘积 product，若准则是末尾的 sum，那么所有只服务于 product 的赋值都会被剔除，循环条件则要保留，因为它决定 sum 累加几次。可见除了数据从哪里来，还要追踪哪些条件控制语句是否执行。\n\nMark Weiser 于 1979 年提出最初的定义，要求切片本身仍是可执行的程序。他认为，程序员调试时脑中形成的正是这种抽象。后来的研究放宽了要求，并发展出基于程序依赖图的算法，把切片转化为图上的可达性问题。\n\n## 静态与动态\n\n- 静态切片不假设输入，结果适用于任何一次运行，但往往偏大。\n- 动态切片只看某个测试用例的执行，范围更小，换一组输入就要重算。\n\n除调试外，它还用于程序集成、数据流测试和软件维护。遇到指针、过程调用和并发时，精确计算会困难许多，结果只能是保守的近似。\n\n它与 5G 中划分虚拟网络的网络切片只是中文名称相近。\n\n## 参考\n\n- [Frank Tip：A Survey of Program Slicing Techniques（CWI 报告）](https://faculty.cc.gatech.edu/~harrold/6340/cs6340_fall2009/Readings/tip94.pdf)\n- [Michael Ernst：静态与动态分析（含切片示例）](https://homes.cs.washington.edu/~mernst/pubs/staticdynamic-woda2003.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 15
+}

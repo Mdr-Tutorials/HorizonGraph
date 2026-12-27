@@ -1,0 +1,46 @@
+{
+  "id": "x264",
+  "name": "x264",
+  "aliases": [
+    "x264 编码器",
+    "libx264",
+    "x264 视频编码器"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "multimedia-codecs"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "graphics-and-media-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "h264",
+      "context": "按 H.264 标准的码流语法输出视频，但只负责编码，不含解码器。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "motion-compensation",
+      "context": "在参考帧中寻找相近的块，只编码位移和残差来消除时间冗余。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "discrete-cosine-transform",
+      "context": "对残差做 4×4 与 8×8 自适应变换，采用 H.264 规定的整数近似形式。"
+    }
+  ],
+  "summary": "VideoLAN 旗下的开源 H.264 视频编码器，既是库也是命令行程序。",
+  "description": "H.264 标准规定的是压缩后的码流应当怎样解读，没有规定编码器该怎样做选择。面对同一段画面，用哪种块划分、参考哪一帧、码率分给谁，都由编码器自行决定，质量也因此有高有低。x264 就是这样一个编码器，以 GNU GPL 发布，另提供商业授权。\n\n## 它做了什么\n\n- 预测：帧内各种块类型，帧间最小到 4×4 的划分，多参考帧与自适应 B 帧。\n- 变换与熵编码：4×4 / 8×8 自适应变换，CAVLC 或 CABAC。\n- 码率控制：固定量化、固定质量（CRF）、单遍或多遍平均码率，可加缓冲区约束以适应直播。\n- 心理视觉优化：有意保留人眼在意的纹理，哪怕这样会使 PSNR 下降。\n\n使用者多半通过 FFmpeg 的 `libx264` 接触它。最常用的两个参数是 `-crf`（数值越小质量越高、文件越大）和 `-preset`（越慢，压缩率通常越高）。\n\n## 几组容易混淆的名称\n\n- H.264 是标准，x264 是实现。\n- x264 只编码不解码，播放视频时用的是播放器自带的解码器或硬件解码。\n- x265 面向 HEVC，是另一个项目，不是 x264 的新版本。\n- 显卡的 NVENC 等硬件编码器同样输出 H.264，速度快，但同码率画质可能不如 x264 的慢速档位。\n\nGPL 只涉及代码的版权授权，H.264 本身的专利许可是另一回事。\n\n## 参考\n\n- [VideoLAN：x264 项目主页](https://www.videolan.org/developers/x264.html)\n- [FFmpeg Codecs Documentation：libx264](https://ffmpeg.org/ffmpeg-codecs.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.videolan.org/developers/x264.html",
+  "abstraction_level": "framework_library",
+  "popular": 34
+}

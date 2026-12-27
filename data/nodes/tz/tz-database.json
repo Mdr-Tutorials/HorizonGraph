@@ -1,0 +1,46 @@
+{
+  "id": "tz-database",
+  "name": "tz database",
+  "aliases": [
+    "时区数据库",
+    "IANA 时区数据库",
+    "IANA Time Zone Database",
+    "tzdata",
+    "tzdb",
+    "zoneinfo",
+    "Olson Database"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "operating_systems",
+    "languages_runtimes"
+  ],
+  "domains": [
+    "systems-programming"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "product"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "utc",
+      "context": "每条规则都写成某地某段时间相对 UTC 的偏移量。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "ietf",
+      "context": "维护流程由 IETF 发布的 RFC 6557 规定，协调人由其指导组 IESG 指定。"
+    }
+  ],
+  "summary": "记录世界各地时区偏移与夏令时历史规则的公共数据库。",
+  "description": "“纽约时间明年 7 月 1 日上午 9 点”对应哪个绝对时刻？只知道今天的偏移量还不够，得知道当地何时进入夏令时、规则有没有改过。tz database 收集的就是这些事实：世界上许多代表性地点的地方时变迁，写成程序可以读取的规则。它常被称作 tzdata、zoneinfo，或以长期维护者 Arthur David Olson 的名字称作 Olson 数据库。\n\n条目通常以“大洲或大洋/代表城市”命名，如 `America/New_York`。选城市而不选国家，是为了避免国名变更、边界调整或一国多时区带来的麻烦。同一区域内一般取人口最多的城市，所以中国用的是 `Asia/Shanghai` 而不是北京。\n\n## 更新来自政治决定\n\n各地政府会调整时区或取消夏令时，有时公布到生效只隔几周，因此数据库每年都要发布多次新版，版本号由年份加字母组成，如 2026f。系统或语言自带的数据过旧，算出的当地时间就会错。保存未来的预约时，宜同时保存当地时间和时区名称，不要只存换算后的绝对时刻，否则规则一变就对不上。\n\n## 适用范围\n\n它以 1970 年以后时钟是否一致来划分区域，对更早的历史时间不保证完整。`+08:00` 这样的偏移量也不能替代时区名称，因为它不包含规则如何变化。数据库由 IANA 托管发布，编译后的二进制格式 TZif 另由 RFC 9636 规定。\n\n## 参考\n\n- [IANA：时区数据库](https://www.iana.org/time-zones)\n- [tz 数据库的原理与取舍（Theory and pragmatics）](https://data.iana.org/time-zones/theory.html)\n- [RFC 6557：时区数据库维护流程](https://www.rfc-editor.org/info/rfc6557/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.iana.org/time-zones",
+  "abstraction_level": "framework_library",
+  "popular": 24
+}

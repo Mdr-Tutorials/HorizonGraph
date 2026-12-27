@@ -1,0 +1,40 @@
+{
+  "id": "profile-guided-optimization",
+  "name": "Profile-Guided Optimization",
+  "abbreviation": "PGO",
+  "aliases": [
+    "配置文件引导优化",
+    "PGO",
+    "剖析引导优化",
+    "反馈导向优化",
+    "FDO"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "native-cpp-ecosystem",
+    "llvm-ecosystem",
+    "go-ecosystem"
+  ],
+  "domains": [
+    "compilers"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-mechanism"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "function-inlining",
+      "context": "依据调用频率更积极地内联热点函数。"
+    }
+  ],
+  "summary": "用真实运行收集的剖析数据指导编译器优化决策的方法。",
+  "description": "编译器只看源码时，很难知道哪个分支常走、哪个函数最热，只能靠经验规则猜测。剖析引导优化先让程序跑一遍典型负载，记下实际情况，再把记录交给编译器重新编译。中文常译“配置文件引导优化”，这里的 profile 指性能剖析数据，与软件的配置文件无关。\n\n## 两种采集方式\n\n**插桩**：先编译一个带计数代码的特殊版本，运行后得到较详细的次数，代价是采集时程序变慢。\n\n**采样**：用外部剖析器定期观察正在运行的程序，开销很低，适合直接在生产环境收集，精度则粗一些。\n\n两类数据在 Clang 中格式不通用，也不能互相转换。Go 采用采样得到的 CPU 剖析，主包目录下若有 `default.pgo`，构建时便自动启用。\n\n## 编译器拿来做什么\n\n常见用途有：优先内联频繁调用的函数，把常走的基本块排在一起，将几乎不执行的代码移到远处，以及对目标集中的虚调用插入直接调用的快速路径。\n\n## 效果取决于样本\n\n负载若不具代表性，编译器可能把真正重要的代码当作冷代码。收益也因程序而异，Go 文档给出的数字是在其一组基准上约 2% 到 14%（截至 Go 1.22）。\n\n即时编译器同样利用运行信息，但它边运行边编译，能随行为变化调整；PGO 属于提前编译，数据来自先前的运行，更新要等下一次构建。\n\n## 参考\n\n- [Clang 用户手册：剖析引导优化](https://clang.llvm.org/docs/UsersManual.html#profile-guided-optimization)\n- [Go：Profile-guided optimization](https://go.dev/doc/pgo)\n- [Microsoft Learn：按配置优化](https://learn.microsoft.com/en-us/cpp/build/profile-guided-optimizations)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "runtime_vm",
+  "popular": 35
+}

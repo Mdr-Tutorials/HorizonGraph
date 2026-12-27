@@ -1,0 +1,48 @@
+{
+  "id": "link-time-optimization",
+  "name": "Link-Time Optimization",
+  "abbreviation": "LTO",
+  "aliases": [
+    "链接时优化",
+    "LTO",
+    "链接期优化",
+    "Link Time Optimization"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "llvm-ecosystem",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "compilers"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-mechanism"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "linking",
+      "context": "利用链接器完成符号解析后掌握的信息，判断哪些定义未被外部使用。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "interprocedural-analysis",
+      "context": "跨越源文件边界分析函数之间的调用与数据关系。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ir",
+      "context": "目标文件中保存中间表示，留到链接阶段再优化和生成机器码。"
+    }
+  ],
+  "summary": "把跨源文件的优化推迟到链接阶段统一进行的编译方式。",
+  "description": "C 和 C++ 通常逐个源文件编译，编译器处理 a.c 时看不到 b.c 的函数体，自然无法把后者的小函数内联进来，也不敢断言某个外部可见的函数无人调用。链接时优化把一部分工作推迟到所有文件汇合之后，从而越过这道边界。\n\n## 实现方式\n\n开启 LTO 后，目标文件里保存的是编译器的中间表示：Clang 写出 LLVM 位码，GCC 把 GIMPLE 放进 ELF 的专用段。链接时，编译器重新读入这些内容，当作一个整体来优化。链接器也提供关键信息，例如它知道某个函数没有被任何地方引用，优化器据此删去函数，又可能连带发现更多无用代码。\n\n## ThinLTO\n\n传统做法把全部模块并成一个大模块，时间和内存开销都很高，改动一个文件也要重做大半。ThinLTO 为每个模块附上摘要，链接时只合并摘要做全局分析，决定要从别处导入哪些函数，随后各模块并行优化，因而更适合大型项目和增量构建。\n\n## 使用时注意\n\n编译和链接两步都要带上相应选项，优化级别也应保持一致。中间表示并不是稳定的交换格式，MSVC 就要求参与 /GL 与 /LTCG 的文件使用完全相同的工具版本。\n\nLTO 看到的是更大范围的代码，剖析引导优化提供的是运行时的冷热信息，两者可以同时使用。\n\n## 参考\n\n- [LLVM：Link Time Optimization](https://llvm.org/docs/LinkTimeOptimization.html)\n- [Clang：ThinLTO](https://clang.llvm.org/docs/ThinLTO.html)\n- [GCC：优化选项](https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "runtime_vm",
+  "popular": 33
+}

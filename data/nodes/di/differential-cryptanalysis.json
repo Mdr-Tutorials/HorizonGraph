@@ -1,0 +1,40 @@
+{
+  "id": "differential-cryptanalysis",
+  "name": "Differential Cryptanalysis",
+  "aliases": [
+    "差分密码分析",
+    "差分分析",
+    "差分攻击"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cryptography-pki-ecosystem"
+  ],
+  "domains": [
+    "cryptography"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cryptography-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "cryptanalysis",
+      "context": "以成对明文的差异传播为线索的统计型攻击方法。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "adi-shamir",
+      "context": "由他与 Eli Biham 提出并公开发表。"
+    }
+  ],
+  "summary": "追踪成对明文的差异如何影响密文，从统计偏差推断密钥的方法。",
+  "description": "把两段只差几个比特的明文用同一把密钥加密，理想的密码会让两份密文看上去毫无关系。真实算法却可能让某种输入差异以偏高的概率变成某种输出差异。差分密码分析收集大量这样的明文对，利用偏差给候选密钥打分，最可能的那把会逐渐冒出来。\n\n## 过程\n\n攻击者先研究算法的非线性部件（S 盒），列出各种输入差异对应输出差异的频率，再把各轮高概率的变化串成一条贯穿多轮的路径。接着选取具有指定差异的明文对，请求加密，筛出符合路径的样本，由此推断最后一轮的部分密钥。它主要是选择明文攻击，某些条件下也能转成已知明文攻击。\n\n## 与 DES 的渊源\n\nEli Biham 和 Adi Shamir 用它给出了首个公开发表的、对完整 16 轮 DES 快于 2^55 复杂度的攻击，需要从约 2^47 个选择明文中筛选数据。他们还发现，对 DES 的结构稍作改动，往往会明显变弱。原因后来才揭晓：IBM 的 Don Coppersmith 撰文说明，设计团队早在 1974 年就已掌握这种方法，并在 S 盒等部件中加入了防护，只是当时没有公开理由。\n\n## 意义\n\n如此大量的选择明文在实践中很难获得，因此这一攻击更多是理论上的突破。它的长期影响在于设计端：新的分组密码通常都要论证自己能抵抗差分攻击。\n\n## 参考\n\n- [Biham 与 Shamir：Differential Cryptanalysis of the Data Encryption Standard（作者 LaTeX 版）](https://courses.csail.mit.edu/6.857/2020/files/L05-differential-cryptanalysis-of-the-data-encryption-standard-biham-shamir-authors-latex-version.pdf)\n- [Coppersmith：The Data Encryption Standard (DES) and its strength against attacks](https://people.clarkson.edu/class/cs456/CoppersmithDES.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 24
+}

@@ -1,0 +1,46 @@
+{
+  "id": "authoritative-name-server",
+  "name": "Authoritative Name Server",
+  "aliases": [
+    "权威域名服务器",
+    "权威 DNS 服务器",
+    "权威服务器",
+    "Authoritative DNS Server"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "networking-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "dns",
+      "context": "在域名系统中负责保存并回答某个区域的正式数据。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dns-resource-record",
+      "context": "以资源记录的形式保存区域内容，并据此生成应答。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "anycast",
+      "context": "根和许多大型区域的权威服务用任播在多地部署同一地址。"
+    }
+  ],
+  "summary": "保存某个 DNS 区域正式数据、无需再问别人即可作答的服务器。",
+  "description": "查询 www.example.com 时，最终给出答案的是管理 example.com 的那几台服务器。它们从本地数据就能知道该区域有哪些记录，不必再向别处打听，应答中会把 AA（权威应答）标志置 1。这类服务器就是权威域名服务器。\n\n## 怎样被找到\n\n上级区域用 NS 记录指明某个域由哪些服务器负责，这叫委派。递归解析器从根开始，沿委派逐级往下问，直到遇见权威服务器。如果 NS 记录指向的机器其实并不提供该区域的数据，就出现通常所说的“跛脚委派”，表现为解析缓慢或时好时坏。\n\n## 主与辅\n\n区域数据在主服务器上维护，再通过区域传送同步到辅服务器。对查询者来说，两者的回答同样权威，“辅”不表示备用。RFC 2182 建议多数组织的区域设三台服务器，其中至少一台放在远离其他几台的位置，因为几台机器都在同一机房时，一次断电就会让整个域名消失。\n\n## 与递归解析器的区别\n\n电脑里填写的“DNS 服务器”一般是递归解析器：它替用户四处查询并缓存结果，自己并不拥有数据。权威服务器只回答自己负责的区域，通常不接受递归请求。同一套软件可以兼任两种角色，但面向公网时宜分开部署。\n\n这也解释了为什么改了解析却不立即生效：权威服务器上已是新值，各地的递归解析器还要等旧记录的 TTL 到期。\n\n## 参考\n\n- [RFC 9499：DNS 术语](https://www.rfc-editor.org/info/rfc9499)\n- [RFC 2182：辅助 DNS 服务器的选择与运营](https://www.rfc-editor.org/info/rfc2182)\n- [RFC 1034：域名概念与设施](https://www.rfc-editor.org/info/rfc1034)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 34
+}

@@ -1,0 +1,38 @@
+{
+  "id": "two-phase-locking",
+  "name": "Two-Phase Locking",
+  "abbreviation": "2PL",
+  "aliases": [
+    "两阶段锁",
+    "两阶段封锁协议",
+    "两段锁协议",
+    "二阶段锁",
+    "2PL",
+    "Two-Phase Locking Protocol"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "domains": [
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "pessimistic-locking"
+    }
+  ],
+  "summary": "事务一旦释放过锁就不再加新锁，以保证冲突可串行化的协议。",
+  "description": "只在读写某一行的瞬间加锁、用完立刻放开，并不能保证并发结果正确：别的事务可能插进两次操作之间，看到改了一半的状态。两阶段锁给加锁的时机加了一条规则，把每个事务分成两段：增长阶段只能获取锁，不能释放；一旦释放了第一把锁，就进入收缩阶段，此后不能再获取任何锁。\n\n遵守这条规则就能保证调度是冲突可串行化的，等价的串行顺序可以按各事务取得最后一把锁的先后排出。读用共享锁，写用排他锁。如果查询带有范围条件，还得锁住条件所覆盖的范围，否则挡不住新插入的行。\n\n## 更严格的变体\n\n基本版允许提交前就放锁，别的事务可能因此读到之后又被回滚的数据。严格两阶段锁要求排他锁持有到事务结束；强严格（rigorous）版本要求所有锁都持有到结束。教材指出，多数采用该方法的数据库实现的是后者，只是习惯上仍称两阶段锁。\n\n## 它做不到的事\n\n两阶段锁不能避免死锁：两个事务各持一把锁又等待对方，就会僵住，需要靠检测并回滚其中一个来化解。它也不是实现可串行化的唯一办法，有些正确的调度会被它挡在外面。\n\n名字相近的两阶段提交（2PC）解决的是另一个问题：让分布在多个节点上的同一事务一起提交或一起放弃。\n\n## 参考\n\n- [Database System Concepts 第 7 版第 18 章课件：并发控制](https://www.db-book.com/slides-dir/PDF-dir/ch18.pdf)\n- [A Critique of ANSI SQL Isolation Levels（Berenson 等，1995）](https://arxiv.org/abs/cs/0701157)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 24
+}

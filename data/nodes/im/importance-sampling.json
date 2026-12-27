@@ -1,0 +1,43 @@
+{
+  "id": "importance-sampling",
+  "name": "Importance Sampling",
+  "aliases": [
+    "重要性采样",
+    "重要性抽样",
+    "重点抽样"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "graphics_gaming"
+  ],
+  "domains": [
+    "statistics",
+    "machine-learning",
+    "graphics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "statistical-method"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "monte-carlo-method",
+      "context": "改变抽样分布并以权重修正，常用来降低蒙特卡洛估计的方差。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "expected-value",
+      "context": "把目标分布下的期望改写成提议分布下的加权期望再估计。"
+    }
+  ],
+  "summary": "从另一个分布抽样，再用权重修正来估计期望的方法。",
+  "description": "重要性采样用于估计某个分布下的期望，但样本取自另一个更合适的分布。假如要估计百万分之一概率的事故损失，直接模拟很可能一次事故也遇不到；换用更常产生事故的分布抽样，再按比例折算回来，就能把计算用在关键区域。\n\n设目标分布为 p，提议分布为 q，每个样本乘以权重 p(x)/q(x) 后再求平均，结果仍然无偏，前提是被积函数与 p 的乘积不为零的地方，q 也不能为零。p 或 q 只知道到一个常数倍时，可以把权重归一化，代价是引入会随样本增多而消失的偏差。\n\n## 在不同领域\n\n路径追踪按材质反射或光源方向选取光线，避免浪费在贡献很小的方向上。强化学习用新旧策略的概率之比，重新加权旧策略采集的数据。粒子滤波则在每个时间步反复使用这一思想。\n\n## 风险\n\nq 与被积函数和 p 的乘积越接近正比，方差越小；q 的尾部过轻时，少数样本会得到巨大权重，方差甚至可能无穷大。有效样本量可用来发现权重失衡，但数值好看也不能证明没有漏掉重要区域。\n\n## 参考\n\n- [Art Owen：Monte Carlo 教材第 9 章 Importance sampling](https://artowen.su.domains/mc/Ch-var-is.pdf)\n- [PBR Book：Importance Sampling](https://pbr-book.org/3ed-2018/Monte_Carlo_Integration/Importance_Sampling)\n- [Proximal Policy Optimization Algorithms](https://arxiv.org/abs/1707.06347)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 24
+}

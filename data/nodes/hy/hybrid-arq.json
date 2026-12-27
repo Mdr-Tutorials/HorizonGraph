@@ -1,0 +1,43 @@
+{
+  "id": "hybrid-arq",
+  "name": "Hybrid ARQ",
+  "aliases": [
+    "混合自动重传请求",
+    "混合自动重传",
+    "HARQ",
+    "Hybrid Automatic Repeat Request"
+  ],
+  "abbreviation": "HARQ",
+  "type": "concept",
+  "ecosystems": [
+    "mobile-network-ecosystem"
+  ],
+  "domains": [
+    "telecommunications",
+    "information-theory"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "telecommunications-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "automatic-repeat-request",
+      "context": "仍以确认和重传为骨架，但重传的数据会与此前收到的副本合并译码。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "error-correcting-code",
+      "context": "每次传输都带纠错冗余，接收端先尝试纠错，失败才请求重传。"
+    }
+  ],
+  "summary": "把纠错编码与重传结合、合并多次接收结果再译码的差错控制方法。",
+  "description": "无线信道时好时坏。只靠纠错码，就得按最差情况预留冗余；只靠重传，一次没收对的数据又会被白白丢掉。混合自动重传请求（HARQ）把两者接在一起：先用带冗余的码字发送，译码失败时接收端保留这份“坏数据”，等重传到达后合并再译。\n\n## 两种合并方式\n\n- **Chase 合并**：重传内容与首传相同，接收端把几份信号叠加，等效信噪比随之提高。\n- **增量冗余**：重传时换一批校验比特，合并后相当于得到一个码率更低、纠错能力更强的码字。\n\n5G NR 采用后一种思路。编码后的比特写入循环缓冲区，“冗余版本”编号决定这次从哪个位置开始取；上下行都支持异步增量冗余 HARQ，何时重传由基站调度。\n\n## 与上层 ARQ 的分工\n\nHARQ 由 MAC 层与物理层配合完成，反应快，但并非万无一失。NR 的 RLC 层在确认模式下另有一套 ARQ，依据状态报告重传仍然缺失的数据段。两层名字相近，处理的对象和时间尺度都不同。\n\n等待确认需要往返时间。卫星链路时延很长，NR 因此允许按进程关闭下行 HARQ 反馈，不必等一个往返就能继续调度同一进程，可靠性则要靠其他手段补足。\n\n## 参考\n\n- [ETSI TS 138 300 V18.5.0：NR 总体描述（5.2.5.4、6.3.3、16.14）](https://www.etsi.org/deliver/etsi_ts/138300_138399/138300/18.05.00_60/ts_138300v180500p.pdf)\n- [ETSI TS 138 212 V18.6.0：NR 复用与信道编码（5.4 速率匹配）](https://www.etsi.org/deliver/etsi_ts/138200_138299/138212/18.06.00_60/ts_138212v180600p.pdf)\n- [NVIDIA Aerial 文档：HARQ](https://docs.nvidia.com/aerial/sls/guide/harq)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 14
+}

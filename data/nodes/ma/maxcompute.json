@@ -1,0 +1,58 @@
+{
+  "id": "maxcompute",
+  "name": "MaxCompute",
+  "aliases": [
+    "MaxCompute 大数据计算服务",
+    "阿里云 MaxCompute",
+    "云原生大数据计算服务",
+    "ODPS"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "public-cloud-ecosystem",
+    "big-data-ecosystem"
+  ],
+  "domains": [
+    "data-engineering",
+    "cloud-infrastructure"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-product"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "aliyun",
+      "context": "阿里云自研并对外提供的大数据产品，账号、权限与计费都在阿里云体系内。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "data-warehouse"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "storage-compute-disaggregation",
+      "context": "存储与计算资源可以分别扩缩，用户不必按峰值预先配齐机器。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "data-masking",
+      "context": "提供动态脱敏，在数据从存储层读出时按策略做掩码、散列或取整。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "apache-calcite",
+      "context": "MaxCompute 用 Calcite 做基于代价的查询优化。"
+    }
+  ],
+  "summary": "阿里云自研的全托管云数据仓库与大数据计算服务。",
+  "description": "MaxCompute 原名 ODPS，老文章和代码里的 odps 往往指的就是它。用户不需要自己搭 Hadoop 集群，把数据存进项目、提交 SQL，资源调度、扩容和运维由平台承担。\n\n## 组成与用法\n\n产品分为存储层、计算层和运维管控层，采用无服务器形态，存储与计算可独立伸缩。日常使用以 SQL 为主，也能运行 Spark、MapReduce 等作业；面向 Python 用户的 MaxFrame 提供兼容 Pandas 的接口。项目（Project）既是组织表、函数和资源的单位，也是授权的重要边界。\n\n开发者通常通过 DataWorks 编排同步与调度任务，用 Hologres 加速交互式查询，再由 Quick BI 出报表。这几款产品分工不同，初学者容易把 DataWorks 当成计算引擎，其实真正执行 SQL 的是 MaxCompute。\n\n## 适用与不适用\n\n它最初以离线批处理见长，后来陆续加入增量表、增量物化视图和查询加速，把范围扩展到近实时分析。即便如此，它面向的仍是分析型负载：高并发的单行读写、需要短事务的订单系统，应当交给 OLTP 数据库。\n\n## 参考\n\n- [阿里云帮助中心：什么是 MaxCompute](https://help.aliyun.com/zh/maxcompute/user-guide/what-is-maxcompute)\n- [Alibaba Cloud Documentation：What is MaxCompute?](https://www.alibabacloud.com/help/en/maxcompute/user-guide/what-is-maxcompute)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://help.aliyun.com/zh/maxcompute/user-guide/what-is-maxcompute",
+  "abstraction_level": "application_tool",
+  "popular": 46
+}

@@ -1,0 +1,48 @@
+{
+  "id": "imitation-learning",
+  "name": "Imitation Learning",
+  "aliases": [
+    "模仿学习",
+    "示教学习",
+    "示范学习",
+    "Learning from Demonstration"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "robotics-ecosystem"
+  ],
+  "domains": [
+    "reinforcement-learning",
+    "robotics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "reinforcement-learning-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "supervised-learning",
+      "context": "行为克隆把专家的状态与动作对当作带标签样本，直接训练从观察到动作的映射。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "inverse-reinforcement-learning",
+      "context": "模仿学习中的一条路线先借助它从示范恢复奖励，再求解策略，而不是直接拟合动作。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "offline-reinforcement-learning",
+      "context": "两者都可只凭既有数据得到策略；离线强化学习利用奖励标注，力求优于数据中的行为，而非复现它。"
+    }
+  ],
+  "summary": "让智能体从专家示范中学会决策，而不依赖人工设计的奖励。",
+  "description": "教机器人叠衣服，很难写清每个动作该得多少分，亲手示范几十遍反而容易。模仿学习就是从这类专家演示中学出策略，适合“做给你看”比“定义奖励”更省力的任务。\n\n## 行为克隆与误差累积\n\n最简单的办法是行为克隆：把专家在各种状态下的动作当成标签，做监督学习。问题在于学生一旦偏离专家路线，就会遇到训练数据里从未出现的状态，于是错上加错。理论分析表明，在最坏情况下，额外代价随任务步数按平方增长。\n\n## DAgger\n\n2011 年提出的 DAgger（数据集聚合）让学生自己上场，再请专家为它实际走到的状态标注正确动作，把新数据并入旧数据后重新训练，如此反复。训练分布因此逐渐贴近学生真正会遇到的情形。代价是专家必须随时可问，且让尚不成熟的策略在真实车辆或机器人上运行可能有危险。\n\n## 边界\n\n示范数据的质量与覆盖面决定上限，单纯模仿一般难以超过专家，也不知道专家为什么这样做。若要从示范中反推专家追求的目标，那是逆强化学习的任务；它有时也被归在模仿学习的大类之下。实践中常先模仿得到可用的初始策略，再用强化学习继续改进。\n\n## 参考\n\n- [Osa 等：An Algorithmic Perspective on Imitation Learning](https://arxiv.org/abs/1811.06711)\n- [Ross、Gordon、Bagnell：DAgger 论文](https://arxiv.org/abs/1011.0686)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 44
+}

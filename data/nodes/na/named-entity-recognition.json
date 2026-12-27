@@ -1,0 +1,47 @@
+{
+  "id": "named-entity-recognition",
+  "name": "Named Entity Recognition",
+  "abbreviation": "NER",
+  "aliases": [
+    "命名实体识别",
+    "NER",
+    "实体识别",
+    "Named Entity Tagging"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "natural-language-processing",
+    "knowledge-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "natural-language-processing-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "natural-language-processing"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "f1-score",
+      "context": "按完整实体是否同时找对边界和类别来计算精确率、召回率及 F1。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "conditional-random-field",
+      "context": "常用条件随机场对整句标签联合打分，避免出现前后矛盾的实体边界。"
+    }
+  ],
+  "summary": "从文本中找出人名、地名、机构名等片段并标注类别。",
+  "description": "新闻里写“张伟昨天从北京飞往联合国总部”，命名实体识别要圈出“张伟”“北京”“联合国”，并分别标为人物、地点和机构。任务包含两件事：确定片段的起止，再判断类型。1995 年的第六届消息理解会议（MUC-6）把它设为独立任务，除上述三类外还标注时间、货币和百分比。医学、法律等领域会另行定义药品、法条这样的类别。\n\n## 标注成序列\n\n一个实体可能占好几个词，所以常把它转成逐词打标签。BIO 方案中，B 表示某类实体的开头，I 表示内部，O 表示不属于任何实体，片段识别由此变成序列标注。方法先后经历手写规则与词表、隐马尔可夫模型和条件随机场，再到双向 LSTM 以及微调 BERT 等预训练模型。\n\n## 容易低估的地方\n\n中文没有空格和大小写提示，“南京市长江大桥”从哪里断开会直接影响结果。同一个名字在不同句子里类别也会变，“华盛顿”可以是人、城市或政府。评价以整个实体为单位，只标对一半要算错。\n\n它只负责“这段文字是一个机构名”，不回答“这个机构是数据库里的哪一条”。后者要靠实体链接，而把多份记录归并为同一对象属于实体解析。\n\n## 参考\n\n- [Jurafsky 与 Martin：Sequence Labeling for Parts of Speech and Named Entities（第 18 章）](https://web.stanford.edu/~jurafsky/slp3/18.pdf)\n- [Grishman 与 Sundheim：Message Understanding Conference-6: A Brief History](https://aclanthology.org/C96-1079/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 34
+}

@@ -1,0 +1,51 @@
+{
+  "id": "beam-vm",
+  "name": "BEAM",
+  "aliases": [
+    "BEAM 虚拟机",
+    "Erlang 虚拟机",
+    "Erlang VM"
+  ],
+  "type": "architecture",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "programming-languages",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "virtual-machine"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "actor",
+      "context": "语言层面的进程各自独立，只通过消息通信，由它承载执行。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "bytecode",
+      "context": "执行由 Erlang、Elixir 等编译得到的 BEAM 指令。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "jit",
+      "context": "OTP 24 起由 BeamAsm 在加载模块时把指令译成机器码。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "copying-garbage-collection",
+      "context": "每个进程的堆单独回收，采用分代的半空间复制算法。"
+    }
+  ],
+  "summary": "执行 Erlang、Elixir 程序的虚拟机，擅长承载海量轻量进程。",
+  "description": "BEAM 是 Erlang 运行时系统中负责执行用户代码的虚拟机，Elixir、Gleam 等语言也编译到它上面。它面向的是需要同时处理大量连接、又不能随便停机的服务。\n\n严格说来，BEAM 只管执行指令；进程、消息、分布式通信等由外围的运行时系统 ERTS 提供。日常说法往往用 BEAM 统称两者。它是寄存器机器：X 寄存器存放临时数据和函数参数，Y 寄存器保存在栈帧中，供跨函数调用的数据使用。\n\n这里的“进程”不是操作系统进程，而是由运行时管理的轻量单位，占用内存很少。每个进程有自己的堆，垃圾回收按进程分别进行。函数调用和返回处都可以让出执行权，所以一段长计算不会一直霸占调度器。\n\n从 OTP 24 开始，BeamAsm 会在加载模块时把指令翻译成机器码，起初只支持 x86-64，OTP 25 又加入 AArch64。它几乎不做跨指令优化，主要收益来自省去解释时的分派开销，因此密集数值计算仍不是强项。它与数据处理框架 Apache Beam、解码算法束搜索只是名称相近。\n\n## 参考\n\n- [Erlang/OTP 博客：BEAM 简介](https://www.erlang.org/blog/a-brief-beam-primer/)\n- [Erlang 文档：BeamAsm](https://www.erlang.org/doc/apps/erts/beamasm.html)\n- [Erlang 文档：垃圾回收](https://www.erlang.org/doc/apps/erts/garbagecollection.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "runtime_vm",
+  "popular": 30
+}

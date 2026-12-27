@@ -1,0 +1,56 @@
+{
+  "id": "epipolar-geometry",
+  "name": "Epipolar Geometry",
+  "aliases": [
+    "对极几何",
+    "极几何",
+    "核面几何"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "computer-vision",
+    "mathematics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "computer-vision-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "singular-value-decomposition",
+      "context": "八点法用奇异值分解求最小二乘解，并把估计矩阵强制降为秩 2。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "homogeneous-coordinates",
+      "context": "图像点写成齐次坐标后，两视图约束可表示为 x'ᵀFx=0 的双线性形式。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ransac",
+      "context": "由含误匹配的点对估计基础矩阵时，用随机抽样剔除外点。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "stereo-vision",
+      "context": "理解极线约束后，才能明白双目校正为何能把匹配搜索压缩到同一行。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "structure-from-motion",
+      "context": "两视图位姿恢复与匹配的几何验证都建立在本质矩阵和基础矩阵之上。"
+    }
+  ],
+  "summary": "描述同一场景两幅视图之间投影关系的几何约束。",
+  "description": "在左图上选定一个点，它在右图的哪里？只看左图无法知道该点有多远，但它必定位于从左相机出发的一条射线上；这条射线投到右图是一条直线，称为极线。对应点只可能落在极线上，二维搜索于是变为一维。这就是对极约束。\n\n两个相机中心的连线叫基线，基线与各像平面的交点是极点，三维点和两个相机中心确定极平面。同一幅图中的所有极线都经过极点；极点也可能落在画面之外。\n\n## 两个矩阵\n\n- **本质矩阵 E** 用于内参已知的归一化坐标，由相对旋转与平移方向决定，有 5 个自由度，秩为 2。分解 E 可以得到相机的相对位姿，但平移长度不可知。\n- **基础矩阵 F** 直接作用于像素坐标，把内参也包含进来，有 7 个自由度，秩同样为 2。未标定时也能由匹配点估计，常见的是八点法；先对坐标作平移和缩放归一化，数值会稳定得多。\n\n约束只说明对应点在哪条线上，不能证明某个匹配正确，因为错误匹配也可能恰好落在线上。当所选点都处于同一平面时，基础矩阵的估计会退化；相机只旋转不平移时则没有基线，也就无从三角化深度。\n\n## 参考\n\n- [Stanford CS231A 讲义：Epipolar Geometry](https://web.stanford.edu/class/cs231a/course_notes/03-epipolar-geometry.pdf)\n- [OpenCV 教程：Epipolar Geometry](https://docs.opencv.org/4.x/da/de9/tutorial_py_epipolar_geometry.html)\n- [Multiple View Geometry in Computer Vision（教材主页）](https://www.robots.ox.ac.uk/~vgg/hzbook/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 16
+}

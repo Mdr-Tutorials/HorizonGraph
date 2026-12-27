@@ -1,0 +1,41 @@
+{
+  "id": "decision-table-testing",
+  "name": "Decision Table Testing",
+  "aliases": [
+    "决策表测试",
+    "判定表测试",
+    "判定表法",
+    "决策表法"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "devops_tooling"
+  ],
+  "domains": [
+    "software-testing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "software-testing-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "black-box-testing",
+      "context": "从业务规则推导条件组合与预期动作，不依赖代码内部结构。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "test-case",
+      "context": "把表中每一列可行规则转成至少一个用例，条件作输入，动作作预期结果。"
+    }
+  ],
+  "summary": "把条件组合与对应动作列成表格，再逐条规则设计用例的测试技术。",
+  "description": "有些功能的难点不在单个输入，而在多个条件如何共同决定结果，例如会员身份、订单金额和优惠券是否能叠加。决策表测试把这类逻辑整理成表：上半部分的行是条件，下半部分的行是动作，每一列是一条规则，表示一种条件取值组合以及应当发生的动作。\n\n## 使用步骤\n\n先列出条件和动作，再枚举组合。n 个只有真假两种取值的条件，完整的表有 2 的 n 次方列。随后删去不可能出现的组合；如果某个条件在特定规则下不影响结果，可以把相应的列合并，并标为“无关”。最后让每一列可行规则至少被一个用例执行，覆盖率就是已执行列数除以可行列数。\n\n## 价值与代价\n\n列表过程本身就能发现需求漏洞：某个组合没有写明动作，或者两条规则互相矛盾，往往在写用例之前就暴露出来。代价是列数随条件数量指数增长，条件较多时要化简表格，或按风险挑选规则。合并列也有风险，“无关”只是规格上的判断，实现未必真的没有用到那个条件。\n\n它与决策覆盖率只差几个字，含义却不同。决策覆盖率是白盒指标，统计代码里每个判断的真假结果是否都执行过；决策表来自业务规则，写代码之前就可以画出来。\n\n## 参考\n\n- [ISTQB CTFL 大纲 v4.0.1（PDF）](https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf)\n- [奥斯陆大学 IN3240：决策表测试等黑盒技术讲义](https://www.uio.no/studier/emner/matnat/ifi/IN3240/v26/forelesninger/chapter-4-part-2.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 33
+}

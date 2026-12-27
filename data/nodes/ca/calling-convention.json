@@ -1,0 +1,48 @@
+{
+  "id": "calling-convention",
+  "name": "Calling Convention",
+  "aliases": [
+    "调用约定",
+    "调用规约",
+    "调用惯例",
+    "函数调用约定"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "native-cpp-ecosystem",
+    "languages_runtimes"
+  ],
+  "domains": [
+    "systems-programming",
+    "compilers"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-mechanism"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "abi",
+      "context": "它规定函数调用这一部分，ABI 还包括数据布局、目标文件格式等内容。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "call-stack",
+      "context": "寄存器放不下的参数和需要保存的寄存器放在调用栈上，约定还规定由谁清理这段栈空间。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "foreign-function-interface",
+      "context": "跨语言调用前要先让双方在参数传递和栈清理上取得一致。"
+    }
+  ],
+  "summary": "规定函数调用时参数、返回值和寄存器怎样交接的约定。",
+  "description": "函数调用在源代码里只是一行，到了机器层面却要回答一串问题：第一个参数放在哪个寄存器，放不下的怎么压栈，返回值从哪里取，哪些寄存器用完要恢复原样，栈由谁清理。调用约定就是对这些问题的统一回答。调用者和被调用者可能由不同编译器、不同语言生成，只要遵守同一约定就能配合。\n\n## 两个对照\n\n32 位 x86 时代，微软编译器支持多种约定。__cdecl 由调用者清理栈，因此能支持参数个数可变的函数；__stdcall 由被调用者清理，Windows API 多用它。两边声明不一致时，栈指针会错位，程序往往在函数返回后才崩溃。\n\n64 位 Windows 上，默认约定把前四个整数参数放入 RCX、RDX、R8、R9，并要求调用者在栈上预留影子空间。Linux 等系统遵循 System V 的约定，前六个整数参数依次放入 RDI、RSI、RDX、RCX、R8、R9。所以同一颗 CPU 上，两个系统的机器码不能简单混用。\n\n## 什么时候会碰到\n\n写汇编、做跨语言绑定、阅读反汇编或排查崩溃时，都需要知道当前平台的约定。日常开发由编译器处理，不必手写。它只是 ABI 的一部分，结构体对齐、名字修饰、异常展开等另有规定；它也不是由 CPU 强制执行的，而是软件之间的协议。\n\n## 参考\n\n- [Microsoft Learn：Argument Passing and Naming Conventions](https://learn.microsoft.com/en-us/cpp/cpp/argument-passing-and-naming-conventions)\n- [Microsoft Learn：x64 calling convention](https://learn.microsoft.com/en-us/cpp/build/x64-calling-convention)\n- [Agner Fog：各编译器与操作系统的调用约定（PDF）](https://www.agner.org/optimize/calling_conventions.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "runtime_vm",
+  "popular": 30
+}

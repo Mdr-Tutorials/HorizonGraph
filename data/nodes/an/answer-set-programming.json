@@ -1,0 +1,44 @@
+{
+  "id": "answer-set-programming",
+  "name": "Answer Set Programming",
+  "abbreviation": "ASP",
+  "aliases": [
+    "回答集编程",
+    "回答集程序设计",
+    "答案集编程",
+    "ASP"
+  ],
+  "type": "concept",
+  "domains": [
+    "knowledge-engineering",
+    "formal-methods"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "knowledge-representation-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "logic-programming",
+      "context": "采用稳定模型语义，以模型而非查询证明作为答案。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dpll-algorithm",
+      "context": "许多回答集求解器的搜索过程是对 DPLL 的增强。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "constraint-programming",
+      "context": "两者都可声明式地求解组合搜索问题，建模语言和语义不同。"
+    }
+  ],
+  "summary": "用规则描述搜索问题，由求解器计算稳定模型得到解的声明式编程。",
+  "description": "排班、产品配置、规划这类问题有一个共同点：写清“什么样的结果算合格”不难，难的是在巨大的组合空间里找到它。回答集编程让人只写前一半，把搜索交给求解器。\n\n程序由形似 Prolog 的规则组成。常见写法分三步：用选择规则生成候选，用普通规则定义辅助概念，再用约束排除不合格的候选。程序的每一个稳定模型（也叫回答集）对应原问题的一个解；没有稳定模型就说明无解。\n\n## 求解过程\n\n带变量的程序先由“实例化”工具换成等价的无变量程序，再交给求解器。波茨坦大学 Potassco 项目的 clingo 就把负责实例化的 gringo 和负责求解的 clasp 合在一起。求解部分大量借用了布尔可满足性求解器的技术。\n\n## 与 Prolog 的区别\n\nProlog 从查询出发寻找证明，规则顺序会影响运行，还可能不终止；回答集求解器计算整个模型，其搜索算法原则上总会终止。不过二者有渊源：稳定模型语义当初就是在分析 Prolog 所用的“否定即失败”时提出的。\n\n实例化可能让程序规模急剧膨胀，变量取值范围很大时尤其明显，这是实际使用中的主要瓶颈。缩写 ASP 与微软的网页技术 Active Server Pages 相同，二者无关。\n\n## 参考\n\n- [Lifschitz：What Is Answer Set Programming?（AAAI 2008）](https://www.cs.utexas.edu/~vl/papers/wiasp.pdf)\n- [Potassco：clingo](https://potassco.org/clingo/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "popular": 14
+}

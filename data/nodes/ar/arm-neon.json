@@ -1,0 +1,44 @@
+{
+  "id": "arm-neon",
+  "name": "Arm Neon",
+  "aliases": [
+    "Arm Neon 指令集扩展",
+    "Neon 指令集",
+    "Advanced SIMD",
+    "ASIMD",
+    "高级 SIMD 扩展"
+  ],
+  "type": "architecture",
+  "ecosystems": [
+    "arm-ecosystem",
+    "embedded-ecosystem"
+  ],
+  "domains": [
+    "computer-architecture",
+    "embedded-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "hardware-architecture-platform"
+    },
+    {
+      "relation_type": "extends",
+      "target_id": "arm",
+      "context": "在 Arm 标量指令之外增加一组 128 位向量寄存器与并行运算指令。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "simd-architecture",
+      "context": "一条指令同时处理寄存器中排好的多个同类型元素，向量宽度固定为 64 或 128 位。"
+    }
+  ],
+  "summary": "Arm 架构的 128 位定长 SIMD 扩展，正式名称为 Advanced SIMD。",
+  "description": "Neon 是 Arm 架构里的 SIMD（单指令多数据）扩展，在架构文档中的正式名称是 Advanced SIMD。图像、音视频编解码、信号处理和 3D 图形里大量存在“对一串同类数据做同一种运算”的循环，逐个元素计算会浪费处理器的数据通路；Neon 把多个元素装进一个宽寄存器，用一条指令一起算完。\n\n## 寄存器与数据类型\n\n寄存器被看作由同类型元素组成的向量，元素可以是 8 至 64 位的有符号或无符号整数，也可以是浮点数。两代执行状态的寄存器组织不同：Armv7-A 与 AArch32 有 32 个 64 位寄存器 D0–D31，也可以看成 16 个 128 位寄存器 Q0–Q15；AArch64 则提供 32 个 128 位寄存器 V0–V31，并支持向量双精度浮点。因此，一个 128 位寄存器可以同时容纳 16 个 8 位整数或 4 个单精度浮点数。\n\n程序员通常不必写汇编：可以依靠编译器自动向量化，也可以使用 `arm_neon.h` 中的内建函数（intrinsics），由编译器负责分配寄存器。\n\n## 与 SVE 的区别\n\nSVE（可伸缩向量扩展）不是“更宽的 Neon”，而是 Armv8-A 的另一套可选扩展，使用独立的指令编码。Neon 的向量宽度写死在指令里；SVE 允许硬件在 128 到 2048 位之间选择宽度，并用谓词寄存器控制哪些元素参与运算，所以循环尾部不必另写一段标量代码。另外，数据库产品 Neon 与本词条只是重名。\n\n## 参考\n\n- [Arm Community：Arm Neon programming quick reference](https://community.arm.com/arm-community-blogs/b/operating-systems-blog/posts/arm-neon-programming-quick-reference)\n- [ACLE：Arm Neon Intrinsics Reference](https://arm-software.github.io/acle/neon_intrinsics/advsimd.html)\n- [Arm Learning Paths：SVE 基础](https://learn.arm.com/learning-paths/servers-and-cloud-computing/sve/sve_basics/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 32
+}

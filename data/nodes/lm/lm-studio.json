@@ -1,0 +1,52 @@
+{
+  "id": "lm-studio",
+  "name": "LM Studio",
+  "aliases": [
+    "LM Studio 本地模型桌面应用",
+    "LMStudio"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "open-source-ai-ecosystem",
+    "llm-agent-ecosystem"
+  ],
+  "domains": [
+    "mlops",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-serving-and-app-tool"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "llamacpp",
+      "context": "在各桌面平台上以 llama.cpp 作为推理引擎运行 GGUF 模型。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "apple-mlx",
+      "context": "在 Apple 芯片的 Mac 上可用基于 MLX 的引擎运行模型。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "ollama",
+      "context": "都用于在个人电脑上下载并运行开源大模型，且提供本地接口。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "mcp",
+      "context": "可作为 MCP 客户端安装服务器，供本地模型调用工具。"
+    }
+  ],
+  "summary": "在个人电脑上下载、运行大语言模型并与之对话的桌面应用。",
+  "description": "想在自己的电脑上试用开源大模型，又不愿折腾命令行，LM Studio 是常见选择。它提供图形界面：搜索模型、下载、加载、聊天都在同一个窗口里完成，支持 macOS、Windows 和 Linux，模型主要来自 Hugging Face。\n\n## 底下是谁在算\n\n应用本身不实现推理算法，而是调用现成的引擎。各平台都可用 llama.cpp 运行 GGUF 格式的模型；在搭载 Apple 芯片的 Mac 上，还可选用 MLX 引擎。因此同一模型往往有几种文件可下，要按平台和内存大小挑选量化版本。\n\n## 当作本地服务\n\n它能启动一个本地服务器，提供兼容 OpenAI 的接口。已有程序把基础地址改到本机，就能换用本地模型。不需要界面的场合，可以使用命令行工具 `lms` 和后台程序 llmster。它还能作为 MCP 客户端，让本地模型调用外部工具。\n\n## 隐私与限制\n\n模型下载好之后可以完全离线使用，聊天内容和拖入的文档都留在本机；搜索、下载模型仍需联网。能跑多大的模型取决于内存和显存，官方建议至少 16 GB 内存，且不支持 Intel 芯片的 Mac。\n\n与同类工具 Ollama 相比，LM Studio 更偏图形界面。它的应用本体并非开源软件，公司 Element Labs 的条款禁止修改和反编译一类行为，但 MLX 引擎等组件以 MIT 许可证公开。\n\n## 参考\n\n- [LM Studio 文档首页](https://lmstudio.ai/docs/app)\n- [LM Studio 文档：离线使用](https://lmstudio.ai/docs/app/offline)\n- [mlx-engine 仓库](https://github.com/lmstudio-ai/mlx-engine)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://lmstudio.ai/docs/app",
+  "abstraction_level": "application_tool",
+  "popular": 45
+}

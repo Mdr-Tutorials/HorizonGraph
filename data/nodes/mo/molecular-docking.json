@@ -1,0 +1,41 @@
+{
+  "id": "molecular-docking",
+  "name": "Molecular Docking",
+  "aliases": [
+    "分子对接",
+    "蛋白质-配体对接",
+    "Protein-Ligand Docking"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "computational-biology",
+    "computational-chemistry"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "bioinformatics-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "force-field",
+      "context": "基于力场的打分函数用范德华、静电等能量项估计配体与受体结合的强弱。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "monte-carlo-method",
+      "context": "一类随机搜索会不断微调配体的位置和构象，并按概率准则决定是否接受改动。"
+    }
+  ],
+  "summary": "预测两个分子以什么姿势结合，并估计结合强弱的计算方法。",
+  "description": "药物分子通常要嵌进蛋白质表面的口袋才能起作用。分子对接就是在已知两者结构的前提下，计算小分子会以什么位置、朝向和构象结合，并给出一个分数。对接的对象也可以是两个蛋白质，不过最常见的是蛋白质与小分子配体。\n\n## 两个组成部分\n\n- 采样：生成大量可能的结合姿势。配体可以平移、转动，可旋转的化学键还能扭转，组合数很大，所以要用系统搜索、蒙特卡洛或遗传算法等办法探索。\n- 打分：给每个姿势估计结合强弱，得分最好的作为预测结果。打分函数大致分三类：基于力场、由实验数据拟合的经验式，以及由已知复合物统计得到的知识式。\n\n早期方法把两边都当作刚体。现在多数程序允许配体改变形状，蛋白质则常保持不动或只放开少数侧链，因为让整个蛋白都运动代价太高。\n\n## 主要用途\n\n一是预测单个分子的结合方式，为修改结构提供依据；二是虚拟筛选，对大量化合物逐个打分排序。常见的开源程序有 AutoDock Vina。\n\n## 怎样看待结果\n\n预测姿势一般比预测结合强度可靠。分数为了速度做了许多近似，对溶剂作用和熵的处理较粗，不宜当成实测亲和力，也不宜拿来比较不同靶点。配体结合还可能诱使蛋白质变形，用错受体构象就会得到错误的姿势。它给出的是静态姿势，不描述分子怎样进出口袋，那属于分子动力学的问题。\n\n## 参考\n\n- [Advances and Challenges in Protein-Ligand Docking（综述）](https://pmc.ncbi.nlm.nih.gov/articles/PMC2996748/)\n- [AutoDock Vina 文档](https://autodock-vina.readthedocs.io/en/latest/introduction.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 42
+}

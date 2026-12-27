@@ -1,0 +1,40 @@
+{
+  "id": "union-type",
+  "name": "Union Type",
+  "aliases": [
+    "联合类型",
+    "并集类型",
+    "Union Types"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "type-system"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "subtyping",
+      "context": "A 与 B 都是 A | B 的子类型，因此任一成员的值可直接使用。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "control-flow-analysis",
+      "context": "运行时判断之后，编译器据此在各分支把类型收窄为具体成员。"
+    }
+  ],
+  "summary": "表示一个值可以是几种类型之一，通常写作 A | B。",
+  "description": "联合类型描述“或者是这个，或者是那个”的值。例如编号既可能是数字也可能是字符串，写成 `number | string`，就比放弃检查的任意类型准确得多。\n\n编译器只允许使用所有成员共有的操作。想调用字符串特有的方法，要先用条件判断排除其他可能，编译器会随之把变量的类型收窄。TypeScript 大量使用这种写法；Scala 3 内置了 `A | B`；Python 的类型注解也可以用竖线表示，效果等同于 `Union[X, Y]`。\n\n它容易与两个概念混淆。代数数据类型中的和类型带有标签，每个分支都有自己的构造器，即使两个分支装的数据类型相同也能分清；联合类型没有标签，`string | string` 就是 string。TypeScript 的“可辨识联合”是在每个成员里放一个取值固定的字段，手工补上标签。C 语言的 union 则是内存布局：各成员共用同一块存储，编译器不记录当前存的是哪一个，误读的风险由程序员承担。\n\n与它对偶的是交叉类型 `A & B`，表示一个值同时满足两种类型，拥有双方的全部成员，常用来组合对象类型。\n\n## 参考\n\n- [TypeScript 手册：Everyday Types](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html)\n- [Scala 3 参考：Union Types](https://docs.scala-lang.org/scala3/reference/new-types/union-types.html)\n- [PEP 604：以 X | Y 书写联合类型](https://peps.python.org/pep-0604/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

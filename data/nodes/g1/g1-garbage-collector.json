@@ -1,0 +1,56 @@
+{
+  "id": "g1-garbage-collector",
+  "name": "G1 Garbage Collector",
+  "abbreviation": "G1",
+  "aliases": [
+    "G1 垃圾回收器",
+    "G1 收集器",
+    "G1 GC",
+    "Garbage-First"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "jvm-ecosystem"
+  ],
+  "domains": [
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-mechanism"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "hotspot-jvm"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "copying-garbage-collection",
+      "context": "回收时把选中区域内的存活对象疏散到新区域，同时完成整理。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "generational-hypothesis",
+      "context": "堆在逻辑上分为年轻代与老年代，回收工作集中在年轻代。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "stop-the-world",
+      "context": "对象疏散以及标记的收尾阶段在应用暂停期间进行。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "zgc",
+      "context": "G1 兼顾吞吐与延迟，ZGC 以更短的停顿为首要目标，可按负载选择。"
+    }
+  ],
+  "summary": "把堆划成等大区域，优先回收垃圾最多区域的 HotSpot 默认垃圾回收器。",
+  "description": "Garbage-First（G1）是 HotSpot 虚拟机中的一种垃圾回收器，面向多处理器和较大的堆。它想在吞吐与停顿之间取得平衡：用户给出停顿时间目标，回收器据此决定每次做多少工作。\n\n## 区域与停顿预测\n\nG1 把堆切成许多大小相等的区域，每个区域按需充当伊甸区、幸存区或老年代，各代在内存中不必连续。回收时把选中区域的存活对象复制到新区域，原区域随即空出，整理也就顺带完成。G1 根据以往停顿的统计估算成本，优先挑选垃圾多、回收划算的老年代区域，名称由此而来。跨区域的引用记录在记忆集中，使回收不必扫描整个堆。\n\n老年代占用达到阈值后，G1 与应用并发地标记存活对象，随后在若干次混合回收中逐步清理老年代。疏散对象仍然需要暂停应用；内存来不及回收时，还会退回到停顿较长的整堆压缩。\n\n## 默认状态与边界\n\nJDK 9 起，G1 成为服务器级环境的默认回收器，单处理器或内存较小的机器当时仍会选用 Serial；JDK 27 把 G1 改为所有环境的默认值。停顿目标是尽量满足的软目标，不是实时保证，设得过低会牺牲吞吐。体积很大的对象会作为巨型对象单独占用区域，数量多时容易引发问题。只求最高吞吐或亚毫秒停顿时，应比较 Parallel 或 ZGC。\n\n## 参考\n\n- [Oracle JDK 25 GC 调优指南：Garbage-First (G1) Garbage Collector](https://docs.oracle.com/en/java/javase/25/gctuning/garbage-first-g1-garbage-collector1.html)\n- [JEP 248：Make G1 the Default Garbage Collector](https://openjdk.org/jeps/248)\n- [JEP 523：Make G1 the Default Garbage Collector in All Environments](https://openjdk.org/jeps/523)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "runtime_vm",
+  "popular": 44
+}

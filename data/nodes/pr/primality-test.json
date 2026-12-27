@@ -1,0 +1,40 @@
+{
+  "id": "primality-test",
+  "name": "Primality Test",
+  "aliases": [
+    "素性测试",
+    "质数判定",
+    "素数判定",
+    "素性检验",
+    "Primality Testing"
+  ],
+  "type": "concept",
+  "domains": [
+    "mathematics",
+    "cryptography",
+    "data-structures-and-algorithms"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "algorithm"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "modular-arithmetic",
+      "context": "Fermat 与 Miller–Rabin 测试都通过模幂运算检验同余式。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "sieve-of-eratosthenes",
+      "context": "只判断单个数时用素性测试；要列出一段范围内的全部素数时用筛法。"
+    }
+  ],
+  "summary": "判断一个整数是否为素数、但不必求出其因子的算法。",
+  "description": "给定一个几百位的整数，怎样知道它是不是素数？逐个试除到平方根，步数随位数指数增长，根本算不完。素性测试利用素数特有的数论性质给出快得多的答案，而且通常不会顺带告诉你合数的因子。\n\n最初的想法来自费马小定理：若 n 是素数，则 `a^(n-1) ≡ 1 (mod n)`。反过来却不成立，卡迈克尔数能骗过所有与它互素的底数 a。\n\n## Miller–Rabin\n\n它把 n−1 写成 `2^s·d`，检查更严格的一串条件。只要找到一个不满足条件的底数，n 必是合数；若 n 是合数，随机底数蒙混过关的概率不超过四分之一，重复多轮就能把误判率压到很低。所以它判“合数”时一定正确，判“素数”时只是极可能正确。美国标准 FIPS 186-5 在生成数字签名所用的素数时采用这种测试，可在其后追加一次 Lucas 测试。\n\n## AKS\n\n2002 年公布、2004 年发表于《数学年刊》的 AKS 算法，首次给出不依赖未证明猜想的确定性多项式时间判定。它的意义主要在理论上，实际软件仍普遍使用更快的概率测试。\n\n不要把它与整数分解混为一谈：判断素性有高效算法，而一般大整数的分解至今没有已知的经典多项式时间算法。\n\n## 参考\n\n- [Agrawal、Kayal、Saxena：PRIMES is in P（Annals of Mathematics）](https://annals.math.princeton.edu/2004/160-2/p12)\n- [NIST：FIPS 186-5](https://csrc.nist.gov/pubs/fips/186-5/final)\n- [CP-Algorithms：Primality tests](https://cp-algorithms.com/algebra/primality_tests.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "popular": 25
+}

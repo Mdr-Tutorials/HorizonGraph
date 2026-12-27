@@ -1,0 +1,34 @@
+{
+  "id": "tf-idf",
+  "name": "TF-IDF",
+  "display_secondary": "Term Frequency-Inverse Document Frequency",
+  "aliases": [
+    "词频-逆文档频率",
+    "词频逆文档频率",
+    "Term Frequency-Inverse Document Frequency",
+    "TFIDF",
+    "tf–idf"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "information-retrieval",
+    "natural-language-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "information-retrieval-concept"
+    }
+  ],
+  "summary": "用词频乘以逆文档频率，衡量一个词对某篇文档的重要性。",
+  "description": "TF-IDF 是一种给词语打权重的方法。直接数词有个毛病：“的”“是”这类词处处高频，却说明不了文档主题。TF-IDF 的想法是，一个词在本文中出现得多、在整个文档集合中却少见，才最能代表这篇文档。\n\n## 计算\n\n权重是两部分的乘积：\n\n- 词频 TF：词在文档中的出现次数，常取对数压缩，因为出现 100 次并不意味着重要 100 倍。\n- 逆文档频率 IDF：文档总数除以含有该词的文档数，再取对数。每篇都有的词，IDF 为 0。\n\n例如在 37 部莎士比亚戏剧中，“Romeo”只出现在一部里，IDF 约为 1.57；“good”部部都有，IDF 为 0，对区分剧目没有帮助。\n\nIDF 的思想出自 Karen Spärck Jones 1972 年的论文。实际工具的公式往往不同：scikit-learn 默认做平滑并加 1，之后再按向量长度归一化，所以手算结果和库的输出对不上通常不是错误。\n\n## 用途与局限\n\n它常用于检索排序、关键词提取和传统文本分类的特征。局限在于只统计词面，既不考虑词序，也不知道“电脑”和“计算机”是一个意思。权重还依赖所用的文档集合，换一批语料，同一个词的 IDF 就会变化。做检索排序时，如今更常见的词面基线是同一思路下的 BM25。\n\n## 参考\n\n- [Speech and Language Processing 第 11 章：词项加权 tf-idf 与 BM25](https://web.stanford.edu/~jurafsky/slp3/11.pdf)\n- [scikit-learn 用户指南：Feature extraction](https://scikit-learn.org/stable/modules/feature_extraction.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 43
+}

@@ -1,0 +1,57 @@
+{
+  "id": "hyperliquid",
+  "name": "Hyperliquid",
+  "aliases": [
+    "Hyperliquid 链上永续合约交易网络",
+    "Hyperliquid L1"
+  ],
+  "type": "protocol",
+  "ecosystems": [
+    "web3-blockchain-ecosystem",
+    "electronic-trading-ecosystem"
+  ],
+  "domains": [
+    "blockchain-and-web3",
+    "electronic-trading"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "blockchain-protocol"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "evm",
+      "context": "HyperEVM 提供通用合约环境，与交易模块共享同一共识。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "hotstuff",
+      "context": "其共识算法 HyperBFT 受 HotStuff 及后续工作启发，并针对端到端延迟优化。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "limit-order-book",
+      "context": "每种资产在链上维护一本订单簿，按价格优先、时间优先撮合。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "margin-finance",
+      "context": "清算模块记录各地址的保证金与持仓，支持全仓和逐仓两种方式。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "proof-of-stake",
+      "context": "验证者按所获委托质押的 HYPE 比例参与出块。"
+    }
+  ],
+  "summary": "把永续合约与现货订单簿撮合直接写入链状态的专用一层区块链。",
+  "description": "许多去中心化交易所要么用资金池定价，要么把订单簿放在链下服务器，只在成交后上链结算。Hyperliquid 选择为交易专门设计一条一层区块链，让挂单、撤单、成交和清算都成为链上状态的一部分，所有节点按共识确定的同一顺序执行。\n\n## 两个执行部分\n\n**HyperCore** 内置撮合与保证金逻辑。每种资产有一本订单簿，下单时检查一次保证金，成交时再对挂单一方检查一次，避免价格变动后出现抵押不足。区块内部的动作还会按类别排序，这一点与普通公链不同：共识层“认识”交易指令。\n\n**HyperEVM** 是通用合约环境。它不是另一条链，与 HyperCore 由同一共识保护，合约可以读取订单簿价格，也可以向其发送订单。官方文档将其标为 alpha 阶段。\n\n共识算法 HyperBFT 是 HotStuff 的变体，验证者依委托质押的权重出块。\n\n## 永续合约是什么\n\n永续合约是没有到期日的衍生品，买卖双方用保证金持有多头或空头头寸。保证金不足时，头寸会被强制平仓，损失可能很快发生。\n\n“链上订单簿”带来的是过程透明和规则统一，并不消除杠杆、预言机、软件缺陷以及验证者集中等风险。各地对加密衍生品的准入规定也不同，本词条只说明架构。\n\n## 参考\n\n- [Hyperliquid Docs：HyperCore 概览](https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/overview)\n- [Hyperliquid Docs：订单簿](https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/order-book)\n- [Hyperliquid Docs：HyperEVM](https://hyperliquid.gitbook.io/hyperliquid-docs/hyperevm)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://hyperliquid.gitbook.io/hyperliquid-docs",
+  "abstraction_level": "runtime_vm",
+  "popular": 30
+}

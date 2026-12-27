@@ -1,0 +1,34 @@
+{
+  "id": "axis-aligned-bounding-box",
+  "name": "Axis-Aligned Bounding Box",
+  "aliases": [
+    "轴对齐包围盒",
+    "轴对齐边界盒",
+    "AABB",
+    "AABB 包围盒"
+  ],
+  "abbreviation": "AABB",
+  "type": "concept",
+  "ecosystems": [
+    "graphics_gaming",
+    "game-runtime-ecosystem"
+  ],
+  "domains": [
+    "game-development",
+    "graphics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "game-runtime-concept"
+    }
+  ],
+  "summary": "边与坐标轴平行的最小包围盒，用来快速排除不相交的物体。",
+  "description": "判断两个上万面的模型是否碰撞，逐个三角形比较代价太高。常见的办法是先给每个物体套一个盒子：盒子都不相交，里面的东西肯定不相交，可以立刻跳过。轴对齐包围盒就是其中计算最省的一种，它的各边始终平行于坐标轴，二维中是矩形，三维中是长方体。\n\n## 只需比较大小\n\n一个 AABB 只用两个点就能表示：各坐标的最小值与最大值。两个盒子相交，当且仅当它们在每一条轴上的区间都重叠。三维情况下就是六次比较：`a.min ≤ b.max` 且 `a.max ≥ b.min`，对 x、y、z 各做一遍。不需要三角函数，也不需要乘法。点是否在盒内、光线是否穿过盒子，也有类似的快速判断。\n\n## 代价\n\n- 物体旋转后，盒子不能跟着转，必须重新计算范围，否则会包不住物体。\n- 细长的斜放物体会让盒子里出现大片空白，误报增多。改用有向包围盒（OBB）更贴合，但相交测试更复杂；包围球不受旋转影响，却同样可能不贴合。\n\n因此 AABB 通常只承担粗筛，物理引擎的宽相位阶段先用它找出可能相撞的物体对，再交给窄相位精确计算。把许多盒子分层组织起来，就得到层次包围盒等加速结构。\n\n目标检测里也有“边界框”，那是标注或预测图像中物体位置的结果；这里的包围盒服务于几何查询，两者用途不同。\n\n## 参考\n\n- [MDN：三维碰撞检测](https://developer.mozilla.org/en-US/docs/Games/Techniques/3D_collision_detection)\n- [Physically Based Rendering 第 4 版：包围盒](https://pbr-book.org/4ed/Geometry_and_Transformations/Bounding_Boxes)\n- [PhysX 文档：刚体碰撞与宽相位](https://nvidia-omniverse.github.io/PhysX/physx/5.4.1/docs/RigidBodyCollision.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 32
+}

@@ -1,0 +1,44 @@
+{
+  "id": "nuget",
+  "name": "NuGet",
+  "aliases": [
+    "NuGet 包管理器"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "dotnet-ecosystem"
+  ],
+  "domains": [
+    "language-tooling",
+    "software-supply-chain"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-and-build-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "package-manager"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "zip",
+      "context": ".nupkg 包就是改了扩展名的 ZIP 文件，内含程序集与描述清单。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dependency-lockfile",
+      "context": "可选择生成 packages.lock.json，记录完整的依赖闭包，使还原结果可重复。"
+    }
+  ],
+  "summary": ".NET 平台的包管理器，公共仓库是 nuget.org。",
+  "description": "NuGet 规定了 .NET 的软件包如何制作、托管和使用，并为这三个环节提供工具。日常说的“装个 NuGet 包”，就是从 nuget.org 或私有源下载别人发布的类库，加入自己的项目。\n\n## 包里有什么\n\n一个包是扩展名为 .nupkg 的 ZIP 文件，装有编译好的 DLL、相关文件和写明名称、版本与依赖的清单。同一个包可以为多个目标框架各放一份程序集，安装时只取与项目匹配的那份。\n\n## 依赖怎样解析\n\n现代项目把依赖写进项目文件的 PackageReference。NuGet 展开整张依赖图，同一个包只保留一个版本，并遵循几条规则：\n\n- 默认选择满足约束的最低版本，而不是最新版本。写 3.6.0 的意思是“不低于 3.6.0”。\n- 项目直接声明的版本优先于间接依赖带来的版本，因此可能造成降级。NuGet 会给出 NU1605 警告，.NET SDK 默认把它当作错误处理。\n- 使用 6.0.* 这样的浮动版本时，结果会随新版发布而变化，官方建议同时启用锁文件。\n\n## 其他要点\n\n命令行可以用 dotnet CLI 或 nuget.exe，Visual Studio 里有图形界面。项目采用 Apache 2.0 许可证，官方文档说明它由 .NET 基金会治理，微软是主要贡献者。它主要分发预先编译好的 .NET 程序集；需要按编译器和选项从源码构建的 C/C++ 库，另有 vcpkg、Conan 等专门工具。\n\n## 参考\n\n- [Microsoft Learn：What is NuGet](https://learn.microsoft.com/en-us/nuget/what-is-nuget)\n- [Microsoft Learn：依赖解析](https://learn.microsoft.com/en-us/nuget/concepts/dependency-resolution)\n- [Microsoft Learn：NuGet 生态与治理](https://learn.microsoft.com/en-us/nuget/policies/ecosystem)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.nuget.org/",
+  "abstraction_level": "application_tool",
+  "popular": 38
+}

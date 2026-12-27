@@ -1,0 +1,62 @@
+{
+  "id": "garak",
+  "name": "garak",
+  "aliases": [
+    "garak 大模型漏洞扫描器",
+    "Generative AI Red-teaming and Assessment Kit",
+    "NVIDIA garak"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "llm-agent-ecosystem",
+    "cybersecurity-ecosystem",
+    "python-ecosystem"
+  ],
+  "domains": [
+    "ai-safety",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "security-and-network-tool"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "nvidia"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "red-teaming",
+      "context": "自动发送对抗性提示并检测回复，把一部分红队测试变成可重复的扫描。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "python"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "owasp-top-10-for-llm-applications",
+      "context": "为探针标注 OWASP LLM Top 10 类别，可按风险编号选择测试并汇总结果。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "nemo-guardrails",
+      "context": "可把 NeMo Guardrails 应用设为扫描目标，检验加装护栏后的效果。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "promptfoo",
+      "context": "两者都能对大模型应用做自动化红队测试；garak 侧重漏洞探测，promptfoo 还覆盖日常提示评测。"
+    }
+  ],
+  "summary": "开源命令行工具，用成批探针扫描大模型应用的安全弱点。",
+  "description": "garak 是一款大语言模型漏洞扫描器，全称 Generative AI Red-teaming and Assessment Kit。官方把它比作大模型领域的 Nmap 或 Metasploit：给定一个模型或应用，它会成批发送试探性输入，看系统会不会以不希望的方式失败。项目在 NVIDIA 的 GitHub 组织下维护，采用 Apache 2.0 许可证。\n\n## 一次扫描怎样进行\n\n- **生成器**负责连接目标，可以是本地模型、云端接口或任意 REST 服务。\n- **探针**产生测试输入，涵盖越狱、提示注入、数据泄露、有害内容和编造软件包名等。\n- **检测器**逐条判断回复是否出现了探针所寻找的问题。\n- **变换器（buff）**可以在发送前改写或编码提示，扩大覆盖面。\n\n结果写入报告，同一提示可重复多次，因为模型输出带有随机性。探针还标注了 OWASP LLM Top 10 等分类，方便按风险筛选。\n\n## 怎样看结果\n\n命中表示某类输入在当时的设置下触发了问题，不直接等于可利用的漏洞，还需要人工确认影响。未命中也只说明这些探针没有成功。检测器自身会误判，换模型版本、系统提示或护栏后应重新扫描。\n\n扫描会产生大量请求和有害文本，应只针对获得授权的系统，并留意接口费用与服务条款。\n\n## 参考\n\n- [garak 论文](https://arxiv.org/abs/2406.11036)\n- [garak GitHub 仓库](https://github.com/NVIDIA/garak)\n- [garak 项目主页](https://garak.ai/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://garak.ai/",
+  "abstraction_level": "application_tool",
+  "popular": 22
+}

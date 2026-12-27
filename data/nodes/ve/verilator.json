@@ -1,0 +1,41 @@
+{
+  "id": "verilator",
+  "name": "Verilator",
+  "aliases": [
+    "Verilator 仿真器",
+    "Verilator 硬件仿真编译器"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "native-cpp-ecosystem",
+    "hardware_iot"
+  ],
+  "domains": [
+    "digital-design"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-and-content-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "verilog",
+      "context": "读取 Verilog 与 SystemVerilog 源码，并编译成可执行的仿真模型。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "linux-foundation",
+      "context": "项目由 Linux 基金会旗下的 CHIPS Alliance 指导，按社区方式开发。"
+    }
+  ],
+  "summary": "把 Verilog 设计编译成 C++ 或 SystemC 模型的开源仿真器。",
+  "description": "Verilator 是一款开源的 Verilog/SystemVerilog 仿真工具。它的特别之处在于做法更像编译器：不是逐个事件地解释硬件描述，而是先把设计优化并翻译成多线程的 C++ 或 SystemC 代码，再用普通 C++ 编译器生成可执行文件。处理器这类大设计要跑几百万乃至更多个时钟周期才能启动软件，仿真速度直接决定能测多少。\n\n## 使用方式\n\n输入设计后，工具先做代码检查，再输出 `.cpp` 与 `.h` 文件。用户可以写一小段 C++ 作为外壳，负责驱动时钟和输入；也可以用 `--binary` 选项直接生成可执行程序。生成的模型能记录波形和覆盖率。Verilator 也可以只做代码检查，不生成仿真程序。\n\n## 速度的代价\n\nVerilator 基本是两态仿真器，信号只取 0 和 1；四态仿真中的未知值 x 与高阻 z 只在有限情形下处理。遇到给变量赋 x 的语句，它改用常量或随机值代替，借随机初值引发的下游错误来暴露漏掉复位之类的问题，而代码里专门判断 x 的检查不会触发。官方也说明，若需要标注门级延迟的仿真或数模混合仿真，它可能不是合适的选择。\n\n项目构想于 1994 年的 DEC 公司，后来由 Wilson Snyder 长期主导开发，以 LGPL 第 3 版或 Artistic 2.0 许可发布，目前由 CHIPS Alliance 指导。\n\n## 参考\n\n- [Veripool：Verilator 项目主页](https://veripool.org/verilator)\n- [Verilator 手册：Input Languages（未知态与两态仿真）](https://verilator.org/guide/latest/languages.html)\n- [Verilator 手册：Contributors and Origins](https://verilator.org/guide/latest/contributors.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://verilator.org/",
+  "abstraction_level": "application_tool",
+  "popular": 22
+}

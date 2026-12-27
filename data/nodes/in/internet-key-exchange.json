@@ -1,0 +1,61 @@
+{
+  "id": "internet-key-exchange",
+  "name": "Internet Key Exchange",
+  "abbreviation": "IKE",
+  "aliases": [
+    "互联网密钥交换",
+    "IKE 协议",
+    "IKEv2",
+    "IKEv1"
+  ],
+  "type": "protocol",
+  "ecosystems": [
+    "networking_security",
+    "cryptography-pki-ecosystem"
+  ],
+  "domains": [
+    "networking",
+    "cryptography",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "security-protocol"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "ipsec",
+      "context": "RFC 7296 把 IKE 定义为 IPsec 的组成部分，负责双方认证并建立安全关联。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "key-exchange",
+      "context": "在不可信网络上协商共享密钥，供 IKE 自身和后续的 IPsec 流量使用。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "diffie-hellman",
+      "context": "首轮交换携带双方的 Diffie-Hellman 公开值，用来算出共享秘密。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "udp",
+      "context": "协议消息运行在 UDP 的 500 与 4500 端口上，由发起请求的一方负责超时重传。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "ietf",
+      "context": "IKEv2 由 IETF 标准化，现行主规范是 RFC 7296。"
+    }
+  ],
+  "summary": "为 IPsec 认证双方身份、协商密钥和安全参数的协议。",
+  "description": "IPsec 要加密 IP 数据包，通信双方得先谈妥几件事：用什么算法、密钥是多少、保护哪些流量。这些约定合起来叫安全关联（SA）。靠人工逐台填写无法应付大规模部署，互联网密钥交换（IKE）就负责自动完成协商。现行版本是 IKEv2，规范为 RFC 7296。\n\n## 四条消息建立连接\n\n第一轮交换 IKE_SA_INIT 协商算法，并交换随机数和 Diffie-Hellman 值，双方据此算出密钥。第二轮 IKE_AUTH 已经处于加密保护之下，用来表明身份、证明自己掌握对应的凭据，同时建立第一个用于传输数据的子 SA。通常两轮共四条消息就够了。之后再用 CREATE_CHILD_SA 增加子 SA 或更换密钥，用 INFORMATIONAL 做删除、报错和存活检测。\n\n## 与 IPsec 其他部分的分工\n\nIKE 只管谈判，不搬运用户数据；真正保护数据包的是 ESP 或 AH。排查 VPN 故障时可以据此分段：协商失败看 IKE，隧道建好了却不通，多半要查流量选择范围、路由或防火墙。IKE 使用 UDP 500 端口，穿越 NAT 时改用 4500 端口。\n\nIKEv1 需要的初始交换形式更多，且容易被用于放大攻击，RFC 9395 已将其归为历史状态，并建议迁移到 IKEv2。\n\n## 参考\n\n- [RFC 7296：Internet Key Exchange Protocol Version 2 (IKEv2)](https://www.rfc-editor.org/rfc/rfc7296.txt)\n- [RFC 9395：Deprecation of the IKEv1 Protocol and Obsoleted Algorithms](https://www.rfc-editor.org/rfc/rfc9395.txt)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.rfc-editor.org/info/rfc7296/",
+  "abstraction_level": "kernel_os",
+  "popular": 20
+}

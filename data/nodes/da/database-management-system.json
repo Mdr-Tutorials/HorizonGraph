@@ -1,0 +1,49 @@
+{
+  "id": "database-management-system",
+  "name": "Database Management System",
+  "abbreviation": "DBMS",
+  "aliases": [
+    "数据库管理系统"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "domains": [
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "query-optimization",
+      "context": "查询处理器把声明式语句编译成执行计划，由优化器在等价方案中挑选。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "transactions",
+      "context": "以事务为单位保证一组读写要么全部生效、要么全部撤销。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "concurrency-control",
+      "context": "通过锁管理器或多版本等手段协调多个用户同时读写。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "wal",
+      "context": "日志管理器先记录修改，使已提交的更改在崩溃后能够恢复。"
+    }
+  ],
+  "summary": "负责定义、存取、保护与恢复数据的系统软件，介于应用与数据文件之间。",
+  "description": "把数据直接写进文件，程序就要自己处理查找、并发修改、断电恢复和权限。数据库管理系统把这些共性工作收拢成一套软件，应用只需说明要什么数据。\n\n日常说的“数据库”常常混指三样东西：数据集合本身称为数据库；管理它的软件是 DBMS，如 PostgreSQL、MySQL；运行中的一份软件进程则叫实例。教材里的“数据库系统”范围更大，除数据库和 DBMS 外，还包括使用它们的应用与人员。\n\n## 主要组成\n\n《Architecture of a Database System》以关系型系统为例，归纳出五个部分：\n\n- 客户端通信管理器：建立连接，收发命令与结果。\n- 进程管理器：为请求分配线程或进程，并决定是否立即执行。\n- 查询处理器：检查权限，把 SQL 编译、优化成计划并执行。\n- 事务性存储管理器：管理访问方法、缓冲、锁与日志，所有读写都经过它。\n- 共享组件与工具：系统目录、内存管理、监控与复制等。\n\n一条查询从通信管理器进入，逐层向下取到数据，再原路返回结果。\n\n## 边界\n\nDBMS 不限于关系型，文档、图、键值等系统同样承担存取与管理职责，只是数据模型和提供的保证不同。它也不必是独立服务器：SQLite 就以库的形式嵌入应用进程。采用哪种数据模型，是与“管理系统”本身分开的问题。\n\n## 参考\n\n- [Hellerstein、Stonebraker、Hamilton：Architecture of a Database System](https://courses.cs.washington.edu/courses/cse544/20wi/papers/DBArchitecture.pdf)\n- [SQLite：适用场景](https://www.sqlite.org/whentouse.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 5,
+  "abstraction_level": "framework_library",
+  "popular": 62
+}

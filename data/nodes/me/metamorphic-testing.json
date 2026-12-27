@@ -1,0 +1,35 @@
+{
+  "id": "metamorphic-testing",
+  "name": "Metamorphic Testing",
+  "aliases": [
+    "蜕变测试",
+    "变形测试",
+    "蜕变关系测试"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "devops_tooling"
+  ],
+  "domains": [
+    "software-testing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "software-testing-concept"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "property-based-testing",
+      "context": "两者都检查一般性质：蜕变测试着眼于多次执行之间的关系，性质测试常对单次输入输出下断言。"
+    }
+  ],
+  "summary": "借助多次执行结果之间应满足的关系来发现错误，缓解缺少标准答案的问题。",
+  "description": "有些程序很难判断输出对不对：大型图上的最短路径、数值模拟、搜索排序，人工算不出标准答案，也没有另一份可信实现可供对照。这叫测试预言问题。蜕变测试换了一种问法：不问单个结果是否正确，而问几次执行的结果之间是否符合应有的关系。\n\n## 蜕变关系\n\n蜕变关系是目标函数或算法的必要性质，涉及多组输入及其预期输出。以无向图最短路径为例，把起点和终点对调，最短距离应当不变；从最短路径上取一段，这一段也应是其两端之间的最短路径。做法是先运行一个源用例，再按关系变换输入，得到后续用例，最后检查两次输出。关系被破坏，就说明程序有错。\n\n这一方法由 T. Y. Chen 等人在 1998 年提出，出发点之一是：没有暴露错误的用例仍含有可利用的信息，不应用完就丢。\n\n## 能力边界\n\n关系成立并不能证明结果正确，因为两次执行可能错得一致。效果取决于选取的关系，而寻找有效关系往往需要领域知识。它也不是变异测试：变异测试修改程序来评价测试集，蜕变测试修改输入来检查程序，两者的中文名与英文名都容易混淆。\n\n## 参考\n\n- [Chen 等：蜕变测试原始技术报告（arXiv 重新发布）](https://arxiv.org/abs/2002.12543)\n- [Chen 等：蜕变测试的挑战与机遇综述](https://i.cs.hku.hk/~tse/Papers/2010s/hlmtCSUR.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 20
+}

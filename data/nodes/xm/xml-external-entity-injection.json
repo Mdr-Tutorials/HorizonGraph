@@ -1,0 +1,40 @@
+{
+  "id": "xml-external-entity-injection",
+  "name": "XML External Entity Injection",
+  "abbreviation": "XXE",
+  "aliases": [
+    "XML 外部实体注入",
+    "XML 外部实体攻击",
+    "XXE",
+    "XXE 漏洞",
+    "XXE 注入"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cybersecurity-ecosystem",
+    "web_frontend"
+  ],
+  "domains": [
+    "security",
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "xml",
+      "context": "滥用 XML 允许在文档类型定义中声明外部实体的特性，使解析器去读取指定资源。"
+    }
+  ],
+  "summary": "借 XML 外部实体，使解析器读取本地文件或访问内网的漏洞。",
+  "description": "XML 1.0 允许文档定义“实体”，可以理解为一个可替换的占位符。其中的外部实体用 URI 指向文档之外的内容，解析器遇到引用时会去取回并填入。这个设计原本用于拆分和复用文档。\n\n问题出在应用解析了来自外部的 XML，而解析器又开启了这项功能。攻击者在提交的文档里把实体指向服务器上的某个文件或内网地址，解析器便以服务器的身份去读取。取回的内容如果出现在响应或错误信息中，就直接泄露；即使没有回显，也可能通过对外请求等间接方式带出。\n\n## 可能的后果\n\n- 读取本地文件，如配置和密钥；\n- 让服务器访问内部系统，构成服务端请求伪造；\n- 引用无法结束的资源，消耗服务器的处理能力。\n\n对应的弱点条目是 CWE-611。容易忽略的入口还有基于 XML 的文件格式，例如 SVG 图片、Office 文档，以及 SOAP 和 SAML 消息。\n\n## 防范\n\n最有效的是在解析器里完全禁用文档类型定义（DTD）。业务确实需要 DTD 时，也应关闭外部实体解析和外部 DTD 加载，并限制实体展开。不同语言和库的默认值与开关不一样，需要逐一确认，不支持某个安全选项时应当报错而不是忽略。\n\n## 相近问题\n\n“十亿笑”攻击靠内部实体层层展开耗尽内存，不需要外部实体，关闭外部实体并不能防住它。它也不同于普通的 XML 注入，后者是把标签拼进文档、改变其结构。\n\n## 参考\n\n- [OWASP Cheat Sheet：XXE 防护](https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html)\n- [CWE-611：XML 外部实体引用限制不当](https://cwe.mitre.org/data/definitions/611.html)\n- [W3C：XML 1.0（第五版）](https://www.w3.org/TR/xml/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 22
+}

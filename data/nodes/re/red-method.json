@@ -1,0 +1,36 @@
+{
+  "id": "red-method",
+  "name": "RED Method",
+  "aliases": [
+    "RED 方法",
+    "RED 监控方法",
+    "Rate, Errors, Duration"
+  ],
+  "type": "concept",
+  "domains": [
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "latency",
+      "context": "第三项 Duration 要求观察请求耗时的分布，而不只是平均值。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "use-method",
+      "context": "RED 从请求角度观察服务，USE 从利用率、饱和度和错误观察资源，提出者建议两者并用。"
+    }
+  ],
+  "summary": "以请求速率、错误和耗时三项指标统一观察每个服务的监控方法。",
+  "description": "微服务一多，每个团队各挑各的监控指标，值班的人换个服务就看不懂仪表盘。RED 方法给出一个统一答案：不管服务做什么，都先看三样东西。\n\n- 速率（Rate）：每秒处理多少请求。\n- 错误（Errors）：其中有多少失败。\n- 耗时（Duration）：请求花了多长时间，应看分布。\n\n它由 Tom Wilkie 在 2015 年提出。他认为当时流行的 USE 方法更适合硬件、网络和磁盘，用在服务上并不顺手。所有服务采用同样三项，运维人员就能为并非自己编写的代码值班。\n\n## 与两种近邻方法比较\n\nUSE 方法看资源：利用率、饱和度、错误，擅长解释“机器哪里吃紧”。RED 看请求，更接近用户感受。Grafana 的文档建议把告警设在 RED 这类症状上，再用 USE 查找原因。\n\nGoogle 的四个黄金信号是延迟、流量、错误和饱和度，前三项与 RED 基本对应，多出的饱和度用来提示系统离极限还有多远。\n\n## 适用范围\n\nRED 假定工作由一个个请求构成。批处理任务、流式计算或消息队列没有清晰的请求边界，照搬会漏掉积压量、数据延迟等关键信息。它也只覆盖服务的外在表现，三项正常不代表结果正确，业务指标仍需另外监控。\n\n## 参考\n\n- [Grafana Labs：The RED Method](https://grafana.com/blog/the-red-method-how-to-instrument-your-services/)\n- [Grafana 文档：仪表盘最佳实践](https://grafana.com/docs/grafana/latest/visualizations/dashboards/build-dashboards/best-practices/)\n- [Google SRE：Monitoring Distributed Systems](https://sre.google/sre-book/monitoring-distributed-systems/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "popular": 14
+}

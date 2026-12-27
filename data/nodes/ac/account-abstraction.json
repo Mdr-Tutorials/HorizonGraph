@@ -1,0 +1,34 @@
+{
+  "id": "account-abstraction",
+  "name": "Account Abstraction",
+  "aliases": [
+    "账户抽象"
+  ],
+  "abbreviation": "AA",
+  "type": "concept",
+  "ecosystems": [
+    "web3-blockchain-ecosystem"
+  ],
+  "domains": [
+    "blockchain-and-web3"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "blockchain-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "smart-contract",
+      "context": "账户的验证规则由合约代码表达，因而可以加入多签、限额或密钥恢复。"
+    }
+  ],
+  "summary": "让账户用可编程逻辑决定如何验证交易与支付手续费的设计思路。",
+  "description": "以太坊上普通用户的账户叫外部账户，由一把私钥控制：谁有私钥谁就能动用资产，私钥丢失则无法找回，而且账户里必须有 ETH 才能付手续费。账户抽象想把这些写死在协议里的规则交给账户自己定义，例如改用别的签名方式、设置多人批准、允许恢复密钥、由他人代付费用，或把几步操作合成一次。\n\n## 两种实现途径\n\n**ERC-4337** 不改动共识层。用户提交名为 UserOperation 的结构，它进入单独的内存池，由打包者（bundler）汇集成一笔普通交易，调用统一的 EntryPoint 合约；后者让各个智能账户自行验证并执行。付费者合约（paymaster）可以代替用户承担 Gas。EntryPoint 于 2023 年 3 月首次部署到主网。\n\n**EIP-7702** 随 2025 年 5 月 7 日的 Pectra 升级启用，它新增一种交易类型，让已有的外部账户通过签名授权指向一份合约代码，地址不变即可获得批量操作、代付和子密钥等能力。\n\n## 容易误解之处\n\nEIP-7702 的授权会一直保留到被更改，并非只在一笔交易内有效；原私钥也仍能控制账户，所以私钥泄露的风险没有消失。ERC-4337 则让用户可以完全不持有外部账户，代价是多一层基础设施与合约执行开销。账户抽象是目标，这两份提案是到达它的不同路线，后续还有别的协议层方案在讨论。\n\n## 参考\n\n- [ethereum.org：账户抽象](https://ethereum.org/roadmap/account-abstraction/)\n- [ERC-4337：使用独立内存池的账户抽象](https://eips.ethereum.org/EIPS/eip-4337)\n- [EIP-7702：为外部账户设置代码](https://eips.ethereum.org/EIPS/eip-7702)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 28
+}

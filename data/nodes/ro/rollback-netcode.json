@@ -1,0 +1,32 @@
+{
+  "id": "rollback-netcode",
+  "name": "Rollback Netcode",
+  "aliases": [
+    "回滚网络同步",
+    "回滚式网络代码",
+    "回滚同步",
+    "Rollback Networking"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "game-runtime-ecosystem"
+  ],
+  "domains": [
+    "game-development",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "game-runtime-concept"
+    }
+  ],
+  "summary": "先预测对手输入继续运行，猜错就回退重算的联机同步方法。",
+  "description": "回滚网络同步常见于格斗等对操作时机要求苛刻的联机游戏。这类游戏若采用传统做法，必须等双方输入都到齐才能推进一帧，网络往返时间就变成了按键延迟，手感会明显变钝。\n\n## 工作过程\n\n本地输入立即生效，远端玩家尚未到达的输入则先行预测。真实输入到达后与预测比较：一致就继续；不一致，便载入出错那一帧之前保存的状态，用正确输入快速重算到当前帧，再显示结果。预测准确时，玩家几乎察觉不到延迟；预测失误时，对手的动作可能突然跳变。\n\n因此它对游戏有两项硬性要求：给定相同状态和输入，每台机器推进一帧必须得到完全相同的结果；状态必须能够迅速保存和恢复，并能在一帧时间内连续重算多帧。随机数、浮点差异、声音和粒子特效的重复触发都要专门处理。\n\n## GGPO 与取舍\n\nGGPO 是这种方法的代表性开发包，由 Tony Cannon 编写。最初版本在 2006 年底发布，用来让模拟器上的老格斗游戏联机，随后才做成可供其他游戏接入的 SDK，现以 MIT 许可证开源。它并不排斥输入延迟，允许开发者设定少量固定延迟，剩余的网络延迟再用推测执行掩盖，从而减少回滚次数。\n\n回滚只是隐藏延迟，并没有消除它。物体很多、状态庞大的游戏重算成本高，通常更适合状态同步等方案。\n\n## 参考\n\n- [GGPO 文档：README](https://github.com/pond3r/ggpo/blob/master/doc/README.md)\n- [GGPO 文档：Developer Guide](https://github.com/pond3r/ggpo/blob/master/doc/DeveloperGuide.md)\n- [Infil：格斗游戏网络代码详解（GGPO 沿革）](https://words.infil.net/w02-netcode-p5.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "framework_library",
+  "popular": 26
+}

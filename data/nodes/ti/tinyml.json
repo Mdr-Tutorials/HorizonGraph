@@ -1,0 +1,44 @@
+{
+  "id": "tinyml",
+  "name": "TinyML",
+  "aliases": [
+    "微型机器学习",
+    "微控制器机器学习",
+    "超低功耗机器学习",
+    "Tiny Machine Learning"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "embedded-ecosystem",
+    "ai_data_science"
+  ],
+  "domains": [
+    "edge-computing",
+    "machine-learning",
+    "embedded-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-ml-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "edge-ai",
+      "context": "把运行位置限定在微控制器等超低功耗设备，资源约束比手机端侧严格得多。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "quantization",
+      "context": "常把权重与激活值压到 8 位整数，以适应几十到几百 KB 的存储。"
+    }
+  ],
+  "summary": "在微控制器等毫瓦级设备上运行机器学习模型的技术方向。",
+  "description": "一颗纽扣电池供电的传感器，不可能一直开着无线电把数据传到云端。TinyML 研究的是让这类设备自己完成判断，只在需要时才唤醒主处理器或发送结果。2020 年一篇基准测试论文把目标描述为：在通常低于 1 毫瓦的超低功耗设备上进行推理。\n\n## 资源有多紧张\n\n微控制器的内存常以 KB 计，往往没有操作系统，也没有动态内存分配。以 Google 的 LiteRT for Microcontrollers（前身是 TensorFlow Lite for Microcontrollers）为例，其核心运行时在 Arm Cortex-M3 上约占 16 KB，不依赖操作系统和 C/C++ 标准库。模型一般在电脑或云端训练，经过量化等压缩后转换成数组，与固件一起编译烧录；设备端只做推理。\n\n## 典型任务\n\nMLPerf Tiny 基准选了四类：关键词识别、视觉唤醒、图像分类和异常检测，同时测量准确率、延迟与能耗。它们的共同点是输入来自传感器，判断简单，但需要长时间持续运行。\n\n## 边界\n\nTinyML 是边缘智能中资源最少的一端。手机、树莓派或 Jetson 这类带 GPU 的开发板，内存和功耗高出几个数量级，通常不算在内；微控制器芯片内集成的低功耗加速单元则仍属这一范围。它做不了开放式对话之类的任务，模型更新也常要随固件一起升级。评价方案时不能只看准确率，还要看峰值内存、每次推理的能耗，以及传感器和数据预处理的开销。\n\n## 参考\n\n- [Banbury 等：Benchmarking TinyML Systems: Challenges and Direction（arXiv:2003.04821）](https://arxiv.org/abs/2003.04821)\n- [MLPerf Tiny Benchmark（arXiv:2106.07597）](https://arxiv.org/abs/2106.07597)\n- [Google AI Edge：LiteRT for Microcontrollers](https://developers.google.com/edge/litert/microcontrollers/overview)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 37
+}

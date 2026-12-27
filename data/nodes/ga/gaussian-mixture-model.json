@@ -1,0 +1,48 @@
+{
+  "id": "gaussian-mixture-model",
+  "name": "Gaussian Mixture Model",
+  "aliases": [
+    "高斯混合模型",
+    "混合高斯模型",
+    "GMM",
+    "Mixture of Gaussians"
+  ],
+  "abbreviation": "GMM",
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "machine-learning",
+    "statistics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "machine-learning-method"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "expectation-maximization-algorithm",
+      "context": "样本来自哪个成分是未知的，通常用期望最大化算法交替估计归属概率与成分参数。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "normal-distribution",
+      "context": "每个成分都是一个正态分布，整体密度是它们的加权和。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "k-means",
+      "context": "k-means 把每个样本硬性归入一个簇，高斯混合模型给出属于各簇的概率，还能描述椭圆形的簇。"
+    }
+  ],
+  "summary": "用若干高斯分布的加权和描述数据，可用于软聚类和密度估计。",
+  "description": "一群人的身高如果男女混在一起统计，单个正态曲线往往拟合不好，两条曲线叠加就合理得多。高斯混合模型正是这样假设：每个数据点先按一定概率选中某个成分，再从该成分的高斯分布中产生。我们只看到数据，看不到它来自哪个成分，因此要反推。\n\n## 参数如何估计\n\n需要估计的是每个成分的权重、均值和协方差。期望最大化算法先随意给出一组参数，然后反复做两件事：根据当前参数计算每个点来自各成分的概率，再用这些概率加权更新参数。每一轮似然都不会下降，但可能停在局部最优，所以常从多个初始值出发，保留最好的一次。\n\n## 与 k-means 的比较\n\nk-means 可以看作它的简化情形：只用中心点，并且非此即彼地分配样本。高斯混合模型给出的是软归属，例如某点七成属于甲簇、三成属于乙簇；协方差矩阵还允许簇呈不同大小和方向的椭圆。代价是参数更多，计算也更慢。\n\n## 使用中的问题\n\n某个成分分到的点太少时，协方差难以估计，似然可能趋于无穷，需要加入正则化或限制协方差的形式。成分数可以用贝叶斯信息准则（BIC）等办法比较。选出的成分是拟合密度的工具，未必对应现实中的真实群体：非高斯形状的一个群体，也可能被拆成好几个成分。\n\n## 参考\n\n- [scikit-learn 用户指南：Gaussian mixture models](https://scikit-learn.org/stable/modules/mixture.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 30
+}

@@ -1,0 +1,35 @@
+{
+  "id": "hardware-video-acceleration",
+  "name": "Hardware Video Acceleration",
+  "aliases": [
+    "视频硬件编解码",
+    "视频硬件加速",
+    "硬件编解码",
+    "硬编硬解",
+    "硬解",
+    "Hardware Video Encoding and Decoding"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "graphics_gaming",
+    "hardware_iot"
+  ],
+  "domains": [
+    "multimedia-codecs",
+    "graphics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "multimedia-codec-concept"
+    }
+  ],
+  "summary": "把视频编码、解码交给芯片内专用电路而非通用 CPU 的做法。",
+  "description": "播放 4K 视频时处理器占用却很低，往往是因为解码并没有由 CPU 完成。视频硬件编解码把运动补偿、变换等计算密集的步骤交给芯片里的专用电路，减轻处理器负担，也常用于直播、录屏和批量转码。\n\n应用一般不直接操作电路，而是通过厂商或系统接口提交压缩数据和画面。几个名字处在不同层次：\n\n- NVENC 与 NVDEC 是 NVIDIA GPU 中独立于 CUDA 核心的编码、解码引擎，由 Video Codec SDK 开放。\n- Quick Sync Video 是 Intel 图形处理器提供的硬件编解码能力。\n- VA-API 是一套视频加速编程接口，允许在不同处理阶段接入硬件。\n- VideoToolbox 是苹果平台的底层框架，让应用直接访问硬件编码器和解码器。\n\n## 支持哪些格式，要逐项核对\n\n专用电路在出厂时就决定了能力，新的编码格式一般不能靠升级驱动补上。支持 H.264 不等于支持 AV1，支持解码也不等于支持编码，位深和分辨率同样可能受限。遇到不支持的组合，播放器通常退回软件解码。\n\n“硬件”也不自动意味着画质更好。OBS 的文档就提醒，较早几代硬件编码器以画质换取较小的性能影响，新一代已有明显改善。追求同码率下的最佳画质时，慢速软件编码仍值得比较。\n\n## 参考\n\n- [NVIDIA Video Codec SDK](https://developer.nvidia.com/video-codec-sdk)\n- [VA-API 接口文档](https://intel.github.io/libva/)\n- [OBS：硬件编码](https://obsproject.com/kb/hardware-encoding)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 50
+}

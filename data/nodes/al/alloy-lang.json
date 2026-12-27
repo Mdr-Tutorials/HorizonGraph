@@ -1,0 +1,47 @@
+{
+  "id": "alloy-lang",
+  "name": "Alloy",
+  "aliases": [
+    "Alloy 建模语言",
+    "Alloy 规约语言",
+    "Alloy Analyzer",
+    "Alloy 6"
+  ],
+  "type": "language",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "formal-methods"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "scientific-and-formal-language"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sat-solver",
+      "context": "分析器把限定规模内的模型翻译成布尔公式，交给 SAT 求解器寻找实例或反例。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "temporal-logic",
+      "context": "从第 6 版起内置时序算子，可直接描述状态随时间的变化。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "tla-plus",
+      "context": "两者都用于在编码前检查设计；Alloy 擅长刻画对象之间的关系，TLA+ 从状态变迁出发描述系统。"
+    }
+  ],
+  "summary": "以关系逻辑描述系统结构与行为，并在有限规模内自动寻找反例的建模语言。",
+  "description": "Alloy 用来在写代码之前检查设计。使用者描述系统里有哪些对象、它们之间有什么关系、必须满足哪些约束，配套的分析器便自动画出符合描述的例子，或找出违背预期的反例。语言和工具最初由麻省理工学院 Daniel Jackson 的团队开发。\n\n## 一切都是关系\n\nAlloy 的核心很小：集合、二元联系乃至单个元素，都统一看成关系，再用一阶逻辑和关系运算来约束。例如“文件夹包含条目”“没有文件夹能包含自己”，几行就能写完。run 命令要求给出一个满足条件的实例，check 命令则要求寻找断言的反例。\n\n## 只查小规模\n\n每次分析都要限定范围，比如“每类对象最多 5 个”。在这个范围内，问题可以翻译成布尔公式，由 SAT 求解器穷尽搜索。\n\n因此结果有不对称性：找到的反例一定是真的；没找到，只说明该范围内没有。设计者的依据是“小范围假设”，即许多错误用很小的例子就能暴露。这是经验判断，不是定理。\n\n## 第 6 版的变化\n\n早期版本要手工把时间步建成对象。Alloy 6 加入可变的签名、字段和线性时序算子，默认检查有限步数，也可以借助外部模型检测器做步数不限的检查，但对象数量依旧有界。\n\n它与可观测性采集器 Grafana Alloy 只是同名。\n\n## 参考\n\n- [Formal Software Design with Alloy 6：An overview of Alloy](https://haslab.github.io/formal-software-design/overview/index.html)\n- [Daniel Jackson 讲稿：Analyzable Models for Software Design（小范围假设）](https://people.csail.mit.edu/dnj/talks/york04/york-04.ppt.pdf)\n- [Alloy Documentation：Commands](https://alloy.readthedocs.io/en/latest/language/commands.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://alloytools.org/",
+  "abstraction_level": "theoretical",
+  "popular": 24
+}

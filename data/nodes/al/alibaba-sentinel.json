@@ -1,0 +1,61 @@
+{
+  "id": "alibaba-sentinel",
+  "name": "Alibaba Sentinel",
+  "aliases": [
+    "阿里巴巴 Sentinel",
+    "Sentinel 流量治理组件",
+    "Sentinel 限流组件"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "jvm-ecosystem",
+    "cloud_native"
+  ],
+  "domains": [
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "general-utility-library"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "alibaba"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "rate-limiting",
+      "context": "按每秒请求数等指标为资源设置流控规则，超出后可直接拒绝或排队等待。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "circuit-breaker",
+      "context": "当资源响应过慢或异常偏多时，在指定时间窗口内拒绝对它的访问。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "load-shedding",
+      "context": "系统自适应保护依据负载、CPU 等整机指标控制入口流量，避免服务器被压垮。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "dubbo",
+      "context": "提供现成的适配模块，引入依赖后即可把 Dubbo 服务调用纳入流控与熔断。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "resilience4j",
+      "context": "两者都为 Java 微服务提供限流与熔断；Resilience4j 偏重按需组合的函数式装饰器，Sentinel 偏重集中配置的流量规则。"
+    }
+  ],
+  "summary": "阿里巴巴开源的流量治理组件，提供限流、熔断与系统过载保护。",
+  "description": "Sentinel 是面向微服务的流量治理组件，以“流量”为切入点，提供流量控制、并发限制、熔断降级和系统自适应保护。它 2012 年诞生于阿里巴巴内部，最初主要用于入口流控，2018 年开源，曾用于双十一等大促场景。\n\n## 核心概念\n\n使用时先定义“资源”，它可以是一个服务、一个方法，甚至一段代码；再为资源配置“规则”，规则可在运行时动态修改并立即生效。每次访问资源都会经过一条由功能插槽组成的处理链，有的插槽负责统计响应时间与请求量，有的负责按规则限流、鉴别来源或熔断。开发者也能插入自定义插槽。\n\n## 与线程池隔离的不同\n\nNetflix 的 Hystrix 默认用独立线程池隔离依赖，隔离得干净，但线程切换有开销，也会影响依赖线程上下文的代码。Sentinel 改为限制同时占用的线程数：某个资源变慢，占用的线程堆积到上限后，新请求便被拒绝，不必预先为每个依赖划分线程池。\n\n## 使用范围\n\n原始实现为 Java，另有 Go、C++ 与 Rust 版本，并为 Spring Cloud、Dubbo、gRPC 等框架提供适配。规则与统计主要在应用进程内生效，要限制整个集群的总量，需要使用集群流控功能。\n\n名称相近的还有：Redis Sentinel 负责 Redis 主从切换，Microsoft Sentinel 与 SentinelOne 属于安全产品，都与本组件无关。\n\n## 参考\n\n- [Sentinel 官方文档：Introduction](https://sentinelguard.io/en-us/docs/introduction.html)\n- [Sentinel 官方文档：工作主流程](https://sentinelguard.io/zh-cn/docs/basic-implementation.html)\n- [GitHub：alibaba/Sentinel](https://github.com/alibaba/Sentinel)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://sentinelguard.io/",
+  "abstraction_level": "framework_library",
+  "popular": 38
+}

@@ -1,0 +1,46 @@
+{
+  "id": "sm2",
+  "name": "SM2",
+  "aliases": [
+    "SM2 椭圆曲线公钥密码算法",
+    "国密 SM2",
+    "国密算法",
+    "商密 SM2",
+    "GB/T 32918",
+    "GM/T 0003"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "cryptography-pki-ecosystem"
+  ],
+  "domains": [
+    "cryptography"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "supply-chain-specification"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "elliptic-curve-cryptography"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "key-exchange"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sm3",
+      "context": "签名前先对用户标识、曲线参数与公钥求杂凑值，再与消息一起压缩；国内体系与 TLS 国密套件中这一步采用 SM3。"
+    }
+  ],
+  "summary": "中国国家标准中的椭圆曲线公钥密码算法，覆盖签名、密钥交换与加密。",
+  "description": "SM2 是国家密码管理部门发布的椭圆曲线公钥密码算法，是俗称的“国密算法”中的椭圆曲线公钥算法（另有基于标识的 SM9）。它不是单个签名算法，而是一组方案：国家标准 GB/T 32918 分为总则、数字签名、密钥交换协议、公钥加密和参数定义五个部分。算法于 2010 年公开，2012 年成为密码行业标准 GM/T 0003，2016 年起陆续发布为国家标准。\n\n数学基础与 ECDSA 相同，都依赖椭圆曲线上离散对数难解。常用参数是一条定义在 256 位素数域上的曲线，在 TLS 中登记为 curveSM2。\n\n签名流程有一个容易踩坑的差别：签名前要把用户标识、曲线参数和签名者公钥合在一起求杂凑值，记作 ZA，再与消息拼接后做一次杂凑。双方使用的标识不一致，验签就会失败，即使密钥和消息都正确。RFC 8998 就为证书验证和握手分别规定了不同的标识字符串。\n\n因此，SM2 签名不能当成“换了曲线的 ECDSA”，两者的签名公式也不通用。RFC 8998 描述了在 TLS 1.3 中搭配 SM2、SM3、SM4 的做法，但它是信息类文档，正文写明这种用法未获 IETF 认可。\n\n## 参考\n\n- [RFC 8998：TLS 1.3 的 ShangMi 密码套件](https://www.rfc-editor.org/rfc/rfc8998.html)\n- [IETF 草案：SM2 数字签名、密钥交换与公钥加密](https://datatracker.ietf.org/doc/html/draft-shen-sm2-ecdsa-02)\n- [IETF 草案：OpenPGP 的 OSCCA 扩展（含 SM2 沿革）](https://datatracker.ietf.org/doc/html/draft-openpgp-oscca-01)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "runtime_vm",
+  "popular": 45
+}

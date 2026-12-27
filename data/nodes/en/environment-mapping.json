@@ -1,0 +1,43 @@
+{
+  "id": "environment-mapping",
+  "name": "Environment Mapping",
+  "aliases": [
+    "环境贴图",
+    "环境映射",
+    "反射映射",
+    "Reflection Mapping"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "graphics_gaming",
+    "graphics-api-ecosystem"
+  ],
+  "domains": [
+    "graphics",
+    "real-time-rendering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "real-time-rendering-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "texture-sampling",
+      "context": "以反射向量作为坐标读取环境图像，立方体贴图支持直接按三维方向采样和过滤。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "ray-tracing",
+      "context": "查表成本低，但只含远处景物；追踪反射射线才能得到近处物体与自身的反射。"
+    }
+  ],
+  "summary": "把四周景象存成全方向图像，按反射方向查询以模拟反光的技术。",
+  "description": "要让茶壶像镀铬一样映出房间，严格做法是从表面发射反射光线，看它撞到什么。环境映射用一次查表代替：假设周围景物都在无穷远处，那么反射看到什么只取决于方向，与茶壶上的位置无关，事先拍好或画好一张全方向图像就够用。Blinn 与 Newell 在 1976 年的论文中引入了这种方法。\n\n## 查询过程\n\n着色时用观察方向和表面法线算出反射向量，再以它为坐标读取图像。换成折射向量，还能近似玻璃。图像的存法有多种，最常用的是立方体贴图（cubemap）：六张方形纹理拼成一个盒子的内壁，GPU 可直接用三维方向采样。球面贴图、经纬度全景图是另外的存储形式，所以“立方体贴图”并不等于环境映射本身。\n\n除了镜面反光，环境图像也可以充当光源。先按不同粗糙度做模糊处理，粗糙材质就能查到柔和的反射，这是基于图像的光照的常见做法。\n\n## 假设带来的失真\n\n无穷远假设在弯曲表面上不易察觉，放到平面镜上就会露馅，因为平面各处反射方向相近，本应靠位置区分景象。附近的物体、物体对自身的反射也都不会出现。若环境会变化，就要重新渲染六个面，成本随之上升。游戏常在室内多处放置反射探针，或结合屏幕空间反射与光线追踪来补足。\n\n## 参考\n\n- [The Cg Tutorial 第 7 章：Environment Mapping Techniques](https://developer.nvidia.com/w/CgTutorial/cg_tutorial_chapter07.html)\n- [GPU Gems 第 17 章：Ambient Occlusion（环境贴图照明）](https://developer.nvidia.com/gpugems/gpugems/part-iii-materials/chapter-17-ambient-occlusion)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 36
+}

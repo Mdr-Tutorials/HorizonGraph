@@ -1,0 +1,42 @@
+{
+  "id": "code-signing",
+  "name": "Code Signing",
+  "aliases": [
+    "代码签名",
+    "软件签名",
+    "程序数字签名"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cryptography-pki-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "software-supply-chain",
+    "cryptography"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "software-supply-chain-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "digital-signature",
+      "context": "发布者用私钥对代码摘要签名，接收方用对应公钥核实来源和完整性。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "certificate-chain",
+      "context": "采用证书体系的平台在验证时沿证书链追溯到受信任的根，从而把签名对应到发布者身份。"
+    }
+  ],
+  "summary": "对软件做数字签名，让用户核实发布者身份和内容是否被改动。",
+  "description": "代码签名是给程序、驱动、固件或安装包附上数字签名的做法。软件要经过下载站、镜像和更新服务器才能到达用户，中途可能被替换或损坏；签名让接收方在安装或运行之前回答两个问题：这是谁发布的，发布之后有没有变过。\n\n## 签名与验证\n\n发布者先计算代码的摘要，再用私钥签名。面向公众分发的桌面软件通常还附上由证书颁发机构签发的证书；也有体系直接信任指定的公钥或自签名证书。验证方重新计算摘要，检查签名是否匹配，采用证书体系时再沿证书链确认其可追溯到自己信任的根。许多系统还会加盖可信时间戳，用来证明签名发生在证书有效期之内。Windows 的 Authenticode 和 macOS 的代码签名都是具体例子；系统可以据此显示发布者名称，或拒绝加载未签名的驱动。\n\n## 它证明不了什么\n\n签名有效只说明“出自该密钥持有者且未被改动”，不表示程序没有漏洞，也不表示发布者没有恶意。Apple 的文档同样指出，签名既不保证代码没有安全缺陷，也不隐藏代码内容。\n\n## 主要风险在流程\n\nNIST 列出的威胁包括签名私钥被盗、证书被错误签发、错误信任某个密钥，以及恶意代码混入后被正常签名。因此要把私钥放在受保护的硬件或服务中，限制谁能提交签名，并准备好吊销方案。如果构建环境已被入侵，签名反而会为恶意版本背书。容器镜像也有同类做法，通常称为镜像签名。\n\n## 参考\n\n- [NIST CSWP 5：Security Considerations for Code Signing](https://csrc.nist.gov/pubs/cswp/5/security-considerations-for-code-signing/final)\n- [Apple：About Code Signing](https://developer.apple.com/library/archive/documentation/Security/Conceptual/CodeSigningGuide/Introduction/Introduction.html)\n- [Microsoft Learn：Authenticode 数字签名](https://learn.microsoft.com/en-us/windows-hardware/drivers/install/authenticode)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "application_tool",
+  "popular": 42
+}

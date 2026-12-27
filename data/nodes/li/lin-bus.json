@@ -1,0 +1,45 @@
+{
+  "id": "lin-bus",
+  "name": "Local Interconnect Network",
+  "aliases": [
+    "LIN 总线",
+    "局部互联网络",
+    "本地互连网络",
+    "LIN",
+    "ISO 17987"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "embedded-ecosystem",
+    "hardware_iot"
+  ],
+  "domains": [
+    "embedded-systems",
+    "autonomous-driving"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "automotive-specification"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "uart",
+      "context": "每个字节都按带起始位和停止位的异步串行格式发送，普通单片机的串口即可支持。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "iso",
+      "context": "原由 LIN 联盟维护，后转为 ISO 17987 系列国际标准。"
+    }
+  ],
+  "summary": "面向车身低速设备的单线、低成本车载串行总线标准。",
+  "description": "车门里有升降电机、后视镜和一排按键，它们每秒只需交换很少的数据。给每个部件都配上 CAN 控制器和双绞线并不划算，LIN 就是为这种场合准备的：一根信号线加地线，速率最高约 20 kbit/s，用普通单片机的串口就能实现。\n\n## 通信如何进行\n\n一条 LIN 总线上只有一个主节点，其余都是从节点。主节点按事先排好的时间表发出帧头，里面有同步字节和 6 位标识符；被点到的节点随后填入最多 8 字节数据与校验和。由于只有主节点能发起通信，总线上不需要仲裁，每条消息的发送时刻也可以预先算出。整个网络的配置写在一份 LDF 描述文件中，供代码生成和测试工具共用。\n\n## 与 CAN 的关系\n\nLIN 通常作为 CAN 之下的子网存在，主节点同时接入 CAN 并负责转发。它省的是成本，代价是速度低，而且主节点一旦失效，整个子网都会停止通信，所以不适合制动、转向这类关键控制。\n\n## 标准沿革\n\n规范早先由车企等组成的 LIN 联盟制定，2010 年的 2.2A 是联盟的最后一版，2016 年起由 ISO 17987 系列承接。新版标准把主、从节点改称 commander 与 responder。\n\n## 参考\n\n- [TI：LIN Protocol and Physical Layer Requirements](https://www.ti.com/lit/an/slla383a/slla383a.pdf)\n- [CSS Electronics：LIN Bus Explained](https://www.csselectronics.com/pages/lin-bus-protocol-intro-basics)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abbreviation": "LIN",
+  "abstraction_level": "hardware",
+  "popular": 30
+}

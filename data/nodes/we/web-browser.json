@@ -1,0 +1,52 @@
+{
+  "id": "web-browser",
+  "name": "Web Browser",
+  "aliases": [
+    "网页浏览器",
+    "浏览器",
+    "Browser"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "web_frontend",
+    "browser-engine-ecosystem"
+  ],
+  "domains": [
+    "web-development",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "web-frontend-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "http",
+      "context": "按地址向服务器请求文档、脚本与图片，并依据响应字段决定缓存和处理方式。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "html",
+      "context": "把收到的标记解析成节点树，再结合样式排版并绘制到屏幕。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "same-origin-policy",
+      "context": "以源为界限制页面脚本读取其他站点的数据，是同时打开多个网站仍能相互隔离的前提。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sandboxing",
+      "context": "主流实现把处理网页内容的进程放进受限环境，降低渲染漏洞被利用后的危害。"
+    }
+  ],
+  "summary": "获取、解析并显示网页，同时运行网页脚本的客户端软件。",
+  "description": "浏览器是用户访问万维网的客户端：输入地址后，它向服务器取回资源，把代码变成可以看、可以点的页面。如今它也是一个应用平台，文档编辑、视频会议都能直接在其中运行。\n\n## 从地址到画面\n\n先解析域名、建立连接并发出请求；收到 HTML 后边下载边解析，构建 DOM 和 CSSOM；两者结合算出每个可见元素的样式和位置，再绘制并合成到屏幕。JavaScript 由专门的引擎执行，可以随时改动页面，触发重新计算。\n\n## 组成与多进程架构\n\n解析和排版由渲染引擎负责，常见的有 Blink、WebKit 和 Gecko；外面包着地址栏、书签等界面。以 Chrome 为例，一个浏览器进程管理界面和特权操作，多个渲染进程各自处理网页内容，GPU 工作也单独成进程。这样一个标签页崩溃不会拖垮其他标签，渲染进程还能放进沙箱。代价是内存占用更高。\n\n站点隔离更进一步，把不同站点的内嵌框架也分到不同进程，Chrome 与 Firefox 都已在桌面版采用。这些划分属于实现选择，没有标准规定浏览器必须怎样分进程。\n\n## 常见混淆\n\n浏览器不是搜索引擎：前者是本机软件，后者是帮你找网页的在线服务。浏览器也不等于渲染引擎，多款产品可以共用同一个引擎。\n\n## 参考\n\n- [Chrome for Developers：Inside look at modern web browser (part 1)](https://developer.chrome.com/blog/inside-browser-part1)\n- [MDN：Populating the page: how browsers work](https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work)\n- [Firefox 95 Release Notes（启用站点隔离）](https://www.firefox.com/en-US/firefox/95.0/releasenotes/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 5,
+  "abstraction_level": "application_tool",
+  "popular": 95
+}

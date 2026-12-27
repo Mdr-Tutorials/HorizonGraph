@@ -1,0 +1,57 @@
+{
+  "id": "solarwinds-attack",
+  "name": "SolarWinds Supply Chain Attack",
+  "aliases": [
+    "SolarWinds 供应链攻击",
+    "太阳风供应链攻击",
+    "SUNBURST",
+    "SolarWinds Compromise"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "software-supply-chain"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "supply-chain-attack",
+      "context": "攻击者污染供应商的软件构建过程，再借正常更新进入下游客户。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "backdoor",
+      "context": "在 Orion 的一个动态库中植入后门，供攻击者挑选目标后继续深入。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "code-signing",
+      "context": "被植入后门的文件带有 SolarWinds 的合法代码签名，因而看上去可信。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "command-and-control",
+      "context": "后门以受害者专属的子域名联络控制端，并把通信伪装成产品自身的流量。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "spear-phishing",
+      "context": "ATT&CK 对该活动的记录中，鱼叉式钓鱼是攻击者使用的入侵手段之一。"
+    }
+  ],
+  "summary": "2020 年曝光的入侵事件：恶意代码随 Orion 软件的正常更新下发。",
+  "description": "SolarWinds Orion 是许多机构用来监控网络和服务器的软件，本身就握有较高权限。攻击者没有逐个突破这些机构，而是先进入厂商，把后门放进 Orion 的软件构建过程，再等客户自己安装更新。美国网络安全和基础设施安全局（CISA）于 2020 年 12 月 13 日发布紧急指令，要求联邦机构断开受影响的产品。\n\n## 后门怎样工作\n\n恶意代码藏在 SolarWinds.Orion.Core.BusinessLayer.dll 中，随产品一起编译，并带有厂商的有效签名。这个后门通常称为 SUNBURST，微软最初称之为 Solorigate。它启动后先检查环境，避开分析用的机器，再通过域名请求联络控制端。随后只在少数目标上继续行动，包括窃取签发 SAML 令牌的证书，伪造能被云服务接受的登录凭据。\n\n## 影响范围与归因\n\n约 1.8 万家客户受到影响，这个数字不能当成“被深入入侵”的数量；据美国政府评估，遭到后续活动的机构要少得多。CISA 还发现，一些受害者并没有使用 Orion，说明攻击者另有密码喷洒等入口。\n\n2021 年 4 月，美国和英国政府将此事归因于俄罗斯对外情报局（SVR）。这是两国政府的公开结论，不是法院判决。\n\n## 留下的问题\n\n签名只能说明文件出自这家厂商，不能说明厂商的构建环境没有被动过手脚。此后，构建来源证明、构建环境隔离和软件物料清单受到更多讨论。对使用方来说，限制管理类软件的对外连接和权限，同样能缩小这种攻击的后果。\n\n## 参考\n\n- [CISA AA20-352A：针对政府机构与关键基础设施的 APT 入侵](https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-352a)\n- [MITRE ATT&CK C0024：SolarWinds 入侵活动](https://attack.mitre.org/campaigns/C0024/)\n- [微软安全博客：Solorigate 恶意 DLL 分析](https://www.microsoft.com/en-us/security/blog/2020/12/18/analyzing-solorigate-the-compromised-dll-file-that-started-a-sophisticated-cyberattack-and-how-microsoft-defender-helps-protect/)",
+  "status": "historical",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 52
+}

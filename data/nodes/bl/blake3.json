@@ -1,0 +1,45 @@
+{
+  "id": "blake3",
+  "name": "BLAKE3",
+  "aliases": [
+    "BLAKE3 哈希函数",
+    "BLAKE3 哈希算法"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cryptography-pki-ecosystem"
+  ],
+  "domains": [
+    "cryptography"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cryptography-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "cryptographic-hash-function",
+      "context": "面向通用场景的密码学哈希函数，默认输出 256 位。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "merkle-tree",
+      "context": "输入切成 1 KiB 的块作为二叉树的叶子，逐层合并得到根哈希。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "sha-2",
+      "context": "同为通用密码学哈希，BLAKE3 侧重并行速度，SHA-2 则有 NIST 标准支持。"
+    }
+  ],
+  "summary": "以二叉树结构并行计算的密码学哈希函数，默认输出 256 位。",
+  "description": "传统哈希函数按顺序逐块处理数据，再多的处理器核心也帮不上忙。BLAKE3 把输入切成 1 KiB 的小块，各自独立压缩，再像淘汰赛一样两两合并成一棵二叉树，树根就是结果。文件越大，越能用上多核与 SIMD 指令。\n\n## 来历\n\n它的前身 BLAKE2 由 RFC 7693 描述，分为面向 64 位平台的 BLAKE2b 和面向较小架构的 BLAKE2s。BLAKE3 沿用 BLAKE2s 的混合逻辑，把压缩函数的轮数从 10 减到 7，并取消了多个变体，只保留一个算法。设计者是 Jack O'Connor、Samuel Neves、Jean-Philippe Aumasson 和 Zooko。\n\n## 一个算法，三种模式\n\n除普通哈希外，它还有带密钥的模式，可当消息认证码；以及密钥派生模式，用上下文字符串区分用途。输出长度可以任意延长，树形结构还支持边下载边校验和局部更新。\n\n## 边界\n\n规范把各项安全目标定为 128 位，输出加长并不会让强度超过这个数。快是它的优点，也是它不适合存口令的原因：攻击者同样能飞快地猜，项目文档为此推荐 Argon2。另外，RFC 7693 只涵盖 BLAKE2；需要遵循 NIST 批准算法的场合，通常应选 SHA-2 或 SHA-3。\n\n## 参考\n\n- [BLAKE3 官方实现与说明](https://github.com/BLAKE3-team/BLAKE3)\n- [BLAKE3 论文与规范仓库](https://github.com/BLAKE3-team/BLAKE3-specs)\n- [RFC 7693：BLAKE2 哈希与消息认证码](https://www.rfc-editor.org/rfc/rfc7693.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/BLAKE3-team/BLAKE3",
+  "abstraction_level": "theoretical",
+  "popular": 34
+}

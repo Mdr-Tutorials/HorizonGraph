@@ -1,0 +1,38 @@
+{
+  "id": "discrete-cosine-transform",
+  "name": "Discrete Cosine Transform",
+  "aliases": [
+    "离散余弦变换",
+    "DCT",
+    "DCT-II"
+  ],
+  "abbreviation": "DCT",
+  "type": "concept",
+  "ecosystems": [
+    "graphics_gaming"
+  ],
+  "domains": [
+    "multimedia-codecs",
+    "signal-processing",
+    "mathematics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "signal-processing-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "discrete-fourier-transform",
+      "context": "等价于对实数且偶对称延拓后的数据做离散傅里叶变换，因此只剩余弦项。"
+    }
+  ],
+  "summary": "把一段数据表示为不同频率余弦之和的变换，JPEG 等有损压缩的核心。",
+  "description": "离散余弦变换把 N 个样本改写成 N 个系数，每个系数表示某个频率的余弦波占多少分量。对自然图像这类相邻样本相近的信号，变换后的能量大多落在少数低频系数上，其余接近零，这就为压缩创造了条件。\n\nNasir Ahmed 与 T. Natarajan、K. R. Rao 在 1974 年发表了这一变换。据 IEEE Spectrum 记述，Ahmed 1972 年申请研究经费时，评审曾以想法过于简单为由拒绝。\n\n## 在压缩里怎么用\n\nJPEG 把每个分量切成 8×8 的块，对每块做二维 DCT，得到 1 个直流系数和 63 个交流系数。接着按量化表粗略化：人眼不敏感的高频用大步长，很多系数变成 0，再交给熵编码。解码时反过来做逆变换。许多视频编码标准对预测残差做类似处理，用的是便于精确计算的整数近似。\n\n## 需要分清的几点\n\n- 变换本身可逆，除舍入误差外不丢信息，也不减少数据个数。真正造成损失的是量化。\n- 与 DFT 相比，它的系数是实数，且隐含偶对称延拓，块边界处没有周期延拓带来的跳变。\n- DCT 有多种类型，不加说明时通常指 DCT-II，其逆变换是 DCT-III。音频编码常用的 MDCT 是带重叠的变体，不能与普通 DCT 混用。\n- 分块变换在低码率下会露出方格状的块效应。\n\n## 参考\n\n- [ITU-T T.81：JPEG 标准文本（PDF）](https://www.w3.org/Graphics/JPEG/itu-t81.pdf)\n- [IEEE Spectrum：Nasir Ahmed 与 DCT](https://spectrum.ieee.org/compression-algorithms)\n- [FFTW 手册：Real even/odd DFTs](http://www.fftw.org/fftw3_doc/Real-even_002fodd-DFTs-_0028cosine_002fsine-transforms_0029.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 38
+}

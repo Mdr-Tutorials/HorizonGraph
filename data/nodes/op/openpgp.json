@@ -1,0 +1,57 @@
+{
+  "id": "openpgp",
+  "name": "OpenPGP",
+  "aliases": [
+    "OpenPGP 加密标准",
+    "优良保密协议",
+    "PGP",
+    "Pretty Good Privacy"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "cryptography-pki-ecosystem"
+  ],
+  "domains": [
+    "cryptography",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "supply-chain-specification"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "digital-signature"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "end-to-end-encryption",
+      "context": "邮件在发件人处加密，只有持有相应私钥的收件人能够解开。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "ietf",
+      "context": "由 IETF 的 OpenPGP 工作组维护，现行版本为 RFC 9580。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "public-key-cryptography",
+      "context": "用收件人的公钥加密每条消息的会话密钥，正文则由会话密钥加密。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "smime",
+      "context": "同样保护邮件；S/MIME 依赖机构签发的 X.509 证书，OpenPGP 允许用户自行认证彼此的密钥。"
+    }
+  ],
+  "summary": "源自 PGP 软件的开放标准，规定加密、签名消息与密钥证书的格式。",
+  "description": "OpenPGP 规定了加密消息、数字签名和密钥的数据格式，使不同软件能够互通。常见用途是加密邮件和文件，以及为软件包和代码提交签名。现行规范是 2024 年发布的 RFC 9580，取代了 RFC 4880。\n\n## 从 PGP 到标准\n\nPGP（Pretty Good Privacy）是菲尔·齐默尔曼编写、1991 年发布的加密软件。它传播到美国境外后，美国政府以涉嫌违反加密出口限制对他展开了约三年的调查，1996 年初终止。1997 年，IETF 成立工作组，把 PGP 使用的格式整理成开放标准。因此 PGP 是产品名，OpenPGP 是标准名，GnuPG（命令为 gpg）是实现该标准的自由软件。\n\n## 如何工作\n\n加密采用混合方式：为每条消息随机生成会话密钥，用它对称加密正文，再用收件人的公钥加密这把会话密钥。签名则是对内容求摘要后用私钥签署。两者可以叠加，先签名再加密。\n\n## 信任从哪里来\n\n网站证书由少数机构统一担保，OpenPGP 则允许用户为彼此的密钥签名，形成“信任网”。这样不依赖中心机构，代价是核对指纹、保管和更换密钥都要自己动手，普通用户不易掌握。\n\n## 局限\n\n- 邮件的收发件人、时间等信息不受保护。\n- 会话密钥由收件人的长期公钥保护，该私钥一旦泄露，以往截获的邮件也可能被解开，即通常不具备前向保密。日常聊天更适合使用专门的即时通信协议。\n\n## 参考\n\n- [RFC 9580：OpenPGP](https://datatracker.ietf.org/doc/html/rfc9580)\n- [OpenPGP 官网：History](https://www.openpgp.org/about/history/)\n- [OpenPGP 官网：About](https://www.openpgp.org/about/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.openpgp.org/",
+  "abstraction_level": "application_tool",
+  "popular": 42
+}

@@ -1,0 +1,34 @@
+{
+  "id": "write-amplification",
+  "name": "Write Amplification",
+  "abbreviation": "WA",
+  "aliases": [
+    "写放大",
+    "写入放大",
+    "写放大系数",
+    "Write Amplification Factor"
+  ],
+  "type": "metric",
+  "ecosystems": [
+    "database-ecosystem",
+    "operating_systems"
+  ],
+  "domains": [
+    "databases",
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "system-performance-metric"
+    }
+  ],
+  "summary": "实际写入存储的数据量与上层请求写入量之比。",
+  "description": "写放大衡量“应用想写多少”与“存储实际写了多少”之间的差距。若应用每秒写入 10 MB，而磁盘每秒写入 30 MB，写放大就是 3。数值越大，磁盘带宽越早被占满，闪存的寿命也消耗得越快。\n\n它会出现在不同层面，讨论前要说清测量的是哪两层之间的比值。\n\n## 存储引擎层\n\nLSM 树先把数据顺序写入文件，再在后台反复合并，同一条记录会被重写多次。RocksDB 调优文档举例说，分层压实时，从一层合并到大十倍的下一层，写放大约增加 10。B 树类引擎修改一小行也可能要写回整个页，另外还要写日志。\n\n## SSD 内部\n\n闪存不能就地覆盖，更新的数据写到新位置，旧数据成为垃圾。回收空间时，控制器必须把擦除块中仍有效的页搬走，再擦除整块，这些搬运就是主机没有请求的额外写入。\n\n两层影响会叠加：引擎写给设备的数据已经放大一次，设备内部再放大一次。只看数据库自报的数值，会低估闪存的实际磨损。\n\n## 与读放大、空间放大的取舍\n\n读放大是一次逻辑读取需要做多少工作，空间放大是占用空间与有效数据之比。三者很难同时压低：减少合并能降低写放大，却会留下更多待查的文件和旧版本。应按负载决定牺牲哪一项，而不是单独追求写放大最小。\n\n## 参考\n\n- [RocksDB Wiki：RocksDB Tuning Guide](https://github.com/facebook/rocksdb/wiki/RocksDB-Tuning-Guide)\n- [OSTEP：Flash-based SSDs（PDF）](https://pages.cs.wisc.edu/~remzi/OSTEP/file-ssd.pdf)\n- [Small Datum：Read, write & space amplification](https://smalldatum.blogspot.com/2015/11/read-write-space-amplification-pick-2_23.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "kernel_os",
+  "popular": 32
+}

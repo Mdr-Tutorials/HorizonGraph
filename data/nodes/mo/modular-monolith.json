@@ -1,0 +1,40 @@
+{
+  "id": "modular-monolith",
+  "name": "Modular Monolith",
+  "aliases": [
+    "模块化单体",
+    "模块化单体架构",
+    "模块化巨石"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "devops_tooling",
+    "cloud_native"
+  ],
+  "domains": [
+    "software-design"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "software-architecture"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "monolithic-architecture"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "information-hiding",
+      "context": "各模块只公开约定的接口，内部类型不允许被其他模块引用。"
+    }
+  ],
+  "summary": "整体部署为一个应用、内部以强制边界划分业务模块的架构。",
+  "description": "模块化单体仍是一个应用、一次部署，但代码按业务领域切成若干模块，模块之间只能通过公开接口往来。它针对的是传统单体的常见困境：所有代码互相可见，任何地方都能调用任何地方，时间一长耦合便难以收拾。\n\n## 边界靠什么守住\n\n关键在“强制”二字。Shopify 把庞大的 Rails 代码库从按模型、视图、控制器分目录，改为按订单、配送、计费等业务概念组织，并要求组件之间遵守边界。Spring Modulith 则能在测试中校验结构：模块依赖不得成环，也不得引用其他模块的内部包。只分目录而不检查，边界很容易被绕过。\n\n## 取舍\n\n与微服务相比，它保留了进程内调用，不必处理接口版本管理和网络延迟，运维对象也更少；相应地，各模块不能独立部署。Shopify 在 2020 年的后续复盘还指出，仅有公开接口并不够，若组件间依赖稠密且互相循环，仍然无法单独理解或演进某个组件。\n\n它可以是长期采用的形态，也可以是边界稳定之后再拆分服务的过渡。\n\n## 参考\n\n- [Shopify：Deconstructing the Monolith](https://shopify.engineering/deconstructing-monolith-designing-software-maximizes-developer-productivity)\n- [Spring Modulith：Verifying Application Module Structure](https://docs.spring.io/spring-modulith/reference/verification.html)\n- [Shopify：Under Deconstruction: The State of Shopify's Monolith（2020）](https://shopify.engineering/shopify-monolith)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 38
+}

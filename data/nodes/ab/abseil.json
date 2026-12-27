@@ -1,0 +1,46 @@
+{
+  "id": "abseil",
+  "name": "Abseil",
+  "aliases": [
+    "Abseil 基础库",
+    "Abseil C++",
+    "abseil-cpp",
+    "absl"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "systems-programming"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "general-utility-library"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "google",
+      "context": "代码取自 Google 内部长期使用的 C++ 与 Python 基础代码，并由其对外开源。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "hash-table",
+      "context": "flat_hash_map 等“瑞士表”容器用控制字节保存部分哈希值，以 SSE 指令成组筛选候选位置。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "cpp"
+    }
+  ],
+  "summary": "Google 开源的 C++ 基础库，用于补充标准库。",
+  "description": "Abseil 是 Google 从自身代码库中整理并开源的一组基础库，以 C++ 版为主，采用 Apache 许可证。大型项目常会重复编写字符串拼接、错误返回、时间处理等工具，Abseil 把 Google 内部长期使用的版本公开出来，作为标准库的补充。\n\n## 主要内容\n\n- 容器：`absl::flat_hash_map` 等哈希表，称为“瑞士表”。其中带 flat 字样的把元素直接存放在表内，不必为每个元素单独分配节点。\n- 错误处理：`absl::Status` 与 `absl::StatusOr<T>`，把失败原因作为返回值传递。\n- 其他：字符串工具、`absl::Mutex`、时间与时长类型、随机数等。\n\n## 版本与兼容性\n\nAbseil 建议用户“live at head”，也就是持续跟随主分支最新提交；不便这样做的项目可以使用长期支持（LTS）分支，官方承诺每个分支至少支持 2 年。它不承诺 ABI 稳定，因此同一程序里混用不同版本或不同编译选项构建的 Abseil，容易引发链接或运行问题。\n\n## 如何看待它\n\n它的容器在接口或行为上与标准库并不总是完全一致，不能当成无条件的直接替换。例如 `flat_hash_map` 重新散列后，指向元素的指针和引用都会失效。Abseil 另有 Python 版 `absl-py`，提供应用启动、命令行标志和日志等功能，内容与 C++ 版不同。\n\n## 参考\n\n- [GitHub：abseil-cpp](https://github.com/abseil/abseil-cpp)\n- [Abseil：Release Management](https://abseil.io/about/releases)\n- [Abseil：Containers](https://abseil.io/docs/cpp/guides/container)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://abseil.io/",
+  "abstraction_level": "framework_library",
+  "popular": 30
+}

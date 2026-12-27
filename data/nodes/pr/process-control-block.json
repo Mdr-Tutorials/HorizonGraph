@@ -1,0 +1,42 @@
+{
+  "id": "process-control-block",
+  "name": "Process Control Block",
+  "abbreviation": "PCB",
+  "aliases": [
+    "进程控制块",
+    "PCB",
+    "进程描述符",
+    "Process Descriptor",
+    "task_struct"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "operating_systems"
+  ],
+  "domains": [
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "os-mechanism"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "operating-system"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "file-descriptor",
+      "context": "在每个进程的记录中登记其打开的文件，供描述符编号查找对应的内核对象。"
+    }
+  ],
+  "summary": "内核为每个进程保存状态、现场与资源信息的数据结构。",
+  "description": "进程控制块是内核给每个进程建立的一份档案。程序的代码和数据放在进程自己的地址空间里，而“这个进程是谁、运行到哪一步、占用了哪些资源”则记在 PCB 中，由内核维护，用户程序不能直接改写。\n\n典型内容包括：进程标识和父进程、当前状态（运行、就绪、阻塞、僵尸等）、寄存器现场、地址空间信息、打开的文件，以及调度和记账数据。所有 PCB 组织在一起就是进程表或进程列表，内核靠它知道系统里有哪些进程。\n\n它在切换进程时最关键。内核把被暂停进程的寄存器值存好，等它再次被选中时恢复这些值，程序便像没有中断过一样继续执行。进程退出后，记录往往还会保留一小段时间，让父进程取走退出码，这就是 Unix 中的僵尸进程。\n\nPCB 是教科书里的通用名称，各系统的实现名不同：Linux 对应的是 `task_struct`，教学系统 xv6 中是 `struct proc`。Linux 的线程也各有一个 `task_struct`，同一进程的线程共享地址空间等资源，因此“一个进程恰好一个 PCB”并非处处成立。另外，电子工程中的 PCB 指印制电路板，与此无关。\n\n## 参考\n\n- [OSTEP 第 4 章：The Abstraction: The Process（PDF）](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf)\n- [Linux Kernel Labs：Processes](https://linux-kernel-labs.github.io/refs/heads/master/lectures/processes.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "kernel_os",
+  "popular": 36
+}

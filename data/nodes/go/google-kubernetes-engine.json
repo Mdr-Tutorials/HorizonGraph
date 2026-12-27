@@ -1,0 +1,54 @@
+{
+  "id": "google-kubernetes-engine",
+  "name": "Google Kubernetes Engine",
+  "abbreviation": "GKE",
+  "aliases": [
+    "谷歌 Kubernetes 引擎",
+    "GKE",
+    "Google 托管 Kubernetes",
+    "Google Container Engine"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "public-cloud-ecosystem",
+    "kubernetes-ecosystem",
+    "cloud_native"
+  ],
+  "domains": [
+    "cloud-infrastructure",
+    "containerization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cloud-and-infra-service"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "gcp"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "google"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "kubernetes",
+      "context": "GKE 是 Kubernetes 的托管实现，对外提供的就是 Kubernetes API。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "google-spanner",
+      "context": "集群状态除了存放在 etcd，也可以存放在独立于控制平面的 Spanner 中，并对外保持 etcd API。"
+    }
+  ],
+  "summary": "Google Cloud 的托管 Kubernetes 集群服务。",
+  "description": "Google Kubernetes Engine（GKE）是 Google Cloud 提供的托管 Kubernetes。自建集群要操心 API 服务器、调度器、状态数据库的安装、升级和备份；GKE 把控制平面交给 Google 维护，用户仍用熟悉的 Kubernetes 对象和 kubectl 部署应用。Kubernetes 本身最初也由 Google 开发，如今由云原生计算基金会（CNCF）托管，设计上借鉴了 Google内部集群系统 Borg 的经验。\n\n## 两种运维模式\n\nStandard 模式下，GKE 管理控制平面和系统组件，节点由用户管理，机型和节点池可以细调。Autopilot 模式连节点也由 Google 管理，根据 Pod 清单中的资源请求自动准备机器；通用 Pod 按 Pod 申请的资源计费，指定特定硬件的 Pod 则按节点计费。因此在 Autopilot 中把资源请求写得过大，会直接反映到账单上。\n\n集群状态保存在 etcd 或 Spanner 中，两种情况下 API 服务器看到的都是 etcd API，应用不必因此修改。\n\n## 用户仍要负责什么\n\n托管不等于免运维。镜像安全、权限配置、应用探针和数据备份仍由用户负责，工作负载也要能承受节点升级时的重新调度。Kubernetes 清单大体可以迁移，但绑定到 Google Cloud 负载均衡、身份和存储的部分需要改写。\n\n## 参考\n\n- [Google Cloud：GKE overview](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/kubernetes-engine-overview)\n- [Google Cloud：GKE cluster architecture](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/cluster-architecture)\n- [Google Cloud：GKE Autopilot overview](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/autopilot-overview)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://cloud.google.com/kubernetes-engine",
+  "abstraction_level": "application_tool",
+  "popular": 52
+}

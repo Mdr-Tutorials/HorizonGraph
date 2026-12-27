@@ -1,0 +1,58 @@
+{
+  "id": "libvirt",
+  "name": "libvirt",
+  "aliases": [
+    "libvirt 虚拟化管理库",
+    "libvirtd",
+    "virsh",
+    "libvirt API"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "virtualization-ecosystem",
+    "linux-gnu-ecosystem"
+  ],
+  "domains": [
+    "virtualization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "systems-and-networking-library"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "xml",
+      "context": "虚拟机、网络、存储池等对象的配置都用 XML 描述。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "qemu",
+      "context": "QEMU 驱动可管理软件模拟、KVM 与 Hypervisor.framework 加速的虚拟机。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "xen",
+      "context": "通过 Xen 驱动管理 Xen 上的域。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "lxc",
+      "context": "驱动列表包含 Linux 容器，可用同一套接口管理。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "openstack",
+      "context": "OpenStack 的计算服务 Nova 通过 libvirt 驱动管理 KVM 等虚拟机的生命周期。"
+    }
+  ],
+  "summary": "用统一接口管理 KVM、Xen 等虚拟化平台的开源库与工具。",
+  "description": "libvirt 是一套开源的虚拟化管理工具包，核心是一个 C 语言库，也有 Python、Go 等语言的绑定。各家虚拟机监控器的命令和参数差别很大，libvirt 在它们之上提供稳定、通用的接口，上层管理软件不必为每一种单独适配。\n\n## 组成\n\n- 库：程序用连接 URI 指定要管理的平台，由对应驱动完成实际操作。驱动覆盖 QEMU/KVM、Xen、LXC、VMware ESX、Hyper-V 等。\n- 守护进程：传统上是单一的 libvirtd；项目正在改用按驱动拆分的一组守护进程，例如负责 QEMU 的 virtqemud。\n- virsh：官方命令行工具，可以查看、定义、启动、迁移虚拟机。\n\n在 libvirt 的术语里，一台虚拟机或系统容器叫作“域”（domain），物理机叫作“节点”。域、网络、存储池都用 XML 描述。\n\n## 边界\n\nlibvirt 自己不执行客体代码，也不是虚拟机监控器；以 KVM 为例，真正运行虚拟机的是 QEMU 进程和内核中的 KVM。它的接口以单个节点上的操作为限，跨主机的调度与资源编排由 OpenStack、KubeVirt 等上层系统完成。\n\n安全上要注意：对系统模式守护进程的读写连接，通常等同于拥有 root 命令行，不应随意开放。\n\n## 参考\n\n- [libvirt 项目主页](https://libvirt.org/)\n- [libvirt 文档：术语与目标](https://libvirt.org/goals.html)\n- [libvirt 文档：守护进程](https://libvirt.org/daemons.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://libvirt.org/",
+  "abstraction_level": "framework_library",
+  "popular": 32
+}

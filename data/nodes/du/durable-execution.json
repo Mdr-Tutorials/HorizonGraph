@@ -1,0 +1,47 @@
+{
+  "id": "durable-execution",
+  "name": "Durable Execution",
+  "aliases": [
+    "持久化执行",
+    "持久执行",
+    "可持久执行"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cloud_native",
+    "llm-agent-ecosystem"
+  ],
+  "domains": [
+    "distributed-systems",
+    "agent-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-systems"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "event-sourcing",
+      "context": "常见实现把每一步的结果追加到执行历史，再通过重放历史重建局部状态。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "checkpointing",
+      "context": "在步骤边界保存进度，恢复时跳过已经完成的部分。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "idempotency",
+      "context": "外部操作可能成功却未及记录，恢复后会再做一次，因此步骤需要能安全重复。"
+    }
+  ],
+  "summary": "持续保存程序进度，使其在故障后从中断处继续的执行方式。",
+  "description": "普通函数的局部变量只活在内存里，进程一崩溃，执行到哪一步就无人知晓。持久化执行让运行时替程序记下每一步的结果。换一台机器、隔上几天，都能恢复到原来的位置继续，开发者写的仍像一段顺序代码。\n\n## 重放\n\n很多实现并不保存整个内存，而是记录历史。恢复时从头运行代码，遇到已经完成的步骤就直接取出记录的结果，不再真正执行，走到没有记录的地方才继续向前。等待定时器或人工审批时，程序可以完全退出，事件到来再重放。\n\n## 为什么要求确定性\n\n重放必须走出与第一次相同的路径，否则历史就对不上。编排代码因此不能直接读取当前时间、生成随机数或发起网络请求，而要使用运行时提供的替代接口，或把这些操作放进单独的步骤。大模型调用的输出也不固定，同样应当包成步骤并保存结果。修改仍在运行的流程代码时，也要考虑旧历史能否兼容。\n\n也有实现采用另一种办法，在节点边界保存状态快照，从最近的快照继续，对代码的限制有所不同。\n\n## 边界\n\n- 它保证流程能推进，不保证外部操作只发生一次。扣款成功后、写入记录前若崩溃，这一步可能重做，需要幂等键等手段配合。\n- 记录历史会增加延迟和存储。\n- 持久化工作流、长时间运行的智能体和人工审批适合使用；毫秒级的短请求通常没有必要。\n\n## 参考\n\n- [Azure 文档：Durable orchestrator code constraints](https://learn.microsoft.com/en-us/azure/durable-task/common/durable-task-code-constraints)\n- [AWS 文档：Lambda durable functions](https://docs.aws.amazon.com/lambda/latest/dg/durable-functions.html)\n- [Temporal 文档：Event History](https://docs.temporal.io/encyclopedia/event-history)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 20
+}

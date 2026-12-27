@@ -1,0 +1,37 @@
+{
+  "id": "color-space",
+  "name": "Color Space",
+  "aliases": [
+    "色彩空间",
+    "颜色空间",
+    "Colour Space"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "graphics_gaming",
+    "w3c-standards-ecosystem"
+  ],
+  "domains": [
+    "graphics",
+    "multimedia-codecs"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "multimedia-codec-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "gamma-correction",
+      "context": "sRGB 等空间把非线性传递函数写入定义，存储值需先解码成线性光强才能参与相加。"
+    }
+  ],
+  "summary": "规定一组数值对应哪种可测量颜色的坐标体系。",
+  "description": "“红色 255”究竟有多红？单凭数字说不清，同样的数值在两块屏幕上可以是两种颜色。色彩空间补上缺失的约定：它以某个色度学模型为参照，让每组坐标都对应明确、可客观测量的颜色，因而同一颜色能在不同空间之间换算。\n\n## RGB 空间由什么决定\n\n- **三原色**：红、绿、蓝各自的色度坐标，圈定能表示的颜色范围，即色域。\n- **白点**：三个分量都取最大值时的颜色，常见的是 D65。\n- **传递函数**：线性光强与存储数值之间的换算曲线。\n\n最常见的例子是 sRGB。它为普通显示器与互联网设计，CSS 的传统颜色写法也以它为准。Display P3 的原色更鲜艳，传递函数却与 sRGB 相同；去掉非线性编码、只保留原色与白点的，称为线性 sRGB。另有一类与设备无关的空间，例如作为换算枢纽的 CIE XYZ，以及力求数值差距贴近人眼感受的 CIE Lab。\n\n## 几点区分\n\nRGB 只是用三原色混合的颜色模型，没有指定原色和传递函数时并不是确定的色彩空间。把 P3 图像的数值当作 sRGB 显示，画面会偏淡，正确做法是换算而不是改标签。\n\n光照与混合应在线性空间计算，因为非线性编码后的数值相加，并不等于光强相加。至于在输入、工作与输出空间之间安排这些转换，属于色彩管理。\n\n## 参考\n\n- [W3C：CSS Color Module Level 4](https://www.w3.org/TR/css-color-4/)\n- [W3C：A Standard Default Color Space for the Internet - sRGB](https://www.w3.org/Graphics/Color/sRGB.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 52
+}

@@ -1,0 +1,52 @@
+{
+  "id": "variational-autoencoder",
+  "name": "Variational Autoencoder",
+  "abbreviation": "VAE",
+  "aliases": [
+    "变分自编码器",
+    "变分自动编码器",
+    "Variational Auto-Encoder"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "deep-learning",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "autoencoder",
+      "context": "保留编码与解码两端，但编码器输出的是隐变量的分布，不是单个编码。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "kl-divergence",
+      "context": "训练目标中的一项衡量编码分布与先验分布的差异，约束隐空间的形状。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "bayesian-inference",
+      "context": "用神经网络近似难以直接计算的隐变量后验分布。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "variational-inference",
+      "context": "以编码器给出近似后验，并最大化证据下界来联合训练编码器与解码器。"
+    }
+  ],
+  "summary": "把数据编码成概率分布，再从中采样生成新数据的模型。",
+  "description": "普通自编码器把图片压缩成一个编码，再还原回来。但它不管编码之间的空隙：随便取一个点去解码，很可能得到无意义的结果，因此不适合用来生成。变分自编码器（VAE）给编码空间加上概率约束，使它可以被采样。\n\n## 工作过程\n\n编码器为每个输入输出一个分布，通常是高斯分布的均值和方差；从中抽取一个隐变量，再由解码器还原数据。训练目标由两部分组成：一部分要求还原得像，另一部分要求编码分布接近事先设定的先验，例如标准正态分布。两者合起来是数据对数似然的一个下界，称为 ELBO。训练完成后，直接从先验中采样并解码，就能得到新样本。\n\n随机抽样本身无法求导。重参数化技巧把“从高斯分布采样”改写为“均值加上标准差乘以外部噪声”，随机性被移到网络之外，梯度便可以正常回传。这一方法由 Kingma 与 Welling 在 2013 年底公开的论文中提出，Rezende 等人同期有相近的工作。\n\n## 优势与局限\n\n它有明确的概率解释，不需要另外训练判别器，还能把已有数据映射到隐空间，便于插值和分析。常见不足是生成的图像偏模糊，可以通过更灵活的推断模型或生成模型来缓解。两部分目标也需要平衡：约束过强，隐变量可能几乎不携带信息；约束过弱，又会退回到难以采样的普通自编码器。\n\n## 参考\n\n- [Kingma、Welling：Auto-Encoding Variational Bayes](https://arxiv.org/abs/1312.6114)\n- [Kingma、Welling：An Introduction to Variational Autoencoders](https://arxiv.org/abs/1906.02691)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 30
+}

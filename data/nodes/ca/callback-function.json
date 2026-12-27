@@ -1,0 +1,37 @@
+{
+  "id": "callback-function",
+  "name": "Callback",
+  "aliases": [
+    "回调函数",
+    "回调",
+    "Callback Function"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes",
+    "web_frontend"
+  ],
+  "domains": [
+    "programming-languages",
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "programming-language-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "closures",
+      "context": "回调常以闭包形式传入，从而在稍后执行时仍能访问定义处的变量。"
+    }
+  ],
+  "summary": "作为参数传给另一段代码、由对方在合适时机调用的函数。",
+  "description": "平时是我们调用库函数；回调反过来，我们把一个函数交给库，由库决定什么时候调用它。就像留下电话号码，等对方有消息时打过来。它的用处是把“通用流程”和“具体做什么”分开。\n\n## 两种时机\n\n- 同步回调：在外层函数返回之前就被调用。C 标准库的 `qsort` 负责排序，但不知道怎样比较你的结构体，于是要求传入一个比较函数。JavaScript 的 `map`、`forEach` 也属于这一类。\n- 异步回调：外层函数先返回，等定时器到点、网络响应到达或用户点击时再调用。`setTimeout` 和事件监听器是典型例子。\n\n看下面的代码：\n\n```\nlet v = 1;\ndoSomething(() => { v = 2; });\nconsole.log(v);\n```\n\n若是同步回调，输出 2；若是异步回调，输出 1。因此使用一个接口前，必须弄清它属于哪种。\n\n## 出错怎么办\n\n异步回调执行时，原来的 try/catch 早已结束，抓不到其中的异常。Node.js 的惯例是把错误放在回调的第一个参数里，成功时该参数为 null，调用者要先检查它。\n\n## 局限\n\n几个异步步骤前后依赖时，回调会一层套一层，俗称“回调地狱”，既难读也容易漏掉错误处理。Promise 和 async/await 正是为改善这种写法而出现的，但底层往往仍靠回调通知完成。\n\n“回调”描述的是函数的用法，不是一种特殊的函数类型；C 用函数指针，JavaScript 直接传函数。事件处理函数是回调的一种，而 Webhook 是系统之间的 HTTP 通知，只是借用了相似的思路。\n\n## 参考\n\n- [MDN 术语表：Callback function](https://developer.mozilla.org/en-US/docs/Glossary/Callback_function)\n- [Node.js：Asynchronous Programming and Callbacks](https://nodejs.org/learn/asynchronous-work/javascript-asynchronous-programming-and-callbacks)\n- [Linux 手册：qsort(3)](https://man7.org/linux/man-pages/man3/qsort.3.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "framework_library",
+  "popular": 52
+}

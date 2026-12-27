@@ -1,0 +1,36 @@
+{
+  "id": "gaussian-elimination",
+  "name": "Gaussian Elimination",
+  "aliases": [
+    "高斯消元法",
+    "高斯消去法",
+    "Row Reduction"
+  ],
+  "type": "concept",
+  "domains": [
+    "mathematics",
+    "scientific-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "algorithm"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "linear-algebra"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "sparse-linear-solver"
+    }
+  ],
+  "summary": "用行变换把线性方程组化为三角形，再逐个回代求解。",
+  "description": "解两个未知数的方程组时，中学生会用一个方程消掉另一个方程中的 x。高斯消元把这件事系统化：依次选取主元，用所在行的倍数清除其下方的元素，直到系数矩阵变成上三角，然后从最后一个未知数开始回代。n 阶稠密矩阵的运算量按 n 的立方增长。\n\n## LU 分解\n\n若把消元时用过的倍数记录在下三角矩阵 L 中，剩下的上三角矩阵记作 U，就得到 A = LU。这样做的好处是，同一个 A 面对多个右端项时只需分解一次，之后每次只做两轮便宜的三角求解。LAPACK 对一般方阵采用 A = PLU，其中 P 记录行交换。\n\n## 为什么要选主元\n\n主元为 0 时步骤会直接中断；主元虽不为 0 但很小时，相除得到的巨大倍数会放大舍入误差。部分选主元会在当前列中挑绝对值最大的元素换到主元位置。它改善的是算法的稳定性，不能修复本身就病态的问题。\n\n名称并不代表发明权。汉代成书的《九章算术》已有相当于消元的解法；数学史研究者 Grcar 指出，勒让德称它为“ordinary”，高斯自己也只称“common”，即寻常的消元；后来职业计算员采用了高斯为最小二乘设计的记号，方法才与他的名字绑定。\n\n## 参考\n\n- [LAPACK Users’ Guide：Linear Equations（计算例程）](https://www.netlib.org/lapack/lug/node38.html)\n- [MathWorld：Gaussian Elimination](https://mathworld.wolfram.com/GaussianElimination.html)\n- [Grcar：How Ordinary Elimination Became Gaussian Elimination](https://arxiv.org/abs/0907.2397)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 46
+}

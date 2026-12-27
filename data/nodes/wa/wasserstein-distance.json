@@ -1,0 +1,41 @@
+{
+  "id": "wasserstein-distance",
+  "name": "Wasserstein Distance",
+  "aliases": [
+    "Wasserstein 距离",
+    "瓦瑟斯坦距离",
+    "沃瑟斯坦距离",
+    "推土机距离",
+    "Earth Mover's Distance",
+    "EMD",
+    "Wasserstein Metric"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "mathematics",
+    "statistics",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "mathematical-foundations"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "linear-programming",
+      "context": "两个离散分布之间的最优搬运方案可写成线性规划求解。"
+    }
+  ],
+  "summary": "把一个概率分布“搬运”成另一个所需的最小代价，用来衡量分布差异。",
+  "description": "把两个概率分布想成两堆形状不同、总量相同的土。要把第一堆铲成第二堆的样子，每铲的代价等于土量乘以搬运距离，最省力方案的总代价就是一阶 Wasserstein 距离，因此它又叫推土机距离。更一般的 p 阶形式把距离取 p 次方再累加，最后开 p 次方。\n\n它来自最优传输理论。Monge 在 18 世纪提出搬运问题，要求每一处的土整体运往一个目的地；Kantorovich 在 1942 年放宽为可以拆分运送，问题随之变成线性规划，更容易分析和计算。\n\n## 相比 KL 散度有什么不同\n\nKL 散度逐点比较概率，两个分布互不重叠时会变成无穷大，看不出它们隔得近还是远。设想两个点分布，一个在 0，一个在 θ，它们的 Wasserstein 距离正好是 |θ|，随位置平滑变化。Wasserstein GAN 利用这一点改造训练目标，让生成分布与真实分布几乎不重叠时仍有可用的梯度。\n\n## 计算与使用\n\n一维情形很简单：两组同样多的样本各自排序，再按顺序配对即可。高维离散分布要求解大型线性规划，成本较高，常加入熵正则项，用 Sinkhorn 迭代求近似值。\n\n结果取决于事先选定的“地面距离”。对图像直接采用像素差，与采用特征空间里的距离，含义完全不同。\n\n## 参考\n\n- [Peyré 与 Cuturi：Computational Optimal Transport](https://arxiv.org/abs/1803.00567)\n- [Arjovsky、Chintala 与 Bottou：Wasserstein GAN](https://arxiv.org/abs/1701.07875)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 25
+}

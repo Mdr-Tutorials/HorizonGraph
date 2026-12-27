@@ -1,0 +1,43 @@
+{
+  "id": "masked-language-modeling",
+  "name": "Masked Language Modeling",
+  "abbreviation": "MLM",
+  "aliases": [
+    "掩码语言建模",
+    "掩码语言模型",
+    "遮蔽语言建模",
+    "Masked LM"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "open-source-ai-ecosystem"
+  ],
+  "domains": [
+    "natural-language-processing",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "self-supervised-learning",
+      "context": "监督信号来自文本自身被遮住的 token，无需人工标注。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cross-entropy",
+      "context": "只在被选中的位置上，以预测分布与原 token 之间的交叉熵作为损失。"
+    }
+  ],
+  "summary": "遮住文本中的部分 token，让模型借助两侧上下文将其还原的预训练目标。",
+  "description": "做完形填空时，人会同时看空格前后的文字。掩码语言建模把这种练习变成训练目标：从大量无标注文本里随机遮住一些 token，要求模型根据其余部分猜出原词。答案就在原文里，因此不需要人工标注。\n\n2018 年的 BERT 使这一做法广为人知。它随机选取 15% 的 token 作为预测对象，其中八成换成特殊符号 `[MASK]`，一成换成随机词，另一成保持原样，损失只在这些位置上计算。之所以不全用 `[MASK]`，是因为实际使用时输入中不会出现该符号，混合处理可以减轻训练与使用之间的差异。之后的 RoBERTa 改为在训练过程中动态更换遮盖位置，并取消了 BERT 的另一项目标“下一句预测”。\n\n它与 GPT 一类的自回归建模形成对照。自回归模型只能看见左侧内容，训练目标与逐字生成完全一致；掩码模型每个位置都能利用双向上下文，得到的表示适合文本分类、实体识别和句向量等理解任务，但没有自然的从左到右的生成顺序，不便直接续写长文。\n\n“掩码”一词在这里指遮住输入 token，不同于自回归 Transformer 里的因果注意力掩码，后者是禁止当前位置看到后面的内容。预训练完成后，通常还要在具体任务上微调才能使用。\n\n## 参考\n\n- [Devlin 等：BERT 论文](https://aclanthology.org/N19-1423/)\n- [Liu 等，2019：RoBERTa 论文](https://arxiv.org/abs/1907.11692)\n- [Hugging Face：掩码语言建模指南](https://huggingface.co/docs/transformers/tasks/masked_language_modeling)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 26
+}

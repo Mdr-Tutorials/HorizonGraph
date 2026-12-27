@@ -1,0 +1,49 @@
+{
+  "id": "birds-eye-view-perception",
+  "name": "Bird's-Eye-View Perception",
+  "aliases": [
+    "BEV 感知",
+    "鸟瞰图感知",
+    "鸟瞰视角感知",
+    "BEV Perception"
+  ],
+  "abbreviation": "BEV",
+  "type": "concept",
+  "ecosystems": [
+    "robotics-ecosystem",
+    "ai_data_science"
+  ],
+  "domains": [
+    "autonomous-driving",
+    "computer-vision"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "autonomous-driving-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sensor-fusion",
+      "context": "把多路相机以及激光雷达等传感器的特征放进同一个俯视坐标系后再融合。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "transformer",
+      "context": "BEVFormer 一类方法用网格状查询和时空注意力，从多相机特征中汇聚俯视表示。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "camera-calibration",
+      "context": "把图像特征投到俯视网格需要各相机的内参和外参，标定误差会造成位置偏移。"
+    }
+  ],
+  "summary": "把多传感器信息统一到俯视坐标系中再做检测与分割的感知方法。",
+  "description": "BEV 感知把车辆四周的观测统一表示成一张从正上方往下看的网格图，再在这张图上完成目标检测、地图分割等任务。\n\n早先的做法常在每个相机的透视画面里分别检测，再把各路结果拼起来。透视画面近大远小，物体互相遮挡，同一辆车还可能横跨两个相机。俯视图里物体的大小与距离无关，相邻相机的内容自然衔接，后续的规划与控制本来就在这个平面上工作，所以更容易对接。\n\n## 关键难点：视角转换\n\n相机图像缺少深度，从透视图到俯视图需要补回丢失的三维信息，常见思路有两类：\n\n- 先抬升再压平。Lift, Splat, Shoot 把每幅图像抬升成视锥形的特征，再投到俯视网格上。\n- 由网格去查询。BEVFormer 预先设定网格状的 BEV 查询，用空间交叉注意力到各相机图像里取特征，并用时间自注意力融合历史帧。\n\n激光雷达点云自带三维坐标，不存在这一步的歧义，相机与点云因此也常在俯视特征层面融合。\n\n## 边界\n\nBEV 是一种中间表示，不是某个固定的网络，也不等于“纯视觉方案”。俯视网格会压缩高度信息，对悬空障碍物等情形的表达能力有限。训练时如何取得俯视网格上的真值标注，以及换一套相机布局后如何保持效果，仍是综述中列出的核心问题。\n\n## 参考\n\n- [Delving into the Devils of Bird's-eye-view Perception（综述）](https://arxiv.org/abs/2209.05324)\n- [Lift, Splat, Shoot](https://arxiv.org/abs/2008.05711)\n- [BEVFormer](https://arxiv.org/abs/2203.17270)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 44
+}

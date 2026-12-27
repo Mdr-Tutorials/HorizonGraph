@@ -1,0 +1,49 @@
+{
+  "id": "text-to-video-generation",
+  "name": "Text-to-Video Generation",
+  "aliases": [
+    "文生视频",
+    "文本生成视频",
+    "文字生成视频",
+    "Text-to-Video",
+    "T2V"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "open-source-ai-ecosystem",
+    "llm-agent-ecosystem"
+  ],
+  "domains": [
+    "computer-vision",
+    "deep-learning",
+    "digital-content-creation"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "generative-ai"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "diffusion-model",
+      "context": "Video Diffusion Models 把图像扩散架构扩展到时间维度，此后的许多文生视频系统沿用逐步去噪的生成方式。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "diffusion-transformer",
+      "context": "Sora 的技术报告把视频压缩成时空潜空间块，再由扩散 Transformer 去噪。"
+    }
+  ],
+  "summary": "根据文字描述合成一段连贯视频的生成任务。",
+  "description": "文生视频的输入是一段文字，输出是一串按时间排列的画面。它比文生图多出一项要求：不仅单帧要符合描述，前后帧里的人物、光照和运动也要连得上。\n\n直接在像素上逐帧生成既昂贵又容易闪烁，因此常见做法是让模型同时处理空间和时间。2022 年的 Video Diffusion Models 使用按时空分解的 3D U-Net，并把图像与视频混在一起训练；同年的 Make-A-Video 从图文对学习“东西长什么样”，再从没有文字标注的视频里学习“东西怎么动”，绕开了成对文本视频数据稀缺的问题。[OpenAI 的 Sora 技术报告](https://openai.com/index/video-generation-models-as-world-simulators/) 采用了另一条骨干路线：先把视频压缩到潜空间，再切成时空块交给 Transformer 去噪。\n\n## 边界\n\n这里指的是任务，Sora、Veo、可灵等是完成任务的具体模型。许多模型还接受图像或已有视频作为条件，那分别属于图生视频和视频编辑。评测也不能只看单帧清晰度，VBench 就把质量拆成 16 个维度，包括主体一致性、运动平滑度、时间闪烁和空间关系等。\n\n## 参考\n\n- [Video Diffusion Models](https://arxiv.org/abs/2204.03458)\n- [Make-A-Video: Text-to-Video Generation without Text-Video Data](https://arxiv.org/abs/2209.14792)\n- [VBench: Comprehensive Benchmark Suite for Video Generative Models](https://arxiv.org/abs/2311.17982)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 58
+}

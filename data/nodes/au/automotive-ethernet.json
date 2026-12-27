@@ -1,0 +1,55 @@
+{
+  "id": "automotive-ethernet",
+  "name": "Automotive Ethernet",
+  "aliases": [
+    "车载以太网",
+    "汽车以太网",
+    "100BASE-T1",
+    "1000BASE-T1",
+    "单对线车载以太网"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "embedded-ecosystem",
+    "networking_security"
+  ],
+  "domains": [
+    "autonomous-driving",
+    "networking",
+    "embedded-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "automotive-specification"
+    },
+    {
+      "relation_type": "extends",
+      "target_id": "ethernet",
+      "context": "以 IEEE 802.3 修正案的形式，为以太网补充适合车内布线的单对线物理层。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "ieee",
+      "context": "100BASE-T1、1000BASE-T1 等物理层由 IEEE 802.3 工作组制定并以修正案发布。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "time-sensitive-networking",
+      "context": "车载以太网可按 802.1DG 配置文件选用 TSN 功能，为控制与音视频流量限定时延。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "can",
+      "context": "面向摄像头、激光雷达等大流量数据时，车载以太网可替代载荷受限的 CAN 总线；低速控制场景仍常用 CAN。"
+    }
+  ],
+  "summary": "用单对双绞线在车内传输以太网数据的物理层标准与配套规范。",
+  "description": "车载以太网把以太网引入汽车内部通信。高分辨率摄像头和激光雷达产生的数据量，已经让长期使用的 CAN 总线在有效载荷上接近极限；普通办公网线使用多对双绞线，在车内又显得偏重、偏贵。车载以太网的关键改动在物理层：只用一对双绞线，就能同时双向收发。\n\n## 主要标准\n\n- 100BASE-T1：IEEE 802.3bw-2015，在一对平衡双绞线上提供 100 Mb/s 点对点全双工通信。\n- 1000BASE-T1：IEEE 802.3bp-2016，把单对线的速率提高到 1 Gb/s。\n- 更高速率：IEEE 802.3ch-2020 定义了多吉比特的汽车以太网物理层。\n\nIEEE 负责物理层本身，OPEN Alliance 则发布电磁兼容、互操作性、线束与休眠唤醒等测试和实现规范，用来验证不同厂商的芯片能否互通。\n\n## 与上层协议的关系\n\n“车载以太网”常被笼统地用来指整套车内 IP 通信，但上述标准只规定比特怎样在线上传输。应用数据怎样组织由上层协议决定，例如 AUTOSAR 规范的 SOME/IP 可在 UDP 或 TCP 之上提供远程过程调用、事件通知和序列化。因此，两台控制器的物理层能够连通，不代表它们的服务接口也兼容。\n\n## 参考\n\n- [IEEE 802.3bw-2015：100BASE-T1](https://standards.ieee.org/ieee/802.3bw/5969/)\n- [IEEE 802.3bp-2016：单对线 1 Gb/s](https://standards.ieee.org/ieee/802.3bp/5925/)\n- [OPEN Alliance：车载以太网规范列表](https://opensig.org/automotive-ethernet-specifications/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 40
+}

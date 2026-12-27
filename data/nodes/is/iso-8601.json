@@ -1,0 +1,49 @@
+{
+  "id": "iso-8601",
+  "name": "ISO 8601",
+  "aliases": [
+    "ISO 8601 日期时间格式",
+    "ISO 8601 日期和时间表示法",
+    "ISO 8601-1",
+    "国际标准日期格式"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "languages_runtimes",
+    "web_frontend"
+  ],
+  "domains": [
+    "api-engineering",
+    "data-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "specification"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "iso",
+      "context": "由国际标准化组织发布和修订，现行文本分为基本规则与扩展两部分。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "utc",
+      "context": "时间字符串可附上相对 UTC 的偏移来标明确切时刻，零偏移写作字母 Z。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "unix-time",
+      "context": "同样用来在系统间传递时刻：ISO 8601 是人可读的字符串，Unix 时间戳则是一个计数值。"
+    }
+  ],
+  "summary": "规定日期、时间与时间段写法的国际标准，如 2026-12-27。",
+  "description": "写成 04/05/06 的日期，不同国家的人会读出不同的日子。ISO 8601 用一种固定顺序消除这种歧义：从大单位写到小单位，年、月、日，再到时、分、秒。最常见的样子是 `2026-12-27T09:30:00+08:00`，其中 T 隔开日期和时间，末尾是与协调世界时（UTC）的偏移；偏移为零时可写作 Z。\n\n标准分基本格式和扩展格式，前者省去分隔符，写成 `20261227`，后者保留短横线和冒号。它还定义了按周表示的日期：一年的第 1 周是包含该年第一个星期四的那一周，每周从星期一开始，因此年初几天可能属于上一年的最后一周。现行版本拆成两部分，第 1 部分讲基本规则，第 2 部分讲不确定日期等扩展。\n\n## 与 RFC 3339 的关系\n\n完整的 ISO 8601 写法很多，程序全部支持并不容易。RFC 3339 从扩展格式中划出一个较窄的互联网子集，把大多数字段和标点设为必填，并要求给出与 UTC 的关系，所以网络协议和接口文档常直接引用它。\n\n偏移量不等于时区。`+08:00` 只说明当时差多少小时，不能告诉程序当地是否实行夏令时。RFC 9557 为此增加了附注时区名称的扩展写法。\n\n## 参考\n\n- [RFC 3339：互联网时间戳格式](https://www.rfc-editor.org/info/rfc3339/)\n- [Markus Kuhn：国际标准日期与时间表示法摘要](https://www.cl.cam.ac.uk/~mgk25/iso-time.html)\n- [美国国会图书馆：EDTF 与 ISO 8601 两部分的对应](https://www.loc.gov/standards/datetime/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.iso.org/iso-8601-date-and-time-format.html",
+  "abstraction_level": "framework_library",
+  "popular": 42
+}

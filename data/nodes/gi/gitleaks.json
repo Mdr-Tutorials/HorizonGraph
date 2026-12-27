@@ -1,0 +1,52 @@
+{
+  "id": "gitleaks",
+  "name": "Gitleaks",
+  "aliases": [
+    "Gitleaks 密钥泄露扫描器"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "cybersecurity-ecosystem",
+    "git-ecosystem",
+    "go-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "software-supply-chain"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "security-and-network-tool"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "git",
+      "context": "扫描仓库时在底层调用 git log -p，逐个检查历史提交的补丁内容。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "regex",
+      "context": "每条检测规则以正则表达式描述一类密钥或令牌的格式。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "shannon-entropy",
+      "context": "规则可设定最低香农熵，用来滤掉示例值等随机性不足的匹配。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "pre-commit",
+      "context": "提供 pre-commit 钩子，在提交写入仓库之前拦下疑似密钥。"
+    }
+  ],
+  "summary": "扫描 Git 历史和文件，找出误提交的密码与令牌。",
+  "description": "Gitleaks 用来发现写进代码仓库的密码、API 密钥和访问令牌。这类泄露的麻烦在于 Git 会保留历史：即使下一次提交删掉了密钥，旧提交里依然能查到。因此它不仅看当前文件，还会逐个检查过去的提交补丁。\n\n## 检测方式\n\n规则写在 TOML 配置里，多数由正则表达式描述某种凭据的格式。有些规则再加上香农熵门槛，随机性太低的字符串会被忽略；还可以声明允许列表，排除测试数据与特定路径。必要时能递归解码经过编码的文本再检查。扫描对象可以是 Git 仓库、普通目录，也可以是标准输入。\n\n老仓库初次扫描往往会报出一大批旧问题。此时可以把这份报告存成基线，之后只提示新增的发现。常见的部署位置有两个：开发者本机的提交前钩子，以及 GitHub Actions 等持续集成任务。\n\n## 边界\n\n扫描器只能依据外形判断，既会误报，也会漏掉没有固定格式的内部口令。它不负责处置：发现泄露后，先吊销并更换密钥才是关键，仅改写历史不能收回已被他人复制的内容。\n\n## 维护状态\n\n作者在项目说明中宣布 Gitleaks 功能已经完备，今后只发布安全补丁，不再合入新功能，自己的精力转向新项目 Betterleaks。新接入的团队应把这一点纳入选型。\n\n## 参考\n\n- [GitHub：gitleaks/gitleaks](https://github.com/gitleaks/gitleaks)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/gitleaks/gitleaks",
+  "abstraction_level": "application_tool",
+  "popular": 28
+}

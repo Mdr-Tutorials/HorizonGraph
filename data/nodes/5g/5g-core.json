@@ -1,0 +1,63 @@
+{
+  "id": "5g-core",
+  "name": "5G Core Network",
+  "abbreviation": "5GC",
+  "aliases": [
+    "5G 核心网",
+    "5GC",
+    "5G Core",
+    "5G 核心网络",
+    "5GCN"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "mobile-network-ecosystem"
+  ],
+  "domains": [
+    "telecommunications",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "network-architecture"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "5g"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "http-2",
+      "context": "控制面网元之间的服务化接口以 HTTP/2 传输 JSON 消息，取代过去一对一定义的专用信令接口。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "network-functions-virtualization",
+      "context": "网元按软件功能定义，可作为虚拟化实例部署并按需扩缩，不必绑定专用设备。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "service-discovery",
+      "context": "NRF 负责登记各网络功能提供的服务，其他网元据此找到可用的对端。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sctp",
+      "context": "基站与 AMF 之间的 N2 接口用它可靠地承载控制信令。"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "evolved-packet-core",
+      "context": "承接 EPC 的移动性管理与会话管理职责，改为服务化网络功能，并在 TS 23.501 中规定了与 EPC 的互操作。"
+    }
+  ],
+  "summary": "5G 系统中负责接入认证、会话管理与数据转发的核心部分。",
+  "description": "手机通过基站接入后，谁来确认它的身份、给它建立上网会话、把数据送往互联网？这些工作由核心网承担，5G 核心网是 3GPP 为 5G 重新定义的一代。\n\n## 按功能拆开\n\n主要网络功能各管一摊：AMF 处理注册与移动性，SMF 管理会话，UPF 转发用户数据，UDM 保存签约数据，AUSF 负责认证，PCF 下发策略，NRF 相当于服务登记处。用户面与控制面分离，因此 UPF 可以单独扩容，也可以下沉到靠近用户的机房以缩短时延，控制功能仍集中部署。\n\n## 服务化架构\n\n前几代网络在网元之间逐对定义接口。5G 核心网改为服务化架构：每个控制面功能把能力公布成服务，获授权的其他功能通过统一框架调用，协议栈是 HTTP/2、TLS 与 JSON，做法接近互联网后端系统。规范还支持“无状态”的网络功能，即把计算与存储的状态分开，便于替换和伸缩。\n\n## 不是有 5G 信号就用到它\n\n非独立组网（NSA）让 5G 基站接在原有 4G 核心网上，只提升无线侧能力；独立组网（SA）才接入 5G 核心网。网络切片等能力依赖后者。\n\n## 参考\n\n- [ETSI TS 123 501 V17.5.0：5G 系统架构](https://www.etsi.org/deliver/etsi_ts/123500_123599/123501/17.05.00_60/ts_123501v170500p.pdf)\n- [ETSI TS 129 500 V17.13.0：服务化架构的技术实现](https://www.etsi.org/deliver/etsi_ts/129500_129599/129500/17.13.00_60/ts_129500v171300p.pdf)\n- [3GPP：5G 系统概览](https://www.3gpp.org/technologies/5g-system-overview)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 38
+}

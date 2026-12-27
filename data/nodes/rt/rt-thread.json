@@ -1,0 +1,41 @@
+{
+  "id": "rt-thread",
+  "name": "RT-Thread",
+  "aliases": [
+    "RT-Thread 实时操作系统",
+    "RTThread"
+  ],
+  "type": "architecture",
+  "ecosystems": [
+    "embedded-ecosystem"
+  ],
+  "domains": [
+    "embedded-systems",
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "operating-system-platform"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "real-time-operating-system",
+      "context": "内核采用全抢占的优先级调度，并提供信号量、邮箱、消息队列等机制。"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "arm-cortex-m",
+      "context": "Cortex-M 是其主要移植目标之一，Nano 版即面向资源受限的此类芯片。"
+    }
+  ],
+  "summary": "源自中国的开源物联网实时操作系统，含内核与组件。",
+  "description": "RT-Thread 是一个用 C 语言写成的开源实时操作系统，2006 年发布首个版本，由熊谱翔发起，现由睿赛德科技负责维护和运营，采用 Apache License 2.0。名字里的 RT 指实时，Thread 指线程。\n\n## 分层结构\n\n最底层是实时内核，负责线程调度、信号量、邮箱、消息队列、内存和定时器；中间是组件层，有虚拟文件系统、网络框架、统一的设备框架和命令行 FinSH；最上层是可在线选装的软件包。只想要小内核时可以用 Nano 版，官方给出的最低需求是 3 KB Flash 和 1.2 KB RAM；功能完整的叫标准版。\n\n调度采用抢占式，最多支持 256 个优先级，数字越小越优先，同级线程按时间片轮转。内核用 C 实现了面向对象的写法，线程、信号量等都作为“对象”统一管理。\n\n## 与 FreeRTOS 相比\n\n两者都能胜任单片机上的任务调度。FreeRTOS 的核心较为精简，网络、文件系统等多由附加库提供；RT-Thread 自带设备框架和包管理，更像一个平台，学习内容也随之增多。中文资料丰富是它在国内教学中的便利。\n\n它支持 Arm、RISC-V、MIPS 等架构。它与 Linux 的实时补丁不是一回事，也不能直接运行 Linux 程序。\n\n## 参考\n\n- [RT-Thread 文档中心：Introduction](https://www.rt-thread.io/document/site/)\n- [RT-Thread 文档：Thread Management](https://www.rt-thread.io/document/site/programming-manual/thread/thread/)\n- [RT-Thread：关于我们与发展历史](https://www.rt-thread.org/about.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.rt-thread.org/",
+  "abstraction_level": "kernel_os",
+  "popular": 40
+}

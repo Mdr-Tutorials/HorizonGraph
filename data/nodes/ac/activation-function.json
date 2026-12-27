@@ -1,0 +1,39 @@
+{
+  "id": "activation-function",
+  "name": "Activation Function",
+  "aliases": [
+    "激活函数",
+    "激励函数",
+    "非线性激活函数",
+    "Nonlinearity"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "universal-approximation-theorem"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "weight-initialization"
+    }
+  ],
+  "summary": "施加在神经元加权和上的函数，为网络引入非线性。",
+  "description": "激活函数接在神经网络每个神经元的加权求和之后，决定这个数以什么形式传给下一层。它看似只是小零件，却决定了多层网络有没有意义：如果去掉它，连续几层矩阵乘法可以合并成一个矩阵，再深的网络也只相当于一个线性模型。\n\n## 常见的几种\n\n- **Sigmoid**：把输入压到 0 到 1 之间，历史上常用。输入绝对值较大时曲线几乎水平，梯度接近零，深层网络因此难以训练。如今多见于二分类输出和门控单元。\n- **Tanh**：形状相近，输出在 -1 到 1 之间并以零为中心，同样会饱和。\n- **ReLU**：负数变为 0，正数原样通过。计算简单，正半轴梯度恒为 1；缺点是神经元可能一直输出 0，不再更新。Leaky ReLU 给负半轴留一点斜率来缓解。\n- **GELU**：写作 `x·Φ(x)`，Φ 是标准正态分布的累积函数，可以看成按数值大小平滑加权的 ReLU，许多 Transformer 模型采用。\n\n## 怎么选\n\n隐藏层先用 ReLU 或 GELU 一类通常足够，沿用已有架构的设定更稳妥。输出层则由任务决定：二分类用 Sigmoid，多分类用 Softmax，回归一般不加。Softmax 要同时看一组数值才能算出概率，与上面逐元素作用的函数不同。\n\n激活函数还必须能配合反向传播。它不要求处处可导，ReLU 在零点就没有导数，实现时取一个约定值即可；真正麻烦的是大片区域梯度为零，例如阶跃函数，训练信号无法经过它传回去。\n\n## 参考\n\n- [Stanford CS231n：神经网络与激活函数](https://cs231n.github.io/neural-networks-1/)\n- [Gaussian Error Linear Units 论文](https://arxiv.org/abs/1606.08415)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 5,
+  "abstraction_level": "theoretical",
+  "popular": 54
+}

@@ -1,0 +1,47 @@
+{
+  "id": "factory-method-pattern",
+  "name": "Factory Method Pattern",
+  "aliases": [
+    "工厂方法模式",
+    "工厂方法",
+    "Factory Method",
+    "Virtual Constructor",
+    "虚拟构造器"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "software-design"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "design-pattern-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "inheritance-oop",
+      "context": "创建者把造对象的方法留给子类重写，产品种类由继承体系中的子类决定。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "polymorphism",
+      "context": "调用方只面向产品的公共接口，实际类型在运行时由重写后的工厂方法给出。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "prototype-pattern",
+      "context": "都用于避免代码绑定具体类；原型靠复制现成对象，工厂方法靠子类决定创建哪种对象。"
+    }
+  ],
+  "summary": "父类约定创建对象的方法，由子类决定实例化哪种产品。",
+  "description": "一段通用流程里需要创建对象，但写流程的人不知道、也不该知道具体用哪个类。例如对话框基类负责布局和响应，按钮却要随平台变化。若直接写 `new WindowsButton()`，流程就和某个平台绑定了。\n\n工厂方法的做法是把“创建”单独抽成可重写的方法。基类流程调用 `createButton()`，只当返回值是某种按钮；Windows 版子类返回 Windows 按钮，网页版子类返回 HTML 按钮。增加一种产品时，新写产品类和对应的创建者子类即可，原流程不用改。框架也常借此让使用者替换内部组件。\n\n## 三个常被混淆的“工厂”\n\n- 简单工厂：一个类里用条件判断按参数挑选要造的类。它很实用，但不属于《设计模式》的 23 种，新增产品通常要改那段判断。\n- 工厂方法：靠子类重写来决定产品，每次关注一种产品。\n- 抽象工厂：一个对象提供一组创建操作，用来成套生产相互配合的产品，例如同一风格的按钮、菜单和滚动条。\n\n《Effective Java》所说的“静态工厂方法”又是另一个意思，指用来代替构造函数的静态方法。静态方法不能靠子类重写，因而不是本模式。\n\n产品种类很少且稳定时，直接用构造函数更清楚。为每种产品配一个创建者子类，会让类的数量成倍增加。\n\n## 参考\n\n- [Refactoring.Guru：Factory Method](https://refactoring.guru/design-patterns/factory-method)\n- [Refactoring.Guru：Factory Comparison](https://refactoring.guru/design-patterns/factory-comparison)\n- [Design Patterns: Elements of Reusable Object-Oriented Software（InformIT 出版页）](https://www.informit.com/store/design-patterns-elements-of-reusable-object-oriented-9780201633610)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "framework_library",
+  "popular": 36
+}

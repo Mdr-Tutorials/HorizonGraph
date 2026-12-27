@@ -1,0 +1,53 @@
+{
+  "id": "presto",
+  "name": "Presto",
+  "aliases": [
+    "Presto 查询引擎",
+    "PrestoDB",
+    "Presto 分布式 SQL 引擎"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "database-ecosystem",
+    "big-data-ecosystem"
+  ],
+  "domains": [
+    "databases",
+    "data-engineering",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-and-content-tool"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "meta",
+      "context": "2012 年诞生于当时的 Facebook，用来对 Hadoop 数据仓库做交互式查询。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "olap",
+      "context": "面向聚合与报表类分析负载，不处理在线事务。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "java"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "linux-foundation",
+      "context": "由 Linux 基金会下的 Presto 基金会治理。"
+    }
+  ],
+  "summary": "源自 Facebook 的分布式 SQL 查询引擎，可直接查询多种外部数据源。",
+  "description": "Presto 是执行 SQL 的分布式查询引擎，自己不保管数据。它 2012 年诞生于 Facebook，用来解决 Hadoop 数据仓库上交互式分析太慢的问题，2013 年开源。官方文档特别提醒：它懂 SQL，但不是 MySQL、PostgreSQL 那样的通用数据库，也不是为在线事务设计的。\n\n## 查询怎样执行\n\n协调器接收语句，解析、生成计划，再把计划拆成多个阶段和任务，分发给工作节点。工作节点通过连接器读取数据，彼此交换中间结果，最后由协调器把结果返回客户端。\n\n连接器相当于数据源的驱动。Hive 数据仓库、关系数据库、Cassandra 都可以接入，因此一条 SQL 能够关联不同来源的表，不必先搬到一处。\n\n工作节点除了 Java 实现，还有建立在 Velox 执行库上的 C++ 实现，项目称为 Presto C++。\n\n## 与 Trino 的关系\n\nPresto 的几位创建者离开 Facebook 后，于 2019 年 1 月成立独立的基金会，继续开发一个分支，当时叫 PrestoSQL；因商标原因，它在 2020 年 12 月改名为 Trino。本词条指留在 Linux 基金会下 Presto 基金会的原项目，代码仓库为 prestodb/presto。两者同源，但各自演进，配置、函数和连接器不能默认通用，查资料时要先看清说的是哪一个。\n\n## 参考\n\n- [Presto 文档：Use Cases](https://prestodb.io/docs/current/overview/use-cases.html)\n- [Presto：What is Presto?](https://prestodb.io/what-is-presto/)\n- [Trino 博客：PrestoSQL 更名说明](https://trino.io/blog/2020/12/27/announcing-trino.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://prestodb.io/",
+  "abstraction_level": "framework_library",
+  "popular": 44
+}

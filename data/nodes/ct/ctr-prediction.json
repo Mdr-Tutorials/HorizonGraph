@@ -1,0 +1,68 @@
+{
+  "id": "ctr-prediction",
+  "name": "CTR Prediction",
+  "aliases": [
+    "点击率预估",
+    "点击率预测",
+    "CTR 预估",
+    "Click-Through Rate Prediction"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "platform-commerce-ecosystem"
+  ],
+  "domains": [
+    "recommender-systems",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "recommender-system-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "supervised-learning",
+      "context": "它以曝光后是否点击作为标签，是监督学习中的二分类概率估计问题。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "logistic-regression",
+      "context": "大规模广告系统曾长期以带正则化的逻辑回归在高维稀疏特征上直接输出点击概率。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "deepfm",
+      "context": "以 DeepFM 这类网络自动学习特征之间的低阶与高阶组合，减少人工设计交叉特征。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cross-entropy",
+      "context": "训练时常以对数损失（二元交叉熵）惩罚预测概率与真实点击标签之间的偏差。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "deep-interest-network",
+      "context": "点击率预估可采用深度兴趣网络，按候选广告动态汇总用户的历史行为。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "deep-and-cross-network",
+      "context": "点击率预估可采用深度交叉网络，自动构造有限阶数的特征交叉。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "feature-interaction",
+      "context": "点击与否常取决于用户、物品和场景特征的组合，预估模型因此显式或隐式地建模交叉。"
+    }
+  ],
+  "summary": "预测某用户在某场景下点击某条广告或内容的概率。",
+  "description": "点击率预估要回答：把这条广告或内容给这个人看，他点击的概率是多少？点击率本身是事后统计的指标，点击率预估则是在展示之前做预测的建模任务。它是广告和信息流排序的核心输入：按点击计费时，平台可以用“预估点击率 × 出价”来决定先展示谁。\n\n## 问题长什么样\n\n每次曝光是一条样本，点击为 1，未点击为 0。特征包括用户、物品、上下文，以及大量 ID 类变量，展开后可达数十亿维，但每条样本只有很少的非零值。单个特征往往不够，“晚饭时间 + 外卖应用”这样的组合才有信息，于是特征交叉成了模型设计的主线。\n\n## 模型脉络\n\n早期多用逻辑回归加人工交叉特征；因子分解机用隐向量内积自动学习两两组合；Wide & Deep、DeepFM 等再加入神经网络，学习更高阶的关系。\n\n## 不只是排序\n\n只比较先后时，ROC AUC 就够用；但出价和扣费直接使用概率值，预测整体偏高或偏低都会造成损失，因此还要做校准，即让预测概率与实际点击比例一致。还要注意，高点击不等于高满意度，只优化点击容易助长标题党，实际系统通常会同时考虑转化、停留时长等目标。\n\n## 参考\n\n- [McMahan 等：Ad Click Prediction: a View from the Trenches](https://research.google/pubs/ad-click-prediction-a-view-from-the-trenches/)\n- [Guo 等：DeepFM 论文](https://arxiv.org/abs/1703.04247)\n- [Juan 等：Field-aware Factorization Machines for CTR Prediction（PDF）](https://www.csie.ntu.edu.tw/~cjlin/papers/ffm.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 52
+}

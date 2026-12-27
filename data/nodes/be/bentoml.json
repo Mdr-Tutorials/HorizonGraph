@@ -1,0 +1,51 @@
+{
+  "id": "bentoml",
+  "name": "BentoML",
+  "aliases": [
+    "BentoML 模型服务框架",
+    "BentoML 框架"
+  ],
+  "type": "framework",
+  "ecosystems": [
+    "python-ecosystem",
+    "open-source-ai-ecosystem"
+  ],
+  "domains": [
+    "mlops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-agent-framework"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "model-serving",
+      "context": "把模型推理代码封装为可并发调用、可打包部署的在线服务。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "python",
+      "context": "以 Python 库形式提供，服务与接口均用 Python 类和装饰器定义。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "docker",
+      "context": "containerize 命令可由 Bento 生成 Docker 镜像。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "kserve",
+      "context": "都用于模型上线：BentoML 从 Python 代码出发，KServe 从 Kubernetes 资源出发。"
+    }
+  ],
+  "summary": "把 Python 模型推理代码封装成 API 服务并打包部署的开源框架。",
+  "description": "模型在笔记本里跑通之后，离上线还差不少工作：写接口、管依赖、做镜像、提高硬件利用率。BentoML 用一套 Python 写法覆盖这些环节，开发者给类加上 `@bentoml.service`，给方法加上 `@bentoml.api`，用类型标注说明输入输出，推理脚本就成了可通过 HTTP 调用的服务。\n\n## 从代码到镜像\n\n“Bento”（便当）是它的标准交付单元。`bentoml build` 把代码、模型和依赖配置打成一个 Bento，`bentoml containerize` 再据此生成 Docker 镜像，部署到容器环境或 Kubernetes。\n\n## 自适应批处理\n\nGPU 一次处理多条请求通常比逐条处理划算。BentoML 可在服务端把短时间内到达的请求合并成批，并根据流量调整批大小和等待时间。这一功能默认关闭，要在接口上设置 `batchable=True`，而且接口须接受列表或数组一类可合并的输入。\n\n多个模型可以拆成不同服务再组合成流水线，各自使用合适的硬件。\n\n## 边界\n\n它不限定机器学习框架，也不替代底层推理引擎：大语言模型的高效解码仍要靠 vLLM 之类的引擎，BentoML 负责外层的服务和打包。它也不训练模型。与以 Kubernetes 自定义资源为中心的 KServe 相比，它的入口是 Python 代码，本地没有集群也能开发调试。\n\n项目采用 Apache 2.0 许可证，默认收集匿名使用数据，可通过环境变量关闭。\n\n## 参考\n\n- [BentoML 仓库与说明](https://github.com/bentoml/BentoML)\n- [BentoML 文档源文件：自适应批处理](https://github.com/bentoml/BentoML/blob/main/docs/source/get-started/adaptive-batching.rst)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/bentoml/BentoML",
+  "abstraction_level": "framework_library",
+  "popular": 24
+}

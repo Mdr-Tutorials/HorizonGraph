@@ -1,0 +1,47 @@
+{
+  "id": "prometheus-node-exporter",
+  "name": "Prometheus Node Exporter",
+  "aliases": [
+    "Node Exporter 主机指标导出器",
+    "node_exporter",
+    "节点导出器"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "cloud_native",
+    "linux-gnu-ecosystem"
+  ],
+  "domains": [
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "procfs",
+      "context": "许多采集项直接读取 /proc 下的文件，例如 ARP、磁盘阵列与连接跟踪状态。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "go",
+      "context": "程序以 Go 编写，发布为单个静态二进制文件。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "telegraf-agent",
+      "context": "两者都可部署在主机上采集 CPU、内存、磁盘等系统指标。"
+    }
+  ],
+  "summary": "Prometheus 官方的主机指标导出器，暴露类 Unix 系统的硬件与内核数据。",
+  "description": "Prometheus 采用拉取方式：它定期访问目标的 HTTP 端点，读取文本格式的指标。可是 Linux 内核不会自己提供这种端点，于是需要一个“翻译”程序，这类程序统称 exporter。Node Exporter 就是面向主机的那一个。\n\n## 导出器做了什么\n\n它在每台机器上运行，默认监听 9100 端口。收到对 /metrics 的请求后，各个采集器去读 /proc、/sys 等位置的数据，再整理成以 node_ 开头的指标返回。采集器可以逐项开启或关闭，也可以用 textfile 采集器读取本地文件，把批处理脚本留下的结果一并带出。\n\n同样的思路可以推广到数据库、代理服务器等无法直接埋点的软件。Prometheus 的编写指南建议一个导出器只对应一个应用实例，并尽量放在它旁边；去哪里抓取由 Prometheus 的服务发现决定，不由导出器决定。\n\n## 使用边界\n\n它面向 *nix 系统，Windows 上官方推荐改用 windows_exporter。放进容器运行时要额外挂载宿主机目录并设置参数，否则看到的可能是容器自身。它只暴露当前数值，不保存历史，也不负责告警；应用内部的请求量和错误率也不在它的范围内。\n\n## 参考\n\n- [Prometheus 指南：用 Node Exporter 监控 Linux 主机](https://prometheus.io/docs/guides/node-exporter/)\n- [Prometheus：Writing exporters](https://prometheus.io/docs/instrumenting/writing_exporters/)\n- [GitHub：prometheus/node_exporter](https://github.com/prometheus/node_exporter)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/prometheus/node_exporter",
+  "abstraction_level": "application_tool",
+  "popular": 18
+}

@@ -1,0 +1,40 @@
+{
+  "id": "pattern-matching-programming",
+  "name": "Pattern Matching",
+  "aliases": [
+    "模式匹配",
+    "结构化模式匹配",
+    "Structural Pattern Matching"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "programming-language-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "algebraic-data-type",
+      "context": "分支按代数数据类型的各个构造子书写，编译器据此检查是否覆盖全部情况。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "visitor-pattern",
+      "context": "两者都能把一种操作在各类型上的行为写在一处；支持模式匹配的语言往往不必写访问者。"
+    }
+  ],
+  "summary": "按数据的形状选择分支，并取出其中各部分的语言特性。",
+  "description": "处理一条网络消息，常要先判断它是哪一种，再把里面的字段取出来。用 `if` 写，就是一连串类型检查、强制转换和赋值。模式匹配把三件事合并：写出数据应有的形状，形状相符时，其中的部分自动绑定到变量。\n\n例如 Rust 的 `match msg { Move { x, y } => …, Quit => … }`，第一支既确认了种类，又取得了坐标。模式可以是常量、变量、通配符 `_`，也可以层层嵌套，还能附加一个条件，称为守卫。分支自上而下尝试，先匹配者胜出。\n\n## 比 switch 多了什么\n\n传统 `switch` 只比较值是否相等，模式匹配能解构内部结构。它与代数数据类型配合尤其自然：类型列出全部可能，编译器就能检查分支有没有遗漏。Rust 对 `match` 强制这种穷尽性检查，漏掉 `None` 便无法编译。以后给枚举新增一种情况，所有需要修改的位置也会被编译器逐一指出。\n\nML 和 Haskell 一系的语言很早就把它作为基本写法。近年来主流语言陆续跟进：Python 3.10 加入 `match` 语句，Java 21 正式支持在 `switch` 中使用类型模式和记录模式。Python 的版本不做穷尽性检查，没有分支匹配时会直接跳过。\n\n中文里“模式匹配”也常指在字符串中查找子串，或用正则表达式描述文本，那处理的是字符序列；这里匹配的是程序中的值和结构。\n\n## 参考\n\n- [Rust 程序设计语言：match 控制流](https://doc.rust-lang.org/book/ch06-02-match.html)\n- [Python 3.10 的新变化：结构化模式匹配](https://docs.python.org/3/whatsnew/3.10.html#pep-634-structural-pattern-matching)\n- [JEP 441：switch 的模式匹配](https://openjdk.org/jeps/441)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "runtime_vm",
+  "popular": 32
+}

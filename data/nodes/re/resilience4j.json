@@ -1,0 +1,50 @@
+{
+  "id": "resilience4j",
+  "name": "Resilience4j",
+  "aliases": [
+    "Resilience4j 容错库"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "jvm-ecosystem",
+    "cloud_native"
+  ],
+  "domains": [
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "general-utility-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "circuit-breaker",
+      "context": "以有限状态机实现熔断，用滑动窗口统计失败率和慢调用比例来决定开合。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "bulkhead-pattern",
+      "context": "限制对某个后端的并发调用数，可选信号量或独立线程池两种方式。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "java",
+      "context": "以 Java 编写，围绕函数式接口和 Lambda 表达式提供装饰器。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "spring-boot",
+      "context": "提供 Spring Boot 模块，可通过注解和配置文件启用各项容错策略。"
+    }
+  ],
+  "summary": "面向 Java 的轻量容错库，以装饰器组合熔断、限流、重试与舱壁。",
+  "description": "微服务要调用许多远端依赖，其中一个变慢，就可能拖住调用方的线程。Resilience4j 把应对办法做成可拆分的小模块：断路器、限流器、重试、舱壁、超时限制和结果缓存，用到哪个引入哪个。\n\n## 用法\n\n它采用函数式风格。先准备一段远程调用的 Lambda，再用装饰器一层层包上去，例如先加断路器，再加重试，最后执行得到的新函数。各层可以自由叠加。舱壁有两种实现，一种用信号量限制并发数，一种使用独立线程池。\n\n断路器是一个有限状态机。平时处于关闭状态并记录调用结果，窗口可按次数或按时间计算；失败率或慢调用比例达到阈值就打开，直接拒绝请求；过一段时间进入半开状态，放少量请求试探，再决定恢复还是重新打开。统计次数不足设定的最小值时，即使全部失败也不会打开，测试时常有人因此误以为它没有生效。\n\n## 与 Hystrix 的关系\n\nHystrix 是 Netflix 较早开源的同类库，现已进入维护模式，不再活跃开发。Netflix 在其说明中表示，新的内部项目转而采用 resilience4j 这类仍活跃的项目，并建议外界也这样做。两者的编程方式不同，迁移需要改写调用代码。\n\n## 使用提醒\n\n断路器带有状态，应为每个后端建立单独的实例；几个服务共用一个，其中一个故障就会牵连其余。重试也要配合幂等与退避，否则会加重下游负担。2.x 版本要求 Java 17，升级前需核对。\n\n## 参考\n\n- [Resilience4j：Introduction](https://resilience4j.readme.io/docs/getting-started)\n- [Resilience4j：CircuitBreaker](https://resilience4j.readme.io/docs/circuitbreaker)\n- [GitHub：Netflix/Hystrix（维护状态说明）](https://github.com/Netflix/Hystrix)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://resilience4j.readme.io/",
+  "abstraction_level": "framework_library",
+  "popular": 32
+}

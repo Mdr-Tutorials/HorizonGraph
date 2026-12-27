@@ -1,0 +1,33 @@
+{
+  "id": "overlay-network",
+  "name": "Overlay Network",
+  "aliases": [
+    "覆盖网络",
+    "叠加网络",
+    "重叠网络",
+    "Overlay"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "tcp-ip-ecosystem",
+    "cloud_native"
+  ],
+  "domains": [
+    "networking",
+    "cloud-infrastructure"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "networking-concept"
+    }
+  ],
+  "summary": "架在已有网络之上、以隧道连接节点的逻辑网络。",
+  "description": "想让分散在不同机房的虚拟机像在同一个局域网里那样通信，又不想改动机房里的每台路由器，可以在现有网络上再“画”一张网。节点之间的连线是隧道：原始数据包被套上一层新包头，由底层网络送达对端，再拆开还原。上面这张叫覆盖网络，下面承载它的叫底层网络（underlay）。\n\n底层设备只看外层包头，不必知道里面装着谁的流量。同一个底层上因此能并存多张互相隔离的逻辑网络，云平台正是用这种办法给租户分配各自的地址空间。RFC 7365 把负责封装与解封装的边缘节点称为 NVE，它可以位于虚拟交换机、物理交换机或路由器中。\n\n## 不只在数据中心\n\n点对点文件共享、应用层组播和内容分发网络，也常被归入覆盖网络，因为它们的节点按照应用自己的逻辑转发数据。历史上的互联网最初也架在电话网提供的线路之上，所以“覆盖”是相对的，而且可以一层套一层。\n\n## 代价\n\n额外的包头会占用空间，若不调整 MTU，就可能发生分片或丢包。逻辑上的一跳背后可能是很长的物理路径，故障排查要同时检查两层。隧道提供的是封装与隔离，不等于加密；需要保密时，还要配合 IPsec 等机制。\n\n## 参考\n\n- [RFC 7365：数据中心网络虚拟化框架](https://www.rfc-editor.org/rfc/rfc7365.html)\n- [Computer Networks: A Systems Approach：覆盖网络](https://book.systemsapproach.org/applications/overlays.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 35
+}

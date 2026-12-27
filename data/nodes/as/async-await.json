@@ -1,0 +1,47 @@
+{
+  "id": "async-await",
+  "name": "async/await",
+  "aliases": [
+    "async/await 异步语法",
+    "异步等待语法",
+    "async 与 await",
+    "异步函数",
+    "Async Functions"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "programming-language-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "futures-and-promises",
+      "context": "异步函数通常返回 Promise、Task 一类的对象，await 则从中取出最终结果或异常。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "coroutine",
+      "context": "函数执行到 await 时保存现场并让出控制权，条件满足后从原处恢复。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "callback-function",
+      "context": "同一串异步步骤可以写成层层嵌套的回调，也可以写成顺序排列的 await。"
+    }
+  ],
+  "summary": "用接近同步代码的写法表达异步操作，等待期间让出执行权。",
+  "description": "程序等网络、磁盘时，如果干等着就浪费线程，界面还可能卡死；如果改用回调，代码会层层嵌套，错误处理也散落各处。async/await 让异步代码保持从上到下的书写顺序，由编译器或运行时负责“暂停、以后再继续”。\n\n```\nasync function load(id) {\n  const user = await getUser(id);\n  return await getOrders(user);\n}\n```\n\n## 发生了什么\n\n`async` 标记这个函数可以暂停。执行到 `await` 时，如果结果还没准备好，函数就把现场保存起来，把控制权交还给调用者或事件循环；结果到达后，从原处继续。异常也会沿着 await 传播，可以用普通的 try/catch 捕获。\n\n## 常见误区\n\n- await 不等于新开线程。它让出当前线程去做别的事，但函数里若有一段长时间的纯计算，照样会堵住事件循环。\n- 连续写两个 await 是一个接一个地等。两件事互不依赖时，应先同时启动，再一起等待，例如 JavaScript 的 `Promise.all`。\n- 忘写 await，拿到的是 Promise 或协程对象，而不是结果。\n- 异步会沿调用链向上传染：要等待异步函数，调用者通常也得是异步的。\n\n## 各语言的差别\n\nC# 在 2012 年的 5.0 版加入这组关键字，Python 3.5 依据 PEP 492 引入，JavaScript、Rust 等语言也有对应语法。语义并不完全相同：等待的结果若已就绪，C# 会直接往下执行，JavaScript 仍会先让出一次；JavaScript 的异步函数一调用就开始执行；Rust 的异步函数在被 await 之前什么也不做，而且需要另选运行时来驱动。\n\n## 参考\n\n- [MDN：async function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function)\n- [Microsoft Learn：C# 异步编程模型](https://learn.microsoft.com/en-us/dotnet/csharp/asynchronous-programming/task-asynchronous-programming-model)\n- [PEP 492：Coroutines with async and await syntax](https://github.com/python/peps/blob/main/peps/pep-0492.rst)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "runtime_vm",
+  "popular": 55
+}

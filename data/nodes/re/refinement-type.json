@@ -1,0 +1,36 @@
+{
+  "id": "refinement-type",
+  "name": "Refinement Type",
+  "aliases": [
+    "精化类型",
+    "细化类型",
+    "Refinement Types"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "formal-methods",
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "type-system"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "smt-solver",
+      "context": "子类型关系被转换成逻辑蕴含式，通常由 SMT 求解器自动判断。"
+    }
+  ],
+  "summary": "在普通类型上附加逻辑谓词，只保留满足条件的那部分值。",
+  "description": "整数类型告诉编译器“这是一个整数”，却说不出“这个整数不为零”。精化类型在原有类型上加一个条件来补足，例如 {v:Int | v ≠ 0} 表示所有非零整数。\n\n除法函数把除数声明成这种类型后，凡是可能传入零的调用都会在编译期报错，函数内部也不必再写运行时检查。\n\n## 检查器怎么判断\n\n核心问题是：一个值已知的性质，能不能推出目标类型要求的性质？比如已知 x > 5，要传给需要 x ≠ 0 的位置，就得证明“x > 5 蕴含 x ≠ 0”。检查器收集程序中的条件分支和赋值信息，生成这类蕴含式，再交给 SMT 求解器。\n\n函数类型也能精化：参数上的谓词相当于前置条件，返回值上的谓词相当于后置条件，还可以让返回值提到参数，如“结果长度等于两个输入长度之和”。\n\n## 能力与边界\n\n典型用途有数组下标不越界、列表非空、数据结构保持有序。为了保持自动化，许多系统只允许谓词使用求解器能可靠处理的理论，过于复杂的性质仍需引理或手工证明。\n\n它与依赖类型有交集但不等同。依赖类型允许类型中出现任意的值和计算，证明往往要自己写；精化类型是在已有类型上做筛选，不改变值的表示。LiquidHaskell 为 Haskell 增加了精化类型，F* 则把两者合在一门语言里。\n\n## 参考\n\n- [Refinement Types: A Tutorial（Jhala、Vazou）](https://arxiv.org/abs/2010.07763)\n- [LiquidHaskell 文档](https://ucsd-progsys.github.io/liquidhaskell/)\n- [Programming with Refinement Types：Introduction](https://ucsd-progsys.github.io/liquidhaskell-tutorial/Tutorial_01_Introduction.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 25
+}

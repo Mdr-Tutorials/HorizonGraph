@@ -1,0 +1,46 @@
+{
+  "id": "remote-attestation",
+  "name": "Remote Attestation",
+  "aliases": [
+    "远程证明",
+    "远端证明"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cryptography-pki-ecosystem",
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "cryptography"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "digital-signature",
+      "context": "设备用受保护的密钥对度量值签名，验证方据此确认证据来自该设备且未被改动。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cryptographic-nonce",
+      "context": "常由验证方发出一次性随机数并要求写入证据，以排除重放的旧结果；也可改用时间戳等办法。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "root-of-trust",
+      "context": "证据是否可信，最终取决于负责度量和签名的信任根。"
+    }
+  ],
+  "summary": "让远端设备出示可验证的证据，证明自身软硬件处于何种状态。",
+  "description": "把数据交给一台远处的机器之前，怎样知道它运行的正是约定的软件，而没有被人改过？对方口头保证没有意义，因为被攻陷的系统同样会说自己一切正常。远程证明让设备拿出由受保护的硬件或固件签过名的证据，由另一方按既定标准评判。\n\n## 三个角色\n\nRFC 9334 给出了通用架构。证明者收集关于自身的声明，例如启动各阶段加载内容的哈希值，生成证据；验证者拿证据与参考值和评估策略对照，得出证明结果；依赖方根据结果决定是否放行。验证者与依赖方可以是同一个系统，也可以分开。\n\n证据的传递有两种基本方式。“护照模型”中，证明者先从验证者取得结果，再出示给依赖方；“背景调查模型”中，证明者把证据交给依赖方，由它转给验证者核实。\n\n为了避免对方拿昨天的好成绩应付今天的检查，证据还要体现新鲜度，常用办法是让验证方给出一个随机数，再由证明者连同声明一起签名。\n\n## 用在哪里\n\n它可用于确认设备是否经过可信启动、能否接入内网，也可用于机密计算：云上飞地证明自己运行的是哪段代码之后，客户才把解密密钥交给它。\n\n## 它证明不了什么\n\n结果只说明被度量的部分与参考值相符，不表示那段代码没有漏洞，也未必能反映度量之后才发生的变化。没有被度量的组件不在证明范围内。\n\n另外要与软件制品的证明区分：后者说明一个安装包或镜像由谁、怎样构建，对象是文件而不是正在运行的平台。\n\n## 参考\n\n- [RFC 9334：远程证明过程（RATS）架构](https://www.rfc-editor.org/rfc/rfc9334.html)\n- [Microsoft Learn：Azure 证明概述](https://learn.microsoft.com/en-us/azure/attestation/overview)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 30
+}

@@ -1,0 +1,36 @@
+{
+  "id": "word-error-rate",
+  "name": "Word Error Rate",
+  "abbreviation": "WER",
+  "aliases": [
+    "词错误率",
+    "词错率",
+    "WER"
+  ],
+  "type": "metric",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "audio-and-speech-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ml-evaluation-metric"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "edit-distance",
+      "context": "以词为单位求识别结果与参考文本的最小编辑距离，得到替换、删除、插入的次数。"
+    }
+  ],
+  "summary": "语音识别准确度指标：替换、删除、插入的词数之和除以参考文本词数。",
+  "description": "词错误率（WER）衡量语音识别结果与人工参考文本相差多少，数值越低越好。公式是 `WER = (S + D + I) / N`：S 是认错的词，D 是漏掉的词，I 是多出来的词，N 是参考文本的总词数。三种错误的个数由两段文字的最小编辑距离对齐得到。\n\n## 算一个例子\n\n参考文本为 the cat sat on the mat，识别成 the cat sit on the。这里有一处替换（sat 变成 sit）和一处删除（漏掉 mat），共 2 个错误，除以 6 个词，WER 约为 33.3%。\n\n因为分母只算参考文本，识别结果若凭空多出许多词，WER 可以超过 100%。所以把“1 减 WER”直接叫作准确率并不严谨，它可能是负数。\n\n## 中文为什么常用 CER\n\n中文书写不带空格，“词”的边界取决于分词工具，同一结果换个分词器就会得到不同的 WER。因此中文识别通常以单个汉字为单位，计算字错误率（CER），公式相同，只是把词换成字。\n\n## 比较时要留意\n\n大小写、标点、数字写法（“二十”与“20”）都会被算作错误，评测前需要统一做文本规范化。两套系统如果规范化规则不同，数字便不能直接相比。WER 还把所有错误等同看待，漏掉一个语气词与认错一个药名各算一次，却可能带来完全不同的后果，医疗、法律等场景应另外检查关键词是否正确。\n\n## 参考\n\n- [Hugging Face 音频课程：ASR 评测指标](https://huggingface.co/learn/audio-course/en/chapter5/evaluation)\n- [NIST SCTK 评分工具包](https://github.com/usnistgov/SCTK)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

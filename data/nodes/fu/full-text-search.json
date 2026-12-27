@@ -1,0 +1,54 @@
+{
+  "id": "full-text-search",
+  "name": "Full-Text Search",
+  "abbreviation": "FTS",
+  "aliases": [
+    "全文检索",
+    "全文搜索",
+    "文本检索",
+    "Full Text Search",
+    "FTS"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "domains": [
+    "information-retrieval",
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "information-retrieval-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "inverted-index",
+      "context": "为避免每次扫描全部文本，通常预先建立从词到文档的倒排索引。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "bm25",
+      "context": "命中的文档需要排序时，常以 BM25 计算与查询词的相关性得分。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "semantic-search",
+      "context": "全文检索按词面匹配，结果可解释、适合编号和专名；语义搜索擅长同义改写，两者可择一或融合。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "stemming",
+      "context": "建索引和解析查询时归并英语等语言的词形变化，提高召回。"
+    }
+  ],
+  "summary": "在文档正文中按词查找并按相关性排序的检索方式。",
+  "description": "全文检索让用户用词语查找整篇文档的内容，而不仅是标题或标签。它与数据库里的 LIKE 查询目的相近，做法却不同：PostgreSQL 手册指出，普通模式匹配缺少语言支持，查 satisfy 找不到 satisfies，也不能给结果排序，而且没有索引时必须逐行扫描。\n\n## 预处理是关键\n\n系统先把文档切成词元，再归一化为词位，例如统一大小写、去掉词尾变化、剔除过于常见的停用词，最后存成便于查找的索引。查询词要经过同样的处理，否则两边对不上。中文没有空格分词，需要专门的分词器或 n-gram 切分；MySQL 内置的 ngram 解析器就支持中日韩文本。\n\n## 能用在哪里\n\n轻量场景可以直接用数据库自带的功能：PostgreSQL 的 tsvector 配合 GIN 索引，MySQL 的 FULLTEXT 索引，SQLite 的 FTS5 扩展。若需要复杂的相关性调优、聚合或跨机器扩展，一般改用基于 Lucene 的搜索引擎。\n\n## 局限\n\n它匹配的是词，不是意思。搜“笔记本电脑保修”时，只写着“手提电脑售后”的文档可能不会出现，除非配置同义词。语义搜索能弥补这类缺口，但在型号、错误码、人名等需要精确命中的查询上，词面匹配仍然更可靠，因此两者常组合使用。\n\n## 参考\n\n- [PostgreSQL 手册：全文检索简介](https://www.postgresql.org/docs/current/textsearch-intro.html)\n- [MySQL 8.4 手册：Full-Text Search Functions](https://dev.mysql.com/doc/refman/8.4/en/fulltext-search.html)\n- [SQLite FTS5 Extension](https://www.sqlite.org/fts5.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 50
+}

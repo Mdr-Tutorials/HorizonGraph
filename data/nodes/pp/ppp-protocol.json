@@ -1,0 +1,41 @@
+{
+  "id": "ppp-protocol",
+  "name": "Point-to-Point Protocol",
+  "abbreviation": "PPP",
+  "aliases": [
+    "点对点协议",
+    "PPP 协议",
+    "PPP"
+  ],
+  "type": "protocol",
+  "ecosystems": [
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "network-protocol"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "data-link-layer",
+      "context": "在两台设备之间的链路上封装网络层分组，属于数据链路层协议。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "eap",
+      "context": "可在认证阶段协商使用 EAP，从而接入多种认证方法。"
+    }
+  ],
+  "summary": "在点对点链路上封装多种网络层分组并协商参数的链路层协议。",
+  "description": "电话拨号线、串行专线这类链路只有两个端点，不需要 MAC 地址去区分谁是谁，却需要解决另外几件事：帧从哪里开始，链路参数怎么商量，对方是不是合法用户，上面跑的是 IP 还是别的协议。PPP 把这些打包成一套标准做法。\n\n## 三个组成部分\n\n- 封装：用协议字段标明载荷类型，同一条链路可以同时传送多种网络层协议。\n- LCP（链路控制协议）：建立、配置和测试链路，例如协商最大接收单元，默认值为 1500 字节。\n- NCP（网络控制协议）：每种网络层协议各有一个，IP 对应的 IPCP 可以给对端分配地址。\n\n会话依次经过链路建立、可选的认证、网络层配置，最后才开始传数据。\n\n## PAP 与 CHAP\n\nPAP 直接在链路上发送明文口令，既防不住窃听，也防不住重放。CHAP 改为三次握手：认证方发出随机挑战，对端返回由挑战和共享密钥算出的散列值，口令本身不过线，而且通话期间可以重复验证。CHAP 要求双方都能取得明文形式的密钥，保管时要多加小心。\n\n## 今天在哪里还能见到\n\n传统拨号已经少见，但 PPP 的认证与地址分配方式被 PPPoE 和 L2TP 继承下来。PPP 只提供差错检测，不负责重传，不要把它当成可靠传输协议。\n\n## 参考\n\n- [RFC 1661：点对点协议 PPP](https://www.rfc-editor.org/info/rfc1661)\n- [RFC 1334：PPP 认证协议（PAP）](https://www.rfc-editor.org/info/rfc1334)\n- [RFC 1994：PPP 挑战握手认证协议 CHAP](https://www.rfc-editor.org/info/rfc1994)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "kernel_os",
+  "popular": 34
+}

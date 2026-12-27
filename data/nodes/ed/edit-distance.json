@@ -1,0 +1,54 @@
+{
+  "id": "edit-distance",
+  "name": "Edit Distance",
+  "aliases": [
+    "编辑距离",
+    "莱文斯坦距离",
+    "Levenshtein Distance",
+    "最小编辑距离",
+    "Minimum Edit Distance"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "languages_runtimes"
+  ],
+  "domains": [
+    "data-structures-and-algorithms",
+    "natural-language-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "algorithm"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dynamic-programming",
+      "context": "用二维表保存各前缀对之间的最小编辑代价，由三个相邻格子推出当前格。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "hamming-distance",
+      "context": "同为衡量字符串差异的方法：汉明距离只比较等长串的对应位置，编辑距离还允许插入和删除。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "sequence-alignment",
+      "context": "比对算法沿用同样的递推表，再把统一代价换成打分矩阵与缺口罚分。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "needleman-wunsch-algorithm",
+      "context": "先理解编辑距离的填表过程，再把操作代价换成打分矩阵与缺口罚分，就得到全局比对。"
+    }
+  ],
+  "summary": "把一个串改成另一个串所需的最少插入、删除、替换次数。",
+  "description": "编辑距离衡量两个字符串有多像：允许插入一个字符、删除一个字符、把一个字符换成另一个，最少几步能把前者变成后者？步数越少，两者越接近。不加说明时，它通常指莱文斯坦距离，即三种操作的代价都是 1。例如 intention 变成 execution 的莱文斯坦距离是 5。\n\n## 怎么算\n\n直接枚举所有改法会爆炸，但许多改法会经过相同的中间状态，所以适合动态规划。令 D[i][j] 表示第一个串的前 i 个字符变成第二个串的前 j 个字符的最小代价，它只取决于三种来路：\n\n- 由 D[i-1][j] 加一次删除；\n- 由 D[i][j-1] 加一次插入；\n- 由 D[i-1][j-1] 加一次替换，若两个字符本就相同则不加。\n\n三者取最小即可。串长为 m 和 n 时，时间是 O(mn)。只求距离可以只留两行；若想知道具体改了哪里，则要沿表回溯，得到两个串的对齐方式。\n\n## 变体与用途\n\n操作代价可以调整。莱文斯坦本人也提出过不允许替换的版本，等价于把替换算作 2，此时 intention 与 execution 的距离变为 8，所以引用数值时要说明口径。语音识别的词错误率以词为单位求编辑距离，再除以参考文本的词数。拼写检查和模糊匹配也常用它找近似词；PostgreSQL 的 fuzzystrmatch 模块就提供 levenshtein 函数。\n\n它只看字面，不懂含义：“开心”和“高兴”意思相近，编辑距离却很大。\n\n## 参考\n\n- [Jurafsky 与 Martin：Speech and Language Processing 第 2 章（最小编辑距离，PDF）](https://web.stanford.edu/~jurafsky/slp3/2.pdf)\n- [NIST 算法与数据结构词典：Levenshtein distance](https://xlinux.nist.gov/dads/HTML/Levenshtein.html)\n- [PostgreSQL 文档：fuzzystrmatch](https://www.postgresql.org/docs/current/fuzzystrmatch.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 42
+}

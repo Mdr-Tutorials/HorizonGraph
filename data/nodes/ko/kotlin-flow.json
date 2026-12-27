@@ -1,0 +1,58 @@
+{
+  "id": "kotlin-flow",
+  "name": "Kotlin Flow",
+  "aliases": [
+    "Kotlin 异步数据流",
+    "Kotlin 数据流",
+    "kotlinx.coroutines Flow",
+    "StateFlow",
+    "SharedFlow"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "jvm-ecosystem",
+    "android-ecosystem"
+  ],
+  "domains": [
+    "mobile-app-development",
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "systems-and-networking-library"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "jetbrains"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "reactive-programming",
+      "context": "以可组合的流操作符表达随时间到达的一串值。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "kotlin"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "coroutine",
+      "context": "收集过程是挂起函数，默认在同一个协程里顺序执行各步操作。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "rxjava",
+      "context": "在 Kotlin 与安卓项目中，两者常作为异步数据流的可替换方案。"
+    }
+  ],
+  "summary": "Kotlin 协程库中表示异步数据序列的流式接口。",
+  "description": "挂起函数一次只返回一个结果。若要陆续得到数据库更新、搜索建议或传感器读数，就需要“会随时间产生多个值”的类型，这便是 kotlinx.coroutines 中的 Flow。\n\n## 冷流\n\n用 `flow { emit(...) }` 建立的流默认是冷的：没有人收集就不执行，每来一个收集者便从头运行一次。`map`、`filter` 等中间操作只搭建链条，`collect` 这类终端操作才真正启动。所有步骤默认在同一协程内依次完成，要让上游换到别的调度器，应使用 `flowOn`，而不是在构建块里擅自切换上下文。\n\n## 热流\n\nSharedFlow 独立于收集者存在，把同一批值发给多个订阅者。StateFlow 是它的特例，必须有初始值，只保留最新状态，并跳过与旧值相等的更新，因此适合表示界面状态。较慢的收集者可能看不到中间值，这类流也永远不会自行结束。\n\n## 使用边界\n\n在安卓界面中直接启动收集，页面不可见时仍可能继续处理，应配合 `repeatOnLifecycle` 或 Compose 的生命周期感知方法。若每个事件都必须送达，StateFlow 并不合适。它与 JavaScript 类型检查器 Flow 只是同名。\n\n## 参考\n\n- [Kotlin 文档：Flows](https://kotlinlang.org/docs/coroutines-flow.html)\n- [kotlinx.coroutines API：Flow](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/-flow/)\n- [Android 开发者文档：StateFlow 与 SharedFlow](https://developer.android.com/kotlin/flow/stateflow-and-sharedflow)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://kotlinlang.org/docs/coroutines-flow.html",
+  "abstraction_level": "framework_library",
+  "popular": 24
+}

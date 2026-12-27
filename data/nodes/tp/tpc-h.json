@@ -1,0 +1,43 @@
+{
+  "id": "tpc-h",
+  "name": "TPC-H",
+  "aliases": [
+    "TPC-H 决策支持基准",
+    "TPC Benchmark H",
+    "TPCH"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "database-ecosystem",
+    "big-data-ecosystem"
+  ],
+  "domains": [
+    "databases",
+    "data-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "specification"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "benchmark",
+      "context": "规定表结构、查询集、数据规模和计分方式，使分析系统能在相同条件下比较。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sql",
+      "context": "查询以 SQL 给出，须经动态 SQL 接口执行，并允许使用规范认可的变体。"
+    }
+  ],
+  "summary": "TPC 制定的决策支持基准，用 22 条查询衡量分析性能。",
+  "description": "TPC-H 是事务处理性能委员会（TPC）制定的决策支持基准，用来衡量数据库回答复杂业务问题的能力，例如“某地区某年各供应商带来多少收入”。这类查询要读取大量数据，与 TPC-C 中短小的订单事务正好相反。\n\n## 测什么\n\n数据库由八张表组成，围绕订单、明细、零件、供应商和客户展开。负载包括 22 条查询和两个刷新函数，后者模拟业务数据持续流入。数据量由规模因子（SF）决定，SF 为 1 时原始数据约 1 GB，正式测试只能选用规范列出的规模。\n\n综合指标是 QphH@Size，表示每小时完成查询的能力，同时考虑单个查询流的处理速度和多个查询流并发时的吞吐。@Size 不能省略：TPC 明确认为比较不同数据规模的结果会产生误导。\n\n## 与 TPC-DS 的关系\n\nTPC-DS 是 TPC 的另一套决策支持基准，测试除单流和并发查询外还包括数据维护阶段，负载比 TPC-H 更复杂。两者的分数没有换算关系。\n\n## 使用时的注意点\n\nTPC-H 结构简单、容易生成数据，论文和产品文章常拿它做实验，但多数属于自行测试，没有按规范审计，也常常跳过刷新函数。它只有八张表，数据又由规则随机生成，在这里表现好，并不保证面对真实数仓的数据倾斜和复杂模型时同样快。\n\n## 参考\n\n- [TPC：TPC-H Homepage](https://www.tpc.org/tpch/default5.asp)\n- [TPC-H 标准规范 3.0.1（PDF）](https://www.tpc.org/tpc_documents_current_versions/pdf/tpc-h_v3.0.1.pdf)\n- [TPC：TPC-DS Homepage](https://www.tpc.org/tpcds/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.tpc.org/tpch/",
+  "abstraction_level": "application_tool",
+  "popular": 36
+}

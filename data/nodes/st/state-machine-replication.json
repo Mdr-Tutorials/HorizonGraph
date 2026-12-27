@@ -1,0 +1,45 @@
+{
+  "id": "state-machine-replication",
+  "name": "State Machine Replication",
+  "abbreviation": "SMR",
+  "aliases": [
+    "状态机复制",
+    "复制状态机",
+    "状态机复制方法",
+    "SMR",
+    "Replicated State Machine",
+    "State Machine Approach"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cloud_native",
+    "database-ecosystem"
+  ],
+  "domains": [
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-systems"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "replication",
+      "context": "复制的是有序的操作序列，由各副本自行执行得到相同状态。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "consensus",
+      "context": "用共识算法让所有正常副本就操作的内容与先后顺序达成一致。"
+    }
+  ],
+  "summary": "让多个副本按相同顺序执行相同操作，从而得到一致状态的容错方法。",
+  "description": "要让一个服务在机器故障后继续运行，最直接的办法是多准备几份。难点在于怎样保证几份始终一样。状态机复制的思路是：把服务看成一台确定性的状态机，只要初始状态相同，又按相同顺序执行相同的命令，各副本的状态和输出就必然相同。\n\n## 归结为两个要求\n\nFred Schneider 在 1990 年的综述中把条件拆成两条：每个正常副本都收到每一条请求；所有正常副本按同样的相对顺序处理请求。这样一来，“保持副本一致”就变成了“对日志顺序达成一致”，这正是 Raft、Paxos 等共识算法的用武之地。用状态机处理分布式同步的想法，在 Lamport 1978 年关于逻辑时钟的论文中已经出现，不过该文没有解决节点故障问题。\n\n## 需要几个副本\n\n按 Schneider 的分析，容忍 t 个故障时，若节点只会停机并可被察觉，有 t+1 个副本就能给出正确输出；若节点可能给出任意错误结果，则要 2t+1 个副本才能靠多数表决。这只计算了输出环节，达成顺序一致所需的节点数另有要求，例如 PBFT 需要 3f+1 个。\n\n## 确定性是前提\n\n操作里若读取本机时间、生成随机数，或依赖线程调度，各副本就会逐渐分叉。常见处理是由主节点先算出这些值，再写进日志。日志也不能无限增长，系统会定期保存快照并丢弃旧条目。与直接传送状态变化的主备复制相比，它传的是命令，数据量通常较小，但每个副本都要重复计算。\n\n## 参考\n\n- [Schneider：Implementing Fault-Tolerant Services Using the State Machine Approach（1990）](https://www.cs.cornell.edu/fbs/publications/SMSurvey.pdf)\n- [Raft 论文扩展版（第 2 节：Replicated state machines）](https://raft.github.io/raft.pdf)\n- [Lamport：Time, Clocks, and the Ordering of Events in a Distributed System（1978）](https://lamport.azurewebsites.net/pubs/time-clocks.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 32
+}

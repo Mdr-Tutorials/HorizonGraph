@@ -1,0 +1,55 @@
+{
+  "id": "auth-js",
+  "name": "Auth.js",
+  "aliases": [
+    "Auth.js 认证库",
+    "NextAuth.js",
+    "NextAuth",
+    "next-auth"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "node-js-ecosystem",
+    "modern-web-frameworks-ecosystem",
+    "iam-ecosystem"
+  ],
+  "domains": [
+    "web-development",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "general-utility-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "oauth",
+      "context": "作为客户端完成 OAuth 2.0 授权流程，用于接入第三方登录。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "oidc",
+      "context": "按 OpenID Connect 从身份提供方取得用户身份信息。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "jwt",
+      "context": "未配置数据库时，默认把会话写进加密的 JWT 并存入 Cookie。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "nextjs",
+      "context": "最初就是面向 Next.js 的登录方案，仍处于测试版的第 5 版以 App Router 为优先适配对象。"
+    }
+  ],
+  "summary": "为 JavaScript 全栈应用提供第三方登录与会话管理的开源认证库。",
+  "description": "网站接入“用 GitHub 登录”看似只是一个按钮，背后却要处理授权跳转、回调校验、会话保存和防跨站请求伪造。Auth.js 把这些步骤封装好，开发者主要负责填写身份提供方的配置。它原名 NextAuth.js，起初服务于 Next.js，后来拆出通用核心，也支持 SvelteKit、Express 等框架，npm 包名仍常见 `next-auth`。\n\n## 两种会话\n\n没有配置数据库时，默认把会话放进加密的 JWT，存于 HttpOnly Cookie。好处是无需查库，代价是令牌在到期前难以主动作废，除非另建一份失效名单。使用数据库会话时，Cookie 里只有一个会话编号，每次访问都要查询，但可以随时在服务器端删除。\n\n## 维护状况\n\n2025 年 9 月 22 日，Better Auth 团队宣布接手维护 Auth.js。公告称现有用户可以继续使用，安全补丁和紧急问题仍会处理；新项目则建议优先选择 Better Auth，除非需要它当时尚缺的能力，例如不依赖数据库的无状态会话。是否采用前，应先看仓库的最新说明。\n\n## 边界\n\n它是嵌入应用的程序库，不是托管的身份服务，用户数据和密钥仍由应用方保管。登录成功只回答“你是谁”，用户能访问哪些资源，还要由应用自己写授权规则。\n\n## 参考\n\n- [Better Auth：Auth.js is now part of Better Auth](https://better-auth.com/blog/authjs-joins-better-auth)\n- [Auth.js 文档：Session Strategies](https://authjs.dev/concepts/session-strategies)\n- [Auth.js 源码仓库](https://github.com/nextauthjs/next-auth)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://authjs.dev/",
+  "abstraction_level": "framework_library",
+  "popular": 30
+}

@@ -1,0 +1,50 @@
+{
+  "id": "scikit-image",
+  "name": "scikit-image",
+  "aliases": [
+    "scikit-image 图像处理库",
+    "skimage"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "python-ecosystem"
+  ],
+  "domains": [
+    "computer-vision",
+    "scientific-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-data-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "ransac",
+      "context": "measure 模块提供 ransac 函数，可对直线、几何变换等模型作稳健拟合。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "histogram-of-oriented-gradients",
+      "context": "feature 模块的 hog 函数可计算描述子并输出可视化图像。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "numpy",
+      "context": "图像直接以 ndarray 表示，切片、掩码与统计都沿用 NumPy 操作。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "scipy"
+    }
+  ],
+  "summary": "以 NumPy 数组表示图像的 Python 科学图像处理算法库。",
+  "description": "scikit-image 收集了科研和教学中常用的图像算法：滤波、形态学、分割、区域测量、特征提取、几何变换与图像复原等。它由社区维护，2014 年在 PeerJ 发表的论文介绍了设计目标，代码采用修改版 BSD 许可。\n\n它没有自定义的图像类，图像就是 NumPy 的 ndarray。裁剪是切片，阈值化是布尔比较，结果可以直接交给 SciPy、scikit-learn 或 Matplotlib。对显微、遥感、材料等学科的使用者来说，这比学习一套新的数据结构省事，三维体数据也能沿用同样的写法。\n\n## 最容易踩的坑\n\n数值范围跟随数据类型约定：`uint8` 为 0 到 255，浮点图像应落在 0 到 1 或 -1 到 1。若用 `astype(float)` 强行转换，数值仍停在 0 到 255，后续函数的结果会出错；应改用 `img_as_float` 等会同时缩放数值的转换函数。\n\n与 OpenCV 相比，它侧重接口清晰和与科学计算栈的衔接，实时视频、相机标定、深度模型推理不是重点。两者也常在同一脚本中混用，此时要留意 OpenCV 默认的 BGR 通道顺序。\n\n## 参考\n\n- [scikit-image: Image processing in Python（论文）](https://arxiv.org/abs/1407.6245)\n- [用户指南：图像数据类型](https://github.com/scikit-image/scikit-image/blob/main/doc/source/user_guide/data_types.rst)\n- [用户指南：用 NumPy 处理图像](https://github.com/scikit-image/scikit-image/blob/main/doc/source/user_guide/numpy_images.rst)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://scikit-image.org/",
+  "abstraction_level": "framework_library",
+  "popular": 32
+}

@@ -1,0 +1,51 @@
+{
+  "id": "pod-kubernetes",
+  "name": "Pod",
+  "aliases": [
+    "容器组",
+    "Kubernetes Pod",
+    "K8s Pod"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "kubernetes-ecosystem",
+    "cloud_native"
+  ],
+  "domains": [
+    "containerization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "container-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "kubernetes"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "containers",
+      "context": "一个 Pod 封装一个或多个容器，并把它们作为整体调度。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "namespace",
+      "context": "Pod 内的容器共享网络等 Linux 命名空间，因此可以通过 localhost 通信。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cgroup",
+      "context": "Pod 的共享运行上下文包含 cgroup，用于约束容器的资源使用。"
+    }
+  ],
+  "summary": "Kubernetes 的最小部署单元，包含一个或多个容器。",
+  "description": "Kubernetes 不直接调度容器，而是调度 Pod。一个 Pod 可以看作一台“逻辑主机”：里面的容器总是一起被放到同一个节点上，共用一个 IP 地址，能用 localhost 互相访问，也能共享存储卷。\n\n大多数 Pod 只装一个应用容器。只有关系特别紧密的进程才适合放在一起，例如主程序旁边配一个负责刷新文件或转发流量的边车容器。Web 前端和数据库就不该塞进同一个 Pod，因为它们的扩容节奏和生命周期完全不同。需要更多实例时，应增加 Pod 的数量，而不是往一个 Pod 里加容器。\n\nPod 被设计成可以随时丢弃的东西。它一旦绑定到某个节点就不会搬家；节点故障后，控制器会新建一个替代品，新 Pod 有不同的标识和 IP。因此很少有人手工创建单个 Pod，通常交给 Deployment、StatefulSet、DaemonSet 或 Job 管理，再用 Service 提供稳定入口。\n\n容器重启和 Pod 重建也不是一回事。前者由节点上的 kubelet 在原 Pod 内完成，后者则产生一个新的 Pod 对象。排查问题时先分清是哪一种，能省下不少时间。\n\n## 参考\n\n- [Kubernetes：Pods](https://kubernetes.io/docs/concepts/workloads/pods/)\n- [Kubernetes：Pod 生命周期](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "official_site": "https://kubernetes.io/docs/concepts/workloads/pods/",
+  "abstraction_level": "framework_library",
+  "popular": 48
+}

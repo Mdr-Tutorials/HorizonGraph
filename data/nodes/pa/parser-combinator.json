@@ -1,0 +1,46 @@
+{
+  "id": "parser-combinator",
+  "name": "Parser Combinator",
+  "aliases": [
+    "解析器组合子",
+    "语法分析组合子",
+    "Combinator Parsing"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "compilers",
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-mechanism"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "higher-order-function",
+      "context": "组合子接收若干解析器作为参数，返回新的解析器。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "recursive-descent-parsing",
+      "context": "组合出来的解析器通常按自顶向下的递归下降方式工作。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "monad",
+      "context": "单子式接口用前一步的解析结果决定后续如何解析。"
+    }
+  ],
+  "summary": "用高阶函数把小解析器拼装成复杂解析器的编程方法。",
+  "description": "解析器组合子把“解析器”当作普通的值：它是一个函数，读入一段输入，返回识别出的结果和剩余输入，或者报告失败。组合子则是操作这些值的高阶函数，例如“先 A 后 B”“A 或 B”“重复若干次 A”。从识别单个字符的小解析器开始逐层拼装，就能得到整门语言的解析器。\n\n## 吸引人的地方\n\n代码结构与文法规则几乎一一对应，而且全部写在宿主语言里，不需要额外的文法文件和代码生成步骤，还能直接使用宿主语言的函数、类型和测试工具。Hutton 与 Meijer 1996 年的教程说明了这类解析器天然构成单子，因此可以用统一的写法串联各个步骤。Haskell 的 Parsec 和 Rust 的 nom 是常见的库。\n\n## 需要留意的问题\n\n左递归规则不能照抄。解析“表达式”时如果第一步又去解析“表达式”，就会无限递归，通常改写成重复结构，或使用库里专门处理左结合运算的组合子。\n\n选择分支若允许回溯，相同的前缀可能被反复解析，需要提取公共部分来避免浪费。各个库对“何时允许回头”的规定并不相同，迁移代码时应先查清默认行为。\n\n## 与生成器比较\n\nYacc、ANTLR 之类的工具从文法生成解析器，能够在生成阶段分析并报告文法冲突。组合子没有这一步，文法的问题往往要到运行或测试时才暴露。\n\n## 参考\n\n- [Hutton、Meijer：Monadic Parser Combinators](https://www.cs.nott.ac.uk/~pszgmh/monparsing.pdf)\n- [Hackage：parsec](https://hackage.haskell.org/package/parsec)\n- [docs.rs：nom](https://docs.rs/nom/latest/nom/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "framework_library",
+  "popular": 18
+}

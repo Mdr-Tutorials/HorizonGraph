@@ -1,0 +1,45 @@
+{
+  "id": "robust-optimization",
+  "name": "Robust Optimization",
+  "aliases": [
+    "鲁棒优化",
+    "稳健优化"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "enterprise_industry"
+  ],
+  "domains": [
+    "mathematical-optimization",
+    "operations-research"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "optimization-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "mathematical-optimization",
+      "context": "在约束或目标的参数不确定时，要求解对给定集合内的所有取值都可行。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "second-order-cone-programming",
+      "context": "线性约束的系数落在椭球内时，其鲁棒形式可以改写成二阶锥约束。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "stochastic-programming",
+      "context": "鲁棒优化用集合描述不确定性并防范最坏情形，随机规划用概率分布描述并优化期望等指标。"
+    }
+  ],
+  "summary": "要求方案在参数的一整套可能取值下都成立的优化方法。",
+  "description": "优化模型里的需求、收益或材料强度往往只是估计值。参数稍有偏差，算出来的“最优解”就可能违反约束，或者效果大打折扣。鲁棒优化在建模时便承认这种误差：先划定参数可能出现的范围，即不确定集，再要求解对集合中的每一种取值都可行，并在此前提下争取最好的最坏结果。\n\n它不要求知道各种取值出现的概率，因此适合数据少、分布说不清的场合。这也是它与随机规划的主要分界，后者以概率分布为出发点。\n\n## 不确定集决定一切\n\n集合画得越大，方案越安全，代价也越高。早期的 Soyster 模型允许所有参数同时取最坏值，结果偏保守。后来的“不确定性预算”限制同时偏离的参数个数，让使用者在保护程度与目标值之间调节。\n\n集合的形状还关系到能否求解。约束表面上有无穷多条，但若形状选得合适，常可改写成规模有限的等价模型：线性规划配椭球集合会得到二阶锥规划。并非每个容易的问题加上鲁棒要求后都仍然容易，需要逐类判断。\n\n## 容易误解之处\n\n“鲁棒”只针对事先划定的集合，超出范围的情况不受保护。它也不同于统计学中降低离群值影响的稳健估计，两者只是用词相同。\n\n## 参考\n\n- [Bertsimas、Brown 与 Caramanis：Theory and applications of Robust Optimization](https://arxiv.org/abs/1010.5445)\n- [Boyd 与 Vandenberghe：Convex Optimization（4.4.2 节，鲁棒线性规划）](https://web.stanford.edu/~boyd/cvxbook/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 20
+}

@@ -1,0 +1,37 @@
+{
+  "id": "procfs",
+  "name": "procfs",
+  "aliases": [
+    "proc 文件系统",
+    "/proc",
+    "进程文件系统",
+    "proc filesystem"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "linux-gnu-ecosystem"
+  ],
+  "domains": [
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "os-mechanism"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "file-system",
+      "context": "沿用目录与文件的访问接口，但内容由内核在读取时生成，不对应块设备上的数据。"
+    }
+  ],
+  "summary": "以文件形式展示进程与内核状态的伪文件系统。",
+  "description": "procfs 是挂载在 /proc 的伪文件系统。里面的文件不占磁盘空间，内容由内核在读取时生成。查看系统状态因此变成“读文件”，用 cat 和 grep 就能完成，许多监控工具也从这里取数据。\n\n## 里面有什么\n\n每个运行中的进程有一个以进程号命名的目录，例如：\n\n- cmdline、environ：启动命令与环境变量；\n- fd：已打开的文件描述符；\n- maps：地址空间里映射了哪些区域。\n\n/proc/self 指向正在读取它的那个进程。其余多为全局信息，如 meminfo、cpuinfo、interrupts。\n\n/proc/sys 则可以写入，用来在运行中调整内核参数，sysctl 命令操作的就是这一部分。重启后直接写入的值会丢失，需要另行配置才能长期生效。\n\n## 与 sysfs 的分工\n\n/proc 里各文件的格式不统一。sysfs 挂载在 /sys，按内核对象的层级展示设备、驱动和总线，约定每个文件尽量只放一个值。进程信息看 /proc，设备与驱动看 /sys。\n\n## 安全与陷阱\n\n默认情况下，任何用户都能进入其他进程的目录，命令行参数因此可能被旁人看到，不应把密码写在命令行里。挂载选项 hidepid 可以隐藏他人的进程信息。\n\n进程随时会退出，读取途中目录消失属于正常情况，脚本需要容忍这类错误。容器有自己的进程号命名空间，里面看到的进程列表也与宿主机不同。\n\n## 参考\n\n- [Linux 内核文档：The /proc Filesystem](https://docs.kernel.org/filesystems/proc.html)\n- [proc(5) 手册页](https://man7.org/linux/man-pages/man5/proc.5.html)\n- [Linux 内核文档：sysfs](https://docs.kernel.org/filesystems/sysfs.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://docs.kernel.org/filesystems/proc.html",
+  "abstraction_level": "kernel_os",
+  "popular": 30
+}

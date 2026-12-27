@@ -1,0 +1,45 @@
+{
+  "id": "render-graph",
+  "name": "Render Graph",
+  "aliases": [
+    "渲染图",
+    "帧图",
+    "Frame Graph",
+    "FrameGraph",
+    "渲染依赖图"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "graphics_gaming",
+    "game-runtime-ecosystem"
+  ],
+  "domains": [
+    "graphics",
+    "real-time-rendering",
+    "game-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "real-time-rendering-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "render-pass",
+      "context": "以渲染通道为节点，要求每个通道声明自己读写哪些资源。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "directed-acyclic-graph",
+      "context": "由资源的先写后读关系得到通道之间的依赖，再据此安排执行与同步。"
+    }
+  ],
+  "summary": "先声明一帧的渲染通道和资源依赖，再统一编译执行的架构方法。",
+  "description": "现代游戏的一帧往往包含许多渲染步骤，阴影、光照、后处理彼此传递纹理。如果每个功能都自己申请显存、设置同步，增删一个效果就可能牵动全局。渲染图把“要做什么”和“什么时候、怎样做”分开：各功能只登记通道及其读写的资源，由系统查看整帧后再决定如何执行。\n\n## 三个阶段\n\n1. 设置：登记通道，声明输入与输出，此时只拿到资源句柄。\n2. 编译：分析依赖，去掉结果无人使用的通道，计算每个资源从首次写入到最后读取的生命期。\n3. 执行：在需要时才分配资源，按依赖插入同步并录制命令。\n\n掌握整帧信息后，生命期不重叠的临时纹理可以复用同一块显存，部分工作也能安排到异步计算队列。\n\n## 实例\n\n2017 年的游戏开发者大会上，Frostbite 引擎团队以 FrameGraph 为名介绍了这种设计。Unreal Engine 的 Render Dependency Graph，以及 Unity 可编程渲染管线中的 render graph 系统，也采用相近的思路。\n\n## 使用时要注意\n\n漏报依赖会使通道被误删，或读到错误的数据。跨帧保留的资源要从图外导入，因为图只管理当帧创建的资源。通道很少的小程序未必需要这层抽象。\n\n它与场景图也不同：场景图组织世界里的物体和变换层级，渲染图组织的是画出一帧所需的步骤。\n\n## 参考\n\n- [GDC Vault：FrameGraph: Extensible Rendering Architecture in Frostbite](https://www.gdcvault.com/play/1024612/FrameGraph-Extensible-Rendering-Architecture-in)\n- [Unreal Engine 文档：Render Dependency Graph](https://dev.epicgames.com/documentation/en-us/unreal-engine/render-dependency-graph-in-unreal-engine)\n- [Unity 文档：Render graph fundamentals](https://docs.unity3d.com/Packages/com.unity.render-pipelines.core@17.0/manual/render-graph-fundamentals.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 22
+}

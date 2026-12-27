@@ -1,0 +1,54 @@
+{
+  "id": "dropout-regularization",
+  "name": "Dropout",
+  "display_primary": "Dropout",
+  "display_secondary": "随机失活",
+  "aliases": [
+    "随机失活",
+    "暂退法",
+    "丢弃法",
+    "Dropout Regularization"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "dl-framework-ecosystem"
+  ],
+  "domains": [
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "regularization",
+      "context": "以训练时随机屏蔽单元的方式约束网络，不需要在损失函数中增加惩罚项。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "university-of-toronto",
+      "context": "2014 年系统阐述该方法的论文，五位作者均署名多伦多大学计算机系。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "bernoulli-distribution",
+      "context": "每个单元是否保留由一次独立的伯努利抽样决定，保留概率是超参数。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "weight-decay",
+      "context": "都用于抑制过拟合：权重衰减限制参数大小，Dropout 随机屏蔽单元，也可以同时使用。"
+    }
+  ],
+  "summary": "训练时随机屏蔽部分神经元以减轻过拟合的正则化方法。",
+  "description": "参数很多的网络容易记住训练样本的偶然细节。2012 年，Hinton 等人提出在每次训练时随机“关掉”一部分神经元，使任何一个神经元都不能指望特定的同伴始终在场，从而学到单独也有用的特征。原论文把它要防止的现象称为“共适应”。\n\n## 训练与推理\n\n训练的每次前向计算都重新抽取一张随机掩码，被选中的单元输出置零。推理时不再屏蔽，使用完整网络。为了让两个阶段的输出期望一致，常见框架在训练时把保留下来的值除以保留概率，这种写法叫倒置 Dropout，推理时便无需额外处理。\n\n作者给出的一种解释是：每张掩码对应一个更瘦的子网络，训练相当于同时训练大量共享权重的子网络，推理时用完整网络近似它们的平均预测。\n\n## 使用边界\n\n丢弃率是超参数。太高会造成欠拟合，太低则效果有限；原版 Transformer 的基础配置取 0.1。数据已经很充足时，收益可能不明显。推理前若忘记切换到评估模式，输出会带有随机性。\n\n它丢弃的是神经元的输出，不会删除参数，因此不同于剪枝，也不会让部署后的模型变小。\n\n## 参考\n\n- [Srivastava 等：Dropout（JMLR 2014）](https://jmlr.org/papers/v15/srivastava14a.html)\n- [Hinton 等：Improving neural networks by preventing co-adaptation of feature detectors](https://arxiv.org/abs/1207.0580)\n- [动手学深度学习：暂退法](https://zh.d2l.ai/chapter_multilayer-perceptrons/dropout.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

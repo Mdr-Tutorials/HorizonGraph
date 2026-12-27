@@ -1,0 +1,53 @@
+{
+  "id": "hartree-fock-method",
+  "name": "Hartree–Fock Method",
+  "aliases": [
+    "哈特里–福克方法",
+    "哈特里-福克方法",
+    "Hartree-Fock 方法",
+    "HF 方法",
+    "自洽场方法"
+  ],
+  "abbreviation": "HF",
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "computational-chemistry"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "materials-chemistry-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "ab-initio-calculation",
+      "context": "除基组选择外不引入由实验拟合的参数，属于从头算方法中最基本的一种。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "born-oppenheimer-approximation",
+      "context": "先固定原子核的位置，再求解电子部分的方程。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "eigenvalues-and-eigenvectors",
+      "context": "引入基组后得到矩阵形式的广义特征值问题，特征值是轨道能，特征向量给出轨道系数。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "basis-set",
+      "context": "把分子轨道写成基函数的线性组合，才能化为可求解的矩阵方程。"
+    }
+  ],
+  "summary": "让每个电子在其余电子的平均场中运动，近似求解多电子问题。",
+  "description": "除了只有一个电子的体系，薛定谔方程都难以精确求解，因为电子之间互相排斥，每个电子的运动都牵动其他电子。哈特里–福克方法的办法是取平均：假设每个电子只感受到其余电子的平均电荷分布，把一个多电子难题拆成一组单电子方程。\n\n## 核心步骤\n\n1. 波函数写成单个斯莱特行列式，由一组单电子轨道构成。交换两个电子时行列式变号，自动满足泡利不相容原理。\n2. 在这种形式里寻找能量最低的一组轨道。变分原理保证，所得能量不会低于真实的基态能量。\n3. 方程中的平均场取决于轨道，而轨道又是方程的解，所以先猜一组轨道，反复计算直到前后一致。这一过程叫自洽场（SCF）迭代。\n\n由行列式形式还会多出一个“交换项”，它没有经典对应，是电子不可分辨的结果。\n\n## 忽略了什么\n\n平均场不能反映电子瞬时的相互躲避。真实能量与该方法极限值之差称为相关能，它占总能量的比例很小，却常与化学反应的能量变化相当。因此单用它算键的断裂或弱相互作用容易出错。\n\n## 今天的角色\n\n它更多作为起点：微扰理论、组态相互作用和耦合簇等方法在它的轨道上补回相关能，许多杂化泛函也掺入一部分它的交换能。学会它，有助于理解这些方法各自在修正什么。\n\n## 参考\n\n- [Sherrill（佐治亚理工）：An Introduction to Hartree-Fock Molecular Orbital Theory](https://vergil.chemistry.gatech.edu/static/content/hf-intro.pdf)\n- [诺贝尔奖官网：1998 年化学奖新闻稿（量子化学方法背景）](https://www.nobelprize.org/prizes/chemistry/1998/press-release/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 44
+}

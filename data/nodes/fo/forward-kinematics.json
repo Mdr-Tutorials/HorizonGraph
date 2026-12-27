@@ -1,0 +1,50 @@
+{
+  "id": "forward-kinematics",
+  "name": "Forward Kinematics",
+  "aliases": [
+    "正向运动学",
+    "正运动学",
+    "前向运动学",
+    "FK",
+    "Direct Kinematics"
+  ],
+  "abbreviation": "FK",
+  "type": "concept",
+  "ecosystems": [
+    "robotics-ecosystem",
+    "graphics_gaming"
+  ],
+  "domains": [
+    "robotics",
+    "computer-animation"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "robotics-method"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "homogeneous-coordinates",
+      "context": "用齐次变换矩阵统一表示每段连杆的旋转和平移。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "matrix-multiplication",
+      "context": "从基座到末端依次相乘各关节的变换，得到总位姿。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "inverse-kinematics",
+      "context": "逆解要反求关节量，须先能由关节量算出末端位姿。"
+    }
+  ],
+  "summary": "由各关节的角度或位移计算末端位置与姿态的方法。",
+  "description": "机械臂的每个电机都报告了自己的转角，夹爪此刻在哪里、朝向哪里？回答这个问题的就是正向运动学。输入是全部关节变量，输出是末端坐标系相对基座坐标系的位置和姿态。\n\n对首尾不闭合的串联机构，计算很直接：每个关节贡献一次旋转或平移，从基座开始把这些变换依次相乘即可。只要关节值给定，结果就唯一。常用的两种描述方法是：\n\n- D-H 参数法为每段连杆设置坐标系，用四个参数描述相邻坐标系的关系。\n- 指数积公式先给出零位时的末端位姿，再把每个关节写成一条螺旋轴上的运动，不必给每段连杆都建坐标系。\n\n## 与逆向运动学的差别\n\n逆向运动学反过来，从目标位姿求关节值，可能有多个解，也可能无解，通常更难。许多数值逆解会反复调用正向计算，比较当前末端与目标的误差。\n\n动画软件里的 FK 模式是同一思想：动画师直接转动肩、肘、腕，手的位置随父子层级带出，适合挥臂这类弧线动作；要让脚牢牢踩住地面，则多用 IK。正向运动学只讨论几何关系，不涉及力和质量，那是动力学的内容。\n\n## 参考\n\n- [Modern Robotics 第 4 章：正向运动学](https://modernrobotics.northwestern.edu/chapters/chapter4/)\n- [Modern Robotics 4.1.1：空间坐标系中的指数积公式](https://modernrobotics.northwestern.edu/nu-gm-book-resource/4-1-1-product-of-exponentials-formula-in-the-space-frame/)\n- [德州大学达拉斯分校讲义：正向运动学与 D-H 参数](https://yuxng.github.io/Courses/CS6301Fall2022/lecture_10_forward_kinematics_DH.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

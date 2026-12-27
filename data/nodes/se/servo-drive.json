@@ -1,0 +1,48 @@
+{
+  "id": "servo-drive",
+  "name": "Servo Drive",
+  "aliases": [
+    "伺服驱动",
+    "伺服驱动器",
+    "伺服放大器",
+    "Servo Amplifier",
+    "Servo Driver"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "industrial-automation-ecosystem",
+    "robotics-ecosystem"
+  ],
+  "domains": [
+    "industrial-automation"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "industrial-automation-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "pid-control",
+      "context": "位置环、速度环和电流环常用比例、积分类调节器，根据给定值与反馈值之差计算输出。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "pwm",
+      "context": "功率级以脉宽调制控制开关管导通时间，把调节器算出的电压指令变成电机绕组上的平均电压。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "inverter",
+      "context": "驱动交流伺服电机时，用三相逆变桥把直流母线电压变换成频率和幅值可调的交流电。"
+    }
+  ],
+  "summary": "按位置、速度或转矩指令，为伺服电机供电并闭环纠偏的装置。",
+  "description": "数控机床的进给轴、贴片机的机械臂都要求“说走多少就走多少”，负载变化时也不能跑偏。普通供电只能让电机转起来，伺服驱动则负责让它按指令转：接收控制器发来的指令，向电机输出合适的电压和电流，再根据反馈不断修正。\n\n一套伺服系统通常由控制器、驱动器、电机和反馈装置四部分组成，反馈装置多为编码器。驱动器把指令与实测的位置、速度或转矩相比较，用误差调整输出，这就是闭环控制。常见结构由外到内是位置环、速度环和电流环；对常用的永磁电机，转矩近似与电流成正比，所以最内层的电流环实际上在管转矩。三个环不一定都用，也不一定都在驱动器里：只控转矩时只需电流环，位置环也可以交给上位的运动控制器。\n\n步进电机的开环方案没有反馈，成本低，但堵转丢步后系统并不知道。伺服也有精度边界：编码器装在电机尾部的半闭环看不到丝杠和齿轮的误差，要消除这部分误差，得在负载侧加装检测元件做全闭环。另外，伺服驱动不等于变频器，后者主要用于调速，对定位和动态响应的要求通常低得多。\n\n## 参考\n\n- [Motion Control Tips：什么是伺服驱动器](https://www.motioncontroltips.com/faq-what-is-a-servo-drive/)\n- [OMRON：伺服电机与伺服驱动器技术指南](https://www.ia.omron.com/support/guide/14/introduction.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 34
+}

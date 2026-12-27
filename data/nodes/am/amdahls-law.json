@@ -1,0 +1,57 @@
+{
+  "id": "amdahls-law",
+  "name": "Amdahl's Law",
+  "aliases": [
+    "阿姆达尔定律",
+    "安达尔定律",
+    "Amdahl 定律",
+    "Amdahl's Argument"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "computer-architecture",
+    "high-performance-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "concurrency-theory"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "speedup",
+      "context": "结论以加速比给出：优化前的总时间除以优化后的总时间。"
+    },
+    {
+      "relation_type": "governs",
+      "target_id": "parallel-computing",
+      "context": "给出固定规模问题并行化后的速度上限，串行部分占比决定天花板。"
+    },
+    {
+      "relation_type": "governs",
+      "target_id": "multi-core-processor",
+      "context": "解释了核心数翻倍为何通常换不来程序速度翻倍。"
+    },
+    {
+      "relation_type": "governs",
+      "target_id": "scalability",
+      "context": "串行部分所占比例决定了增加处理单元所能获得的加速上限。"
+    },
+    {
+      "relation_type": "governs",
+      "target_id": "parallel-algorithm",
+      "context": "无法并行的部分所占比例限定了算法增加处理器后可获得的加速上限。"
+    }
+  ],
+  "summary": "说明局部加速对整体性能的提升受未加速部分限制的定律。",
+  "description": "阿姆达尔定律回答一个常见问题：只把程序的一部分变快，整体能快多少？答案是，没有被加速的那部分会成为上限。\n\n## 公式\n\n设串行部分占原运行时间的比例为 s，其余 1−s 可以完全并行，用 N 个处理器时：\n\n`加速比 = 1 ÷ (s + (1−s) ÷ N)`\n\n若 s 为 5%，用 64 个处理器只能快约 15.4 倍；处理器再多，也不会超过 1÷5% = 20 倍。同样的算法适用于任何局部优化：只占 10% 时间的函数，哪怕优化到零耗时，总时间也只减少 10%，所以应先优化占比大的部分。\n\n## 来历\n\nGene Amdahl 在 1967 年的会议论文中为单处理器路线辩护，指出数据管理等顺序开销会限制并行收益。原文没有写出今天的公式，公式是后人根据其论点整理的。\n\n## 与古斯塔夫森定律的对比\n\n阿姆达尔定律假设问题规模不变。John Gustafson 在 1988 年指出，机器变大后人们往往会去解更大的问题，运行时间反而大致不变。按这种看法，`扩展加速比 = N + (1−N) × s`，其中 s 是在并行机上测得的串行时间占比；同样取 5% 和 64 个处理器，结果约为 60.9 倍。两者假设不同，并不互相否定：前者对应强扩展，后者对应弱扩展。\n\n公式没有计入通信、同步和负载不均，实际加速常低于它给出的值；缓存总量随核心增加时，也偶有超过预期的情况。\n\n## 参考\n\n- [Amdahl 1967 年论文重印（IEEE SSCS News）](https://www3.cs.stonybrook.edu/~rezaul/Spring-2019/CSE613/reading/Amdahl-1967.pdf)\n- [John L. Gustafson：Reevaluating Amdahl’s Law](http://www.johngustafson.net/pubs/pub13/amdahl.htm)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 50
+}

@@ -1,0 +1,50 @@
+{
+  "id": "cloud-init",
+  "name": "cloud-init",
+  "aliases": [
+    "cloud-init 实例初始化工具",
+    "云实例初始化工具"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "public-cloud-ecosystem",
+    "linux-gnu-ecosystem"
+  ],
+  "domains": [
+    "virtualization",
+    "cloud-infrastructure"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "canonical"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "python"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "yaml",
+      "context": "最常用的用户数据格式 cloud-config 以 YAML 书写。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "proxmox-ve",
+      "context": "Proxmox VE 可为虚拟机附加 cloud-init 盘，传入初始化数据。"
+    }
+  ],
+  "summary": "在云主机首次启动时自动完成网络、账号与软件配置的工具。",
+  "description": "cloud-init 是装在操作系统镜像里的开源初始化工具。同一个镜像会启动出许多台机器，每台的主机名、网络、登录密钥都不同；cloud-init 负责在开机时读取这台实例自己的数据，把通用镜像变成可用的机器。\n\n## 数据从哪里来\n\n它先识别自己运行在哪种平台上，找到对应的数据源，再取得三类信息：\n\n- 元数据：由平台给出，如实例标识、主机名、网络配置。\n- 用户数据：由使用者提供，可以是 cloud-config，也可以是脚本。\n- 厂商数据：由云厂商提供，形式与用户数据相同。\n\n## 两个阶段\n\n联网之前，它确定数据源并写好网络配置。联网之后，它再创建用户、注入 SSH 公钥、安装软件、执行用户脚本，也可以把后续工作交给 Ansible、Puppet 等工具。\n\n## 使用边界\n\ncloud-init 的重点是实例的初次配置，不负责持续纠正运行中的偏差，后者属于配置管理工具。许多模块只在新实例首次启动时执行，修改用户数据后简单重启，未必会看到效果。它也不创建虚拟机，创建由云平台或 Terraform 一类工具完成。\n\n## 参考\n\n- [cloud-init 文档：简介](https://docs.cloud-init.io/en/latest/explanation/introduction.html)\n- [cloud-init 文档：首次启动的判定](https://docs.cloud-init.io/en/latest/explanation/first_boot.html)\n- [cloud-init 源码仓库](https://github.com/canonical/cloud-init)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://docs.cloud-init.io/en/latest/",
+  "abstraction_level": "application_tool",
+  "popular": 35
+}

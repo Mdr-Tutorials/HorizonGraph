@@ -1,0 +1,45 @@
+{
+  "id": "linear-blend-skinning",
+  "name": "Linear Blend Skinning",
+  "aliases": [
+    "线性混合蒙皮",
+    "线性蒙皮",
+    "骨骼子空间变形",
+    "Skeleton Subspace Deformation",
+    "Vertex Blending"
+  ],
+  "abbreviation": "LBS",
+  "type": "concept",
+  "ecosystems": [
+    "graphics_gaming",
+    "graphics-api-ecosystem"
+  ],
+  "domains": [
+    "computer-animation",
+    "graphics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "animation-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "coordinate-transform",
+      "context": "每根骨骼的变换矩阵先把顶点从绑定姿态带到当前姿态，再参与加权。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "vertex-shader",
+      "context": "实时渲染中常在顶点着色阶段逐顶点计算骨骼矩阵的加权和。"
+    }
+  ],
+  "summary": "让网格顶点按权重跟随多根骨骼运动的蒙皮算法。",
+  "description": "角色模型的表面由成千上万个顶点组成，动画师不可能逐个摆放。线性混合蒙皮（Linear Blend Skinning，图形学中简称 LBS，与基于位置的服务 LBS 无关）让美术只需转动骨架，皮肤网格随之变形。\n\n每个顶点预先绑定到一根或几根骨骼，并带有一组和为 1 的权重。运行时分别求出“假如顶点完全跟着某根骨骼走”会到达的位置，再按权重取平均。写成矩阵形式，就是先对各骨骼矩阵加权求和，再乘以顶点坐标。glTF 2.0 采用的正是这一做法：网格保存每个顶点的关节编号与权重，蒙皮对象提供逆绑定矩阵，把顶点先换算到关节的局部空间。\n\n各顶点互不依赖，适合在 GPU 上并行处理，所以它在游戏等实时场景中一直很常见。\n\n## 已知缺陷\n\n旋转矩阵直接相加，得到的一般不再是旋转。关节弯得越大，周围体积缩得越多；前臂一类部位扭转接近 180 度时，截面甚至会塌缩到一点，俗称“糖纸”现象。补救办法包括增加辅助骨骼、叠加修正形变，或改用对偶四元数蒙皮。后者按刚体变换来混合，能避免塌缩，额外开销不大。\n\n它也只管几何变形，不负责生成骨骼动作，更不模拟肌肉和脂肪的物理效果。\n\n## 参考\n\n- [Kavan 等：Skinning with Dual Quaternions](https://users.cs.utah.edu/~ladislav/kavan07skinning/kavan07skinning.html)\n- [Kavan、Žára：Spherical Blend Skinning（含 LBS 缺陷分析）](https://users.cs.utah.edu/~ladislav/kavan05spherical/kavan05spherical.pdf)\n- [Khronos：glTF 2.0 规范，Skins 一节](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#skins)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 16
+}

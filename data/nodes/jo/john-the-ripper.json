@@ -1,0 +1,42 @@
+{
+  "id": "john-the-ripper",
+  "name": "John the Ripper",
+  "aliases": [
+    "John the Ripper 密码审计工具",
+    "JtR"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "cybersecurity-ecosystem",
+    "linux-gnu-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "cryptography"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "security-and-network-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "brute-force-attack",
+      "context": "增量模式会尝试所有字符组合，词表模式则先试较可能的候选口令。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "openmp",
+      "context": "部分哈希类型可在编译时启用 OpenMP，把计算分配到多个 CPU 核心。"
+    }
+  ],
+  "summary": "由 Openwall 维护的开源口令强度审计与恢复工具。",
+  "description": "John the Ripper 是 Openwall 项目的口令审计工具，最初的主要目的是找出 Unix 系统中过弱的用户口令。管理员把系统保存的口令哈希交给它，如果很快就能还原出明文，说明该口令应当更换。\n\n## 三种基本模式\n\n单一模式利用账户自身的信息，如登录名、姓名和主目录名，加以变形后作为候选，专门针对“用户名加数字”一类习惯。词表模式逐行读取常见口令，可以叠加变形规则。增量模式尝试全部字符组合，并依据三字符组合的出现频率安排顺序，理论上覆盖最广，但通常不可能跑完。这三种模式也对应着三条防护建议：口令不要与账号信息有关，不要使用常见词，长度要足够。\n\n## 两个版本\n\n核心版本较为精简。社区增强的 jumbo 版本支持数百种哈希与加密类型，除了操作系统口令，还涉及加密私钥、磁盘映像、压缩包和办公文档。项目首页目前推荐直接使用开发中的源码，因为上一个 jumbo 正式版已经过时。\n\n## 与 Hashcat 的区别\n\n两者都做离线试算。Hashcat 以 GPU 计算见长，John 可移植到许多种操作系统，不依赖显卡也能运行，从账户信息出发的单一模式也适合日常审计。\n\n## 边界\n\n它只能证明某个口令弱，没有破解出来也不代表口令一定安全。审计真实用户的口令之前，应取得组织授权并妥善保管结果。\n\n## 参考\n\n- [Openwall：John the Ripper password cracker](https://www.openwall.com/john/)\n- [Openwall：John the Ripper’s cracking modes](https://www.openwall.com/john/doc/MODES.shtml)\n- [GitHub：openwall/john](https://github.com/openwall/john)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.openwall.com/john/",
+  "abstraction_level": "application_tool",
+  "popular": 38
+}

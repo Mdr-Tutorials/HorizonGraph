@@ -1,0 +1,52 @@
+{
+  "id": "google-borg",
+  "name": "Borg",
+  "aliases": [
+    "Borg 集群管理系统",
+    "Google Borg",
+    "谷歌 Borg"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "cloud_native",
+    "container-ecosystem"
+  ],
+  "domains": [
+    "distributed-systems",
+    "cloud-infrastructure"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "google"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "container-orchestration",
+      "context": "接收作业描述，自动把任务放到合适的机器上，并在故障后重新调度。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "paxos",
+      "context": "集群主控进程有五个副本，状态写入基于 Paxos 的持久化存储。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cgroup",
+      "context": "所有任务运行在基于 cgroup 的资源容器中，由节点代理调整其资源限制。"
+    }
+  ],
+  "summary": "谷歌内部的大规模集群管理系统，Kubernetes 的前身。",
+  "description": "Borg 是谷歌内部使用的集群管理系统。工程师提交一份作业描述，说明要跑什么程序、多少个副本、各需多少 CPU 和内存；Borg 负责挑选机器、启动、监控，并在机器出故障时把任务挪到别处。用户不必关心程序究竟落在哪台机器上。谷歌 2015 年在 EuroSys 会议发表论文，系统介绍了它的设计和十余年的运行经验。\n\n一个管理单元称为 cell。每个 cell 有一个逻辑上集中的控制器 Borgmaster，实际运行五个副本，状态保存在基于 Paxos 的存储里；每台机器上有一个名为 Borglet 的代理负责启停任务。调度分两步：先筛出满足要求的机器，再打分择优。\n\nBorg 的重要思路是混合部署：面向用户的长期服务和离线批处理共用机器。服务的优先级高，需要资源时可以抢占批处理任务；服务申请了却没用完的资源，又可以借给批处理。论文指出，如果把两类负载拆到不同集群，需要的机器会明显增多。\n\n它没有对外发布，普通用户接触到的是 Kubernetes。后者同样由谷歌发起，不少开发者曾参与 Borg，设计上也借鉴了它的经验，例如 Pod 对应 Borg 中为一组任务预留资源的 alloc；同时也修正了一些不便之处，例如用标签灵活分组，以及让每个 Pod 拥有独立 IP。两者是思想传承，Kubernetes 并不是 Borg 的开源版本。\n\n## 参考\n\n- [Google Research：Large-scale cluster management at Google with Borg](https://research.google/pubs/large-scale-cluster-management-at-google-with-borg/)\n- [Kubernetes 博客：Borg，Kubernetes 的前身](https://kubernetes.io/blog/2015/04/borg-predecessor-to-kubernetes/)\n- [Google Research：Borg, Omega, and Kubernetes](https://research.google/pubs/borg-omega-and-kubernetes/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://research.google/pubs/large-scale-cluster-management-at-google-with-borg/",
+  "abstraction_level": "application_tool",
+  "popular": 34
+}

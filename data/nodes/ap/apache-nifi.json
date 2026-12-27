@@ -1,0 +1,57 @@
+{
+  "id": "apache-nifi",
+  "name": "Apache NiFi",
+  "aliases": [
+    "NiFi 数据流工具",
+    "NiFi",
+    "NiagaraFiles"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "big-data-ecosystem",
+    "jvm-ecosystem"
+  ],
+  "domains": [
+    "data-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-and-content-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "data-lineage",
+      "context": "溯源仓库记录每个 FlowFile 从进入到离开系统的事件，可检索和回看。"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "jvm",
+      "context": "流控制器和各类扩展都在宿主机的 JVM 内执行。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "backpressure",
+      "context": "处理器之间的连接是有上限的队列，积压到阈值后上游暂停调度。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "apache-zookeeper",
+      "context": "集群模式下通常由 ZooKeeper 选举协调节点和主节点，并处理故障切换；在 Kubernetes 上可改用其 Lease 机制。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "apache-software-foundation",
+      "context": "2014 年 11 月进入孵化器，2015 年 7 月成为顶级项目。"
+    }
+  ],
+  "summary": "以可视化流程在系统之间路由、转换和传送数据的工具。",
+  "description": "NiFi 源自美国国家安全局（NSA）的内部软件 Niagarafiles，2014 年经该机构的技术转移计划开源并进入 Apache 孵化器，次年成为顶级项目。它处理的问题很具体：几十个系统之间格式、协议、速度各异，数据要可靠地流过去，还要说得清流过了哪里。\n\n## 画布上的概念\n\n流经系统的每份数据叫 FlowFile，由一组键值属性和内容字节组成。处理器负责接收、改写、路由或发送它；处理器之间的连接是队列，可以设置优先级和容量上限。这套设计借鉴了基于流的编程（flow-based programming），用户在浏览器里拖拽组件，运行中也能修改配置。\n\n默认实现把 FlowFile 的状态写入预写日志，内容单独存放，因此进程重启后可以接着处理。溯源仓库则记下每次接收、修改和发送，排查“这条数据去哪了”时很有用。\n\n## 集群\n\n各节点运行同样的流程，但处理不同的数据，通常由 ZooKeeper 选出协调节点；部署在 Kubernetes 上时，也可以改用 Kubernetes 自带的 Lease 机制选举。\n\n## 不要当成什么\n\nNiFi 擅长搬运、分发和逐条的轻量转换，不是做大规模关联聚合的计算引擎，后者通常交给 Spark 或 Flink。它也不同于 Airflow：Airflow 按依赖调度任务，NiFi 则让数据持续在流程中移动。\n\n## 参考\n\n- [Apache NiFi Overview](https://nifi.apache.org/nifi-docs/overview.html)\n- [ASF：NiFi 成为顶级项目](https://news.apache.org/foundation/entry/the_apache_software_foundation_announces77)\n- [NSA：Niagarafiles 开源经过](https://www.nsa.gov/Research/Technology-Transfer-Program/Success-Stories/Article/3306190/nsa-releases-niagarafiles-to-open-source-software/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://nifi.apache.org/",
+  "abstraction_level": "application_tool",
+  "popular": 33
+}

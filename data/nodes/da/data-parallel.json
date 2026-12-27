@@ -9,7 +9,8 @@
   "type": "concept",
   "domains": [
     "machine-learning",
-    "distributed-systems"
+    "distributed-systems",
+    "deep-learning"
   ],
   "relations": [
     {
@@ -20,6 +21,16 @@
       "relation_type": "alternative_to",
       "target_id": "tensor-parallel",
       "context": "数据并行复制整个模型、切分批次；张量并行切分单层矩阵，用于单卡放不下的模型。"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "distributed-training",
+      "context": "在各设备复制模型并划分数据，是分布式训练的一种切分方式。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "collective-communication",
+      "context": "每个训练步用 All-Reduce 汇总各设备的梯度，使模型副本保持一致。"
     }
   ],
   "summary": "切数据复制模型，多卡训练的第一根杠杆。",

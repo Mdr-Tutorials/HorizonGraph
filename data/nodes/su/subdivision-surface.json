@@ -1,0 +1,42 @@
+{
+  "id": "subdivision-surface",
+  "name": "Subdivision Surface",
+  "aliases": [
+    "细分曲面",
+    "细分表面",
+    "Subdivision Surfaces",
+    "SubD"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "graphics_gaming"
+  ],
+  "domains": [
+    "graphics",
+    "digital-content-creation"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "digital-content-concept"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "edwin-catmull",
+      "context": "他读博期间提出用粗网格描述光滑曲面的方法，1978 年又与 Jim Clark 发表 Catmull–Clark 方案；Doo 与 Sabin 同期也有独立研究。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "polygon-mesh",
+      "context": "以一张较粗的多边形网格作为控制网格，按规则反复细化。"
+    }
+  ],
+  "summary": "对粗略控制网格反复细化，以其极限形状定义光滑表面的建模表示。",
+  "description": "角色的脸需要光滑，但没有人愿意手工摆放几十万个顶点。细分曲面的办法是只编辑一张粗网格，由固定规则不断插入新点并移动旧点；细化次数趋于无穷时得到的极限形状，就是它定义的曲面。\n\n## Catmull–Clark 方案\n\nCatmull 与 Clark 在 1978 年的论文中，把双三次 B 样条的递归细分推广到任意拓扑的网格。每一步都会为每个面和每条边生成新点，再调整原有顶点，把所有面切成四边形。规则排列的区域会得到标准的 B 样条曲面；相邻边数不是四的顶点成为“奇异点”，那里的光滑程度较低，也是建模时要留意布线的地方。\n\n此外还有面向三角网格的 Loop 方案和双二次的 Doo–Sabin 方案。\n\n## 在制作中的用法\n\n动画师移动的是粗网格，渲染时再细分，所以修改和变形都比较轻便。需要保留棱角时，可以给边设置锐度。皮克斯开源的 OpenSubdiv 库，可在 CPU 和 GPU 上求值这类曲面，并与 RenderMan 的结果保持一致。\n\n## 不要与曲面细分阶段混淆\n\nGPU 图形管线中的 tessellation 是把图元切碎的硬件阶段，只负责生成更多顶点，至于新顶点放在哪里由着色器决定。它可以用来绘制细分曲面，也可以用于位移贴图等其他目的。\n\n## 参考\n\n- [Catmull 与 Clark 1978 年论文（加州大学伯克利分校课程存档）](https://people.eecs.berkeley.edu/~sequin/CS284/PAPERS/CatmullClark_SDSurf_old.pdf)\n- [OpenSubdiv 项目仓库](https://github.com/PixarAnimationStudios/OpenSubdiv)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 32
+}

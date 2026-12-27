@@ -1,0 +1,46 @@
+{
+  "id": "generative-recommendation",
+  "name": "Generative Recommendation",
+  "aliases": [
+    "生成式推荐",
+    "生成式召回",
+    "Generative Retrieval for Recommendation"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "recommender-systems",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "recommender-system-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "transformer",
+      "context": "TIGER 等方法用基于 Transformer 的序列到序列模型，由用户历史预测下一个物品的语义 ID。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "beam-search",
+      "context": "推理时以束搜索逐个解码码字，一次得到多个候选物品的标识。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "two-tower-model",
+      "context": "双塔召回先编码再做向量近邻搜索，生成式召回则直接解码物品标识，二者是可比选的召回方案。"
+    }
+  ],
+  "summary": "让模型逐个生成物品标识来完成推荐，而非先算向量再检索。",
+  "description": "传统召回把用户和物品映射到同一向量空间，再用近似最近邻搜索取出候选。生成式推荐换了一条路：给每个物品编一串离散码字，让序列模型像写句子一样，根据用户历史把下一个物品的编码“写”出来。\n\n## 语义 ID\n\n2023 年的 TIGER 论文提出用语义 ID 表示物品：先由内容特征得到向量，再经残差量化变分自编码器逐级量化成几个码字，内容相近的物品往往共享前面的码字。随后训练 Transformer 序列到序列模型，由会话中已有物品的语义 ID 预测下一个。论文报告，这种表示对没有交互历史的物品也有更好的检索表现。\n\n## 代价与延伸\n\n自回归解码可能拼出不对应任何物品的无效 ID，需要多生成一些或加以过滤；束搜索的推理开销也可能高于向量近邻检索。快手的 OneRec 进一步尝试用一个生成模型取代“召回加排序”的级联流程，并报告了线上部署结果。\n\n“生成”在这里指生成物品标识，输出仍是库中已有的内容。用大语言模型撰写推荐理由、对话式导购，或直接生成新的图文视频，都属于另外的问题。\n\n## 参考\n\n- [Rajput 等：Recommender Systems with Generative Retrieval（TIGER）](https://arxiv.org/abs/2305.05065)\n- [Deng 等：OneRec](https://arxiv.org/abs/2502.18965)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

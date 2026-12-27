@@ -1,0 +1,34 @@
+{
+  "id": "signed-distance-function",
+  "name": "Signed Distance Function",
+  "abbreviation": "SDF",
+  "aliases": [
+    "有向距离场",
+    "符号距离函数",
+    "有符号距离场",
+    "Signed Distance Field",
+    "SDF"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "graphics_gaming"
+  ],
+  "domains": [
+    "graphics",
+    "computational-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "real-time-rendering-concept"
+    }
+  ],
+  "summary": "给出空间任一点到形体表面最短距离的函数，用正负号区分内外。",
+  "description": "有向距离函数把“这个点离物体表面多远”变成一个可查询的数值：表面上为零，按常见约定外部为正、内部为负。形状因此不必写成三角形列表，而是由零值面隐式给出。\n\n## 两种来源\n\n一种是解析式，球、盒子等基本体各有一条短公式，再用取小、取大完成并集与交集。另一种是离散采样，把网格转换为体素或体纹理，每格存一个距离。虚幻引擎的网格距离场属于后者：离线生成，写入体纹理，细节多少取决于分辨率，太薄的结构可能丢失，边角也会被磨圆。\n\n## 为什么好用\n\n距离值说明了以当前点为中心、多大半径内没有表面，光线可以一次跨过整段空隙，这种步进常称为球面追踪（Sphere Tracing）。光线途中离遮挡物的最近距离还能近似锥形相交，用来估算柔和阴影和环境遮蔽。除渲染外，布料与多体碰撞、运动规划、网格生成也会查询它。\n\n需要留意的是，给距离场叠加噪声位移一类变形后，数值便不再等于真实距离，步长要相应收小，否则可能穿过表面。数字电路里同样缩写为 SDF 的 Standard Delay Format 描述时序延迟，与此无关。\n\n## 参考\n\n- [Inigo Quilez：SDF 光线步进的沿革与资料](https://iquilezles.org/articles/raymarchingdf/)\n- [Unreal Engine 文档：Mesh Distance Fields](https://dev.epicgames.com/documentation/en-us/unreal-engine/mesh-distance-fields-in-unreal-engine)\n- [GPU Gems 3 第 34 章：GPU 计算有向距离场](https://developer.nvidia.com/gpugems/gpugems3/part-v-physics-simulation/chapter-34-signed-distance-fields-using-single-pass-gpu)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 28
+}

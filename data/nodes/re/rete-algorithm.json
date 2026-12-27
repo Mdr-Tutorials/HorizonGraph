@@ -1,0 +1,32 @@
+{
+  "id": "rete-algorithm",
+  "name": "Rete Algorithm",
+  "aliases": [
+    "Rete 匹配算法",
+    "Rete 算法",
+    "Rete Match Algorithm"
+  ],
+  "type": "concept",
+  "domains": [
+    "knowledge-engineering",
+    "data-structures-and-algorithms"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "algorithm"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "directed-acyclic-graph",
+      "context": "把规则条件编译成有根无环图，事实变化沿图向下传播。"
+    }
+  ],
+  "summary": "把规则条件编译成共享网络，增量更新匹配结果的规则匹配算法。",
+  "description": "规则系统每执行一条规则，都要重新判断哪些规则的条件已经满足。若逐条规则、逐个事实地比对，匹配会吃掉大部分时间：Charles Forgy 在 1982 年的论文中提到，有的系统九成以上的运行时间花在这里。Rete 就是为这类“多模式对多对象”的匹配设计的。\n\n它利用两个观察。其一，一条规则执行后通常只改动少数事实，因此可以保存上一轮的中间结果，只处理增加或删除的部分。其二，不同规则常含有相同的条件，因此可以共用同一段检查。\n\n具体做法是先把所有规则的条件编译成一张网络。单输入节点（alpha 节点）检查单个事实是否符合某个模式，并记下通过者；双输入节点（beta 节点）把左右两侧的部分匹配按共同变量连接，效果类似数据库的连接运算。事实的增删以令牌形式从根节点进入，走到末端就意味着某条规则的条件全部满足。\n\n## 代价\n\n中间结果要常驻内存，条件的书写顺序会明显影响存储量。修改一个事实通常按“删除旧值、加入新值”处理，频繁变动的数据会削弱增量计算的好处。Rete 只负责找出可触发的规则，先执行哪一条由规则引擎的冲突消解策略决定。\n\n## 参考\n\n- [Forgy：Rete（Artificial Intelligence 19, 1982）](https://doi.org/10.1016/0004-3702(82)90020-0)\n- [天普大学 CIS587：The RETE Algorithm](https://cis.temple.edu/~giorgio/cis587/readings/rete.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "popular": 18
+}

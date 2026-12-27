@@ -1,0 +1,30 @@
+{
+  "id": "fencing-token",
+  "name": "Fencing Token",
+  "aliases": [
+    "隔离令牌",
+    "栅栏令牌",
+    "围栏令牌"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cloud_native"
+  ],
+  "domains": [
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-systems"
+    }
+  ],
+  "summary": "随锁发放的递增编号，由资源方据此拒绝过期持有者。",
+  "description": "分布式锁通常带有过期时间，以免持有者崩溃后永远不释放。麻烦在于，持有者可能没死，只是停顿了：程序拿到锁，遇上长时间垃圾回收，锁过期后被别人取得，它醒来却浑然不觉，继续写入，覆盖了别人的结果。写之前再检查一次锁也没用，停顿可以恰好发生在检查之后。\n\n## 做法\n\n锁服务每次授予锁时附带一个只增不减的编号。客户端访问资源时带上它，由资源一侧记住见过的最大编号，凡是更小的一律拒绝。\n\n1. 客户端甲取得锁，编号 33，随后停顿。\n2. 锁过期，客户端乙取得锁，编号 34，并成功写入。\n3. 甲恢复后带着 33 来写，存储发现已处理过 34，于是拒绝。\n\n编号可以取自已有机制，例如用 ZooKeeper 实现锁时，可使用事务号 zxid 或节点版本号。谷歌 Chubby 论文中的 sequencer 用意相近，也由接收请求的服务器核对。共识协议里用任期号忽略旧领导者的消息，是同一思路。\n\n## 关键与局限\n\n真正起作用的是资源方的检查。只发编号而存储不核对，等于没有防护；如果下游是无法修改的第三方接口，就很难使用，需要改用条件更新等办法。随机字符串也不能代替它，因为随机值分不出先后。\n\n它和登录用的访问令牌只是中文同叫“令牌”，并不证明身份，也不需要保密。如果锁仅用来避免重复劳动，偶尔重复也无妨，便未必需要这层保护。\n\n## 参考\n\n- [Kleppmann：How to do distributed locking](https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html)\n- [Burrows：Chubby 论文（2.4 节 Locks and sequencers）](https://static.googleusercontent.com/media/research.google.com/en//archive/chubby-osdi06.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 14
+}

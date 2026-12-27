@@ -1,0 +1,47 @@
+{
+  "id": "container-orchestration",
+  "name": "Container Orchestration",
+  "aliases": [
+    "容器编排",
+    "容器编排系统"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cloud_native",
+    "container-ecosystem",
+    "kubernetes-ecosystem"
+  ],
+  "domains": [
+    "containerization",
+    "cloud-infrastructure"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "container-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "autoscaling",
+      "context": "编排系统可按负载或指标增减容器副本数，不必由人逐个启停。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "service-discovery",
+      "context": "容器会被重建并更换地址，编排系统因此要提供稳定的名称让调用方找到它们。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "health-check",
+      "context": "编排系统靠健康检查判断容器是否失效，再决定重启、替换或暂停转发流量。"
+    }
+  ],
+  "summary": "自动部署、调度、扩缩和修复大量容器的管理方式。",
+  "description": "在一台机器上用命令启动几个容器并不难。容器增加到几百个、分布在许多机器上之后，哪台机器还有空位、谁挂了要补、新版本怎么逐步替换、彼此如何找到对方，都没法再靠人工处理。容器编排就是把这些工作交给一套系统自动完成。\n\n多数编排系统采用声明式做法：使用者写明“要有 10 个副本”，系统不断比较实际状态和目标状态。假如一台机器宕机带走两个副本，它就在别的机器上补两个。调度、滚动更新、负载均衡、服务发现和扩缩容都建立在这种持续校正之上。\n\nKubernetes 使用最广，但并非唯一选择。Docker Swarm 内置于 Docker Engine，HashiCorp Nomad 还能调度没有容器化的程序。只在单机上启动一组容器时，Docker Compose 往往已经够用。\n\n编排不等于容器运行时：真正创建和运行容器的是 containerd 这类软件，编排系统负责决定跑什么、跑在哪、跑几份。另外，Kubernetes 文档认为自己不是严格意义上的“编排”，因为它不按固定步骤执行流程，而是由多个独立的控制循环把系统推向目标状态。\n\n## 参考\n\n- [CNCF 云原生术语表：Container Orchestration](https://glossary.cncf.io/container-orchestration/)\n- [Docker：Swarm 模式与期望状态协调](https://docs.docker.com/engine/swarm/)\n- [Kubernetes：概述与“不是什么”](https://kubernetes.io/docs/concepts/overview/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "framework_library",
+  "popular": 52
+}

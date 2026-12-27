@@ -1,0 +1,52 @@
+{
+  "id": "cloudflare-workers-kv",
+  "name": "Cloudflare Workers KV",
+  "aliases": [
+    "Workers KV 键值存储",
+    "Workers KV",
+    "Cloudflare KV"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "edge-serverless-ecosystem",
+    "cloud_native"
+  ],
+  "domains": [
+    "edge-computing",
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cloud-and-infra-service"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "cloudflare"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "eventual-consistency",
+      "context": "写入先到中心存储，其他地区的缓存到期后才看到新值，延迟可能达到 60 秒或更久。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "key-value-store",
+      "context": "以键读写值，并可列举键名，不提供跨键查询或事务。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "durable-objects",
+      "context": "同为 Workers 平台的存储选项：Workers KV 适合读多写少的缓存型数据，需要强一致或原子操作时应改用 Durable Objects。"
+    }
+  ],
+  "summary": "Cloudflare 面向读多写少场景的全球键值存储，采用最终一致性。",
+  "description": "Workers KV 是 Cloudflare 提供的托管键值存储，主要供运行在其边缘网络上的 Workers 读取数据。它解决的是这样的需求：一份配置或名单很少修改，却要在世界各地被快速、频繁地读取。\n\n## 工作方式\n\n数据写入少数几个中心数据中心，并不会主动推送到所有节点。某地第一次读取某个键时，请求要逐级回到上层缓存乃至中心存储，因此较慢；取回后就在当地缓存，后续读取很快。越热门的键越划算，很少访问的键则享受不到多少加速。\n\n## 最终一致意味着什么\n\n在写入所在的节点，新值通常立刻可见，但官方提醒不要依赖这一点。其他地区可能要等缓存过期，60 秒甚至更久之后才看到变化。“键不存在”这个结果也会被缓存，所以新建的键同样可能延迟出现。对同一个键，每秒只能写入一次。\n\n## 选型\n\n适合：站点配置、功能开关、允许或拒绝名单、会话与凭证的读取、接口响应缓存。\n\n不适合：计数器、库存、余额这类需要原子更新的数据，也不适合高频改写同一个键。需要强一致与协调时，用 Durable Objects，它把同一对象的请求都交给唯一的当前实例处理；需要 SQL 查询时用 D1；大文件放 R2。\n\n它常被当作“边缘版 Redis”，这个比喻容易误导：两者都是键值接口，但 KV 没有 Redis 那样的数据结构和原子命令。\n\n## 参考\n\n- [Cloudflare：How KV works](https://developers.cloudflare.com/kv/concepts/how-kv-works/)\n- [Cloudflare：Workers KV Limits](https://developers.cloudflare.com/kv/platform/limits/)\n- [Cloudflare：Choosing a data or storage product](https://developers.cloudflare.com/workers/platform/storage-options/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://developers.cloudflare.com/kv/",
+  "abstraction_level": "application_tool",
+  "popular": 36
+}

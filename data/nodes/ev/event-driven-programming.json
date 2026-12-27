@@ -1,0 +1,51 @@
+{
+  "id": "event-driven-programming",
+  "name": "Event-Driven Programming",
+  "aliases": [
+    "事件驱动编程",
+    "事件驱动程序设计",
+    "EDP"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "programming-languages",
+    "desktop-application-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "programming-paradigm"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "event-loop",
+      "context": "常见实现由事件循环等待并取出事件，再分派给已登记的处理函数。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "observer-pattern",
+      "context": "事件源维护监听器名单，事件发生时逐一通知，Swing 的监听器模型即是如此。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "inversion-of-control",
+      "context": "程序只登记处理函数，何时调用由框架或运行时决定，主动权由此倒转。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "callback-function",
+      "context": "程序为各类事件登记处理函数，事件发生时由框架回调。"
+    }
+  ],
+  "summary": "程序流程由外部事件决定、以处理函数响应事件的编程范式。",
+  "description": "命令行程序往往自己掌握顺序：提示、读入、计算、输出。图形界面做不到这一点，用户可能随时点击任何按钮。事件驱动编程把主动权交出去：程序先登记“发生某事时执行哪段代码”，然后等待；鼠标点击、按键、定时器到期、网络数据到达都算事件。\n\n## 基本构件\n\n- **事件源**：按钮、套接字、定时器等会产生事件的对象。\n- **处理函数**：响应某类事件的代码，也叫监听器或回调。\n- **分派机制**：通常是事件循环，取出一个事件，找到对应处理函数并调用。\n\n由框架调用你的代码，而不是你调用框架，这种关系称为控制反转。以 Java Swing 为例，按钮通过 `addActionListener` 登记监听器，点击后框架会调用其 `actionPerformed` 方法；一个事件源可以有多个监听器，一个监听器也能监听多个源。\n\n## 常见问题\n\n许多环境在单个线程上依次运行处理函数。某个函数耗时过长，后面的事件就会积压，界面随之“卡死”，所以重活要移到后台线程或改为异步。流程分散在许多小函数里，共享状态和执行顺序也比顺序代码更难追踪。\n\n## 与近邻概念的区别\n\n它是组织单个程序代码的方式；事件驱动架构讨论的是多个服务之间怎样靠事件通信，尺度不同。事件循环是常用的运行机制，范式本身并不限定用哪种循环。事件驱动也不等于并行：单线程同样可以做到。\n\n## 参考\n\n- [TCSS 305 课程指南：Event-Driven Programming](https://cfb3.github.io/TCSS305-GUIDES/guides/event-driven-programming/)\n- [Java Tutorials：Introduction to Event Listeners](https://docs.oracle.com/javase/tutorial/uiswing/events/intro.html)\n- [Java Tutorials：The Event Dispatch Thread](https://docs.oracle.com/javase/tutorial/uiswing/concurrency/dispatch.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 50
+}

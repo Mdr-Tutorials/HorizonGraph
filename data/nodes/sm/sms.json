@@ -1,0 +1,51 @@
+{
+  "id": "sms",
+  "name": "Short Message Service",
+  "display_primary": "短信",
+  "display_secondary": "Short Message Service",
+  "abbreviation": "SMS",
+  "aliases": [
+    "短信",
+    "短信服务",
+    "短消息服务",
+    "手机短信",
+    "SMS"
+  ],
+  "type": "protocol",
+  "ecosystems": [
+    "mobile-network-ecosystem"
+  ],
+  "domains": [
+    "telecommunications"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-protocol"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "3gpp",
+      "context": "技术实现由 3GPP TS 23.040 规定，并随各代移动网络持续修订。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "gsm",
+      "context": "最初作为 GSM 的业务定义，借其信令信道在手机与短信中心之间传送；后续各代网络也继续支持短信。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "signaling-system-7",
+      "context": "在 2G、3G 网络中，短信消息经七号信令网络在短信中心与交换节点之间传送。"
+    }
+  ],
+  "summary": "移动网络提供的短文本消息业务，由短信中心存储并转发。",
+  "description": "短信服务（SMS）是移动通信网络提供的短文本业务，最初作为 GSM 标准的一部分定义，如今由 3GPP 的规范（TS 23.040）维护。它不要求对方在线，也不依赖数据套餐或特定应用，只要有手机号和信号就能收到，因此至今仍广泛用于通知与验证码。\n\n## 消息怎样送达\n\n发送方的手机先把消息交给短信中心，由它保存并转发；如果接收方关机或不在服务区，短信中心会等其重新接入网络后再投递。标准把手机到短信中心、短信中心到手机定义为两种独立的业务。在 GSM 中，短信走信令信道，不占用通话线路，也不需要建立呼叫。\n\n## 为什么有字数限制\n\n单条短信的载荷上限是 140 字节。使用 7 比特的 GSM 默认字符集时，正好可放 160 个字符；中文要用 16 比特编码，就只剩 70 个字。更长的内容会被拆成多条，靠消息头中的编号在接收端拼接，每条可用的字数也因此略少，计费通常按拆分后的条数计算。\n\n## 安全边界\n\n短信没有端到端加密，发件人名称也可能被伪造。短信验证码还面临补办 SIM 卡冒用号码等风险，NIST 的数字身份指南因此把经电话网络投递验证码列为受限的认证方式。它比单用密码更稳妥，但重要账号应优先使用验证器应用或安全密钥。\n\n## 参考\n\n- [RFC 5724：SMS 概述与 sms URI](https://www.rfc-editor.org/rfc/rfc5724.html)\n- [ETSI ETS 300 536：点对点短消息业务的技术实现（GSM 03.40）](https://www.etsi.org/deliver/etsi_i_ets/300500_300599/300536/01_60/ets_300536e01p.pdf)\n- [NIST SP 800-63B-4：认证与认证器管理](https://pages.nist.gov/800-63-4/sp800-63b.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "official_site": "https://www.3gpp.org/DynaReport/23040.htm",
+  "abstraction_level": "runtime_vm",
+  "popular": 88
+}

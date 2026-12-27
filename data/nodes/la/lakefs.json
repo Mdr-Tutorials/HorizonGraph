@@ -1,0 +1,40 @@
+{
+  "id": "lakefs",
+  "name": "lakeFS",
+  "aliases": [
+    "lakeFS 数据湖版本控制",
+    "数据湖版本控制工具"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "big-data-ecosystem"
+  ],
+  "domains": [
+    "data-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "vcs-and-collaboration-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "version-control",
+      "context": "把提交、分支、合并、回滚等操作用于数据湖中的对象，而不是源代码文件。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "object-storage",
+      "context": "实际数据仍存放在 S3、Azure Blob 或 Google Cloud Storage 中，自身只管理指针与元数据。"
+    }
+  ],
+  "summary": "为对象存储上的数据湖提供类 Git 分支与提交的工具。",
+  "description": "新写的 ETL 会不会弄坏生产数据？传统办法是把整个数据集复制一份来测试，几十 TB 的数据既慢又贵。lakeFS 借用 Git 的概念来解决：从 main 拉出一个分支，在上面随意改写，确认无误后再合并。\n\n## 为什么开分支几乎不占空间\n\nlakeFS 位于对象存储之前，真实文件仍留在 S3、Azure Blob 或 Google Cloud Storage 里，它保存的是逻辑路径到物理对象的映射。创建分支只是新增一个指向某次提交的指针；写入时产生新对象，旧对象保持不变。提交不可修改，因而可以准确回到某个时间点，重现一次分析或模型训练所用的数据。\n\n它提供 S3 兼容接口，Spark、DuckDB、Presto 等工具只需调整访问地址与路径。还可以设置钩子，在合并前自动检查格式或质量，不通过就不发布。\n\n## 与相近工具的区别\n\nGit 适合文本代码，不适合海量数据文件。DVC 通常跟随某个代码仓库记录数据版本，lakeFS 则作为服务，对整个存储库统一管理。Iceberg、Delta Lake 的快照面向单张表，lakeFS 的提交可以覆盖一个仓库中的多组对象。\n\n需要注意，项目自称“源码可得”（source-available），仓库标明采用 BUSL 1.1，并非开源许可证，使用前应阅读当前条款。\n\n## 参考\n\n- [GitHub：treeverse/lakeFS](https://github.com/treeverse/lakeFS)\n- [lakeFS 文档：Internals](https://docs.lakefs.io/concepts/internals/)\n- [lakeFS 文档：Architecture](https://docs.lakefs.io/concepts/architecture/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://docs.lakefs.io/",
+  "abstraction_level": "application_tool",
+  "popular": 25
+}

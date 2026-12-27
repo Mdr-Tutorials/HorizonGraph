@@ -1,0 +1,50 @@
+{
+  "id": "mobx",
+  "name": "MobX",
+  "aliases": [
+    "MobX 状态管理库"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "modern-web-frameworks-ecosystem",
+    "node-js-ecosystem"
+  ],
+  "domains": [
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "web-and-ui-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "state-management",
+      "context": "把应用状态放在可观察对象中，供界面和其他派生逻辑共同使用。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "reactive-programming",
+      "context": "运行时记录谁读取了哪些数据，数据变化后自动更新依赖它的计算与界面。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "redux",
+      "context": "允许直接修改可观察对象，不要求经由 action 与 reducer 生成新状态。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "react",
+      "context": "借助 observer 包装组件，使其只在用到的数据变化时重新渲染。"
+    }
+  ],
+  "summary": "自动追踪数据依赖并更新界面的 JavaScript 状态管理库。",
+  "description": "电子表格里改动一个单元格，引用它的公式会自动重算。MobX 把同样的思路用到应用状态上：凡是能从状态推导出来的，都应当自动推导。\n\n它区分三个概念。状态是标记为可观察的数据，可以是普通对象、数组或类实例；动作是修改状态的代码；派生是由状态得出的结果，又分为没有副作用的计算值，以及负责更新界面、发送请求等副作用的反应。计算值会缓存，相关数据没变就不重算。\n\n依赖关系不用手写。被追踪的函数运行时，MobX 记下它读取了哪些可观察属性，之后只有这些属性变化才会重新执行。在 React 中用 `observer` 包住组件，就能做到按需渲染，通常不必再手工添加记忆化优化。官方文档称它是早于“信号”一词流行的信号式库。\n\n## 常见的坑\n\n追踪的是“属性读取”这一动作，而不是值本身。提前把 `user.name` 取出来存进变量，再传给组件，读取发生在追踪范围之外，后续变化就不会触发更新。`setTimeout` 或 `await` 之后的读取同样不被追踪。\n\n## 与 Redux 的取舍\n\nRedux 要求以不可变方式产生新状态，步骤明确，便于记录和回放；MobX 直接赋值，代码更少，但更新路径较隐蔽，团队最好约定只在动作里改状态。它不规定目录结构，也不依赖 React，可以单独用来组织业务数据。\n\n## 参考\n\n- [MobX 文档：关于 MobX](https://mobx.js.org/README.html)\n- [MobX 文档：The gist of MobX](https://mobx.js.org/the-gist-of-mobx.html)\n- [MobX 文档：理解响应性](https://mobx.js.org/understanding-reactivity.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://mobx.js.org/",
+  "abstraction_level": "framework_library",
+  "popular": 26
+}

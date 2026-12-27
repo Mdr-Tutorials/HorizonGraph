@@ -1,0 +1,37 @@
+{
+  "id": "radix-tree",
+  "name": "Radix Tree",
+  "aliases": [
+    "基数树",
+    "压缩前缀树",
+    "Patricia Trie",
+    "Patricia Tree",
+    "Compact Prefix Tree",
+    "Radix Trie"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "data-structures-and-algorithms"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-structure"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "trie"
+    }
+  ],
+  "summary": "把只有一个子节点的路径合并起来的压缩前缀树。",
+  "description": "普通前缀树每个字符占一层。若一批键是很长的路径或网址，大量节点只有一个孩子，既费内存又要多次跳转。基数树把这种独生节点与父节点合并，边上存放的不再是单个字符，而是一段字符串。\n\n## 查找与分裂\n\n查找时从根出发，逐段匹配边上的片段，时间与键的长度有关，与键的总数没有直接关系。插入时若新键只与某条边的前半段相同，就在分歧处把边拆开，再长出新的分支；删除后若某节点只剩一个孩子，则可重新合并。键按字典序排列，因此天然支持前缀查询和有序遍历，这是哈希表做不到的。\n\nDonald Morrison 在 1968 年发表的 PATRICIA 是早期代表。术语的用法并不统一：NIST 的词典把 Patricia 树与基数树列为同义，同时又说明后者特指二进制形式，阅读资料时要留意具体定义。\n\n## 工程中的样子\n\nGo 的 httprouter 用它匹配 URL 路由，Gin 的路由树沿用了这一实现；Redis 作者编写的 rax 库也用于 Redis 内部。面向内存数据库的自适应基数树（ART）则按孩子数量切换不同大小的节点，以缓解稀疏节点浪费空间的问题。\n\n键很短、只做精确匹配时，哈希表通常更简单也更快。它与名字相近的基数排序都按“数位”处理键，但一个是索引结构，另一个是排序算法。\n\n## 参考\n\n- [NIST 算法与数据结构词典：Patricia tree](https://xlinux.nist.gov/dads/HTML/patriciatree.html)\n- [Leis、Kemper、Neumann：The Adaptive Radix Tree](https://db.in.tum.de/~leis/papers/ART.pdf)\n- [httprouter 说明：How does it work](https://github.com/julienschmidt/httprouter)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

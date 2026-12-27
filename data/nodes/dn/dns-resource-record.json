@@ -1,0 +1,43 @@
+{
+  "id": "dns-resource-record",
+  "name": "DNS Resource Record",
+  "aliases": [
+    "DNS 资源记录",
+    "资源记录",
+    "DNS 记录",
+    "DNS Record",
+    "Resource Record"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "networking-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "dns",
+      "context": "资源记录是域名系统存储和返回信息的基本单位。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "dnssec",
+      "context": "DNSSEC 以同名同类型的记录集为单位签名，签名本身也以资源记录发布。"
+    }
+  ],
+  "summary": "把域名与某类数据关联起来的 DNS 基本信息单元。",
+  "description": "在域名服务商后台添加“一条解析”，写入的就是一条资源记录。DNS 并不只会把域名翻译成 IP 地址，它实际上是一个按名称和类型查询的分布式数据库，资源记录便是其中的数据行。\n\n每条记录包含五个部分：所有者名称、类型、类别（互联网场景为 IN）、生存时间 TTL，以及具体数据 RDATA。例如 `www.example.com. 3600 IN A 192.0.2.10` 表示该名称对应一个 IPv4 地址，结果可缓存 3600 秒。\n\n## 常见类型\n\n- A 与 AAAA：分别给出 IPv4 和 IPv6 地址。\n- CNAME：说明当前名称是别名，并指向规范名称。\n- MX：指定接收邮件的主机，附带的优先值越小越优先。\n- NS：列出负责某个区域的权威服务器。\n- TXT：存放文本，常用于域名所有权验证和 SPF 等邮件策略。\n- SOA、PTR：前者标记区域的起点及管理参数，后者多用于由地址反查名称。\n\n## 容易踩的坑\n\n按 RFC 1034，存在 CNAME 的名称不应再有其他数据，所以区域顶点通常不能直接写 CNAME，因为那里必须有 SOA 和 NS。TTL 控制的是缓存时间，修改记录后旧值仍会在各处解析器中保留一阵；计划迁移时，应提前调低 TTL。\n\n## 参考\n\n- [RFC 1034：域名概念与设施](https://www.rfc-editor.org/rfc/rfc1034.html)\n- [RFC 3596：支持 IPv6 的 DNS 扩展（AAAA）](https://www.rfc-editor.org/rfc/rfc3596.html)\n- [IANA：DNS 参数登记表](https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "application_tool",
+  "popular": 48,
+  "abbreviation": "RR"
+}

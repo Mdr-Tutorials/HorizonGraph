@@ -1,0 +1,53 @@
+{
+  "id": "bode-plot",
+  "name": "Bode Plot",
+  "aliases": [
+    "伯德图",
+    "波特图",
+    "Bode 图",
+    "Bode Diagram"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "industrial-automation-ecosystem",
+    "embedded-ecosystem"
+  ],
+  "domains": [
+    "control-theory",
+    "analog-electronics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "robotics-method"
+    },
+    {
+      "relation_type": "describes",
+      "target_id": "transfer-function",
+      "context": "把传递函数在各频率下的增益和相位分别画成曲线。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "decibel",
+      "context": "幅频曲线的纵轴通常以分贝表示增益，使级联环节的增益可以直接相加。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "root-locus",
+      "context": "根轨迹在复平面上看闭环极点，伯德图看频率响应，都可用来选取增益。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "nyquist-stability-criterion",
+      "context": "展示同一份频率响应：伯德图分开画幅值与相位，奈奎斯特图画在复平面上，便于数包围圈数。"
+    }
+  ],
+  "summary": "用幅值和相位两条曲线表示线性系统频率响应的图。",
+  "description": "伯德图回答一个问题：给系统输入不同频率的正弦波，输出会被放大多少、延迟多少。对稳定的线性时不变系统，稳态输出仍是同频率的正弦波，只有幅值和相位改变，所以两条曲线就能概括它的频率特性。这种图以贝尔实验室工程师亨德里克·伯德命名，最初用于反馈放大器的分析与设计。\n\n## 怎么读\n\n横轴是取对数的频率。上图画增益，一般用分贝；下图画相位，一般用度。对数坐标带来一个便利：几个环节串联时，总增益和总相位分别等于各环节之和，因此可以先画出每个极点和零点的折线近似，再叠加。例如一个一阶极点，在转折频率之后增益每十倍频下降约 20 dB，相位最终滞后 90 度。\n\n## 判断闭环余地\n\n设计反馈系统时常画开环传递函数的伯德图。增益降到 0 dB 时，相位离 −180 度还有多远，称为相位裕度；相位到达 −180 度时，增益离 0 dB 还有多远，称为增益裕度。裕度太小，闭环容易振荡。\n\n## 适用范围\n\n伯德图针对线性时不变模型，非线性系统只能在工作点附近使用。若开环本身不稳定，或增益曲线多次穿过 0 dB，仅凭两个裕度可能误判，应改用奈奎斯特判据核对。\n\n## 参考\n\n- [Åström 与 Murray：传递函数（伯德图部分）](https://fbswiki.org/wiki/index.php/Transfer_Functions)\n- [Åström 与 Murray：频域分析与稳定裕度](https://fbswiki.org/wiki/index.php/Frequency_Domain_Analysis)\n- [MathWorks：bode 频率响应函数](https://www.mathworks.com/help/control/ref/dynamicsystem.bode.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 30
+}

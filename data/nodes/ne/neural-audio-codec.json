@@ -1,0 +1,47 @@
+{
+  "id": "neural-audio-codec",
+  "name": "Neural Audio Codec",
+  "aliases": [
+    "神经音频编解码器",
+    "神经网络音频编解码器",
+    "Neural Audio Compression"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "dl-framework-ecosystem"
+  ],
+  "domains": [
+    "audio-and-speech-processing",
+    "deep-learning",
+    "multimedia-codecs"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "audio-speech-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "audio-codec",
+      "context": "编码、量化和解码均由数据训练得到的音频编解码器。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "encoder-decoder-architecture",
+      "context": "编码器把波形压成低速率向量序列，解码器据量化结果重建波形。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "generative-adversarial-network",
+      "context": "SoundStream 与 EnCodec 在重建损失之外加入判别器，以减少听感上的伪影。"
+    }
+  ],
+  "summary": "用神经网络学习压缩并还原音频的编解码器。",
+  "description": "传统音频编码依靠人工设计的变换和听觉模型决定丢弃哪些信息，神经音频编解码器则让编码器、量化器和解码器一起从数据中学习。编码器把波形变成时间分辨率更低的向量，量化器将其替换为码本编号，解码器再根据编号重建声音。传输或保存的就是这些编号。\n\n## 残差矢量量化\n\n若用一个码本承担全部精度，码本大小会随码率指数增长。残差矢量量化改为逐级逼近：第一级选出最接近的码字，第二级只量化剩下的误差，后面依次类推。使用的级数越多，码率越高、误差越小。SoundStream 在训练时随机丢弃后面的级，因此同一模型可在 3 至 18 kbps 之间切换。EnCodec 使用多尺度频谱判别器，提供可流式运行的 24 kHz 单声道模型，以及面向高保真音乐、不支持流式的 48 kHz 立体声模型。\n\n## 压缩之外的用途\n\n离散编号可以像文字词元一样交给序列模型预测，许多语音合成和语音对话模型因此先学“写”编码，再由解码器发声。需要注意，低码率下的声音听起来自然，不代表与原音逐点一致；模型还可能对训练中少见的声音还原较差。码本量化也不同于降低模型权重精度的“模型量化”。\n\n## 参考\n\n- [SoundStream: An End-to-End Neural Audio Codec](https://arxiv.org/abs/2107.03312)\n- [High Fidelity Neural Audio Compression（EnCodec）](https://arxiv.org/abs/2210.13438)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 20
+}

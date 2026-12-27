@@ -1,0 +1,39 @@
+{
+  "id": "quantile",
+  "name": "Quantile",
+  "aliases": [
+    "分位数",
+    "分位点",
+    "百分位数",
+    "四分位数",
+    "Percentile",
+    "Quartile"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "statistics",
+    "mathematics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "mathematical-foundations"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "probability-distribution",
+      "context": "由分布函数反查得到：寻找累计概率首次达到 p 的取值。"
+    }
+  ],
+  "summary": "把数据或分布按给定比例切开的位置，例如中位数。",
+  "description": "把数据从小到大排好，p 分位数就是大约有比例 p 的数据不超过它的那个位置。对概率分布而言，它是累计分布函数的反函数：满足 `F(x) ≥ p` 的最小 x。\n\n几个常见名称只是切法不同。**百分位数**把数据分成 100 份，第 90 百分位即 p = 0.9；**四分位数**取 0.25、0.5、0.75 三处，首尾之差叫四分位距；0.5 分位数就是**中位数**。\n\n与均值相比，中间位置的分位数不容易被个别极端值带偏，适合描述收入、房价这类偏斜数据。它也能直接回答“最差的 5% 有多差”，均值做不到。\n\n## 同一份数据可能算出不同结果\n\n样本有限时，目标位置常落在两个数据点之间，需要插值，而插值方式没有统一标准。Hyndman 与 Fan 在 1996 年整理了九种算法。NIST 手册用 12 个测量值求第 90 百分位，三种方法得到 95.1981、95.1957 和 95.1972。R、Excel 和 NumPy 默认采用九种中的第 7 种，NIST 自家的 Dataplot 则默认采用第 6 种。样本小或靠近两端时差异更明显，对比不同工具的结果前应核对方法。\n\n另一个常见错误是把各组的分位数取平均当成总体分位数。分位数不能这样合并，需要回到原始数据，或使用可合并的直方图等摘要结构。\n\n## 参考\n\n- [NIST/SEMATECH 手册：Percentiles](https://www.itl.nist.gov/div898/handbook/prc/section2/prc262.htm)\n- [NumPy 文档：numpy.quantile](https://numpy.org/doc/stable/reference/generated/numpy.quantile.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 52
+}

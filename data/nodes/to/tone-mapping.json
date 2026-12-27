@@ -1,0 +1,34 @@
+{
+  "id": "tone-mapping",
+  "name": "Tone Mapping",
+  "aliases": [
+    "色调映射",
+    "色调复现",
+    "色调重现",
+    "Tone Reproduction",
+    "Tonemapping"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "graphics_gaming",
+    "graphics-api-ecosystem"
+  ],
+  "domains": [
+    "graphics",
+    "real-time-rendering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "real-time-rendering-concept"
+    }
+  ],
+  "summary": "把高动态范围亮度压缩到显示设备可呈现范围的处理。",
+  "description": "渲染器算出窗外天空的亮度是 50，桌面是 0.3，而普通屏幕只接受 0 到 1。直接截断，窗外就成了一片纯白。色调映射选一条曲线，把宽广的亮度范围压进有限的输出范围，同时尽量保住观感和细节。\n\n## 一条简单的曲线\n\nReinhard 等人 2002 年从胶片摄影的分区曝光法出发，先按画面的对数平均亮度调整曝光，再使用 `L / (1 + L)`。暗部几乎原样保留，亮部被压缩到接近 1 但不会溢出。论文同时给出局部版本，依据每个像素周围的明暗分别处理，类似暗房里的“减淡与加深”。\n\n由此分成两类：全局算子对所有像素使用同一条曲线，快速稳定，适合游戏；局部算子能保留更多细节，但计算更重，处理不当会在明暗交界处产生光晕。\n\n## 没有唯一正确的曲线\n\n电影感曲线会压低暗部、柔化高光，画面讨喜，却会让颜色偏离材质原本的设定。Khronos 提供的 PBR Neutral 面向商品展示，优先保证颜色忠实。选择取决于用途，属于审美与准确之间的取舍。\n\n## 在流程中的位置\n\n色调映射通常排在泛光等需要线性高亮度的效果之后、伽马编码之前。三个步骤各司其职：曝光整体缩放亮度，色调映射改变亮暗之间的比例，伽马编码只改变存储方式。输出到 HDR 屏幕时仍可能需要它，因为场景亮度照样会超出面板的峰值，只是压缩得更少。\n\n## 参考\n\n- [Reinhard 等：Photographic Tone Reproduction for Digital Images](https://pages.cs.wisc.edu/~lizhang/courses/cs766-2012f/projects/hdr/Reinhard2002PTR.pdf)\n- [Khronos：ToneMapping 仓库与 PBR Neutral](https://github.com/KhronosGroup/ToneMapping)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 42
+}

@@ -1,0 +1,42 @@
+{
+  "id": "cython",
+  "name": "Cython",
+  "aliases": [
+    "Cython 语言",
+    "Cython 编译器"
+  ],
+  "type": "language",
+  "ecosystems": [
+    "python-ecosystem",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "programming-languages",
+    "scientific-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "general-purpose-language"
+    },
+    {
+      "relation_type": "extends",
+      "target_id": "python",
+      "context": "目标是成为 Python 的超集，并加入可选的静态 C 类型声明。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "pybind11",
+      "context": "都能把 C/C++ 库接入 Python；Cython 用自己的语言写绑定，pybind11 在 C++ 中声明。"
+    }
+  ],
+  "summary": "可声明 C 类型的 Python 扩展语言，经编译器转成 C/C++ 扩展模块。",
+  "description": "纯 Python 的数值循环较慢，而手写 C 扩展又要处理引用计数和大量接口代码。Cython 介于两者之间：在接近 Python 的语法里加上 C 类型，由编译器翻译成 C 或 C++，再编译成可以直接 import 的模块。\n\n## 速度从哪里来\n\n普通 Python 代码大多可以原样编译，但仅仅编译带来的提升有限，因为变量仍是 Python 对象。真正的变化发生在给热点代码标注类型之后：循环变量和数值声明为 C 类型，循环就能变成纯 C 循环。声明既可以用 cdef 语法写在 .pyx 文件里，也可以用类型注解写在普通 .py 文件中。官方建议先测量，再只给关键的少数变量加类型，因为到处标注会损害可读性。\n\n## 另一个用途：包装 C 库\n\n它可以直接声明并调用外部 C 函数，因此常用来为已有的 C/C++ 库制作 Python 接口。scikit-learn 等科学计算项目也用它编写性能敏感的部分。不访问 Python 对象的代码段可以释放全局解释器锁，从而使用多线程。\n\n## 别与 CPython 混淆\n\nCPython 是用 C 编写的 Python 官方解释器；Cython 是一门语言及其编译器，产物通常在 CPython 里运行。用它意味着项目要有 C 编译环境，并为不同平台构建二进制包。\n\n## 参考\n\n- [Cython 文档：Cython - an overview](https://cython.readthedocs.io/en/stable/src/quickstart/overview.html)\n- [Cython 文档：Faster code via static typing](https://cython.readthedocs.io/en/latest/src/quickstart/cythonize.html)\n- [scikit-learn 开发文档：Cython Best Practices](https://scikit-learn.org/stable/developers/cython.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://cython.org/",
+  "abstraction_level": "application_tool",
+  "popular": 46
+}

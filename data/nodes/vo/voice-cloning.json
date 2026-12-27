@@ -1,0 +1,45 @@
+{
+  "id": "voice-cloning",
+  "name": "Voice Cloning",
+  "aliases": [
+    "声音克隆",
+    "语音克隆",
+    "声音复刻"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "audio-and-speech-processing",
+    "ai-safety"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "audio-speech-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "text-to-speech"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "embeddings",
+      "context": "说话人编码路线从参考录音提取说话人向量，再用它控制合成的音色。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "fine-tuning",
+      "context": "说话人适配路线用目标说话人的少量录音微调多说话人合成模型。"
+    }
+  ],
+  "summary": "用某人的少量录音，让合成系统以相近的音色说出新内容。",
+  "description": "声音克隆是一种个性化语音合成：给系统一段某人的录音，它便能用相近的音色念出此人从未说过的话。传统做法要为每个人录制大量语料再单独训练，克隆技术把需求压低到少量样本。\n\n## 两条技术路线\n\n2018 年的论文《Neural Voice Cloning with a Few Samples》比较了两种思路。说话人适配以多人语音训练出的模型为起点，用目标说话人的样本继续微调，自然度和相似度更好，但每增加一个人都要花时间和存储。说话人编码则训练一个网络，直接从录音算出代表音色的向量，交给合成模型使用，速度快、占用小。它与变声也有区别：变声是把一段现成的语音换成另一种音色，克隆合成通常从文字出发。\n\n## 授权\n\n能录到声音不代表有权克隆。在中国大陆，《民法典》第 1023 条规定对声音的保护参照适用肖像权规则。北京互联网法院 2024 年 4 月一审宣判的一起案件中，配音师的录音被制成文本转语音产品，法院认定 AI 声音若能让人联想到本人，便在保护范围内，而录音制品的著作权人无权代替本人同意 AI 化使用。《互联网信息服务深度合成管理规定》还要求提供人声编辑功能的服务提示使用者取得被编辑者的单独同意，对可能造成混淆的仿声内容作显著标识。\n\n## 滥用风险\n\n仿冒亲友或上级的诈骗电话、伪造公众人物讲话，都会利用它。合成标识和检测工具有帮助，但都可能失灵，接到涉及转账的语音请求，仍应换一条渠道核实。\n\n## 参考\n\n- [Neural Voice Cloning with a Few Samples](https://arxiv.org/abs/1802.06006)\n- [北京互联网法院：AI 生成声音人格权侵权案一审宣判](https://m.thepaper.cn/newsDetail_forward_27137070)\n- [互联网信息服务深度合成管理规定](https://www.gov.cn/zhengce/zhengceku/2022-12/12/content_5731431.htm)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 62
+}

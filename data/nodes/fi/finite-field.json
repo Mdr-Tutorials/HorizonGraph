@@ -1,0 +1,48 @@
+{
+  "id": "finite-field",
+  "name": "Finite Field",
+  "aliases": [
+    "有限域",
+    "伽罗瓦域",
+    "Galois Field"
+  ],
+  "abbreviation": "GF",
+  "type": "concept",
+  "ecosystems": [
+    "networking_security"
+  ],
+  "domains": [
+    "mathematics",
+    "cryptography",
+    "information-theory"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "discrete-mathematics-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "prime-number",
+      "context": "有限域的元素个数必为某个素数的幂，最简单的一类就是模素数 p 的剩余类。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "modular-arithmetic",
+      "context": "素域直接按模 p 做加减乘除，扩域则在多项式上做模不可约多项式的运算。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "elliptic-curve-cryptography",
+      "context": "密码学所用椭圆曲线的点坐标取自有限域，点加公式也在该域内计算。"
+    }
+  ],
+  "summary": "元素个数有限、加减乘除都封闭的代数域。",
+  "description": "计算机处理的是有限个取值，却常常需要“能放心做除法”的数系。有限域提供的正是这样的结构：元素个数有限，加、减、乘以及除以非零元素都不会跑出集合，也没有舍入误差。\n\n它的分类非常整齐：元素个数 q 只能是素数的幂 p^n，而且对每个这样的 q，在同构意义下恰好存在一个域，记作 GF(q) 或 F_q。n 等于 1 时就是整数模 p；n 大于 1 时，元素可以写成次数低于 n、系数取自 GF(p) 的多项式，乘完后再对一个 n 次不可约多项式取余。所有非零元素在乘法下构成循环群，这一点支撑了离散对数类密码。\n\n最常见的误解是把 GF(4) 当成“整数模 4”。模 4 时 2×2=0，2 没有倒数，所以整数模 4 只是环，不是域；GF(8)、GF(256) 同理。\n\nAES 把字节当作 GF(2^8) 的元素处理，加法就是按位异或。纠错码也常取 2 的幂阶有限域，让域元素与比特组直接对应。\n\n## 参考\n\n- [MIT OCW：Algebra II 讲义第 26 讲 Finite Fields](https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_lect26.pdf)\n- [NIST FIPS 197：AES（含 GF(2^8) 运算）](https://csrc.nist.gov/pubs/fips/197/final)\n- [MathWorld：Finite Field](https://mathworld.wolfram.com/FiniteField.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 38
+}

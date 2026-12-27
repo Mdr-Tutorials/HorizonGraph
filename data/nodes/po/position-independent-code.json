@@ -1,0 +1,38 @@
+{
+  "id": "position-independent-code",
+  "name": "Position-Independent Code",
+  "abbreviation": "PIC",
+  "aliases": [
+    "位置无关代码",
+    "地址无关代码",
+    "PIC"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "linux-gnu-ecosystem",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "systems-programming",
+    "compilers"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-mechanism"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "relocation",
+      "context": "代码段不改动，需要绝对地址的条目集中在全局偏移表里，由动态加载器在装载时重定位。"
+    }
+  ],
+  "summary": "装载到任意地址都能正确运行、无需修改指令的机器码。",
+  "description": "一个共享库会被很多程序加载，而每个程序的地址空间里空闲位置不同，库无法事先知道自己会落在哪里。如果指令中写死了绝对地址，加载器就得逐处改写代码，改过的内存页也不能再由多个进程共享。位置无关代码的思路是让指令本身不依赖装载位置。\n\n## 怎样做到\n\n访问同一模块内部的数据时，用“距离当前指令多远”来表示地址，整体搬动后距离不变。访问外部符号时，指令先查一张全局偏移表（GOT），表里的真实地址由动态加载器在程序启动时填好。这样需要改写的内容都集中在数据区，代码页保持只读并可共享。\n\n代价是多一次间接访问。32 位 x86 没有方便的相对当前指令寻址方式，还要占用寄存器，开销较明显；x86-64 支持以指令指针为基准寻址，影响小得多。\n\n## PIC 与 PIE\n\nGCC 用 -fPIC 生成可放进共享库的代码，用 -fPIE 配合链接选项 -pie 生成位置无关可执行文件。PIE 把同样的办法用到主程序上。在 Linux 上，主程序只有编译成 PIE，地址空间布局随机化才能随机安排它的位置，否则只有库、栈和堆会移动。\n\nWindows 的 DLL 走的是另一条路：保留重定位信息，装载位置变化时再修补代码。可见共享库并不必然要求位置无关代码。\n\n## 参考\n\n- [GCC 手册：Code Gen Options（-fpic、-fPIE）](https://gcc.gnu.org/onlinedocs/gcc/Code-Gen-Options.html)\n- [CMU SEI：Windows 与 Linux 的 ASLR 差异](https://sei.cmu.edu/blog/differences-between-aslr-on-windows-and-linux/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "runtime_vm",
+  "popular": 22
+}

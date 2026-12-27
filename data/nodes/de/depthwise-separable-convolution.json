@@ -1,0 +1,35 @@
+{
+  "id": "depthwise-separable-convolution",
+  "name": "Depthwise Separable Convolution",
+  "aliases": [
+    "深度可分离卷积",
+    "逐深度可分离卷积"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "dl-framework-ecosystem"
+  ],
+  "domains": [
+    "deep-learning",
+    "computer-vision"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "convolution",
+      "context": "把空间滤波与通道混合分成两步完成，是卷积层的一种受限分解形式。"
+    }
+  ],
+  "summary": "把标准卷积拆成逐通道卷积与 1×1 卷积，以减少计算量。",
+  "description": "标准卷积层同时做两件事：在空间上寻找局部图案，并把不同通道的信息混合起来。深度可分离卷积把它们拆开。\n\n第一步是**逐深度卷积**，每个输入通道各用一个卷积核，互不混合。第二步是**逐点卷积**，用 1×1 的卷积核在每个位置上组合所有通道，得到所需的输出通道数。\n\n若卷积核边长为 K、输出通道数为 N，拆分后的计算量约为原来的 `1/N + 1/K²`。采用 3×3 卷积核时，MobileNet 论文给出的节省幅度是 8 到 9 倍，准确率只有小幅下降，因此它适合手机和嵌入式设备。\n\nXception 从另一个角度解释同一结构：Inception 模块把通道分成若干组处理，若分到每个通道单独一组，就接近深度可分离卷积。\n\n## 不要弄混\n\n- 它不等于**空间可分离卷积**。后者是把一个 K×K 的核拆成 K×1 与 1×K，拆的是高和宽，而不是空间和通道。\n- 只有第一步时叫逐深度卷积，通道之间没有信息交换，不能单独替代标准卷积层。\n- 乘加次数减少不保证实际延迟按同样比例下降，内存访问和硬件对该算子的支持也会影响速度，应在目标设备上测量。\n\n## 参考\n\n- [MobileNets: Efficient Convolutional Neural Networks for Mobile Vision Applications](https://arxiv.org/abs/1704.04861)\n- [Xception: Deep Learning with Depthwise Separable Convolutions](https://arxiv.org/abs/1610.02357)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 34
+}

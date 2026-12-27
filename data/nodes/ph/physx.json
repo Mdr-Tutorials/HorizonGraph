@@ -1,0 +1,60 @@
+{
+  "id": "physx",
+  "name": "NVIDIA PhysX",
+  "aliases": [
+    "PhysX",
+    "PhysX 物理引擎",
+    "PhysX SDK",
+    "NVIDIA PhysX SDK"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "game-runtime-ecosystem",
+    "gpu-computing",
+    "robotics-ecosystem"
+  ],
+  "domains": [
+    "game-development",
+    "robotics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "general-utility-library"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "nvidia",
+      "context": "NVIDIA 在 2008 年收购原开发商 Ageia 后持续开发和发布。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "physics-engine",
+      "context": "提供场景、刚体、关节、角色控制器和车辆等实时物理模拟功能。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cuda",
+      "context": "启用 GPU 刚体与粒子模拟时，计算由 CUDA 在兼容的 NVIDIA 显卡上执行；没有合适设备则退回 CPU。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "axis-aligned-bounding-box",
+      "context": "宽相位阶段检测轴对齐包围盒的重叠，先报告可能相撞的物体对。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "gjk-algorithm",
+      "context": "扩展接口 PxGjkQueryExt 以 GJK-EPA 算法为两个形状生成接触点。"
+    }
+  ],
+  "summary": "NVIDIA 维护的实时物理模拟库，可在 CPU 或 GPU 上运行。",
+  "description": "PhysX 是一套供程序调用的物理模拟 SDK。Unity 内置的三维物理默认集成它，NVIDIA 自家的 Omniverse 也以它为主要物理引擎，机器人仿真平台 Isaac Sim 也支持用它作为物理后端，所以很多人天天在用，却未必听说过名字。\n\n## 从加速卡到软件库\n\nPhysX 原属 Ageia，这家公司既做物理中间件，也卖专门计算物理的加速卡（PPU）。NVIDIA 在 2008 年 2 月宣布收购 Ageia，此后加速的重点转向显卡。老玩家记忆中的“PhysX 特效”选项，指的是某些游戏用它加入的额外碎片、布料和烟雾。\n\n## 能做什么\n\n- 刚体、关节、角色控制器与车辆。\n- 第 5 代加入了原 Flex 库的能力，包括基于有限元的软体，以及基于位置动力学的液体和布料。\n- 刚体求解与宽相位碰撞检测都可以交给 GPU，适合物体数量很大的场景；GPU 部分用 CUDA 实现，因而依赖 NVIDIA 显卡，找不到兼容设备时退回 CPU。\n\n## 许可与边界\n\nCPU 部分自 2018 年的 4.0 版起开源，GPU 模拟的 CUDA 内核源码则在 2025 年 3 月[公开](https://github.com/NVIDIA-Omniverse/PhysX/discussions/384)。这些版本采用 BSD 三条款许可，更新日志记载自 5.11 版起公开源码改用 Apache 2.0，使用前应核对所取版本附带的许可文件。\n\nPhysX 只计算运动，不负责绘制，也不等于显卡驱动本身。虽然名字与 NVIDIA 绑定，它的 CPU 模拟并不要求使用 NVIDIA 硬件。\n\n## 参考\n\n- [PhysX 5.4.1 文档首页](https://nvidia-omniverse.github.io/PhysX/physx/5.4.1/index.html)\n- [PhysX 文档：GPU 模拟](https://nvidia-omniverse.github.io/PhysX/physx/5.4.1/docs/GPURigidBodies.html)\n- [Engadget：NVIDIA 将收购 Ageia](https://www.engadget.com/2008-02-05-nvidia-to-acquire-ageia.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/NVIDIA-Omniverse/PhysX",
+  "abstraction_level": "framework_library",
+  "popular": 46
+}

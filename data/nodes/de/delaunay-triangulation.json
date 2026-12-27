@@ -1,0 +1,37 @@
+{
+  "id": "delaunay-triangulation",
+  "name": "Delaunay Triangulation",
+  "aliases": [
+    "德劳内三角剖分",
+    "Delaunay 三角剖分",
+    "德洛内三角化"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes",
+    "geospatial-ecosystem"
+  ],
+  "domains": [
+    "data-structures-and-algorithms",
+    "computational-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "scientific-computing-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "convex-hull",
+      "context": "常见算法把平面点抬升到抛物面上求三维凸包，再把凸包的下侧投影回平面，即得到剖分。"
+    }
+  ],
+  "summary": "把平面点集连成三角形，且任一三角形外接圆内都没有其他点。",
+  "description": "同一批散点可以有许多种连成三角网的方式，有的会出现又细又长的三角形，用来插值或做数值计算时效果较差。德劳内三角剖分用一条规则来挑选：任意三角形的外接圆内部，不允许出现点集中的其他点。\n\n在平面上，这样得到的剖分能使所有三角形中的最小内角尽可能大。请注意，它只是在“给定这些点”的条件下避免尖角；如果点的位置本身很差，仍可能出现狭长三角形。\n\n## 特殊情况\n\n所有点共线时，无法构成三角形。四个或更多点落在同一个圆上时，满足条件的连法可能不止一种，所以结果未必唯一。\n\n## 与相关概念的关系\n\n它和沃罗诺伊图互为对偶：两个点的沃罗诺伊区域相邻，大体对应剖分中的一条边，因此求出其中一个就能推出另一个。它也能转化为凸包问题：把各点抬升到抛物面上求三维凸包，再将下侧的面投影回平面，Qhull 就采用这种做法。\n\n工程网格还常要求保留指定的边界线段。约束德劳内三角剖分会强制保留这些线段，代价是部分三角形可能不再满足空圆条件；另一类做法是插入附加点来细分线段，使结果仍然满足条件。\n\n## 参考\n\n- [Shewchuk：Triangle 几何术语定义](https://www.cs.cmu.edu/~quake/triangle.defs.html)\n- [Qhull：qdelaunay 的计算方法](http://www.qhull.org/html/qdelaun.htm)\n- [cp-algorithms：Delaunay 三角剖分与 Voronoi 图](https://github.com/cp-algorithms/cp-algorithms/blob/main/src/geometry/delaunay.md)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 27
+}

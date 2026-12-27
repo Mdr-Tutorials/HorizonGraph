@@ -1,0 +1,38 @@
+{
+  "id": "lossy-compression",
+  "name": "Lossy Compression",
+  "aliases": [
+    "有损压缩",
+    "有损数据压缩",
+    "Lossy Data Compression"
+  ],
+  "type": "concept",
+  "domains": [
+    "information-theory",
+    "multimedia-codecs"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "information-theory-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "source-coding",
+      "context": "允许译码结果与原信号有误差，以换取更低码率的一类信源编码。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "discrete-cosine-transform",
+      "context": "JPEG 等图像编码先把像素块变换为频率系数，再对系数量化取舍。"
+    }
+  ],
+  "summary": "舍弃部分信息以换取更小体积、无法完全还原的压缩方式。",
+  "description": "有损压缩在编码时主动丢掉一部分信息，解压得到的是近似结果，而不是原始数据。照片、音乐和视频的原始数据量很大，而人的感官对其中不少细节并不敏感，丢掉这些细节，体积可以比无损方式小得多。JPEG、MP3 和 H.264 的常见用法都属于有损。\n\n## 损失发生在哪一步\n\n以基于离散余弦变换的 JPEG 为例：图像先分成 8×8 的小块，变换成从低频到高频的系数；再用量化表去除并取整，许多高频系数因此变成 0；最后对结果做熵编码。变换和熵编码本身大体可逆，不可恢复的主要是取整这一步；许多编码器还会事先降低色度分辨率，这同样会丢失信息。所谓“质量”设置，调的就是量化的粗细。\n\n音频编码的思路相近，会参考听觉特性，减少难以察觉成分所占的位数；视频还会利用相邻画面的相似性。\n\n## 使用时要注意\n\n损失会累积：把 JPEG 反复修改并重新保存，每次编码都可能再引入误差，所以应保留无损或原始素材用于编辑。码率过低会出现方块、模糊或振铃等痕迹。文字截图和线条图的边缘锐利，用 JPEG 容易发虚，通常更适合 PNG。\n\n“视觉无损”只是说肉眼难以分辨，数据仍不相同，不等于真正的无损。格式名也不能完全决定性质，JPEG 标准就另外定义了无损模式。\n\n## 参考\n\n- [ITU-T T.81：JPEG 标准](https://www.w3.org/Graphics/JPEG/itu-t81.pdf)\n- [FADGI 术语表：Compression, lossy](https://www.digitizationguidelines.gov/term.php?term=compressionlossy)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 58
+}

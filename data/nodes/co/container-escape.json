@@ -1,0 +1,38 @@
+{
+  "id": "container-escape",
+  "name": "Container Escape",
+  "aliases": [
+    "容器逃逸",
+    "容器突破",
+    "Container Breakout",
+    "Escape to Host"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "container-ecosystem",
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "containerization",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "privilege-escalation",
+      "context": "把“容器内的受限权限”升级为对宿主机的访问，是跨越容器隔离边界的一类提权。"
+    }
+  ],
+  "summary": "容器内的进程突破隔离，取得宿主机或其他容器的访问能力。",
+  "description": "容器逃逸指容器中的进程越过隔离边界，接触到本不该看见的宿主机资源。一台宿主机往往运行着多个容器，边界一旦失守，影响就可能从单个应用扩大到整台机器及其上的其他容器。\n\n## 为什么会发生\n\n常见的容器是与宿主机共用内核的受限进程，隔离由命名空间、控制组、权能和系统调用过滤等机制拼合而成。缺口大致来自三类：\n\n- 配置过宽：特权容器、挂载敏感的宿主目录，或把容器引擎的管理套接字交给容器。\n- 运行时缺陷：例如 2024 年 1 月公开的 runc 漏洞（CVE-2024-21626），内部文件描述符泄漏使容器进程可能接触宿主文件系统，1.1.12 版修复。\n- 内核漏洞：共用的内核出现提权缺陷时，容器边界也会受到影响。\n\n## 防护思路\n\n以非 root 身份运行，去掉不需要的权能，启用系统调用过滤，并用 Pod 安全标准拒绝特权配置；及时更新内核与运行时。用户命名空间能让容器内的 root 对应宿主机上的普通用户，从而降低突破后的危害。运行不可信代码时，可考虑带独立内核的沙箱或虚拟机。\n\n## 容易混淆的概念\n\n虚拟机逃逸突破的是虚拟机监控器，而不是共享内核上的进程隔离，两者的攻击面不同。应用被入侵也不等于已经逃逸，攻击者可能仍被限制在容器之内。\n\n## 参考\n\n- [MITRE ATT&CK T1611：Escape to Host](https://attack.mitre.org/techniques/T1611/)\n- [runc 安全公告 GHSA-xr7r-f8xq-vfvv](https://github.com/opencontainers/runc/security/advisories/GHSA-xr7r-f8xq-vfvv)\n- [Kubernetes：User Namespaces](https://kubernetes.io/docs/concepts/workloads/pods/user-namespaces/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "kernel_os",
+  "popular": 32
+}

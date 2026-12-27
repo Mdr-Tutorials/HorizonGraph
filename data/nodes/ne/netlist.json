@@ -1,0 +1,41 @@
+{
+  "id": "netlist",
+  "name": "Netlist",
+  "aliases": [
+    "网表",
+    "电路网表",
+    "门级网表",
+    "Gate-level Netlist"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "digital-design"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "digital-design-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "standard-cell",
+      "context": "映射到工艺后的网表，以单元库中的标准单元作为节点。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "place-and-route",
+      "context": "先明白网表只规定“谁连着谁”，才能理解布局布线要补上的位置与走线。"
+    }
+  ],
+  "summary": "以元件清单和连接关系描述电路的方式，不含几何位置。",
+  "description": "网表是对电路的一种文字化描述：列出有哪些元件，以及它们的引脚通过哪些“网”（net，即电气上相通的连线）连在一起。它回答“谁和谁相连”，不回答“放在哪里、线怎么走”，因此可以看作一张图，元件是节点，网是连接。\n\n## 不同层次的网表\n\n同一个设计在流程中会出现多份网表，区别在于元件的粗细。RTL 综合得到的网表可以含有加法器、寄存器等较大的单元；逻辑门级网表只剩与、或、非门和触发器；映射到具体工艺后，节点变成单元库里真实存在的门，在 FPGA 上则变成查找表。模拟电路的网表更细，直接列出晶体管、电阻和电容。\n\n## 在流程中的位置\n\n逻辑综合产出网表，布局布线读入网表并补充物理信息，静态时序分析沿着网表计算路径延迟，版图验证再从图形中反提取一份网表进行核对。它因此成为前端逻辑设计与后端物理实现之间的交接物。\n\n## 网表不是一种文件格式\n\nEDIF、SPICE 网表，以及只使用例化语句的 Verilog，都可以承载网表。说“交付网表”时，应当同时说明格式、所用单元库和所处层次。还要与原理图区分：原理图是供人阅读的图形，网表是从中提取的连接关系；它也不同于源码级的 RTL，后者描述行为，尚未确定用哪些门实现。\n\n## 参考\n\n- [Yosys 文档：A primer on digital circuit synthesis](https://yosyshq.readthedocs.io/projects/yosys/en/latest/appendix/primer.html)\n- [KLayout 手册：LVS Overview（网表、器件与网的术语）](https://www.klayout.de/doc-qt5/manual/lvs_overview.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 22
+}

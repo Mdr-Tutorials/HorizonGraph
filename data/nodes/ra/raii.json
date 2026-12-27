@@ -1,0 +1,39 @@
+{
+  "id": "raii",
+  "name": "Resource Acquisition Is Initialization",
+  "aliases": [
+    "资源获取即初始化",
+    "RAII 惯用法",
+    "作用域绑定的资源管理",
+    "Scope-Bound Resource Management"
+  ],
+  "abbreviation": "RAII",
+  "type": "concept",
+  "ecosystems": [
+    "native-cpp-ecosystem",
+    "rust-ecosystem"
+  ],
+  "domains": [
+    "systems-programming",
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "programming-language-concept"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "move-semantics",
+      "context": "先明白资源由对象负责释放，才能理解转交所有权时为何要让源对象放手。"
+    }
+  ],
+  "summary": "把资源的持有期绑定到对象生命周期的编程惯用法。",
+  "description": "手动管理资源最容易出错的地方是“忘记归还”：函数中途 return 或抛出异常，后面的解锁、关闭文件就执行不到。RAII 的办法是把资源交给一个对象保管，构造函数负责获取，析构函数负责释放。对象离开作用域时，语言保证析构函数被调用，清理也就自动完成。\n\n以互斥锁为例，直接调用 lock 和 unlock 时，两者之间的任何提前返回都会让锁一直被占用。改用 std::lock_guard 之后，它在构造时加锁，无论函数从哪条路径离开，析构时都会解锁。一个作用域内有多个资源时，释放顺序与获取顺序相反；构造中途失败，已经成功构造的部分也会被依次清理。\n\nstd::string、std::vector、文件流和智能指针都按这个思路设计。Rust 同样采用它：值离开作用域时会自动运行析构逻辑，释放其拥有的资源。\n\n名字容易误导，重点其实不在“初始化”，而在“析构时必定释放”，所以也有人称它为作用域绑定的资源管理。它依赖确定的析构时机，因此不同于垃圾回收，后者何时清理对象并不确定。Python 的 with、Java 的 try-with-resources 能达到相近效果，但需要使用者在每一处主动写出来。CPU 时间、网络带宽这类无法事先“获取”的东西，则不适合用 RAII 管理。\n\n## 参考\n\n- [cppreference：RAII](https://en.cppreference.com/w/cpp/language/raii)\n- [Microsoft Learn：Object lifetime and resource management (RAII)](https://learn.microsoft.com/en-us/cpp/cpp/object-lifetime-and-resource-management-modern-cpp?view=msvc-170)\n- [Rust By Example：RAII](https://doc.rust-lang.org/rust-by-example/scope/raii.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "runtime_vm",
+  "popular": 38
+}

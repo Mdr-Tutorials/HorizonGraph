@@ -1,0 +1,41 @@
+{
+  "id": "tracing-jit",
+  "name": "Tracing JIT",
+  "aliases": [
+    "追踪式即时编译",
+    "追踪式 JIT",
+    "踪迹编译",
+    "Trace-Based JIT",
+    "Tracing Just-in-Time Compilation"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "compilers"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-mechanism"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "jit"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "interpreter",
+      "context": "先由解释器执行并记录热点路径，守卫失败时再退回解释器继续运行。"
+    }
+  ],
+  "summary": "记录热点循环实际执行的路径，并把该路径编译成机器码的即时编译方式。",
+  "description": "追踪式即时编译以\"实际走过的路径\"为编译单位。程序先由解释器执行；某个循环跑得足够多时，系统把接下来一轮执行的操作逐条记录下来，得到一条没有分叉的操作序列，称为踪迹，再把它优化并编译成机器码。\n\n踪迹只反映记录时发生的情况，因此要在原来的分支和类型判断处插入守卫。守卫检查失败，说明这次执行偏离了记录，程序就退回解释器；若某个出口经常被走到，还可以从那里再记录一条分支踪迹。\n\n## 与按函数编译的区别\n\n以函数为单位的编译器要处理整个控制流，追踪式编译器只处理热路径，而且踪迹会跨过函数边界，相当于顺带完成了内联。它适合路径稳定的循环；分支多且走向不定时，会产生大量踪迹和退出，收益下降。\n\n## 采用情况\n\n- LuaJIT 以踪迹为单位编译 Lua，循环要跑到一定次数才会触发记录，这个阈值可以调整。\n- PyPy 追踪的是用 RPython 写成的解释器，而不是直接追踪用户程序，所以同一套机制能用于不同语言。\n- Firefox 的 TraceMonkey 曾把这种方法用于 JavaScript。网页程序的分支往往较多，SpiderMonkey 后来移除了它，由其他即时编译器取代。\n\n## 参考\n\n- [康奈尔 CS 6120：Retracing The Tracing JIT](https://www.cs.cornell.edu/courses/cs6120/2025fa/blog/tracemonkey/)\n- [PyPy 文档：架构概览](https://doc.pypy.org/en/latest/architecture.html)\n- [LuaJIT 文档：Running LuaJIT（踪迹相关参数）](https://luajit.org/running.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "runtime_vm",
+  "popular": 15
+}

@@ -1,0 +1,41 @@
+{
+  "id": "focal-loss",
+  "name": "Focal Loss",
+  "aliases": [
+    "焦点损失",
+    "焦点损失函数"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "computer-vision",
+    "deep-learning",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "loss-function",
+      "context": "是面向前景与背景极端失衡场景的分类损失。"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "cross-entropy",
+      "context": "在交叉熵前加入随预测置信度衰减的调节因子，参数为 0 时即还原为交叉熵。"
+    }
+  ],
+  "summary": "降低易分样本权重、让训练集中于难例的分类损失函数。",
+  "description": "单阶段检测器会在图像上密集评估大约十万个候选位置，其中绝大多数是背景。每个背景样本的损失虽小，加起来却会淹没少量前景样本。2017 年的焦点损失论文认为，这种极端失衡正是单阶段检测器精度落后于两阶段检测器的主要原因。\n\n做法是在交叉熵前乘上一个调节因子：`FL(pt) = -(1 - pt)^γ · log(pt)`，其中 pt 是模型给正确类别的概率。样本已经分得很好时 pt 接近 1，因子趋近 0，损失几乎消失；分错时 pt 很小，因子接近 1，损失基本不变。γ 控制压低的力度，γ 为 0 时就退回普通交叉熵，论文实验中取 2 效果最好。\n\n## RetinaNet\n\n为检验这个损失，作者设计了结构简单的单阶段检测器 RetinaNet，由 ResNet 加特征金字塔作骨干，再接分类与边框回归两个子网络。它在训练时使用全部候选框，不再像 SSD 那样只挑一部分难例。\n\n焦点损失与按类别加权是两回事。类别权重只区分正负样本，不区分难易；论文实际把两者合用，因为这样精度略高。它针对的是密集检测里前景与背景的极端失衡，用到其他任务时，γ 和类别权重都要重新调整。\n\n## 参考\n\n- [Focal Loss for Dense Object Detection](https://arxiv.org/abs/1708.02002)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

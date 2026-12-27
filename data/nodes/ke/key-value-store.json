@@ -1,0 +1,42 @@
+{
+  "id": "key-value-store",
+  "name": "Key-Value Store",
+  "abbreviation": "KV",
+  "aliases": [
+    "键值数据库",
+    "键值存储",
+    "KV 存储",
+    "KV 数据库",
+    "Key-Value Database"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "domains": [
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "nosql"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "consistent-hashing",
+      "context": "分布式实现可用一致性哈希把键分配到节点，Dynamo 即采用这种方式，增删节点只影响环上相邻的节点。"
+    }
+  ],
+  "summary": "以唯一键存取对应值的数据库类别，接口简单，便于按键分区。",
+  "description": "键值数据库的模型只有一张映射表：给出键，写入、读出或删除对应的值。购物车、用户会话、配置和缓存都符合“知道键、取回整体”的用法，用不上关系模型的连接与复杂查询。\n\n## 简单接口换来什么\n\n操作只涉及单个键，系统就很容易按键把数据分到多台机器，增加机器即可扩容。亚马逊 2007 年发表的 Dynamo 论文正是这种思路：许多内部服务只需要按主键访问，用一致性哈希分布数据，并允许在故障时继续写入，以较弱的一致性换取可用性。\n\n## 几种不同的形态\n\n- 内存服务：如 Memcached、Redis，速度快；Redis 的值还可以是列表、集合等结构。\n- 嵌入式引擎：如 RocksDB，作为库链接进程序，键按顺序排列，因而支持范围扫描。\n- 分布式协调存储：如 etcd，数据量小，看重强一致。\n\n可见“键值”只说明了数据模型。是否持久化、是否有序、一致性多强，都要看具体产品。\n\n## 局限\n\n在最基本的模型里，值对系统而言只是一串字节，无法询问“哪些用户住在上海”，除非另建索引或自行维护反向映射。键的设计因此承担了建模工作，热点键也会让负载集中到单个分区。能理解值内部字段的系统，一般归为文档数据库。\n\n## 参考\n\n- [DeCandia 等：Dynamo 论文（PDF）](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf)\n- [AWS：什么是键值数据库](https://aws.amazon.com/nosql/key-value/)\n- [RocksDB Wiki：概述](https://github.com/facebook/rocksdb/wiki/RocksDB-Overview)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "framework_library",
+  "popular": 45
+}

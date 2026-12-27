@@ -1,0 +1,44 @@
+{
+  "id": "risc-v-vector-extension",
+  "name": "RISC-V Vector Extension",
+  "abbreviation": "RVV",
+  "aliases": [
+    "RISC-V 向量扩展",
+    "RVV",
+    "RISC-V V 扩展",
+    "RISC-V \"V\" Extension"
+  ],
+  "type": "architecture",
+  "ecosystems": [
+    "risc-v-ecosystem"
+  ],
+  "domains": [
+    "computer-architecture",
+    "high-performance-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "hardware-architecture-platform"
+    },
+    {
+      "relation_type": "extends",
+      "target_id": "risc-v",
+      "context": "以标准扩展“V”的形式加入 32 个向量寄存器和 7 个非特权控制状态寄存器。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "vector-processor",
+      "context": "运行时设定本次处理的元素个数，寄存器宽度由实现决定，属于可变向量长度的设计。"
+    }
+  ],
+  "summary": "RISC-V 的可变长度向量指令标准扩展，寄存器宽度由实现决定。",
+  "description": "RISC-V 向量扩展（RVV）是 RISC-V 的标准扩展“V”，为科学计算、信号处理、机器学习等任务提供数据并行能力。它要解决的是定长 SIMD 的老问题：寄存器每加宽一次就要新增一批指令，旧程序也要改写或重新编译才能受益。\n\n## 向量长度不写死\n\n规范增加 32 个向量寄存器 v0–v31，但不规定统一宽度。每个实现自行选择寄存器位数 VLEN，它必须是 2 的幂，且不超过 65536。程序在循环开头用 `vsetvli` 一类指令说明元素宽度和还剩多少元素要处理，硬件据此给出本轮实际处理的个数 `vl`；循环随后前进 `vl` 个元素，直到处理完毕。最后不足一整组的数据也走同一段代码。\n\n参数 LMUL 可以把 2、4 或 8 个寄存器编成一组，换取更长的向量；它也可以取分数，以便混合宽度运算时少占寄存器。逐元素的条件执行由掩码完成。\n\n## 可移植性的边界\n\n规范的表述是：在一定约束下，二进制代码可以在 VLEN 不同的处理器上运行；同时它也说明，程序可以写得暴露出实现差异。正在使用向量状态的线程，一般也不能在 VLEN 不同的核心之间迁移。所以“长度无关”是一种需要遵守的写法，不是自动获得的保证。V 是可选扩展，某颗芯片标明 RISC-V 并不意味着具备 RVV。\n\n## 参考\n\n- [RISC-V 规范库：\"V\" Standard Extension for Vector Operations, Version 1.0](https://docs.riscv.org/reference/isa/v20260120/unpriv/v-st-ext.html)\n- [riscv-v-spec 仓库中的规范原文](https://github.com/riscvarchive/riscv-v-spec/blob/master/v-spec.adoc)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://docs.riscv.org/reference/isa/unpriv/v-st-ext.html",
+  "abstraction_level": "hardware",
+  "popular": 20
+}

@@ -1,0 +1,49 @@
+{
+  "id": "audio-source-separation",
+  "name": "Audio Source Separation",
+  "aliases": [
+    "音源分离",
+    "声源分离",
+    "人声伴奏分离",
+    "Music Source Separation",
+    "Speech Separation"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "audio-and-speech-processing",
+    "signal-processing",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "audio-speech-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "short-time-fourier-transform",
+      "context": "频谱类方法先得到混合信号的时频表示，再估计每个声源的掩蔽值。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "u-net",
+      "context": "Demucs 等音乐分离模型采用编码器、解码器加跳跃连接的 U-Net 结构。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dilated-convolution",
+      "context": "Conv-TasNet 堆叠一维空洞卷积，在较小模型中覆盖较长的语音上下文。"
+    }
+  ],
+  "summary": "把混合录音拆回各个独立声源的任务。",
+  "description": "一段录音是多个声音叠加后的结果，音源分离要反过来求出每个声音。音乐场景常把歌曲拆成鼓、贝斯、人声和其他四轨，卡拉 OK 伴奏提取就是其中的简化情形；语音场景则要把同时说话的人分开。人在嘈杂聚会中能专注听一个人讲话，相应的机器听觉难题称为“鸡尾酒会问题”。\n\n## 两类做法\n\n一类在时频图上工作，为每个声源估计一张掩蔽图，再与混合频谱相乘并还原波形，难处之一是相位不易处理。另一类直接在波形上学习编码、分离和解码，Conv-TasNet 是代表；Hybrid Transformer Demucs 则同时使用时域与频域分支。多人语音没有固定的输出顺序，训练时需要用置换不变的方式匹配输出与真实说话人。\n\n分离与降噪有交叉，但目标不同：语音增强只需保留目标语音，分离要让多个声源都可用。它也不等于说话人日志，后者标注谁在什么时间说话，并不产出各人的干净音轨。输出中残留的串音和失真应结合试听判断，单个信号失真比分数难以说明全部问题。\n\n## 参考\n\n- [Hybrid Transformers for Music Source Separation](https://arxiv.org/abs/2211.08553)\n- [Conv-TasNet: Surpassing Ideal Time-Frequency Magnitude Masking for Speech Separation](https://arxiv.org/abs/1809.07454)\n- [Demucs 代码仓库](https://github.com/facebookresearch/demucs)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 35
+}

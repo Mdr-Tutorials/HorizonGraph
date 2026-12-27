@@ -1,0 +1,51 @@
+{
+  "id": "bip-39",
+  "name": "BIP-39",
+  "aliases": [
+    "助记词",
+    "BIP-39 助记词标准",
+    "BIP39",
+    "种子短语",
+    "Mnemonic Seed Phrase",
+    "Mnemonic code for generating deterministic keys"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "web3-blockchain-ecosystem",
+    "cryptography-pki-ecosystem"
+  ],
+  "domains": [
+    "blockchain-and-web3",
+    "cryptography"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "specification"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "pbkdf2",
+      "context": "以助记词为口令迭代 2048 次，派生出 512 位的钱包种子。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sha-2",
+      "context": "取熵的 SHA-256 摘要前几位作校验和；派生种子时的伪随机函数为 HMAC-SHA512。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cryptographic-salt",
+      "context": "派生种子时以固定字符串“mnemonic”拼接用户自选密语作为盐。"
+    }
+  ],
+  "summary": "把随机熵编码成一串单词并派生钱包种子的规范。",
+  "description": "钱包的根秘密是一长串随机数，抄写时错一位就全盘作废。BIP-39 规定怎样把它变成 12 到 24 个常见单词，便于人抄录和口述。提案编号分配于 2013 年 9 月，作者包括 Marek Palatinus 与 Pavol Rusnak。\n\n## 两个步骤\n\n先编码：生成 128 至 256 位熵，附上由 SHA-256 得到的短校验和，每 11 位对应词表中的一个词。128 位熵对应 12 个词，256 位对应 24 个词。\n\n再派生：把整句助记词作为口令，经 PBKDF2 得到 512 位种子，之后通常交给 BIP-32 生成一棵密钥树。用户可以另加一段密语（passphrase），不同密语会得到不同的钱包，而且每一个都“有效”，输错时不会报错。\n\n## 安全提醒\n\n助记词等同于全部私钥。谁拿到它，谁就能在任何兼容钱包里转走资产，正规客服和网站不会索要。不要截图或存入网盘。\n\n规范的用途是转录计算机生成的随机数，自己挑一句话当助记词并不安全。校验和很短：24 个词时只有 8 位，约 1/256 的随机错误查不出来；12 个词时只有 4 位，漏检比例约为 1/16。它也无法指出错在哪里。换一种语言的词表会得到完全不同的种子，规范因此强烈建议使用英文词表。它也不等同于 BIP-32：前者管单词与种子，后者管由种子派生密钥。\n\n## 参考\n\n- [BIP-39 规范文本](https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki)\n- [BIP-32：Hierarchical Deterministic Wallets](https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki",
+  "abstraction_level": "application_tool",
+  "popular": 40
+}

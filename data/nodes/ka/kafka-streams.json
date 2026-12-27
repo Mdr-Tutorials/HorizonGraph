@@ -1,0 +1,52 @@
+{
+  "id": "kafka-streams",
+  "name": "Kafka Streams",
+  "aliases": [
+    "Kafka 流处理库",
+    "Kafka Streams API",
+    "KStreams"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "big-data-ecosystem",
+    "jvm-ecosystem"
+  ],
+  "domains": [
+    "data-engineering",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "library"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "kafka",
+      "context": "随 Apache Kafka 发布的客户端库，输入、输出与状态变更日志都落在 Kafka 主题上。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "stream-processing"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "exactly-once-semantics",
+      "context": "可让读取、状态更新与写出作为整体生效，客户端或 Broker 中途故障也不重复计入。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "rocksdb",
+      "context": "持久化的本地状态存储由 RocksDB 承载，使连接和聚合不必每次访问远端数据库。"
+    }
+  ],
+  "summary": "嵌入 Java 应用、直接处理 Kafka 数据的流计算库。",
+  "description": "许多流计算系统要先搭一套集群再提交作业，Kafka Streams 走的是另一条路：它只是一个依赖包。把它引入普通 Java 或 Scala 程序，启动几个实例，它们就会自动分工，部署和监控沿用你原有的那一套。\n\n## 并行度从哪里来\n\n库按输入主题的分区数创建固定数量的任务，再把任务分配给各实例的线程。输入主题只有 5 个分区时，开到第 6 个实例也只会闲置待命；某个实例失效后，它的任务会在其他实例上重启。因此主题分区数要在设计时想好。\n\n## 流与表\n\nKStream 把每条记录看作一次事件，KTable 把同一个键的后续记录看作对旧值的更新。例如“用户下单”适合用流，“用户当前地址”适合用表，两者连接就能给订单补上最新地址。聚合所需的状态保存在本地，同时写入一个变更日志主题，换机器后可以重放恢复。\n\n## 什么时候不选它\n\n它的数据源与去向以 Kafka 为中心，要接数据库或文件通常先借助 Kafka Connect。需要跨多种数据源、用 SQL 统一管理大量作业，或希望平台代管计算资源时，Flink 等独立引擎更对路。\n\n## 参考\n\n- [Apache Kafka：Kafka Streams Core Concepts](https://kafka.apache.org/44/streams/core-concepts/)\n- [Apache Kafka：Kafka Streams Architecture](https://kafka.apache.org/44/streams/architecture/)\n- [Apache Kafka：Kafka Streams Memory Management](https://kafka.apache.org/44/streams/developer-guide/memory-mgmt/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://kafka.apache.org/44/streams/introduction/",
+  "abstraction_level": "framework_library",
+  "popular": 41
+}

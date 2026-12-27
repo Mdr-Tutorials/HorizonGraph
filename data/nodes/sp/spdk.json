@@ -1,0 +1,54 @@
+{
+  "id": "spdk",
+  "name": "Storage Performance Development Kit",
+  "aliases": [
+    "存储性能开发套件",
+    "SPDK"
+  ],
+  "abbreviation": "SPDK",
+  "type": "library",
+  "ecosystems": [
+    "native-cpp-ecosystem",
+    "linux-gnu-ecosystem"
+  ],
+  "domains": [
+    "systems-programming",
+    "high-performance-computing",
+    "low-latency-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "systems-and-networking-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "nvme",
+      "context": "核心组件是用户态、轮询式、无锁的 NVMe 驱动。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "nvme-of",
+      "context": "附带 NVMe-oF 目标端，可把本地盘通过网络提供给其他主机。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dpdk",
+      "context": "默认用基于 DPDK 的环境层提供 PCI 设备枚举与可供 DMA 使用的内存，该层可以替换。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "zero-copy",
+      "context": "驱动位于用户态，应用缓冲区与 SSD 之间可以直接传输数据，无需中途复制。"
+    }
+  ],
+  "summary": "在用户态直接驱动 NVMe 盘的高性能存储开发套件。",
+  "description": "NVMe 固态盘的响应已经很快，此时系统调用、中断和内核中的锁在总耗时里所占的比重就变得显眼。SPDK 是一套 C 语言库和工具，让存储应用绕过这些环节，直接在用户态访问设备。\n\n## 三个关键做法\n\n- 驱动搬到用户态：省去系统调用，并允许零拷贝访问。\n- 轮询代替中断：线程不断查询操作是否完成，降低总延迟和延迟波动。\n- I/O 路径不加锁：每份数据归一个线程所有，其他线程以消息传递的方式请它代办。\n\n最底层是 NVMe 驱动，其上有一套用户态块设备层，负责统一不同设备的接口、排队和逻辑卷管理。套件还附带 NVMe-oF、iSCSI 和 vhost 服务端，可以把盘提供给网络上的主机或虚拟机。\n\n## 代价与适用范围\n\n轮询线程即使没有 I/O 也会占用 CPU 核心，因此更适合持续高负载的存储服务。设备从内核驱动解绑、交由 SPDK 接管后，普通文件系统和常用磁盘工具便不能照常使用它；应用也要按异步、消息传递的方式改写。\n\n它不是文件系统，也不会让 SSD 本身变快，减少的是软件层的开销。它与 DPDK 理念相近，前者面向存储，后者面向网络数据包。SPDK 默认借用 DPDK 完成设备枚举和内存管理，但这一层可以换成别的实现。\n\n## 参考\n\n- [SPDK：What is SPDK](https://github.com/spdk/spdk/blob/master/doc/about.md)\n- [SPDK：Structural Overview](https://github.com/spdk/spdk/blob/master/doc/overview.md)\n- [SPDK：Message Passing and Concurrency](https://github.com/spdk/spdk/blob/master/doc/concurrency.md)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://github.com/spdk/spdk",
+  "abstraction_level": "framework_library",
+  "popular": 20
+}

@@ -1,0 +1,34 @@
+{
+  "id": "proximal-gradient-method",
+  "name": "Proximal Gradient Method",
+  "aliases": [
+    "近端梯度法",
+    "近端梯度下降",
+    "邻近梯度法",
+    "前向后向分裂",
+    "Proximal Gradient Descent",
+    "ISTA"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "mathematical-optimization",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "optimization-concept"
+    }
+  ],
+  "summary": "对光滑部分走梯度步，再用近端算子处理不可导部分的优化方法。",
+  "description": "不少模型的目标由两块相加：一块是光滑的误差项 f，另一块是带尖角的惩罚项 g，例如 L1 范数。g 在尖角处没有梯度，普通梯度下降不能直接用。近端梯度法把两块分开处理，每次迭代先按 f 的梯度走一步，再对结果施加 g 的近端算子。\n\n近端算子可以理解为一次小型的折中：在“让 g 变小”和“别离当前点太远”之间取平衡。对许多常用的 g，它有简单的计算公式。g 为 L1 范数时，结果是软阈值：把每个分量向零收缩一个固定量，绝对值不够大的直接变成零，因此能得到稀疏解。\n\n## 与熟悉方法的联系\n\n- g 为零时，它就是梯度下降；\n- g 表示“必须落在某个凸集内”时，近端算子变成投影，得到投影梯度法；\n- 用于 L1 正则的最小二乘时，常被称为 ISTA，加速版本叫 FISTA。\n\n当 f 与 g 都是凸函数、f 的梯度满足 Lipschitz 条件且步长合适时，目标值的误差按 O(1/k) 下降，加速版本可达 O(1/k²)。不知道 Lipschitz 常数时，可用线搜索确定步长。\n\n方法是否划算，取决于近端算子好不好算；如果它本身就是一个难题，优势便不复存在。强化学习中的近端策略优化（PPO）只是名称相近，并非这种算法。\n\n## 参考\n\n- [Parikh 与 Boyd：Proximal Algorithms](https://web.stanford.edu/~boyd/papers/prox_algs.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 15
+}

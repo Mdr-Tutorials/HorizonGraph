@@ -1,0 +1,48 @@
+{
+  "id": "csma-cd",
+  "name": "CSMA/CD",
+  "display_primary": "CSMA/CD",
+  "aliases": [
+    "载波监听多路访问/冲突检测",
+    "载波侦听多点接入/碰撞检测",
+    "Carrier Sense Multiple Access with Collision Detection"
+  ],
+  "abbreviation": "CSMA/CD",
+  "type": "protocol",
+  "ecosystems": [
+    "tcp-ip-ecosystem",
+    "hardware_iot"
+  ],
+  "domains": [
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "network-protocol"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "data-link-layer",
+      "context": "属于经典以太网的介质访问控制方法。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "exponential-backoff",
+      "context": "每次冲突后把随机等待的取值范围加倍，经典以太网在第 10 次后不再扩大。"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "aloha-protocol",
+      "context": "在 ALOHA 随机重传的基础上增加发送前监听与冲突检测，减少无效发送。"
+    }
+  ],
+  "summary": "早期半双工以太网边发送边检测冲突的介质访问方法。",
+  "description": "早期以太网把许多主机接在同一根同轴电缆或同一台集线器上，任何人发送，所有人都能听到。CSMA/CD 规定了大家怎样共用这条线：先听，空闲才发；发送时继续听；发现撞车就停下重来。\n\n## 冲突后的处理\n\n检测到冲突的网卡先发出一小段干扰信号，让其他站点也能察觉，然后停止发送并随机等待。10 Mbps 以太网的等待单位是 51.2 微秒：第一次冲突后在 0 和 1 个单位中选，第二次在 0 至 3 中选，每次范围加倍，第 10 次后不再扩大。通常累计尝试 16 次仍失败就向上报错。这种方法称为二进制指数退避。\n\n## 最小帧长 64 字节的由来\n\n信号到达最远端，再把冲突带回来，需要一个往返时间。如果一帧太短，发送方可能在冲突信号回来之前就已经发完，误以为一切正常。经典以太网因此规定帧至少 64 字节，总跨度也限制在 2500 米以内。\n\n## 现在还用吗\n\n交换机给每台主机提供独立的点对点链路，全双工下收发互不干扰，也就没有冲突可检测。10 Gb 以太网只支持全双工，不再包含 CSMA/CD。它如今主要用来理解以太网的历史、冲突域和最小帧长。不要把它当成 Wi-Fi 的做法：无线局域网用的是 CSMA/CA。\n\n## 参考\n\n- [Computer Networks: A Systems Approach：Multi-Access Networks](https://github.com/SystemsApproach/book/blob/master/direct/ethernet.rst)\n- [UNH-IOL：10 Gigabit Ethernet MAC（PDF）](https://www.iol.unh.edu/sites/default/files/knowledgebase/10gec/10GbE_MAC.pdf)",
+  "status": "historical",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 42
+}

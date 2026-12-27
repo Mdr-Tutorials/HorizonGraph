@@ -1,0 +1,47 @@
+{
+  "id": "flyway",
+  "name": "Flyway",
+  "aliases": [
+    "Flyway 数据库迁移工具",
+    "Redgate Flyway"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "database-ecosystem",
+    "jvm-ecosystem"
+  ],
+  "domains": [
+    "databases",
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-and-content-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "database-migrations",
+      "context": "按版本顺序执行迁移脚本，并在数据库里记录已应用的变更。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "jdbc",
+      "context": "迁移语句通过所配置的 JDBC 驱动执行。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "spring-boot",
+      "context": "Spring Boot 提供 Flyway 集成，可在应用启动时执行迁移。"
+    }
+  ],
+  "summary": "以有序 SQL 脚本管理数据库结构变更的迁移工具，由 Redgate 维护。",
+  "description": "代码有版本控制，数据库结构却常靠手工执行脚本，时间一长没人说得清某个环境跑过哪些改动。Flyway 把每次结构或数据变更写成脚本，纳入版本控制，在开发、测试、生产环境按同一顺序执行。\n\n## 执行过程\n\n运行 migrate 时，Flyway 扫描指定目录或 classpath，找出尚未应用的迁移并逐个执行。已执行的记录写在目标库的模式历史表里，包括校验和以及是否成功。数据库已是最新版本时，再次运行不会产生改动。\n\n- 版本化迁移：每个版本执行一次，按版本号排序。\n- 可重复迁移：内容变化后重新执行，排在版本化迁移之后，适合视图、存储过程。\n- 撤销迁移：用来抵消同版本迁移的效果，由 undo 命令执行，官方文档标明需要 Teams 版。\n\n迁移多用 SQL 编写，也支持 Java 和脚本。\n\n## 容易踩的地方\n\n已经应用的版本化脚本不要再改。validate 会发现校验和不一致并报错，正确做法是追加新版本。撤销脚本也不能找回已删除的数据，备份仍然必要。\n\n## 与 Liquibase 对比\n\nLiquibase 用变更日志记录一组变更集，可写成 SQL，也可用 XML、YAML、JSON 描述后由工具生成对应数据库的 SQL。Flyway 更贴近“直接写 SQL”，迁移到另一种数据库时脚本需要自己改。\n\nGitHub 上的开源命令行版采用 Apache 2.0 许可；Redgate 另有带图形界面和附加功能的版本，不属于该开源项目。\n\n## 参考\n\n- [Flyway 文档：Migrations](https://documentation.red-gate.com/fd/migrations-271585107.html)\n- [Flyway 文档：模式历史表](https://documentation.red-gate.com/fd/flyway-schema-history-table-273973417.html)\n- [Liquibase 文档：What is a Changelog?](https://docs.liquibase.com/secure/user-guide-5-2-1/what-is-a-changelog)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/flyway/flyway",
+  "abstraction_level": "application_tool",
+  "popular": 42
+}

@@ -1,0 +1,45 @@
+{
+  "id": "postcss",
+  "name": "PostCSS",
+  "aliases": [
+    "PostCSS 样式转换工具"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "web_frontend",
+    "node-js-ecosystem"
+  ],
+  "domains": [
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-and-build-tool"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ast",
+      "context": "先把样式表解析成语法树，插件在树上增删改节点，再输出为 CSS。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "vite",
+      "context": "项目中存在有效的 PostCSS 配置时，Vite 会自动把它应用到所有导入的样式。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "tailwind-css",
+      "context": "Tailwind CSS 提供官方 PostCSS 插件，可借它接入各类前端框架的构建流程。"
+    }
+  ],
+  "summary": "用 JavaScript 插件解析并转换 CSS 的构建工具。",
+  "description": "浏览器只认识 CSS，而工程里经常想对样式做批量处理：补全厂商前缀、把新语法降级、压缩体积、检查写法。PostCSS 为这些工作提供公共底座，自己几乎不改动样式，真正的转换都交给插件。\n\n处理过程分三步：分词器和解析器把样式文本变成抽象语法树；插件依次访问树上的规则、声明和 @ 规则，进行修改或报告问题；最后再序列化为 CSS，并可生成源码映射。插件不必各自编写解析器，也能按需要串联起来。\n\n常见的插件与上层工具有：\n\n- Autoprefixer：参照 Can I Use 的浏览器数据添加厂商前缀。\n- postcss-preset-env：把较新的 CSS 写法转成目标浏览器能理解的形式。\n- cssnano：压缩样式。\n- Stylelint：借助 PostCSS 解析结果做代码检查。\n\n## 与 Sass、Less 的区别\n\n官方架构文档明确说，PostCSS 不是 Sass 或 Less 那样的预处理器，也没有定义一门新语言，任何合法的 CSS 都可以作为输入。变量、嵌套一类的写法只有装了相应插件才会出现，因此两个都“使用 PostCSS”的项目，支持的语法可能完全不同。它也可以接在 Sass 之后运行，二者并不互斥。\n\n许多开发者从未直接配置过它，却早已通过构建工具或 CSS 框架间接用到。遇到样式被意外改写时，先查项目启用了哪些插件以及它们的执行顺序。\n\n## 参考\n\n- [PostCSS 官网](https://postcss.org/)\n- [PostCSS：架构说明](https://postcss.org/docs/postcss-architecture)\n- [GitHub：postcss/postcss](https://github.com/postcss/postcss)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://postcss.org/",
+  "abstraction_level": "application_tool",
+  "popular": 28
+}

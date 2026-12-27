@@ -1,0 +1,30 @@
+{
+  "id": "mean-time-between-failures",
+  "name": "Mean Time Between Failures",
+  "abbreviation": "MTBF",
+  "aliases": [
+    "平均故障间隔时间",
+    "平均失效间隔时间",
+    "MTBF"
+  ],
+  "type": "metric",
+  "ecosystems": [
+    "devops_tooling"
+  ],
+  "domains": [
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "system-performance-metric"
+    }
+  ],
+  "summary": "可修复系统相邻两次故障之间的平均运行时间，缩写 MTBF。",
+  "description": "平均故障间隔时间（MTBF）衡量一个可修复的系统平均运行多久会出一次故障，数值越大，说明故障越少。常用的估算方法是用统计期内的总运行时间除以故障次数。比如一批服务器累计运行 3000 小时，期间发生 3 次故障，MTBF 就是 1000 小时。\n\n## 与 MTTF 的差别\n\n两者常被混用，区别在于坏了之后还修不修。MTBF 用于修好后继续运行的系统；平均失效前时间（MTTF）用于失效即更换的部件，表示从投入使用到失效的平均寿命。中文里的“平均无故障时间”通常对应 MTTF，但不少产品手册拿它翻译 MTBF，看到时应核对原文和计算口径。\n\n## 怎样理解数值\n\n在故障率恒定的假设下，MTBF 等于故障率的倒数，即 `MTBF = 1/λ`。硬盘标称的上百万小时，描述的是大量设备总体的故障频度，并不表示单块盘能用上百年。按同一模型推算，一台设备连续运行到 MTBF 那一刻仍未出过故障的概率只有约 37%。这个假设适合设备寿命中段较平稳的时期，早期缺陷和后期老化阶段都不适用。\n\n它只说明多久坏一次，不反映每次坏多久。结合平均修复时间才能估算可用性：`可用性 = MTBF ÷ (MTBF + MTTR)`。对频繁发布的软件服务，故障往往由变更引起，并不随运行时间均匀出现，此时应谨慎套用这一指标。\n\n## 参考\n\n- [NIST/SEMATECH 统计手册：齐次泊松过程与 MTBF](https://itl.nist.gov/div898/handbook/apr/section1/apr171.htm)\n- [IBM：MTTR vs. MTBF](https://www.ibm.com/think/topics/mttr-vs-mtbf)\n- [Atlassian：常见事故管理指标](https://www.atlassian.com/incident-management/kpis/common-metrics)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "popular": 40
+}

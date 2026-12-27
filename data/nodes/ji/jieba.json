@@ -1,0 +1,63 @@
+{
+  "id": "jieba",
+  "name": "jieba",
+  "aliases": [
+    "结巴中文分词",
+    "结巴分词",
+    "jieba 分词"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "python-ecosystem",
+    "ai_data_science"
+  ],
+  "domains": [
+    "natural-language-processing",
+    "information-retrieval"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-data-library"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "python",
+      "context": "以 Python 编写并发布到 PyPI，通过 import jieba 调用。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "hidden-markov-model",
+      "context": "对词典未收录的词，用基于汉字成词能力的隐马尔可夫模型切分。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dynamic-programming",
+      "context": "在候选词构成的有向无环图上，用动态规划求词频意义下概率最大的路径。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "tf-idf",
+      "context": "jieba.analyse 的 extract_tags 接口按 TF-IDF 权重抽取关键词。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "part-of-speech-tagging",
+      "context": "除分词外，还能为切出的中文词语标注词性。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "viterbi-algorithm",
+      "context": "对词典中没有的词，用基于汉字成词能力的隐马尔可夫模型配合维特比算法切分。"
+    }
+  ],
+  "summary": "把中文句子切成词语的 Python 库，结合词典、动态规划与隐马尔可夫模型。",
+  "description": "中文书写时词与词之间没有空格，而搜索、词频统计和传统文本分类往往以词为单位，因此要先把句子切开。jieba 是为此编写的开源 Python 库，采用 MIT 许可。\n\n它先依据前缀词典扫描句子，把所有可能的成词方式组成有向无环图，再用动态规划找出按词频计算概率最大的切法。词典里没有的词，交给基于汉字成词能力的隐马尔可夫模型，用维特比算法识别。\n\n## 几种模式\n\n- 精确模式：给出一种切分结果，是默认选项，适合文本分析。\n- 全模式：列出所有能成词的片段，速度快但不消除歧义。\n- 搜索引擎模式：在精确模式上再切开长词，以提高召回率。\n- paddle 模式：调用飞桨训练的双向 GRU 网络，需另装依赖。\n\n以“我来到北京清华大学”为例，精确模式得到“我/来到/北京/清华大学”，全模式还会给出“清华”“华大”“大学”。库中也带有词性标注，以及基于 TF-IDF 和 TextRank 的关键词提取。\n\n切分质量受词典影响很大，专业术语与人名常需加载自定义词典或调整词频。它输出的是人能理解的词，与大语言模型的子词切分不同：后者由字节对编码一类算法从语料中学到词表，片段未必是完整的词，不能用 jieba 代替模型自带的 tokenizer。\n\n## 参考\n\n- [jieba 项目仓库与说明](https://github.com/fxsjy/jieba)\n- [PyPI：jieba](https://pypi.org/project/jieba/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/fxsjy/jieba",
+  "abstraction_level": "framework_library",
+  "popular": 36
+}

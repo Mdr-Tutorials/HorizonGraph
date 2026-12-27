@@ -1,0 +1,45 @@
+{
+  "id": "selective-forwarding-unit",
+  "name": "Selective Forwarding Unit",
+  "aliases": [
+    "选择性转发单元",
+    "选择性转发中间盒",
+    "SFU",
+    "Selective Forwarding Middlebox",
+    "SFM"
+  ],
+  "abbreviation": "SFU",
+  "type": "concept",
+  "ecosystems": [
+    "networking_security",
+    "web_frontend"
+  ],
+  "domains": [
+    "multimedia-codecs",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "network-architecture"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "rtp",
+      "context": "从各参与者接收 RTP 流，选择后改写序列号等首部字段再发往其他终端。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "webrtc",
+      "context": "网页会议中常以 WebRTC 作为终端与转发服务器之间的媒体接入方式，Jitsi Videobridge 即为一例。"
+    }
+  ],
+  "summary": "多方音视频会议中按需挑选并转发媒体流、不重新混合画面的服务器。",
+  "description": "十个人开视频会议，若每个人都要把画面分别传给另外九人，家用上行带宽很快就不够用。SFU 的办法是让每人只向服务器上传，由服务器决定把哪些流转发给谁。\n\n关键在“选择”二字。服务器可以只转发正在发言的人，也可以根据接收端带宽和画面布局挑选合适的清晰度。这常与两种编码方式配合：联播（simulcast）同时上传几路不同清晰度，可伸缩编码（SVC）则把一路码流分层。SFU 从中取用，不需要解码再编码。\n\n## 与另外两种会议结构比较\n\n- 网状连接：终端两两互传，不需要媒体服务器，但上传路数随人数增加。\n- MCU（多点控制单元）：传统做法是由服务器解码、合成再编码，终端收流简单，服务器计算量和延迟较高。这里的 MCU 与微控制器无关。\n- SFU：服务器负担轻、延迟低，布局由终端自行安排；代价是终端可能要同时解码多路画面。\n\nRFC 7667 把这种结构称为选择性转发中间盒（SFM），并说明它在独立 RTP 会话间投射媒体流时需要改写序列号等信息。SFU 也不同于 TURN：TURN 只替连接中继数据包，不理解会议里谁在说话、该发哪一路。\n\n## 参考\n\n- [RFC 7667：RTP 拓扑](https://datatracker.ietf.org/doc/html/rfc7667)\n- [Jitsi Videobridge](https://jitsi.org/jitsi-videobridge/)\n- [RFC 8853：SDP 与 RTP 中的联播](https://datatracker.ietf.org/doc/html/rfc8853)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 26
+}

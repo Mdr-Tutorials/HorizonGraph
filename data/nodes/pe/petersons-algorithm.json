@@ -1,0 +1,35 @@
+{
+  "id": "petersons-algorithm",
+  "name": "Peterson's Algorithm",
+  "aliases": [
+    "Peterson 算法",
+    "彼得森算法",
+    "Peterson 互斥算法"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "operating_systems"
+  ],
+  "domains": [
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "concurrency-theory"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "memory-barrier",
+      "context": "在会重排读写的处理器上，须在写完标志与轮次之后、读取对方标志之前加入屏障才能保持互斥。"
+    }
+  ],
+  "summary": "只靠共享变量读写实现两个线程互斥的经典算法。",
+  "description": "怎样保证两个线程不会同时进入临界区？今天的锁依赖处理器提供的原子指令，而 Peterson 算法证明，仅用普通的读和写就能做到。它由 Gary Peterson 在 1981 年发表，比更早的 Dekker 算法简短得多，因此成为操作系统课讲解互斥的标准例子。\n\n## 算法\n\n两个线程共享一个数组 `flag[2]` 和一个变量 `turn`。线程 i 想进入时：\n\n1. 令 `flag[i] = 1`，表示“我想进”。\n2. 令 `turn = 1 - i`，表示“你先请”。\n3. 只要对方也想进，并且 `turn` 仍指向对方，就循环等待。\n\n离开时把 `flag[i]` 置 0。若两人同时到达，`turn` 只能保留最后一次写入的值，于是恰有一人被放行。它同时满足互斥、不会死锁，以及等待有限：一方想进时，另一方不能连续进入两次。\n\n## 在现代处理器上为什么会失效\n\n证明的前提是所有线程看到的读写顺序与程序书写顺序一致，即顺序一致性。实际的处理器会让读操作越过先前尚未落到内存的写操作，x86 也不例外；编译器同样可能调整顺序。结果是双方都读到对方标志的旧值，一起进入临界区。要让它正确，必须在写入与读取之间加内存屏障，或使用 C11 的顺序一致原子操作。\n\n它还有两点限制：基本形式只支持两个线程；等待时一直空转，浪费 CPU。因此它的价值主要在教学与证明，工程中应使用系统或语言提供的锁。\n\n## 参考\n\n- [OSTEP：Locks（Dekker 与 Peterson 算法）](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks.pdf)\n- [MIT 6.172：同步与内存一致性讲义](https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/fc3b846f6e13e15e4982a92369ca3825_MIT6_172F18_lec17.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 28
+}

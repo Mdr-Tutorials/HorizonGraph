@@ -1,0 +1,48 @@
+{
+  "id": "physics-informed-neural-network",
+  "name": "Physics-Informed Neural Network",
+  "abbreviation": "PINN",
+  "aliases": [
+    "物理信息神经网络",
+    "物理信息网络",
+    "内嵌物理知识神经网络",
+    "PINN",
+    "PINNs"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "deep-learning",
+    "scientific-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "artificial-neural-network"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "automatic-differentiation",
+      "context": "用自动微分求网络输出对时空坐标的导数，从而算出方程残差。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "partial-differential-equation",
+      "context": "把偏微分方程的残差写进损失函数，约束网络的解。"
+    }
+  ],
+  "summary": "把物理方程的残差写进损失函数来训练的神经网络。",
+  "description": "工程和科学问题常常观测数据很少，但支配它的偏微分方程是已知的。物理信息神经网络利用这一点：让网络 u(x, t) 直接表示方程的解，训练时除了拟合观测，还惩罚它违背方程的程度。Raissi、Perdikaris 与 Karniadakis 在 2017 年的两篇预印本中用这个名称介绍了相关框架，涵盖求解方程和由数据反推方程两类问题。\n\n## 损失由什么组成\n\n网络输入是空间和时间坐标，输出是待求的物理量。借助自动微分，可以得到输出对坐标的各阶导数，代入方程便得到残差。总损失通常包含三部分：区域内部采样点上的方程残差、边界与初始条件的误差、已有观测数据的误差。若方程里有未知系数，也能把它当作可训练参数一起估计，这就是反问题的用法。\n\n## 训练为什么会失败\n\n方程在这里只是软约束，损失变小不等于物理规律被严格满足。Krishnapriyan 等人发现，在对流、反应和扩散问题上，只要参数稍复杂，常规 PINN 就可能学不到正确的解；原因不在网络表达能力不足，而在于加入微分算子后损失曲面很难优化。逐步加大方程难度的课程式训练、把时间域拆成序列来学，是该文提出的两种缓解办法。\n\nPINN 一般为一组给定的方程和条件训练一个网络，条件改变往往要重新训练；神经算子学的则是从输入函数到解函数的映射。\n\n## 参考\n\n- [Raissi 等：Physics Informed Deep Learning (Part I)](https://arxiv.org/abs/1711.10561)\n- [Krishnapriyan 等：PINN 的失败模式](https://arxiv.org/abs/2109.01050)\n- [Cornell Virtual Workshop：Physics-Informed Neural Networks](https://cvw.cac.cornell.edu/SciML/pinns)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

@@ -1,0 +1,51 @@
+{
+  "id": "kubeflow",
+  "name": "Kubeflow",
+  "aliases": [
+    "Kubeflow 机器学习平台"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "kubernetes-ecosystem",
+    "open-source-ai-ecosystem"
+  ],
+  "domains": [
+    "mlops",
+    "containerization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "mlops",
+      "context": "把实验、训练、流水线与模型登记等环节组织成可复用的平台组件。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "hyperparameter-optimization",
+      "context": "由 Trainer 的 OptimizationJob 接口在集群上运行调参试验，接替已弃用的 Katib。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "kubernetes",
+      "context": "各子项目以 Kubernetes 为底座调度训练、流水线与笔记本等工作负载。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "cncf",
+      "context": "2023 年 7 月进入 CNCF 孵化阶段，2026 年 7 月晋级为毕业项目。"
+    }
+  ],
+  "summary": "运行在 Kubernetes 上的开源机器学习工具集与平台。",
+  "description": "Kubernetes 擅长调度容器，却不理解“训练任务”“超参数试验”这类概念。Kubeflow 在它之上补充了一组面向机器学习的组件，让团队用同一个集群完成从实验、训练到流水线编排的工作，也便于在不同云和自建机房之间迁移。\n\n## 主要子项目\n\n- Notebooks：在集群中提供交互式开发环境。\n- Trainer：运行大规模分布式训练与大模型微调，其 OptimizationJob 接口（目前为 alpha）用于自动调参。\n- Pipelines：用 Python 定义由容器组成的多步工作流，并在集群上执行。\n- Hub：登记模型及其元数据。\n\n早期负责自动调参与神经架构搜索的 Katib 已于 2026 年 11 月弃用，官方建议迁移到 OptimizationJob。\n\n这些子项目可以单独安装，也可以通过社区发行版整体部署。因此，“用了 Kubeflow”可能只是用了其中的 Pipelines。\n\n## 沿革\n\n项目 2017 年诞生于 Google，2023 年 7 月 25 日被 CNCF 接纳为孵化项目，2026 年 7 月 24 日升为毕业级，并于同年 8 月对外公布。\n\n## 取舍\n\n它继承了 Kubernetes 的可扩展性，也继承了运维复杂度，网络、存储和权限都要自行管理。没有平台团队的小组，使用托管服务或先从单个组件开始往往更省力。负责在线推理的 KServe 在官方文档中列为周边生态项目，不是 Kubeflow 的子项目。\n\n## 参考\n\n- [Kubeflow：Introduction](https://www.kubeflow.org/docs/started/introduction/)\n- [CNCF：Kubeflow 项目页](https://www.cncf.io/projects/kubeflow/)\n- [Kubeflow：Katib Overview（含弃用说明）](https://www.kubeflow.org/docs/components/katib/overview/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.kubeflow.org/",
+  "abstraction_level": "application_tool",
+  "popular": 42
+}

@@ -1,0 +1,43 @@
+{
+  "id": "camera-calibration",
+  "name": "Camera Calibration",
+  "aliases": [
+    "相机标定",
+    "摄像机标定",
+    "相机校准",
+    "Camera Resectioning"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "robotics-ecosystem"
+  ],
+  "domains": [
+    "computer-vision",
+    "robotics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "computer-vision-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "homogeneous-coordinates",
+      "context": "用齐次坐标把旋转、平移与透视投影写成连续的矩阵乘法。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "least-squares-method",
+      "context": "以重投影误差平方和为目标，对全部相机参数做非线性精化。"
+    }
+  ],
+  "summary": "估计相机内参、外参与镜头畸变，使像素能与三维空间对应。",
+  "description": "一张照片只记录像素，不记录“这个点离相机多远、在哪个方向”。相机标定求出成像模型中的未知参数，把像素坐标与真实空间联系起来，是测量、三维重建和机器人定位的前置步骤。\n\n## 要估计什么\n\n- 内参：以像素计的焦距、主点位置，少数情况下还有倾斜系数，只与相机自身有关。\n- 外参：相机相对世界坐标系的旋转与平移，相机一移动就会改变。\n- 畸变系数：理想针孔模型没有镜头，真实镜头会让直线变弯（径向畸变）；镜头与成像平面不平行时还会出现切向畸变。\n\n## 张正友标定法\n\n张正友的方法只需一块平面图案，例如打印的棋盘格，从至少两个不同朝向拍摄，相机或图案都可以随手移动，不必知道具体动作。算法先求闭式解，再按最大似然准则做非线性优化，同时估计径向畸变。早期做法常依赖两三个互相垂直、加工精密的平面，相比之下它的门槛低得多。\n\n## 如何判断结果\n\n常用指标是重投影误差：把已知三维点按估计参数投回图像，看它与实际检测点相差多少像素。误差小只说明模型贴合所拍样本；若图案始终位于画面中央，边缘处的畸变仍可能估计不准。改变焦距或更换镜头后，内参需要重新标定。\n\n## 参考\n\n- [Zhang：A Flexible New Technique for Camera Calibration](https://www.microsoft.com/en-us/research/publication/a-flexible-new-technique-for-camera-calibration/)\n- [MIT Foundations of Computer Vision：Camera Modeling and Calibration](https://visionbook.mit.edu/imaging_geometry.html)\n- [MathWorks：What Is Camera Calibration?](https://www.mathworks.com/help/vision/ug/camera-calibration.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 38
+}

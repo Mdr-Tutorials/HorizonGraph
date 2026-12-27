@@ -1,0 +1,52 @@
+{
+  "id": "ant-colony-optimization",
+  "name": "Ant Colony Optimization",
+  "abbreviation": "ACO",
+  "aliases": [
+    "蚁群算法",
+    "蚁群优化",
+    "蚁群优化算法",
+    "ACO"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "mathematical-optimization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "optimization-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "metaheuristic",
+      "context": "是以信息素引导随机构造解的一类元启发式方法。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "graph",
+      "context": "把候选解的组成部分表示为构造图的顶点或边，蚂蚁沿图逐步构造解。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "local-search",
+      "context": "常在更新信息素前先用局部搜索改进蚂蚁构造的解。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "genetic-algorithm",
+      "context": "同为基于群体的随机搜索，蚁群逐步构造解，遗传算法则重组已有解。"
+    }
+  ],
+  "summary": "模拟蚂蚁信息素协作，以概率方式逐步构造解的元启发式算法。",
+  "description": "蚁群算法是求解组合优化问题的元启发式方法，灵感来自蚂蚁觅食时留下信息素、后来者更容易跟随的现象。算法中的“蚂蚁”是反复构造候选解的简单程序，信息素则是保存在图上的数值，记录过去哪些选择效果较好。\n\n## 以旅行商问题为例\n\n城市是顶点，城市之间的道路是边。每只蚂蚁从某座城市出发，按概率选择下一座未访问的城市：边上信息素越多、距离越短，被选中的机会越大。所有蚂蚁走完后，先让全部信息素按比例挥发，再给较好路线上的边增加信息素。挥发能淡化早期的偶然选择，避免搜索过早集中到一条路线。实际应用中，常在更新前再用局部搜索改进各条路线。\n\n## 主要变体\n\n最早的蚂蚁系统（AS）由 Dorigo 等人在 1991 年提出，所有蚂蚁都参与更新。蚁群系统（ACS）和最大最小蚂蚁系统（MMAS）只让最好的蚂蚁在全局更新中留下信息素，后者还显式限定信息素的上下界。\n\n## 局限\n\n结果带有随机性，一次运行通常不能证明所得解就是最优。强调好解会加快搜索，也更容易过早收敛，因此应多次运行，并与针对该问题的专用算法比较。\n\n## 参考\n\n- [Scholarpedia：Ant colony optimization](http://www.scholarpedia.org/article/Ant_colony_optimization)\n- [MIT Press：Ant Colony Optimization](https://mitpress.mit.edu/9780262042192/ant-colony-optimization/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 43
+}

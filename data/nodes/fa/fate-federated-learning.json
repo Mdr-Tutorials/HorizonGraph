@@ -1,0 +1,57 @@
+{
+  "id": "fate-federated-learning",
+  "name": "FATE",
+  "aliases": [
+    "FATE 联邦学习框架",
+    "Federated AI Technology Enabler",
+    "微众银行联邦学习框架"
+  ],
+  "type": "framework",
+  "ecosystems": [
+    "open-source-ai-ecosystem"
+  ],
+  "domains": [
+    "privacy-and-compliance",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-agent-framework"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "federated-learning",
+      "context": "提供逻辑回归、树模型、深度学习和迁移学习等联邦算法的可运行组件。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "homomorphic-encryption",
+      "context": "安全计算协议的一部分建立在同态加密上，使参与方能对加密的中间结果做运算。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "secure-multi-party-computation",
+      "context": "另一类安全计算协议采用多方计算，避免中间值以明文暴露给合作方。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "linux-foundation",
+      "context": "项目说明写明 FATE 由 Linux 基金会托管，并以技术章程规定贡献与监督流程。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "secretflow",
+      "context": "两者都是开源框架，都支持按横向和纵向切分的数据做联合建模，搭建同类平台时可以择一。"
+    }
+  ],
+  "summary": "微众银行 AI 部门发起的开源联邦学习框架，面向多机构联合建模。",
+  "description": "几家银行都想训练更准的风控模型，但谁也不能把客户明细交给对方。FATE（Federated AI Technology Enabler）处理的就是这类场景：数据留在各机构自己的机房，参与方只交换训练所需的中间结果，共同得到模型。项目由微众银行 AI 部门开发，如今由 Linux 基金会托管。\n\n## 两种常见的数据切分\n\n- 横向：各方样本不同、特征相近，例如两家地区银行。\n- 纵向：各方样本大量重合、特征不同，例如银行与电商。这种情况要先找出共同用户，再联合计算。\n\n它还支持联邦迁移学习，算法涵盖逻辑回归、树模型和深度学习。论文中把保护隐私的 XGBoost 方案称为 SecureBoost。\n\n## 不只是一个算法库\n\nFATE 的目标是生产环境，周边有任务调度的 FATE-Flow、可视化的 FATE-Board、在线推理的 FATE-Serving，以及用容器和 Kubernetes 部署的 KubeFATE。只想体验算法可以单机安装，正式使用则由各方分别部署集群。\n\n## 使用时要分清的事\n\n原始数据不出本地，不代表没有泄露风险。交换的梯度或中间值也可能透露信息，因此框架用同态加密和多方安全计算加以保护，代价是计算与通信开销上升。是否满足法规要求，还取决于协议的安全假设、参与方约定和合规评估，不能因为用了联邦学习就直接下结论。\n\n## 参考\n\n- [JMLR 论文：FATE: An Industrial Grade Platform for Collaborative Learning With Data Protection](https://jmlr.org/papers/v22/20-815.html)\n- [GitHub：FederatedAI/FATE](https://github.com/FederatedAI/FATE)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://github.com/FederatedAI/FATE",
+  "abstraction_level": "framework_library",
+  "popular": 14
+}

@@ -1,0 +1,53 @@
+{
+  "id": "bayesian-network",
+  "name": "Bayesian Network",
+  "aliases": [
+    "贝叶斯网络",
+    "贝叶斯网",
+    "信念网络",
+    "Belief Network",
+    "有向概率图模型"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "machine-learning",
+    "statistics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "statistical-method"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "probabilistic-graphical-model",
+      "context": "概率图模型中使用有向无环图的一类，因子就是各节点的条件概率。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "judea-pearl",
+      "context": "珀尔于 1985 年提出这一名称，并给出在网络上更新信念的算法。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "directed-acyclic-graph",
+      "context": "以节点表示随机变量，以无环的有向边表示直接依赖。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "conditional-probability",
+      "context": "每个节点保存在父节点取值给定时的条件概率分布。"
+    }
+  ],
+  "summary": "用有向无环图和条件概率表，紧凑表示多个变量联合分布的模型。",
+  "description": "十几个二值变量的联合分布就有上万种取值组合，逐一列出概率既存不下也估不准。贝叶斯网络利用“每个变量只直接依赖少数几个变量”这一点来压缩：把变量画成节点，把直接依赖画成有向边，每个节点只需记录在父节点各种取值下自己的条件概率。全部条件概率相乘，就还原出联合分布。\n\n以考试为例：试卷难度和学生能力共同影响成绩，成绩又影响推荐信。知道成绩之后，推荐信与难度便不再相关，这类条件独立关系可以直接从图上读出，判定规则称为 d-分离。\n\n## 推理与学习\n\n给定部分观测，网络可以反过来推算原因，例如由症状推断疾病。值得留意的是“解释消除”现象：两个本来独立的原因，在共同结果被观测到之后会变得相关。任意网络上的精确推理是 NP 难问题，结构复杂时要用采样或变分方法近似。参数可从数据估计，图结构可由专家给定，也可用算法搜索。\n\n## 两点澄清\n\n箭头表示概率分解的方向，不自动等于因果关系：方向不同的图可能编码完全相同的独立性。要作因果解读，需要额外的假设。\n\n它也不是贝叶斯神经网络。后者是把神经网络的权重当作随机变量，两者只是名字相近。\n\n## 参考\n\n- [Stanford CS228 讲义：Bayesian networks](https://ermongroup.github.io/cs228-notes/representation/directed/)\n- [Stanford CS228 讲义：Variable Elimination](https://ermongroup.github.io/cs228-notes/inference/ve/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 38
+}

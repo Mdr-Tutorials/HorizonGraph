@@ -1,0 +1,48 @@
+{
+  "id": "xla-compiler",
+  "name": "XLA",
+  "aliases": [
+    "XLA 线性代数编译器",
+    "Accelerated Linear Algebra",
+    "加速线性代数"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "dl-framework-ecosystem",
+    "gpu-computing",
+    "google-ai-ecosystem"
+  ],
+  "domains": [
+    "deep-learning",
+    "compilers"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-and-build-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "deep-learning-compiler"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "llvm",
+      "context": "自带的 CPU 与 GPU 后端用 LLVM 完成底层优化和机器码生成。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "mlir",
+      "context": "借助 MLIR 把多种编译能力组织进同一条工具链，输入的 StableHLO 也以方言形式存在。"
+    }
+  ],
+  "summary": "把机器学习计算图编译成硬件高效代码的编译器。",
+  "description": "框架逐个调用算子时，每一步都有调度开销，中间结果也要反复写回内存。XLA 把一段计算作为整体来编译：合并相邻算子、提前规划缓冲区、利用已知的张量形状做常量传播，再为目标硬件生成代码。\n\n编译分几步进行。前端框架把模型表示为 StableHLO，这是一套带版本的高层算子集合，充当框架与编译器之间的接口；XLA 先做与硬件无关的公共子表达式消除、算子融合和内存分析，再转成内部的 HLO 交给后端做针对性优化，最后产生机器指令。TensorFlow、PyTorch 和 JAX 都可以作为前端，后端覆盖 CPU、GPU 与专用加速器。\n\nXLA 最早在 TensorFlow 项目内部开发，后来归入由多家软硬件厂商共同参与的 OpenXLA 项目。因此 OpenXLA 是更大的项目与生态，XLA 是其中的编译器。使用时常见的意外是首次执行偏慢，因为需要先编译；输入形状频繁变化还可能触发重新编译，抵消加速收益。\n\n## 参考\n\n- [XLA architecture（OpenXLA 仓库文档）](https://github.com/openxla/xla/blob/main/docs/architecture.md)\n- [XLA：GitHub 仓库](https://github.com/openxla/xla)\n- [XLA: Optimizing Compiler for Machine Learning（tf2xla 文档）](https://github.com/openxla/xla/blob/main/docs/tf2xla/index.md)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/openxla/xla",
+  "abstraction_level": "framework_library",
+  "popular": 27
+}

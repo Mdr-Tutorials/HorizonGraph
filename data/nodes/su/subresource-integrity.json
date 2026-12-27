@@ -1,0 +1,54 @@
+{
+  "id": "subresource-integrity",
+  "name": "Subresource Integrity",
+  "abbreviation": "SRI",
+  "aliases": [
+    "子资源完整性",
+    "SRI",
+    "integrity 属性"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "w3c-standards-ecosystem",
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "supply-chain-specification"
+    },
+    {
+      "relation_type": "extends",
+      "target_id": "html",
+      "context": "为 script 与 link 元素增加 integrity 属性，用来携带资源的预期哈希。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sha-2",
+      "context": "完整性元数据采用 SHA-256、SHA-384 或 SHA-512 摘要。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cors",
+      "context": "跨源资源须经 CORS 允许读取，浏览器才会执行完整性核对。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "w3c",
+      "context": "由 W3C Web 应用安全工作组维护，2016 年成为推荐标准。"
+    }
+  ],
+  "summary": "让浏览器按预设哈希核对外部脚本与样式的 W3C 规范。",
+  "description": "网页常从 CDN 加载脚本。HTTPS 能保证内容确实来自那台服务器，却管不了服务器上的文件已被换掉。子资源完整性让网页作者事先写下文件的哈希，浏览器下载后核对，不符就拒绝执行。\n\n## 写法\n\n```html\n<script src=\"（CDN 上 lib.js 的地址）\"\n  integrity=\"sha384-（Base64 摘要）\"\n  crossorigin=\"anonymous\"></script>\n```\n\n`integrity` 可以列出多个摘要，浏览器只采用其中最强的算法。跨源资源还要加 `crossorigin`，且对方服务器须返回允许读取的 CORS 响应头，否则加载失败。核对失败时会触发 error 事件，网页可借此改用备用地址。\n\n## 适用与不适用\n\n它适合地址和内容都固定的文件，例如带版本号的库。内容会随时更新的脚本不适合，文件一变，网页就会加载失败。\n\n它也不判断代码好坏：如果作者计算哈希时文件已含恶意代码，核对照样通过。脚本运行后再动态加载的其他文件，同样不在这个哈希的保护之内。\n\n## 规范现状\n\n第一版在 2016 年 6 月成为 W3C 推荐标准，覆盖 script 和 link 元素。第二版截至 2026 年 3 月仍是工作草案，增加了完整性策略等内容，引用时应注意区分。\n\n## 参考\n\n- [W3C 推荐标准：Subresource Integrity（2016-06-23）](https://www.w3.org/TR/2016/REC-SRI-20160623/)\n- [W3C 工作草案：Subresource Integrity Level 2](https://www.w3.org/TR/sri-2/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.w3.org/TR/sri/",
+  "abstraction_level": "runtime_vm",
+  "popular": 28
+}

@@ -1,0 +1,48 @@
+{
+  "id": "heavy-light-decomposition",
+  "name": "Heavy-Light Decomposition",
+  "abbreviation": "HLD",
+  "aliases": [
+    "树链剖分",
+    "重链剖分",
+    "轻重链剖分",
+    "树剖",
+    "HLD"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "data-structures-and-algorithms"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "algorithm"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "segment-tree",
+      "context": "链上节点编号连续后，用线段树维护每段的和、最大值等信息。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dfs",
+      "context": "两次深度优先遍历分别求子树大小和给节点编号。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "lowest-common-ancestor",
+      "context": "路径查询以两端点的最近公共祖先为界，分成两段向上处理。"
+    }
+  ],
+  "summary": "把树拆成若干条链，使任意路径只跨越对数条链的技巧。",
+  "description": "数组上的区间求和、求最大值有成熟的数据结构，树上两点之间的路径却不是连续区间。树链剖分把树拆成若干条链，让每条路径变成少数几段连续区间，从而可以套用数组上的工具。\n\n## 怎样拆\n\n先算出每棵子树的大小。对每个节点，把子树最大的孩子称为重孩子，通向它的边是重边，其余为轻边。连续的重边连成一条重链。\n\n沿一条轻边往下走，子树大小至少减半，所以从根到任何节点最多经过 log n 条轻边，也就最多换 log n 次链。\n\n## 怎样查询\n\n再做一次深度优先遍历，优先走重孩子，给节点依次编号，同一条重链上的编号就是连续的。查询两点间路径时，反复让链顶较深的一方跳到链顶的父节点，每跳一次处理一段区间，直到两点落在同一条链上。若每段用线段树处理，一次查询的时间是 O(log² n)。同一过程顺带求出最近公共祖先。\n\n## 说明与边界\n\n- 有的资料规定子树大小不小于父节点一半的孩子才算重孩子，于是有的节点没有重孩子。两种定义都能保证对数条链。\n- 中文资料所说的树链剖分通常指重链剖分；此外还有按深度选取孩子的长链剖分，用途不同。\n- 它要求树的形状不变。若要不断加边、删边，应改用动态树一类的结构。\n- 只查询不修改路径和时，用前缀和加最近公共祖先更简单。\n\n## 参考\n\n- [cp-algorithms：Heavy-light decomposition](https://cp-algorithms.com/graph/hld.html)\n- [OI Wiki：树链剖分](https://oi-wiki.org/graph/hld/)\n- [Sleator、Tarjan：A Data Structure for Dynamic Trees](https://www.cs.cmu.edu/~sleator/papers/dynamic-trees.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 26
+}

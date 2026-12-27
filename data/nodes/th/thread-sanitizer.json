@@ -1,0 +1,50 @@
+{
+  "id": "thread-sanitizer",
+  "name": "ThreadSanitizer",
+  "abbreviation": "TSan",
+  "aliases": [
+    "线程消毒器",
+    "线程检测器",
+    "TSan"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "llvm-ecosystem",
+    "native-cpp-ecosystem",
+    "go-ecosystem"
+  ],
+  "domains": [
+    "software-testing",
+    "language-tooling"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "testing-and-quality-tool"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "llvm",
+      "context": "运行时库的源码位于 LLVM 仓库的 compiler-rt/lib/tsan。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "dynamic-program-analysis",
+      "context": "在程序运行时监测内存访问与同步操作，报告实际执行中的数据竞争。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "happens-before",
+      "context": "对同一内存的两次访问，若不存在先行发生关系且至少一次为写，就报告竞争。"
+    }
+  ],
+  "summary": "借助编译器插桩，在程序运行时检测数据竞争的工具。",
+  "description": "ThreadSanitizer 简称 TSan，用来找出多线程程序里的数据竞争：两个线程并发访问同一块内存，至少一方在写，中间又没有同步。这类错误往往依赖线程调度的偶然时机，靠反复运行和打印日志很难抓住。\n\n工具由两部分组成。编译器在内存访问处插入检查代码，运行时库则维护“影子内存”：应用的每 8 个字节对应若干条影子记录，写明最近是哪个线程、在什么逻辑时刻、以读还是写的方式访问过。新的访问到来时，运行时将其与旧记录比较，若二者没有先行发生关系并构成冲突，就打印双方的调用栈。\n\n## 使用时要知道的限制\n\nClang 文档给出的典型开销是运行变慢约 5 至 15 倍、内存增加约 5 至 10 倍，因此适合放在测试环境；其运行时也不是为链接进生产程序而设计的。它只能检查实际执行到的路径，没有报告不等于没有竞争。影子记录数量有限，旧记录会被淘汰，存在极小的漏报可能。程序中若混入未插桩的库，还可能出现漏报或误报。\n\n数据竞争也不等同于所有竞态条件：加了锁但业务顺序仍然错误的程序，TSan 不会认为有问题。\n\n## 参考\n\n- [Clang 文档：ThreadSanitizer](https://clang.llvm.org/docs/ThreadSanitizer.html)\n- [google/sanitizers：ThreadSanitizerAlgorithm](https://github.com/google/sanitizers/wiki/ThreadSanitizerAlgorithm)\n- [The Go Blog：Introducing the Go Race Detector](https://go.dev/blog/race-detector)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://clang.llvm.org/docs/ThreadSanitizer.html",
+  "abstraction_level": "application_tool",
+  "popular": 36
+}

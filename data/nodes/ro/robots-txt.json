@@ -1,0 +1,45 @@
+{
+  "id": "robots-txt",
+  "name": "robots.txt",
+  "abbreviation": "REP",
+  "aliases": [
+    "爬虫排除协议",
+    "机器人排除协议",
+    "爬虫协议",
+    "Robots Exclusion Protocol"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "web_frontend",
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "web-development",
+    "information-retrieval"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "specification"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "ietf",
+      "context": "2022 年由 IETF 以 RFC 9309 发布为标准轨道文档。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "http",
+      "context": "对网站而言，爬虫通常以 HTTP 请求取得该文件，并按响应状态码决定如何处理。"
+    }
+  ],
+  "summary": "网站用来告知爬虫哪些路径可以抓取、哪些希望避开的约定文件。",
+  "description": "搜索引擎的爬虫会自动访问大量页面，可能给服务器带来压力，也可能抓取没有意义的地址。站点在根路径放一个 `/robots.txt`，写明希望爬虫遵守的规则。这一做法由 Martijn Koster 于 1994 年提出，多年来靠约定沿用，2022 年才由 RFC 9309 正式规定。\n\n## 写法\n\n文件由若干组构成，每组先用 `User-agent` 指明对象，再用 `Allow` 和 `Disallow` 列出路径。多条规则同时匹配时，以匹配最长的那条为准；一样长则倾向于允许。没有任何规则匹配就视为可以抓取。\n\n## 取不到文件怎么办\n\nRFC 对两种情况的处理截然不同：服务器返回 4xx，表示文件不可用，爬虫可以访问全部内容；返回 5xx 或网络出错，则必须假定全部禁止。因此服务器故障可能让正常页面暂停被抓取。缓存的规则一般不应使用超过 24 小时。\n\n## 最大的误解\n\n它不是访问控制。规范明确说明这些规则不构成授权机制，是否遵守取决于爬虫自身；文件又是公开的，把敏感路径写进去反而等于告诉了别人。保护内容要靠身份验证。它也不等于“不收录”：Google 说明，被禁止抓取的网址若有外部链接指向，仍可能出现在搜索结果中。要避免收录，应使用 `noindex`，并且允许爬虫访问该页面，否则它看不到这条指令。\n\n## 参考\n\n- [RFC 9309：Robots Exclusion Protocol](https://www.rfc-editor.org/rfc/rfc9309.html)\n- [Google 搜索中心：Introduction to robots.txt](https://developers.google.com/search/docs/crawling-indexing/robots/intro)\n- [Google 搜索中心：Block Search indexing with noindex](https://developers.google.com/search/docs/crawling-indexing/block-indexing)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.rfc-editor.org/rfc/rfc9309.html",
+  "abstraction_level": "framework_library",
+  "popular": 48
+}

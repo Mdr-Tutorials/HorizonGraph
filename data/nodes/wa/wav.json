@@ -1,0 +1,49 @@
+{
+  "id": "wav",
+  "name": "Waveform Audio File Format",
+  "aliases": [
+    "WAV 音频格式",
+    "波形音频文件格式",
+    "WAV",
+    "WAVE"
+  ],
+  "abbreviation": "WAV",
+  "type": "format",
+  "ecosystems": [
+    "windows-ecosystem",
+    "graphics_gaming"
+  ],
+  "domains": [
+    "multimedia-codecs",
+    "audio-and-speech-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "graphics-asset-format"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "microsoft",
+      "context": "微软与 IBM 在 1991 年的多媒体编程接口与数据规范中共同定义该格式。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "ibm",
+      "context": "1991 年 8 月的规范由 IBM 与微软联合发布。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "pulse-code-modulation",
+      "context": "最常见的载荷是线性 PCM 采样，格式码为 0x0001，但容器也允许其他编码。"
+    }
+  ],
+  "summary": "基于 RIFF 分块结构的音频文件容器，常用来存放未压缩 PCM 音频。",
+  "description": "WAV（也写作 WAVE）是微软与 IBM 在 1991 年为 Windows 多媒体制定的音频文件格式。它解决的问题很朴素：把一段声音采样连同“怎样解读这些采样”的说明存进同一个文件，任何程序打开都能正确播放。\n\n## 文件结构\n\nWAV 是 RIFF 的一种。RIFF 文件由一个个“块”（chunk）组成，每块都是四字符标识、4 字节长度加数据，整数按小端序存放。最少需要两块：`fmt ` 块写明编码类型、声道数、采样率和位深，`data` 块存放音频数据。读取程序遇到不认识的块可以按长度跳过，所以广播行业能在此基础上加入元数据块，形成 Broadcast WAVE。\n\n## 容易混淆的地方\n\nWAV 不等于“未压缩”。它是容器，除线性 PCM 外还能装 A 律、μ 律、ADPCM 等编码，只是 PCM 最常见。也因为通常不压缩，体积较大：44.1 kHz、16 位、双声道的 PCM 每秒约 1411 kbit，一分钟约 10 MB。\n\n长度字段只有 4 字节，传统 WAV 因此难以超过 4 GB，超长录音会改用 RF64 等扩展。录音、剪辑和存档偏好它，网络分发则多用有损格式或 FLAC。\n\n## 参考\n\n- [美国国会图书馆：WAVE Audio File Format](https://www.loc.gov/preservation/digital/formats/fdd/fdd000001.shtml)\n- [Microsoft Learn：Resource Interchange File Format (RIFF)](https://learn.microsoft.com/en-us/windows/win32/xaudio2/resource-interchange-file-format--riff-)\n- [麦吉尔大学 MMSP 实验室：Wave File Specifications](https://www.mmsp.ece.mcgill.ca/Documents/AudioFormats/WAVE/WAVE.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "runtime_vm",
+  "popular": 62
+}

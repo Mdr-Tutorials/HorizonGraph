@@ -1,0 +1,58 @@
+{
+  "id": "graphdb-ontotext",
+  "name": "GraphDB",
+  "aliases": [
+    "GraphDB 语义图数据库",
+    "Ontotext GraphDB",
+    "Graphwise GraphDB"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "database-ecosystem",
+    "w3c-standards-ecosystem"
+  ],
+  "domains": [
+    "semantic-web",
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-product"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "triple-store",
+      "context": "以持久化存储管理 RDF 语句，并在其上完成查询与推理。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "sparql",
+      "context": "提供符合 W3C SPARQL 协议的查询端点，也支持 SPARQL 更新。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "geosparql",
+      "context": "通过 GeoSPARQL 插件支持地理几何的索引与拓扑关系查询。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "forward-chaining",
+      "context": "按规则集反复推导，把隐含语句在写入时全部物化，查询时直接读取。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "neo4j",
+      "context": "同用于构建知识图谱；GraphDB 基于 RDF 三元组与 SPARQL，Neo4j 基于属性图与 Cypher。"
+    }
+  ],
+  "summary": "支持 SPARQL 与规则推理的 RDF 图数据库产品，由 Ontotext 开发。",
+  "description": "GraphDB 是 Ontotext 开发的商业数据库，专门存放 RDF 三元组。名字容易让人误会：它是一款产品，不是“图数据库”这个类别的统称，类别另有词条。\n\n## 特点在推理\n\n普通数据库只返回存进去的内容。GraphDB 可以加载 RDFS 或 OWL 子集的规则集，从已有事实推出新事实：若声明“首都”是“城市”的子类，又录入“巴黎是首都”，查询城市时就能得到巴黎。它采用前向链策略，在写入时把推导结果全部物化。好处是查询快；代价是加载更慢，自定义规则写得不当还可能产生无穷多条语句，官方文档对此有明确警告。\n\n产品支持 SPARQL 查询与更新、集群部署，可与 Lucene、Elasticsearch 等搜索引擎连接，较新的版本加入了面向大模型的图检索增强功能。官方提供免费版与企业版，Solr、Elasticsearch、Kafka 等连接器只包含在企业版中。\n\n## 公司更名\n\n2024 年 10 月，Ontotext 与 Semantic Web Company 宣布合并为 Graphwise。GraphDB 这一产品名继续使用，文档站仍沿用 ontotext.com 域名，因此查资料时会同时见到两个公司名。\n\n## 参考\n\n- [What is GraphDB?（11.1 版文档）](https://graphdb.ontotext.com/documentation/11.1/)\n- [GraphDB 推理机制说明](https://graphdb.ontotext.com/documentation/11.1/reasoning.html)\n- [KMWorld：Semantic Web Company 与 Ontotext 合并为 Graphwise](https://www.kmworld.com/Articles/News/News/Semantic-Web-Company-and-Ontotext-merge-to-rebrand-as-knowledge-graph-and-AI-powerhouse-Graphwise-166526.aspx)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://graphwise.ai/components/graphdb/",
+  "abstraction_level": "application_tool",
+  "popular": 15
+}

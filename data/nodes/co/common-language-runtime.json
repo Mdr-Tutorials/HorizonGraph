@@ -1,0 +1,69 @@
+{
+  "id": "common-language-runtime",
+  "name": "Common Language Runtime",
+  "abbreviation": "CLR",
+  "aliases": [
+    "公共语言运行时",
+    "公共语言运行库",
+    "CLR",
+    "CoreCLR",
+    "Core CLR",
+    ".NET CLR"
+  ],
+  "type": "architecture",
+  "ecosystems": [
+    "dotnet-ecosystem"
+  ],
+  "domains": [
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "virtual-machine"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "dotnet",
+      "context": ".NET 平台中负责执行代码的运行时，与类库、编译器和应用框架一起构成整个平台。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "jit",
+      "context": "执行时按需把中间语言编译为当前处理器的机器码。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "garbage-collection",
+      "context": "自动回收托管对象，不要求程序员手工释放内存。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "microsoft"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "bytecode",
+      "context": "各语言编译器先产出名为 CIL 的中间语言，它再把 CIL 编译成机器码执行。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "jvm",
+      "context": "同为执行中间代码的托管运行时，设计时就把支持多种语言列为目标，并单独规定了公共类型系统。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "mono-runtime",
+      "context": "两者都实现 .NET 的公共语言基础设施，Mono 更早覆盖 Windows 之外的平台。"
+    }
+  ],
+  "summary": ".NET 执行代码的虚拟机，把中间语言即时编译成机器码。",
+  "description": "用 C#、F# 或 Visual Basic 写成的程序，编译后通常得到的不是机器码，而是一种与具体语言、具体处理器都无关的中间语言，全称 Common Intermediate Language，缩写 CIL，文档里也常简称 IL。公共语言运行时（CLR）负责装载这些代码，在运行时把它们即时编译成机器码。\n\n由它管理执行的代码称为托管代码。CLR 为其提供自动内存管理、类型安全检查、跨语言异常处理等服务。编译器还必须写入元数据，描述程序中有哪些类型、成员和引用；运行时靠元数据定位并加载类、安排对象布局、解析方法调用。各语言共用一套类型规则，所以可以用一种语言定义类，再用另一种语言继承它。\n\n## 几个容易混淆的名字\n\n- CLI：ECMA-335 标准规定的公共语言基础结构，是规范；CLR 是微软的实现。同一缩写也常指命令行界面。\n- CoreCLR：现代跨平台 .NET 所用的 CLR，支持 Windows、macOS 和多种 Linux 发行版。旧的 .NET Framework 所带的 CLR 只能在 Windows 上运行。\n- Mono：另一套 .NET 实现，侧重小体积场景，曾用于 Xamarin 应用。\n\n托管代码可以通过互操作调用原生库，但越过边界之后，内存安全就由原生代码自己负责。Native AOT 走的是另一条路：提前编译成原生程序，运行时不再做即时编译。\n\n## 参考\n\n- [Microsoft Learn：公共语言运行时概述](https://learn.microsoft.com/en-us/dotnet/standard/clr)\n- [Microsoft Learn：.NET 术语表（CLR、Core CLR、Mono）](https://learn.microsoft.com/en-us/dotnet/standard/glossary)\n- [Ecma International：ECMA-335 公共语言基础结构](https://ecma-international.org/publications-and-standards/standards/ecma-335/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "official_site": "https://learn.microsoft.com/en-us/dotnet/standard/clr",
+  "abstraction_level": "runtime_vm",
+  "popular": 32
+}

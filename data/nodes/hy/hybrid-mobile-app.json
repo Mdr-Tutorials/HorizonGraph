@@ -1,0 +1,48 @@
+{
+  "id": "hybrid-mobile-app",
+  "name": "Hybrid Mobile App",
+  "aliases": [
+    "混合应用",
+    "混合式移动应用",
+    "Hybrid App",
+    "混合开发应用",
+    "Hybrid 应用"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "web_frontend"
+  ],
+  "domains": [
+    "mobile-app-development",
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "web-frontend-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "webview",
+      "context": "界面的全部或一部分由嵌在原生壳里的 WebView 渲染。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "html",
+      "context": "页面用 HTML、CSS 与 JavaScript 编写，可随包发布，也可从服务器加载。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "pwa",
+      "context": "两者都复用网页技术；混合应用要打包并经商店安装，PWA 则由浏览器直接安装和更新。"
+    }
+  ],
+  "summary": "以原生外壳承载网页界面，并通过桥接调用系统能力的移动应用形态。",
+  "description": "为 iOS 和 Android 分别写原生代码成本不低，纯网页又拿不到许多系统能力，也进不了应用商店。混合应用取两者之间：外面是一个可以上架的原生壳，里面用 WebView 显示网页，业务代码因而可以多端共用。Apache Cordova 是较早的代表，Capacitor 沿用了相近的思路。\n\n## 桥接：网页怎样调用手机功能\n\n网页运行在 WebView 的沙箱里，不能直接打开蓝牙或读通讯录。原生壳为此提供一条双向通道，业内常称 JSBridge：网页发出消息，原生代码执行后把结果传回。Cordova 的插件就是封装好的桥接接口。\n\n桥同时是攻击面。如果 WebView 会加载外部页面，那些页面也可能借桥调用原生功能，所以应只向可信来源开放；Android 官方推荐的接口便要求声明允许的来源列表。\n\n## 得与失\n\n- 优点：代码复用率高，存放在服务器上的页面可以随时更新。\n- 缺点：首屏加载、长列表滚动和复杂手势通常不如原生流畅，表现还受系统 WebView 版本影响。\n\n常见的折中是主要页面用原生实现，活动页、帮助页用网页。\n\n## 哪些不算\n\nReact Native 用 JavaScript 编写，但界面是原生控件，并不靠 WebView 渲染，一般归为跨平台原生框架。Flutter 自带渲染引擎，也不属于混合应用。只给网站套壳而没有额外功能的应用，上架苹果商店时可能被拒。\n\n## 参考\n\n- [Apache Cordova：Architectural overview](https://cordova.apache.org/docs/en/latest/guide/overview/index.html)\n- [Android Developers：Access native APIs with JavaScript bridge](https://developer.android.com/develop/ui/views/layout/webapps/native-api-access-jsbridge)\n- [Microsoft Learn：WebView2 与混合应用方式](https://learn.microsoft.com/en-us/microsoft-edge/webview2/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 38
+}

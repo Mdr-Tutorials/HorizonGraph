@@ -1,0 +1,51 @@
+{
+  "id": "vits-speech-synthesis",
+  "name": "VITS",
+  "aliases": [
+    "VITS 端到端语音合成",
+    "VITS 语音合成",
+    "Variational Inference with adversarial learning for end-to-end Text-to-Speech"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "dl-framework-ecosystem"
+  ],
+  "domains": [
+    "audio-and-speech-processing",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "audio-speech-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "text-to-speech",
+      "context": "从文本直接生成波形的单阶段并行合成方法。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "variational-autoencoder",
+      "context": "用条件变分自编码器的隐变量连接文本端与波形端。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "normalizing-flow",
+      "context": "以归一化流增强先验分布，并用于随机时长预测器。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "generative-adversarial-network",
+      "context": "在波形上加入判别器做对抗训练，提高听感质量。"
+    }
+  ],
+  "summary": "把声学模型与声码器合成一体训练的语音合成方法。",
+  "description": "过去的神经语音合成多分两步：先由文本生成梅尔频谱，再由声码器把频谱变成波形。两步分别训练，第二步常要针对第一步的误差再做微调。VITS 于 2021 年提出，用一个可整体训练的模型从文本直接得到波形，并能并行生成。\n\n## 三种方法如何配合\n\n训练时，后验编码器从真实语音中提取隐变量，解码器用它重建波形；文本端则学习预测同一隐变量的分布，两端因此接在一起。归一化流让文本端的分布足够灵活，判别器则督促输出波形接近真实录音。文字与语音的对应关系由单调对齐搜索自动找出，不需要外部对齐标注。随机时长预测器让同一句话可以有不同的节奏，体现“一段文本有多种读法”。\n\n## 使用时注意\n\n论文在单说话人 LJ Speech 数据集上取得接近真实录音的主观评分，这不等于在任意语言或音色上都有同样效果。VITS 本身是一种模型结构，不会自动具备零样本克隆能力；社区中的 SoVITS、GPT-SoVITS 等项目是在这条路线上做的改造，各自的输入和用途并不相同。\n\n## 参考\n\n- [Conditional Variational Autoencoder with Adversarial Learning for End-to-End Text-to-Speech](https://arxiv.org/abs/2106.06103)\n- [VITS 官方实现](https://github.com/jaywalnut310/vits)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "framework_library",
+  "popular": 28
+}

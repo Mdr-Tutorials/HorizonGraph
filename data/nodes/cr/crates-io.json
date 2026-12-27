@@ -1,0 +1,47 @@
+{
+  "id": "crates-io",
+  "name": "crates.io",
+  "aliases": [
+    "Rust 官方包仓库",
+    "Rust 包注册表",
+    "crates.io registry"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "rust-ecosystem"
+  ],
+  "domains": [
+    "language-tooling",
+    "software-supply-chain"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "developer-platform"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "rust",
+      "context": "网站后端服务用 Rust 编写。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "semantic-versioning",
+      "context": "各 crate 的版本按语义化版本排序，供依赖约束匹配。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "oidc",
+      "context": "可信发布让 CI 工作流凭 OIDC 身份换取短期令牌，免去长期保存 API 令牌。"
+    }
+  ],
+  "summary": "Rust 社区的官方包仓库，Cargo 默认从这里取依赖。",
+  "description": "crates.io 是 Rust 的公共包注册表。在 Cargo.toml 里写下一个依赖名和版本，Cargo 默认就到这里查找并下载对应的 crate。网站由 Rust 项目的 crates.io 团队维护。\n\n## 发布规则\n\n- 名称先到先得，注册后其他人不能再用同名发布新包。\n- 已发布的版本不能覆盖。作者只有在限定条件下才能删除整个 crate，例如发布不足 72 小时，或只有一位所有者、下载量很低且没有其他 crate 依赖它。这样依赖它的项目才能长期构建。\n- 某个版本有问题时可以撤回（yank）。撤回并不删除文件：已有锁文件的项目仍能下载，新的依赖解析则不再选择它。\n\n因此发布前要检查包里的内容。误传密钥时，撤回无济于事，应立即更换密钥。\n\n## 身份与安全\n\n发布需要登录账号并使用 API 令牌。2025 年起支持可信发布：在网站上指定受信任的代码仓库后，CI 工作流可凭 OIDC 身份换取短期令牌，不必在流水线中保存长期密钥。首个版本仍须手动发布。\n\n## 分清角色\n\ncrates.io 是服务端，负责存放和索引；Cargo 是客户端，负责解析依赖和构建。公司也可以搭建私有注册表供 Cargo 使用。收录不代表经过代码审计，选用依赖时仍要自行评估。\n\n## 参考\n\n- [The Cargo Book：Publishing on crates.io](https://doc.rust-lang.org/cargo/reference/publishing.html)\n- [Rust Blog：crates.io development update（2025 年 2 月，crate 删除条件）](https://blog.rust-lang.org/2025/02/05/crates-io-development-update/)\n- [Rust Blog：crates.io development update（2025 年 7 月）](https://blog.rust-lang.org/2025/07/11/crates-io-development-update-2025-07/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://crates.io/",
+  "abstraction_level": "application_tool",
+  "popular": 28
+}

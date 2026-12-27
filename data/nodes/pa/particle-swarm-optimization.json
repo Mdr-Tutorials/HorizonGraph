@@ -1,0 +1,36 @@
+{
+  "id": "particle-swarm-optimization",
+  "name": "Particle Swarm Optimization",
+  "abbreviation": "PSO",
+  "aliases": [
+    "粒子群优化",
+    "粒子群算法",
+    "粒子群优化算法"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "mathematical-optimization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "optimization-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "metaheuristic",
+      "context": "以群体间共享最好位置来引导搜索的元启发式。"
+    }
+  ],
+  "summary": "让一群粒子参考自身与群体的最好位置，在空间中移动寻优的方法。",
+  "description": "粒子群优化由 Kennedy 与 Eberhart 于 1995 年提出，最初来自对鸟群、鱼群等社会行为的简化模拟，用来优化连续的非线性函数。它不需要梯度，核心更新几行代码就能写完。\n\n每个粒子代表一个候选解，带有位置和速度，并记住自己到过的最好位置。每次迭代时，新速度由三部分相加：原有速度的惯性、朝自己最好位置的拉力、朝同伴最好位置的拉力，后两项各乘以随机数。随后按速度移动，再重新评估。\n\n## 两个关键选择\n\n- 惯性权重：由后来的研究者加入。取值大有利于四处探索，取值小有利于在附近细找，常见做法是随迭代逐渐减小。取值过大，群体会发散。\n- 信息拓扑：粒子可以参考全群的最好位置（gbest），也可以只看邻居（lbest）。前者收敛快，后者较慢，但更不容易一起挤进同一个局部最优。\n\n## 与进化算法的关系\n\n两者都维护一群解，原论文也说明它与进化计算有联系。不同的是，基本的粒子群不淘汰个体，也没有交叉操作，粒子始终存在，只是改变位置。\n\n它没有找到全局最优的一般保证，过早停滞是常见问题。标准形式面向连续变量，用于排序、选择等离散问题时需要重新定义位置和速度。\n\n## 参考\n\n- [Kennedy 与 Eberhart：Particle Swarm Optimization（1995）](https://www.cs.tufts.edu/comp/150GA/homeworks/hw3/_reading6%201995%20particle%20swarming.pdf)\n- [Particle Swarm Optimization: A survey of historical and recent developments with hybridization perspectives](https://arxiv.org/abs/1804.05319)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 30
+}

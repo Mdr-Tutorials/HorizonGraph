@@ -1,0 +1,46 @@
+{
+  "id": "inheritance-oop",
+  "name": "Inheritance",
+  "aliases": [
+    "继承",
+    "类继承",
+    "Class Inheritance"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "programming-languages",
+    "software-design"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "programming-language-concept"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "prototype-based-programming",
+      "context": "两者都用来复用与扩展行为：类继承由类派生类，原型方式让对象直接委托给另一个对象。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "dynamic-dispatch",
+      "context": "先理解子类如何重写父类方法，才能理解为何要到运行时才选定执行哪个版本。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "type-class",
+      "context": "两者都能让多种类型共享接口，但类型类不像继承那样要求类型在定义时声明父类。"
+    }
+  ],
+  "summary": "让子类获得父类的成员，并可新增或重写行为的机制。",
+  "description": "假如已经有了“自行车”类，山地车只是多出座高和几个行为。继承允许新类声明自己派生自旧类，直接获得其中的字段和方法，只写出不同的部分。被继承的叫父类、基类或超类，新的叫子类或派生类。\n\n子类可以原样使用继承来的方法，也可以新增成员，还可以用相同签名重写父类方法。通过父类类型的引用调用被重写的方法时，运行的是对象实际所属类的版本（C++ 中只有声明为 `virtual` 的方法才如此），这就是面向对象多态的常见来源。构造函数的规矩各语言不同：Java 不把它算作成员，子类不继承，只能调用；Python 的 `__init__` 是普通方法，子类没有重写时就沿用父类的。\n\n## 单继承与多继承\n\nJava 的类只能有一个直接父类；C++ 和 Python 允许多个。后者会遇到菱形问题：两个父类又源自同一个祖先，祖先的成员该有几份、按什么顺序查找？C++ 用虚继承让派生类共享一份祖先，Python 则规定了一套方法解析顺序。\n\n## 什么时候该用\n\n判断标准是可替换性：凡是能用父类对象的地方，换成子类对象，程序仍应正确。仅仅为了少写几行代码而继承，会让子类依赖父类的内部细节，父类一改就可能受牵连。C++ 标准基金会的 FAQ 说得很直接：组合用于复用代码，继承用于灵活性。拿不准时，把另一个对象作为字段持有，往往更容易修改。\n\nJavaScript 走的是另一条路，对象直接委托给别的对象，参见基于原型的编程。\n\n## 参考\n\n- [Java 教程：继承](https://docs.oracle.com/javase/tutorial/java/IandI/subclasses.html)\n- [C++ FAQ：多重继承与虚继承](https://isocpp.org/wiki/faq/multiple-inheritance)\n- [Python 教程：类](https://docs.python.org/3/tutorial/classes.html#inheritance)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "runtime_vm",
+  "popular": 48
+}

@@ -1,0 +1,50 @@
+{
+  "id": "ofdm",
+  "name": "Orthogonal Frequency-Division Multiplexing",
+  "abbreviation": "OFDM",
+  "aliases": [
+    "正交频分复用",
+    "OFDM",
+    "Orthogonal Frequency Division Multiplexing",
+    "OFDMA",
+    "正交频分多址"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "networking_security",
+    "mobile-network-ecosystem"
+  ],
+  "domains": [
+    "telecommunications",
+    "signal-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "telecommunications-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "fast-fourier-transform",
+      "context": "发送端以逆变换一次合成全部子载波，接收端以正变换把它们分开，避免为每个子载波配一套振荡器。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "quadrature-amplitude-modulation",
+      "context": "每个子载波各自承载 QAM 等符号，阶数可随该频点的信道质量调整。"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "multiplexing-telecommunications",
+      "context": "属于频分复用，但让子载波保持正交，因此频谱可以重叠而不互相干扰。"
+    }
+  ],
+  "summary": "把高速数据分到许多相互正交的窄子载波上并行传输的技术。",
+  "description": "高速数据的每个符号很短，经多条路径到达时，前一个符号的回声会压到后一个符号上，造成码间干扰。OFDM 的思路是化快为慢：把数据分成许多路，各用一个窄子载波慢慢传，符号变长，回声的影响就相对变小。\n\n## 三个关键设计\n\n- 正交：子载波间隔取有效符号时长（不含循环前缀）的倒数，频谱虽然重叠，在采样点上却互不干扰，比留保护间隔的传统频分复用更省频谱。\n- 用傅里叶变换实现：调制与解调分别对应离散傅里叶逆变换和正变换，点数取 2 的幂时可用快速算法。\n- 循环前缀：把符号末尾一段复制到开头。只要多径时延不超过这段长度，接收端丢掉前缀后，每个子载波就近似只受到一个复数增益的影响，均衡变得很简单。\n\n## 代价\n\n循环前缀和导频占用一部分资源。许多子载波叠加会产生很高的瞬时峰值，要求功放留出余量，这也是 LTE 上行改用单载波变体的原因。它还对收发频率偏差敏感，偏差会破坏正交性。\n\n## OFDM 与 OFDMA\n\n前者是传输方式；后者再进一步，把不同子载波在不同时间分给不同用户，成为多址方式。LTE、5G 和 Wi-Fi 6 都采用这种分配。\n\n## 参考\n\n- [Tse 与 Viswanath《Fundamentals of Wireless Communication》第 3 章](https://web.stanford.edu/~dntse/Chapters_PDF/Fundamentals_Wireless_Communication_chapter3.pdf)\n- [Tse 与 Viswanath《Fundamentals of Wireless Communication》第 4 章](https://web.stanford.edu/~dntse/Chapters_PDF/Fundamentals_Wireless_Communication_chapter4.pdf)\n- [ETSI TS 136 300 V8.8.0：E-UTRA 与 E-UTRAN 总体描述](https://www.etsi.org/deliver/etsi_ts/136300_136399/136300/08.08.00_60/ts_136300v080800p.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 46
+}

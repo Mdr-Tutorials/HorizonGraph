@@ -1,0 +1,68 @@
+{
+  "id": "apache-hbase",
+  "name": "Apache HBase",
+  "aliases": [
+    "HBase 分布式数据库",
+    "HBase",
+    "Hadoop Database"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "database-ecosystem",
+    "big-data-ecosystem"
+  ],
+  "domains": [
+    "databases",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-product"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "wal",
+      "context": "每次写入和删除先记入 RegionServer 的预写日志，再更新内存中的 MemStore。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "nosql",
+      "context": "不以 SQL 为主要访问语言，用行键定位数据并支持横向扩展。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "apache-zookeeper",
+      "context": "分布式部署的 HBase 需要一个运行中的 ZooKeeper 集群。"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "google-bigtable",
+      "context": "HBase 依据 2006 年的 Bigtable 论文开发，沿用了行键、列族加时间戳的数据模型。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "hdfs",
+      "context": "默认以 HDFS 作为底层分布式文件系统，存放 StoreFile 和预写日志。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "apache-software-foundation",
+      "context": "2010 年成为 Apache 顶级项目，由基金会负责社区治理。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "wide-column-store",
+      "context": "仿照 Bigtable 的数据模型，在 HDFS 之上按行键和列族存取数据。"
+    }
+  ],
+  "summary": "建在 Hadoop 之上、支持海量数据随机读写的分布式宽列数据库。",
+  "description": "HDFS 擅长存放大文件，却不适合快速查找或修改其中某一条记录。HBase 补上了这一块：它把数据放在 HDFS 上，同时提供按行键的随机读写，面向数亿乃至数十亿行的大表。项目源自 Google 2006 年发表的 Bigtable 论文，2008 年成为 Hadoop 的子项目，2010 年升为 Apache 顶级项目。\n\n## 数据模型与读写\n\n一张表由许多行组成，按行键的字典序排列。列归属于预先定义的列族，列族之下可以随时增加新列；每个单元格还带有时间戳，可以保存多个版本。表按行键范围切成若干 Region，分给不同的 RegionServer 管理，数据增长时自动拆分。\n\n写入先记到预写日志，再放进内存中的 MemStore，积累到一定量后刷成磁盘上的 StoreFile。HBase 提供强一致的读写，而不是最终一致。\n\n## 适合与不适合\n\n行键几乎决定了性能。能按行键或其前缀范围访问的查询很快，按其他列查找则没有内建的二级索引可用。若行键单调递增，比如直接用时间戳，新数据会集中写到同一个 Region，形成热点。\n\n它也缺少关系型数据库常见的列类型、触发器和高级查询语言。官方文档提醒，如果只有几百万行数据，传统关系型数据库往往是更好的选择，因为数据可能都落在一两个节点上，集群其余部分只能闲着。\n\n## 参考\n\n- [Apache HBase 文档：架构概述](https://hbase.apache.org/docs/architecture/overview/)\n- [Apache HBase 文档：数据模型](https://hbase.apache.org/docs/datamodel/)\n- [Apache HBase 文档：RegionServer 与预写日志](https://hbase.apache.org/docs/architecture/regionserver/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://hbase.apache.org/",
+  "abstraction_level": "application_tool",
+  "popular": 40
+}

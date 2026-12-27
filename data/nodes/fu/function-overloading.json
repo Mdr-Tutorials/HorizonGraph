@@ -1,0 +1,40 @@
+{
+  "id": "function-overloading",
+  "name": "Function Overloading",
+  "aliases": [
+    "函数重载",
+    "方法重载",
+    "Method Overloading"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "programming-language-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "polymorphism",
+      "context": "重载是特设多态：同一名字针对不同参数类型分别给出定义。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "name-mangling",
+      "context": "C++ 重载的同名函数靠编入参数类型的符号名在链接时区分。"
+    }
+  ],
+  "summary": "同名函数因参数个数或类型不同而并存，由编译器选择。",
+  "description": "打印整数、打印字符串、按指定精度打印小数，做的是同一类事，却要接收不同的参数。函数重载允许它们都叫 `print`，由编译器根据实参选出该调用哪一个，不必再起 `printInt`、`printString` 之类的名字。\n\n区分重载靠的是参数的个数和类型。在 C++ 和 Java 中，返回类型不算数：两个函数若只有返回类型不同，编译器会报错，因为单看调用处无法判断想要哪一个。C++ 的默认实参同样不能用来区分。几个候选都说得通时，编译器按类型转换的远近挑最合适的；分不出高下，就报告调用有歧义。\n\n## 重载不是重写\n\n两者中文只差一字，却发生在不同时刻：\n\n- 重载（overloading）：同名、参数不同的多个函数并存，Java 在编译时按实参的静态类型选定签名。\n- 重写（overriding）：子类用相同签名替换父类的实例方法，运行时按对象的实际类型决定执行哪个版本。\n\n一次 Java 方法调用可能先后经过这两步：编译期选签名，运行期找实现。所以把一个 `String` 存进 `Object` 变量再传给重载方法，匹配到的是接收 `Object` 的版本。\n\n重载属于特设多态（ad-hoc polymorphism），即为每种类型分别写一份定义，与“一份代码适用于许多类型”的泛型不同。也有语言不提供它，Go 的理由是只按名字匹配更简单，同名不同签名的方法在实践中容易让人困惑。\n\n## 参考\n\n- [Java 语言规范 8.4.9：重载](https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html#jls-8.4.9)\n- [Microsoft Learn：C++ 函数重载](https://learn.microsoft.com/en-us/cpp/cpp/function-overloading)\n- [HaskellWiki：特设多态](https://wiki.haskell.org/Ad-hoc_polymorphism)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "runtime_vm",
+  "popular": 36
+}

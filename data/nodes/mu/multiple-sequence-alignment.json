@@ -1,0 +1,45 @@
+{
+  "id": "multiple-sequence-alignment",
+  "name": "Multiple Sequence Alignment",
+  "aliases": [
+    "多序列比对",
+    "多重序列比对",
+    "MSA"
+  ],
+  "abbreviation": "MSA",
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "bioinformatics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "algorithm"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "sequence-alignment"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "greedy-algorithm",
+      "context": "渐进式比对按引导树逐步合并，每一步定下的缺口之后不再撤销，属于贪心策略。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dynamic-programming",
+      "context": "合并两条序列或两个比对剖面时，用动态规划求这一步的最优对应。"
+    }
+  ],
+  "summary": "把三条及以上的同源序列排成一张表，使对应位点落在同一列。",
+  "description": "多序列比对接收三条或更多的 DNA、RNA 或蛋白质序列，通过插入缺口把它们排成等长的若干行，使同一列的字符尽可能来自共同的祖先位点。两两比较只能说明哪两条相像；放在一起看，才能发现哪些位置在整个家族里几乎不变，这些位置往往与功能或结构有关。\n\n## 为什么要用启发式\n\n双序列的动态规划可以直接推广到多条，但表格随序列数增加而多出维度：N 条长度为 L 的序列，时间和空间约为 L 的 N 次方。常用的“两两得分之和”目标已被证明是 NP 完全问题，因此只有序列极少时才能精确求解。\n\n实用软件多采用渐进式比对：\n\n1. 估算每两条序列之间的距离。\n2. 据此建一棵引导树。\n3. 沿着树从最相近的一对开始，逐步合并成更大的比对。\n\n早期步骤的错误会一直带到最后，所以 MUSCLE 等工具又加入迭代优化：把已有比对拆成两组重新对齐，得分提高才接受。Clustal W 和 MAFFT 也是常见的选择。\n\n## 用在哪里\n\n它是构建系统发生树、寻找保守区域和建立序列家族模型的前一步，AlphaFold 2 也从中提取进化信息。\n\n需要注意，引导树只服务于比对过程，不能当作最终的系统发生树。得分最高的比对也不保证反映真实进化历史，序列差异很大时尤其要检查缺口位置。\n\n## 参考\n\n- [MUSCLE 算法论文（Edgar，2004）](https://pmc.ncbi.nlm.nih.gov/articles/PMC517706/)\n- [CLUSTAL W 论文（1994）](https://pmc.ncbi.nlm.nih.gov/articles/PMC308517/)\n- [MAFFT 软件主页](https://mafft.cbrc.jp/alignment/software/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 44
+}

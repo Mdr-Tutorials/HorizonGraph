@@ -1,0 +1,33 @@
+{
+  "id": "weight-initialization",
+  "name": "Weight Initialization",
+  "aliases": [
+    "权重初始化",
+    "参数初始化",
+    "Parameter Initialization",
+    "Xavier 初始化",
+    "He 初始化",
+    "Kaiming 初始化"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "dl-framework-ecosystem"
+  ],
+  "domains": [
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    }
+  ],
+  "summary": "训练开始前为网络权重设定合适初值的方法。",
+  "description": "梯度下降总要从某个起点出发。对深层网络来说，起点选得不好，训练可能一开始就停滞或发散，所以“随便给个小随机数”并不够。\n\n## 两个要避开的坑\n\n一是对称性。如果同一层的所有权重初值相同，这些神经元的输出和梯度也相同，更新后依旧一模一样，整层等于只有一个单元。随机初始化就是为了打破这种对称。\n\n二是尺度。信号每过一层都会被乘上某个倍数，倍数小于 1，几十层后趋近于零；大于 1，则迅速膨胀。反向传播的梯度也是如此。好的初始化会让每层的倍数保持在 1 附近。\n\n## 常用方案\n\n- Xavier（Glorot）初始化：兼顾前向信号与反向梯度，把方差取为 2 /（输入数 + 输出数）。推导时把激活近似看成线性，适合 Tanh 一类在零点附近近似线性的函数。\n- He（Kaiming）初始化：何恺明等人于 2015 年提出。ReLU 会把约一半的输入置零，为补偿这部分损失，方差改为 2 / 输入数。\n\n两者都有均匀分布和正态分布两种版本，偏置通常直接设为 0。\n\n## 作用范围\n\n归一化层和残差连接降低了网络对初值的敏感程度，但没有让这个问题消失。初始化也只决定起点，不能代替合适的学习率。如果从预训练模型开始微调，大部分权重已有取值，只有新加的输出层等部件仍要初始化。\n\n## 参考\n\n- [Dive into Deep Learning：数值稳定性与初始化](https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html)\n- [He 等：Delving Deep into Rectifiers](https://arxiv.org/abs/1502.01852)\n- [PyTorch：torch.nn.init](https://docs.pytorch.org/docs/2.9/nn.init.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

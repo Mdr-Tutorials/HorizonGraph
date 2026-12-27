@@ -1,0 +1,35 @@
+{
+  "id": "device-tree",
+  "name": "Devicetree",
+  "aliases": [
+    "设备树",
+    "Device Tree",
+    "DTS",
+    "DTB",
+    "扁平设备树"
+  ],
+  "type": "format",
+  "ecosystems": [
+    "linux-gnu-ecosystem",
+    "embedded-ecosystem"
+  ],
+  "domains": [
+    "embedded-systems",
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "format"
+    }
+  ],
+  "summary": "以树形数据向操作系统描述硬件组成的格式。",
+  "description": "电脑上的 USB 或 PCIe 设备能自报身份，焊在开发板上的 I2C 传感器却不能。操作系统必须从别处得知它挂在哪条总线、占用哪个地址和中断。设备树把这些信息写成独立的数据，交给内核读取，这样就不必为每块板子把硬件细节写死在内核代码里。\n\n## 源文件与二进制文件\n\n- DTS 是人编写的文本，由节点和属性组成，每个节点代表一个设备或总线。公共部分通常放在 DTSI 文件中供多块板子引用。\n- DTB 是编译器 dtc 生成的扁平二进制，启动时由固件或引导程序交给内核。\n\n节点中的 compatible 属性最为关键，它是一串从具体到笼统的型号字符串，内核据此为设备匹配驱动。各类设备应当写哪些属性，由称为“绑定”的文档约定。\n\n## 来历\n\n设备树的概念来自 IEEE 1275 开放固件标准，如今由 Devicetree 规范定义。规范保留了用树描述硬件的思路，去掉了原标准中的固件程序接口等内容。\n\n## 边界\n\n设备树描述硬件“是什么”，不应写入驱动策略，也不能代替驱动本身：写了节点而内核没有对应驱动，设备依然无法工作。Zephyr 等实时系统也使用设备树，但在编译阶段就把它转换成 C 代码中的宏，运行时并不解析。\n\n## 参考\n\n- [Devicetree Specification：Introduction](https://devicetree-specification.readthedocs.io/en/stable/introduction.html)\n- [Linux 内核文档：Linux and the Devicetree](https://docs.kernel.org/devicetree/usage-model.html)\n- [Zephyr 文档：Devicetree Input and output files](https://docs.zephyrproject.org/latest/build/dts/intro-input-output.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.devicetree.org/",
+  "abstraction_level": "kernel_os",
+  "popular": 34
+}

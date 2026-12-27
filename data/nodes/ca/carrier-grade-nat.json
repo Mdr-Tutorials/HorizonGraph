@@ -1,0 +1,45 @@
+{
+  "id": "carrier-grade-nat",
+  "name": "Carrier-Grade NAT",
+  "aliases": [
+    "运营商级 NAT",
+    "运营商级网络地址转换",
+    "CGNAT",
+    "大规模 NAT",
+    "Large-Scale NAT"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "tcp-ip-ecosystem",
+    "mobile-network-ecosystem"
+  ],
+  "domains": [
+    "networking",
+    "telecommunications"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "networking-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "nat",
+      "context": "把地址转换放到运营商网络内部，由众多用户共享公网 IPv4 地址。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "pat",
+      "context": "多个用户共用同一公网地址时，靠分配不同的外部端口区分各自的连接。"
+    }
+  ],
+  "summary": "部署在运营商网络内、让多个用户共享公网 IPv4 地址的 NAT。",
+  "description": "家用路由器通常做一次地址转换：屋里的设备共用一个公网地址。公网 IPv4 地址不够分时，运营商在自己的网络里再做一次，让许多用户共用一个地址，这一层就是运营商级 NAT。\n\nRFC 6888 特意说明，“运营商级”与设备质量无关，指的是它在拓扑中的位置：转换发生在运营商一侧，用户对它几乎没有控制权。\n\n## 100.64.0.0/10 从哪里来\n\n用户路由器的外侧接口也要有地址。若继续使用 RFC 1918 私有地址，可能恰好与用户家里的网段重复，部分设备无法处理。RFC 6598 因此专门划出 100.64.0.0/10 作为共享地址空间，供运营商给这段链路编址，它不能在公网上路由，也不应跨越运营商边界。路由器 WAN 口出现这个网段的地址，是判断自己处在 CGN 之后的常见线索。\n\n## 对用户的影响\n\n外部主机很难主动连入，在家用路由器上设置端口映射也不够，因为外面还隔着一层自己管不到的转换。端口是有限资源，RFC 6888 要求设备能够限制每个用户占用的外部端口数。多人共用同一地址，还会让按 IP 封禁或追查的做法误伤他人。缓解手段包括 NAT 穿透、中继，以及直接使用 IPv6。\n\n## 参考\n\n- [RFC 6888：运营商级 NAT 的通用要求](https://www.rfc-editor.org/rfc/rfc6888.html)\n- [RFC 6598：共享地址空间 100.64.0.0/10](https://www.rfc-editor.org/rfc/rfc6598.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "kernel_os",
+  "popular": 30,
+  "abbreviation": "CGN"
+}

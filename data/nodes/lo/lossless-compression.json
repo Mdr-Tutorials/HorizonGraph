@@ -1,0 +1,43 @@
+{
+  "id": "lossless-compression",
+  "name": "Lossless Compression",
+  "aliases": [
+    "无损压缩",
+    "无损数据压缩",
+    "Lossless Data Compression"
+  ],
+  "type": "concept",
+  "domains": [
+    "information-theory",
+    "data-structures-and-algorithms"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "information-theory-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "source-coding",
+      "context": "限定译码后必须逐位恢复原数据的一类信源编码。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "huffman",
+      "context": "常在流程末端用霍夫曼编码给高频符号分配短码字，例如 DEFLATE。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "lossy-compression",
+      "context": "两种压缩取向：文本、程序和存档必须逐位还原时用无损，照片、音视频允许误差时可用有损换取更小体积。"
+    }
+  ],
+  "summary": "解压后能逐位还原原始数据的压缩方式。",
+  "description": "无损压缩把数据变小，并保证解压结果与原数据逐位相同。源代码、可执行文件、数据库备份和合同文本错一个比特都可能出问题，只能采用这种方式。ZIP、gzip、PNG 和 FLAC 都属于无损。\n\n## 空间从哪里省出来\n\n压缩利用的是数据中的规律，主要有两种思路。一是消除重复：LZ77 一类算法把再次出现的片段换成“往回多远、复制多长”的引用。二是按频率编码：霍夫曼编码或算术编码让常见符号占较少的位。gzip 使用的 DEFLATE 就是先做 LZ77，再做霍夫曼编码。图像和音频格式往往先预测下一个值，只存预测误差，使数据更有规律。\n\n## 为什么不能一直压下去\n\n没有任何无损算法能缩小所有输入。长度小于 n 的比特串总数少于长度为 n 的，若每个文件都能变短，必有两个文件压成同一个结果，也就无法还原。随机数据、加密后的数据以及已压缩过的文件几乎没有可利用的规律，再压一次往往不变甚至略微变大。信源的熵给出了平均码长的下限。\n\n需要同时压缩和加密时通常先压缩，因为密文几乎没有规律可用。\n\n选择算法时通常要在压缩率、速度和内存之间取舍。“无损”只针对压缩这一步，把已经丢失细节的 JPEG 照片转成 PNG，并不能找回细节。\n\n## 参考\n\n- [RFC 1951：DEFLATE Compressed Data Format](https://www.rfc-editor.org/rfc/rfc1951.html)\n- [MIT 6.02 讲义第 3 章：Huffman and LZW](https://web.mit.edu/6.02/www/s2012/handouts/3.pdf)\n- [W3C：PNG Specification (Third Edition)](https://www.w3.org/TR/png-3/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 58
+}

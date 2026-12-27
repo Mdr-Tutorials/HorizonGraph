@@ -1,0 +1,42 @@
+{
+  "id": "tessellation-graphics",
+  "name": "Tessellation",
+  "aliases": [
+    "曲面细分",
+    "硬件曲面细分",
+    "GPU 曲面细分",
+    "Hardware Tessellation"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "graphics-api-ecosystem"
+  ],
+  "domains": [
+    "graphics",
+    "real-time-rendering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "real-time-rendering-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "graphics-pipeline",
+      "context": "是位于顶点处理之后、光栅化之前的一组可选管线阶段。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "shader",
+      "context": "前后两个阶段由着色器编程，分别决定细分程度与新顶点的位置。"
+    }
+  ],
+  "summary": "由 GPU 在绘制时把粗糙面片切成更密图元的管线阶段。",
+  "description": "高精度模型占内存，也占总线带宽。曲面细分的思路是只提交一份较粗的面片，让 GPU 在绘制当时按需要生成更多三角形，近处细、远处省。\n\n## 三个环节\n\nDirect3D 11 把流程拆为外壳着色器、细分器和域着色器，Vulkan 中对应的可编程部分叫细分控制着色器与细分求值着色器。第一段以整个面片为单位运行，处理控制点并给出边缘与内部的细分因子；中间的固定功能单元据此在标准化的三角形、四边形或线段域上布点并连成图元；最后一段对每个采样点求出真正的顶点位置。边缘因子若设为零，整个面片会被剔除。\n\n## 能得到什么\n\n最典型的搭配是置换贴图：细分提供足够多的顶点，再按纹理高度推动它们，轮廓也随之起伏，这一点法线贴图做不到。细分因子可以随视距连续变化，蒙皮、形变等较贵的计算则留在低密度模型上完成。\n\n本条讲的是管线功能。建模软件里反复细化网格的细分曲面是一种几何定义，二者可以配合，却不是一回事；数学里用图形铺满平面的“密铺”虽共用英文名，讨论的也是另一个问题。\n\n## 参考\n\n- [Microsoft Learn：Direct3D 11 曲面细分阶段](https://learn.microsoft.com/en-us/windows/win32/direct3d11/direct3d-11-advanced-stages-tessellation)\n- [Vulkan 规范：Tessellation](https://docs.vulkan.org/spec/latest/chapters/tessellation.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 26
+}

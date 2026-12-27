@@ -1,0 +1,47 @@
+{
+  "id": "swin-transformer",
+  "name": "Swin Transformer",
+  "aliases": [
+    "Swin 移动窗口 Transformer",
+    "移动窗口 Transformer",
+    "Shifted Window Transformer",
+    "Swin"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "computer-vision",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "vision-transformer",
+      "context": "把全局注意力限制在移动的局部窗口内，并引入逐级合并的层次结构。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "microsoft-research",
+      "context": "论文作者团队署名为微软亚洲研究院。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "self-attention",
+      "context": "在每个窗口内部做多头自注意力，并加入相对位置偏置。"
+    }
+  ],
+  "summary": "在局部窗口内计算注意力并逐层移动窗口的层次化视觉 Transformer。",
+  "description": "视觉 Transformer 让每个图像块与所有其他块计算注意力，计算量随图像面积的平方增长，处理高分辨率图像很吃力；它又始终保持单一分辨率，不便用于检测和分割。Swin Transformer（2021 年）针对这两点改造，目标是成为通用的视觉骨干。\n\n## 窗口与移位\n\n注意力只在互不重叠的小窗口内计算，窗口大小固定，所以总计算量与图像大小成线性关系。但只这样做，窗口之间就没有信息往来。因此相邻两层交替使用不同的划分，后一层把窗口整体错开，让原本分属不同窗口的块相遇。实现时用循环移位加掩码，避免窗口数量增多。\n\n网络越深，相邻的 2×2 个块越会被合并，特征图逐级变小，形成与卷积网络类似的层次结构，可以直接接上特征金字塔等现成的检测、分割组件。窗口内还加入相对位置偏置。\n\n论文由微软亚洲研究院团队发表。后续的 Swin Transformer V2 改进了归一化与位置偏置，把模型扩大到 30 亿参数，并支持更高分辨率的输入。\n\n名字里的 Swin 取自 shifted windows。移动窗口不同于卷积式的滑动窗口：前者整块错开，窗口内共用同一组键；后者逐像素移动，在常见硬件上延迟更高。\n\n## 参考\n\n- [Swin Transformer: Hierarchical Vision Transformer using Shifted Windows](https://arxiv.org/abs/2103.14030)\n- [Swin Transformer V2](https://arxiv.org/abs/2111.09883)\n- [microsoft/Swin-Transformer 官方实现（含命名说明）](https://github.com/microsoft/Swin-Transformer)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

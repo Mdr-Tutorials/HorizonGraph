@@ -1,0 +1,55 @@
+{
+  "id": "apache-hadoop-yarn",
+  "name": "Apache Hadoop YARN",
+  "abbreviation": "YARN",
+  "display_primary": "Hadoop YARN",
+  "display_secondary": "Apache Hadoop YARN",
+  "aliases": [
+    "YARN 资源调度框架",
+    "Hadoop YARN",
+    "Yet Another Resource Negotiator"
+  ],
+  "type": "framework",
+  "ecosystems": [
+    "big-data-ecosystem",
+    "jvm-ecosystem"
+  ],
+  "domains": [
+    "data-engineering",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-and-cloud-framework"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "hadoop"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "apache-software-foundation",
+      "context": "作为 Hadoop 的子模块，随 Hadoop 项目一起由基金会社区维护。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "kubernetes",
+      "context": "同为 Spark 等作业可选的集群资源管理器，一个源自 Hadoop，一个面向通用容器。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "apache-spark",
+      "context": "Spark 可把 YARN 作为集群管理器，由 YARN 为执行进程分配容器。"
+    }
+  ],
+  "summary": "Hadoop 的集群资源管理与作业调度层。",
+  "description": "一个集群有上千个 CPU 核和许多内存，几十个团队同时提交作业，谁先用、用多少，需要统一裁决。YARN 就是 Hadoop 中负责这件事的一层。它的基本思路是把资源管理与作业调度监控拆成不同的守护进程，而不是让一个中心组件包办。\n\n## 分工\n\n- ResourceManager：集群资源的最终裁决者，按队列、容量等策略分配资源。其调度器可替换，常见的有容量调度器和公平调度器。\n- NodeManager：每台机器一个，启动并监控容器，汇报资源使用情况。\n- ApplicationMaster：每个应用一个，向 ResourceManager 申请容器，再安排并跟踪自己的任务。\n\n这样，中心只管“给多少资源”，某个作业如何拆任务、失败后如何重试，由该作业自己的 ApplicationMaster 处理。于是同一集群上既能运行 MapReduce，也能运行 Spark 等其他框架，共享 HDFS 上的数据。\n\n## 理解时的陷阱\n\n这里的“容器”首先是一份内存、CPU 等资源的抽象配额，不要直接等同于 Docker 镜像启动的容器。调度器本身不负责重启失败的任务，也不跟踪应用状态。\n\nYARN 不存储数据，也不执行具体的计算逻辑，它们分别属于 HDFS 和上层计算框架。它与前端开发使用的 Node.js 包管理器 Yarn 毫无关系，搜索资料时最好写全称 Hadoop YARN。\n\n## 参考\n\n- [Apache Hadoop：Apache Hadoop YARN 架构](https://hadoop.apache.org/docs/stable/hadoop-yarn/hadoop-yarn-site/YARN.html)\n- [Apache Hadoop：Capacity Scheduler](https://hadoop.apache.org/docs/stable/hadoop-yarn/hadoop-yarn-site/CapacityScheduler.html)\n- [Apache Spark：Cluster Mode Overview](https://spark.apache.org/docs/latest/cluster-overview.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://hadoop.apache.org/docs/stable/hadoop-yarn/hadoop-yarn-site/YARN.html",
+  "abstraction_level": "framework_library",
+  "popular": 38
+}

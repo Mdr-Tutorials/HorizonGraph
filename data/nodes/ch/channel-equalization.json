@@ -1,0 +1,48 @@
+{
+  "id": "channel-equalization",
+  "name": "Channel Equalization",
+  "aliases": [
+    "信道均衡",
+    "均衡器",
+    "Equalization",
+    "Equalizer"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "networking_security",
+    "hardware_iot"
+  ],
+  "domains": [
+    "telecommunications",
+    "signal-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "telecommunications-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "channel-estimation",
+      "context": "最大似然序列估计等结构需要先得到准确的信道响应，才能计算补偿或判决。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "digital-filter",
+      "context": "线性与判决反馈均衡器由抽头系数可调的数字滤波器构成。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "viterbi-algorithm",
+      "context": "最大似然序列估计均衡器用它在可能的符号序列中搜索最优路径。"
+    }
+  ],
+  "summary": "在接收端补偿信道造成的波形畸变，恢复发送符号的处理。",
+  "description": "无线信号经多条路径先后到达，或者在电缆中不同频率衰减不一，都会使前一个符号的“尾巴”落到后一个符号上，形成码间串扰。信道均衡就是在接收端设法抵消这种影响，把原来的符号分辨出来。\n\n## 常见结构\n\n- 线性均衡器：用滤波器逼近信道的逆响应。迫零准则力求完全消除串扰，但在信道深衰落的频率上会放大噪声；最小均方误差准则在残余串扰和噪声之间折中。\n- 判决反馈均衡器：把已经判定的符号产生的串扰减掉，再处理当前符号。一旦判错，错误可能向后传播。\n- 最大似然序列估计：不逐个判决，而是寻找与接收信号最吻合的整段序列，通常用维特比算法实现。性能好，复杂度却随信道时延扩展迅速上升。\n\n信道会随时间变化时，滤波器系数也要跟着调整。常见做法是先用已知的训练序列收敛，再根据判决结果继续跟踪，LMS 和 RLS 是典型的更新算法。\n\n## 何时可以简化\n\nOFDM 把宽带信道分成许多窄的子载波，并加入循环前缀，每个子载波上的均衡便近似为一次复数除法。扩频系统符号周期较长，串扰通常可以忽略，也不一定需要均衡器。\n\n它与音响里的“均衡器”原理相通，都在调整频率响应，但后者服务于听感，前者的目标是降低误码。\n\n## 参考\n\n- [MathWorks：Equalization](https://www.mathworks.com/help/comm/ug/equalization.html)\n- [Tse & Viswanath《Fundamentals of Wireless Communication》第 3 章](https://web.stanford.edu/~dntse/Chapters_PDF/Fundamentals_Wireless_Communication_chapter3.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 18
+}

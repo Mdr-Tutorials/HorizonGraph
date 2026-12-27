@@ -1,0 +1,46 @@
+{
+  "id": "access-control",
+  "name": "Access Control",
+  "aliases": [
+    "访问控制",
+    "存取控制",
+    "Access Control System"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cybersecurity-ecosystem",
+    "iam-ecosystem"
+  ],
+  "domains": [
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "authentication",
+      "context": "先确认请求者是谁，后续规则才能按正确的主体套用。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "authorization",
+      "context": "由授权判断该主体能否对目标执行所请求的操作，再把结果落实为放行或拒绝。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "broken-access-control",
+      "context": "先了解主体、客体与授权检查的作用，才能看出检查缺在哪里。"
+    }
+  ],
+  "summary": "限制谁能以何种方式使用哪些资源的策略、模型与执行机制。",
+  "description": "访问控制回答一个问题：谁，可以对什么，做什么。NIST 把它定义为批准或拒绝特定请求的过程，请求既可以是使用信息和服务，也可以是进入机房这样的物理场所。\n\n## 三个层次\n\n- **策略**：组织想要的规则，例如“只有主治医生能修改处方”；\n- **模型**：把规则表达成可以推理的形式；\n- **机制**：真正拦截请求的软硬件，例如内核的权限检查、API 网关。\n\n三层任何一层出错都会失守。NIST 专门发布过验证策略与模型的指南，因为规则写错时，执行得再忠实也没用。\n\n## 主要模型\n\n自主访问控制由资源所有者决定授权；强制访问控制由系统统一裁决，所有者也不能放宽；基于角色的控制（RBAC）把权限授予角色；基于属性的控制（ABAC）按属性实时计算。访问控制列表则是一种记录权限的数据形式，可供多种模型使用。\n\n## 与认证、授权的分工\n\n认证确认“你是谁”，授权判断“你能不能”，访问控制是包含两者及执行、审计环节的整体。各文献用词并不统一，NIST 术语表就把授权列为访问控制的同义词之一，阅读时要看上下文。\n\n常见失误是只在界面上隐藏按钮，却没有在服务端逐次检查，用户改一下请求就能越权。\n\n## 参考\n\n- [NIST 术语表：access control](https://csrc.nist.gov/glossary/term/access_control)\n- [NIST SP 800-192：访问控制策略与模型的验证和测试方法](https://csrc.nist.gov/pubs/sp/800/192/final)\n- [NIST SP 800-162：ABAC 定义与考虑](https://csrc.nist.gov/pubs/sp/800/162/upd2/final)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 5,
+  "abstraction_level": "theoretical",
+  "popular": 60
+}

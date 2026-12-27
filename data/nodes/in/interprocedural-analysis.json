@@ -1,0 +1,48 @@
+{
+  "id": "interprocedural-analysis",
+  "name": "Interprocedural Analysis",
+  "abbreviation": "IPA",
+  "aliases": [
+    "过程间分析",
+    "跨过程分析",
+    "跨函数分析",
+    "IPA",
+    "Interprocedural Dataflow Analysis"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "compilers",
+    "language-tooling"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "language-tooling-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "static-analysis"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "frances-allen",
+      "context": "她 1974 年发表的过程间数据流分析论文属于这一方向的早期工作；此外还有其他早期研究者。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "data-flow-analysis",
+      "context": "把数据流方程从单个函数扩展到调用边和返回边。"
+    }
+  ],
+  "summary": "跨越函数边界推断程序性质的静态分析。",
+  "description": "只看单个函数时，编译器遇到函数调用就只能作最坏假设：被调函数可能改动任何可见的内存，也可能返回任何值。过程间分析把调用者和被调者放在一起考虑，使结论更准确。编译器借此做常量传播和内联，缺陷检查工具借此追踪跨函数的错误。\n\n## 怎样跨过调用\n\n- 建立调用图，弄清谁调用谁。遇到函数指针或虚函数时，调用目标本身也要靠分析估计。\n- 为每个函数计算摘要，例如\"不修改全局变量\"，在调用处直接套用，不必反复进入函数体。GCC 的过程间优化就分成生成摘要、读取摘要和执行变换几个阶段。\n- 直接在调用处展开被调函数继续分析，Clang 静态分析器采用这种做法，并提供选项控制展开程度。\n\n## 精度与代价\n\n关键问题是调用与返回要配对。若把不同调用点混在一起，信息会从一处调用流入、从另一处返回，得到现实中不会发生的路径。区分调用点的分析称为上下文敏感分析，更精确也更昂贵。Reps 等人在 1995 年证明，当数据流事实有限且传递函数满足分配律时，这类问题可以在多项式时间内精确求解。\n\n源代码不全也会限制它：分文件编译时看不到其他文件的函数体，因此常与链接时优化配合使用。\n\n## 参考\n\n- [Reps 等：Precise Interprocedural Dataflow Analysis via Graph Reachability](https://research.cs.wisc.edu/wpis/papers/popl95.pdf)\n- [GCC Internals：在 IPA 遍中使用摘要信息](https://gcc.gnu.org/onlinedocs/gccint/IPA.html)\n- [Clang 静态分析器：Inlining](https://clang.llvm.org/docs/analyzer/developer-docs/IPA.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 18
+}

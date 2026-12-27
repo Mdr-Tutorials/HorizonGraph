@@ -57,6 +57,80 @@
       "relation_type": "uses",
       "target_id": "risc-v",
       "context": "开源 RISC-V 工具链核心编译器后端支持。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "function-inlining",
+      "context": "开启优化后会把合适的函数并入调用方，也可用 always_inline 属性强制展开。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "assembler",
+      "context": "编译出汇编代码后调用汇编器生成目标文件，对应其四个阶段中的第三步。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "bootstrapping-compiler",
+      "context": "本机构建默认执行三阶段自举，并比较第二与第三阶段的产物是否一致。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "loop-optimization",
+      "context": "提供循环不变量外提、交换、展开等可单独开关的优化。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "automatic-vectorization",
+      "context": "以循环向量化与 SLP 向量化两个选项提供，-O2 下默认开启。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "peephole-optimization",
+      "context": "后端可在机器描述文件中用 define_peephole2 声明替换规则。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "instruction-scheduling",
+      "context": "在寄存器分配前后各安排一次调度趟。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "interprocedural-analysis",
+      "context": "过程间优化遍在调用图上运行，先收集各函数摘要，再统一决定变换。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "stack-canary",
+      "context": "以 -fstack-protector 系列选项为符合条件的函数插入保护值及其检查代码。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "three-address-code",
+      "context": "中端表示 GIMPLE 把表达式拆成不超过三个操作数的元组，再在其上做优化。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dwarf-debug-format",
+      "context": "用 -g 编译时在多数目标平台上输出 DWARF 格式的调试信息。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "msvc"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "gnu-binutils",
+      "context": "GNU Binutils 中的 as 主要用于汇编 GCC 的输出，再交给 ld 链接。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "thread-sanitizer",
+      "context": "GCC 4.8 起提供 -fsanitize=thread 选项，用来启用 ThreadSanitizer。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "undefined-behavior-sanitizer",
+      "context": "GCC 4.9 起内置 UndefinedBehaviorSanitizer，用 -fsanitize=undefined 选项启用。"
     }
   ],
   "summary": "支持多种源语言和目标平台的 GNU 编译器集合。",

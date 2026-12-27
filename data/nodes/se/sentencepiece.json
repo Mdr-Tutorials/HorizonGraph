@@ -1,0 +1,47 @@
+{
+  "id": "sentencepiece",
+  "name": "SentencePiece",
+  "aliases": [
+    "SentencePiece 子词切分库",
+    "Sentence Piece"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "open-source-ai-ecosystem",
+    "native-cpp-ecosystem",
+    "python-ecosystem"
+  ],
+  "domains": [
+    "natural-language-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-data-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "byte-pair-encoding",
+      "context": "可选的训练算法之一，用优先队列管理待合并的符号对以加快切分。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "viterbi-algorithm",
+      "context": "采用 Unigram 模型时，用维特比算法找出概率最高的切分方式。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "unicode-normalization",
+      "context": "训练与编码前默认对文本做 NFKC 规范化，规则随模型文件一起保存。"
+    }
+  ],
+  "summary": "直接从原始文本学习子词词表并完成切分与还原的开源库。",
+  "description": "语言模型需要固定大小的词表，而多数早期子词工具假定输入已经按词切开。这个假设对英文尚可，对中文、日文、泰文就要先接一个分词器，结果还会随分词器变化。SentencePiece 省去这一步：它把句子看成 Unicode 字符序列，直接从原始文本训练词表。\n\n## 空格也是符号\n\n库内用 `▁`（U+2581）代替空格并让它参与切分。解码时把各片段拼接起来，再把该符号换回空格即可，不必猜测标点前后是否有空格。需要留意的是，编码前默认会做 NFKC 规范化，全角字符等可能被改写，所以还原出的是规范化之后的文本。\n\n## 两种切分模型\n\n- BPE：从字符开始，反复合并高频的相邻符号对，算法本身见“字节对编码”。\n- Unigram：给每个子词估计概率，把一句话的切分看成概率最大的组合。它还能按概率抽样出不同切分，用作训练时的数据扰动，即“子词正则化”。\n\n## 定位\n\n论文由 Google 的工藤拓与 John Richardson 于 2018 年发表，代码以 C++ 编写，采用 Apache 2.0 许可证；仓库注明它不是 Google 官方产品。常有人把 SentencePiece 说成与 BPE 并列的算法，其实它是实现工具，BPE 只是其中一个选项。\n\n## 参考\n\n- [GitHub：google/sentencepiece](https://github.com/google/sentencepiece)\n- [论文：SentencePiece](https://arxiv.org/abs/1808.06226)\n- [论文：Subword Regularization（Unigram 切分）](https://arxiv.org/abs/1804.10959)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/google/sentencepiece",
+  "abstraction_level": "framework_library",
+  "popular": 32
+}

@@ -1,0 +1,39 @@
+{
+  "id": "collision-domain",
+  "name": "Collision Domain",
+  "aliases": [
+    "冲突域",
+    "碰撞域"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "networking-concept"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "csma-cd",
+      "context": "CSMA/CD 协调的正是同一冲突域内多台主机对介质的争用。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "network-bridge",
+      "context": "网桥能把共享网段分隔成不同冲突域，先有这个概念才能看出它相对集线器的改进。"
+    }
+  ],
+  "summary": "共享同一传输介质、同时发送便会互相干扰的设备范围。",
+  "description": "早期以太网把多台主机接在同一根电缆上，任何时刻只能有一台顺利发送。两台同时开口，信号就会叠加损坏，双方都得重来。所有彼此可能发生这种碰撞的设备，合起来就是一个冲突域。\n\n中继器和集线器只在物理层放大、复制信号，会把一个端口上的信号送往所有端口，因此接得再多也还是同一个冲突域。其中的主机要靠 CSMA/CD 竞争介质：先听再发，发送时继续监听，发现冲突便停下来随机等待后重试。主机越多，争用越激烈。\n\n网桥改变了局面。它先把帧存入内存再决定转发，两侧网段的信号不再直接相遇，冲突域随之一分为二。交换机可以看成端口很多的网桥，每个端口自成一个冲突域。\n\n## 今天还重要吗\n\n端口以全双工方式工作时，收发各走各的通道，冲突不会出现，CSMA/CD 也随之停用。所以在现代交换网络里，冲突域主要用来理解以太网的演变，以及排查误配成半双工的端口。无线局域网仍然共享空口，但采用避免冲突的 CSMA/CA，不宜直接套用有线冲突域的结论。\n\n缩小冲突域并不会缩小广播的传播范围，后者由广播域描述。\n\n## 参考\n\n- [Computer Networks: A Systems Approach：以太网与多路访问](https://book.systemsapproach.org/direct/ethernet.html)\n- [NetworkLessons：Collision Domain](https://networklessons.com/cisco/ccna-200-301/collision-domains)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 32
+}

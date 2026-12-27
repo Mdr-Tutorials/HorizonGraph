@@ -1,0 +1,57 @@
+{
+  "id": "pipeline-hazard",
+  "name": "Pipeline Hazard",
+  "aliases": [
+    "流水线冒险",
+    "流水线冲突",
+    "数据冒险",
+    "控制冒险",
+    "结构冒险"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "computer-architecture"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "computer-architecture"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cycles-per-instruction",
+      "context": "冒险造成的停顿以平均每条指令增加的周期数计入 CPI，用来衡量性能损失。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "branch-prediction",
+      "context": "分支预测要化解的正是控制冒险造成的等待，先明白问题才懂方案。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "out-of-order-execution",
+      "context": "乱序执行让不受数据冒险牵连的指令先走，理解它要先分清指令间的依赖。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "instruction-level-parallelism",
+      "context": "数据、控制与结构冒险正是限制指令重叠执行的因素，先认识它们才能讨论并行度上限。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "register-renaming",
+      "context": "需要先区分写后读、读后写与写后写三种数据冒险，才知道重命名消除的是后两种。"
+    }
+  ],
+  "summary": "使流水线中下一条指令无法按时进入相应阶段的冲突情形。",
+  "description": "流水线让几条指令同时处在不同阶段，理想情况下每个周期完成一条。可是后面的指令有时要等前面的结果，或者与别人抢同一个部件，这类妨碍按时推进的情形就叫冒险。\n\n## 三类冒险\n\n- 结构冒险：两条指令同一周期要用同一硬件。若取指和读写数据共用一个单端口存储器，就会撞车；分设指令缓存与数据缓存可以避开。\n- 数据冒险：指令需要的操作数还没算出来。例如 `add x1, x2, x3` 后面紧跟 `sub x4, x1, x5`，后者读 x1 时前者尚未写回。\n- 控制冒险：分支是否跳转、跳到哪里还不确定，处理器却已经要取下一条指令。\n\n## 怎样处理\n\n最简单的办法是停顿，让后面的指令空等几个周期，任何冒险都能这样化解，只是损失性能。前递（旁路）把刚算好的结果直接送到需要它的部件，不必等写回寄存器。但经典五级流水线中，加载指令的数据要到访存阶段末尾才有，紧随其后的使用者仍需停一拍。控制冒险多用分支预测应对，猜错时要冲掉已取入的指令。编译器也可以调整指令次序来避开停顿。\n\n## 注意区分\n\n冒险不是程序错误，处理得当时结果始终正确，影响的只是速度。数据依赖是程序本身的性质，冒险则取决于具体流水线：同样的依赖，在一种设计里引起停顿，在另一种设计里可能毫无影响。\n\n## 参考\n\n- [得克萨斯大学奥斯汀分校 CS 352 第 12 讲：Pipelined Processor](https://cs.utexas.edu/~mckinley/352/lectures/12.pdf)\n- [北卡罗来纳大学 COMP 311 第 26 讲](https://www.cs.unc.edu/~kakiryan/teaching/311-fa25/slides/lecture26.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 36
+}

@@ -1,0 +1,32 @@
+{
+  "id": "behavior-tree",
+  "name": "Behavior Tree",
+  "aliases": [
+    "行为树",
+    "Behaviour Tree",
+    "BT"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "game-runtime-ecosystem",
+    "robotics-ecosystem"
+  ],
+  "domains": [
+    "game-development",
+    "robotics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "game-runtime-concept"
+    }
+  ],
+  "summary": "用分层节点安排任务切换的决策结构，用于游戏角色和机器人。",
+  "description": "一个守卫平时巡逻，看见玩家就追击，血量低时逃跑。用一堆 if 或状态之间的连线来写，行为一多就难以维护。行为树把这些行为组织成一棵树：叶子负责做事或检查条件，中间节点决定接下来轮到谁。\n\n## 一次 tick 怎么走\n\n系统按固定节奏向根节点发出 tick 信号，信号沿树向下传播。被执行的节点返回三种结果之一：成功、失败或运行中。常用的控制节点有：\n\n- 顺序（Sequence）：依次执行子节点，有一个失败就整体失败，好比“走到门口，开门，进去”。\n- 选择（Selector 或 Fallback）：依次尝试，直到有一个成功，用来表达备选方案。\n- 装饰（Decorator）：只有一个子节点，用于取反、重试或限制条件。\n\n例如移动还没结束时，动作节点返回“运行中”，下一次 tick 再继续检查。\n\n## 从游戏到机器人\n\nBungie 的 Damian Isla 在 2005 年介绍过《光环 2》的 AI，称其为分层有限状态机，也可称行为树，准确地说是有向无环图。此后这种结构在游戏业流行开来，又被机器人领域采用，ROS 2 的 Nav2 就用它编排导航任务。\n\n## 与状态机的区别\n\n状态机把“何时切换到哪里”写在状态之间的连线上；行为树把切换逻辑放在树的结构里，子树更容易复用。代价是需要反复遍历，表达长期记忆也常要借助黑板等共享数据。它描述的是控制流程，和二叉搜索树那类数据结构无关。\n\n## 参考\n\n- [Colledanchise 与 Ögren：Behavior Trees in Robotics and AI](https://arxiv.org/abs/1709.00084)\n- [BehaviorTree.CPP：行为树简介](https://www.behaviortree.dev/docs/learn-the-basics/BT_basics/)\n- [Damian Isla：Handling Complexity in the Halo 2 AI](https://www.gamedeveloper.com/programming/gdc-2005-proceeding-handling-complexity-in-the-i-halo-2-i-ai)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 38
+}

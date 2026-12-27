@@ -1,0 +1,53 @@
+{
+  "id": "entire-space-multi-task-model",
+  "name": "Entire Space Multi-Task Model",
+  "aliases": [
+    "全空间多任务模型",
+    "完整空间多任务模型",
+    "ESMM 模型"
+  ],
+  "abbreviation": "ESMM",
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "platform-commerce-ecosystem"
+  ],
+  "domains": [
+    "recommender-systems",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "recommender-system-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "multi-task-ranking",
+      "context": "把多任务学习用于曝光、点击、转化这一有先后依赖的行为链。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "alibaba",
+      "context": "由阿里巴巴团队提出，并在淘宝推荐系统的数据上验证。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "conversion-rate",
+      "context": "以点击后转化率为主要估计对象，点击率和点击且转化率作为辅助任务。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "transfer-learning",
+      "context": "转化率网络与点击率网络共享嵌入参数，借用曝光样本缓解转化样本稀少。"
+    }
+  ],
+  "summary": "借助点击与点击后转化两项任务，在全部曝光上估计转化率。",
+  "description": "点击后转化率（CVR）指用户点进商品之后购买的概率。训练它有个别扭之处：只有被点击的曝光才知道是否转化，所以传统做法只用点击样本训练；可是上线后，模型要给所有曝光过的候选打分。训练和预测面对的人群、商品不同，这就是样本选择偏差。点击本来就少，可用样本也随之稀疏。\n\n全空间多任务模型沿着“曝光、点击、转化”的顺序绕开难题。它不直接用点击样本监督转化率，而是利用一个恒等关系：曝光后既点击又转化的概率，等于点击率乘以点击后转化率。左边的联合概率和点击率都能在全部曝光上找到标签，于是模型用这两项计算损失，转化率作为中间量被间接学出来。\n\n网络分为转化率与点击率两部分，两者共享嵌入表，数据充足的点击任务由此帮助转化任务学到更好的特征表示。之所以用乘法而不是先分别估计再相除，是因为点击率往往很小，相除容易造成数值不稳定。\n\n它要求转化发生在点击之后，且能归到该次曝光。如果用户隔了几天才付款，延迟反馈问题仍需另行处理。后来的 ESCM² 论文进一步指出，它对转化率的估计会系统性偏高，也可能忽略点击到转化的因果关系，因此不宜把它理解为选择偏差的通用解法。\n\n## 参考\n\n- [Ma 等：Entire Space Multi-Task Model](https://arxiv.org/abs/1804.07931)\n- [Wang 等：ESCM²: Entire Space Counterfactual Multi-Task Model](https://arxiv.org/abs/2204.05125)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 26
+}

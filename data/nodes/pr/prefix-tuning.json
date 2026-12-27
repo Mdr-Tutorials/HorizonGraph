@@ -1,0 +1,42 @@
+{
+  "id": "prefix-tuning",
+  "name": "Prefix-Tuning",
+  "aliases": [
+    "前缀微调",
+    "前缀调优",
+    "前缀调整",
+    "Prefix Tuning"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "llm-agent-ecosystem"
+  ],
+  "domains": [
+    "deep-learning",
+    "natural-language-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "attention-mechanism",
+      "context": "可训练前缀充当各层额外的键和值，供后续 Token 在注意力计算中读取。"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "parameter-efficient-fine-tuning"
+    }
+  ],
+  "summary": "冻结语言模型，只训练各层注意力前缀向量的适配方法。",
+  "description": "为每个任务全量微调一个语言模型，就要各存一份完整参数。Li 与 Liang 在 2021 年提出前缀微调：模型本身保持不变，只为每个任务训练一小段连续向量，切换任务时更换前缀即可。\n\n## 前缀加在哪里\n\n提示词由真实的词构成，只能从词表中选择；这里的前缀是可以用梯度直接优化的“虚拟 Token”，不必对应任何可读文字。它们不只出现在输入端，而是进入每一层，作为额外的键和值参与注意力，从而影响后面的计算。\n\n直接优化这些向量并不稳定，作者因此在训练时改为优化一个较小的参数矩阵，由前馈网络把它映射成前缀，训练结束后只保留生成的前缀。\n\n## 效果与代价\n\n论文在 GPT-2 的表格转文本和 BART 的摘要任务上做了实验。使用完整数据时，表格转文本只训练约 0.1% 的参数就与全量微调相当，摘要任务则略逊于全量微调；数据较少时，前缀微调在两类任务上平均更好。这些结论限于当时的模型和任务，不能直接推广。前缀会占用序列长度，长度也需要调节。\n\n## 相近名称\n\n- **提示微调（Prompt Tuning）**只在输入嵌入处加入可训练向量，结构更简单。\n- **LoRA**训练权重矩阵的低秩增量，不占用序列长度，增量并入原权重后也不增加推理计算。\n- **前缀缓存**复用相同提示的已有计算结果来加速推理，不训练任何参数，只是名称相似。\n\n## 参考\n\n- [Li、Liang：Prefix-Tuning（ACL 2021）](https://aclanthology.org/2021.acl-long.353/)\n- [Lester 等：The Power of Scale for Parameter-Efficient Prompt Tuning](https://arxiv.org/abs/2104.08691)\n- [Hugging Face PEFT：Soft prompts](https://huggingface.co/docs/peft/main/en/conceptual_guides/prompting)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 18
+}

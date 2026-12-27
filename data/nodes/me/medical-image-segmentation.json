@@ -1,0 +1,48 @@
+{
+  "id": "medical-image-segmentation",
+  "name": "Medical Image Segmentation",
+  "aliases": [
+    "医学图像分割",
+    "医学影像分割",
+    "器官与病灶分割",
+    "Biomedical Image Segmentation"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "medical-informatics-ecosystem",
+    "ai_data_science"
+  ],
+  "domains": [
+    "medical-informatics",
+    "computer-vision"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "medical-informatics-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "image-segmentation",
+      "context": "把图像分割用于 CT、磁共振等医学影像，目标是器官、病灶等解剖或病理结构。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "u-net",
+      "context": "编码器、解码器加跳跃连接的结构是这一任务的常用基线，nnU-Net 即在其上自动配置。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dice-score",
+      "context": "以预测与专家标注的重叠程度衡量器官或病灶分割质量。"
+    }
+  ],
+  "summary": "在 CT、磁共振等医学影像中勾画器官、病灶等结构边界的任务。",
+  "description": "放疗前要圈出肿瘤和需要避开的器官，随访时要比较病灶体积有没有变化。这些工作都要先把目标从影像里逐层勾出来，人工完成既慢又因人而异。医学图像分割就是让算法给出这样的轮廓或体素标签。\n\n## 数据有什么不同\n\n普通照片是二维彩色图，CT 和磁共振常是三维体数据，层内与层间的间距可能不一致，灰度含义也随设备和扫描方案变化。医学分割十项全能挑战（MSD）概括了几类典型困难：样本少、类别极不均衡、数据来自多个机构、目标很小。标注还需要有经验的医生，专家之间也会有分歧。\n\n## 方法上的经验\n\nnnU-Net 的结论很有代表性：与其不断发明新网络，不如把预处理、裁块大小、训练和推理设置按数据集配好，普通的 U-Net 也能在多种任务上取得很强的结果。\n\n## 怎样算分得好\n\n病灶可能只占画面的极小部分，全部判为背景也有很高的像素准确率，因此多用 Dice 等重叠指标。但它对很小的目标十分敏感，也看不出边界偏了多远，常需配合边界距离类指标。“Metrics Reloaded”主张先分析临床问题和目标特点，再选指标。\n\n分数高也不等于可以直接用于诊疗：换一家医院的设备，表现可能下降，仍需外部验证与医生复核。分割只回答“在哪里”，不回答“是什么病”。\n\n## 参考\n\n- [Antonelli 等：The Medical Segmentation Decathlon](https://arxiv.org/abs/2106.05735)\n- [Isensee 等：nnU-Net](https://arxiv.org/abs/1809.10486)\n- [Maier-Hein 等：Metrics reloaded](https://arxiv.org/abs/2206.01653)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

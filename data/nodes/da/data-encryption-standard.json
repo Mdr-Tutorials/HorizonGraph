@@ -1,0 +1,54 @@
+{
+  "id": "data-encryption-standard",
+  "name": "Data Encryption Standard",
+  "abbreviation": "DES",
+  "aliases": [
+    "数据加密标准",
+    "DES",
+    "DES 算法",
+    "FIPS 46-3",
+    "DEA"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "cryptography-pki-ecosystem"
+  ],
+  "domains": [
+    "cryptography",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "supply-chain-specification"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "block-cipher"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "feistel-cipher",
+      "context": "把 64 位分组分成左右两半，经过 16 轮同构迭代完成加密。"
+    },
+    {
+      "relation_type": "deprecated_by",
+      "target_id": "aes"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "nist",
+      "context": "由 NIST 的前身及 NIST 以 FIPS 46 系列发布，2005 年由 NIST 撤销。"
+    }
+  ],
+  "summary": "1970 年代成为美国联邦标准的 56 位密钥分组密码，现已撤销。",
+  "description": "DES 是 1970 年代后期批准的美国联邦加密标准，曾被大量行业标准采纳。它一次处理 64 位数据；密钥写作 64 位，其中 8 位用于奇偶校验，真正起作用的只有 56 位。\n\n## 结构\n\n数据先做一次固定置换，然后分成左右两半进行 16 轮迭代。每轮用一个由主密钥导出的子密钥处理其中一半，经扩展、S 盒替换和置换后与另一半异或。得益于这种 Feistel 结构，解密只需把子密钥的顺序倒过来。\n\n## 为何被淘汰\n\n问题主要出在密钥太短。1998 年 7 月，电子前哨基金会造出的专用机器用 56 小时找到了一把 DES 密钥。NIST 在 1999 年的修订版中只允许旧系统继续使用单重 DES，2005 年 5 月 19 日撤销了 FIPS 46-3。\n\n三重 DES（3DES，标准名 TDEA）用三把 DES 密钥依次加密、解密、再加密，本是过渡方案。它的分组仍为 64 位，同一密钥加密大量数据会出现分组碰撞。NIST 已宣布自 2024 年 1 月 1 日起撤销其规范 SP 800-67，仅保留对既有数据的解密等用途。\n\n## 今天该怎么看\n\n新系统应使用 AES 等现行算法，遇到遗留接口则应安排迁移。DES 的价值在于教学：S 盒设计、密钥编排与差分分析都常以它为例。缩写 DES 在仿真领域还表示离散事件仿真，与本条无关。\n\n## 参考\n\n- [FIPS 46-3：Data Encryption Standard（已撤销）](https://csrc.nist.gov/pubs/fips/46-3/final)\n- [NIST：撤销 SP 800-67 Rev. 2 的公告](https://csrc.nist.gov/news/2023/nist-to-withdraw-sp-800-67-rev-2)\n- [EFF：DES Cracker 常见问题（1998）](https://w2.eff.org/Privacy/Crypto/Crypto_misc/DESCracker/HTML/19980716_eff_des_faq.html)",
+  "status": "deprecated",
+  "deprecated_at": "2005-05-19",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://csrc.nist.gov/pubs/fips/46-3/final",
+  "abstraction_level": "theoretical",
+  "popular": 50
+}

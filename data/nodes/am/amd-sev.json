@@ -1,0 +1,61 @@
+{
+  "id": "amd-sev",
+  "name": "AMD Secure Encrypted Virtualization",
+  "aliases": [
+    "AMD 安全加密虚拟化",
+    "AMD SEV",
+    "SEV",
+    "SEV-ES",
+    "SEV-SNP"
+  ],
+  "type": "architecture",
+  "ecosystems": [
+    "x86-ecosystem",
+    "virtualization-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "computer-architecture",
+    "virtualization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "hardware-architecture-platform"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "confidential-computing",
+      "context": "以整台虚拟机为可信执行环境的边界，保护运行中的数据。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "amd"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "hardware-assisted-virtualization",
+      "context": "作为 AMD-V 的扩展工作，在虚拟机控制块中为每台客体单独启用。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "aes",
+      "context": "内存控制器用 AES 加密客体内存，密钥由独立的安全处理器管理。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "intel-sgx",
+      "context": "都用于保护使用中的数据；SEV 以虚拟机为隔离单位，SGX 以应用内的飞地为单位。"
+    }
+  ],
+  "summary": "AMD 处理器为每台虚拟机单独加密内存，使宿主机难以读取其数据的硬件扩展。",
+  "description": "SEV 是 AMD 服务器处理器上的虚拟化安全扩展。普通虚拟化中，虚拟机监控器能读取所有客体的内存，租户只能信任云厂商。SEV 给每台虚拟机分配一把独立的内存加密密钥，由片上的 AMD 安全处理器管理，宿主机即使直接读物理内存，看到的也是密文。它保护的是整台虚拟机，客体内的应用一般不用改写，但客体操作系统和虚拟机监控器都要支持。\n\n## 三个阶段\n\n- SEV：加密客体内存。客体自己标明哪些页要加密，与宿主机交换数据的页仍可保持共享。\n- SEV-ES：虚拟机停止运行时，连 CPU 寄存器的内容也一并加密，减少寄存器状态泄露。\n- SEV-SNP：增加内存完整性保护，用来抵御恶意虚拟机监控器的数据重放、内存重映射等攻击，并加强了客体证明能力。\n\n这些能力随 EPYC 各代逐步加入，AMD 列出的对应关系是第一代 7001 支持基础加密，7002 加入 ES，7003 加入 SNP。\n\n## 边界\n\n只说“支持 SEV”并不够，早期版本只加密而不保证完整性，评估时要问清是否启用 SNP，并核对证明报告。它也不能修复虚拟机内部的软件漏洞，更不保证可用性：宿主机仍然可以停止调度这台虚拟机。同属 AMD 的 TSME 用一把密钥加密整机内存，不为各台虚拟机区分密钥，因此起不到把客体与宿主机隔开的作用。\n\n## 参考\n\n- [AMD：Secure Encrypted Virtualization (SEV)](https://www.amd.com/en/developer/sev.html)\n- [Linux 内核文档：Secure Encrypted Virtualization](https://docs.kernel.org/virt/kvm/x86/amd-memory-encryption.html)",
+  "abbreviation": "SEV",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.amd.com/en/developer/sev.html",
+  "abstraction_level": "hardware",
+  "popular": 32
+}

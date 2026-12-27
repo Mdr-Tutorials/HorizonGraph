@@ -1,0 +1,53 @@
+{
+  "id": "falco",
+  "name": "Falco",
+  "aliases": [
+    "Falco 运行时安全工具",
+    "falcosecurity"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "cloud_native",
+    "kubernetes-ecosystem",
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "containerization",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "security-and-network-tool"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ebpf",
+      "context": "默认驱动是现代 eBPF 探针，在内核侧采集系统调用事件并送往用户态检测程序。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "rule-engine",
+      "context": "用户态程序把事件流逐条与 YAML 规则中的条件比对，命中后输出告警。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "cncf",
+      "context": "由 CNCF 托管，2024 年 2 月宣布毕业；最初由 Sysdig 创建。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "kubernetes",
+      "context": "为内核事件补充 Kubernetes 元数据，使告警能对应到具体工作负载。"
+    }
+  ],
+  "summary": "监测系统调用等事件并按规则告警的云原生运行时安全工具。",
+  "description": "镜像扫描只能说明制品里有什么，回答不了“容器跑起来之后做了什么”。Falco 补的是后一段：它在主机上观察 Linux 内核事件，一旦行为符合规则所描述的可疑模式，就实时发出告警。项目由 Sysdig 于 2016 年创建并开源，后来捐给 CNCF。\n\n## 工作过程\n\n内核侧的驱动负责采集系统调用，可选现代 eBPF 探针（默认）或内核模块。用户态程序拿到事件后，补上容器运行时与 Kubernetes 的元数据，再交给规则引擎判断。规则写在 YAML 文件里，自带的规则集覆盖特权容器提权、用 setns 切换命名空间、启动 shell、写入 /etc 等敏感目录之类的行为。告警可以送到标准输出、文件、syslog、外部程序或 HTTP 端点。\n\n系统调用之外的数据源通过插件接入，但每条规则只对应一种事件源，Falco 不会把不同来源的事件关联起来分析。\n\n## 边界\n\nFalco 的职责是发现和通知，处置动作要由接收告警的下游组件完成；seccomp 则直接限制进程能发起哪些系统调用，二者可以同时使用。规则的质量决定误报多少，上线后通常需要按业务调整。它与 CrowdStrike 的商业终端安全产品 Falcon 只是名称相近，没有关系。\n\n## 参考\n\n- [Falco 文档：The Falco Project](https://falco.org/docs/)\n- [Falco 文档：内核事件与驱动](https://falco.org/docs/concepts/event-sources/kernel/)\n- [CNCF：Falco 毕业公告](https://www.cncf.io/announcements/2024/02/29/cloud-native-computing-foundation-announces-falco-graduation/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://falco.org/",
+  "abstraction_level": "application_tool",
+  "popular": 38
+}

@@ -1,0 +1,58 @@
+{
+  "id": "ampl",
+  "name": "AMPL",
+  "abbreviation": "AMPL",
+  "aliases": [
+    "AMPL 建模语言",
+    "AMPL 数学规划建模语言",
+    "A Mathematical Programming Language"
+  ],
+  "type": "language",
+  "ecosystems": [
+    "enterprise_industry"
+  ],
+  "domains": [
+    "mathematical-optimization",
+    "operations-research"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "query-and-markup-dsl"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "brian-kernighan",
+      "context": "与 Robert Fourer、David Gay 共同设计，并编写了第一个 AMPL 翻译器。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "bell-labs",
+      "context": "诞生于该实验室位于 Murray Hill 的计算科学研究中心。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "jump-julia",
+      "context": "两者都用接近数学式的语法描述模型，JuMP 嵌入通用语言而非独立语言。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "gurobi",
+      "context": "通过专用驱动把模型实例交给 Gurobi 求解，再取回结果。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "pyomo",
+      "context": "都用集合、参数、变量和约束描述模型；AMPL 是独立语言，Pyomo 是 Python 库。"
+    }
+  ],
+  "summary": "用接近数学式的写法描述优化模型，再交给外部求解器的建模语言。",
+  "description": "写在纸上的优化模型是“对集合 S 中的每个 i 求和”，求解器需要的却是一大堆系数。AMPL 填补中间这段距离：使用者声明集合、参数、变量、目标和约束，语言负责展开成具体实例。例如 minimize Cost: sum{i in S} p[i]*x[i]; 与数学写法几乎逐项对应。\n\n它的一个重要设计是模型与数据分离。同一份模型可以换上不同规模的数据反复使用，不必改动公式。整套语言由三部分组成：写模型的声明语句、填数据的简化语法，以及修改数值、调用求解器和输出结果的命令语言。\n\n## 它不负责什么\n\nAMPL 自身不是求解器。除了预处理恰好就把问题解决的情况，它会把实例写入文件，再启动 Gurobi、CPLEX、MINOS 等外部程序。能处理线性、整数还是非线性问题，既看模型，也看选了哪个求解器。对连续的非线性模型，它能用自动微分提供一阶和二阶导数，省去手工推导。\n\n## 来历\n\nRobert Fourer 学术休假时来到贝尔实验室的 Murray Hill 园区，与 David Gay、Brian Kernighan 讨论后设计了这门语言。当时那里流行为特定任务设计“小语言”，C 和 awk 也出自同一研究中心，AMPL 的方括号下标等写法便延续了这些语言的习惯。如今它由 AMPL Optimization 公司维护，是商业产品。\n\n## 参考\n\n- [AMPL：Brief History of AMPL from David Gay](https://ampl.com/about/ampl-history-david-gay/)\n- [Gay：The AMPL Modeling Language – an Aid to Formulating and Solving Optimization Problems](https://ampl.com/_archive/first-website/REFS/muscat14.pdf)\n- [AMPL Resources：Gurobi](https://dev.ampl.com/solvers/gurobi/index.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://ampl.com/",
+  "abstraction_level": "application_tool",
+  "popular": 15
+}

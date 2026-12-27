@@ -1,0 +1,48 @@
+{
+  "id": "interpreter",
+  "name": "Interpreter",
+  "aliases": [
+    "解释器",
+    "直译器",
+    "语言解释器",
+    "解释执行"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes",
+    "python-ecosystem"
+  ],
+  "domains": [
+    "compilers",
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-mechanism"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "bytecode",
+      "context": "许多实现先把源码转成字节码，再循环取指执行，以减少反复分析源码的开销。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ast",
+      "context": "树遍历式解释器沿抽象语法树逐个结点求值，不另外生成指令。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "partial-evaluation",
+      "context": "二村映射以解释器为特化对象，先懂解释器才能看懂这一推导。"
+    }
+  ],
+  "summary": "读入程序并直接执行，而不是先产出可执行文件的程序。",
+  "description": "在终端输入 `python hello.py`，程序立刻运行，没有先出现一个 exe 文件，背后工作的就是解释器。它读入代码，弄清每一步要做什么，随即完成对应动作。编译器则只负责翻译，译文要由用户另外去运行。\n\n解释器有几种常见构造。最直接的是沿着语法树走，走到加号就做加法，实现容易但偏慢。更常见的是先把源码编译成字节码，再用一个循环不断取出指令并执行。性能要求高时，还会加入即时编译，把反复运行的部分转成机器码。\n\n所以解释与编译不是非此即彼。CPython 内部带有字节码编译器，对使用者来说仍表现为解释器。准确的说法是“某个实现用解释执行”，而不是“某门语言是解释型”，因为同一门语言完全可以既有解释器又有编译器。\n\n解释执行的优点是改完就能跑，便于调试、交互式试验，也容易移植到新平台。缺点是每一步都多出取指和分派的开销，计算密集的程序通常更慢，因此这类工作常交给用 C 等语言写成的库。\n\n设计模式中的“解释器模式”是用一组类表示简单文法并求值的写法，名称相近，讨论的层次不同。\n\n## 参考\n\n- [Crafting Interpreters：编译器与解释器的区分](https://craftinginterpreters.com/a-map-of-the-territory.html)\n- [Python 术语表：interpreted 与 bytecode](https://docs.python.org/3/glossary.html)\n- [NIST CSRC 术语表：Interpreter](https://csrc.nist.gov/glossary/term/interpreter)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "runtime_vm",
+  "popular": 60
+}

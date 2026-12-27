@@ -1,0 +1,41 @@
+{
+  "id": "locality-sensitive-hashing",
+  "name": "Locality-Sensitive Hashing",
+  "abbreviation": "LSH",
+  "aliases": [
+    "局部敏感哈希",
+    "位置敏感哈希",
+    "LSH"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "data-structures-and-algorithms",
+    "information-retrieval"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "algorithm"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "approximate-nearest-neighbor-search"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "hash-table",
+      "context": "为每组拼接后的哈希值建一张表，查询时只取同桶元素作为候选。"
+    }
+  ],
+  "summary": "让相近对象更容易落入同一个桶的哈希方法族，用于近似近邻检索。",
+  "description": "普通哈希希望把键尽量打散，局部敏感哈希的目标相反：两个对象越相似，哈希值相同的概率越高。这样，查找近邻时只需检查与查询落在同一桶里的少量候选，而不必和全部数据逐一比较。\n\n它针对的是高维近邻搜索。维度升高后，许多精确索引的效率会退化到接近线性扫描；Indyk 与 Motwani 在 1998 年的论文中引入这一概念，用允许近似来换取次线性的查询时间。\n\n## 放大概率差\n\n单个哈希函数对“近”与“远”的区分通常很弱，需要组合使用。把 k 个函数的结果拼成一个键，远点误入同桶的概率会迅速降低；再独立建立 L 张这样的表，近点至少在一张表中相遇的概率就会回升。k 与 L 决定了召回率、候选数量和内存占用之间的平衡。\n\n## 是方法族，不是某个函数\n\n哈希函数必须与相似度配套：汉明距离可以随机抽取若干位，Jaccard 相似度对应 MinHash，向量夹角对应随机超平面，也就是 SimHash 的基础，欧氏距离则可用随机投影后分段。它给出的是概率保证，可能漏掉真正的近邻，候选通常还要用原始距离复核。它也不能替代密码学哈希，后者恰恰要求相近的输入产生毫无关联的输出。\n\n## 参考\n\n- [Indyk、Motwani：Approximate Nearest Neighbors: Towards Removing the Curse of Dimensionality](https://www.cs.princeton.edu/courses/archive/spr05/cos598E/bib/IndykM-curse.pdf)\n- [Andoni、Indyk：Near-Optimal Hashing Algorithms for Approximate Nearest Neighbor in High Dimensions](https://people.csail.mit.edu/indyk/p117-andoni.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 42
+}

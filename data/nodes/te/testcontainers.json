@@ -1,0 +1,47 @@
+{
+  "id": "testcontainers",
+  "name": "Testcontainers",
+  "aliases": [
+    "Testcontainers 容器化测试库",
+    "测试容器库"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "container-ecosystem",
+    "devops_tooling"
+  ],
+  "domains": [
+    "software-testing",
+    "containerization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "testing-and-validation-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "integration-testing",
+      "context": "为测试启动真实的数据库、消息代理等依赖，让被测代码与它们实际交互。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "docker",
+      "context": "运行测试需要兼容 Docker API 的容器运行时，官方支持 Docker Desktop、Linux 上的 Docker Engine 等。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "wiremock",
+      "context": "可借助 Testcontainers 模块在测试期间启动 WireMock 容器。"
+    }
+  ],
+  "summary": "在测试代码中按需启动并自动清理容器化依赖的多语言开源库。",
+  "description": "集成测试需要真实的数据库或消息队列，而共用一套测试环境会互相污染数据，换成内存数据库又可能与生产环境行为不同。Testcontainers 让测试代码自己用容器启动所需服务，每次运行得到一套独立、干净的依赖，结束后自动删除。\n\n## 工作过程\n\n测试开始前，库按指定镜像启动容器，把容器端口映射到宿主机的随机端口以避免冲突，再用等待策略确认服务真正可用，而不只是进程已经存在。测试通过库提供的主机名和端口建立连接。结束后，名为 Ryuk 的辅助容器按标签清理残留资源，即使测试进程异常退出也能生效。常用的数据库和消息代理有现成模块，其余服务可以用 `GenericContainer` 描述。\n\n## 适用与限制\n\n它有 Java、Go、.NET、Node.js、Python、Rust 等语言的实现，各版本的功能和进度并不完全一致。运行环境必须有兼容 Docker API 的容器运行时，受限的持续集成环境可能需要额外配置。拉取镜像和启动容器会增加时间，因此适合少量关键的集成测试，不适合替代单元测试。\n\n与直接写 Docker Compose 文件相比，它的长处是依赖的生命周期由测试代码控制。镜像标签应固定到明确版本，否则上游更新会让测试结果无故变化。\n\n## 参考\n\n- [Testcontainers：入门](https://testcontainers.com/getting-started/)\n- [Testcontainers for Java 文档](https://java.testcontainers.org/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://testcontainers.com/",
+  "abstraction_level": "framework_library",
+  "popular": 38
+}

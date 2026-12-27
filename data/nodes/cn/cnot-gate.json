@@ -1,0 +1,35 @@
+{
+  "id": "cnot-gate",
+  "name": "CNOT Gate",
+  "aliases": [
+    "受控非门",
+    "CNOT 门",
+    "CX 门",
+    "Controlled-NOT Gate",
+    "Controlled-X Gate",
+    "CX Gate"
+  ],
+  "abbreviation": "CNOT",
+  "type": "concept",
+  "domains": [
+    "quantum-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "quantum-computing-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "quantum-gate"
+    }
+  ],
+  "summary": "两比特量子门：控制比特为 1 时翻转目标比特。",
+  "description": "CNOT 门作用于一个控制比特和一个目标比特。控制比特是 |1⟩ 时翻转目标比特，是 |0⟩ 时什么都不做，写成式子是把 |a, b⟩ 变为 |a, a⊕b⟩，可以看作异或运算的可逆版本。连续施加两次便恢复原状。\n\n## 为什么离不开它\n\n单比特门无论怎样组合，都无法让原本独立的两个比特产生纠缠。CNOT 可以：控制比特处于叠加态时，两个比特的结果会关联在一起，Hadamard 门加 CNOT 就能制备贝尔态。Barenco 等人 1995 年的论文证明，全部单比特门加上 CNOT，足以精确构造任意多比特的幺正运算，它因此常被当作电路的基本部件。许多硬件并不直接提供 CNOT，而是用自身擅长的两比特门配合单比特门来合成。\n\n## 需要当心的细节\n\n- “控制比特不变”只在计算基下成立。若目标比特处于 |−⟩，相位会反过来作用到控制比特上，这称为相位回传，许多量子算法都用到它。\n- CNOT 不是复制机。它能复制基态的取值，却不能复制未知的叠加态。\n- 各软件的比特排序不同，同一个门的矩阵可能写得不一样。Qiskit 采用低位在前的约定，矩阵便与多数教科书有别。\n\n## 参考\n\n- [Elementary gates for quantum computation](https://arxiv.org/abs/quant-ph/9503016)\n- [IBM Quantum Documentation：CXGate](https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.CXGate)\n- [Microsoft Learn：Multiple-qubit Operations](https://learn.microsoft.com/en-us/azure/quantum/concepts-multiple-qubits)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 28
+}

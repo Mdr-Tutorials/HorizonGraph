@@ -1,0 +1,48 @@
+{
+  "id": "extended-kalman-filter",
+  "name": "Extended Kalman Filter",
+  "aliases": [
+    "扩展卡尔曼滤波",
+    "扩展卡尔曼滤波器",
+    "广义卡尔曼滤波"
+  ],
+  "abbreviation": "EKF",
+  "type": "concept",
+  "ecosystems": [
+    "robotics-ecosystem"
+  ],
+  "domains": [
+    "robotics",
+    "control-theory",
+    "signal-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "robotics-method"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "kalman-filter",
+      "context": "沿用预测—更新结构，把线性模型换成在当前估计处线性化的非线性模型。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "jacobian-matrix",
+      "context": "每一步用状态转移函数和观测函数的雅可比矩阵传播协方差并计算增益。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "taylor-series",
+      "context": "线性化来自一阶泰勒展开，高阶项被忽略。"
+    }
+  ],
+  "summary": "在当前估计处将非线性模型线性化，从而沿用卡尔曼递推的状态估计方法。",
+  "description": "机器人转弯时位置随航向角的正弦、余弦变化，雷达观测给出的是距离和角度，这些关系都不是线性的，标准卡尔曼滤波的前提因此不成立。扩展卡尔曼滤波（EKF）的办法是：在当前估计附近，用一阶泰勒展开把非线性函数近似成直线。\n\n预测时，状态本身直接代入非线性运动模型，协方差则借助该模型的雅可比矩阵传播。更新时，先用非线性观测模型算出“应当看到什么”，与真实测量相减得到新息，再用观测雅可比计算增益并修正估计。由于展开点随估计移动，两个雅可比矩阵每步都要重新求值。\n\n这种近似带来了代价。线性卡尔曼滤波在高斯噪声等条件下具有的最优性不再保证；若模型弯曲明显、初值偏差大或不确定度高，线性化误差会使协方差过于乐观，滤波器可能发散。手工推导雅可比也容易出错，工程上常用数值差分或自动微分核对。\n\n无迹卡尔曼滤波改用一组采样点传播分布，免去求导；粒子滤波能表示多峰分布，但计算量更大。航向角还须做周期归一化，否则 359° 与 1° 会被当作相差很远。EKF 仍广泛用于惯性与卫星定位融合、移动机器人定位和早期 SLAM 系统。\n\n## 参考\n\n- [威斯康星大学 CS 639：The Extended Kalman and Particle Filter](https://pages.cs.wisc.edu/~jphanna/teaching/26spring_cs639/documents/EKF-ParticleFilter-Notes.pdf)\n- [卡内基梅隆大学 16-385：Extended Kalman Filter](https://www.cs.cmu.edu/~16385/s17/Slides/16.4_Extended_Kalman_Filter.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 34
+}

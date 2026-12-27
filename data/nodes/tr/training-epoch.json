@@ -1,0 +1,33 @@
+{
+  "id": "training-epoch",
+  "name": "Epoch",
+  "aliases": [
+    "训练轮次",
+    "训练轮数",
+    "轮次",
+    "Training Epoch"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "dl-framework-ecosystem"
+  ],
+  "domains": [
+    "deep-learning",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    }
+  ],
+  "summary": "训练过程把整个训练集完整过一遍，记为一个轮次。",
+  "description": "训练神经网络时，很少只看一遍数据就停下。把训练集中的每个样本都用过一次，叫作一个 epoch。训练 20 个 epoch，就是让模型把同一份数据看 20 遍。\n\n## 与 step、iteration、batch 的换算\n\n数据通常分成小批量送入模型。处理一个批量并更新一次参数，称为一次迭代（iteration），也常叫一步（step）。假设有 1000 个样本、批大小为 50，那么一个 epoch 包含 1000 ÷ 50 = 20 次迭代，训练 10 个 epoch 共更新 200 次。使用梯度累积时，几个小批量才更新一次参数，“步”究竟按前向计算还是按参数更新计数，要看所用框架的约定。\n\n## 训练多少轮合适\n\n轮次是训练前设定的超参数。太少可能还没学到规律；太多则训练损失继续下降，验证集表现却开始变差。因此一般在每轮结束时做一次验证、保存检查点，并在验证指标不再改善时停止。比较两个实验时，只看轮次并不公平：数据量或批大小不同，同样的轮数对应的更新次数也不同。\n\n“至少看完一遍”并非铁律。GPT-3 按词元总量规划训练，论文列出的几个数据源中，有的被采样 3.4 遍，有的不到半遍。\n\n同一个英文词在别处含义不同：Unix epoch 指计时起点 1970 年 1 月 1 日，共识协议里的 epoch 指一段任期或时段，都与训练无关。\n\n## 参考\n\n- [Google 机器学习术语表：epoch](https://developers.google.com/machine-learning/glossary#epoch)\n- [Keras FAQ：sample、batch 与 epoch 的含义](https://keras.io/getting_started/faq/)\n- [Brown 等：Language Models are Few-Shot Learners（表 2.2）](https://arxiv.org/abs/2005.14165)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

@@ -1,0 +1,60 @@
+{
+  "id": "linear-quadratic-regulator",
+  "name": "Linear–Quadratic Regulator",
+  "abbreviation": "LQR",
+  "aliases": [
+    "线性二次型调节器",
+    "线性二次调节器",
+    "LQR",
+    "LQR 控制",
+    "Linear Quadratic Regulator"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "robotics-ecosystem",
+    "industrial-automation-ecosystem"
+  ],
+  "domains": [
+    "control-theory",
+    "mathematical-optimization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "robotics-method"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "state-space-representation",
+      "context": "以线性状态空间模型描述对象，并要求能取得全部状态或其估计。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dynamic-programming",
+      "context": "假设最优代价是状态的二次函数，代入最优性方程即可推出反馈增益。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "feedback-control",
+      "context": "无穷时域下得到的最优输入是当前状态乘以固定增益矩阵，构成状态反馈。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "model-predictive-control",
+      "context": "对象为线性、代价为二次、没有约束且时域趋于无穷时，两者等价；需要显式处理约束时多选 MPC，算力有限时多选 LQR。"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "optimal-control",
+      "context": "系统为线性、代价为二次型时的特例，可得到状态反馈形式的解。"
+    }
+  ],
+  "summary": "对线性系统最小化二次代价，得到状态反馈增益的最优控制方法。",
+  "description": "线性二次型调节器解决这样的问题：系统可以用线性模型描述，既希望状态尽快回到零点，又不想动用过大的控制量，应该怎样取舍。它把两种愿望写成一个代价：状态偏差的平方乘以权重 Q，加上控制量的平方乘以权重 R，再对时间累加。\n\n## 结果为何好用\n\n一般的最优控制问题很难求解，这里却有简洁答案：在时域取无穷长的常用情形下，最优控制就是 u = −Kx，即把当前状态乘以一个固定矩阵。矩阵 K 由代数黎卡提方程算出，离线求一次即可，运行时只做一次矩阵乘法。在模型可镇定、权重选取合适等条件下，所得闭环是稳定的。\n\n## 怎样调参\n\n设计者不直接挑选增益，而是调整 Q 与 R。加大 Q 会更快消除偏差，代价是动作更猛；加大 R 则更节省控制量，响应变慢。这里的“最优”只针对所写的代价，权重不合理，结果也不会合理。\n\n## 局限与延伸\n\nLQR 不处理执行器饱和等约束，有约束时常改用模型预测控制。它默认能得到全部状态，实际中往往先用卡尔曼滤波估计，两者结合称为 LQG。对非线性系统，可以在平衡点或轨迹附近线性化后使用，但保证只在附近有效。\n\n## 参考\n\n- [Åström 与 Murray：状态反馈（含 LQR 与黎卡提方程）](https://fbswiki.org/wiki/index.php/State_Feedback)\n- [Murray：Optimization-Based Control（最优控制与 LQR 章节）](https://fbswiki.org/wiki/index.php/OBC)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 26
+}

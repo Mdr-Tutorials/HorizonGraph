@@ -1,0 +1,42 @@
+{
+  "id": "rendering-equation",
+  "name": "Rendering Equation",
+  "aliases": [
+    "渲染方程",
+    "绘制方程",
+    "光传输方程",
+    "Light Transport Equation"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "graphics_gaming"
+  ],
+  "domains": [
+    "graphics",
+    "real-time-rendering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "real-time-rendering-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "brdf",
+      "context": "积分核中的反射分布描述材质把某一方向的入射光送往观察方向的比例。"
+    },
+    {
+      "relation_type": "governs",
+      "target_id": "global-illumination",
+      "context": "给出直射与多次反弹光共同满足的平衡条件，各种全局光照算法都在求它的近似解。"
+    }
+  ],
+  "summary": "描述表面出射光等于自发光加反射光的积分方程。",
+  "description": "站在能量的角度看，一个表面点朝某个方向送出的光只有两个来源：它自己发的光，以及它把别处来的光反射过来的部分。渲染方程把这句话写成式子：\n\n`出射辐射度 = 自发光 + ∫ 反射分布 × 入射辐射度 × 余弦因子`\n\n积分遍历表面上方所有入射方向。反射分布由材质决定，通常以 BRDF 表示；余弦因子反映斜射的光摊到更大面积上。James Kajiya 在 SIGGRAPH 1986 以此为题发表论文，把当时的多种渲染算法解释成同一方程的不同近似。PBRT 一书称它为光传输方程。\n\n## 为什么难解\n\n未知量同时出现在等号两边：某点的入射光，正是另一点的出射光，而那一点又取决于其他点。逐层代入，就得到直射、一次反弹、两次反弹直至无穷的序列。再加上任意形状与遮挡，除极简单的情形外，写不出解析解。\n\n光照技术可以按“舍掉了什么”来理解：直接光照只保留第一次反弹；辐射度方法假定所有表面都是漫反射；基于物理的实时渲染保留材质项，再用预计算替代大部分积分。\n\n## 适用范围\n\n它属于几何光学近似，假设光已达到稳定分布。Kajiya 在原文中说明，方程没有记录相位，因此不能处理衍射，也假定表面之间的介质不参与散射。雾、烟与次表面散射需要另外的扩展形式。它说明正确答案应满足什么条件，本身并不给出求解算法。\n\n## 参考\n\n- [James T. Kajiya：The Rendering Equation（课程存档）](https://www.cse.chalmers.se/edu/year/2011/course/TDA361/2007/rend_eq.pdf)\n- [PBRT 第 4 版：The Light Transport Equation](https://pbr-book.org/4ed/Light_Transport_I_Surface_Reflection/The_Light_Transport_Equation)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 33
+}

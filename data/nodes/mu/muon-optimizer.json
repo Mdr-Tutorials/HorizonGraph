@@ -1,0 +1,37 @@
+{
+  "id": "muon-optimizer",
+  "name": "Muon",
+  "aliases": [
+    "Muon 优化器",
+    "MomentUm Orthogonalized by Newton-Schulz"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "open-source-ai-ecosystem",
+    "dl-framework-ecosystem"
+  ],
+  "domains": [
+    "deep-learning",
+    "mathematical-optimization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "momentum-optimizer",
+      "context": "先按动量法累积梯度，再对得到的更新矩阵做近似正交化。"
+    }
+  ],
+  "summary": "对隐藏层权重更新做近似正交化的神经网络优化器。",
+  "description": "Muon 针对神经网络隐藏层的二维权重矩阵设计。提出者 Keller Jordan 观察到，动量法和 Adam 在 Transformer 上给出的更新矩阵往往接近低秩，少数方向占去绝大部分幅度；他推测，那些幅度很小的“稀有方向”对学习同样重要。\n\n它先照常计算带动量的更新，再对这个矩阵做几步 Newton–Schulz 迭代，把它变成近似的半正交矩阵，相当于让各个奇异值都靠近 1，被压制的方向由此得到放大。直接做奇异值分解也能达到目的，但速度太慢；迭代只用到矩阵乘法，更适合加速器。这一设计发表在他 2024 年 12 月的文章中。\n\n标量、向量参数以及输入层和输出层不适用这种处理，一般仍由 AdamW 等常规方法更新，所以实际训练常常同时使用两个优化器。扩展到更大的语言模型时，月之暗面的研究发现加入权重衰减、按参数调整更新幅度很关键。文中报告的加速来自特定模型与调参条件，不能直接外推到所有任务。名称取自“由 Newton–Schulz 正交化的动量”，与粒子物理中的 μ 子无关。\n\n## 参考\n\n- [Keller Jordan：Muon: An optimizer for hidden layers in neural networks](https://kellerjordan.github.io/posts/muon/)\n- [Muon is Scalable for LLM Training](https://arxiv.org/abs/2502.16982)\n- [PyTorch 文档：Muon](https://docs.pytorch.org/docs/2.16/generated/torch.optim.Muon.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://kellerjordan.github.io/posts/muon/",
+  "abstraction_level": "theoretical",
+  "popular": 18
+}

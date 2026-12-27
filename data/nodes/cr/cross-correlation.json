@@ -1,0 +1,36 @@
+{
+  "id": "cross-correlation",
+  "name": "Cross-Correlation",
+  "aliases": [
+    "互相关",
+    "互相关函数",
+    "交叉相关",
+    "滑动点积"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "signal-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "signal-processing-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "fast-fourier-transform",
+      "context": "序列较长时，先变换到频域，将一方取共轭后相乘再逆变换，比逐点求和快。"
+    }
+  ],
+  "summary": "衡量两个信号在不同相对位移下相似程度的运算。",
+  "description": "声音先后到达两个麦克风，怎样知道相差多少时间？把其中一路逐点平移，每移一步就与另一路对应相乘再求和，和最大的那个位移就是最可能的时间差。这种“边滑动边比较”的运算就是互相关，结果是一个随位移变化的序列。\n\n## 与卷积只差一次翻转\n\n离散互相关可写作“对 l 求和 x[l] · y*[l − k]”，其中星号表示复共轭，k 是位移。卷积也是滑动乘加，但会先把其中一个序列前后翻转。因此卷积满足交换律，互相关交换两个输入后，结果会左右翻转并取共轭。各资料对位移的正负号约定不同，使用软件时应先用已知延迟的信号验证方向。\n\n深度学习里的“卷积层”往往并不翻转卷积核，PyTorch 文档就写明 Conv2d 计算的是互相关。卷积核由训练得到，翻不翻转不影响表达能力，但把权重搬到严格按卷积定义的库里时必须留意。\n\n## 应用与归一化\n\n用已知波形去匹配含噪信号，称为匹配滤波，是雷达和通信检测回波、同步码的常见手段。信号与自身做互相关，就是自相关。\n\n原始互相关的数值受信号幅度影响，数值大未必更相似；比较不同片段时通常要去均值并归一化。统计学中的皮尔逊相关系数只给出一个介于 −1 与 1 的数，不包含位移这一维度。\n\n## 参考\n\n- [SciPy 文档：signal.correlate 的定义](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.correlate.html)\n- [J. O. Smith：匹配滤波与互相关](https://ccrma.stanford.edu/~jos/mdft/Matched_Filtering.html)\n- [PyTorch 文档：Conv2d](https://docs.pytorch.org/docs/2.9/generated/torch.nn.Conv2d.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

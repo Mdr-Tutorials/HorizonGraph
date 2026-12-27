@@ -1,0 +1,35 @@
+{
+  "id": "merge-conflict",
+  "name": "Merge Conflict",
+  "aliases": [
+    "合并冲突",
+    "代码冲突"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "git-ecosystem",
+    "devops_tooling"
+  ],
+  "domains": [
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "version-control-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "version-control",
+      "context": "只在版本控制系统合并并行修改时才会出现，是合并过程的一种结果。"
+    }
+  ],
+  "summary": "两条开发线对同一处做了不同修改，工具无法自动取舍而需人工决定。",
+  "description": "合并冲突发生在版本控制系统整合两条开发线的时候。两个人分别改了同一段代码，工具不知道该留哪一份，便停下来交给人判断。它并不意味着仓库损坏，只表示这里需要一个决定。\n\n## 怎样产生\n\n常见的合并方式是三方合并：找到两边的共同祖先，再分别比较两边相对祖先改了什么。只有一边改过的地方直接采用，两边改在不同位置也能自动合并；两边以不同方式改了同一区域，或者一边修改、另一边删除了同一个文件，就会报告冲突。\n\nGit 会在文件里插入标记：`<<<<<<<` 与 `=======` 之间是当前分支的内容，`=======` 与 `>>>>>>>` 之间是对方的内容。把配置改为 `diff3` 风格，还能看到共同祖先的原文，更容易看清双方的意图。编辑成正确结果、删掉标记、`git add` 之后再提交，合并就完成了；想放弃可以用 `git merge --abort`。\n\n## 没有冲突不等于正确\n\n工具只比较文本，不理解含义。一个人给函数改名，另一个人在别处新增了对旧名字的调用，两处改动互不重叠，合并会顺利通过，程序却无法编译或在运行时出错。Martin Fowler 把这种情况称为语义冲突，它要靠合并后的构建与测试来发现。\n\n减少冲突最有效的办法是缩短分支存在的时间，小步提交、经常与主干同步；大范围格式化也应单独提交，不与功能改动混在一起。\n\n## 参考\n\n- [Git 文档：git-merge 的冲突呈现与解决](https://git-scm.com/docs/git-merge)\n- [Pro Git：Basic Branching and Merging](https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging)\n- [Martin Fowler：Patterns for Managing Source Code Branches](https://martinfowler.com/articles/branching-patterns.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "application_tool",
+  "popular": 42
+}

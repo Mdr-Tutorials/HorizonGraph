@@ -1,0 +1,59 @@
+{
+  "id": "cudf",
+  "name": "cuDF",
+  "aliases": [
+    "cuDF GPU 数据框库",
+    "RAPIDS cuDF",
+    "NVIDIA cuDF",
+    "libcudf"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "gpu-computing",
+    "python-ecosystem",
+    "ai_data_science"
+  ],
+  "domains": [
+    "data-engineering",
+    "high-performance-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-data-library"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "nvidia"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "arrow",
+      "context": "libcudf 的数据结构遵循 Apache Arrow 的列式内存规范。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "cuda",
+      "context": "底层 libcudf 是用 CUDA C++ 编写的表格算法库，需要 NVIDIA GPU 环境。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "pandas",
+      "context": "cudf.pandas 模式拦截 pandas 调用，GPU 不支持的操作自动回退到 pandas 执行。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "polars",
+      "context": "cudf-polars 为 Polars 提供 GPU 执行引擎。"
+    }
+  ],
+  "summary": "在 NVIDIA GPU 上处理表格数据的 DataFrame 库。",
+  "description": "cuDF 把筛选、连接、分组聚合这类表格运算搬到 GPU 上执行，供数据量大到 pandas 单机处理偏慢的场景使用。官方给出的读音近似“KOO-dee-eff”，代码采用 Apache 2.0 许可证。\n\n## 组成\n\n最底层是 CUDA C++ 库 libcudf，数据按 Apache Arrow 兼容的列式结构存放；pylibcudf 用 Cython 把它暴露给 Python；再往上才是接口仿照 pandas 的 cudf。同一套底座还支撑着 Polars 的 GPU 引擎、面向多 GPU 的 dask-cudf，以及 Apache Spark 的加速插件。\n\n已有的 pandas 代码不一定要改写。加载 cudf.pandas 后，import pandas 的写法保持原样，能在 GPU 上跑的操作走 GPU，其余回退到 CPU 上的 pandas。\n\n## RAPIDS 是什么\n\ncuDF 出自 NVIDIA 的开源数据科学套件 RAPIDS，同一套件里还有做机器学习的 cuML 和做图分析的 cuGraph。NVIDIA 现在的文档把这些库归入 CUDA-X for Data Science，旧资料中的 RAPIDS 名称与文档网址仍很常见。\n\n## 使用边界\n\n加速效果取决于运算类型和数据规模。频繁回退到 CPU 会带来数据搬运，逐行调用任意 Python 函数的 apply 就属于容易回退的写法。没有 NVIDIA GPU 时，这个库不适用。\n\n## 参考\n\n- [NVIDIA cuDF 文档](https://docs.nvidia.com/cudf/latest/)\n- [cudf.pandas 说明](https://docs.nvidia.com/cudf/latest/cudf_pandas/)\n- [CUDA-X 数据科学库概览](https://developer.nvidia.com/topics/ai/data-science/cuda-x-for-data-science)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://docs.nvidia.com/cudf/latest/",
+  "abstraction_level": "framework_library",
+  "popular": 32
+}

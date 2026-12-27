@@ -1,0 +1,37 @@
+{
+  "id": "utxo",
+  "name": "Unspent Transaction Output",
+  "abbreviation": "UTXO",
+  "aliases": [
+    "未花费交易输出",
+    "UTXO",
+    "未使用交易输出",
+    "UTXO 模型"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "web3-blockchain-ecosystem"
+  ],
+  "domains": [
+    "blockchain-and-web3"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "blockchain-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "digital-signature",
+      "context": "常见的输出脚本要求花费者用对应私钥给出有效签名，才能解锁这笔金额。"
+    }
+  ],
+  "summary": "已生成但尚未被后续交易花掉的输出，是比特币的记账单位。",
+  "description": "UTXO 是“未花费的交易输出”。比特币账本里没有“某人余额 0.8”这样的字段，只有一笔笔由过去交易产生、还没被花掉的金额，每笔都附带花费条件。钱包显示的余额，是把自己能解锁的 UTXO 加总得到的。\n\n## 像用整张钞票付款\n\n假设小王有一个 1 枚币的 UTXO，要付给小李 0.3 枚。交易必须把 1 枚整笔花掉，生成两个新输出：0.3 枚给小李，另外 0.699 枚作为找零回到小王的地址。输入比输出多出的 0.001 枚就是手续费。旧输出从此作废，两个新输出成为后续交易可以使用的 UTXO。\n\n## 为什么这样设计\n\n一个输出只能被引用一次，节点只需查它是否还在未花费集合中，就能识别双花。互不相干的输出之间没有先后依赖，便于并行验证。钱包也可以每次使用新地址找零，减少地址重复。\n\n## 与账户模型对照\n\n以太坊给每个地址维护余额和交易计数，转账就是一处减、一处加，更接近银行账户，也便于智能合约保存持续变化的状态。UTXO 模型则把状态拆成独立的“零钱”。代价是钱包要挑选输入，零碎输出太多时交易体积变大、手续费上升，表达复杂的共享状态也较费力。\n\n别把 UTXO 当成比特币的最小单位：最小单位是聪，一个 UTXO 可以是任意数量的聪。矿工获得的 coinbase 输出还要等待成熟后才能花费。\n\n## 参考\n\n- [Bitcoin 开发者指南：Transactions](https://developer.bitcoin.org/devguide/transactions.html)\n- [Bitcoin 开发者指南：Block Chain](https://developer.bitcoin.org/devguide/block_chain.html)\n- [ethereum.org：Ethereum accounts](https://ethereum.org/developers/docs/accounts/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 32
+}

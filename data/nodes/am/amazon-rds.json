@@ -1,0 +1,51 @@
+{
+  "id": "amazon-rds",
+  "name": "Amazon Relational Database Service",
+  "abbreviation": "RDS",
+  "aliases": [
+    "亚马逊关系数据库服务",
+    "Amazon RDS",
+    "AWS RDS",
+    "RDS"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "database-ecosystem",
+    "public-cloud-ecosystem"
+  ],
+  "domains": [
+    "databases",
+    "cloud-infrastructure"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-product"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "aws",
+      "context": "由亚马逊云科技开发并运营。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "read-replicas",
+      "context": "通过异步复制创建只读副本，用来分担查询压力。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "availability-zone",
+      "context": "多可用区部署把同步备库放在另一个可用区，主库故障时切换过去。"
+    }
+  ],
+  "summary": "AWS 代管安装、备份与补丁的关系型数据库云服务。",
+  "description": "自己维护一台数据库服务器，要装系统、装软件、打补丁、做备份，还得准备备机。Amazon RDS 把这些工作接过去：用户选好引擎、机型和存储，得到一个可以直接连接的数据库地址。它于 2009 年 10 月 27 日推出，最初只支持 MySQL。\n\nRDS 本身不是一种新数据库，而是托管现有引擎的服务，可选 MySQL、MariaDB、PostgreSQL、Oracle、SQL Server 和 Db2。AWS 自研的 Aurora 也归在 RDS 之下，但架构不同，有单独的文档。基本单位叫 DB 实例，应用用原来的客户端和驱动就能连接。\n\n## 高可用与读扩展是两回事\n\n多可用区部署会在另一个可用区维护一份同步备库，主库出故障时切换过去，它的目的是减少停机。需要注意，单备库形式的备库平时不接受读请求。想分担查询压力，应该另建只读副本，它采用异步复制，数据可能略有滞后。\n\n## 哪些事仍归用户\n\n按照 AWS 的责任划分，操作系统、数据库软件的安装与补丁、备份等由服务方负责，查询调优和表结构设计仍是用户自己的事，慢 SQL 不会因为上了云就自动变快。与在云主机上自建相比，RDS 省去大量运维工作，代价是控制权变小。若依赖特殊的系统配置，或引擎版本不在支持范围内，自建可能更合适。\n\n## 参考\n\n- [Amazon RDS 用户指南：什么是 Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html)\n- [Amazon RDS 用户指南：多可用区实例部署](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html)\n- [AWS 公告：推出 Amazon RDS（2009）](https://aws.amazon.com/about-aws/whats-new/2009/10/27/introducing-amazon-relational-database-service/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "first_released": "2009-10-27",
+  "official_site": "https://aws.amazon.com/rds/",
+  "abstraction_level": "application_tool",
+  "popular": 50
+}

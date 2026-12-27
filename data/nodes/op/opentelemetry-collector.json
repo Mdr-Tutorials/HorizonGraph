@@ -1,0 +1,47 @@
+{
+  "id": "opentelemetry-collector",
+  "name": "OpenTelemetry Collector",
+  "aliases": [
+    "OpenTelemetry 采集器",
+    "OTel Collector",
+    "otelcol"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "cloud_native",
+    "devops_tooling"
+  ],
+  "domains": [
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "opentelemetry",
+      "context": "是 OpenTelemetry 项目中负责接收、处理和导出遥测数据的独立程序。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "opentelemetry-protocol",
+      "context": "OTLP 接收器与导出器是它收发数据的常用入口和出口。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "prometheus",
+      "context": "可抓取 Prometheus 格式的指标，也可向其导出指标。"
+    }
+  ],
+  "summary": "厂商中立的遥测中转程序，接收、处理并导出追踪、指标与日志。",
+  "description": "如果每个服务都直接把监控数据发给后端，更换后端就要改动所有服务，重试、加密、脱敏也得各写一遍。OpenTelemetry Collector 把这些事集中到一个独立程序里：应用只管尽快把数据交出来，其余由它处理。\n\n## 管道\n\n配置的核心是管道，每条管道对应追踪、指标、日志中的一种数据：\n\n- 接收器监听端口，或主动抓取数据。\n- 处理器依次加工，例如限制内存、过滤、采样。\n- 导出器把结果送往一个或多个后端，每个导出器都会得到一份数据。\n\n同一个接收器可以供多条管道使用，因此能让一份数据分别走不同的加工路线。某个组件若不支持管道的数据类型，加载配置时就会报错。\n\n## 怎样部署\n\n它可以作为代理贴近应用运行，也可以作为网关集中接收，还能两层串联。官方提供 Core、Contrib、Kubernetes 等多种发行版，内含组件不同；需要精简或添加自定义组件时，可用构建器生成自己的版本。各组件的成熟度并不一致，上线前要查看对应的稳定性标注。\n\n它不存储也不展示数据，仍需搭配后端。小规模试用时，应用直接发往后端也完全可行，只是官方一般建议在服务旁边放一个 Collector。\n\n## 参考\n\n- [OpenTelemetry：Collector](https://opentelemetry.io/docs/collector/)\n- [OpenTelemetry：Collector 架构](https://opentelemetry.io/docs/collector/architecture/)\n- [OpenTelemetry：Collector 发行版](https://opentelemetry.io/docs/collector/distributions/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://opentelemetry.io/docs/collector/",
+  "abstraction_level": "application_tool",
+  "popular": 18
+}

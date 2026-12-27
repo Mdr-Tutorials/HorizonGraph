@@ -1,0 +1,38 @@
+{
+  "id": "covering-index",
+  "name": "Covering Index",
+  "aliases": [
+    "覆盖索引",
+    "索引覆盖"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "domains": [
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "database-indexes"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "composite-index",
+      "context": "常见做法是建多列索引，把只需返回、不参与查找的列放在末尾，使查询所需的列凑齐。"
+    }
+  ],
+  "summary": "已包含某个查询所需全部列的索引，查询不必再读取表中的行。",
+  "description": "一次普通的索引查询分两步：先在索引里找到匹配项，再回到表里取其他列。第二步常常是大量随机读取。如果查询用到的列全都在索引里，第二步就可以省掉，此时这个索引对该查询而言就是覆盖索引。\n\n因此，“覆盖”描述的是索引与查询之间的关系，而不是一种特殊的存储结构。同一个 (x, y) 索引，能覆盖 `SELECT y FROM tab WHERE x = 'key'`，却覆盖不了还要返回 z 的查询。这也是 `SELECT *` 难以受益的原因。\n\n## 怎样构造\n\n可以把要返回的列追加为联合索引的末尾列；PostgreSQL 和 SQL Server 还支持把它们作为非键列附加进索引，两者都用 INCLUDE 子句声明。非键列不参与排序与唯一性判断，只是随索引项一起存放。\n\n## 不一定省掉读表\n\nPostgreSQL 的索引项不保存行的可见性信息，仅索引扫描要先查可见性映射；对应的数据页近期被改过，就仍得访问表。所以它对很少变动的数据更有效。附加的列也会重复占用空间并撑大索引，宽列尤其要谨慎。在 MySQL 中，执行计划的 Extra 列出现 Using index，表示本次只读了索引。\n\n## 参考\n\n- [PostgreSQL 文档：仅索引扫描与覆盖索引](https://www.postgresql.org/docs/current/indexes-index-only-scans.html)\n- [MySQL 8.4 手册：EXPLAIN 输出格式](https://dev.mysql.com/doc/refman/8.4/en/explain-output.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 30
+}

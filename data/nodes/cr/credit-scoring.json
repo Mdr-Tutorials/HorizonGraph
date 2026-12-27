@@ -1,0 +1,42 @@
+{
+  "id": "credit-scoring",
+  "name": "Credit Scoring",
+  "aliases": [
+    "信用评分",
+    "信用打分",
+    "评分卡",
+    "Credit Scorecard"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "fintech-ecosystem",
+    "ai_data_science"
+  ],
+  "domains": [
+    "financial-risk-management"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "finance-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "logistic-regression",
+      "context": "以违约与否为标签估计概率，再把系数换算成评分卡分值，是常见的建模方法。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "roc-auc",
+      "context": "衡量评分把好、坏客户排开的能力，不依赖某个审批阈值。"
+    }
+  ],
+  "summary": "用统计模型把借款人的违约可能性折算成可比较的分数。",
+  "description": "信用评分用统计方法把信贷申请人归入“好”“坏”风险类别，或者给出一个代表还款可能性的分数。放贷机构要在信息不全时对大量申请快速、一致地作决定，评分让审批、定价和授信额度有了统一依据，取代逐笔凭经验判断。\n\n典型流程是：选取一批历史客户，定义观察期和“坏客户”口径（例如逾期超过若干天），用当时已有的还款记录、负债水平、信用历史长度等变量训练模型，再把输出映射成分数，并由业务方设定通过线。逻辑回归因易于解释、便于做成评分卡而长期流行，树模型等方法也有应用。\n\n## 建模难点\n\n- 样本偏差：只有获批的人才有还款表现，被拒者的结果看不到，直接训练会偏离真实申请人群，处理这一问题的做法称为拒绝推断。\n- 时间漂移：经济环境和客群会变，模型上线后要持续监控分数分布和实际违约率。\n- 解释义务：在美国，《平等信用机会法》的实施细则 B 条例要求放贷方直接或应请求说明拒贷的具体理由，条文没有为使用复杂模型的情形设例外。\n\n## 边界\n\n分数是概率性预测，不是对个人品行的评价；同一个人在不同机构、不同模型下分数可以不同。它主要针对个人或小企业等批量客户，与评级机构对债券发行人的信用评级也不是一回事。\n\n## 参考\n\n- [Hand 与 Henley：消费信贷评分的统计分类方法综述](https://econpapers.repec.org/RePEc:bla:jorssa:v:160:y:1997:i:3:p:523-541)\n- [CFPB：What is a credit score?](https://www.consumerfinance.gov/ask-cfpb/what-is-a-credit-score-en-315/)\n- [美国 B 条例 12 CFR § 1002.9：拒贷通知与具体理由](https://www.law.cornell.edu/cfr/text/12/1002.9)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 64
+}

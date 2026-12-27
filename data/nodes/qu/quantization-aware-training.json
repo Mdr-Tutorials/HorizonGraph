@@ -1,0 +1,36 @@
+{
+  "id": "quantization-aware-training",
+  "name": "Quantization-Aware Training",
+  "abbreviation": "QAT",
+  "aliases": [
+    "量化感知训练",
+    "QAT"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "dl-framework-ecosystem"
+  ],
+  "domains": [
+    "deep-learning",
+    "edge-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "quantization"
+    }
+  ],
+  "summary": "训练时就模拟低比特误差，让模型提前适应量化。",
+  "description": "把训练好的 32 位浮点模型直接压到 8 位甚至 4 位，舍入误差可能让准确率下降。量化感知训练的思路是把这种误差提前放进训练过程：模型在“假装已经量化”的条件下继续更新，最终学到对舍入不那么敏感的权重。\n\n## 伪量化与直通估计\n\n前向计算时，权重和激活先被舍入到低比特网格，再换算回浮点数，这一步常叫伪量化。麻烦在于舍入函数几乎处处导数为零，梯度传不回去。常见办法是直通估计器：反向传播时忽略舍入，把梯度原样传给它的输入。这是一种启发式近似，并非真正的导数。训练期间参与更新的仍是浮点权重，导出部署时才由后续工具生成真正的整数模型。\n\n## 什么时候值得用\n\n与之相对的是训练后量化，它不改动训练，只需少量校准数据，甚至完全不需要数据。TensorFlow 的官方指南建议先试训练后量化，因为更省事；精度不够时再考虑 QAT。Google 2018 年的白皮书针对卷积网络给出过一组参考：8 位训练后量化的准确率与浮点模型相差在 2% 以内，QAT 可把差距缩小到 1%；权重降到 4 位时，QAT 的损失在 2% 到 10% 之间，小模型掉得更多。\n\nQAT 也不等于用低精度训练：混合精度训练是为了加快训练本身，QAT 的目标是部署后的推理模型。\n\n## 参考\n\n- [TensorFlow：Quantization aware training 指南](https://www.tensorflow.org/model_optimization/guide/quantization/training)\n- [Krishnamoorthi：卷积网络量化白皮书](https://arxiv.org/abs/1806.08342)\n- [Bengio 等：直通估计器](https://arxiv.org/abs/1308.3432)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

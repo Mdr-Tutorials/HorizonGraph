@@ -1,0 +1,46 @@
+{
+  "id": "iast",
+  "name": "Interactive Application Security Testing",
+  "aliases": [
+    "交互式应用安全测试",
+    "交互式应用安全检测"
+  ],
+  "abbreviation": "IAST",
+  "type": "concept",
+  "ecosystems": [
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "software-testing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "security-testing",
+      "context": "借助应用内部的插桩来发现漏洞的一种安全测试方法。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dynamic-program-analysis",
+      "context": "在运行中的应用内部布置探针，随测试流量观察实际的数据流与调用。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "sast",
+      "context": "SAST 不运行程序、直接分析代码；IAST 只观察实际执行到的路径。"
+    }
+  ],
+  "summary": "在运行的应用内部插桩，边测试边发现漏洞的方法。",
+  "description": "从外面扫描应用，只能看到输入和输出；只读源代码，又不清楚运行时究竟发生了什么。交互式应用安全测试取两者之间：把传感器装进应用，在功能测试或人工点击触发代码时，从内部观察请求怎样流经各层。\n\nNIST SP 800-53 的 SA-11(9) 控制项称它为“基于插桩”的测试，可以利用代码、用户交互、库、框架、后端连接和配置等信息。举例来说，传感器发现某个请求参数未经处理就拼进数据库语句，便能报告注入风险，并指出对应的代码位置。\n\n## 三种方法怎么选\n\n- 静态测试（SAST）不必运行，适合在编码阶段使用，但缺少运行时信息，误报往往较多。\n- 动态测试（DAST）不挑语言，从外部发起请求，却难以指明问题出在哪一行。\n- 交互式测试兼有运行时上下文和代码位置，可以搭在已有的自动化测试上。\n\n## 它的盲区\n\n“交互”是关键限制：没有被执行到的功能，传感器什么也看不到，因此效果取决于测试覆盖率。插桩依赖语言和运行时，需要确认是否支持所用的技术栈；它也会带来性能开销，多数团队放在测试环境使用。\n\n运行时应用自保护（RASP）同样在应用内部插桩，但目的不同：IAST 用于找出漏洞、交给开发者修复，RASP 则在生产环境中拦截攻击。\n\n## 参考\n\n- [OWASP DevSecOps 指南：Interactive Application Security Testing](https://owasp.org/www-project-devsecops-guideline/latest/02c-Interactive-Application-Security-Testing)\n- [CSF Tools：NIST SP 800-53 SA-11(9)](https://csf.tools/reference/nist-sp-800-53/r5/sa/sa-11/sa-11-9/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 18
+}

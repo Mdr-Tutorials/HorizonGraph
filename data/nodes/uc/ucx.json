@@ -1,0 +1,45 @@
+{
+  "id": "ucx",
+  "name": "Unified Communication X",
+  "abbreviation": "UCX",
+  "aliases": [
+    "UCX 统一通信框架",
+    "UCX",
+    "OpenUCX"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "native-cpp-ecosystem",
+    "gpu-computing",
+    "networking_security"
+  ],
+  "domains": [
+    "high-performance-computing",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "systems-and-networking-library"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "rdma",
+      "context": "在支持的网卡上利用 RDMA 等硬件卸载能力完成远端内存读写，减少软件开销。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "infiniband",
+      "context": "把 InfiniBand 作为主要传输之一，由底层传输层直接驱动。"
+    }
+  ],
+  "summary": "为 MPI 等并行编程模型提供统一高速通信接口的开源框架。",
+  "description": "高性能计算的网络五花八门：InfiniBand、RoCE、Omni-Path、Cray 专有互连、节点内共享内存，再加上 GPU 显存。如果 MPI、OpenSHMEM 这些上层库各自去适配每一种硬件，会有大量重复劳动。UCX 把这部分抽出来做成公共底座，由厂商、国家实验室和高校共同维护，属于 UCF 联盟的项目，采用 BSD-3-Clause 许可证。\n\n## 分层结构\n\n- UCP 是高层协议，上层库通常调用它。它负责选择传输方式、消息分片、多网卡并用，提供标签匹配、远端内存访问、原子操作和活动消息等语义。\n- UCT 是传输层，屏蔽硬件差异。它按消息大小提供三种发送方式：小消息直接写入，中等消息先拷进中转缓冲区，大消息走零拷贝。\n- UCS 是公共工具集，UCM 负责拦截内存分配与释放，供注册缓存使用。\n\n## 容易混淆的地方\n\nUCX 不是驱动，它依赖厂商已装好的驱动程序。它也不是 MPI 的替代品，普通应用一般继续写 MPI，由 MPI 实现在编译或运行时选用 UCX。它与 GASNet 的定位也不同：后者面向 PGAS 模型，提供对称内存管理和运行时环境，这些不在 UCX 的范围内。\n\n实际部署中的性能问题常出在传输选择上，排查时应先确认它是否真的用到了预期的网卡，而没有退回 TCP。\n\n## 参考\n\n- [OpenUCX 文档：Frequently Asked Questions](https://openucx.readthedocs.io/en/master/faq.html)\n- [UCX 官方仓库：架构与支持的传输](https://github.com/openucx/ucx)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://openucx.org/",
+  "abstraction_level": "framework_library",
+  "popular": 12
+}

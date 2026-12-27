@@ -1,0 +1,45 @@
+{
+  "id": "principle-of-locality",
+  "name": "Principle of Locality",
+  "aliases": [
+    "局部性原理",
+    "程序局部性原理",
+    "访问局部性",
+    "时间局部性",
+    "空间局部性",
+    "Locality of Reference"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot",
+    "operating_systems"
+  ],
+  "domains": [
+    "computer-architecture",
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "computer-architecture"
+    },
+    {
+      "relation_type": "governs",
+      "target_id": "cache-miss",
+      "context": "访问越集中，数据越可能还留在缓存里；局部性差的程序未命中明显增多。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "page-replacement-algorithm",
+      "context": "用过去的访问推测未来会用哪些页，其依据就是时间局部性。"
+    }
+  ],
+  "summary": "程序在一段时间内倾向于集中访问少量数据和指令的规律。",
+  "description": "程序运行时并不会均匀地访问所有内存，而是在一段时间里反复使用其中一小部分。这个观察叫局部性原理。正因为有它，用一小块快速存储保存“最近常用”的内容，就能让又大又慢的存储显得很快。\n\n## 两种表现\n\n- 时间局部性：刚用过的内容很可能马上再用，如循环体里的指令、累加变量。\n- 空间局部性：用过某个地址后，附近的地址也可能很快用到，如顺序遍历数组、逐条执行的指令。\n\n缓存保留最近访问的数据，利用的是前者；每次取回一整行、提前预取相邻数据，利用的是后者。\n\n## 来历与应用\n\n据 Peter Denning 回顾，这一认识源于让早期虚拟内存变得可用的努力。他在 1966 年提出工作集，用最近一段时间内访问过的页面来描述程序当前需要多少内存，并用它解释和防止颠簸。此后同一思路扩展到处理器缓存、磁盘缓存、数据库缓冲和网页缓存。\n\n## 写代码时的含义\n\nC 语言的二维数组按行存放，按行遍历会连续命中，按列遍历则每次跳过一整行。两段代码计算量相同，速度可能相差很多。链表节点散落各处，遍历时也常比数组慢。\n\n局部性是统计上的倾向，不是保证。随机查找大哈希表、图遍历等访问模式局部性较弱，缓存帮助有限；一次性扫描大文件还可能把有用的数据挤出缓存。\n\n## 参考\n\n- [Peter J. Denning：The Locality Principle，CACM 2005](https://denninginstitute.com/pjd/PUBS/CACMcols/cacmJul05.pdf)\n- [普林斯顿大学 COS/ELE 375：Memory Caching](https://www.cs.princeton.edu/courses/archive/fall15/cos375/lectures/16-Cache.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 5,
+  "abstraction_level": "theoretical",
+  "popular": 50
+}

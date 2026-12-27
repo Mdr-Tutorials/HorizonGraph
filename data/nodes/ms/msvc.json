@@ -1,0 +1,57 @@
+{
+  "id": "msvc",
+  "name": "Microsoft Visual C++",
+  "abbreviation": "MSVC",
+  "aliases": [
+    "MSVC",
+    "微软 Visual C++ 编译器",
+    "Visual C++",
+    "cl.exe"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "native-cpp-ecosystem",
+    "windows-ecosystem"
+  ],
+  "domains": [
+    "compilers"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-and-build-tool"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "microsoft"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "cpp"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "link-time-optimization",
+      "context": "以 /GL 编译、/LTCG 链接，在链接阶段做全程序优化。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "profile-guided-optimization",
+      "context": "以 /GENPROFILE 生成插桩版本，再用 /USEPROFILE 依据数据重新优化。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "visual-studio",
+      "context": "Visual Studio 在内部调用这套命令行工具，也可只安装 Build Tools 单独使用。"
+    }
+  ],
+  "summary": "微软的 C/C++ 编译器工具集，核心命令是 cl.exe。",
+  "description": "MSVC 指微软的 C 与 C++ 编译工具集，包含编译器 cl.exe、链接器、汇编器以及配套的库和头文件。初学者容易把它和 Visual Studio 混为一谈：后者是带编辑、调试界面的集成开发环境，点击“生成”时在内部调用前者。只需要命令行编译的机器，可以单独安装 Build Tools。\n\n## 使用方式\n\n工具依赖一组环境变量来定位头文件、库和 SDK，所以通常从“开发者命令提示符”启动，或先运行 vcvarsall.bat 选定宿主与目标架构。目标可以是 x86、x64 和 ARM64；32 位 ARM 目标自 Visual Studio 2026 起已移除。编译选项从左到右处理，互相冲突时以最右边的为准。\n\n## 版本与兼容\n\n代码里常用预定义宏 `_MSC_VER` 判断编译器版本。Visual Studio 版本号、工具集编号（如 v143）和这个宏是三套不同的数字，查资料时要对清楚。\n\n从 Visual Studio 2015 的 v140 工具集起，不同版本生成的二进制可以混合链接，前提是链接器的版本不低于任何一个输入所用的工具集。使用 /GL 或 /LTCG 的目标文件是例外，必须用完全相同的工具版本。\n\nMSVC 有自己的 C++ 名字修饰规则，与采用 Itanium C++ ABI 的编译器不同。Windows 上的 Clang 专门提供了 MSVC 兼容模式，以便同这套 ABI 对接。\n\n## 参考\n\n- [Microsoft Learn：从命令行使用 C++ 生成工具](https://learn.microsoft.com/en-us/cpp/build/building-on-the-command-line)\n- [Microsoft Learn：C++ 二进制兼容性](https://learn.microsoft.com/en-us/cpp/porting/binary-compat-2015-2017)\n- [Clang：MSVC 兼容性](https://clang.llvm.org/docs/MSVCCompatibility.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "official_site": "https://learn.microsoft.com/en-us/cpp/build/reference/c-cpp-building-reference",
+  "abstraction_level": "application_tool",
+  "popular": 62
+}

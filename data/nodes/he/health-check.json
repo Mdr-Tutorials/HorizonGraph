@@ -1,0 +1,45 @@
+{
+  "id": "health-check",
+  "name": "Health Check",
+  "aliases": [
+    "健康检查",
+    "健康探测",
+    "容器健康探针",
+    "存活探针",
+    "就绪探针",
+    "启动探针",
+    "Health Probe",
+    "Liveness Probe",
+    "Readiness Probe",
+    "Startup Probe"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cloud_native",
+    "kubernetes-ecosystem"
+  ],
+  "domains": [
+    "distributed-systems",
+    "containerization",
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-systems"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "heartbeat-mechanism",
+      "context": "两者都用来发现失效节点：健康检查由外部主动探询，心跳由被监测方定期上报。"
+    }
+  ],
+  "summary": "定期探测服务实例能否正常工作，据此摘流或重启的机制。",
+  "description": "一个进程还在运行，不代表它还能处理请求：它可能死锁，可能连不上数据库，也可能仍在加载数据。健康检查由负载均衡器、编排系统或监控程序定期探询实例，再根据结果决定是否继续分配流量、是否重启。\n\n## 查得浅还是查得深\n\n最浅的检查只看端口是否在监听。再深一些，会让应用检查本机磁盘、关键进程等自身状态。最深的检查会连同数据库等依赖一起验证。深度检查发现的问题更多，风险也更大：共享依赖一出故障，所有实例可能同时被判为不健康而一起下线。为此，AWS 的一些负载均衡器采用“失效放行”：全部实例都不健康时，仍向所有实例转发请求。\n\n## Kubernetes 的三种探针\n\n启动探针确认应用是否已启动，它成功之前不会执行另外两种探针。存活探针判断是否需要重启容器，连续失败超过阈值就重启。就绪探针判断能否接收流量，失败时 Pod 的地址会从对应 Service 的端点中移除，容器本身不会被重启。探测方式包括执行命令、HTTP、TCP 和 gRPC。\n\n## 使用边界\n\n存活探针配得过严会适得其反。高负载下响应变慢的容器若被反复重启，压力就会转移到其余实例，引发连锁故障。因此它应当只反映进程自身无法恢复的问题，不宜把外部依赖的状态算进去。\n\n## 参考\n\n- [Kubernetes 文档：Liveness, Readiness, and Startup Probes](https://kubernetes.io/docs/concepts/workloads/pods/probes/)\n- [AWS：Implementing health checks](https://builder.aws.com/content/3Ev53O39izHCtWLzp4XU6t8PC1O/implementing-health-checks)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 50
+}

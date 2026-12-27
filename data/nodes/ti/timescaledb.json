@@ -1,0 +1,50 @@
+{
+  "id": "timescaledb",
+  "name": "TimescaleDB",
+  "aliases": [
+    "TimescaleDB 时序数据库",
+    "TimescaleDB 扩展"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "domains": [
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-product"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "time-series-database",
+      "context": "针对时间序列与事件数据提供自动分块、压缩和时间聚合。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "postgresql",
+      "context": "以 PostgreSQL 扩展的形式安装，存储、SQL 和事务都由宿主数据库提供，不能单独运行。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "database-partitioning",
+      "context": "超表按时间自动切成多个块，查询只访问相关的块。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "materialized-view",
+      "context": "连续聚合把预先算好的汇总结果保存下来，并在后台增量刷新。"
+    }
+  ],
+  "summary": "为 PostgreSQL 增加时序数据能力的数据库扩展。",
+  "description": "TimescaleDB 是一个 PostgreSQL 扩展，用来处理时间序列和事件数据。普通表在数据不断追加后会越来越大，索引维护和历史数据清理都变慢；换成专门的时序数据库，又要放弃熟悉的 SQL、事务和周边工具。TimescaleDB 选择在 PostgreSQL 内部解决这个问题。\n\n## 超表与连续聚合\n\n核心对象是超表（hypertable）。使用者把它当作一张普通表读写，系统则按时间把数据自动切成多个块，也可以再按其他列划分。查询带有时间条件时，只需访问对应的块；清理过期数据时，可以整块删除。\n\n连续聚合用于“每小时平均值”之类的汇总。它类似物化视图，但会跟踪哪些数据发生了变化，在后台只更新受影响的部分，而不是每次全部重算。\n\n## 名称与许可\n\n开发公司原名 Timescale，2025 年 6 月宣布更名为 Tiger Data（也写作 TigerData），云服务随之改称 Tiger Cloud，扩展本身仍叫 TimescaleDB。\n\n代码并非全部采用同一许可：仓库中 tsl 目录以外的部分是 Apache 2.0，tsl 目录内使用 Timescale License。打算把它作为服务对外提供，或选用只含 Apache 部分的发行包时，应先核对所需功能属于哪一部分。\n\n## 参考\n\n- [Tiger Data 文档：Understand hypertables](https://www.tigerdata.com/docs/learn/hypertables/understand-hypertables)\n- [Tiger Data：更名公告](https://www.tigerdata.com/blog/timescale-becomes-tigerdata)\n- [GitHub：timescale/timescaledb](https://github.com/timescale/timescaledb)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/timescale/timescaledb",
+  "abstraction_level": "application_tool",
+  "popular": 40
+}

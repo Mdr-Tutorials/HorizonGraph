@@ -1,0 +1,39 @@
+{
+  "id": "gradient-checkpointing",
+  "name": "Gradient Checkpointing",
+  "aliases": [
+    "梯度检查点",
+    "激活重计算",
+    "激活检查点",
+    "Activation Checkpointing",
+    "Activation Recomputation"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "dl-framework-ecosystem",
+    "gpu-computing"
+  ],
+  "domains": [
+    "deep-learning",
+    "high-performance-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "computational-graph",
+      "context": "把计算图切成若干段，只保存段的输入，反向时再逐段重算。"
+    }
+  ],
+  "summary": "少存中间激活、反向时重算，以计算换显存的方法。",
+  "description": "反向传播要用到前向过程的中间激活，网络越深、序列越长，这部分显存就越可观。梯度检查点选择不全部保存：前向时只留下少数位置的结果，反向走到某一段时，从该段输入重新计算所需激活，用完即释放。\n\n代价是多做前向计算。Chen 等人 2016 年的论文给出一种划分方法，对 n 层网络只需约根号 n 量级的激活存储，额外计算约为每个小批量多一次前向；他们在 1000 层残差网络上把显存从 48 GB 降到 7 GB，运行时间增加约 30%。PyTorch 的 torch.utils.checkpoint 按同样思路重跑被包裹的片段，还会保存并恢复随机数状态，让 dropout 等随机操作在两次前向中保持一致。\n\n“检查点”一词容易误导。这里保存的是图中的局部张量，寿命只有一次迭代；训练中断后用来恢复进度的模型检查点则写入磁盘，两者目的不同。它也不会减少参数或优化器状态占用的显存。显存本来就够用时，启用它只会拖慢训练。\n\n## 参考\n\n- [Training Deep Nets with Sublinear Memory Cost](https://arxiv.org/abs/1604.06174)\n- [PyTorch 文档：torch.utils.checkpoint](https://docs.pytorch.org/docs/2.16/utils/checkpoint.html)\n- [PyTorch 博客：Current and New Activation Checkpointing Techniques](https://pytorch.org/blog/activation-checkpointing-techniques/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 22
+}

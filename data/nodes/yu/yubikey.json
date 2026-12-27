@@ -1,0 +1,51 @@
+{
+  "id": "yubikey",
+  "name": "YubiKey",
+  "aliases": [
+    "YubiKey 安全密钥",
+    "Yubico 安全密钥"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "cybersecurity-ecosystem",
+    "cryptography-pki-ecosystem"
+  ],
+  "domains": [
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "hardware-product"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "webauthn",
+      "context": "作为 FIDO2 硬件认证器，在登录网站时用保存在设备内的私钥签名。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "totp",
+      "context": "OATH 应用可保存时间型一次性密码凭据，配合 Yubico Authenticator 读取。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "openpgp",
+      "context": "YubiKey 5 系列带有 OpenPGP 应用，可把签名和解密私钥放进硬件。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "public-key-cryptography",
+      "context": "以不可导出的私钥完成签名，服务端只需保存对应公钥。"
+    }
+  ],
+  "summary": "Yubico 公司推出的硬件认证密钥，用于抗钓鱼登录和多因素认证。",
+  "description": "YubiKey 是 Yubico 公司生产的小型硬件认证设备，插入 USB 口或用 NFC 贴近手机即可使用。密码会被钓鱼网站骗走，也会因重复使用而连环失守；YubiKey 把登录所需的私钥放在设备里，验证时在芯片内完成签名，私钥不可导出。Yubico 成立于 2007 年，也参与了 FIDO U2F、FIDO2 和 WebAuthn 标准的制定。\n\n以 YubiKey 5 系列为例，一把钥匙同时支持多种协议：FIDO2 用于无密码或第二因素登录，PIV 充当智能卡，OpenPGP 用于签名和加密，OATH 应用则存放动态口令凭据，读取时要借助 Yubico Authenticator。操作前需要触摸设备确认有人在场，部分场景还要输入 PIN；Bio 系列带有指纹传感器。同品牌较简单的 Security Key 系列与 5 系列是不同产品线，支持的功能要按型号核对。\n\n## 风险与注意事项\n\n硬件密钥并非没有漏洞。2024 年 9 月 Yubico 公告称，固件低于 5.7 的 YubiKey 5 系列使用的英飞凌密码库存在侧信道问题，持有设备实物并具备专门仪器的攻击者可能恢复 ECDSA 私钥，官方评为中等严重程度，之后的固件改用自研密码库。更常见的麻烦是丢失：应当预先登记备用钥匙或恢复方式。\n\n## 参考\n\n- [Yubico：Introduction to the YubiKey Series](https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-intro.html)\n- [Yubico：OATH Specifics](https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-apps-oath.html)\n- [Yubico：Security Advisory YSA-2024-03](https://www.yubico.com/support/security-advisories/ysa-2024-03/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.yubico.com/products/",
+  "abstraction_level": "hardware",
+  "popular": 46
+}

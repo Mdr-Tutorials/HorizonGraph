@@ -1,0 +1,43 @@
+{
+  "id": "training-serving-skew",
+  "name": "Training-Serving Skew",
+  "aliases": [
+    "训练-服务偏差",
+    "训练服务偏差",
+    "训练与服务不一致",
+    "线上线下不一致",
+    "Train-Serve Skew"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "mlops",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "mlops-concept"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "feature-store",
+      "context": "理解同一特征在离线与在线两处计算为何会出现差异，才能看懂特征存储的设计动机。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "model-monitoring",
+      "context": "训练数据与服务数据的分布对照，是线上监控中偏差检测的概念基础。"
+    }
+  ],
+  "summary": "训练时与上线后的数据或处理方式不一致，导致效果落差。",
+  "description": "离线评测很好，上线后却明显变差，一个常见原因是模型在两处“看到”的东西不同。谷歌的机器学习实践指南把训练-服务偏差定义为训练期间与服务期间的表现差异，并列出三类来源：两条流水线处理数据的方式不同、训练与服务之间数据发生变化、模型与算法之间形成反馈回路。\n\n最典型的是代码路径分裂。训练特征由离线批处理脚本算出，线上又用另一种语言重写一遍，缺失值、时区或去重规则稍有出入，同名特征就有了两种口径。另一种情况是关联的数据表会更新：训练时读到的点赞数，已不是当初预测那一刻的点赞数。\n\n指南给出的做法很直接：在服务时把实际使用的特征记入日志，再用这些日志训练；两条流水线尽量复用同一份代码；同时持续测量偏差。即便只记录一小部分样本，也足以核对两边是否一致。\n\n## 与数据漂移的区别\n\n数据漂移描述输入分布随时间变化，系统即使实现无误也会遇到。训练-服务偏差比较的是训练端与服务端，上线第一天就可能存在，而且往往能通过修正工程实现来消除。以 Google Cloud 的 Model Monitoring v1 为例，两种检测分开设置：漂移以过去的生产数据为基线，偏差以训练数据为基线。\n\n## 参考\n\n- [Google：Rules of Machine Learning](https://developers.google.com/machine-learning/guides/rules-of-ml)\n- [Google Cloud：Introduction to Model Monitoring](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-monitoring/overview)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 34
+}

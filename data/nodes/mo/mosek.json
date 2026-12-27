@@ -1,0 +1,51 @@
+{
+  "id": "mosek",
+  "name": "MOSEK",
+  "aliases": [
+    "MOSEK 锥优化求解器",
+    "MOSEK Optimization Suite"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "mathematical-optimization",
+    "operations-research"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "desktop-and-client-app"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "second-order-cone-programming",
+      "context": "支持二阶锥约束，官方称之为锥二次优化。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "semidefinite-programming",
+      "context": "允许使用半正定矩阵变量建立模型。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "interior-point-method",
+      "context": "连续的线性、二次和锥优化主要由内点法优化器求解。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "branch-and-cut",
+      "context": "混合整数问题采用分支、定界与割平面结合的算法。"
+    }
+  ],
+  "summary": "以锥优化见长的商业数学优化软件，支持多种凸优化与混合整数模型。",
+  "description": "MOSEK 是丹麦 MOSEK ApS 公司的商业数学优化软件，尤其适合锥优化。许多看似不同的凸问题，如带风险约束的投资组合、几何规划和部分统计估计，都能改写成“线性目标加锥约束”的形式，再用同一类算法求解。\n\n## 能解什么\n\n它支持线性、二阶锥、指数锥、幂锥、半定以及凸二次规划，也允许其中部分模型含整数变量。连续问题主要依靠内点法，线性规划另有原始和对偶单纯形法，整数问题使用分支定界与割平面结合的算法。\n\n## 两层接口\n\nOptimizer API 以矩阵形式传递模型，较接近底层；Fusion API 用变量、表达式和锥来书写，更贴近数学公式。采用锥形式时，用户不必提供梯度，模型从构造上就是凸的。CVXPY、JuMP 等建模工具也可以把它作为后端。\n\n## 边界\n\n官方明确说明，除整数限制外，MOSEK 不求解非凸问题。模型无法写成受支持的凸形式时，应考虑 Ipopt 这类局部求解器或全局优化软件。软件需要许可证，另设有学术许可。官方的 Modeling Cookbook 专门讲解如何把常见函数改写成锥约束，不使用 MOSEK 的人也能参考。\n\n## 参考\n\n- [MOSEK：产品功能说明](https://www.mosek.com/products/mosek/)\n- [MOSEK Optimization Suite：Interfaces](https://docs.mosek.com/latest/intro/interfaces.html)\n- [MOSEK Modeling Cookbook](https://docs.mosek.com/modeling-cookbook/index.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://www.mosek.com/",
+  "abstraction_level": "application_tool",
+  "popular": 27
+}

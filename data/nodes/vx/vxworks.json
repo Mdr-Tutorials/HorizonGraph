@@ -1,0 +1,53 @@
+{
+  "id": "vxworks",
+  "name": "VxWorks",
+  "aliases": [
+    "VxWorks 实时操作系统",
+    "VxWorks RTOS",
+    "Wind River VxWorks"
+  ],
+  "type": "architecture",
+  "ecosystems": [
+    "embedded-ecosystem",
+    "operating_systems"
+  ],
+  "domains": [
+    "embedded-systems",
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "operating-system-platform"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "real-time-operating-system",
+      "context": "默认采用固定优先级抢占调度，共 256 级，可选同级时间片轮转。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "posix",
+      "context": "除自有的 Wind API 外，还提供与 POSIX 1003.1b 兼容的信号量、消息队列等接口。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "priority-inheritance",
+      "context": "互斥信号量支持优先级继承，用来限制高优先级任务被持锁者拖延的时间。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "do-178c",
+      "context": "其安全认证版本按 DO-178C 提供认证证据，供机载系统开发方取证时使用。"
+    }
+  ],
+  "summary": "Wind River 的商业实时操作系统，多用于航空航天与工业。",
+  "description": "VxWorks 是 Wind River 公司的专有实时操作系统，用在时间要求严格、出错代价很高的设备上，例如航空电子、工业机器人和航天器。美国喷气推进实验室介绍，好奇号火星车的主飞行软件就运行在 RAD750 处理器和 VxWorks 之上。\n\n## 调度与接口\n\n每个任务有 0 到 255 的优先级，数字越小越优先，内核总是运行就绪任务中优先级最高的一个；同级任务可以另外开启时间片轮转。这与追求整体公平的桌面系统不同，目的在于让响应时间可以预测。\n\n程序可以调用自有的 Wind API，也可以使用 POSIX 接口。前者贴近系统，后者便于移植。\n\n## 两种应用形态\n\n可下载内核模块与内核同处一个地址空间，能直接访问硬件，但一个野指针就可能拖垮系统。实时进程（RTP）借助处理器的 MMU 获得内存保护，不能直接操作硬件，更适合隔离普通应用。它并不是 Linux 发行版，某些概念相似，驱动和二进制程序却不能直接通用。\n\n## 认证与授权\n\nWind River 提供面向 DO-178C、IEC 61508、ISO 26262 等标准的安全版本和认证材料，这些只覆盖操作系统部分，应用软件仍须由开发方取证。它是付费授权的商业软件，个人学习实时系统时，开源内核通常更容易入手。\n\n## 参考\n\n- [捷克理工大学课程讲义：RTOS VxWorks 7.x（PDF）](https://psr.pages.fel.cvut.cz/psr/prednasky/sebek/vxworks-en.pdf)\n- [JPL Robotics：Surface System Software and Rover Navigation](https://robotics.jpl.nasa.gov/what-we-do/flight-projects/mars-science-laboratory/surface-system-software-and-rover-navigation/)\n- [Wind River：VxWorks](https://www.windriver.com/products/vxworks)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.windriver.com/products/vxworks",
+  "abstraction_level": "kernel_os",
+  "popular": 40
+}

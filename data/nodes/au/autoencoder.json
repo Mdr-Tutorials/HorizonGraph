@@ -1,0 +1,45 @@
+{
+  "id": "autoencoder",
+  "name": "Autoencoder",
+  "abbreviation": "AE",
+  "aliases": [
+    "自编码器",
+    "自动编码器",
+    "Auto-Encoder"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "deep-learning",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "artificial-neural-network"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "encoder-decoder-architecture",
+      "context": "编码器把输入压成隐含表示，解码器再由该表示重建输入。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "pca"
+    }
+  ],
+  "summary": "学习把输入压缩成隐含表示再重建出来的神经网络，用于无监督表示学习。",
+  "description": "自编码器是一种以“复原自己”为目标的神经网络。编码器把输入变成一组隐含数值，解码器再用这组数值重建输入，训练时尽量缩小重建误差。标签就是输入本身，所以不需要人工标注。\n\n## 复制有什么用\n\n如果网络可以原样照抄，就什么也学不到，因此必须设置障碍。最常见的是让中间层比输入窄得多，信息过不去，网络只好挑选最能概括数据的部分。其他办法包括：\n\n- 稀疏自编码器：中间层可以很宽，但每次只允许少数单元活跃。\n- 去噪自编码器：输入先加噪声或遮挡，要求输出干净的原样。\n- 收缩自编码器：惩罚隐含表示对输入微小变化的敏感程度。\n\n训练完成后，人们多半只留下编码器，用它输出的表示做降维、检索或下游分类。另一种用法是异常检测：只用正常样本训练，遇到重建误差很大的输入便提示异常。\n\n## 与相近概念的关系\n\n编码器和解码器都是线性、并采用平方误差时，自编码器学到的子空间与主成分分析相同；加入非线性后，它能描述弯曲的数据结构，代价是训练更费事，结果也不唯一。\n\n普通自编码器不适合直接生成新样本，因为隐含空间没有规定的分布，随手取一点解码，结果可能毫无意义。变分自编码器为此引入概率约束。图像领域的掩码自编码器（MAE）沿用重建思路，遮住约 75% 的图像块让模型补全，主要目的是预训练，而非压缩。\n\n## 参考\n\n- [Bank 等：Autoencoders 综述](https://arxiv.org/abs/2003.05991)\n- [Vincent 等：去噪自编码器（ICML 2008）](https://www.cs.toronto.edu/~larocheh/publications/icml-2008-denoising-autoencoders.pdf)\n- [Masked Autoencoders Are Scalable Vision Learners](https://arxiv.org/abs/2111.06377)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 42
+}

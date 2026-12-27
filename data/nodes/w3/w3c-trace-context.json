@@ -1,0 +1,49 @@
+{
+  "id": "w3c-trace-context",
+  "name": "W3C Trace Context",
+  "aliases": [
+    "W3C 追踪上下文规范",
+    "Trace Context",
+    "traceparent"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "cloud_native",
+    "w3c-standards-ecosystem"
+  ],
+  "domains": [
+    "devops",
+    "distributed-systems",
+    "web-services"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "api-specification"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "distributed-tracing",
+      "context": "统一了跨服务传递追踪标识的方式，使不同工具的链路能够衔接。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "w3c",
+      "context": "由 W3C 分布式追踪工作组制定，并作为推荐标准发布。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "http-header",
+      "context": "通过 traceparent 与 tracestate 两个头字段随请求携带上下文。"
+    }
+  ],
+  "summary": "规定用两个 HTTP 头在服务之间传递追踪标识的 W3C 标准。",
+  "description": "一次请求可能经过自家服务、云厂商网关和第三方接口。如果各方的追踪工具使用不同的请求头，链路到了边界就会断开。Trace Context 规定了大家都认识的格式，让标识能一路传下去。\n\n## 两个头字段\n\n`traceparent` 长度固定，由四部分组成：版本、追踪标识（32 位十六进制）、父级标识（16 位十六进制）和标志位。形如 `00-<trace-id>-<parent-id>-01`，末尾的 01 表示调用方可能已记录这次请求。整条链路共用一个追踪标识，每经过一个参与记录的环节，父级标识就会更新。\n\n`tracestate` 是可选的，用键值对保存各家工具的专有信息，这样多个厂商可以在同一链路上并存。\n\n按规范，中间服务至少必须转发这两个字段，否则后面的服务就无法接上。\n\n## 几点误解\n\n- 它只管“标识怎么传”，不规定数据如何采集、上报或存储。上报可以使用 OpenTelemetry 协议等。\n- 采样标志是一种提示。各工具仍会自行决定是否记录，标志为 1 不代表每一环都留有数据。\n- 规范禁止把个人身份等敏感信息放进这两个字段，因为它们会被转发给下游，包括外部服务。\n\n首版于 2020 年 2 月成为推荐标准，2021 年 11 月发布了包含编辑性修订的版本。\n\n## 参考\n\n- [W3C 推荐标准：Trace Context](https://www.w3.org/TR/trace-context/)\n- [OpenTelemetry 文档：Context propagation](https://opentelemetry.io/docs/concepts/context-propagation/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.w3.org/TR/trace-context/",
+  "abstraction_level": "framework_library",
+  "popular": 33
+}

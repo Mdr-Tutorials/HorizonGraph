@@ -1,0 +1,41 @@
+{
+  "id": "logic-analyzer",
+  "name": "Logic Analyzer",
+  "aliases": [
+    "逻辑分析仪",
+    "数字逻辑分析仪"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "embedded-ecosystem",
+    "hardware_iot"
+  ],
+  "domains": [
+    "embedded-systems",
+    "digital-design"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "hardware-product"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "clock-signal",
+      "context": "状态模式以被测系统自身的时钟沿作为采样时刻，记录总线接收方真正看到的数据。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "oscilloscope",
+      "context": "排查电路时的两种选择：逻辑分析仪通道多但只记 0 和 1，示波器通道少却能看清电压波形。"
+    }
+  ],
+  "summary": "同时记录多路数字信号 0/1 变化并可解码总线的仪器。",
+  "description": "逻辑分析仪同时监视许多根数字信号线，把每根线随时间的变化记成一串 0 和 1。调试 SPI 屏幕没反应、I2C 传感器不应答时，它能直接展示哪根线在什么时刻翻转、总线上到底传了什么字节。\n\n## 采集方式\n\n每个通道把输入电压与一个阈值比较，高于阈值记 1，低于阈值记 0。取样时刻有两种来源：\n\n- 定时模式用仪器内部时钟等间隔取样，适合看信号之间的先后关系，时间分辨率由采样率决定；\n- 状态模式用被测电路的时钟沿取样，得到的是一张按时钟排列的数据列表。\n\n采样前要设定触发条件，例如某一路的上升沿，或几路信号同时满足的组合，这样有限的存储深度才能对准关心的那一段。许多软件还能把波形进一步解码成 UART、SPI、I2C 等协议内容。\n\n## 看不到什么\n\n它不测量幅度。过冲、振铃、边沿过缓或电平不足，在屏幕上可能仍是一条整齐的方波，这类问题要换示波器。阈值设错也会凭空造出毛刺，使用前应先确认被测电路的逻辑电平。混合信号示波器则把少量模拟通道和若干数字通道放在同一时间轴上。\n\n## 参考\n\n- [Saleae：How to Use a Logic Analyzer](https://articles.saleae.com/logic-analyzers/how-to-use-a-logic-analyzer)\n- [Electronic Design：The Essentials of Logic Analyzers](https://www.electronicdesign.com/test-measurement/essentials-logic-analyzers)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 33
+}

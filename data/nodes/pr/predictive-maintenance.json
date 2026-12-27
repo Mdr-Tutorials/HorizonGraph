@@ -1,0 +1,47 @@
+{
+  "id": "predictive-maintenance",
+  "name": "Predictive Maintenance",
+  "abbreviation": "PdM",
+  "aliases": [
+    "预测性维护",
+    "预测性维修",
+    "PdM"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "industrial-automation",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "industrial-automation-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "anomaly-detection",
+      "context": "把振动、温度等读数与正常基线比较，用偏离程度提示早期故障。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "time-series-forecasting",
+      "context": "由传感器序列外推劣化趋势，估计何时需要检修。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "industrial-internet-of-things",
+      "context": "依靠装在设备上的联网传感器持续取得运行数据。"
+    }
+  ],
+  "summary": "依据设备运行数据预估故障，并据此安排检修时机的维护方式。",
+  "description": "工厂里的泵、压缩机、轴承迟早会坏，难点在于何时去修。坏了再修会造成停机；按固定日历更换，又可能扔掉仍然完好的零件。预测性维护根据设备当前状态估计故障将在何时出现，把检修安排在失效之前。\n\n一套典型流程是：先用传感器采集温度、压力、振动、声发射、转速等数据，再确定设备正常工作时的基线，随后用统计或机器学习模型寻找偏离，最后生成告警或工单。旋转机械常做振动分析，因为磨损往往先反映在振动上。常见任务包括判断是否有故障、识别是哪种故障，以及估计剩余使用寿命。\n\n## 与相近做法的区别\n\n预防性维护按时间或使用量排计划，不管零件此刻好不好；预测性维护看的是状态。基于状态的维护（CBM）在监测值越过阈值时触发检修，预测性维护在此基础上进一步估计未来。这些做法可以并用：便宜又容易更换的零件，未必值得为它装传感器和建模型。\n\n模型的效果受数据限制。关键设备平时很少真的坏掉，故障样本自然稀少；工况一变，原来的基线也可能失效。它也不是软件工程里的“软件维护”，后者指软件交付后的修改与支持。\n\n## 参考\n\n- [IBM：What is Predictive Maintenance?](https://www.ibm.com/think/topics/predictive-maintenance)\n- [Zhu 等：A Survey of Predictive Maintenance](https://arxiv.org/abs/1912.07383)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 42
+}

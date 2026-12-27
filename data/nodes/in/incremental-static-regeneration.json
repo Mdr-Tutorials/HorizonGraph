@@ -1,0 +1,41 @@
+{
+  "id": "incremental-static-regeneration",
+  "name": "Incremental Static Regeneration",
+  "abbreviation": "ISR",
+  "aliases": [
+    "增量静态再生",
+    "增量静态生成",
+    "增量静态再生成"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "modern-web-frameworks-ecosystem"
+  ],
+  "domains": [
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "web-frontend-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ssg",
+      "context": "页面先以预渲染的静态结果提供服务，再按页更新，而不是每次重建整站。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "caching",
+      "context": "把生成好的页面存入框架缓存并设定有效期，过期后先返回旧结果，再在后台重新生成。"
+    }
+  ],
+  "summary": "不重建整站，按页在后台更新已预渲染静态页面的策略。",
+  "description": "静态生成的页面响应快，但内容一变就要重新构建；页面成千上万时，构建时间会很长。增量静态再生（ISR）保留静态页面的服务方式，把更新粒度从“整站”缩小到“单页”。这个名称主要来自 Next.js。\n\n## 更新如何发生\n\n- 按时间：给页面设定有效期。过期后的第一个访问者仍会立刻得到旧页面，框架同时在后台生成新版本，成功后替换缓存，之后的访问者看到新内容。\n- 按需：内容变化时主动让某个路径或标签失效，由下一次请求触发重新生成。\n\n如果重新生成时出错，Next.js 会继续提供上一次成功的结果，并在后续请求中重试。这种“先给旧的、后台换新的”的做法，与 HTTP 缓存指令 `stale-while-revalidate` 的思路相同。\n\n## 适用边界\n\nISR 接受短时间的内容陈旧，适合文章、商品介绍等更新不频繁的公共页面；要求实时或因人而异的数据应使用动态渲染。在 Next.js 中，它需要 Node.js 运行时，不能用于纯静态导出。自行部署多个实例时，默认的文件缓存各存一份，按需失效只影响收到调用的那个实例，需要配置共享缓存。\n\n缩写 ISR 在操作系统和嵌入式领域通常指中断服务程序，两者无关。\n\n## 参考\n\n- [Next.js：实现 ISR](https://nextjs.org/docs/app/guides/incremental-static-regeneration)\n- [Next.js：重新验证的工作方式](https://nextjs.org/docs/app/guides/how-revalidation-works)\n- [RFC 5861：stale-while-revalidate](https://www.rfc-editor.org/rfc/rfc5861.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 30
+}

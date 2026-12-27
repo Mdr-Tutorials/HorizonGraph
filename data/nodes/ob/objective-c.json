@@ -1,0 +1,57 @@
+{
+  "id": "objective-c",
+  "name": "Objective-C",
+  "aliases": [
+    "Objective-C 语言",
+    "ObjC",
+    "Obj-C"
+  ],
+  "type": "language",
+  "ecosystems": [
+    "macos-darwin-ecosystem",
+    "ios-ecosystem"
+  ],
+  "domains": [
+    "programming-languages",
+    "mobile-app-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "general-purpose-language"
+    },
+    {
+      "relation_type": "extends",
+      "target_id": "c",
+      "context": "语法是 C 的超集，现有 C 代码和 C 库可以直接使用。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "reference-counting",
+      "context": "ARC 由编译器自动插入 retain 与 release，管理对象的引用计数。"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "smalltalk",
+      "context": "对象与消息的概念、带关键字的方法写法来自 Smalltalk，改为叠加在 C 之上以便编译成本地代码。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dynamic-dispatch",
+      "context": "消息表达式被编译成对 objc_msgSend 的调用，运行时才按接收者的类查找方法实现。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "automatic-reference-counting",
+      "context": "启用 ARC 后，由编译器插入对象的保留与释放操作。"
+    }
+  ],
+  "summary": "在 C 上加入 Smalltalk 式消息机制的语言，曾是苹果平台开发的主力。",
+  "description": "Objective-C 由 Brad Cox 在 20 世纪 80 年代创建，他与 Tom Love 合办的公司负责推广。它的思路是在 C 之上加一层 Smalltalk 风格的对象系统：既有对象带来的复用，又能直接调用 C 库并编译为本地代码。NeXT 选它开发 NeXTSTEP，苹果收购 NeXT 后，它成为 Mac 与 iPhone 应用的主要语言。\n\n## 发消息，而不是直接调用\n\n方括号是它最显眼的特征：\n\n```\n[array addObject:item];\n```\n\n这行代码的意思是向 array 发送 `addObject:` 消息。编译器把它转换为对运行时函数 `objc_msgSend` 的调用，运行时沿着对象所属的类及其父类查找对应实现，并缓存结果。因为到运行时才决定，程序可以用“类别”（category）给已有的类增加方法，也可以向 `nil` 发消息而不崩溃。\n\n## 内存管理\n\n对象采用引用计数。早期需要手写 retain 和 release；有了自动引用计数（ARC），编译器会代为插入。ARC 不是垃圾回收器，不处理循环引用，需要用弱引用打破。\n\n## 今天的位置\n\n苹果在 2014 年推出 Swift 后，新代码多转向 Swift，但两者可以在同一项目中混用，大量系统框架和旧项目仍离不开 Objective-C。\n\nObjective-C 没有正式的书面标准，GCC 和 Clang 都能编译它，但各自的运行库并不相同。它与 C++ 都是对 C 的面向对象扩展，但走了不同的路：C++ 侧重编译期检查，Objective-C 把更多决定留到运行时。源文件扩展名通常为 `.m`。\n\n## 参考\n\n- [Apple：Programming with Objective-C](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html)\n- [Apple：Objective-C Runtime 的消息机制](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ObjCRuntimeGuide/Articles/ocrtHowMessagingWorks.html)\n- [计算机历史博物馆：NeXTSTEP 与早期面向对象编程](https://computerhistory.org/blog/the-deep-history-of-your-apps-steve-jobs-nextstep-and-early-object-oriented-programming/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "runtime_vm",
+  "popular": 58
+}

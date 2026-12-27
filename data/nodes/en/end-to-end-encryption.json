@@ -1,0 +1,49 @@
+{
+  "id": "end-to-end-encryption",
+  "name": "End-to-End Encryption",
+  "aliases": [
+    "端到端加密",
+    "端对端加密",
+    "E2EE",
+    "E2E 加密"
+  ],
+  "abbreviation": "E2EE",
+  "type": "concept",
+  "ecosystems": [
+    "cryptography-pki-ecosystem",
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "cryptography",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cryptography-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "encryption",
+      "context": "限定只有通信两端能够解密，途经的服务器和网络设备都拿不到密钥。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "key-exchange",
+      "context": "各终端先协商出共享密钥，使负责转发的服务器无从得知内容密钥。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "message-authentication-code",
+      "context": "除保密外还要让接收端发现途中的篡改，许多方案为每条消息附带认证标签。"
+    }
+  ],
+  "summary": "内容只在通信两端加解密，中间服务器与网络都无法读取的加密方式。",
+  "description": "发一条聊天消息，通常要经过服务商的服务器。若只在“手机到服务器”之间加密，服务商仍能看到原文。端到端加密把加密和解密放在收发双方的设备上，中间环节只能转发密文。\n\n## 大致做法\n\n每台设备生成自己的密钥对，私钥不离开设备。双方借助对方的公钥协商出共享密钥，再用它加密消息，并不断更换密钥以缩小泄露的影响。群聊需要让许多成员同步更新密钥，IETF 的 MLS 协议（RFC 9420）就是为此设计的。\n\n## “端”指谁\n\n较早的 RFC 4949 按网络中的两点来定义，把 TLS、SSH 也列为例子。如今谈论即时通信和云存储时，“端”一般指用户，服务商自己不算。按后一种理解，HTTPS 网站即使全程加密，也不能称为端到端加密，因为网站服务器能看到内容。\n\n## 它不保护什么\n\n- 元数据：谁在何时与谁联系、消息大小等，通常仍可被看到。\n- 终端：设备被植入恶意软件，或对方截图转发，加密无能为力。\n- 身份：若服务器塞来一把假公钥，就可能发生中间人攻击，所以许多应用提供安全码供双方核对。\n- 备份：聊天记录若以未加密形式备份到云端，保护随之中断。\n\n看产品宣传时，应确认它是默认开启还是需手动开启，以及群聊、备份是否同样覆盖。\n\n## 参考\n\n- [RFC 4949：互联网安全术语表（end-to-end encryption 条目）](https://datatracker.ietf.org/doc/html/rfc4949)\n- [RFC 9420：消息层安全协议（MLS）](https://datatracker.ietf.org/doc/html/rfc9420)\n- [Knodel 等：Definition of End-to-end Encryption（已过期的互联网草案）](https://datatracker.ietf.org/doc/html/draft-knodel-e2ee-definition)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 68
+}

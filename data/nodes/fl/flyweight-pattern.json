@@ -1,0 +1,39 @@
+{
+  "id": "flyweight-pattern",
+  "name": "Flyweight Pattern",
+  "aliases": [
+    "享元模式",
+    "轻量级模式"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "software-design"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "design-pattern-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "immutability",
+      "context": "被多处共享的内部状态必须不可变，否则一处修改会影响所有使用者。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "object-pooling",
+      "context": "都为减少对象开销；享元让许多使用者同时共享同一份只读数据，对象池把可变对象轮流借出。"
+    }
+  ],
+  "summary": "共享不变的内部状态，让大量相似对象少占内存。",
+  "description": "游戏里画一片森林，成千上万棵树用的是同一套网格和贴图，不同的只有位置、大小和颜色。如果每棵树对象都存一份网格，内存很快耗尽。享元模式把相同的部分抽出来只存一份，让所有树引用它。\n\n## 分清两种状态\n\n- 内部状态：与使用场合无关、可以共享的数据，如网格、贴图、字形轮廓。\n- 外部状态：每个使用处各不相同的数据，如坐标和缩放，由调用者保存，用到时再传进来。\n\n划分是否得当决定了模式能否成立。共享的部分必须不可变，否则改一棵树会让整片森林跟着变。通常还要配一个工厂，按键查找已有的享元，没有才新建。\n\n## 身边的例子\n\nJava 的 Integer.valueOf 会缓存 -128 到 127 之间的整数对象，重复请求返回的是同一个实例。这也解释了一个经典陷阱：用 == 比较两个装箱整数，小数值时相等，数值大了却可能不等，因为 == 比较的是引用。\n\n## 与对象池的区别\n\n对象池里的对象是可变的，同一时刻只借给一个使用者，用完重置后归还，省的是反复创建的开销。享元不需要借还，任意多处可以同时使用同一个对象，省的是重复数据占用的内存。\n\n代价是代码变得绕，外部状态若需现算还会耗费处理器时间。对象数量不大时没有必要引入。\n\n## 参考\n\n- [Game Programming Patterns：Flyweight](https://gameprogrammingpatterns.com/flyweight.html)\n- [Refactoring.Guru：Flyweight](https://refactoring.guru/design-patterns/flyweight)\n- [Java SE 21 API：Integer.valueOf](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Integer.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 28
+}

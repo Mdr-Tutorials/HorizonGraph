@@ -1,0 +1,43 @@
+{
+  "id": "roaring-bitmap",
+  "name": "Roaring Bitmap",
+  "aliases": [
+    "Roaring 压缩位图",
+    "咆哮位图",
+    "Roaring Bitmaps",
+    "RoaringBitmap"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "big-data-ecosystem"
+  ],
+  "domains": [
+    "data-structures-and-algorithms",
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-structure"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "bitmap-data-structure"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "run-length-encoding",
+      "context": "对连续编号较多的分块使用游程容器，只存每段的起点和长度。"
+    }
+  ],
+  "summary": "按数据疏密为每个分块选择不同存储方式的压缩位图格式。",
+  "description": "普通位图做集合运算很快，但元素稀疏时浪费空间；早期的压缩位图多采用游程编码，节省了空间，却很难直接跳到某个位置。Roaring 的办法是分块处理，让每一块使用最合适的表示。\n\n## 三种容器\n\n一个 32 位整数被拆成高 16 位和低 16 位。高位决定它属于哪一块，低位存入该块的容器：\n\n- **数组容器**：元素不超过 4096 个时，用排好序的 16 位整数列表。\n- **位图容器**：元素更多时，用固定 8 KB 的位图。\n- **游程容器**：连续编号较多时，只记录每段的起点和长度，是后来加入的类型。\n\n4096 这个界限来自简单的换算：4096 个 16 位整数恰好占 8 KB，再多就不如直接用位图。求交、求并时先按高位对齐分块，再根据两侧的容器类型选择算法，一侧缺失的块可以整块跳过。\n\n## 使用情况\n\n2014 年公布的论文报告，它与 WAH、Concise 这两种基于游程的格式相比，往往压缩得更小，集合运算也更快。Elasticsearch、Spark、Druid 等系统采用了它，各语言实现之间还有公开的序列化格式规范。\n\n它并非总是最优。完全随机的稀疏大整数压缩效果有限，极小的集合用普通数组就够；超出 32 位的编号需要另外的 64 位扩展，不同库的扩展格式未必互通。它存储的是整数集合，要用于字符串等值，须先建立到整数编号的映射。\n\n## 参考\n\n- [Chambi 等：Better bitmap performance with Roaring bitmaps](https://arxiv.org/abs/1402.6407)\n- [Lemire 等：Roaring Bitmaps: Implementation of an Optimized Software Library](https://arxiv.org/abs/1709.07821)\n- [Roaring 序列化格式规范](https://github.com/RoaringBitmap/RoaringFormatSpec)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://roaringbitmap.org/",
+  "abstraction_level": "theoretical",
+  "popular": 34
+}

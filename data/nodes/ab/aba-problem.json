@@ -1,0 +1,36 @@
+{
+  "id": "aba-problem",
+  "name": "ABA Problem",
+  "aliases": [
+    "ABA 问题",
+    "ABA",
+    "ABA 现象"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "native-cpp-ecosystem",
+    "languages_runtimes"
+  ],
+  "domains": [
+    "systems-programming"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "concurrency-theory"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "hazard-pointer",
+      "context": "理解内存被回收再分配后地址重复出现的危险，才能明白风险指针在保护什么。"
+    }
+  ],
+  "summary": "值被改走又改回，使比较并交换误判共享状态未变的并发缺陷。",
+  "description": "无锁算法常用比较并交换（CAS）更新共享变量：先读出旧值，算好新值，再要求“如果它仍等于旧值就替换”。漏洞在于，相等不代表没被动过。若其他线程在这期间把 A 改成 B 又改回 A，CAS 照样成功，而算法依据的前提可能已经失效。ABA 不是缩写，只是这个变化过程的写法。\n\n## 一个例子\n\n无锁栈的栈顶是节点 A，下面是 B。线程一读到栈顶 A 和下一个节点 B，正准备把栈顶换成 B 时被暂停。线程二弹出 A，再弹出 B 并释放，然后把 A 重新压入。线程一恢复后发现栈顶仍是 A，CAS 成功，栈顶却指向了已经释放的 B。\n\n## 常见对策\n\n- 给指针附带版本号，每次修改都递增，比较时一并检查。这通常需要能同时更新两个字的 CAS，而且版本号位数有限，绕回后理论上仍可能重复。\n- 推迟回收内存，保证有线程引用时地址不会被复用，例如风险指针。带垃圾回收的语言也能避开由地址复用引起的这一类。\n- 用锁保护整个操作，放弃无锁。\n\n## 何时不必担心\n\n如果算法只关心当前值，例如用 CAS 给计数器加一，A 变回 A 不影响正确性。是否构成问题，取决于值相同能否推出相关状态也相同。\n\n## 参考\n\n- [Michael 与 Scott：非阻塞与阻塞并发队列算法（PODC 1996）](https://www.cs.rochester.edu/u/scott/papers/1996_PODC_queues.pdf)\n- [Dechev、Pirkelbauer、Stroustrup：理解并有效防止 ABA 问题](https://www.osti.gov/servlets/purl/1124348)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 24
+}

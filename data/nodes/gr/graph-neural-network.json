@@ -1,0 +1,42 @@
+{
+  "id": "graph-neural-network",
+  "name": "Graph Neural Network",
+  "abbreviation": "GNN",
+  "aliases": [
+    "图神经网络",
+    "GNNs",
+    "图深度学习模型"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "deep-learning",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "artificial-neural-network",
+      "context": "针对图结构数据设计：参数在各节点间共享，聚合方式不依赖邻居的排列顺序。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "inductive-bias",
+      "context": "以节点、边和置换不变的聚合方式表达“关系由图给出”这一结构假设。"
+    }
+  ],
+  "summary": "沿图的边传递并聚合信息，学习节点或整图表示的网络。",
+  "description": "分子、社交关系和引文网络不像图片那样排成规整网格：每个节点的邻居数量不同，也没有天然顺序。图神经网络直接在这类结构上计算，让每个节点参考自己的邻居来形成表示。\n\n## 消息传递\n\n一层计算通常包含两步：节点收集邻居发来的消息，用求和、平均或取最大值等与顺序无关的方式聚合；再与自身状态结合，得到新表示。叠加 k 层后，节点便能接收到 k 步以内邻居的信息。最终表示可用于预测节点类别、判断两点之间是否有边，或汇总成整张图的结果，例如分子的性质。\n\n## 两个常见变体\n\n- **图卷积网络（GCN）**：按节点度数归一化后汇总邻居特征，由 Kipf 与 Welling 用于半监督节点分类。\n- **图注意力网络（GAT）**：用注意力学习不同邻居的权重，不再把权重完全交给图结构决定。\n\n## 局限与区分\n\n层数并非越多越好。堆叠过深时，不同节点的表示可能趋于相同，称为过平滑；邻居数量随层数快速增长，也会给大图训练带来压力。边如何构造同样直接影响结果。\n\n图数据结构提供的是存储形式，最短路径等图算法按固定规则求解，知识图谱组织的是事实。图神经网络则从数据中学习参数，可以把这些图作为输入。\n\n## 参考\n\n- [Wu 等：A Comprehensive Survey on Graph Neural Networks](https://arxiv.org/abs/1901.00596)\n- [Kipf、Welling：Graph Convolutional Networks](https://arxiv.org/abs/1609.02907)\n- [Veličković 等：Graph Attention Networks](https://arxiv.org/abs/1710.10903)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 32
+}

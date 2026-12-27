@@ -1,0 +1,56 @@
+{
+  "id": "spacy",
+  "name": "spaCy",
+  "display_primary": "spaCy",
+  "display_secondary": "工业级自然语言处理库",
+  "aliases": [
+    "spaCy 自然语言处理库"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "python-ecosystem",
+    "ai_data_science"
+  ],
+  "domains": [
+    "natural-language-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-data-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "named-entity-recognition",
+      "context": "流水线组件 EntityRecognizer 识别并标注文本中的命名实体。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "text-classification",
+      "context": "TextCategorizer 组件为整篇文档预测类别。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "numpy"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "transformers",
+      "context": "可把预训练 Transformer 作为流水线的共享特征层，供多个组件使用。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "dependency-parsing",
+      "context": "处理流水线内置依存分析组件，并提供遍历语法树的接口。"
+    }
+  ],
+  "summary": "面向生产环境的 Python 自然语言处理库，以流水线完成标注、解析与实体识别。",
+  "description": "从合同里找出公司名和日期，或从评论里抽出“谁对什么不满”，都要先把原始文本变成带标注的结构。spaCy 为这类工程任务提供现成的流水线，由 Explosion 公司发布，采用 MIT 许可，核心以 Python 和 Cython 编写。\n\n调用 `nlp(text)` 时，文本先被切分成 token，生成 Doc 对象，再依次经过词性标注、依存句法分析、词形还原、命名实体识别等组件；每个组件读取并补充同一个 Doc。切分是非破坏性的，空白也被保留，因此总能还原出原文并准确对应字符位置。用户可以增删组件、编写匹配规则，或用自己的数据训练。\n\n官方按语言和规模提供预训练流水线，既有适合 CPU 的小模型，也有基于 Transformer 的版本。项目说明称支持 70 多种语言的分词与训练，但并非每种语言都有现成的预训练流水线，选用前应查看模型列表。\n\n它的取舍与 NLTK 不同：官方文档明确说 spaCy 不是研究软件，做法是有主见地选定方案，不让用户在多种效果相近的算法之间挑选。它也不是聊天机器人平台或云端 API，只是在本地运行的库。与提示大语言模型抽取信息相比，spaCy 的模型更小、输出结构固定，代价是新的实体类型通常需要标注数据或规则。\n\n## 参考\n\n- [spaCy 101](https://spacy.io/usage/spacy-101)\n- [spaCy：语言处理流水线](https://spacy.io/usage/processing-pipelines)\n- [spaCy 项目仓库](https://github.com/explosion/spaCy)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://spacy.io/",
+  "abstraction_level": "framework_library",
+  "popular": 36
+}

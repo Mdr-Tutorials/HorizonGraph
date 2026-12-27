@@ -1,0 +1,38 @@
+{
+  "id": "pulse-code-modulation",
+  "name": "Pulse-Code Modulation",
+  "aliases": [
+    "脉冲编码调制",
+    "脉码调制",
+    "PCM 编码"
+  ],
+  "abbreviation": "PCM",
+  "type": "concept",
+  "ecosystems": [
+    "graphics_gaming"
+  ],
+  "domains": [
+    "audio-and-speech-processing",
+    "signal-processing",
+    "multimedia-codecs"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "audio-speech-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "adc",
+      "context": "录音时由模数转换器完成取样与量化，输出的数字序列就是 PCM 数据。"
+    }
+  ],
+  "summary": "按固定间隔测量信号幅度，再把每个测量值写成二进制数的数字化方法。",
+  "description": "声音是连续变化的电压或气压，计算机只能存放有限个数字。脉冲编码调制（PCM）给出了最直接的转换办法：每隔固定时间量一次幅度，把量到的值归到最近的一个等级，再把等级编号写成二进制。按原来的间隔把这些数字还原成幅度，就能重建波形。\n\n三个步骤分别叫采样、量化和编码。采样率决定能保留多高的频率，位深决定等级分得多细，等级越少，舍入带来的量化噪声越明显。不压缩时，码率等于采样率、位深与声道数的乘积：44.1 kHz、16 位、双声道就是每秒 1411.2 千比特。\n\n等级间距可以均匀，也可以不均匀。均匀的称为线性 PCM，计算机里的原始音频多用 16 位补码整数保存。A 律和 μ 律则按对数划分等级，小声处分得更细，长期用于电话语音。DPCM、ADPCM 改为记录样本与预测值之差，最简单的预测就是取前一个样本，由此进一步减少数据量。\n\n## 容易混淆的地方\n\nPCM 是表示信号的方法，不是文件格式。WAV 是容器，里面常装 PCM，也可以装别的编码；拿到一段没有文件头的 PCM，必须另外得知采样率、位深、声道数和字节序才能正确播放。\n\n## 来历\n\n美国国会图书馆的格式档案把它归于英国工程师 Alec H. Reeves，时间记为 1939 年；他的相关专利优先权日是 1938 年 10 月 3 日。专利要解决的是信号在传输中受噪声干扰的问题。\n\n## 参考\n\n- [美国国会图书馆：PCM 格式说明](https://www.loc.gov/preservation/digital/formats/fdd/fdd000016.shtml)\n- [斯坦福 CCRMA（J. O. Smith）：Pulse Code Modulation](https://ccrma.stanford.edu/~jos/mdft/Pulse_Code_Modulation_PCM.html)\n- [Reeves 专利 US2272070A：Electric signaling system](https://patents.google.com/patent/US2272070A/en)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 40
+}

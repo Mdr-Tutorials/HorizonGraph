@@ -1,0 +1,36 @@
+{
+  "id": "code-formatter",
+  "name": "Code Formatter",
+  "aliases": [
+    "代码格式化工具",
+    "代码格式化器",
+    "代码美化工具"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "devops_tooling"
+  ],
+  "domains": [
+    "language-tooling",
+    "software-quality"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "language-tooling-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ast",
+      "context": "一类常见实现先把源码解析成语法树，再从树重新打印出版式统一的代码。"
+    }
+  ],
+  "summary": "自动统一源码缩进、换行与空格而不改变行为的工具。",
+  "description": "大括号要不要换行、缩进用几个空格，这类问题没有对错，却能在代码评审里耗掉大量时间。代码格式化工具把选择权交给程序：无论原来怎么写，输出都是同一种版式。\n\n## 带来的实际好处\n\nGo 团队总结过 gofmt 的收益：写的时候不必操心排版，读的时候不用适应别人的风格，机械式修改不会夹带无关的格式变动，差异对比里只剩真正的改动。最后一点对多人协作尤其重要。\n\n## 两种工作方式\n\n- 重新打印：把源码解析成语法树，丢掉大部分原有版式，再按规则和行宽整体输出。Prettier 属于这一类，可调选项很少。\n- 按风格配置调整：依据一份样式设置决定缩进、对齐和断行，ClangFormat 就提供了大量选项。\n\n工具通常接在编辑器保存动作、Git 提交钩子或持续集成里，这样仓库中不会混入未格式化的代码。\n\n## 与 linter 的分工\n\n格式化工具只管外观，不会告诉你某个变量没有使用，或某个 Promise 漏了处理；这些属于 linter 的代码质量规则。Prettier 文档的建议很直接：用格式化工具管版式，用 linter 找错误。两边都管排版时规则会打架，一般要关掉 linter 的格式类规则。\n\n在老项目里首次启用会产生一次巨大的改动，宜单独提交，以免淹没功能修改。\n\n## 参考\n\n- [Go 博客：go fmt your code](https://go.dev/blog/gofmt)\n- [Prettier：Prettier vs. Linters](https://prettier.io/docs/comparison)\n- [Clang：ClangFormat](https://clang.llvm.org/docs/ClangFormat.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 45
+}

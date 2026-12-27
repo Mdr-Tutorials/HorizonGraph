@@ -1,0 +1,41 @@
+{
+  "id": "promql",
+  "name": "PromQL",
+  "aliases": [
+    "Prometheus 查询语言",
+    "Prometheus Query Language"
+  ],
+  "type": "language",
+  "ecosystems": [
+    "cloud_native",
+    "devops_tooling"
+  ],
+  "domains": [
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "query-and-markup-dsl"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "prometheus",
+      "context": "随 Prometheus 定义和实现，其告警规则、记录规则与 HTTP 查询接口都以它书写表达式。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "regex",
+      "context": "标签匹配符 =~ 与 !~ 按完整锚定的正则表达式筛选时间序列。"
+    }
+  ],
+  "summary": "Prometheus 的函数式查询语言，用于选取、计算和聚合时间序列。",
+  "description": "PromQL 是 Prometheus 自带的查询语言，用来实时选取并聚合时间序列。监控数据的常见问题是“最近五分钟每秒多少请求”“哪个实例错误率最高”，它们围绕时间窗口和标签展开，PromQL 就是按这类问题设计的。\n\n## 基本用法\n\n查询从选择器开始。`http_requests_total{job=\"api\"}` 选出名称与标签相符的序列；末尾加上 `[5m]`，就变成每条序列最近五分钟的一段样本。前者叫即时向量，后者叫区间向量，这是初学者最需要分清的两种类型。`rate` 等函数要求输入区间向量，算出的结果是即时向量，可以继续交给 `sum by (job)` 之类的聚合运算。写在一起，`sum by (job) (rate(http_requests_total[5m]))` 就是各任务的每秒请求数。\n\n查询有两种执行方式：即时查询在一个时间点求值；区间查询在起止时间之间按固定步长反复求值，画图用的是后一种。\n\n## 容易出错的地方\n\n计数器只增不减，重启后归零，直接画原值意义不大，应先用 `rate` 或 `increase`。反过来，把 `rate` 用在普通仪表盘数值上，查询照样能执行，结果却没有意义。经典直方图的分位数由桶内线性插值估算，桶划分得越粗，误差越大。\n\nPromQL 只负责查询，不能写入或修改数据，语法也与 SQL 无关。\n\n## 参考\n\n- [Prometheus 文档：Querying basics](https://prometheus.io/docs/prometheus/latest/querying/basics/)\n- [Prometheus 文档：Query functions](https://prometheus.io/docs/prometheus/latest/querying/functions/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://prometheus.io/docs/prometheus/latest/querying/basics/",
+  "abstraction_level": "application_tool",
+  "popular": 28
+}

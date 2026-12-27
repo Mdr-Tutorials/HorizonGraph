@@ -1,0 +1,56 @@
+{
+  "id": "cert-manager",
+  "name": "cert-manager",
+  "aliases": [
+    "cert-manager 证书管理控制器",
+    "Kubernetes 证书管理器"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "kubernetes-ecosystem",
+    "cryptography-pki-ecosystem"
+  ],
+  "domains": [
+    "containerization",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "kubernetes"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "acme",
+      "context": "向 Let’s Encrypt 等机构申请证书时，用 ACME 的 HTTP-01 或 DNS-01 质询证明域名控制权。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "kubernetes-secret",
+      "context": "签发后的证书与私钥默认写入 Secret，供 Pod 或入口控制器读取。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "x509",
+      "context": "签发、检查和续期的对象都是 X.509 证书，续期时间由证书有效期推算。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "cncf",
+      "context": "项目由 CNCF 中立托管，已达到毕业级成熟度。"
+    }
+  ],
+  "summary": "在 Kubernetes 中自动申请、保存并续期 TLS 证书的控制器。",
+  "description": "cert-manager 让 TLS 证书像其他 Kubernetes 资源一样被声明和维护。证书过期造成的服务中断十分常见，原因往往只是有人忘了续期；cert-manager 把申请、存放和更新都交给控制器循环处理。\n\n## 主要资源\n\n- Issuer 与 ClusterIssuer 表示签发来源，前者限于单个命名空间，后者全集群可用。\n- Certificate 描述需要哪些域名、多长有效期，以及结果存进哪个 Secret。\n\n控制器对照声明检查现状，缺少证书就去申请。未另行设置时，它会在有效期过去三分之二时开始续期。来源可以是 Let’s Encrypt 这类 ACME 机构，也可以是 HashiCorp Vault 或企业自建的私有 PKI。\n\n## 两种域名验证\n\nHTTP-01 要求在指定网址返回应答，适合能从公网访问的站点；DNS-01 要求写入一条 DNS 记录，适合不便对外开放端口的场景，但要把 DNS 服务商的凭据交给 cert-manager，权限应尽量收窄。\n\n## 责任边界\n\ncert-manager 自己不是公共证书颁发机构，浏览器是否信任取决于所选的签发者。更新 Secret 也不代表应用已换上新证书：程序若只在启动时读取文件，仍需重新加载。默认方式会把私钥存进 Secret，不希望私钥离开节点时，可以改用配套的 CSI 驱动。\n\n## 参考\n\n- [cert-manager 文档](https://cert-manager.io/docs/)\n- [cert-manager：Certificate resource](https://cert-manager.io/docs/usage/certificate/)\n- [cert-manager：ACME](https://cert-manager.io/docs/configuration/acme/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://cert-manager.io/",
+  "abstraction_level": "application_tool",
+  "popular": 27
+}

@@ -1,0 +1,54 @@
+{
+  "id": "hive-metastore",
+  "name": "Apache Hive Metastore",
+  "aliases": [
+    "Hive 元数据服务",
+    "Hive Metastore",
+    "HMS",
+    "Hive 元存储"
+  ],
+  "type": "tool",
+  "abbreviation": "HMS",
+  "ecosystems": [
+    "big-data-ecosystem",
+    "jvm-ecosystem"
+  ],
+  "domains": [
+    "data-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-and-content-tool"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "apache-hive",
+      "context": "是 Hive 项目的组成部分，自 3.0 起也可脱离 Hive 单独运行。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "thrift",
+      "context": "对外以 Thrift 服务暴露元数据接口，供不同引擎的客户端调用。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "spark-sql",
+      "context": "Spark SQL 启用 Hive 支持后从中读取表定义，且可对接多个版本。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "trino",
+      "context": "Trino 的对象存储类连接器可用 Hive Metastore 获取表结构和文件位置。"
+    }
+  ],
+  "summary": "保存库、表、分区等定义并供多种引擎查询的服务。",
+  "description": "存储系统里只有目录和文件，“sales 表有哪些列、按什么分区、文件放在哪里”需要另外记录。Hive Metastore（HMS）就是记录这些信息的地方。它原本只服务于 Hive，后来 Spark、Trino、Impala 等引擎也来读取，成了大数据环境中常见的公共目录。\n\n## 结构\n\nMetastore 自己不保存表里的数据，只把定义通过对象关系映射写进关系数据库，例如 MySQL 或 PostgreSQL。未作配置时使用内嵌的 Derby，同一时间只允许一个进程连接，仅适合测试。服务进程本身无状态，可以部署多个实例，让客户端在其中切换；真正需要做好备份和高可用的是背后的数据库。\n\n部署方式也有两种：作为库嵌在 Hive 进程里，或作为独立服务由各引擎通过 Thrift 访问。从 Hive 3.0 开始，它单独发布，不安装 Hive 的其余部分也能运行。\n\n## 局限与演进\n\n分区很多的表会让元数据查询变慢，因为每个分区都是数据库中的记录。Iceberg 等表格式把多数元数据存进对象存储，只留少量信息在目录里，HMS 在其中便退为一种可选目录，AWS Glue Data Catalog、Unity Catalog 等也能承担类似角色。\n\n## 参考\n\n- [Hive：Metastore 3.0 Administration](https://hive.apache.org/docs/latest/admin/adminmanual-metastore-3-0-administration/)\n- [Hive：Metastore Administration（2.x 及更早）](https://hive.apache.org/docs/latest/admin/adminmanual-metastore-administration/)\n- [Trino：Metastores](https://trino.io/docs/current/object-storage/metastores.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://hive.apache.org/docs/latest/admin/adminmanual-metastore-3-0-administration/",
+  "abstraction_level": "framework_library",
+  "popular": 30
+}

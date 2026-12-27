@@ -1,0 +1,39 @@
+{
+  "id": "aspect-oriented-programming",
+  "name": "Aspect-Oriented Programming",
+  "abbreviation": "AOP",
+  "aliases": [
+    "面向切面编程",
+    "AOP",
+    "面向方面编程",
+    "切面编程"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes",
+    "jvm-ecosystem"
+  ],
+  "domains": [
+    "programming-languages",
+    "software-design"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "programming-paradigm"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "separation-of-concerns",
+      "context": "把分散在多个类中的同一关注点抽出来，集中到切面中维护。"
+    }
+  ],
+  "summary": "把日志、事务等横跨多个模块的逻辑集中到切面中的编程方式。",
+  "description": "权限检查、日志、事务这类要求有个共同点：几乎每个业务方法都需要，却又不属于任何一个业务类。按类来划分代码，它们就会散落各处，改一条规则要动很多文件。面向切面编程把这种“横切关注点”单独写成一个模块，再声明它应当作用在哪些位置。\n\n## 基本词汇\n\n- 连接点：程序执行中可以插入逻辑的时刻，例如一次方法调用。\n- 切点：挑选连接点的条件表达式。\n- 通知：到达选中的连接点时执行的代码，可以在前、在后或环绕。\n- 切面：把切点与通知组织在一起的模块。\n- 织入：把切面与目标代码连接起来的步骤，可发生在编译期、类加载期或运行期。\n\n## 两种常见实现\n\nAspectJ 为 Java 增加了专门的语法，支持多种连接点。Spring AOP 不改动目标类，而是在运行时生成代理对象，因此只能拦截方法执行；对象内部调用自己的方法时不经过代理，通知也就不会生效。\n\n## 取舍\n\n业务代码变得干净，但读代码时看不到被附加的行为，切点写得过宽还会误伤无关方法。它适合处理少量通用规则，不宜用来承载业务流程。\n\n## 参考\n\n- [AspectJ：Introduction to AspectJ](https://eclipse.dev/aspectj/doc/released/progguide/starting-aspectj.html)\n- [Spring Framework：AOP Concepts](https://docs.spring.io/spring-framework/reference/core/aop/introduction-defn.html)\n- [Spring Framework：Proxying Mechanisms](https://docs.spring.io/spring-framework/reference/core/aop/proxying.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 55
+}

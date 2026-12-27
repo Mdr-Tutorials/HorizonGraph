@@ -1,0 +1,51 @@
+{
+  "id": "trust-region-policy-optimization",
+  "name": "Trust Region Policy Optimization",
+  "aliases": [
+    "信赖域策略优化",
+    "置信域策略优化",
+    "信任区域策略优化"
+  ],
+  "abbreviation": "TRPO",
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "reinforcement-learning",
+    "mathematical-optimization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "reinforcement-learning-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "policy-gradient"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "kl-divergence",
+      "context": "以新旧策略在旧策略所访问状态上的平均 KL 散度作为约束，限制单次更新的幅度。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "conjugate-gradient-method",
+      "context": "用它近似求解更新方向，只需矩阵与向量的乘积，不必存储或求逆庞大的矩阵。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "fisher-information",
+      "context": "以平均费雪信息矩阵近似新旧策略 KL 散度约束的局部曲率，再求解更新方向。"
+    }
+  ],
+  "summary": "用新旧策略的 KL 散度限制每步更新幅度的策略梯度算法。",
+  "description": "策略梯度方法最怕迈错一大步：参数只改动一点，行为却可能大变；坏策略随后收集到的又是坏数据，性能可能就此崩掉。信赖域策略优化（TRPO）由 Schulman 等人在 2015 年提出，它的思路是只在“旧数据仍然可信”的范围内尽量改进策略。\n\n## 约束的是行为，不是参数\n\n每次更新时，TRPO 最大化一个由旧策略数据估计的替代优势函数，同时要求新旧策略输出的动作分布之间的平均 KL 散度不超过设定阈值。用分布距离而非参数距离，是因为两组相近的参数也可能对应差别很大的行为。\n\n实际求解时，先把目标展开到一阶、约束展开到二阶，再用共轭梯度法算出更新方向，最后做回溯线搜索，确认约束确实满足且目标有所改善。若略去线搜索，直接使用近似解，得到的就是自然策略梯度的更新。\n\n## 理论与实现的距离\n\n论文从一个能保证单调改进的理论过程出发，但落地算法作了多处近似，因此“每步必然变好”并非实际代码的严格保证，只是实验中多半如此。它属于同策略算法，每轮更新都需要当前策略新采集的数据，离散和连续动作都能处理。\n\nTRPO 的二阶计算较为繁琐。后来的 PPO 保留了限制更新幅度的目的，改用更容易实现的一阶优化目标。\n\n## 参考\n\n- [Schulman 等：Trust Region Policy Optimization](https://arxiv.org/abs/1502.05477)\n- [OpenAI Spinning Up：Trust Region Policy Optimization](https://spinningup.openai.com/en/latest/algorithms/trpo.html)\n- [Schulman 等：Proximal Policy Optimization Algorithms](https://arxiv.org/abs/1707.06347)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 30
+}

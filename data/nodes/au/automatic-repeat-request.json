@@ -1,0 +1,41 @@
+{
+  "id": "automatic-repeat-request",
+  "name": "Automatic Repeat Request",
+  "aliases": [
+    "自动重传请求",
+    "自动请求重传",
+    "Automatic Repeat Query"
+  ],
+  "abbreviation": "ARQ",
+  "type": "concept",
+  "ecosystems": [
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "networking-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cyclic-redundancy-check",
+      "context": "链路层常先用 CRC 判断帧是否损坏，再决定确认还是等待重传。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "error-correcting-code",
+      "context": "ARQ 出错后重发，纠错码预先附加冗余在接收端修复；混合 ARQ 则把两者结合。"
+    }
+  ],
+  "summary": "靠确认、超时和重发在不可靠链路上实现可靠传输的方法。",
+  "description": "数据在链路上可能丢失或损坏。ARQ 的思路与打电话听不清时请对方重说一遍相同：接收方确认收到的内容，发送方在规定时间内等不到确认，就把数据再发一次。它不是某一个协议，而是许多协议共用的差错控制方法。\n\n## 三种经典形式\n\n- 停止等待：发一帧，等到确认再发下一帧。实现简单，但往返时间长时，链路大部分时间都空着。序号只需 0 和 1 两个值，用来识别重复帧。\n- 回退 N 帧（Go-Back-N）：不等确认就连续发送多帧。某一帧出错后，发送方从它开始全部重发，接收方不必缓存乱序到达的帧。\n- 选择重传（Selective Repeat）：只重发出错的那些帧。更省带宽，但接收方要有缓冲区，序号空间也至少要是窗口的两倍。\n\n后两种都属于滑动窗口协议。例如往返时间 45 毫秒、每次只发 1 KB，停止等待最多只能达到约 182 kbps，再宽的链路也用不满。\n\n## 边界与取舍\n\n确认本身也会丢，所以重发可能产生重复数据，接收方必须靠序号去重。超时设得太短会引起多余重传，太长则恢复缓慢。对实时语音，重传到达时往往已经过期，更适合使用前向纠错或直接丢弃。\n\n链路层的重传只保证一跳，不能代替端到端的可靠传输；TCP 的重传则发生在两端主机之间。\n\n## 参考\n\n- [RFC 3366：Advice to link designers on link ARQ](https://datatracker.ietf.org/doc/html/rfc3366)\n- [Computer Networks: A Systems Approach：Reliable Transmission](https://github.com/SystemsApproach/book/blob/master/direct/reliable.rst)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

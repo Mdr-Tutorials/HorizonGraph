@@ -1,0 +1,38 @@
+{
+  "id": "experience-replay",
+  "name": "Experience Replay",
+  "aliases": [
+    "经验回放",
+    "经验重放",
+    "回放缓冲区",
+    "Replay Buffer",
+    "Replay Memory"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "reinforcement-learning",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "reinforcement-learning-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "importance-sampling",
+      "context": "优先经验回放改变了样本出现的概率，用重要性采样权重修正由此引入的偏差。"
+    }
+  ],
+  "summary": "把智能体的历史交互存起来反复抽样训练的强化学习技术。",
+  "description": "智能体边走边学时，连续几步的画面几乎一样，用它们依次更新网络，相当于反复看同一页书；而罕见的重要经历用一次就丢掉，又很浪费。经验回放把每一步的状态、动作、奖励和下一状态存入缓冲区，训练时再随机抽出一批。\n\n## 作用\n\n随机抽样打散了样本之间的时间相关性，使数据更接近监督学习所期望的独立样本；同一条经验还可以多次使用，减少与环境交互的次数。这一做法见于 Long-Ji Lin 1992 年的论文，后来成为深度 Q 网络稳定训练的关键组成之一。\n\n## 优先经验回放\n\n均匀抽样对所有经历一视同仁。2015 年提出的优先经验回放让时序差分误差大的样本更常出现，因为这些地方模型预测得最不准。这样做改变了数据分布，所以要用重要性采样权重修正，并保留一定随机性以免多样性不足。论文报告，在 49 个 Atari 游戏中有 41 个超过均匀回放的深度 Q 网络。\n\n## 适用条件\n\n缓冲区里的数据来自过去的策略，因此主要配合 Q 学习、DDPG、SAC 等异策略算法。PPO 一类同策略方法通常只用当前策略刚采集的数据，不能直接套用。缓冲区太小会过度拟合近期经历，太大又会学到过时数据，容量需要调试。\n\n## 参考\n\n- [Lin（1992）：Self-Improving Reactive Agents](https://mlanthology.org/mlj/1992/lin1992mlj-selfimproving)\n- [Mnih 等：Playing Atari with Deep Reinforcement Learning](https://arxiv.org/abs/1312.5602)\n- [Schaul 等：Prioritized Experience Replay](https://arxiv.org/abs/1511.05952)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 32
+}

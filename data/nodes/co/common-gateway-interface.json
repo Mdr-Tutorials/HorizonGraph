@@ -1,0 +1,54 @@
+{
+  "id": "common-gateway-interface",
+  "name": "Common Gateway Interface",
+  "aliases": [
+    "通用网关接口",
+    "CGI 脚本",
+    "CGI/1.1"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "web_frontend",
+    "linux-gnu-ecosystem"
+  ],
+  "domains": [
+    "web-services",
+    "computer-history"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "api-specification"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "environment-variable",
+      "context": "在 UNIX 上借它把请求方法、查询字符串等元变量传给脚本。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "process",
+      "context": "最常见的实现为请求启动一个子进程来运行脚本，处理完即退出。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "http",
+      "context": "脚本接收的方法、头部与正文来自 HTTP 请求，输出也被服务器转成 HTTP 响应。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "java-servlet",
+      "context": "两者都用于动态生成网页，但 Java Servlet 让实例常驻容器并以多线程处理请求，省去 CGI 的逐请求建进程。"
+    }
+  ],
+  "summary": "规定 Web 服务器如何调用外部程序生成响应的早期接口。",
+  "description": "Web 服务器最基本的工作是把磁盘上的文件原样发出去。想要留言板、计数器、搜索页，就得让服务器运行程序。通用网关接口约定了两者怎样对话，任何语言只要能读环境变量和标准输入、写标准输出，就能参与生成网页。\n\n## 一次请求的过程\n\n1. 服务器根据网址找到脚本，启动它。\n2. 请求方法、查询字符串、客户端地址等信息以元变量传入，在 UNIX 上就是环境变量，如 `REQUEST_METHOD`、`QUERY_STRING`；请求正文从标准输入读取。\n3. 脚本向标准输出写出响应头、一个空行和正文，服务器补全后发给浏览器。\n\n这个接口自 1993 年起在万维网上使用，源自美国 NCSA。CGI/1.1 的做法由 2004 年的 RFC 3875 记录成文。该 RFC 属于信息类文档，明确声明不是互联网标准。\n\n## 为何退居次要\n\n传统实现每个请求都要新建进程，再重新初始化和连接数据库，高并发时开销明显。FastCGI 改用长期存活的进程，Servlet、WSGI 等接口则让应用常驻内存。不过 CGI 没有消失，低流量的小工具仍可能用到，`QUERY_STRING` 等命名也被后来的接口沿用。\n\n它与电影特效所说的 CGI（计算机生成图像）只是缩写相同。\n\n## 参考\n\n- [RFC 3875：The Common Gateway Interface (CGI) Version 1.1](https://www.rfc-editor.org/info/rfc3875/)\n- [Apache HTTP Server Tutorial：Dynamic Content with CGI](https://httpd.apache.org/docs/2.4/howto/cgi.html)\n- [FastCGI Specification](https://fastcgi-archives.github.io/FastCGI_Specification.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abbreviation": "CGI",
+  "official_site": "https://www.rfc-editor.org/info/rfc3875/",
+  "abstraction_level": "application_tool",
+  "popular": 38
+}

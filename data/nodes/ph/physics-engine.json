@@ -1,0 +1,45 @@
+{
+  "id": "physics-engine",
+  "name": "Physics Engine",
+  "aliases": [
+    "物理引擎",
+    "物理模拟引擎"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "game-runtime-ecosystem",
+    "robotics-ecosystem"
+  ],
+  "domains": [
+    "game-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "game-runtime-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "rigid-body-dynamics",
+      "context": "以质量、速度、力和力矩推进物体的平动与转动。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "collision-detection",
+      "context": "每一步先找出接触的物体和接触点，再据此计算反弹与摩擦。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "fixed-timestep",
+      "context": "用固定间隔推进模拟，避免画面帧率波动影响结果的稳定性。"
+    }
+  ],
+  "summary": "按力学规则计算物体运动、碰撞与约束的软件模块。",
+  "description": "箱子被推下台阶会翻滚，布娃娃角色倒地时关节会弯曲。这些动作若全靠动画师手工制作，既费时也无法应对玩家的随机操作。物理引擎接管了这件事：开发者给出质量、形状、摩擦和受力，它负责算出下一刻每个物体在哪里。\n\n## 一个模拟步里发生的事\n\n1. 根据重力和外力更新速度。\n2. 碰撞检测：先用包围盒粗筛可能接触的物体对，再精确计算接触点。\n3. 求解约束：让物体不互相穿透，让铰链、滑轨等关节保持连接，并处理摩擦与反弹。\n4. 用新速度更新位置和朝向。\n\n许多引擎以固定时间步重复这一过程，例如 Godot 默认每秒 60 次，与画面刷新次数相互独立。\n\n## 快和准的取舍\n\n游戏中的物理追求实时和看起来可信，会用迭代近似求解约束，堆得很高的箱子可能轻微抖动，高速小物体可能穿墙，需要连续碰撞检测补救。机器人仿真和工程分析对误差更敏感，选用引擎时要核对接触模型与参数。同一场景在不同平台上也未必得到完全相同的结果。\n\n它是游戏引擎的一个组成模块，不等于游戏引擎；它输出位置、朝向、速度和接触事件等结果，不负责绘制。除刚体外，部分引擎还支持布料、软体和流体粒子。Box2D、Bullet、PhysX 是常见的具体实现。\n\n## 参考\n\n- [Godot 文档：物理系统简介](https://docs.godotengine.org/en/stable/tutorials/physics/physics_introduction.html)\n- [Box2D 文档：Simulation](https://box2d.org/documentation/md_simulation.html)\n- [Unity 手册：物理系统集成](https://docs.unity3d.com/Manual/physics-integrations.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "framework_library",
+  "popular": 52
+}

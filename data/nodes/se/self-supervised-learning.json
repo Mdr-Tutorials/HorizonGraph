@@ -1,0 +1,50 @@
+{
+  "id": "self-supervised-learning",
+  "name": "Self-Supervised Learning",
+  "aliases": [
+    "自监督学习",
+    "自监督表征学习"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "machine-learning",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "machine-learning-method"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "contrastive-learning",
+      "context": "其中一类方法让同一样本的不同视图靠近、不同样本的表示远离。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "data-augmentation",
+      "context": "视觉方法常以裁剪、变色等变换构造同一图像的多个视图。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "supervised-learning",
+      "context": "两者都优化明确的预测目标，但自监督的目标取自数据本身，不需要人工标签。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "semi-supervised-learning",
+      "context": "两者都用无标签数据缓解标注不足：自监督自造目标，半监督则同时使用少量真实标签。"
+    }
+  ],
+  "summary": "从无标签数据自身构造预测目标，以学习通用表示。",
+  "description": "标注数据昂贵，未标注的文本、图像和音频却随处可得。自监督学习的办法是让数据自己出题：定义一个不需要人工标签的代理任务（pretext task），例如遮住句子里的一个词再让模型猜出来。为了答对，模型必须学会数据中的规律，由此得到的表示可以再用于分类、检索等下游任务。\n\n## 常见的出题方式\n\n- 遮挡与重建：BERT 预测被掩盖的词，掩码自编码器重建被遮住的图像块。\n- 对比：同一图像的两种变换应当相似，不同图像应当可分，代表方法有 SimCLR。\n- 自蒸馏：一个网络预测另一个网络的输出，如 BYOL。\n\n第三类方法需要专门防止“坍缩”，即网络对任何输入都输出同一个常量，任务看似完成，却什么也没学到。\n\n## 归类与评估\n\n它与监督学习一样优化明确的预测目标，区别在于目标来自数据本身。它不用人工标签，因此常被放在无监督学习之下；也有研究者强调它已是不同于传统重建式无监督方法的范式，两种说法都能见到。\n\n代理任务的得分并不是最终目的。通常要冻结学到的表示再训练一个线性分类器，或在下游任务上微调，以此判断表示的质量。\n\n## 参考\n\n- [Balestriero 等：A Cookbook of Self-Supervised Learning](https://arxiv.org/abs/2304.12210)\n- [Devlin 等：BERT](https://arxiv.org/abs/1810.04805)\n- [Chen 等：SimCLR](https://arxiv.org/abs/2002.05709)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 42
+}

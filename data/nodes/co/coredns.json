@@ -1,0 +1,51 @@
+{
+  "id": "coredns",
+  "name": "CoreDNS",
+  "aliases": [
+    "CoreDNS 域名服务器",
+    "CoreDNS 集群 DNS"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "kubernetes-ecosystem",
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "containerization",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "dns"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "service-discovery",
+      "context": "kubernetes 插件监视集群对象，把 Service 名称解析成可访问的地址。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "go",
+      "context": "以 Go 语言编写，添加外部插件通常需要重新编译。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "cncf",
+      "context": "项目由 CNCF 中立托管，已达到毕业级成熟度。"
+    }
+  ],
+  "summary": "用插件链组合功能的 DNS 服务器，Kubernetes 集群 DNS 的默认实现。",
+  "description": "CoreDNS 是一个用 Go 编写的 DNS 服务器。它与传统域名服务器的差别在于几乎所有功能都由插件提供：缓存、日志、转发、从文件读取区域、查询 Kubernetes，都是可以取舍的零件。\n\n## 请求怎样被处理\n\n配置写在名为 Corefile 的文件中。每个服务器块声明自己负责的区域和端口，查询到来时，选择与域名匹配最具体的一块，然后依次经过其中的插件。有的插件直接给出答案，有的只记录指标或缓存结果，再交给下一个。插件的执行次序在编译时就已固定，与 Corefile 里的书写顺序无关，这一点常让初学者困惑。\n\n## 在 Kubernetes 中\n\n它是 Kubernetes 集群 DNS 的默认实现，取代了早先的 kube-dns。应用访问“服务名.命名空间”这样的名字时，由 kubernetes 插件根据集群中的 Service 作答；集群外的域名通常经 forward 插件转交上游解析器。\n\n## 排查时留意\n\n集群中“服务连不上”有时其实是域名解析失败，应先区分是 CoreDNS 没有响应、上游不可达，还是名称写错。CoreDNS 只回答地址，不转发业务流量，请求如何到达具体 Pod 是 kube-proxy 或网络插件的工作。它也可以脱离 Kubernetes，单独作为普通 DNS 服务器运行。\n\n## 参考\n\n- [CoreDNS Manual](https://coredns.io/manual/toc/)\n- [CoreDNS：kubernetes 插件](https://coredns.io/plugins/kubernetes/)\n- [Kubernetes：Using CoreDNS for Service Discovery](https://kubernetes.io/docs/tasks/administer-cluster/coredns/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://coredns.io/",
+  "abstraction_level": "application_tool",
+  "popular": 31
+}

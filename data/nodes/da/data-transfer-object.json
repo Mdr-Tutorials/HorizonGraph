@@ -1,0 +1,33 @@
+{
+  "id": "data-transfer-object",
+  "name": "Data Transfer Object",
+  "aliases": [
+    "数据传输对象",
+    "DTO",
+    "传输对象",
+    "Transfer Object"
+  ],
+  "abbreviation": "DTO",
+  "type": "concept",
+  "ecosystems": [
+    "enterprise_industry"
+  ],
+  "domains": [
+    "software-design",
+    "api-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "software-architecture"
+    }
+  ],
+  "summary": "只装数据、不含业务行为，用来跨进程或跨层传递的对象。",
+  "description": "调用本地方法几乎不花时间，调用远程接口每次都要走一趟网络。如果客户端为了显示一个订单，分别去取编号、买家和金额，就要来回好几趟。DTO 把一次交互所需的数据打成一个包，一趟送完。这也是 Martin Fowler 记录这个模式时给出的主要理由。\n\n## 今天更常见的用途\n\n在 Web 接口中，DTO 多用来划清内外边界。用户实体里有密码散列、内部状态，不该原样返回；请求体里也不应允许客户端随意填写“是否管理员”。为请求和响应各定义专门的类，对外字段就由接口决定，数据库改列名也不会直接影响调用方。\n\n## 和相似对象的区别\n\n- 领域实体：有身份标识和业务规则，能判断订单可否取消；DTO 只有字段，最多加上序列化所需的内容。\n- 值对象：没有身份，按属性值判断相等，例如金额和日期，同样可以带业务方法。早期 Java 社区曾把 DTO 叫作“值对象”，旧资料中的 VO 要看上下文分辨。\n\n## 代价\n\n实体与 DTO 之间要来回转换，字段一多就很繁琐，因此有了自动映射库。Fowler 也批评过在同一进程内到处使用 DTO：没有远程调用的开销可省，却要付出全部映射成本。判断的标准是，两边的数据形状是否真的需要各自变化；如果永远一模一样，多一套类未必值得。\n\n## 参考\n\n- [Martin Fowler：Data Transfer Object](https://martinfowler.com/eaaCatalog/dataTransferObject.html)\n- [Martin Fowler：LocalDTO](https://martinfowler.com/bliki/LocalDTO.html)\n- [Microsoft Learn：用 ASP.NET Core 创建 Web API（防止过度提交）](https://learn.microsoft.com/en-us/aspnet/core/tutorials/first-web-api)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "framework_library",
+  "popular": 42
+}

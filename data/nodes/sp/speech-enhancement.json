@@ -1,0 +1,47 @@
+{
+  "id": "speech-enhancement",
+  "name": "Speech Enhancement",
+  "aliases": [
+    "语音增强",
+    "语音降噪",
+    "语音去混响",
+    "Speech Denoising"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "audio-and-speech-processing",
+    "signal-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "audio-speech-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "voice-activity-detection",
+      "context": "传统降噪借助它找出无人说话的时段，用来估计噪声频谱。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "short-time-fourier-transform",
+      "context": "谱减等方法先把带噪语音转到短时频域，逐帧压低各频率上的噪声后再还原波形。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "beamforming",
+      "context": "拥有多路麦克风信号时，利用各通道的到达时间差增强目标方向的语音。"
+    }
+  ],
+  "summary": "减少噪声与混响，让语音更清楚可懂的处理。",
+  "description": "街头通话夹着车声，会议室录音带着空旷的混响，这些干扰既让人听着费力，也会影响后续识别。语音增强的任务是在尽量不损伤语音的前提下压低干扰，主要包括降噪与去混响。\n\n## 从谱减到学习\n\n经典降噪先判断哪些时段只有噪声，估计噪声在各频率上的强度，再从带噪信号中扣除。原理不复杂，难在噪声不断变化，参数需要反复调校。深度学习方法用成对的带噪与干净语音训练网络，直接预测增益、掩蔽图或波形。RNNoise 走的是折中路线：保留信号处理框架，只让小型循环网络估计各频带增益，再用基音滤波压低谐波之间的噪声，可在低功耗处理器上实时处理 48 kHz 音频。\n\n## 边界\n\n降得越狠，语音越可能发闷、断续，因此“噪声更小”和“更好懂”并非同一件事；人耳觉得干净，也不保证识别率提高。扬声器声音被麦克风重新拾取属于声学回声消除，那里有播放信号可作参考，而普通降噪通常没有。若目标是保留多个说话人的声音，则应使用音源分离。\n\n## 参考\n\n- [A Hybrid DSP/Deep Learning Approach to Real-Time Full-Band Speech Enhancement](https://arxiv.org/abs/1709.08243)\n- [RNNoise: Learning Noise Suppression](https://jmvalin.ca/demo/rnnoise/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 34
+}

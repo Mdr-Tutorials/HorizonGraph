@@ -1,0 +1,48 @@
+{
+  "id": "anchor-solana",
+  "name": "Anchor",
+  "aliases": [
+    "Anchor Solana 合约框架",
+    "Solana Anchor",
+    "Anchor Framework",
+    "Anchor 框架"
+  ],
+  "type": "framework",
+  "ecosystems": [
+    "web3-blockchain-ecosystem",
+    "rust-ecosystem"
+  ],
+  "domains": [
+    "blockchain-and-web3"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "framework"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "rust",
+      "context": "合约以 Rust 编写，框架通过过程宏在编译期展开出检查与序列化代码。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "solana",
+      "context": "只用于编写和部署 Solana 链上程序，账户校验、指令格式都围绕该链的模型设计。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "domain-specific-language",
+      "context": "以内嵌在 Rust 中的宏标注描述指令、账户约束和账户数据布局。"
+    }
+  ],
+  "summary": "用 Rust 宏简化 Solana 链上程序开发的框架。",
+  "description": "Solana 把程序代码与数据账户分开，调用者要把所需账户逐一传入。手写程序时，开发者得自己核对每个账户归谁所有、是否签名、能否写入，漏掉一项就可能成为漏洞。Anchor 把这些重复检查变成声明。\n\n## 主要构件\n\n- `declare_id!`：写明程序的链上地址。\n- `#[program]`：标出存放指令处理函数的模块。\n- `#[derive(Accounts)]`：列出一条指令需要的账户及约束，例如由谁付费创建、必须与哪个字段匹配。\n- `#[account]`：定义程序自有账户的数据结构。\n\n构建时还会生成 JSON 格式的 IDL，描述指令与账户，TypeScript 或 Rust 客户端据此调用程序，省去手工拼装字节。命令行工具负责建项目、构建、测试与部署。\n\n## 边界\n\n框架只能执行开发者写出来的约束。声明了错误的权限关系，或者忘了加某个约束，宏不会替人发现业务逻辑上的问题。它也不是编写 Solana 程序的唯一途径，直接使用 Rust 库同样可行，只是样板代码更多。\n\n它与 HTML 超链接的锚点（anchor）同名而无关。\n\n## 参考\n\n- [Anchor 文档：Introduction](https://www.anchor-lang.com/docs)\n- [Anchor 文档：Program Structure](https://www.anchor-lang.com/docs/basics/program-structure)\n- [Anchor 文档：Program IDL File](https://www.anchor-lang.com/docs/basics/idl)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://www.anchor-lang.com",
+  "abstraction_level": "framework_library",
+  "popular": 18
+}

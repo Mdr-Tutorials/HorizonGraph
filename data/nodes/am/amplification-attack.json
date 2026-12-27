@@ -1,0 +1,48 @@
+{
+  "id": "amplification-attack",
+  "name": "Amplification Attack",
+  "aliases": [
+    "反射放大攻击",
+    "流量放大攻击",
+    "DRDoS",
+    "分布式反射拒绝服务攻击",
+    "Reflection Amplification Attack"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "ddos",
+      "context": "借第三方服务器反射并放大流量，是分布式拒绝服务的一种做法。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "udp",
+      "context": "利用 UDP 不建立连接、不校验源地址的特点触发反射。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ip-spoofing",
+      "context": "把请求的源地址写成受害者的地址，让第三方服务器的应答涌向受害者。"
+    }
+  ],
+  "summary": "伪造来源地址，借第三方服务器把小请求变成大流量攻击。",
+  "description": "攻击者自身带宽有限，却想压垮带宽更大的目标，反射放大攻击就是为此借力。攻击者向互联网上开放的服务器发送小请求，并把源地址写成受害者的地址；服务器照常应答，体积大得多的响应便送到受害者那里。\n\n## 两个条件缺一不可\n\n“反射”靠伪造源地址实现，因此多见于无连接的 UDP 协议，服务器在应答前无从核实对方身份。“放大”则来自协议本身，某些查询的响应远大于请求。\n\n美国 CISA 用带宽放大倍数衡量后者，即响应与请求的 UDP 载荷字节数之比。其公告列出的数值相差很大：DNS 为 28 到 54 倍，NTP 为 556.9 倍，Memcached 达 1 万到 5.1 万倍。2018 年 2 月，Cloudflare 报告了利用 11211 端口上 Memcached 服务的大规模攻击。\n\n## 由谁来防\n\n受害者看到的是来自大量正常服务器的应答，单靠封禁地址收效有限，通常需要上游清洗或分散流量。更治本的措施在另外两方：\n\n- 接入网络运营者按 RFC 2827 做入口过滤，不让伪造源地址的数据包离开本网。\n- 服务器管理者不向公网开放不必要的 UDP 服务，并限制响应速率。\n\n它与 SYN 泛洪不同：后者消耗的是目标保存半开连接的资源，不依赖响应变大。\n\n## 参考\n\n- [CISA：基于 UDP 的放大攻击](https://www.cisa.gov/news-events/alerts/2014/01/17/udp-based-amplification-attacks)\n- [Cloudflare：Memcached 放大攻击](https://blog.cloudflare.com/memcrashed-major-amplification-attacks-from-port-11211/)\n- [RFC 2827：网络入口过滤](https://www.rfc-editor.org/rfc/rfc2827.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 35
+}

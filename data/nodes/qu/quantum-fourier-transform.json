@@ -1,0 +1,35 @@
+{
+  "id": "quantum-fourier-transform",
+  "name": "Quantum Fourier Transform",
+  "abbreviation": "QFT",
+  "aliases": [
+    "量子傅里叶变换",
+    "QFT"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "quantum-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "quantum-computing-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "hadamard-gate",
+      "context": "标准电路对每个量子比特施加一次 Hadamard 门，再配合受控相位门累积相对相位。"
+    }
+  ],
+  "summary": "对量子态振幅做离散傅里叶变换的幺正操作，是多种量子算法的子程序。",
+  "description": "把 N 个复数排成向量，离散傅里叶变换会给出它们的频率成分。量子傅里叶变换使用同一个矩阵，只是乘上 1/√N 使它成为幺正矩阵，并且作用对象换成了量子态的 N 个振幅。\n\nN 等于 2 的 m 次方时，只需 m 个量子比特就能存下这些振幅，用 Hadamard 门和受控相位门搭建的电路规模约为 m² 量级。它能拆得这么小，靠的是与快速傅里叶变换相同的递归结构。\n\n## 不能当成更快的 FFT\n\n这是最常见的误解。变换完成后，N 个结果仍然藏在振幅里，测量一次只能得到一个下标，无法把整张频谱读出来；把任意一组经典数据装进振幅本身也可能很费事。所以它不能直接替代音频或图像处理中的傅里叶变换。\n\n## 真正的用处：量子相位估计\n\n它的价值在于把藏在相位里的信息变成可以测出来的数字。量子相位估计先让一组控制比特带上某个幺正操作本征值的相位，再施加逆量子傅里叶变换，测量结果就是该相位的二进制近似。Shor 算法寻找周期时用的也是这种能力。\n\n工程上还常使用近似版本：去掉角度极小的旋转门，以少量误差换取更短的电路。Coppersmith 早在 1994 年的 IBM 内部报告中就讨论了这种近似。\n\n## 参考\n\n- [IBM Quantum Learning：The phase-estimation procedure](https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/phase-estimation-and-factoring/phase-estimation-procedure)\n- [Coppersmith：An approximate Fourier transform useful in quantum factoring](https://arxiv.org/abs/quant-ph/0201067)\n- [Cleve 等：Quantum Algorithms Revisited](https://arxiv.org/abs/quant-ph/9708016)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 42
+}

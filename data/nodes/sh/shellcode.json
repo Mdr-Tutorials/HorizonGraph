@@ -1,0 +1,35 @@
+{
+  "id": "shellcode",
+  "name": "Shellcode",
+  "aliases": [
+    "Shellcode 载荷",
+    "壳代码"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cybersecurity-ecosystem",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "system-call",
+      "context": "类 Unix 平台上的 shellcode 常直接发起系统调用来启动程序或建立连接，不必依赖目标已加载的库。"
+    }
+  ],
+  "summary": "漏洞利用中被送入目标进程、由处理器直接执行的小段机器码。",
+  "description": "攻击者利用内存漏洞改写了程序的执行方向，接下来要让它执行什么？一种答案是事先把一小段机器指令连同输入一起送进去，再让程序跳过去。因为早期的典型用途是启动一个命令行 shell，这段代码便得名 shellcode；如今它也泛指下载程序、回连控制端等各种此类载荷，不一定会打开 shell。\n\n## 为什么写法特殊\n\n普通程序由操作系统装载，地址和依赖库都已安排好；shellcode 则落在一处事先不确定的内存里，必须自己弄清所在位置，并尽量少依赖外部条件。它还要通过漏洞所在的输入通道：若目标用 C 字符串函数复制数据，遇到零字节就会停止，代码中便不能出现零字节。机器码与处理器架构、操作系统绑定，换个平台通常要重写。1996 年 Phrack 杂志上关于栈溢出的教程详细讲解过这些限制，后来被一些大学课程选作读物。\n\n## 防御\n\n- 数据执行保护把栈、堆等内存标成不可执行，跳过去就会触发访问异常。\n- 地址随机化让攻击者难以猜中跳转目标，栈保护值则可在函数返回前发现部分溢出。\n- 端点检测会关注既可写又可执行的内存、没有对应文件的可执行区域，以及由此发起的异常行为。静态特征容易被编码变形绕过，行为更有参考价值。\n\n这些措施提高了利用难度，并非一劳永逸：代码复用类攻击不需要注入新指令。改用内存安全的语言、修掉漏洞，才是从源头减少问题。\n\n不要把它与 shell 脚本或网站后门混为一谈，后两者由解释器执行，不是机器码。\n\n## 参考\n\n- [Aleph One：栈溢出教程（康奈尔大学课程存档）](https://www.cs.cornell.edu/courses/cs513/2005fa/paper.alpeh1.stacksmashing.html)\n- [Microsoft Learn：数据执行保护](https://learn.microsoft.com/en-us/windows/win32/memory/data-execution-prevention)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "runtime_vm",
+  "popular": 40
+}

@@ -1,0 +1,46 @@
+{
+  "id": "optical-flow",
+  "name": "Optical Flow",
+  "aliases": [
+    "光流",
+    "光流估计",
+    "光流法",
+    "Optical Flow Estimation"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "computer-vision"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "computer-vision-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "least-squares-method",
+      "context": "Lucas–Kanade 方法假设小窗口内运动一致，联立各像素约束求最小二乘解。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "gradient-mathematics",
+      "context": "依据亮度在空间和时间上的变化率建立运动约束方程。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cnn",
+      "context": "FlowNet 与 RAFT 用卷积特征代替手工约束，学习像素间的对应关系。"
+    }
+  ],
+  "summary": "两帧图像之间每个像素的二维表观位移场。",
+  "description": "连续两帧画面中，某个像素“跑到了哪里”？光流为每个像素给出一个二维向量，描述它在下一帧的相对位置。视频插帧、稳像、动作分析和运动分割都可以利用这张位移图。\n\n## 经典推导\n\n出发点是亮度恒定假设：同一点移动后亮度不变。对它做一阶近似，每个像素只能得到一个方程，却有水平、垂直两个未知数，解不出唯一答案。Lucas 与 Kanade 在 1981 年的方法再加一条假设，即小邻域内的运动相同，于是能把许多像素的方程合起来求解。\n\n## 孔径问题\n\n透过小孔看一根长条移动，只能看出垂直于长条方向的分量，沿长条方向的滑动无从察觉。局部纹理单一时光流不可靠，原因就在这里。\n\n## 学习方法\n\nFlowNet 把光流当作监督学习任务，由于真实标注稀缺，作者合成了 Flying Chairs 数据集来训练；RAFT 则对所有像素对计算相关性，再反复更新流场。\n\n## 光流不等于真实运动\n\n它描述的是亮度图案的移动。光源移动而物体静止时会出现光流；质地均匀的球体原地自转时，画面却可能毫无变化。遮挡处的像素在另一帧里根本没有对应点，也需要单独处理。\n\n## 参考\n\n- [MIT Foundations of Computer Vision：Optical Flow Estimation](https://visionbook.mit.edu/optical_flow.html)\n- [Fischer 等：FlowNet](https://arxiv.org/abs/1504.06852)\n- [Teed 与 Deng：RAFT](https://arxiv.org/abs/2003.12039)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 32
+}

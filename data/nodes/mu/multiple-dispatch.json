@@ -1,0 +1,42 @@
+{
+  "id": "multiple-dispatch",
+  "name": "Multiple Dispatch",
+  "aliases": [
+    "多重分派",
+    "多分派",
+    "多派发",
+    "Multimethods",
+    "多方法"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "programming-language-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "dynamic-dispatch",
+      "context": "同样在运行时选择实现，但依据的是全部参数的类型而不只是接收者。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "visitor-pattern",
+      "context": "只支持单分派的语言常用访问者模式模拟按两个对象的类型选择行为。"
+    }
+  ],
+  "summary": "运行时根据多个参数的实际类型共同选择函数实现。",
+  "description": "计算“矩阵乘向量”和“标量乘矩阵”应走不同的算法，该由哪个对象来决定？在常见的面向对象语言里，`a.multiply(b)` 只看 `a` 的实际类型，`b` 的类型得在方法内部再判断。多重分派取消了这种偏向：一个函数可以有多份方法定义，调用时综合所有参数的类型挑选最匹配的一份。\n\n## 语言支持\n\nJulia 以它为核心机制，连加法运算符也是带有许多方法的普通函数。Common Lisp 的对象系统把方法归属于通用函数，而不是归属于某个类。Clojure 的 multimethod 更宽松，由用户提供的分派函数决定依据，可以是类型，也可以是参数的取值。\n\n## 歧义\n\n假如一份方法只限定第一个参数是浮点数，另一份只限定第二个，那么传入两个浮点数时哪份都不更具体。Julia 遇到这种情况会报错，需要补上一份针对交集的定义。\n\n## 容易混淆的概念\n\n函数重载看起来相似，但在 C++、Java 中由编译器按参数的静态类型决定，对象运行时的真实类型不参与。单分派则在运行时选择，却只看接收者一个对象。\n\n## 参考\n\n- [Julia Manual：Methods](https://docs.julialang.org/en/v1/manual/methods/)\n- [Common Lisp HyperSpec 7.6.6：Method Selection and Combination](https://www.lispworks.com/documentation/HyperSpec/Body/07_ff.htm)\n- [Clojure：Multimethods and Hierarchies](https://clojure.org/reference/multimethods)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "runtime_vm",
+  "popular": 28
+}

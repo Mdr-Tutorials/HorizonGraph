@@ -1,0 +1,48 @@
+{
+  "id": "k-nearest-neighbors",
+  "name": "k-Nearest Neighbors",
+  "abbreviation": "KNN",
+  "aliases": [
+    "K 近邻",
+    "K 近邻算法",
+    "K 最近邻",
+    "KNN",
+    "k-NN"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "machine-learning-method"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "supervised-learning",
+      "context": "用带标签的训练样本预测查询点的类别或数值。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "kd-tree",
+      "context": "低维数据上可借 k-d 树加速查找最近的训练点，避免逐个计算距离。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "feature-scaling",
+      "context": "预测依赖距离，量纲较大的特征若不缩放会主导邻居的选择。"
+    }
+  ],
+  "summary": "按最近的 k 个训练样本投票或取平均来预测的方法。",
+  "description": "要判断一个新样本属于哪一类，最直接的想法是看看和它最像的已知样本是什么。K 近邻把这个想法写成算法：计算查询点到训练样本的距离，取最近的 k 个，分类时让它们投票，回归时取它们标签的平均值，也可以让更近的邻居权重更大。\n\n## 特点\n\n它几乎没有训练过程，只是把样本存下来，因此被归为基于实例的学习，也是一种非参数方法。代价转移到了预测阶段：朴素实现要把查询点与每个训练样本比一遍。k-d 树、球树等索引能加速查找，但 k-d 树在维度升高后效率会明显下降。\n\nk 控制平滑程度。k 较大能抑制噪声，却会让类别边界变得模糊；合适的取值高度依赖数据，一般用验证集或交叉验证选择。使用前通常还要统一特征尺度，维度很高时可以先降维，否则距离的区分能力会变差。\n\n## 不要混淆\n\n- k-means 是无监督聚类，k 指簇的个数；这里的 k 指参与投票的邻居数，且需要标签。\n- 近似最近邻搜索解决的是如何快速找到相近向量，属于检索技术；K 近邻是拿邻居的标签来做预测，可以使用精确搜索，也可以使用近似搜索。\n\n## 参考\n\n- [CS231n：Image Classification 与 k-Nearest Neighbor](https://cs231n.github.io/classification/)\n- [scikit-learn：Nearest Neighbors](https://scikit-learn.org/stable/modules/neighbors.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 46
+}

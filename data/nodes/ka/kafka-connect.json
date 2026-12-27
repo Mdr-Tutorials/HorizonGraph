@@ -1,0 +1,48 @@
+{
+  "id": "kafka-connect",
+  "name": "Kafka Connect",
+  "aliases": [
+    "Kafka 连接器框架",
+    "Kafka 连接器",
+    "Apache Kafka Connect"
+  ],
+  "type": "framework",
+  "ecosystems": [
+    "big-data-ecosystem",
+    "jvm-ecosystem"
+  ],
+  "domains": [
+    "data-engineering",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-and-cloud-framework"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "kafka",
+      "context": "随 Apache Kafka 一同发布和维护，分布式模式下的配置、偏移量与状态也保存在 Kafka 主题中。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "consumer-group",
+      "context": "接收端连接器通过消费者组读取主题，由组内成员分担分区。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "exactly-once-semantics",
+      "context": "对支持该能力的连接器提供精确一次投递，源端从 3.3.0 版起可用且要求分布式模式。"
+    }
+  ],
+  "summary": "在 Kafka 与外部系统之间可靠搬运数据的连接器框架。",
+  "description": "把数据库表导入 Kafka，再把主题写到搜索引擎，这类程序的骨架几乎一样：分配任务、记录进度、失败重启、转换格式。Kafka Connect 把这些公共部分做成框架，使用者多数时候只需填写配置，不必再写一套生产者和消费者。\n\n## 几个角色\n\n- 连接器（Connector）：描述要搬运什么，并把工作拆成任务；从外部读入的是 Source，向外写出的是 Sink。\n- 任务（Task）：真正复制数据的单元。\n- 工作进程（Worker）：承载任务的运行环境，分单机与分布式两种模式。分布式模式下增加 Worker 即可扩容，并可通过 REST 接口管理连接器。\n- 转换器（Converter）：负责序列化格式，与连接器相互独立，所以同一个连接器可以改用 JSON 或其他格式。\n\n## 容易踩的地方\n\n默认情况下，转换过程中遇到错误会令连接器失败；可以配置为跳过，或让 Sink 把坏记录送入死信队列。精确一次也不是打开开关就有，最终取决于具体连接器是否支持。\n\n单条消息转换（SMT）适合改字段名、过滤之类的轻量处理，跨消息的聚合与连接应交给 Kafka Streams 或 Flink。Connect 只规定框架，各种现成连接器由不同厂商和社区提供，许可证与质量要逐个确认。\n\n## 参考\n\n- [Apache Kafka：Kafka Connect Overview](https://kafka.apache.org/44/kafka-connect/overview/)\n- [Apache Kafka：Kafka Connect User Guide](https://kafka.apache.org/44/kafka-connect/user-guide/)\n- [Apache Kafka：Connector Development Guide](https://kafka.apache.org/44/kafka-connect/connector-development-guide/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://kafka.apache.org/44/kafka-connect/overview/",
+  "abstraction_level": "framework_library",
+  "popular": 40
+}

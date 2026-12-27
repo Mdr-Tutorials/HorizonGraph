@@ -1,0 +1,56 @@
+{
+  "id": "wav2vec-2",
+  "name": "wav2vec 2.0",
+  "aliases": [
+    "wav2vec 2.0 语音预训练模型",
+    "wav2vec2",
+    "Wav2Vec 2"
+  ],
+  "type": "model_family",
+  "ecosystems": [
+    "open-source-ai-ecosystem"
+  ],
+  "domains": [
+    "audio-and-speech-processing",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "model-family"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "self-supervised-learning",
+      "context": "预训练只用没有文字标注的语音，由遮蔽后的音频自身提供学习目标。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "meta",
+      "context": "由当时的 Facebook AI 研究者提出并公开代码与模型。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "contrastive-learning",
+      "context": "要求模型在若干干扰项中认出被遮蔽位置真正的量化表示。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "connectionist-temporal-classification",
+      "context": "预训练结束后用少量带文字的语音，以 CTC 损失微调识别能力。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "librispeech",
+      "context": "论文用该语料的不同标注量比较微调后的识别错误率。"
+    }
+  ],
+  "summary": "先从无标注语音中学习表示、再微调识别的模型。",
+  "description": "给语音配文字标注成本很高，许多语言更缺少标注数据，未标注的录音却相对容易取得。wav2vec 2.0 于 2020 年提出，它先从大量无标注语音中学习通用表示，再用少量带文字的数据微调成识别模型。\n\n## 预训练在做什么\n\n卷积网络把原始波形编码成一串向量，其中一部分被遮住，再由 Transformer 根据上下文推断。目标不是还原波形，而是在多个候选中选出被遮位置对应的量化单元；这些离散单元与表示一起学习。微调时在顶部加输出层，用 CTC 损失训练。论文中，以 5.3 万小时无标注语音预训练后，只用 10 分钟标注数据，在 LibriSpeech 的 clean 与 other 测试集上仍达到 4.8% 和 8.2% 的词错误率。\n\n## 与 HuBERT 的区别\n\nHuBERT 同样遮蔽语音再预测，但先用聚类给每帧分配伪标签，把任务变成预测类别，并用学到的特征重新聚类、继续训练。两者都是语音表示模型：未经微调的 wav2vec 2.0 不会直接输出文字，也不生成语音。论文成绩依赖语言模型辅助解码，与只用声学模型的结果比较时需要区分。\n\n## 参考\n\n- [wav2vec 2.0: A Framework for Self-Supervised Learning of Speech Representations](https://arxiv.org/abs/2006.11477)\n- [HuBERT: Self-Supervised Speech Representation Learning by Masked Prediction of Hidden Units](https://arxiv.org/abs/2106.07447)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 28
+}

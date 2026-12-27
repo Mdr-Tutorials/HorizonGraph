@@ -1,0 +1,47 @@
+{
+  "id": "global-value-numbering",
+  "name": "Global Value Numbering",
+  "abbreviation": "GVN",
+  "aliases": [
+    "全局值编号",
+    "GVN",
+    "值编号",
+    "Value Numbering"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "llvm-ecosystem"
+  ],
+  "domains": [
+    "compilers"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-mechanism"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ssa",
+      "context": "划分式算法在静态单赋值图上归并同余的值。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dominator-tree",
+      "context": "一个等值计算支配另一个时，后者可直接复用前者的结果。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "hash-table",
+      "context": "散列式算法用运算符与操作数编号作键，查找已有的等值表达式。"
+    }
+  ],
+  "summary": "给可证明相等的计算分配同一编号，再据此消除冗余。",
+  "description": "值编号给程序中的每个表达式分配一个号码，只有编译器能证明两个表达式对所有输入都得到相同结果时，它们才共用号码。之后再遇到同号的计算，就可以考虑复用已有结果。最初的做法只在单个基本块内进行，称为局部值编号；把范围扩展到整个过程，便是全局值编号。\n\n## 两类算法\n\n散列法依次查看指令，以“运算符加操作数的编号”作键去查表，命中就沿用旧编号。它顺带能够折叠常量，并识别 `x + 0` 这样的恒等式。划分法则先乐观地把同类运算归在一起，再逐步拆开无法证明相等的部分，最后剩下的每一类就是一组同余的值。两者找到的冗余并不互相包含，在不同程序上各有胜负。\n\n## 与公共子表达式消除的区别\n\n考虑 `a = x + y; b = x; c = b + y`。按写法比较，`x + y` 与 `b + y` 是两个不同的表达式，传统公共子表达式消除需要先做复制传播才能看出关系。值编号知道 b 与 x 同号，于是直接得出 c 与 a 相等。\n\n不过编号只回答“哪些值相等”，能否删除还要看先前的结果在此处是否一定可用，例如前一次计算是否支配后一次。实际的编译器趟常把几种能力合在一起，LLVM 的 gvn 除了完全冗余，也处理部分冗余和重复的内存读取。\n\n## 参考\n\n- [Briggs、Cooper、Simpson：Value Numbering](https://www.cs.tufts.edu/~nr/cs257/archive/keith-cooper/value-numbering.pdf)\n- [LLVM：分析与变换趟](https://llvm.org/docs/Passes.html)\n- [康奈尔 CS 6120：Local Analysis & Optimization](https://www.cs.cornell.edu/courses/cs6120/2020fa/lesson/3/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 11
+}

@@ -1,0 +1,28 @@
+{
+  "id": "dirty-read",
+  "name": "Dirty Read",
+  "aliases": [
+    "脏读"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "domains": [
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-concept"
+    }
+  ],
+  "summary": "一个事务读到另一个事务尚未提交的修改，属于隔离异常。",
+  "description": "转账事务 T1 把 40 元从账户 x 移到 y，刚从 x 扣款，还没给 y 加钱。此时若 T2 能看到 x 的新值，它算出的总额就少了 40 元。更糟的是，T1 随后回滚，T2 依据的那个数值便从未真正存在过。这种读到未提交数据的现象就是脏读。\n\n## 隔离级别如何对待它\n\nSQL 标准用脏读、不可重复读、幻读三种现象来划分隔离级别，其中只有最低的“读未提交”允许脏读，“读已提交”及以上都禁止。允许不等于必然发生：PostgreSQL 可以接受读未提交的设置，实际行为却与读已提交相同，因为它的多版本机制本来就只向普通查询提供已提交的版本。InnoDB 的读未提交则确实可能返回未提交的行版本。\n\n## 定义上的分歧\n\n1995 年的论文《A Critique of ANSI SQL Isolation Levels》指出，标准的文字既可以读成“T1 最终回滚才算”，也可以读成“只要 T2 在 T1 结束前读到就算”。前一种解释过窄：上面的转账即使顺利提交，T2 看到的总额依然是错的，因此作者主张采用后一种。\n\n## 与近邻的区别\n\n不可重复读和幻读读到的都是已提交的数据，问题在于同一事务前后两次结果不一致；脏读的问题则是数据本身尚未生效。它也不同于缓冲池里的“脏页”，后者指已修改但还没写回磁盘的页。\n\n## 参考\n\n- [Berenson 等：A Critique of ANSI SQL Isolation Levels](https://arxiv.org/abs/cs/0701157)\n- [PostgreSQL 文档：事务隔离](https://www.postgresql.org/docs/current/transaction-iso.html)\n- [MySQL 8.4 手册：事务隔离级别](https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 33
+}

@@ -1,0 +1,36 @@
+{
+  "id": "rustup",
+  "name": "rustup",
+  "aliases": [
+    "rustup Rust 工具链管理器",
+    "Rust 工具链安装器"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "rust-ecosystem"
+  ],
+  "domains": [
+    "language-tooling",
+    "developer-environments"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-and-build-tool"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "toml",
+      "context": "项目用 rust-toolchain.toml 声明所需的工具链版本与组件。"
+    }
+  ],
+  "summary": "安装、更新并切换 Rust 工具链的官方工具。",
+  "description": "Rust 有 stable、beta、nightly 三个发布通道，稳定版每六周更新一次，不同项目可能需要不同版本。rustup 负责把这些工具链装在同一台机器上，并在它们之间切换，也是安装 Rust 的常用入口。\n\n## 代理机制\n\n~/.cargo/bin 里的 rustc 和 cargo 其实是代理程序。执行命令时，代理先判断该用哪个工具链，再把参数转交给真正的程序。命令行写 cargo +nightly build 可以临时指定；也可以为某个目录设置覆盖，或在项目里放一份 rust-toolchain.toml，让团队成员自动使用同一版本。都没有设置时使用默认工具链。\n\n## 组件与目标平台\n\n工具链由组件组成。minimal 配置只含 rustc、标准库和 Cargo，default 配置另加文档、rustfmt 与 Clippy，其他组件可以单独添加。\n\n交叉编译时，rustup target add 会下载目标平台的标准库。它通常不提供链接器，比如编译 Android 程序仍须另装 NDK，只加目标却在链接阶段失败，多半就是这个原因。\n\n## 与 Cargo 的分工\n\nrustup 管“用哪个版本的 Rust”，Cargo 管“项目依赖哪些库、怎样构建”。它的角色接近 Python 的 pyenv 或 Node.js 的 nvm。若 Rust 是通过系统软件包安装的，版本由系统的包管理器决定，不受 rustup 控制。\n\n## 参考\n\n- [The rustup book：Concepts](https://rust-lang.github.io/rustup/concepts/index.html)\n- [The rustup book：Overrides](https://rust-lang.github.io/rustup/overrides.html)\n- [The rustup book：Cross-compilation](https://rust-lang.github.io/rustup/cross-compilation.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/rust-lang/rustup",
+  "abstraction_level": "application_tool",
+  "popular": 27
+}

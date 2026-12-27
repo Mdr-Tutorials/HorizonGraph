@@ -1,0 +1,33 @@
+{
+  "id": "functional-dependency",
+  "name": "Functional Dependency",
+  "abbreviation": "FD",
+  "aliases": [
+    "函数依赖"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "domains": [
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "relational-model"
+    }
+  ],
+  "summary": "关系理论中的约束：一组属性取值相同，另一组属性取值也必相同。",
+  "description": "若任意两行只要学号相同，姓名就一定相同，便说学号函数决定姓名，记作“学号 → 姓名”。推广到属性组：对关系中任意两行，X 的值相等必然推出 Y 的值相等，则 Y 函数依赖于 X。\n\n## 它是规则，不是观察结果\n\n函数依赖是对业务含义的断言，要求在任何时刻的数据上都成立。某张表里恰好没有重名的人，不能说明“姓名 → 学号”；样本数据只能推翻一个依赖，不能证明它。\n\n## 推导\n\n已知一组依赖，可以推出更多依赖。阿姆斯特朗公理给出三条规则：自反律（Y 含于 X，则 X → Y）、增广律（两边同时添上相同属性仍成立）和传递律。这套规则既可靠又完备，不会推错，也不会漏掉。实际计算更常用属性闭包：从 X 出发，反复加入能被已有属性决定的属性，直到不再增长。例如已知 AB → C、C → D、D → A，则 AB 的闭包是全部四个属性，所以 AB 是一个键。\n\n## 用在哪里\n\n候选键正是能决定全部属性的最小属性组；第二范式到 BCNF，也都以“依赖的左边是什么”来判断表中有没有冗余。若 A → B 成立，把 R(A, B, C) 拆成 (A, B) 与 (A, C) 必定无损，这一结论称为 Heath 定理。\n\n它与软件包之间的依赖、程序里的函数调用都没有关系。\n\n## 参考\n\n- [剑桥大学数据库课程讲义：函数依赖与范式（PDF）](https://www.cl.cam.ac.uk/teaching/1011/Databases/db_2011_05_to_07.pdf)\n- [华盛顿大学 CSE 414 讲义：函数依赖与 BCNF（PDF）](https://courses.cs.washington.edu/courses/cse414/24sp/lectures/lec13_BCNF.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 22
+}

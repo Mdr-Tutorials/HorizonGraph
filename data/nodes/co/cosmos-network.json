@@ -1,0 +1,46 @@
+{
+  "id": "cosmos-network",
+  "name": "Cosmos",
+  "aliases": [
+    "Cosmos 跨链网络",
+    "Cosmos 生态",
+    "Cosmos Network"
+  ],
+  "type": "protocol",
+  "ecosystems": [
+    "web3-blockchain-ecosystem"
+  ],
+  "domains": [
+    "blockchain-and-web3"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "blockchain-protocol"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "tendermint",
+      "context": "官方推荐以 CometBFT（Tendermint Core 的延续）作为各链的共识引擎。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "go",
+      "context": "Cosmos SDK 与 ibc-go 以 Go 模块形式提供，开发者用 Go 编写链的业务逻辑。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "polkadot",
+      "context": "同为多链互联方案；Cosmos 各链自备验证者，不要求共享一条中心链的安全性。"
+    }
+  ],
+  "summary": "由多条自主区块链组成、以 IBC 协议互相通信的网络与开发栈。",
+  "description": "把所有应用放在同一条链上，它们就要争抢容量，也必须接受同一套规则。Cosmos 的主张相反：每个应用可以拥有自己的区块链，自定验证者、手续费和治理，再用标准协议彼此通信。它因此既不是单独一条链，也不只是一种代币。\n\n## 三件主要组成\n\n- **Cosmos SDK**：搭建区块链的模块化框架，质押、治理、账户等常用功能有现成模块，项目说明称其首次发布于 2019 年。\n- **CometBFT**：官方推荐的共识引擎，负责网络通信与区块排序，与上层业务逻辑分离；共识原理见 Tendermint 词条。\n- **IBC**：跨链通信协议。两条链通常各自保存对方的轻客户端，用密码学证明核对对方状态，数据包由中继者搬运，因此不必信任中继者本身。\n\nIBC 能传递的不只是代币，也可以是任意字节数据。最早在生产环境使用该 SDK 的是 Cosmos Hub，它的客户端程序叫 gaia。\n\n## 主权的代价\n\n各链独立意味着安全也要各自负责：验证者质押不足的小链更容易被攻破，IBC 只保证消息确实来自对方链，不能保证对方链本身诚实可靠。使用 Cosmos SDK 的链也不会自动与所有链连通，仍需建立客户端并有人运行中继。\n\n微软的 Azure Cosmos DB 是一款分布式数据库，仅名称相似。\n\n## 参考\n\n- [Cosmos SDK 仓库说明](https://github.com/cosmos/cosmos-sdk)\n- [IBC：协议工作原理](https://ibcprotocol.dev/how-ibc-works)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://cosmos.network/",
+  "abstraction_level": "runtime_vm",
+  "popular": 32
+}

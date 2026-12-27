@@ -1,0 +1,49 @@
+{
+  "id": "flynns-taxonomy",
+  "name": "Flynn's Taxonomy",
+  "display_primary": "Flynn 分类法",
+  "display_secondary": "Flynn's Taxonomy",
+  "aliases": [
+    "Flynn 分类法",
+    "弗林分类法",
+    "费林分类法",
+    "SISD/SIMD/MISD/MIMD"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "computer-architecture",
+    "high-performance-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "computer-architecture"
+    },
+    {
+      "relation_type": "describes",
+      "target_id": "simd-architecture",
+      "context": "把单指令流驱动多数据流的机器单列为一类，SIMD 这一名称即出自该分类。"
+    },
+    {
+      "relation_type": "describes",
+      "target_id": "multi-core-processor",
+      "context": "多核处理器各核心执行各自的指令流与数据流，归入 MIMD 一类。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "simt-architecture",
+      "context": "SIMT 一词仿照这套命名而来，先懂 SIMD 与 MIMD 才能看出它介于何处。"
+    }
+  ],
+  "summary": "按指令流与数据流是单是多，把计算机结构分为四类。",
+  "description": "讨论并行计算机时，首先要说清“并行的是什么”。Michael Flynn 在 1966 年提出的分类只问两个问题：同时有几条指令流，同时有几条数据流。单与多两两组合，得到四类。\n\n## 四个类别\n\n- SISD（单指令单数据）：传统的串行计算机。\n- SIMD（单指令多数据）：一条指令同时作用于多个数据。早期的阵列处理机、流水化的向量机属于此类，今天处理器中的 SIMD 单元也沿用这个名称。\n- MISD（多指令单数据）：多条指令流处理同一数据流。实际机器很少，教材提到它多是为了补全分类。\n- MIMD（多指令多数据）：各处理器执行各自的程序、处理各自的数据。多核电脑、集群和多数超级计算机都在此列。\n\nFlynn 在 1972 年的论文中进一步讨论了各类结构的效率限制，并把 SIMD 细分为阵列处理机、流水处理机和相联处理机。\n\n## 它说明不了什么\n\n这套分类很粗。它不区分 MIMD 机器是共享内存还是靠消息通信，而这对编程影响极大；它也不反映指令内部的重叠执行，SISD 机器同样可以有流水线。现代系统通常是混合体：整机是 MIMD，每个核心里又有 SIMD 单元。GPU 的 SIMT 模型也难以放进单一格子。因此，它适合作为描述并行方式的入门词汇，不宜当作评价性能的依据。\n\n## 参考\n\n- [Flynn（1972）：Some Computer Organizations and Their Effectiveness](https://users.cs.utah.edu/~hari/teaching/paralg/Flynn72.pdf)\n- [LLNL：Introduction to Parallel Computing Tutorial](https://hpc.llnl.gov/documentation/tutorials/introduction-parallel-computing-tutorial)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 32
+}

@@ -1,0 +1,52 @@
+{
+  "id": "minio",
+  "name": "MinIO",
+  "aliases": [
+    "MinIO 对象存储",
+    "MinIO Object Storage"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "cloud_native",
+    "database-ecosystem"
+  ],
+  "domains": [
+    "cloud-infrastructure",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-product"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "object-storage",
+      "context": "以存储桶和对象组织数据，并提供兼容 S3 的访问接口。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "erasure-coding",
+      "context": "用 Reed-Solomon 码把对象切成数据分片和校验分片，部分磁盘丢失后仍可还原。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "agpl",
+      "context": "社区版源代码以 AGPLv3 发布，修改后对外提供网络服务时须留意其开源义务。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "s3",
+      "context": "提供兼容 S3 的接口，可部署在自有机器上，供不使用公有云存储的场景选择。"
+    }
+  ],
+  "summary": "兼容 S3 接口、可自行部署的对象存储服务器。",
+  "description": "MinIO 是用 Go 编写的对象存储服务器，提供与 Amazon S3 兼容的接口。许多程序本来就按 S3 接口读写文件，把访问地址换成自建的 MinIO，就能在本地机房、开发机或 Kubernetes 集群中保存对象，不必连接公有云。\n\n## 怎样防止丢数据\n\n系统把若干块磁盘编成纠删集，每个集合 2 到 16 块盘。写入的对象用 Reed-Solomon 码切成数据分片与校验分片，分别放到不同磁盘；在最高冗余配置下，坏掉一半磁盘仍能恢复数据。磁盘还可能悄悄返回错误内容，MinIO 用 HighwayHash 校验和检测这种位衰减。\n\n它与 Ceph 的差别在范围：Ceph 同时提供块、文件和对象三种接口，部署更复杂；MinIO 只做对象存储，不能直接当成虚拟机硬盘使用。\n\n## 采用前先确认维护状态\n\n开源版以 AGPLv3 授权。官方 GitHub 仓库已归档为只读，README 标明不再维护，并指引用户转向公司的 AIStor 产品；社区版此前也已改为只发布源代码。旧教程中的下载与升级步骤可能因此失效。已有部署应评估安全修复由谁提供，新项目则应先核对官方仓库的当前说明和许可条款。\n\n## 参考\n\n- [MinIO 官方仓库与维护说明](https://github.com/minio/minio)\n- [MinIO：Erasure Code 说明](https://github.com/minio/minio/blob/master/docs/erasure/README.md)\n- [MinIO：Distributed Server Design](https://github.com/minio/minio/blob/master/docs/distributed/DESIGN.md)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/minio/minio",
+  "abstraction_level": "framework_library",
+  "popular": 45
+}

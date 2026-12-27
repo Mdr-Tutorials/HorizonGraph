@@ -1,0 +1,52 @@
+{
+  "id": "chaos-monkey",
+  "name": "Chaos Monkey",
+  "aliases": [
+    "混沌猴子",
+    "混乱猴子",
+    "Netflix Chaos Monkey"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "cloud_native",
+    "devops_tooling"
+  ],
+  "domains": [
+    "software-testing",
+    "cloud-infrastructure"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "netflix"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "chaos-engineering",
+      "context": "以在生产环境随机终止实例的方式，实践混沌工程原则。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "spinnaker",
+      "context": "当前版本要求应用由 Spinnaker 管理，并通过它终止实例。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "fault-injection",
+      "context": "注入的故障只有一种：让选中的虚拟机实例或容器突然消失。"
+    }
+  ],
+  "summary": "Netflix 开源的韧性工具，在生产环境随机终止实例，促使服务容忍单机故障。",
+  "description": "云上的虚拟机随时可能消失，但如果这种事很少发生，团队就容易忘记处理。Chaos Monkey 的思路是主动让它经常发生：在生产环境中随机终止虚拟机实例和容器，使工程师不得不把服务设计成少一个实例也能继续工作。\n\n## 如何选择目标\n\n它并不是无节制地破坏。每个工作日，程序会对每个启用的实例组掷一次有偏的硬币，决定当天是否终止其中一个实例；分组可以按应用、栈或集群划分。用户能设置平均终止间隔和最短间隔，也能按账号、区域等条件排除目标。程序本身不常驻，而是由定时任务每天生成计划，并把终止动作安排在工作时间内，方便有人处理暴露出的问题。\n\n## 版本与边界\n\n它最初是 Netflix“猿猴军团”（Simian Army）的第一个成员，该套件已经停止维护，Chaos Monkey 改为独立项目。现行版本依赖持续交付平台 Spinnaker 和兼容 MySQL 的数据库，没有采用 Spinnaker 的团队无法直接使用。\n\n它只模拟实例消失，不制造网络延迟、磁盘错误或整个区域失效。混沌工程还包括提出稳态假设、控制影响范围和分析结果，运行这个工具只是其中一种做法。\n\n## 参考\n\n- [Chaos Monkey 文档：配置终止行为](https://netflix.github.io/chaosmonkey/Configuring-behavior-via-Spinnaker/)\n- [Chaos Monkey 文档：部署方式](https://netflix.github.io/chaosmonkey/How-to-deploy/)\n- [Netflix/SimianArmy：项目状态说明](https://github.com/Netflix/SimianArmy)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/Netflix/chaosmonkey",
+  "abstraction_level": "application_tool",
+  "popular": 40
+}

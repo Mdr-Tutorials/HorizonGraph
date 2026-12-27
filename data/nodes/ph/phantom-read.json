@@ -1,0 +1,41 @@
+{
+  "id": "phantom-read",
+  "name": "Phantom Read",
+  "aliases": [
+    "幻读",
+    "幻影读",
+    "幻象读",
+    "幻影行"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "domains": [
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-concept"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "isolation-level",
+      "context": "SQL 标准按是否允许幻读来区分可重复读与可串行化，先懂这种现象才看得懂级别划分。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "gap-lock",
+      "context": "间隙锁正是为阻止范围内插入新行而设，先理解幻读才看得出它的用途。"
+    }
+  ],
+  "summary": "同一事务两次按相同条件查询，得到的行集合不同的并发异常。",
+  "description": "幻读指一个事务按某个条件读出一批行之后，另一个事务写入了符合该条件的数据并提交，前者再用同样的条件查询时，结果集变了。例如事务 A 查询编号大于 100 的记录，事务 B 随后插入编号 101 并提交，A 再查就多出一行。多出来的这一行叫“幻影行”。\n\n它与不可重复读的差别在于对象：不可重复读是已经读过的某一行被改或被删，幻读是满足条件的“集合”变了。因此只锁住已经读到的行不够，还得设法管住那些尚不存在的行。\n\n## 标准怎么说\n\nSQL 标准用脏读、不可重复读、幻读三种现象划分隔离级别：可重复读允许出现幻读，可串行化不允许。1995 年的一篇论文指出，标准的文字表述只提到插入，解释上有歧义；而且即使三种现象都不出现，执行也未必可串行化。\n\n## InnoDB 怎么做\n\nInnoDB 默认级别是可重复读，但处理得比标准的最低要求更严。普通 SELECT 读取事务首次读取时建立的快照，看不到之后提交的新行；SELECT … FOR UPDATE、UPDATE、DELETE 这类加锁语句做范围扫描时使用 next-key 锁，把索引记录连同它前面的间隙一起锁住，阻止别的会话插入。\n\n两种读看到的数据状态并不相同：前者读快照，后者读最新数据。混在同一事务里使用，前后结果仍可能对不上，MySQL 手册不建议这样写。降到读已提交后间隙锁被停用，幻读就可能出现。\n\n## 参考\n\n- [A Critique of ANSI SQL Isolation Levels（Berenson 等，1995）](https://arxiv.org/abs/cs/0701157)\n- [MySQL 8.4 参考手册：Phantom Rows](https://dev.mysql.com/doc/refman/8.4/en/innodb-next-key-locking.html)\n- [MySQL 8.4 参考手册：事务隔离级别](https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 34
+}

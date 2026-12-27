@@ -1,0 +1,38 @@
+{
+  "id": "foreign-function-interface",
+  "name": "Foreign Function Interface",
+  "abbreviation": "FFI",
+  "aliases": [
+    "外部函数接口",
+    "FFI",
+    "外部函数调用",
+    "跨语言调用接口"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "programming-languages",
+    "systems-programming"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "programming-language-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "abi",
+      "context": "跨语言调用通常以平台的 C ABI 作为双方共同遵守的二进制约定。"
+    }
+  ],
+  "summary": "让一种语言的代码调用另一种语言所写函数的机制。",
+  "description": "操作系统接口和大量成熟库都以 C 的形式提供，其他语言不可能全部重写，于是需要一条通道去调用它们，这就是外部函数接口。它也用于反方向：把 Rust 或 C++ 写的热点代码交给脚本语言使用。\n\n## 要解决的两层问题\n\n底层是调用约定：参数放进哪些寄存器或栈位置，返回值从哪里取。libffi 专门处理这一层，允许解释器在运行时才决定以什么参数调用哪个函数，Python 的 ctypes 就用到了它。上层是类型转换：字符串、对象、结构体在两边表示不同，内存由谁释放、异常能否穿过边界，也都要约定清楚。\n\n## Java 的例子\n\nJava 1.1 起提供 JNI，开发者声明 `native` 方法，再用 C 写对应的实现，要同时维护 Java、头文件和 C 三份代码。后来的外部函数与内存 API（JEP 454）改为直接在 Java 里描述并调用本机函数。\n\n## 风险\n\n编译器无法核对外部声明是否正确，写错一个参数类型就可能破坏内存。Rust 因此默认要求这类调用放在 `unsafe` 中，再由库作者包一层安全接口。\n\n它与远程过程调用不同：FFI 的双方在同一进程内，不经过网络与序列化。\n\n## 参考\n\n- [libffi 项目主页](https://sourceware.org/libffi/)\n- [The Rustonomicon：FFI](https://doc.rust-lang.org/nomicon/ffi.html)\n- [JEP 454: Foreign Function & Memory API](https://openjdk.org/jeps/454)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "runtime_vm",
+  "popular": 42
+}

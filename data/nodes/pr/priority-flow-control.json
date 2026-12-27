@@ -1,0 +1,55 @@
+{
+  "id": "priority-flow-control",
+  "name": "Priority Flow Control",
+  "abbreviation": "PFC",
+  "aliases": [
+    "优先级流量控制",
+    "基于优先级的流量控制",
+    "PFC",
+    "IEEE 802.1Qbb",
+    "Priority-based Flow Control"
+  ],
+  "type": "protocol",
+  "ecosystems": [
+    "networking_security",
+    "hardware_iot"
+  ],
+  "domains": [
+    "networking",
+    "high-performance-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "network-protocol"
+    },
+    {
+      "relation_type": "extends",
+      "target_id": "ethernet",
+      "context": "把以太网整条链路的 PAUSE 细化为按优先级分别暂停。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "vlan",
+      "context": "标准做法以 VLAN 标签中的优先级字段区分要暂停的流量类别。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "ieee",
+      "context": "由 IEEE 802.1 工作组以 802.1Qbb 修订案制定，2011 年获批。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "dcqcn",
+      "context": "DCQCN 要缓解的队头阻塞与不公平来自 PFC 的逐跳暂停，应先了解 PFC。"
+    }
+  ],
+  "summary": "按优先级逐跳暂停发送、避免以太网因拥塞丢帧的机制。",
+  "description": "普通以太网在缓冲区满时直接丢帧，TCP 可以靠重传补救，RDMA 和存储流量却很怕丢包。早先的 802.3x PAUSE 能让对端停发，但会停下整条链路，把无关业务也一起拦住。PFC 将链路分成最多八个优先级，只暂停其中需要保护的那几个。\n\n## 暂停是怎样触发的\n\n接收端口为每个受保护的优先级监视缓冲占用。超过上限（XOFF）时向上游发出暂停帧，注明停哪些优先级、停多久；回落到下限（XON）后再通知恢复。暂停帧在路上需要时间，这期间数据仍会涌入，所以必须预留一段“余量”缓冲，链路越长、速率越高，预留就越多。微软在其数据中心里就因为缓冲较浅，只能支持两个无损类别。\n\n## 代价\n\nPFC 是逐跳机制，只认优先级、不认具体的流：\n\n- 一条慢流可能连累同优先级的其他流，暂停还会逐级向上游扩散。\n- 若形成循环等待，会出现死锁。\n- 故障网卡持续发送暂停帧，可能让大片网络停摆，即“暂停帧风暴”。\n\n因此它通常作为最后一道防线，平时由 ECN 配合 DCQCN 之类的端到端算法先行降速。原始标准从 VLAN 标签读取优先级，三层网络中也有改用 DSCP 的做法。电源领域的 PFC 指功率因数校正，与此无关。\n\n## 参考\n\n- [IEEE 802.1：802.1Qbb Priority-based Flow Control](https://1.ieee802.org/dcb/802-1qbb/)\n- [微软研究院：RDMA over Commodity Ethernet at Scale](https://www.microsoft.com/en-us/research/publication/rdma-commodity-ethernet-scale/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 24
+}

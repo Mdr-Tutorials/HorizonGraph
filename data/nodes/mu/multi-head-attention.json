@@ -1,0 +1,48 @@
+{
+  "id": "multi-head-attention",
+  "name": "Multi-Head Attention",
+  "abbreviation": "MHA",
+  "aliases": [
+    "多头注意力",
+    "多头注意力机制",
+    "Multi-Headed Attention"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "llm-agent-ecosystem"
+  ],
+  "domains": [
+    "deep-learning",
+    "natural-language-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "attention-mechanism",
+      "context": "把一次注意力拆到多个投影子空间并行计算，再拼接并线性变换。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "softmax-function",
+      "context": "每个头用 Softmax 把查询与键的得分归一化为权重。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "multi-head-latent-attention",
+      "context": "多头潜在注意力压缩键值以缩小缓存，多头注意力为每个头保存完整的键和值。"
+    }
+  ],
+  "summary": "在多个投影子空间并行计算注意力，再合并结果的机制。",
+  "description": "一次注意力只产生一组权重，不同类型的关系会被平均在一起。多头注意力让模型同时进行多组：把查询、键、值分别投影到较小的子空间，各自计算注意力，再把结果拼接起来做一次线性变换。它因 2017 年的 Transformer 论文广为人知。\n\n## 头数增加，计算量会翻倍吗\n\n通常不会。若模型维度为 512、分成 8 个头，每个头只处理 64 维，总计算量与一个完整维度的头接近。但头也不是越多越好，维度过小会限制单个头能区分的信息。\n\n训练后，某些头可能表现出可解释的模式，例如关注相邻词，但模型并没有被要求让每个头对应一种语法功能，不能一概而论。\n\n## 减少键值头\n\n逐 Token 生成时需要缓存历史的键和值，头越多，占用的内存与带宽越大。\n\n- **多查询注意力（MQA）**：所有查询头共用一组键和值，缓存最小，但质量可能下降。\n- **分组查询注意力（GQA）**：若干查询头共享一组键和值，介于标准多头与 MQA 之间。\n\nDeepSeek 的多头潜在注意力走另一条路线，把键和值压缩到低维表示。\n\n多头描述的是并行方式，自注意力描述的是查询、键和值来自同一序列。两者可以组合，但并不等同：交叉注意力同样可以是多头的。\n\n## 参考\n\n- [Vaswani 等：Attention Is All You Need](https://arxiv.org/abs/1706.03762)\n- [Shazeer：Fast Transformer Decoding（MQA）](https://arxiv.org/abs/1911.02150)\n- [Ainslie 等：GQA](https://arxiv.org/abs/2305.13245)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 40
+}

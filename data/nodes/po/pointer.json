@@ -1,0 +1,64 @@
+{
+  "id": "pointer",
+  "name": "Pointer",
+  "aliases": [
+    "指针",
+    "指针类型"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "native-cpp-ecosystem",
+    "languages_runtimes"
+  ],
+  "domains": [
+    "systems-programming",
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "programming-language-concept"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "smart-pointer",
+      "context": "智能指针封装的就是原始指针，需先理解地址、解引用和释放。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "linked-list",
+      "context": "链表节点靠指针串接，插入和删除都是在改写指针。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "memory-leak",
+      "context": "丢失指向堆内存的最后一个指针，是理解泄漏成因的起点。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "memory-safety",
+      "context": "越界和悬垂访问多由指针误用引起，先懂指针才能看清这些错误。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "use-after-free"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "alias-analysis"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "separation-logic",
+      "context": "要先理解指针与别名会让一次写入影响多处，才能看懂它为何强调内存互不重叠。"
+    }
+  ],
+  "summary": "保存另一个对象或函数所在位置的值，可借此间接访问它。",
+  "description": "指针是一种值，内容是某个对象或函数的位置。通过它可以间接读写目标，这一步叫解引用。在 C 语言里，`int *p = &n;` 让 p 指向 n，此后 `*p = 7` 修改的就是 n。\n\n间接访问用途很广：函数可以借此修改调用者的变量；传递大结构体时不必整体复制；动态分配的内存只能靠指针使用；链表和树用指针把节点连起来；函数指针则可以实现回调。指针带有类型，编译器据此决定读多少字节，也决定指针加一时前进多少，所以 `p + 1` 指向下一个元素而不是下一个字节。\n\n危险同样来自间接性。空指针表示“不指向任何东西”，在 C 中解引用它属于未定义行为。野指针通常指未初始化的指针，悬垂指针则指向已经失效的对象，两者都无法靠判断是否为空来识别。指针运算的结果如果越出数组范围，再用它读写就是越界访问；在 C 中，除了指向末尾之后一个位置，算出这样的指针本身就已属于未定义行为。\n\n指针常被简单等同于内存地址，实际上语言还对它附加了规则：即使两个指针的数值相同，类型或来源不同，也不一定能互换使用。数组名在多数表达式中会转换为首元素指针，但数组本身不是指针。Java、Python 等语言里的引用同样是间接访问，只是不允许做地址运算。\n\n## 参考\n\n- [cppreference：Pointer declaration](https://en.cppreference.com/w/c/language/pointer)\n- [Microsoft Learn：Pointers (C++)](https://learn.microsoft.com/en-us/cpp/cpp/pointers-cpp?view=msvc-170)\n- [Rust 标准库文档：std::ptr](https://doc.rust-lang.org/std/ptr/index.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 5,
+  "abstraction_level": "runtime_vm",
+  "popular": 58
+}

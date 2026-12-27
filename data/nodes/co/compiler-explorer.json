@@ -1,0 +1,48 @@
+{
+  "id": "compiler-explorer",
+  "name": "Compiler Explorer",
+  "aliases": [
+    "Compiler Explorer 在线编译器",
+    "Godbolt",
+    "godbolt.org"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "languages_runtimes",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "language-tooling",
+    "compilers"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "tool"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "nodejs",
+      "context": "服务端以 TypeScript 编写，运行在 Node.js 上。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sandboxing",
+      "context": "用 nsjail 隔离编译过程和用户程序，限制文件访问、内存与运行时间。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "gcc",
+      "context": "提供多个 GCC 版本供选择，并展示其编译输出。"
+    }
+  ],
+  "summary": "在浏览器中查看多种编译器如何把源码译成汇编的开源工具。",
+  "description": "Compiler Explorer 是一个交互式网站：左边写代码，右边立即显示编译器生成的汇编，并用相同颜色标出源码行与指令的对应关系。它由 Matt Godbolt 于 2012 年启动，最初是为了观察 C++ 写法会变成什么汇编，网址 godbolt.org 也让“Godbolt”成了它的俗称。\n\n## 常见用途\n\n学习者可以借它理解函数内联、循环展开和调用约定；工程师常用它比较编译选项，或核对某个语言特性在不同编译器版本中的表现。界面支持并排打开多个编译器，还能查看控制流图等附加视图，或执行程序看输出。它现在覆盖 C、C++、Rust、Go、Swift、Python 等多种语言，也允许在本地部署，接入自己的编译器。\n\n## 看结果时要注意\n\n默认没有开启优化，输出往往冗长，讨论性能前应先加上 -O2 之类的参数。界面还会过滤掉部分汇编指示，看到的并不是编译器的原始全文。指令更少也不等于运行更快，实际速度仍要在目标机器上测量。\n\n用户提交的代码在 nsjail 沙箱中编译和运行，受文件系统隔离、内存和时间限制约束，因此它适合小型示例，不适合当作完整的开发环境。\n\n## 参考\n\n- [GitHub：compiler-explorer/compiler-explorer](https://github.com/compiler-explorer/compiler-explorer)\n- [Compiler Explorer：What is Compiler Explorer](https://github.com/compiler-explorer/compiler-explorer/blob/main/docs/WhatIsCompilerExplorer.md)\n- [Matt Godbolt：How Compiler Explorer Works in 2025](https://xania.org/202506/how-compiler-explorer-works)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://godbolt.org/",
+  "abstraction_level": "application_tool",
+  "popular": 42
+}

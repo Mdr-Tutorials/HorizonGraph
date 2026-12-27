@@ -1,0 +1,43 @@
+{
+  "id": "sybil-attack",
+  "name": "Sybil Attack",
+  "aliases": [
+    "女巫攻击",
+    "西比尔攻击",
+    "Sybil Attacks"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cybersecurity-ecosystem",
+    "web3-blockchain-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "blockchain-and-web3",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "proof-of-work",
+      "context": "先明白身份可以廉价伪造、按身份投票会失效，才能理解为何改用算力来限制话语权。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "proof-of-stake",
+      "context": "权益证明以质押资产抵御大量假身份，理解这种威胁是理解其设计动机的前提。"
+    }
+  ],
+  "summary": "一个实体伪造大量身份，借此左右依赖多数或冗余的系统。",
+  "description": "许多分布式系统默认“一个身份就是一个独立参与者”：数据存三份就能防丢失，多数节点同意就算数，好评多就可信。女巫攻击瞄准的正是这个假设——同一个攻击者注册或伪造大量身份，看似许多参与者，背后只有一个人。\n\nJohn Douceur 在 2002 年的论文《The Sybil Attack》中对它作了形式化分析。论文的结论很明确：没有一个逻辑上集中的机构来认证身份，除非对资源对等和参与者协调作出极不现实的假设，否则这种攻击总是可能发生。\n\n## 会造成什么\n\n- 点对点存储：自以为分散保存的多个副本，全落在攻击者手里。\n- 信誉与投票：用小号刷好评、刷票。\n- 区块链：若按节点数投票，谁能弄到更多地址谁就说了算。\n\n## 防御思路\n\n核心是让身份变得昂贵或可以核实。一条路是由可信机构认证，代价是引入中心。另一条路是把话语权与稀缺资源挂钩，比特币白皮书就指出，按 IP 地址投票会被能分配大量 IP 的人操纵，因此改为按算力；权益证明则要求质押资产。以太坊文档因此提醒，工作量证明和权益证明本身不是完整的共识协议，而是抗女巫机制与出块者选择机制，还要配合选链规则。\n\n这些办法提高的是成本，并非让攻击不可能：资源足够多的人仍能占据多数。\n\n它与拜占庭问题相关但不同：拜占庭容错通常假设恶意节点不超过某个比例，女巫攻击破坏的恰恰是这个比例的计算前提。\n\n## 参考\n\n- [Microsoft Research：The Sybil Attack](https://www.microsoft.com/en-us/research/publication/the-sybil-attack/)\n- [ethereum.org：Consensus mechanisms](https://ethereum.org/developers/docs/consensus-mechanisms/)\n- [Satoshi Nakamoto Institute：Bitcoin 白皮书](https://nakamotoinstitute.org/library/bitcoin/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 42
+}

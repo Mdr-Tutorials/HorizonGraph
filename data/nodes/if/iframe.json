@@ -1,0 +1,49 @@
+{
+  "id": "iframe",
+  "name": "HTML Inline Frame (iframe)",
+  "aliases": [
+    "内嵌框架",
+    "内联框架",
+    "iframe",
+    "iframe 元素"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "web_frontend",
+    "w3c-standards-ecosystem"
+  ],
+  "domains": [
+    "web-development",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "api-specification"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "html",
+      "context": "iframe 是 HTML 标准中定义的嵌入内容元素。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "same-origin-policy",
+      "context": "父页面与框架内页面能否直接访问对方的 DOM，由双方是否同源决定。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "whatwg",
+      "context": "元素及其 sandbox 等属性由 WHATWG 维护的 HTML 标准规定。"
+    }
+  ],
+  "summary": "在一个网页里嵌入另一个独立文档的 HTML 元素。",
+  "description": "地图、视频播放器、支付表单常由别的网站提供，却要显示在当前页面里。`<iframe>` 为它们开出一块区域，里面装的是另一份完整文档，有自己的 DOM、脚本和样式。\n\n## 隔离与通信\n\n嵌入并不等于互通。两个页面不同源时，同源策略会阻止脚本直接读写对方的内容。需要协作时使用 `postMessage`：发送方在目标窗口上调用它，并用 `targetOrigin` 指明允许接收的源；接收方监听 `message` 事件，先核对 `event.origin`，再检查数据格式。发送时写 `*` 可能把数据泄露给恶意页面；接收时不验来源，则可能给跨站脚本攻击留下入口。\n\n## 收紧权限\n\n`sandbox` 属性默认施加全部限制，再用 `allow-scripts`、`allow-forms` 等标记逐项放开。对同源内容同时给出 `allow-scripts` 和 `allow-same-origin` 很危险，因为内嵌页面可以借此移除沙箱。`allow` 属性则控制摄像头、麦克风等功能是否可用。\n\n## 反方向的问题\n\n自己的页面也可能被别人嵌入，用来实施点击劫持。这时起作用的是被嵌入页面返回的 CSP `frame-ancestors` 指令，而不是 iframe 上的属性。每个框架都是一份完整文档，会额外占用内存和计算资源，不宜滥用。\n\n## 参考\n\n- [HTML 标准：iframe 元素](https://html.spec.whatwg.org/multipage/iframe-embed-object.html)\n- [MDN：Window.postMessage()](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage)\n- [MDN：iframe 元素参考](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "official_site": "https://html.spec.whatwg.org/multipage/iframe-embed-object.html",
+  "abstraction_level": "framework_library",
+  "popular": 48
+}

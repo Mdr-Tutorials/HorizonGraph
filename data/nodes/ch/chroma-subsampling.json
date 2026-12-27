@@ -1,0 +1,42 @@
+{
+  "id": "chroma-subsampling",
+  "name": "Chroma Subsampling",
+  "aliases": [
+    "色度抽样",
+    "色度子采样",
+    "色度二次采样",
+    "4:2:0"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "graphics_gaming"
+  ],
+  "domains": [
+    "multimedia-codecs",
+    "graphics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "multimedia-codec-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "lossy-compression",
+      "context": "丢弃部分色度样本换取更小的数据量，被丢弃的色彩细节无法精确恢复。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "yuv",
+      "context": "先把亮度与色差分量分开，才能只降低色差分量的分辨率而保留亮度细节。"
+    }
+  ],
+  "summary": "保留全部亮度样本、减少色度样本，以较小观感损失压缩图像。",
+  "description": "人眼对明暗细节比对颜色细节敏感。色度抽样利用这一点：图像拆成一个亮度分量和两个色差分量后，亮度保持原分辨率，色差分量则隔点甚至隔行采样，从而在正式编码之前就先减掉一部分数据。\n\n## 读懂 4:2:0\n\n常用记号形如 J:a:b，参照的是宽 4 像素、高 2 行的区域：\n\n- 4:4:4：不抽样，每个像素都有自己的色度。\n- 4:2:2：水平方向减半，垂直方向不变。\n- 4:2:0：水平和垂直都减半，每 2×2 个像素共用一组色度。\n\n以 8 位样本计算，三者平均每像素分别占 24、16、12 位，4:2:0 相当于只剩一半。第三个数字 0 不表示“没有某个色差分量”，而是第二行不再新增色度样本。\n\n## 代价与常见坑\n\n自然画面通常看不出差别，但红底蓝字这类细小的彩色边缘会发虚，屏幕共享和抠像因此常要求 4:4:4 或 4:2:2。播放时需要把色度插值回原分辨率，而 MPEG-1 与 MPEG-2 的 4:2:0 色度采样位置并不相同，软件弄错会产生轻微偏色或错位。\n\n抽样发生在变换与量化之前，和 JPEG、H.264 中的量化是两处独立的损失。它也不是颜色空间：YUV/YCbCr 说明颜色怎样表示，抽样说明各分量存多少个样本。\n\n## 参考\n\n- [Linux 内核文档：YUV Formats](https://docs.kernel.org/userspace-api/media/v4l/yuv-formats.html)\n- [Microsoft Learn：Recommended 8-Bit YUV Formats for Video Rendering](https://learn.microsoft.com/en-us/windows/win32/medfound/recommended-8-bit-yuv-formats-for-video-rendering)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 24
+}

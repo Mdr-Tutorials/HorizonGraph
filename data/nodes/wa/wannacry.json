@@ -1,0 +1,55 @@
+{
+  "id": "wannacry",
+  "name": "WannaCry",
+  "aliases": [
+    "WannaCry 勒索病毒",
+    "永恒之蓝勒索病毒",
+    "想哭病毒",
+    "WannaCrypt",
+    "WanaCrypt0r",
+    "WCry"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cybersecurity-ecosystem",
+    "windows-ecosystem"
+  ],
+  "domains": [
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "ransomware",
+      "context": "加密用户文件后以比特币索要赎金，是勒索软件与自动传播能力结合的案例。"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "computer-worm",
+      "context": "感染一台主机后自动扫描其他地址，无需用户再次点击即可继续扩散。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "smb",
+      "context": "利用 Windows SMBv1 服务的 MS17-010 漏洞，经 445 端口在主机之间传播。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "eternalblue",
+      "context": "借助该利用程序在未打补丁的 Windows 主机之间自动传播。"
+    }
+  ],
+  "summary": "2017 年 5 月借 Windows SMB 漏洞在全球蔓延的勒索蠕虫。",
+  "description": "WannaCry 于 2017 年 5 月 12 日在全球爆发。它加密 Windows 电脑上的文件并索要比特币，但真正让它迅速扩散的是蠕虫能力：感染一台机器后，会自动扫描网络中的其他主机继续传播，不需要有人点开附件。英国政府称它影响了 150 个国家的约 30 万台计算机。\n\n## 为何能传播\n\n它使用名为 EternalBlue 的利用代码，攻击 Windows 的 SMBv1 文件共享服务。微软早在 2017 年 3 月 14 日就发布了补丁 MS17-010，受害的多是没有安装补丁或已停止支持的系统。爆发后，微软又为 Windows XP 等旧版本提供了补丁。\n\n英国国家审计署的调查显示，英格兰 236 个 NHS 信托机构中至少 81 个受到影响，部分急诊病人被转往别处。\n\n## 如何被遏制\n\n程序运行时会先访问一个特定域名，访问成功就退出。一名研究人员注册了这个域名，客观上起到“关闭开关”的作用，减缓了传播。它不能解密已被锁住的文件，也不能替代打补丁。\n\n## 归属\n\n2017 年 12 月，英国与美国政府先后公开将其归因于朝鲜。英国点名了具有朝鲜背景的 Lazarus 组织，国家网络安全中心的措辞是“极有可能”。\n\n它给防守方留下的主要经验很朴素：及时更新，停用 SMBv1，不向外网开放 445 端口，并保留离线备份。\n\n## 参考\n\n- [CISA：与 WannaCry 相关的指标与分析](https://www.cisa.gov/news-events/alerts/2017/05/12/indicators-associated-wannacry-ransomware)\n- [英国国家审计署：WannaCry 与 NHS 调查](https://www.nao.org.uk/reports/investigation-wannacry-cyber-attack-and-the-nhs/)\n- [英国政府：关于 WannaCry 归因的声明](https://www.gov.uk/government/news/foreign-office-minister-condemns-north-korean-actor-for-wannacry-attacks)",
+  "status": "historical",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "first_released": "2017-05-12",
+  "abstraction_level": "application_tool",
+  "popular": 60
+}

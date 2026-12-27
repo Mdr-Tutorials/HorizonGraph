@@ -1,0 +1,44 @@
+{
+  "id": "zipkin",
+  "name": "Zipkin",
+  "aliases": [
+    "Zipkin 分布式追踪系统",
+    "OpenZipkin",
+    "Zipkin 链路追踪"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "cloud_native",
+    "devops_tooling",
+    "jvm-ecosystem"
+  ],
+  "domains": [
+    "devops",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "distributed-tracing",
+      "context": "收集各服务上报的跨度，按追踪标识拼成一次请求的完整时间线。"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "google-dapper",
+      "context": "Twitter 在内部活动周中为 Thrift 实现了 Dapper 论文的基本版本，由此发展出 Zipkin。"
+    }
+  ],
+  "summary": "收集并查询请求耗时数据的开源分布式追踪系统。",
+  "description": "用户说“下单很慢”，而下单要经过网关、订单、库存、支付几个服务，每个服务的日志都说自己正常。Zipkin 把同一次请求在各处的耗时放到一条时间轴上，慢在哪里一眼可见。\n\n## 数据怎样产生\n\n应用里需要接入追踪库。请求进入时生成一个追踪标识，之后每次跨服务调用都随请求头传下去，Zipkin 生态使用的是 `X-B3-TraceId` 等 B3 格式的头部。随请求传递的只有这些标识，操作名称、起止时间等细节由各服务异步上报，因此 Zipkin 自身出现故障时，不应拖垮业务请求。\n\n## 服务端结构\n\n服务端分为收集器、存储、查询接口和网页界面四部分。数据可经 HTTP 或 Kafka 等方式送入，存放在内存、Cassandra 或 Elasticsearch 中。内存模式只适合试用，重启后数据就没有了。\n\n## 来历\n\n项目最初由 Twitter 创建，设计以 Google 的 Dapper 论文为基础，目前由志愿者组织 OpenZipkin 维护。它曾在 2018 年进入 Apache 孵化器，次年退出，所以并不是 Apache 项目。\n\n## 适用与局限\n\nZipkin 部署简单，一个可执行的 jar 包就能启动，便于上手理解追踪；用于生产时需另配持久化存储。它专注于追踪，不包含指标监控和日志检索；没有接入追踪库的服务在图上会出现断点。\n\n## 参考\n\n- [OpenZipkin 网站源文件：Community](https://github.com/openzipkin/openzipkin.github.io/blob/master/pages/community.md)\n- [OpenZipkin 网站源文件：Architecture](https://github.com/openzipkin/openzipkin.github.io/blob/master/pages/architecture.md)\n- [Apache Incubator：Zipkin Project Incubation Status](https://incubator.apache.org/projects/zipkin.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://zipkin.io/",
+  "abstraction_level": "application_tool",
+  "popular": 27
+}

@@ -1,0 +1,36 @@
+{
+  "id": "concept-drift",
+  "name": "Concept Drift",
+  "aliases": [
+    "概念漂移",
+    "概念偏移",
+    "真实漂移"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "mlops",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "mlops-concept"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "model-monitoring",
+      "context": "理解输入与目标的关系为何会改变，才能明白只监控输入分布为何不够。"
+    }
+  ],
+  "summary": "输入与预测目标之间的关系随时间改变，使旧模型失准。",
+  "description": "模型从历史数据中学到“什么样的输入对应什么结果”。概念漂移指这条对应规律本身变了：同样的输入，如今应当得到不同的答案。例如欺诈者更换手法后，过去看似正常的交易特征可能变成风险信号。\n\n用概率语言说，真实的概念漂移是给定输入 X 时目标 y 的条件分布 P(y|X) 发生变化，决策边界随之移动。若只有输入分布 P(X) 改变而对应规律不变，常称虚拟漂移，本图谱放在数据漂移词条。现实中两者经常同时出现。术语用法并不统一：Lu 等人的综述就把两种来源都纳入广义的概念漂移，阅读文献时要先看定义。\n\n变化的节奏也不同，可以突然发生、逐渐替换、缓慢递增，或者像季节性行为那样反复出现。前三类通常关注怎样尽快恢复准确率，反复出现的情形则可以重新启用历史模型。\n\n检测的难处在于真实标签往往来得很晚。只看输入统计量，可能漏掉输入外观未变而含义已变的情况；反过来，输入分布移动也不一定损害模型。因此应尽量结合延迟到达的标签与误差指标，再决定重新训练、调整样本窗口还是更换特征。\n\n## 参考\n\n- [Lu 等：Learning under Concept Drift: A Review](https://arxiv.org/abs/2004.05785)\n- [Hinder 等：One or Two Things We know about Concept Drift](https://arxiv.org/abs/2310.15826)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

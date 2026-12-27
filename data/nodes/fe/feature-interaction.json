@@ -1,0 +1,33 @@
+{
+  "id": "feature-interaction",
+  "name": "Feature Interaction",
+  "aliases": [
+    "特征交叉",
+    "交叉特征",
+    "特征组合",
+    "Feature Cross",
+    "Feature Crossing"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "recommender-systems",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "recommender-system-concept"
+    }
+  ],
+  "summary": "让多个特征联合起作用，刻画单个特征各自表达不了的偏好规律。",
+  "description": "“年轻用户”和“游戏广告”各自与点击的关系可能都很弱，两者同时出现时却很强。这种只有把特征放在一起看才显现的效应就是特征交互；在推荐与点击率预估里，把它显式做成模型输入或模型结构，通常称为特征交叉。\n\n## 从手工到自动\n\n最直接的做法是对两个或更多类别特征取笛卡尔积，得到一个新的类别特征，线性模型因此也能表达非线性关系。代价是维度相乘：100 维与 200 维的稀疏特征交叉后有 20,000 维，多数组合样本极少甚至从未出现，权重难以估计。\n\n因子分解机改用隐向量内积估计两两交叉的权重；DeepFM 让因子分解机部分负责低阶交叉、深度网络负责高阶交叉；深度交叉网络用专门的交叉层逐层提高阶数，并由层数限定最高阶。\n\n## 边界\n\n普通前馈网络理论上也能拟合交叉，但 DCN-V2 论文认为它学习交叉的效率不高，这正是专用结构存在的理由。交叉也不是越多越好：阶数升高会带来稀疏、过拟合与计算开销，仍需用离线指标和线上实验判断是否值得。它描述的是预测意义上的联合作用，不能直接解释为因果关系。\n\n## 参考\n\n- [Google 机器学习速成课程：特征组合](https://developers.google.com/machine-learning/crash-course/categorical-data/feature-crosses?hl=zh-cn)\n- [Guo 等：DeepFM](https://arxiv.org/abs/1703.04247)\n- [Wang 等：DCN V2](https://arxiv.org/abs/2008.13535)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 34
+}

@@ -1,0 +1,47 @@
+{
+  "id": "rust-for-linux",
+  "name": "Rust for Linux",
+  "aliases": [
+    "Linux 内核 Rust 支持项目",
+    "内核 Rust 支持",
+    "RfL",
+    "Rust in the Linux Kernel"
+  ],
+  "type": "framework",
+  "ecosystems": [
+    "linux-gnu-ecosystem",
+    "rust-ecosystem"
+  ],
+  "domains": [
+    "operating-systems",
+    "systems-programming"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "systems-and-terminal-framework"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "linux-kernel"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "rust"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "foreign-function-interface",
+      "context": "用 bindgen 从内核 C 头文件生成绑定，Rust 抽象层经由这些绑定调用 C 函数。"
+    }
+  ],
+  "summary": "为 Linux 内核加入 Rust 语言支持的项目。",
+  "description": "Rust for Linux 是把 Rust 引入 Linux 内核的项目，让驱动等内核代码除了 C 之外还能用 Rust 编写。内核中的空指针、越界访问和释放后使用往往会变成安全漏洞，Rust 的类型系统能在编译阶段排除其中很大一部分。\n\n## 两层结构\n\n内核原有的功能都是 C 接口，不能直接当作安全的 Rust 使用，所以中间隔了两层：\n\n- 绑定：由 bindgen 工具读取 C 头文件自动生成，只是声明，调用仍不安全。\n- 抽象：人工编写的 Rust 封装，把锁、引用计数、设备注册等包装成尽量安全的接口。\n\n驱动应当只使用抽象层，不直接碰绑定。只要抽象写得正确，使用者在安全代码里就不会引发未定义行为。内核环境没有标准库，只能链接 core，不能使用 std。\n\n## 进展\n\nRust 支持随 2022 年 12 月发布的 Linux 6.1 进入主线，起初标明为试验。2025 年 12 月的内核维护者峰会达成共识，认为试验阶段已经结束，Rust 将长期留在内核。主线中的使用者包括 Android Binder 驱动和 Nova 显卡驱动。\n\n## 边界\n\n它不是要用 Rust 重写整个内核。是否接受 Rust 代码由各子系统的维护者决定，缺少抽象的地方仍要先补抽象。\n\n安全保证也有范围：封装内部依然有 unsafe 代码，逻辑错误和死锁不在编译器的检查之内。部分架构与工具链组合尚不成熟。\n\n## 参考\n\n- [Rust for Linux 项目网站](https://rust-for-linux.com/)\n- [Linux 内核文档：Rust General Information](https://docs.kernel.org/rust/general-information.html)\n- [LWN：rust: conclude the Rust experiment](https://lwn.net/Articles/1050308/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://rust-for-linux.com/",
+  "abstraction_level": "kernel_os",
+  "popular": 30
+}

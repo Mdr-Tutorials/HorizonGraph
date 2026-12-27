@@ -1,0 +1,49 @@
+{
+  "id": "visual-odometry",
+  "name": "Visual Odometry",
+  "abbreviation": "VO",
+  "aliases": [
+    "视觉里程计",
+    "视觉惯性里程计",
+    "Visual-Inertial Odometry",
+    "VIO",
+    "VO"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "robotics-ecosystem"
+  ],
+  "domains": [
+    "robotics",
+    "computer-vision"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "robotics-method"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ransac",
+      "context": "在前后帧的匹配点中剔除不符合基础矩阵模型的离群匹配，VINS-Mono 前端即采用此法。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "optical-flow",
+      "context": "部分前端以 KLT 稀疏光流跟踪角点，得到相邻图像间的对应关系。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "imu",
+      "context": "视觉惯性里程计把 IMU 预积分与图像特征联合优化，从而恢复单目视觉缺失的真实尺度。"
+    }
+  ],
+  "summary": "由连续相机图像递推估计自身运动轨迹的方法。",
+  "description": "汽车可以数车轮转了多少圈来推算里程，但车轮会打滑，无人机更没有轮子。视觉里程计（VO）改用相机：比较相邻图像中同一批景物的位置变化，反推相机移动和转动了多少，再把每一步累加成轨迹。\n\n## 两条技术路线\n\n特征法先提取角点并跨帧匹配或跟踪，用 RANSAC 剔除错误匹配，再求解位姿。直接法不依赖特征描述，直接最小化像素亮度误差，例如直接稀疏里程计 DSO 会联合优化场景几何与相机运动。多数系统还会在最近若干帧的窗口内做优化，以减缓误差增长。\n\n## 加入惯性测量\n\n单目相机只能得到相差一个比例的轨迹，分不清是小物体在近处还是大物体在远处。视觉惯性里程计（VIO）融合惯性测量单元，既能恢复真实尺度，也能在图像短暂模糊时维持估计。VINS-Mono 是其中的代表，它采用紧耦合的非线性优化。\n\n## 与 SLAM 的区别\n\n里程计只做递推，每一步的小误差会不断累积成漂移。SLAM 还要维护地图、识别曾经到过的地方，并通过回环修正整条轨迹；一篇 SLAM 综述的说法是，去掉回环，SLAM 就退化为里程计。两者在工程中界线并不绝对，VINS-Mono 本身就附带回环检测与位姿图优化。光照剧变、纹理贫乏和大量运动物体，是视觉方法共同的难点。\n\n## 参考\n\n- [DSO：直接稀疏视觉里程计](https://arxiv.org/abs/1607.02565)\n- [VINS-Mono：单目视觉惯性状态估计](https://arxiv.org/abs/1708.03852)\n- [SLAM 综述：过去、现在与未来](https://arxiv.org/abs/1606.05830)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 28
+}

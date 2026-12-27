@@ -1,0 +1,44 @@
+{
+  "id": "optuna",
+  "name": "Optuna",
+  "aliases": [
+    "Optuna 超参数优化框架"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "python-ecosystem",
+    "ai_data_science"
+  ],
+  "domains": [
+    "machine-learning",
+    "mlops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-data-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "hyperparameter-optimization"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "python"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "bayesian-optimization",
+      "context": "默认的 TPE 采样器根据已有试验的好坏建模，再决定下一组取值。"
+    }
+  ],
+  "summary": "自动搜索机器学习超参数的 Python 开源库。",
+  "description": "学习率、树的深度、网络层数这些超参数，手工调整既慢又难以复现。Optuna 把调参写成一个普通的 Python 函数：函数接收一次试验（trial），向它索取各个超参数的取值，训练模型并返回得分；库负责反复调用，寻找得分最好的组合。一系列试验合称一个 study。\n\n## 定义即运行\n\n许多工具要求事先把搜索空间完整写成一份配置。Optuna 则在函数执行过程中逐个声明参数，因此可以直接使用条件和循环。例如先选“支持向量机还是随机森林”，再只为选中的模型索取对应参数；或者先决定层数，再为每一层选择宽度。论文把这种风格称为 define-by-run。\n\n## 选点与剪枝\n\n默认采样器是 TPE（树结构 Parzen 估计）。它把历史试验分成较好和其余两组，分别拟合分布，优先尝试更像“较好”那组的取值。网格、随机、CMA-ES、高斯过程等采样器也可以替换使用。\n\n剪枝指在训练途中汇报中间成绩，明显落后的试验被提前终止，把算力留给更有希望的配置。它与压缩模型的“剪枝”只是同名。官方文档说明，剪枝目前只面向单目标优化。\n\n## 使用提醒\n\n反复在同一验证集上挑选最好结果，本身也会造成过拟合，最终应在未参与搜索的测试集上评估。早期得分低不代表最终一定差，过于激进的剪枝可能误杀后劲较足的配置。\n\n## 参考\n\n- [Akiba 等：Optuna 论文](https://arxiv.org/abs/1907.10902)\n- [Optuna 文档：采样与剪枝算法](https://optuna.readthedocs.io/en/stable/tutorial/10_key_features/003_efficient_optimization_algorithms.html)\n- [Optuna 文档：Pythonic Search Space](https://optuna.readthedocs.io/en/stable/tutorial/10_key_features/002_configurations.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://optuna.org/",
+  "abstraction_level": "framework_library",
+  "popular": 34
+}

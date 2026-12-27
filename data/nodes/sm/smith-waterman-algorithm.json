@@ -1,0 +1,47 @@
+{
+  "id": "smith-waterman-algorithm",
+  "name": "Smith–Waterman Algorithm",
+  "aliases": [
+    "Smith–Waterman 局部比对算法",
+    "Smith-Waterman 算法",
+    "史密斯-沃特曼算法",
+    "SW 算法"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "bioinformatics",
+    "data-structures-and-algorithms"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "algorithm"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "sequence-alignment",
+      "context": "只求两条序列中得分最高的一对片段，即局部比对。"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "needleman-wunsch-algorithm",
+      "context": "沿用全局比对的填表递推，增加“得分不低于 0”和“从最高分处回溯”两处改动，以便找出局部相似片段。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dynamic-programming",
+      "context": "以当前位置结尾的片段对为子问题逐格填表，保证得到给定打分规则下的最优解。"
+    }
+  ],
+  "summary": "用动态规划找出两条序列中最相似片段的局部比对算法。",
+  "description": "两条蛋白质可能整体差别很大，却共享一个功能结构域。强行从头到尾对齐，会让大段无关区域的扣分淹没这一小段相似。Smith 和 Waterman 在 1981 年给出了只比较片段的办法：在两条序列中各选一段，使这两段的比对得分最高，其余部分不计分。\n\n## 与全局比对只差两处\n\n递推公式几乎照搬 Needleman–Wunsch 算法，改动有二：\n\n1. 每个格子多一个候选值 0。累计得分一旦变成负数就清零，相当于从这里重新开始，第一行和第一列也全部填 0。\n2. 回溯从全表得分最高的格子出发，走到 0 为止，而不是从右下角走到左上角。\n\n计算量仍与两条序列长度的乘积成正比。\n\n## 打分规则是前提\n\n缺口必须扣分，错配总体上也应扣分（蛋白质打分矩阵会给性质相近的氨基酸替换正分）；关键是随机序列的平均得分应为负，否则比对会一路延长，失去“局部”的意义。所谓最优，也只是在选定的打分矩阵和缺口罚分之下最优，不直接等于生物学上正确。\n\n## 实际使用\n\n它的结果精确，但逐条扫描大型数据库很慢。常见做法是先用 BLAST 这类启发式工具快速筛选，再对候选做精确比对，或者用向量指令、GPU 加速填表。标准做法只报告得分最高的一段；两条序列若有多个相似区域，需要额外步骤才能全部找出。\n\n## 参考\n\n- [斯坦福 CS262 讲义：Sequence Alignment](https://web.stanford.edu/class/cs262/presentations/lecture2.pdf)\n- [EMBOSS water 文档](https://emboss.sourceforge.net/apps/release/6.6/emboss/apps/water.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 40
+}

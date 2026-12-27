@@ -1,0 +1,36 @@
+{
+  "id": "metastability",
+  "name": "Metastability",
+  "aliases": [
+    "亚稳态",
+    "介稳态",
+    "触发器亚稳态",
+    "Metastable State"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "digital-design"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "digital-design-concept"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "clock-domain-crossing",
+      "context": "理解亚稳态之后，才能明白跨时钟域为何要用同步器。"
+    }
+  ],
+  "summary": "触发器采样时序被违反后，输出在有限时间内无法确定为 0 或 1 的状态。",
+  "description": "亚稳态是存储单元停在 0 和 1 之间的不确定状态。触发器要求数据在时钟边沿前后保持稳定；如果数据恰好在这个窗口内变化，输出就可能悬在中间电平，经过一段长度无法预知的时间才落到某一侧。落到哪一侧也无法预测。\n\n## 为什么避免不了\n\n构成存储单元的反馈电路有两个稳定点，两者之间必然存在一个平衡点，好比小球停在山脊上，稍有扰动就会滚向一边，但滚下去要多久没有上限。同一时钟内的信号可以靠时序分析保证不踩窗口；来自按键、外部接口或另一个时钟域的信号与本地时钟没有固定关系，迟早会碰上。\n\n## 危害在哪里\n\n中间电平本身并不是最大的麻烦。如果同一个未定信号送往两处，一处读成 1，另一处读成 0，电路就会进入互相矛盾的状态，而且故障偶发、难以重现。\n\n## 工程上的处理\n\n通常的做法是使用同步器：在目的时钟域内串接两级或更多触发器，中间不放其他逻辑，给第一级留出恢复时间。这样只能降低失败概率，不能归零，因此用平均无故障时间（MTBF）衡量；多留一点恢复时间，MTBF 会按指数增长。多位数据不能简单地逐位加同步器，因为各位可能在不同周期到达，应改用握手、格雷码或异步 FIFO。\n\n物理学中也用“亚稳态”描述能量并非最低却能维持较久的状态，本条只讨论数字电路。\n\n## 参考\n\n- [Chen 等：A Comprehensive Approach to Modeling, Characterizing and Optimizing for Metastability in FPGAs（FPGA 2010）](https://www.eecg.utoronto.ca/~vaughn/papers/fpga2010_metastability.pdf)\n- [Intel：Understanding Metastability in FPGAs](https://www.intel.com/content/www/us/en/content-details/650346/understanding-metastability-in-fpgas.html)\n- [MIT 6.004：5.1 时序逻辑讲义](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s1/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 32
+}

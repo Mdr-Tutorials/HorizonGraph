@@ -1,0 +1,42 @@
+{
+  "id": "exponential-family",
+  "name": "Exponential Family",
+  "aliases": [
+    "指数族分布",
+    "指数族",
+    "指数型分布族",
+    "Exponential Family of Distributions"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "statistics",
+    "mathematics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "mathematical-foundations"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "probability-distribution",
+      "context": "密度能写成同一种指数形式的一大类概率分布。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "variational-inference",
+      "context": "条件分布属于指数族时，坐标上升的每步更新才有简洁的闭式解，这是常见推导的前提。"
+    }
+  ],
+  "summary": "密度可写成同一种指数形式的一大类分布，便于统一推导。",
+  "description": "正态、伯努利、泊松、伽马分布看上去各不相同，密度却都能整理成一种格式：\n\n`p(x | η) = h(x) · exp( η·T(x) − A(η) )`\n\n能这样写的分布族就叫指数族。η 是规范参数；T(x) 是充分统计量；h(x) 只与数据有关；A(η) 负责让总概率等于 1，称为对数配分函数或累积量函数。\n\n## 统一写法带来什么\n\n- **数据可以压缩**：独立抽取 n 个样本后，关于参数的信息都集中在各样本 T(x) 的总和里，它的维数不随 n 增长。\n- **矩由求导得到**：A(η) 的一阶导数是 T(X) 的期望，二阶导数是它的方差。\n- **优化性质好**：A(η) 是凸函数，对数似然因此关于 η 是凹的，局部最优就是全局最优。\n\n广义线性模型正是借助这种结构，把线性回归、逻辑回归和泊松回归放进同一套框架。\n\n判断是否属于指数族，要看取值范围。若支撑集随参数变化，一般就不在其中，例如端点未知的均匀分布 [0, θ]。二项分布则需要先固定试验次数，再把成功概率当作参数。\n\n它与指数分布是“类别”和“成员”的关系：指数分布只是取 T(x) = x 的一个简单例子。\n\n## 参考\n\n- [UC Berkeley Michael Jordan 讲义：The Exponential Family: Basics（PDF）](https://people.eecs.berkeley.edu/~jordan/courses/260-spring10/other-readings/chapter8.pdf)\n- [Random Services：General Exponential Families](https://www.randomservices.org/random/special/GeneralExponential.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 15
+}

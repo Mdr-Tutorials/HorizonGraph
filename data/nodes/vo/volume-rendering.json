@@ -1,0 +1,38 @@
+{
+  "id": "volume-rendering",
+  "name": "Volume Rendering",
+  "aliases": [
+    "体渲染",
+    "体绘制",
+    "直接体绘制",
+    "Direct Volume Rendering",
+    "DVR"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "graphics_gaming"
+  ],
+  "domains": [
+    "graphics",
+    "data-visualization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "real-time-rendering-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "numerical-integration",
+      "context": "沿视线离散采样并累积颜色与不透明度，近似连续的光学积分。"
+    }
+  ],
+  "summary": "不经表面网格，直接由三维体数据或介质合成图像的方法。",
+  "description": "云雾没有清晰的外壳，CT 扫描得到的也是一格格数值而非三角形。体渲染面对的正是这类充满空间的数据：它沿视线考察介质怎样发光、吸收和散射，最后合成一个像素。\n\n## 从数值到颜色\n\n在数据可视化中，每个体素存的是密度、温度等标量。传递函数把数值映射为颜色与不透明度，调整它就能让骨骼显现、让软组织变淡。采样点往往不落在格点上，需要由邻近体素插值。\n\n## 怎样积累\n\n光线步进是最直观的做法：从像素发出射线，每隔一段取样一次，依次合成颜色和不透明度。步长太大会漏掉薄结构，太小则计算量上升。也可以把三维纹理切成许多平行片，由远及近混合。\n\n## 参与介质\n\n电影与游戏里的烟、火、云更关心物理光照，通常以辐射传输方程描述吸收、发射与散射。离线渲染器用蒙特卡洛方法求解，实时画面须在光照上取舍，例如只计发射与吸收，或仅近似部分散射效果。\n\n若先从体数据中抽取等值面，再画成多边形，得到的是间接的表面表示；体渲染保留内部层次，代价是每个像素都要多次读取数据。\n\n## 参考\n\n- [GPU Gems 第 39 章：Volume Rendering Techniques](https://developer.nvidia.com/gpugems/gpugems/part-vi-beyond-triangles/chapter-39-volume-rendering-techniques)\n- [VTK 教材第 7 章：图像序与对象序体绘制](https://book.vtk.org/en/latest/VTKBook/07Chapter7.html)\n- [PBRT 第 4 版：Light Transport II: Volume Rendering](https://pbr-book.org/4ed/Light_Transport_II_Volume_Rendering)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 32
+}

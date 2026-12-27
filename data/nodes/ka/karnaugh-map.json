@@ -1,0 +1,47 @@
+{
+  "id": "karnaugh-map",
+  "name": "Karnaugh Map",
+  "abbreviation": "K-map",
+  "aliases": [
+    "卡诺图",
+    "K 图",
+    "K-map",
+    "K-Map 化简"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "digital-design"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "digital-design-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "boolean-algebra",
+      "context": "把“相邻两项只差一个变量即可合并”的布尔恒等式转成图上的圈选操作。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "logic-synthesis",
+      "context": "手工化简有助于理解综合工具自动执行的逻辑最小化。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "gray-code",
+      "context": "行列标号按格雷码排列，使相邻格子只差一个变量，从而可以圈起来合并。"
+    }
+  ],
+  "summary": "把真值表排成相邻格只差一位的方格图，用圈选化简布尔函数的方法。",
+  "description": "卡诺图是手工化简布尔函数的图形方法。直接用代数公式化简，往往不知道下一步该用哪条定律；卡诺图把真值表重新排成方格，让可以合并的项在位置上相邻，用眼睛就能找到。\n\n## 排列的窍门\n\n行列标签按格雷码排列，即 00、01、11、10，而不是通常的计数顺序。这样任意两个相邻方格只有一个变量取值不同。最左列与最右列、最上行与最下行也算相邻，可以把图想象成首尾相接的圆环面。\n\n## 操作步骤\n\n1. 在输出为 1 的方格填 1，不会出现或不关心的输入组合可标为无关项。\n2. 用矩形圈住相邻的 1，边长必须是 1、2、4 这样的 2 的幂，圈与圈可以重叠，无关项可按需当作 1。\n3. 圈尽量大、个数尽量少，直到所有的 1 都被覆盖。\n4. 每个圈写成一个乘积项，只保留圈内取值不变的变量，再把各项相加。\n\n例如圈住四个 1 可以消去两个变量。有时会故意保留一个逻辑上多余的圈，用来填补两圈之间的空隙，避免切换时出现毛刺。\n\n## 来源与适用范围\n\n莫里斯·卡诺在 1953 年的论文中提出此法，并说明它是对 E. W. Veitch 图表的重新组织。它适合四个变量以内的函数，五六个变量已很吃力，再多就应交给算法。实际芯片设计由综合工具完成化简，卡诺图如今主要用于教学和小规模电路。\n\n## 参考\n\n- [M. Karnaugh：The Map Method for Synthesis of Combinational Logic Circuits（1953，论文扫描件）](https://bh.hallikainen.org/uploads/karnaugh.pdf)\n- [MIT 6.004：4.1 组合逻辑讲义（卡诺图部分）](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c4/c4s1/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 42
+}

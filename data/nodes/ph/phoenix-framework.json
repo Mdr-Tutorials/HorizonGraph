@@ -1,0 +1,51 @@
+{
+  "id": "phoenix-framework",
+  "name": "Phoenix Framework",
+  "aliases": [
+    "Phoenix 框架",
+    "Phoenix Web 框架",
+    "Elixir Phoenix"
+  ],
+  "type": "framework",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "web-services",
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "web-backend-framework"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "mvc",
+      "context": "以路由、控制器和视图组织服务端请求处理。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "elixir"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "beam-vm",
+      "context": "每个频道或 LiveView 连接都由虚拟机中的轻量进程承载。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "websocket",
+      "context": "频道与 LiveView 用它维持浏览器和服务器之间的长连接。"
+    }
+  ],
+  "summary": "用 Elixir 编写的 Web 框架，擅长处理大量实时长连接。",
+  "description": "Phoenix 是 Elixir 生态中的 Web 框架，按服务端 MVC 模式组织代码：路由把请求对应到控制器动作，请求沿途经过一串可组合的 Plug，完成会话读取、防跨站请求伪造等步骤。用过 Rails 或 Django 的人会觉得结构相当熟悉。\n\n## 实时能力\n\n- 频道（Channels）：客户端通过 WebSocket 或长轮询连接，加入某个主题后即可收发消息。每个客户端的每个主题对应一个轻量进程；多台服务器组成集群时，消息经内部的 PubSub 转发到其他节点。\n- LiveView：页面状态保存在服务器进程中。首次请求返回普通 HTML，随后建立长连接；事件传回服务器，更新状态后只把界面的差异发给浏览器。许多交互因此不必另写前端应用。\n\n这些设计利用了 Erlang 虚拟机的特点：进程很轻，且彼此隔离，单个连接出错不会拖垮整个服务。\n\n## 取舍\n\nLiveView 的交互需要往返服务器，网络延迟高或需要离线使用的场景并不合适，纯本地的动画效果仍应由浏览器处理。团队还需学习 Elixir 的函数式写法和进程模型。\n\n同名的 Arize Phoenix 是大模型应用的观测工具，Apache Phoenix 是 HBase 上的 SQL 层，都与它无关。\n\n## 参考\n\n- [Phoenix 指南：Overview](https://phoenix.hexdocs.pm/overview.html)\n- [Phoenix 指南：Channels](https://phoenix.hexdocs.pm/channels.html)\n- [Phoenix LiveView 文档](https://phoenix-live-view.hexdocs.pm/welcome.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.phoenixframework.org/",
+  "abstraction_level": "framework_library",
+  "popular": 30
+}

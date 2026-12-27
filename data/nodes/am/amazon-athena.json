@@ -1,0 +1,57 @@
+{
+  "id": "amazon-athena",
+  "name": "Amazon Athena",
+  "aliases": [
+    "Athena 交互式查询服务",
+    "AWS Athena",
+    "Athena"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "public-cloud-ecosystem",
+    "big-data-ecosystem"
+  ],
+  "domains": [
+    "data-engineering",
+    "cloud-infrastructure",
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cloud-and-infra-service"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "aws"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "serverless"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "trino",
+      "context": "引擎版本 3 持续并入开源 Trino 的功能与函数。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "s3",
+      "context": "直接查询存放在 S3 中的数据文件，无需先导入数据库。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "aws-glue",
+      "context": "用 Glue Data Catalog 保存库、表和列等元数据。"
+    }
+  ],
+  "summary": "用标准 SQL 直接查询 S3 数据的 AWS 无服务器服务。",
+  "description": "日志、导出文件和数据湖表已经躺在 S3 里，偶尔想查一下，却不想为此养一套集群，这正是 Athena 针对的情形。用户定义好表结构，提交标准 SQL，几秒到更长时间后拿到结果，计算资源的准备和伸缩由 AWS 负责。\n\n## 数据与元数据分离\n\n数据始终留在 S3。Athena 需要知道的只是文件在哪里、是什么格式、有哪些列，这些信息默认保存在 AWS Glue Data Catalog 中，可以手写 CREATE TABLE，也可以让 Glue 爬虫推断。SQL 引擎版本 3 与 Trino、Presto 社区保持持续集成；对 Apache Iceberg 表，还能写入、更新和按时间回溯。除了 SQL，Athena 也提供运行 Apache Spark 代码的方式。\n\n## 费用与写法有关\n\n引擎版本 3 的按量模式根据扫描的字节数计费，向上取整到 MB，每次查询至少按 10 MB 计。把 CSV 换成列式格式、压缩并按常用条件分区，既减少扫描量，也缩短时间。需要稳定资源时，可以改用容量预留。\n\n## 不适合做什么\n\n它面向分析查询，不能替代承载大量短事务的业务数据库。若报表负载持续而密集，应当与 Amazon Redshift 这类数据仓库比较成本和性能后再选。\n\n## 参考\n\n- [What is Amazon Athena?](https://docs.aws.amazon.com/athena/latest/ug/what-is.html)\n- [Athena engine version 3](https://docs.aws.amazon.com/athena/latest/ug/engine-versions-reference-0003.html)\n- [Amazon Athena 定价](https://aws.amazon.com/athena/pricing/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://aws.amazon.com/athena/",
+  "abstraction_level": "application_tool",
+  "popular": 44
+}

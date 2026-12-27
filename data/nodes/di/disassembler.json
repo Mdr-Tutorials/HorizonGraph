@@ -1,0 +1,42 @@
+{
+  "id": "disassembler",
+  "name": "Disassembler",
+  "aliases": [
+    "反汇编器",
+    "反汇编",
+    "反汇编工具",
+    "Disassembly"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "compilers"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-mechanism"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "control-flow-analysis",
+      "context": "递归下降式反汇编沿跳转和调用的目标前进，以此判断哪些字节是代码。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "instruction-set-architecture",
+      "context": "按目标指令集的编码规则切分字节，选错架构就会得到无意义的结果。"
+    }
+  ],
+  "summary": "把机器码翻译回汇编指令的工具，是二进制分析的第一步。",
+  "description": "反汇编器读取可执行文件或内存中的机器码，按指令集的编码规则把字节译成汇编助记符和操作数，方向与汇编器相反。没有源码时，它是观察程序实际会执行什么的基本手段；有源码时，也能用来检查编译器生成的代码。GNU binutils 的 objdump 是常见的命令行例子，IDA 和 Ghidra 则在反汇编之上提供交互分析。\n\n## 难点在于分辨代码与数据\n\n解码单条指令并不难，难的是知道从哪里开始、到哪里结束。线性扫描从代码段开头逐条往下译，简单且覆盖全面，但会把夹在代码里的跳转表等数据误当成指令。递归下降则跟随控制流，只译能到达的位置，避开了内嵌数据，却可能漏掉只通过间接跳转进入的代码。x86 指令长度不固定，起点偏一个字节，后面几条就可能全部译错。\n\n2016 年一项研究用 981 个真实编译产物测试了九种反汇编器，发现指令本身的恢复往往很准确，函数起点等更高层的信息反而更难可靠识别。\n\n## 与邻近工具的区别\n\n反汇编器止步于汇编，不负责把代码整理成高级语言，那是反编译器的工作。它本身也不运行程序；调试器会借用反汇编来显示当前指令，但其核心能力是控制执行。\n\n## 参考\n\n- [USENIX Security 2016：x86/x64 反汇编的大规模评测](https://www.usenix.org/conference/usenixsecurity16/technical-sessions/presentation/andriesse)\n- [GNU Binutils 手册：objdump](https://sourceware.org/binutils/docs/binutils/objdump.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 36
+}

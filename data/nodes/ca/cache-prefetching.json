@@ -1,0 +1,38 @@
+{
+  "id": "cache-prefetching",
+  "name": "Cache Prefetching",
+  "aliases": [
+    "缓存预取",
+    "高速缓存预取",
+    "数据预取",
+    "Hardware Prefetching",
+    "Software Prefetching"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "computer-architecture",
+    "systems-programming"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "computer-architecture"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "principle-of-locality",
+      "context": "空间局部性使相邻缓存行值得提前取入，规律的访问步长也是预测下一地址的依据。"
+    }
+  ],
+  "summary": "在程序真正访问之前，先把数据或指令取入处理器缓存。",
+  "description": "访问内存要等待很久，而许多程序的访问很有规律，例如从头到尾扫描数组。缓存预取利用这种规律，在处理器提出请求之前就把将要用到的缓存行搬进来，把一次缺失变成命中。这里说的是处理器缓存，与浏览器提前下载网页资源的“预取”无关。\n\n## 硬件与软件两条路\n\n硬件预取器在运行时观察访问历史。最简单的做法是缺失时顺带取下一行；流缓冲会沿着连续地址继续往前取；步长预取器按加载指令的地址记录前后两次访问的差值，差值稳定就据此推算后续地址。程序不需要修改。\n\n软件预取由编译器或程序员插入专门指令。GCC 提供 `__builtin_prefetch`，也有为循环中的数组自动插入预取的选项。这类指令一般只是提示：影响速度，不改变程序结果，目标平台不支持时可以什么也不做。\n\n## 怎样评价\n\n常用三个角度：准确率看取来的数据有多少真被用到，覆盖率看消除了多少缺失，及时性看数据是否赶在使用之前到达。三者往往互相牵制，取得激进能提高覆盖率，却可能取来无用数据。\n\n预取并非越多越好。取错的行会占用内存带宽，还可能把马上要用的数据挤出缓存，即所谓缓存污染。链表、树这样由指针决定下一地址的结构，规律性弱，简单预取器难以见效。手工加入预取前应先用性能分析工具确认瓶颈确实是缓存缺失，并在目标机器上实测。\n\n## 参考\n\n- [GCC：Data Prefetch Support](https://gcc.gnu.org/projects/prefetch.html)\n- [西蒙弗雷泽大学 CMPT 450/750：Cache Management 讲义](https://www.cs.sfu.ca/~ashriram/Courses/CS7ARCH/assets/lectures/05_Cache_Management.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 26
+}

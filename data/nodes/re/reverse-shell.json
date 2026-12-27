@@ -1,0 +1,41 @@
+{
+  "id": "reverse-shell",
+  "name": "Reverse Shell",
+  "aliases": [
+    "反弹 Shell",
+    "反向 Shell",
+    "反向连接 Shell",
+    "Connect-Back Shell"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "shell",
+      "context": "把受害主机上命令解释器的输入输出接到网络连接上，使远端可以交互执行命令。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "tcp",
+      "context": "通常由受害主机主动向攻击者监听的端口发起 TCP 连接，再在其上传递命令与结果。"
+    }
+  ],
+  "summary": "由受害主机主动外连，把命令行控制权交给远端的控制方式。",
+  "description": "反弹 Shell 描述的是一种连接方向：不是攻击者连进受害主机，而是受害主机主动连出去，把自己的命令行交给对方。它本身不是漏洞，通常出现在攻击者已经能在目标上执行某条命令之后，用来换取更方便的交互式控制。\n\n## 为什么要“反”过来\n\n正向的做法是在受害主机上开一个端口等待连接，但边界防火墙和 NAT 往往会挡住从外部发起的连接。相反，多数网络对内部主机向外访问比较宽松，尤其是常见的 Web 端口。让目标主动外连，就绕开了只检查入站方向的规则。连接建立后，命令解释器的标准输入、输出被接到这条连接上，远端敲入的命令便在目标上以当前进程的权限执行。\n\n## 检测\n\n单看网络或单看进程都可能正常，两者的组合才可疑。Elastic 公开的一条 Linux 检测规则就是查找同一主机上“对外网络事件之后随即出现 shell 进程”的序列，并留意异常的父子进程关系。例如，Web 服务进程平时没有理由启动命令解释器。这类规则也会误报，管理员用网络工具排查问题时可能触发，需要人工核实。\n\n## 防御\n\n- 对服务器实行出站白名单，只允许必要的目的地和端口；\n- 以低权限账号运行服务，精简容器和主机中的解释器与网络工具；\n- 修复命令注入、不安全反序列化等入口漏洞，否则切断一次连接后还会再来。\n\n## 参考\n\n- [Elastic：检测规则 Potential Reverse Shell](https://www.elastic.co/docs/reference/security/prebuilt-rules/rules/linux/execution_shell_via_tcp_cli_utility_linux)\n- [Elastic Security 8.19：Potential Reverse Shell via Child（含调查指南）](https://www.elastic.co/guide/en/security/8.19/potential-reverse-shell-via-child.html)\n- [MITRE ATT&CK：Unix Shell（T1059.004）](https://attack.mitre.org/techniques/T1059/004/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "application_tool",
+  "popular": 24
+}

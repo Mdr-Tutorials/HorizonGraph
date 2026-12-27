@@ -1,0 +1,38 @@
+{
+  "id": "reentrancy-attack",
+  "name": "Reentrancy Attack",
+  "aliases": [
+    "重入攻击",
+    "重入漏洞",
+    "Reentrancy Vulnerability",
+    "Reentrancy"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "web3-blockchain-ecosystem",
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "blockchain-and-web3",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "security-vulnerability",
+      "context": "是智能合约特有执行环境下的一类漏洞：外部调用交出控制权时，合约自身状态尚未更新完毕。"
+    }
+  ],
+  "summary": "合约在更新状态前调用外部合约，被对方反复回调并重复执行的漏洞。",
+  "description": "一份合约向外部地址转账或调用其他合约时，控制权会暂时交给对方。如果此时自己的账本还没更新，对方就能在回调里再次进入同一个函数，看到仍是旧值的余额，再取一次钱。这就是重入攻击。\n\n## 一个典型过程\n\n提款函数先把以太币发给调用者，再把余额清零。攻击者用合约账户来提款，在收款时触发的代码里又调用提款函数；由于余额还没清零，检查照样通过，如此循环。2016 年 The DAO 遭到的就是这种递归调用攻击，以太坊基金会博客当时的说明是，攻击者在一次拆分操作内部反复调用拆分函数，在单笔交易中多次取出以太币。\n\n## 如何防护\n\n- **检查—生效—交互**：先验证条件，再改写自身状态，最后才调用外部合约。即使被回调，看到的也是更新后的状态。\n- **重入锁**：函数执行期间置一个标志位，再次进入时直接回滚。\n\nSolidity 文档提醒，风险不限于转账，任何对外部合约的调用都可能触发；还要考虑多合约情形，被调用者可能改动你所依赖的另一份合约的状态，只给单个函数加锁未必够用。\n\n操作系统和 C 库里也有“可重入函数”的说法，指函数被中断后再次进入仍能正确工作，那是一种期望具备的性质。这里的“重入”则是攻击手法，两者词源相近、褒贬相反。\n\n## 参考\n\n- [Solidity 文档：安全考量](https://docs.soliditylang.org/en/latest/security-considerations.html)\n- [以太坊基金会博客：DAO 漏洞紧急通告（2016）](https://blog.ethereum.org/2016/06/17/critical-update-re-dao-vulnerability)\n- [ethereum.org：智能合约安全](https://ethereum.org/developers/docs/smart-contracts/security/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 30
+}

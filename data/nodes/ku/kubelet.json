@@ -1,0 +1,50 @@
+{
+  "id": "kubelet",
+  "name": "kubelet",
+  "aliases": [
+    "kubelet 节点代理",
+    "Kubernetes 节点代理"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "kubernetes-ecosystem",
+    "cloud_native"
+  ],
+  "domains": [
+    "containerization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "kubernetes"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "cri",
+      "context": "经由 CRI 调用节点上的容器运行时来创建和管理容器。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "kube-apiserver",
+      "context": "主要从 API 服务器取得分配给本节点的 Pod 规格，并向其登记节点。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "health-check",
+      "context": "按 Pod 中定义的探针检查容器，存活检查失败时会重启容器。"
+    }
+  ],
+  "summary": "运行在每个节点上、确保 Pod 内容器按要求运行的代理。",
+  "description": "调度器决定 Pod 去哪个节点后，真正动手的是该节点上的 kubelet。它拿到 PodSpec，也就是描述 Pod 的 YAML 或 JSON，让容器运行起来，并持续确认它们仍然健康。\n\nkubelet 自己不实现容器技术。它通过容器运行时接口（CRI）以 gRPC 调用 containerd、CRI-O 等软件，由后者拉取镜像、创建容器。这层接口让更换运行时不必重新编译 Kubernetes；从 1.26 版起，运行时必须支持 CRI v1，否则节点无法注册。\n\n除了 API 服务器，kubelet 还能从本地目录读取 Pod 清单，这种 Pod 称为静态 Pod。kubeadm 正是用它启动控制平面组件，从而绕开了“API 服务器还没启动，谁来启动 API 服务器”的循环。\n\n它只管理由 Kubernetes 创建的容器，手工用其他工具启动的容器不归它管。节点显示 NotReady 时，kubelet 的日志和容器运行时的状态是首先要看的地方。\n\n它在每个节点都要运行，权限也高，对外提供的接口应开启认证与授权，不宜直接暴露在公网上。\n\n## 参考\n\n- [Kubernetes：kubelet 参考](https://kubernetes.io/docs/reference/command-line-tools-reference/kubelet/)\n- [Kubernetes：容器运行时接口（CRI）](https://kubernetes.io/docs/concepts/containers/cri/)\n- [Kubernetes：创建静态 Pod](https://kubernetes.io/docs/tasks/configure-pod-container/static-pod/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://kubernetes.io/docs/reference/command-line-tools-reference/kubelet/",
+  "abstraction_level": "kernel_os",
+  "popular": 26
+}

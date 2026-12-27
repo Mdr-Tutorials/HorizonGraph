@@ -1,0 +1,35 @@
+{
+  "id": "sparse-attention",
+  "name": "Sparse Attention",
+  "aliases": [
+    "稀疏注意力",
+    "稀疏注意力机制"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "llm-agent-ecosystem",
+    "ai_data_science"
+  ],
+  "domains": [
+    "deep-learning",
+    "natural-language-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "self-attention"
+    }
+  ],
+  "summary": "只计算部分位置对的注意力，以降低长序列开销。",
+  "description": "标准自注意力让每个位置都与其他所有位置比较，序列长度翻倍，计算量约变为四倍。稀疏注意力只保留其中一部分配对，其余视为不相关，从而把长文档、长音频或整张图像的处理成本降下来。\n\n## 选哪些位置\n\n- 滑动窗口：每个位置只看附近固定数量的邻居。堆叠多层后，信息可以一层层传到更远处。Mistral 7B 采用过这种做法（arXiv:2310.06825）。\n- 固定模式：Sparse Transformer 在 2019 年把注意力矩阵分解成几种规则图案的组合，使复杂度从 n 的平方降到 n·√n。Longformer 则在局部窗口之外，指定少数全局位置与全文互相可见，复杂度随长度线性增长。\n- 按内容选择：由模型根据当前输入决定关注哪些片段。DeepSeek 2025 年发表的 NSA 先把远处内容压缩成粗粒度表示，再挑出重要的块细看，并且从预训练阶段就按这种结构学习。\n\n## 代价与误区\n\n少看意味着可能漏看，模式是否合适取决于任务。理论运算量减少也不保证实际更快：不规则的访问在 GPU 上可能很低效，所以较新的设计会强调与硬件对齐。\n\nFlashAttention 常被误归到这里。它的基本版本（arXiv:2205.14135）计算的是完整的稠密注意力，结果不变，只是重新安排了显存读写；其论文另外给出过一个块稀疏扩展，那一部分才是近似方法。多头潜在注意力压缩的是键值缓存，也不等于稀疏化。\n\n## 参考\n\n- [Child 等：Generating Long Sequences with Sparse Transformers](https://arxiv.org/abs/1904.10509)\n- [Beltagy 等：Longformer](https://arxiv.org/abs/2004.05150)\n- [Yuan 等：Native Sparse Attention](https://arxiv.org/abs/2502.11089)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 40
+}

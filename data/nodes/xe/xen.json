@@ -1,0 +1,53 @@
+{
+  "id": "xen",
+  "name": "Xen",
+  "aliases": [
+    "Xen 虚拟机监控器",
+    "Xen Project",
+    "Xen Hypervisor",
+    "Xen 虚拟化平台"
+  ],
+  "type": "architecture",
+  "ecosystems": [
+    "virtualization-ecosystem",
+    "linux-gnu-ecosystem"
+  ],
+  "domains": [
+    "virtualization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "operating-system-platform"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "hypervisor",
+      "context": "直接运行在硬件上，负责虚拟 CPU 调度、内存管理和域隔离。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "paravirtualization",
+      "context": "早期让修改过的客体内核通过 hypercall 与它协作，至今仍提供半虚拟化 I/O。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "university-of-cambridge",
+      "context": "起源于剑桥大学计算机实验室，2003 年的论文介绍了最初设计。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "linux-foundation",
+      "context": "2013 年起成为 Linux 基金会旗下的协作项目，由社区共同治理。"
+    }
+  ],
+  "summary": "直接运行在硬件上的开源虚拟机监控器，以“域”隔离系统。",
+  "description": "Xen 是一层很薄的系统软件，直接运行在物理硬件上，让多个操作系统同时使用一台机器。每个操作系统运行在一个“域”中。它起源于剑桥大学计算机实验室，2003 年发表的论文《Xen and the Art of Virtualization》说明了最初的设计。\n\n当时的 x86 处理器缺少虚拟化支持，完全模拟硬件的开销较大。Xen 选择向客体提供一个与真实硬件相似但不完全相同的接口，客体内核需要做少量修改，应用程序则无需改动，这种做法就是半虚拟化。后来的版本也利用处理器的硬件虚拟化能力，运行未经修改的客体系统。\n\n典型部署中有一个特权域 Dom0，负责创建和管理其他域，通常还承载设备驱动；普通客体称为 DomU，通过前端驱动与 Dom0 或专门的驱动域交换 I/O 请求。Xen 自身只处理虚拟 CPU 调度、内存、中断和域隔离，不包含通用的网卡、磁盘驱动。面向嵌入式场景的 dom0less 模式，还可以在启动时直接创建一组固定的域，不依赖 Dom0。\n\nXen 是平台的核心，不是开箱即用的桌面软件，实际使用往往借助 XCP-ng、Qubes OS 等在它之上构建的系统。项目以 GPLv2 授权，2013 年成为 Linux 基金会的协作项目。\n\n## 参考\n\n- [Xen Project：Architecture](https://xenproject.org/technology/architecture/)\n- [Barham 等：Xen and the Art of Virtualization（SOSP 2003）](https://www.cl.cam.ac.uk/research/srg/netos/papers/2003-xensosp.pdf)\n- [Linux 基金会：Xen to Become Linux Foundation Collaborative Project](https://www.linuxfoundation.org/press/press-release/xen-to-become-linux-foundation-collaborative-project)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://xenproject.org/",
+  "abstraction_level": "kernel_os",
+  "popular": 35
+}

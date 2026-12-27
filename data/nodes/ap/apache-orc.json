@@ -1,0 +1,54 @@
+{
+  "id": "apache-orc",
+  "name": "Apache ORC",
+  "abbreviation": "ORC",
+  "aliases": [
+    "ORC 列式存储格式",
+    "ORC",
+    "Optimized Row Columnar",
+    "ORC 文件格式"
+  ],
+  "type": "format",
+  "ecosystems": [
+    "big-data-ecosystem"
+  ],
+  "domains": [
+    "data-engineering",
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "serialization-format"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "column-store",
+      "context": "在每个条带内按列连续存放数据，读取时只取查询涉及的列。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "protocol-buffers",
+      "context": "文件尾部的元数据以 Protocol Buffers 消息编码。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "apache-software-foundation",
+      "context": "2015 年 4 月 22 日宣布成为基金会顶级项目。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "parquet",
+      "context": "两者都是 Hadoop 生态中自描述的列式文件格式。"
+    }
+  ],
+  "summary": "源自 Hive 的自描述列式文件格式，内置统计信息供跳读。",
+  "description": "一张用户表有两百列，查询只想知道平均年龄。逐行存储的文件要把每行都读一遍，列式文件则只读年龄这一列。ORC 便是这类格式，2013 年 1 月为加速 Apache Hive、节省 Hadoop 存储而创建，全称 Optimized Row Columnar。\n\n## 文件里有什么\n\n一个文件分成若干条带（stripe），彼此独立，是分配并行任务的自然单位。条带内各列分开存放，写入时依据列的类型选择合适的编码，之后再做通用压缩。文件尾部保存类型结构和统计信息，所以文件能够描述自己，不必另附表结构说明。\n\n索引分三级：整个文件、每个条带、每一万行，记录行数、是否有空值、最小值和最大值等，还可以选用布隆过滤器。查询“年龄大于 100”时，若某段的最大值只有 90，整段就能跳过。数据事先按常用过滤列排序，跳读效果更好。\n\n## 适用边界\n\nORC 适合批量写入后反复扫描的分析场景，不适合频繁改动单行。Hive 的事务表能够支持更新，靠的是另写增量文件再合并，不是就地改写 ORC 文件。它也不能像 CSV 那样用文本编辑器打开查看。\n\n与它定位最接近的是 Parquet。两者思路相似，选择时主要看所用引擎的支持程度。Iceberg 等表格式位于更上一层，负责管理许多数据文件和快照，底层文件可以采用 ORC。\n\n## 参考\n\n- [Apache ORC：Background](https://orc.apache.org/docs/)\n- [Apache ORC：Indexes](https://orc.apache.org/docs/indexes.html)\n- [Apache ORC：ORC Specification v1](https://orc.apache.org/specification/ORCv1/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://orc.apache.org/",
+  "abstraction_level": "framework_library",
+  "popular": 26
+}

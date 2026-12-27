@@ -1,0 +1,41 @@
+{
+  "id": "pointnet",
+  "name": "PointNet",
+  "aliases": [
+    "PointNet 点云网络",
+    "PointNet++"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "computer-vision",
+    "deep-learning",
+    "autonomous-driving"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "multilayer-perceptron",
+      "context": "对每个点施加同一个共享权重的多层感知机来提取特征。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "pooling-layer",
+      "context": "以最大池化作对称函数，使全局特征与点的排列顺序无关。"
+    }
+  ],
+  "summary": "直接以无序三维点集为输入、完成分类与分割的神经网络。",
+  "description": "激光雷达和深度相机得到的是一堆三维坐标，没有像素那样的整齐排列。早期做法先把点云转成体素网格或多视角图片，数据量因此膨胀，还会引入量化误差。PointNet（2016 年公开）直接读取原始点。\n\n## 如何应对无序\n\n同一组点换个排列顺序，表示的仍是同一个物体，网络的输出也不该改变。PointNet 先用共享权重的多层感知机逐点计算特征，再对所有点做最大池化。取最大值与顺序无关，于是得到一个代表整体形状的全局特征。做分割时，再把全局特征拼回每个点，逐点预测标签。网络里还有一个小型子网，预测变换矩阵来对齐输入姿态。\n\n最大池化使结果只取决于一部分关键点，论文据此解释它对缺点、噪点的稳健性。\n\n## 局限与 PointNet++\n\n每个点单独处理后就直接汇总，相邻点构成的局部结构没有得到利用。2017 年的 PointNet++ 把点集划分成相互嵌套的邻域，在每个邻域上递归地使用 PointNet，由小到大提取特征，并专门处理各处疏密不均的情况。\n\n两者都是处理点集的骨干结构，本身不负责点云配准或地图构建。\n\n## 参考\n\n- [PointNet: Deep Learning on Point Sets](https://arxiv.org/abs/1612.00593)\n- [PointNet++](https://arxiv.org/abs/1706.02413)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 28
+}

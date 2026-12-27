@@ -1,0 +1,42 @@
+{
+  "id": "tox-testing-tool",
+  "name": "tox",
+  "aliases": [
+    "tox Python 测试环境工具",
+    "tox 自动化测试工具",
+    "Python tox"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "python-ecosystem",
+    "devops_tooling"
+  ],
+  "domains": [
+    "software-testing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "testing-and-quality-tool"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "python",
+      "context": "自身以 Python 编写，用于为 Python 项目准备并运行多种环境。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "pip",
+      "context": "默认用 pip 把依赖和被测包安装到新建的环境中。"
+    }
+  ],
+  "summary": "为 Python 项目创建隔离环境并在其中运行测试等命令的命令行工具。",
+  "description": "一个 Python 库在作者机器上通过了测试，换个解释器版本或依赖版本就可能失败。tox 按配置为每种组合创建独立的虚拟环境，安装依赖和项目本身，再执行指定命令，从而用一条命令检查多种情况。\n\n## 一次运行做了什么\n\n1. 读取 `tox.toml`、`pyproject.toml` 或 `tox.ini` 中的配置。\n2. 为选中的环境建立虚拟环境，默认借助 virtualenv；环境会留作下次复用，Python 版本变化或依赖被移除时再重建。\n3. 安装依赖，必要时先把项目打包，再安装进去。\n4. 依次执行命令，任一命令返回非零即判该环境失败，最后汇总各环境结果。\n\n先打包再安装这一步很有价值：它检验的是用户真正会装到的包，能发现漏打文件之类的问题。tox 默认还会过滤系统环境变量，减少本机设置对结果的影响。\n\n## 与相近工具的分工\n\ntox 不是测试框架，不负责发现用例或编写断言，那是 pytest 等工具的工作；它负责准备环境并调用这些工具，也常用来运行代码检查、格式化和文档构建。因为本地与持续集成可以执行同一条命令，两边的差异会随之减少。不过它通常只使用机器上可用的解释器，并不模拟其他操作系统。即时通信协议 Tox 与它同名，但没有关系。\n\n## 参考\n\n- [tox 文档首页](https://tox.wiki/en/latest/)\n- [tox 文档：Concepts](https://tox.wiki/en/latest/explanation.html)\n- [tox-dev/tox 项目说明](https://github.com/tox-dev/tox)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://tox.wiki/",
+  "abstraction_level": "application_tool",
+  "popular": 26
+}

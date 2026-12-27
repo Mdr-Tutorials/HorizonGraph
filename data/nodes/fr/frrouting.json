@@ -1,0 +1,53 @@
+{
+  "id": "frrouting",
+  "name": "FRRouting",
+  "abbreviation": "FRR",
+  "aliases": [
+    "FRRouting 路由套件",
+    "Free Range Routing",
+    "FRR 路由软件"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "networking_security",
+    "linux-gnu-ecosystem"
+  ],
+  "domains": [
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "security-and-network-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "bgp",
+      "context": "由独立的 bgpd 守护进程实现 BGP 及多项扩展。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "ospf",
+      "context": "提供 OSPF 守护进程，用于自治系统内部的路由计算。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "is-is",
+      "context": "由 isisd 守护进程实现 IS-IS。"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "linux-kernel",
+      "context": "常见部署中把选出的路由写入 Linux 内核，由内核网络栈执行转发。"
+    }
+  ],
+  "summary": "在类 Unix 系统上运行多种动态路由协议的自由软件套件。",
+  "description": "路由器要知道数据包该往哪里送，就得和邻居交换路由信息。FRRouting 把这部分能力做成了普通软件：在 Linux 或 BSD 主机上安装后，这台机器就能参与 BGP、OSPF、IS-IS、RIP 等协议的路由交换。\n\n它由一组守护进程协作完成工作。每种主要协议各有自己的进程，再由名为 zebra 的中间进程统一协调，把选定的路由交给操作系统内核。这样拆分后，某个协议进程出错一般不会波及其他协议。管理员通过统一的命令行外壳 `vtysh` 配置各个进程。\n\n## 它不负责什么\n\n官方文档特别提醒，FRR 属于控制平面软件，本身不转发数据包。它只与对端交换信息、决定包该怎么走，真正的转发由内核或交换芯片完成，因此转发速度主要看网卡和芯片，而不是 FRR。\n\n## 来历与名称\n\nFRR 是从 Quagga 分叉出来的项目，按 GPLv2 发布，主要用 C 编写。缩写 FRR 在网络领域还可以指快速重路由（Fast Reroute），那是链路或节点故障后迅速切换到备用路径的技术，与这套软件是两回事，读文档时要看上下文。\n\n## 参考\n\n- [FRR 文档：Overview](https://docs.frrouting.org/en/stable-10.0/overview.html)\n- [FRRouting User Guide](https://docs.frrouting.org/en/latest/)\n- [GitHub：FRRouting/frr](https://github.com/FRRouting/frr)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://frrouting.org/",
+  "abstraction_level": "application_tool",
+  "popular": 16
+}

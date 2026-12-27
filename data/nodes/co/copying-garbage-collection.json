@@ -1,0 +1,47 @@
+{
+  "id": "copying-garbage-collection",
+  "name": "Copying Garbage Collection",
+  "aliases": [
+    "复制式垃圾回收",
+    "复制算法",
+    "半空间复制",
+    "Semispace Copying",
+    "Cheney 算法"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "programming-languages",
+    "systems-programming"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-mechanism"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "garbage-collection"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "bfs",
+      "context": "Cheney 算法以目标空间充当队列，按广度优先次序复制可达对象。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "mark-sweep",
+      "context": "复制法搬走存活对象后整体回收原区域，标记清除则原地回收死对象。"
+    }
+  ],
+  "summary": "把存活对象搬到另一块空间，再将原空间整体回收的垃圾回收算法。",
+  "description": "标记清除会在堆里留下大小不一的空洞，后续分配既要找合适的空位，也可能因碎片而失败。复制式回收换了思路：不去处理死对象，只把活对象搬走，剩下的整块区域便可以直接重用。\n\n## 半空间与 Cheney 算法\n\n最简单的布局把堆分成大小相等的两半，任何时刻只用其中一半，分配时只需移动一个指针。用满之后，回收器从根出发，把可达对象复制到另一半，并在旧位置留下转发指针，使指向同一对象的其他引用都能找到新地址。完成后两半互换角色。\n\n递归复制可能耗尽栈空间。Cheney 在 1970 年给出的做法只用两个指针：扫描指针之前的对象已处理完引用，扫描指针与分配指针之间的对象已复制但尚待处理。两个指针相遇时复制结束，目标空间本身就起到了队列的作用。\n\n## 代价与适用场合\n\n工作量与存活数据成正比，与垃圾多少无关，因此适合大部分对象很快死亡的新生代。代价是需要预留空间、复制大对象较慢，而且对象地址会变，凡是持有地址的地方都必须更新，难以和不能确知指针位置的保守式回收配合。广度优先的次序还可能把原本相邻使用的对象拆开，损害局部性。现代回收器通常不真的浪费一半堆，而是把堆分成许多小区域，只对选中的部分做复制。\n\n## 参考\n\n- [康奈尔大学 CS 4120 讲义：Garbage Collection](https://www.cs.cornell.edu/courses/cs4120/2023sp/notes/gc/)\n- [Memory Management Reference：Copying collection](https://www.memorymanagement.org/mmref/recycle.html)\n- [Memory Management Glossary：Cheney collector](https://www.memorymanagement.org/glossary/c.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "runtime_vm",
+  "popular": 30
+}

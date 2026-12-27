@@ -1,0 +1,47 @@
+{
+  "id": "discretionary-access-control",
+  "name": "Discretionary Access Control",
+  "aliases": [
+    "自主访问控制",
+    "自主存取控制",
+    "自由访问控制"
+  ],
+  "abbreviation": "DAC",
+  "type": "concept",
+  "ecosystems": [
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "access-control",
+      "context": "由客体所有者自行决定授权的一类访问控制策略。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "acl",
+      "context": "常用访问控制列表记录所有者授予各主体的权限。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "mandatory-access-control",
+      "context": "一个由所有者自行授权，一个由系统统一规则强制决定；同一系统也可叠加使用。"
+    }
+  ],
+  "summary": "由资源所有者自行决定谁能访问的权限控制方式。",
+  "description": "你在电脑上建了一个文件，可以自己决定让同事只读、让搭档修改。这种由客体所有者酌情授权的方式就是自主访问控制。“自主”指授权的决定权在所有者手中，不是说访问不受限制。\n\n## 常见实现\n\n类 Unix 系统的文件有所有者、所属组和其他人三组读写执行权限，所有者可用 chmod 修改。Windows 给每个受保护对象附上一份自主访问控制列表（DACL），逐条写明允许或拒绝谁做什么。这里有个容易踩的坑：对象完全没有 DACL 时，系统放行所有人；DACL 存在但内容为空时，则拒绝所有人。\n\n## 弱点在哪里\n\n权限检查针对用户，而程序以用户的身份运行。你能读的文件，你启动的任何程序也能读。一段木马因此可以把机密内容抄进另一个文件，再把那个文件开放给别人，全程没有违反任何规则。权限还会沿着授权不断扩散，管理员很难掌握全貌。\n\n强制访问控制针对这一点，由系统按统一策略裁决，所有者也不能放宽。两者并不互斥：在启用 SELinux 的 Linux 上，操作必须同时通过两道检查。基于角色的访问控制则是另一种思路，权限跟着岗位走，不由资源所有者逐个授予。\n\n缩写 DAC 在电子领域更常指数模转换器，阅读时要看语境。\n\n## 参考\n\n- [NIST 术语表：discretionary access control](https://csrc.nist.gov/glossary/term/discretionary_access_control)\n- [Microsoft Learn：访问控制列表](https://learn.microsoft.com/en-us/windows/win32/secauthz/access-control-lists)\n- [康奈尔大学 CS 5430：访问控制讲义](https://www.cs.cornell.edu/courses/cs5430/2011sp/NL.accessControl.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 25
+}

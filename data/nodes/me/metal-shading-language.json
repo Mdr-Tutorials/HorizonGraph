@@ -1,0 +1,48 @@
+{
+  "id": "metal-shading-language",
+  "name": "Metal Shading Language",
+  "abbreviation": "MSL",
+  "aliases": [
+    "Metal 着色语言",
+    "MSL",
+    "Metal 着色器语言"
+  ],
+  "type": "language",
+  "ecosystems": [
+    "graphics-api-ecosystem",
+    "macos-darwin-ecosystem",
+    "ios-ecosystem"
+  ],
+  "domains": [
+    "graphics",
+    "real-time-rendering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "systems-and-hardware-language"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "metal"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "shader"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "cpp",
+      "context": "语法以 C++ 规范为底本，再加上 GPU 所需的扩展并去掉若干特性。"
+    }
+  ],
+  "summary": "苹果 Metal 框架的 GPU 编程语言，以 C++ 为基础编写图形与计算函数。",
+  "description": "Metal Shading Language 简称 MSL，用来编写在苹果设备 GPU 上运行的函数。应用程序在 CPU 一侧用 Swift、Objective-C 或 C++ 调用 Metal 接口、提交任务；顶点怎么变换、像素是什么颜色、并行计算怎么做，则写在 MSL 里。\n\n## 像 C++，但不是全部\n\n按照规范，Metal 4 起的 MSL 以 C++17 为基础，之前的版本以 C++14 为基础，都有扩展和限制。重载和模板可以照用，异常处理、虚函数、goto、dynamic_cast 等则不可用，也不能使用 C++ 标准库，要改用 Metal 自带的标准库。\n\nGPU 特有的部分包括向量、矩阵、纹理和采样器类型，以及一组属性标记，用来说明函数属于哪个阶段、参数绑定到哪个位置。\n\n## 地址空间\n\n写 MSL 时最需要适应的是指针要说明数据放在哪里：\n\n- device：GPU 可读写的缓冲区。\n- constant：只读数据，适合各线程共用的参数。\n- threadgroup：同一线程组内共享的内存。\n- thread：单个线程私有。\n\n放错位置会影响性能，有时干脆无法编译。\n\n## 编译与移植\n\n源码可以在构建时编译成 .metallib 库，也可以在运行时由系统编译。GLSL、HLSL 和 WGSL 的概念与它相近，语法和资源绑定却不同，不能直接互换，跨平台引擎通常要借助翻译工具。某项语法受支持，也不代表所有 GPU 都具备该功能，需要对照苹果的功能集表。\n\n## 参考\n\n- [Metal Shading Language Specification（PDF）](https://developer.apple.com/metal/Metal-Shading-Language-Specification.pdf)\n- [Apple：Metal Resources](https://developer.apple.com/metal/resources/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://developer.apple.com/metal/resources/",
+  "abstraction_level": "runtime_vm",
+  "popular": 33
+}

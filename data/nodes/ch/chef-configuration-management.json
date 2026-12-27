@@ -1,0 +1,58 @@
+{
+  "id": "chef-configuration-management",
+  "name": "Chef",
+  "aliases": [
+    "Chef 配置管理工具",
+    "Progress Chef",
+    "Chef Infra",
+    "Chef Software"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "iac-ecosystem",
+    "devops_tooling"
+  ],
+  "domains": [
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "configuration-management",
+      "context": "客户端定期把节点收敛到 cookbook 与策略所描述的期望状态。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "iac",
+      "context": "用可纳入版本控制的 cookbook 代码描述服务器上的软件包、文件与服务。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ruby",
+      "context": "cookbook 与 recipe 以 Ruby 为编写语言，并在其上扩展了描述资源的 DSL。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "puppet",
+      "context": "两者都用代码声明服务器的期望状态，再由节点上的代理程序执行。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "hashicorp-packer",
+      "context": "Packer 构建镜像时可调用 Chef 往临时机器里安装和配置软件。"
+    }
+  ],
+  "summary": "用 Ruby 编写配方、由节点代理拉取执行的服务器配置管理工具。",
+  "description": "几十台服务器靠人工登录逐台修改，迟早会出现“这台和那台不一样”。Chef 的办法是把系统应有的样子写成代码，再让每台机器自己对照执行。\n\n## 三个角色\n\n- 工作站：编写和测试配置代码，并上传到服务器。\n- Chef Infra Server：保存 cookbook、策略和各节点的信息。\n- Chef Infra Client：装在被管理的节点上，按计划运行。\n\ncookbook 是分发配置的基本单位，里面的 recipe 用“资源”描述软件包、文件、服务应处于什么状态。客户端每次运行时，先由 Ohai 采集本机信息，再向服务器取回所需的 cookbook，按运行列表依次处理资源，最后把结果回传。这种拉取方式意味着配置漂移会在下一次运行时被纠正，而不是立刻恢复。较新的版本也提供无代理模式，可经 SSH 对目标节点执行。\n\n## 公司与产品\n\nChef 也是开发它的公司的名字。2020 年 10 月，Progress 以 2.2 亿美元现金完成对 Chef Software 的收购，产品现以 Progress Chef 的名义提供。日常所说的 Chef 多指 Chef Infra，同门的 InSpec 负责合规检查，Habitat 面向应用交付。\n\n选型时要先看支持周期：官方版本页显示，Chef Infra Server 15.x 已于 2026 年 11 月 30 日终止支持，指定的替代产品是 Chef 360 Platform；Chef Infra Client 19.x 仍在支持期内。上面的三角色结构适合理解既有部署，不宜直接当作新项目的方案。\n\nrecipe 使用 Ruby 语法，表达能力强，也要求团队懂一些编程。\n\n## 参考\n\n- [Chef 文档：Chef Infra Client](https://docs.chef.io/client/19/)\n- [Chef 文档：受支持的版本](https://docs.chef.io/versions/)\n- [Progress：完成收购 Chef](https://www.globenewswire.com/de/news-release/2020/10/06/2104339/0/en/Progress-Completes-Acquisition-of-Chef.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.chef.io/",
+  "abstraction_level": "application_tool",
+  "popular": 27
+}

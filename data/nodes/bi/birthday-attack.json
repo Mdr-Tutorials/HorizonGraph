@@ -1,0 +1,40 @@
+{
+  "id": "birthday-attack",
+  "name": "Birthday Attack",
+  "aliases": [
+    "生日攻击",
+    "生日碰撞攻击",
+    "Birthday Collision Attack"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cryptography-pki-ecosystem"
+  ],
+  "domains": [
+    "cryptography"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cryptography-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "cryptanalysis",
+      "context": "一种不依赖算法内部缺陷、只看输出长度的通用攻击。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "probability-theory",
+      "context": "成功概率来自生日问题：随机抽取约 √N 次后，很可能出现重复。"
+    }
+  ],
+  "summary": "利用生日悖论，用约 2^(n/2) 次尝试找出 n 位输出的碰撞。",
+  "description": "一个班只要二十几个人，就有一半以上的机会出现两人同一天生日，因为需要比较的是“任意两人”，而不是“某人与我”。生日攻击把这个反直觉的事实用在密码学上：想找到任意两个哈希值相同的输入，不必试遍所有输出，大约 2^(n/2) 次就够了，n 是输出位数。\n\n## 经典做法\n\n攻击者准备一份正常合同和一份有利于自己的合同，分别做大量不改变含义的小改动，例如增减空格，直到两边各有一个版本的哈希值相同。对方签了正常版本，签名对另一份同样有效。《应用密码学手册》把它称为 Yuval 生日攻击，并指出存储需求可以用“无记忆”的变体大幅降低。\n\n## 对设计的影响\n\n这就是哈希输出位数要按安全强度加倍的原因：要达到 128 位抗碰撞强度，输出至少需要 256 位。它同样限制分组密码。分组只有 64 位时，同一密钥加密约 32 GB 数据就接近生日界；2016 年公开的 Sweet32 攻击据此在捕获约 785 GB 流量后，恢复了 HTTPS 中的 Cookie。\n\n## 不要混淆\n\n生日攻击找的是任意一对碰撞。若要为指定的哈希值找出输入（原像），通用代价仍约为 2^n。针对 MD5、SHA-1 的实际碰撞利用了算法自身的弱点，比生日界更快，不属于单纯的生日攻击。\n\n## 参考\n\n- [《应用密码学手册》第 9 章：哈希函数与数据完整性（§9.7.1）](https://cacr.uwaterloo.ca/hac/about/chap9.pdf)\n- [Sweet32：对 64 位分组密码的生日攻击](https://sweet32.info/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 38
+}

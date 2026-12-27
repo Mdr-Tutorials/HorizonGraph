@@ -1,0 +1,43 @@
+{
+  "id": "commonjs",
+  "name": "CommonJS",
+  "aliases": [
+    "CommonJS 模块规范",
+    "CommonJS 模块",
+    "CJS",
+    "ServerJS"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "node-js-ecosystem"
+  ],
+  "domains": [
+    "web-development",
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "api-specification"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "javascript",
+      "context": "规范以普通 JavaScript 函数和对象表达模块，不增加新语法。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "es-modules",
+      "context": "用运行时函数调用加载模块，后来的 ES 模块则把导入导出做成了语言语法。"
+    }
+  ],
+  "summary": "用 require 与 exports 组织 JavaScript 模块的约定。",
+  "description": "早期的 JavaScript 没有语言级的模块机制，脚本之间只能靠全局变量共享代码。2009 年 1 月，当时在 Mozilla 工作的 Kevin Dangoor 撰文指出，服务端 JavaScript 缺少跨解释器的标准库、统一的模块加载方式和软件包机制，并为此建立了名为 ServerJS 的讨论组。讨论组后来改名为 CommonJS。\n\n模块规范的核心很短。每个模块有自己私有的顶层作用域，在 Node.js 中一个文件就是一个模块；`require(标识符)` 返回目标模块导出的对象；要公开的内容挂到 `exports` 上。出现循环依赖时，`require` 至少要返回对方在那一刻已经准备好的导出。\n\n## 规范与 Node.js 的差别\n\n今天说的 CommonJS，多半指 Node.js 的实现。它允许给 `module.exports` 直接赋值，而规范文本要求只通过 `exports` 对象导出。Node.js 会把每个文件包进一层函数，再传入 `require`、`module`、`__dirname` 等变量，并在首次加载后缓存结果。\n\n## 局限\n\n加载是同步的：读本地磁盘没有问题，放到靠网络取文件的浏览器里就不合适，因此前端通常先经打包工具处理。`require` 又是普通函数，可以写在条件分支里，也可以拼接路径，工具难以在运行前确定全部依赖。ES 模块正是在这两点上走了另一条路。\n\n## 参考\n\n- [CommonJS Spec Wiki：Modules/1.1](https://wiki.commonjs.org/wiki/Modules/1.1)\n- [Kevin Dangoor：What Server Side JavaScript needs](https://www.blueskyonmars.com/2009/01/29/what-server-side-javascript-needs/)\n- [Node.js 文档：CommonJS 模块](https://nodejs.org/api/modules.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://wiki.commonjs.org/wiki/Modules/1.1",
+  "abstraction_level": "runtime_vm",
+  "popular": 36
+}

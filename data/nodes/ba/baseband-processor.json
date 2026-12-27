@@ -1,0 +1,50 @@
+{
+  "id": "baseband-processor",
+  "name": "Baseband Processor",
+  "aliases": [
+    "基带处理器",
+    "基带芯片",
+    "手机基带",
+    "蜂窝调制解调器芯片",
+    "Cellular Modem",
+    "BBP"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "mobile-network-ecosystem",
+    "embedded-ecosystem"
+  ],
+  "domains": [
+    "telecommunications",
+    "embedded-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "computer-architecture"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "signal-modulation",
+      "context": "发送时把编码后的比特变成待上变频的基带波形，接收时再从采样中还原比特。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "real-time-operating-system",
+      "context": "协议栈要在严格时限内响应基站，固件因此常建立在 Nucleus 一类实时操作系统之上。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "error-correcting-code",
+      "context": "对空口收发的数据做纠错编译码，以抵消无线信道引入的比特错误。"
+    }
+  ],
+  "summary": "手机中负责蜂窝通信信号处理与协议栈的专用处理器。",
+  "description": "手机能打电话、用流量，靠的不只是运行安卓或 iOS 的应用处理器，还有另一套专管蜂窝网络的计算部件，这就是基带处理器。它与射频前端配合：射频部分把天线收到的高频信号降到低频并数字化，基带部分再完成解调、译码和协议处理；发送时顺序相反。\n\n## 里面有什么\n\n典型设计包含一个做数字信号处理的 DSP 和一个运行协议栈的微控制器核。前者处理调制解调与编译码，后者负责找小区、注册、切换、建立连接等流程。它可以是独立芯片，也可以和应用处理器做在同一块芯片里，但两者运行各自的软件，通过串行接口或共享内存交换数据。\n\n## 安全上的特殊地位\n\n基带在完成认证之前就要解析来自空口的消息，固件又多为闭源。2012 年的一篇 USENIX 论文演示了用伪基站触发基带内存破坏漏洞并执行代码。应用处理器与基带的隔离做得不好时，攻击者还可能由此影响主系统。\n\n家里的光猫、宽带猫也叫调制解调器，但它们面向固定线路，与手机基带不是同一类器件。\n\n## 参考\n\n- [Harald Welte：Anatomy of contemporary GSM cellphone hardware](https://git.gnumonks.org/cgit/laforge-slides/plain/2010/gsm_phone-anatomy/html/gsm_phone-anatomy-v0.2.html)\n- [USENIX WOOT 2012：Baseband Attacks（论文页）](https://www.usenix.org/conference/woot12/workshop-program/presentation/weinmann)\n- [BaseSAFE：基带固件模糊测试论文](https://arxiv.org/abs/2005.07797)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 58
+}

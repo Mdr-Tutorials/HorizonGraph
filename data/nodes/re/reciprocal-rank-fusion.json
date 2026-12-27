@@ -1,0 +1,27 @@
+{
+  "id": "reciprocal-rank-fusion",
+  "name": "Reciprocal Rank Fusion",
+  "abbreviation": "RRF",
+  "aliases": [
+    "倒数排名融合",
+    "倒数排序融合",
+    "RRF"
+  ],
+  "type": "concept",
+  "domains": [
+    "information-retrieval"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "information-retrieval-concept"
+    }
+  ],
+  "summary": "只用名次、不用原始分数，把多路检索结果合成一个排序。",
+  "description": "不同检索器给出的分数往往没有可比性：BM25 的得分没有固定上限，向量相似度又落在另一个区间，直接相加会让某一路主导结果。倒数排名融合绕开分数，只看每篇文档在各个列表里排第几。\n\n它对每个列表计算 `1 / (k + 名次)`，再按文档求和并重新排序。常数 k 用来压低单个系统把某篇文档排得很靠前时的影响。滑铁卢大学的 Cormack、Clarke 与谷歌的 Büttcher 在 2009 年 SIGIR 论文中取 k = 60，并说明试验显示该值接近最优，但结果对它并不敏感。同一篇论文报告，RRF 在多组 TREC 数据上平均优于 Condorcet 融合，也优于参与融合的最佳单一系统。\n\n搜索产品常把它放在混合检索的合并步骤：全文与向量查询并行执行，各自产出名次，再融合成一份列表。之后仍可以接重排模型，两者是先后两步。\n\n代价是信息损失：第一名领先第二名很多还是只差一点，RRF 都看不出来。它也容易与平均倒数排名（MRR）混淆，后者是用首个相关结果的名次评价检索质量的指标，不产生新的排序。\n\n## 参考\n\n- [Cormack 等：Reciprocal Rank Fusion outperforms Condorcet（SIGIR 2009）](https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf)\n- [Microsoft Learn：混合检索中的 RRF 评分](https://learn.microsoft.com/en-us/azure/search/hybrid-search-ranking)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "popular": 20
+}

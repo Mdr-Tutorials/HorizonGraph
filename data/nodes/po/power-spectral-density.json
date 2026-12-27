@@ -1,0 +1,45 @@
+{
+  "id": "power-spectral-density",
+  "name": "Power Spectral Density",
+  "aliases": [
+    "功率谱密度",
+    "功率谱密度函数"
+  ],
+  "abbreviation": "PSD",
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "signal-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "signal-processing-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "fourier-transform",
+      "context": "对广义平稳过程，定义为自相关函数的傅里叶变换。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "window-function",
+      "context": "韦尔奇法在计算分段周期图前先对每段数据加窗，以减小泄漏。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "stochastic-process",
+      "context": "以广义平稳随机过程为对象，描述其平均功率如何随频率分布。"
+    }
+  ],
+  "summary": "描述信号平均功率在各频率上如何分布，单位为每赫兹的功率。",
+  "description": "噪声这类随机信号每次记录都不同，单看一次波形的频谱很难总结规律。功率谱密度（PSD）改问一个统计问题：平均而言，单位频率宽度内含有多少功率？\n\n对广义平稳随机过程，它是自相关函数的傅里叶变换。由定义可得一个直观性质：在某个频段上对 PSD 积分，就得到该频段贡献的平均功率；对全部频率积分，则是信号的总平均功率。若信号以伏特计，PSD 的单位是 V²/Hz，电路资料中常见的 V/√Hz 是它的平方根，即幅度谱密度。\n\n这也说明了它与一般频谱的区别。频谱图上的线谱高度表示某个频率分量的幅度或功率，而密度值必须乘以带宽才是功率。理想正弦波的功率集中在一个频点，用密度表示会出现尖峰，峰高还随分析分辨率变化，因此测量单音宜看功率谱，测量噪声宜看密度。\n\n实际数据长度有限，只能估计。直接取傅里叶变换的模平方得到周期图，但增加数据长度并不能降低它的起伏。韦尔奇法把数据切成可重叠的小段，加窗后分别计算再求平均，用较粗的频率分辨率换取更平稳的估计。\n\n比较结果时还要确认是单边谱还是双边谱，两者对实信号通常相差一倍。\n\n## 参考\n\n- [Introduction to Probability：Power Spectral Density](https://www.probabilitycourse.com/chapter10/10_2_1_power_spectral_density.php)\n- [MIT 6.011 讲义第 10 章：功率谱密度](https://ocw.mit.edu/courses/6-011-introduction-to-communication-control-and-signal-processing-spring-2010/resources/mit6_011s10_chap10/)\n- [Julius O. Smith：Spectral Audio Signal Processing，Power Spectral Density](https://ccrma.stanford.edu/~jos/sasp/Power_Spectral_Density.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

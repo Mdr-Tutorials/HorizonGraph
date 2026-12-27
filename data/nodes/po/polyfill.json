@@ -1,0 +1,41 @@
+{
+  "id": "polyfill",
+  "name": "Polyfill",
+  "aliases": [
+    "垫片",
+    "腻子脚本",
+    "兼容性补丁脚本"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "node-js-ecosystem",
+    "w3c-standards-ecosystem"
+  ],
+  "domains": [
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "web-frontend-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "javascript",
+      "context": "通常用一段 JavaScript 在运行时检测并补上浏览器缺少的接口。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "prototype-based-programming",
+      "context": "补齐数组等内置对象的实例方法时，把实现挂到其原型上，使已有对象也能调用。"
+    }
+  ],
+  "summary": "在缺少某项原生功能的运行环境中，补上同名接口的代码。",
+  "description": "新接口进入标准后，旧浏览器不会自动拥有它。Polyfill 就是用来填补这个缺口的代码：环境里没有某个 API 时，由它提供一个用法相同的实现，业务代码便可以直接按标准写法调用。\n\n这个词由 Remy Sharp 在 2009 年写作《Introducing HTML5》时想出，灵感来自英国的墙面填缝膏 Polyfilla。他强调它与一般 shim 的差别：shim 往往带有自己的一套 API，polyfill 则应当放进去就能悄悄生效。\n\n## 与转译的分工\n\n转译器改写语法，例如把箭头函数变成普通函数；polyfill 补的是运行时对象和方法，例如 `Promise` 或新的数组方法。两者常一起使用，但解决的问题不同。core-js 是代表性的实现，它按模块提供 ECMAScript 标准库的补丁，可以只引入需要的部分。\n\n## 代价与风险\n\n补丁通常不如原生实现快，也未必能覆盖全部行为，还会增加下载体积，因此应按目标浏览器取舍。从第三方域名加载补丁还有供应链风险：2024 年，安全公司 Sansec 披露 cdn.polyfill.io 域名易主后，向移动端访客注入恶意代码，而嵌入该域名的网站超过十万个。出问题的是那个托管服务，而不是 polyfill 这种做法本身。\n\n## 参考\n\n- [Remy Sharp：What is a Polyfill?](https://remysharp.com/2010/10/08/what-is-a-polyfill)\n- [core-js 项目](https://github.com/zloirock/core-js)\n- [Sansec：Polyfill 供应链攻击](https://sansec.io/research/polyfill-supply-chain-attack)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 38
+}

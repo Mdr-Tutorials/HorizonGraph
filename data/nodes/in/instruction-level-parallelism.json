@@ -1,0 +1,35 @@
+{
+  "id": "instruction-level-parallelism",
+  "name": "Instruction-Level Parallelism",
+  "abbreviation": "ILP",
+  "aliases": [
+    "指令级并行",
+    "指令级并行性"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "computer-architecture"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "computer-architecture"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "instruction-pipeline",
+      "context": "流水线让相邻指令的不同阶段重叠执行，是开发指令间并行的基本形式。"
+    }
+  ],
+  "summary": "单个指令序列中彼此无依赖的指令同时执行的潜力与技术。",
+  "description": "程序写成一条接一条的指令，但相邻指令未必真要排队。如果 `a=b+c` 与 `d=e*f` 互不使用对方的结果，就可以同时计算。指令级并行指的就是这种隐藏在单个线程内部的并行，以及硬件和编译器把它找出来的方法。缩写 ILP 在运筹学中还表示整数线性规划，两者无关。\n\n## 依赖决定上限\n\n- 真依赖（写后读）：后一条要用前一条的结果，必须等待。\n- 名称依赖（读后写、写后写）：只是碰巧用了同一个寄存器名，可以通过寄存器重命名消除。\n- 控制依赖：分支未定时不知道该执行哪边，需要预测。\n\n## 两条开发路线\n\n静态方式由编译器把可并行的指令编成一组交给硬件，超长指令字属于这一路；动态方式由处理器在运行时检查依赖并决定每个周期发射哪几条，超标量和乱序执行属于这一路。循环展开之类的编译优化对两者都有帮助。\n\n## 为何不能无限提高\n\n多发射确实有效，却总达不到理想宽度：程序存在真实依赖，指针使内存访问是否冲突难以判断，硬件能同时查看的指令窗口有限，缓存缺失还会让一切停下来。这也是处理器设计转而同时利用线程级和数据级并行的原因之一。\n\n指令级并行对程序员基本透明，不需要写多线程代码，这是它与多核并行的主要区别；不过，减少长依赖链的写法确实能让同一个核心跑得更快。\n\n## 参考\n\n- [德州大学奥斯汀分校 CS352H：Instruction Level Parallelism](https://cs.utexas.edu/~fussell/courses/cs352h/lectures/10-ILP.pdf)\n- [普林斯顿大学 COS 375：Instruction-Level Parallelism](https://www.cs.princeton.edu/courses/archive/fall15/cos375/lectures/22a-ILP.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "hardware",
+  "popular": 32
+}

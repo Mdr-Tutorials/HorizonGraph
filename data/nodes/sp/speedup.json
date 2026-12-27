@@ -1,0 +1,32 @@
+{
+  "id": "speedup",
+  "name": "Speedup",
+  "aliases": [
+    "加速比",
+    "加速倍数",
+    "Parallel Speedup",
+    "并行加速比"
+  ],
+  "type": "metric",
+  "ecosystems": [
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "high-performance-computing",
+    "computer-architecture"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "system-performance-metric"
+    }
+  ],
+  "summary": "同一问题改进前后耗时之比，用来衡量并行化的收益。",
+  "description": "程序原来要跑 100 秒，用 8 个核后只要 20 秒，加速比就是 100 ÷ 20 = 5。在并行计算中，它通常写作 S = T(1) / T(p)，T(1) 是单处理器耗时，T(p) 是 p 个处理器的耗时。体系结构领域也用同一比值评价其他改进，例如换用更大的缓存。\n\n## 配套的效率\n\n把加速比除以处理器数得到效率，上例为 5 ÷ 8 = 62.5%。效率说明资源有没有白费：加速比仍在上升，效率却可能已经低得不划算。加速比等于处理器数叫线性加速，是理想情形，通信、同步和必须串行的部分都会让结果低于它。\n\n## 两种测法\n\n- 强扩展：问题规模不变，增加处理器，看时间缩短多少，上限由阿姆达尔定律给出。\n- 弱扩展：每个处理器分到的工作量不变，问题随机器一起变大，对应古斯塔夫森定律。\n\n## 数字背后的陷阱\n\n分子应当用最好的串行算法，而不是并行程序只开一个线程的耗时，后者往往偏慢，会让结果虚高。偶尔还会测到超过处理器数的“超线性”加速，常见原因是处理器增多后总缓存变大，更多数据能留在缓存里，并不违反常理。报告时应写明问题规模、基准程序和硬件，否则两个加速比不能直接比较。\n\n## 参考\n\n- [罗切斯特大学 CSC 2/458 讲义：Describing parallel performance](https://cs.rochester.edu/courses/258/spring2026/notes/06-speedup.txt)\n- [HPC Wiki：Scaling](https://hpc-wiki.info/hpc/Scaling)\n- [康奈尔大学 CS5220：Performance analysis](https://www.cs.cornell.edu/courses/cs5220/2020fa/lec/2020-09-08-notes.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 35
+}

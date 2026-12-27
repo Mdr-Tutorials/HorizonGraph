@@ -1,0 +1,42 @@
+{
+  "id": "base64",
+  "name": "Base64",
+  "aliases": [
+    "Base64 编码",
+    "Base 64"
+  ],
+  "type": "format",
+  "ecosystems": [
+    "web_frontend",
+    "networking_security"
+  ],
+  "domains": [
+    "web-development",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "serialization-format"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ascii",
+      "context": "输出只取其中的 64 个可打印字符，另用等号作填充。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "ietf",
+      "context": "现行通用定义由 IETF 发布的 RFC 4648 给出。"
+    }
+  ],
+  "summary": "用 64 个可打印字符表示任意二进制数据的编码方式。",
+  "description": "电子邮件、JSON、网址这类通道原本为文本设计，把图片或密钥的原始字节直接塞进去，可能被截断或改坏。Base64 把任意字节改写成普通可见字符，让它们安全地穿过这些通道，到达后再原样还原。\n\n做法是每 3 个字节（24 比特）一组，切成 4 份，每份 6 比特，正好有 64 种取值，各对应一个字符：大小写字母、数字以及 `+` 和 `/`。末尾凑不满 3 字节时用 `=` 补齐。因为 3 字节变成 4 个字符，数据会增大约三分之一。\n\n## 编码不是加密\n\n这是最需要记住的一点。转换过程没有密钥，任何人都能立刻还原，用它“隐藏”密码等于明文保存。RFC 4648 专门提醒，它只是让内容看起来不易辨认，不提供机密性。HTTP Basic 认证虽然用它传送用户名和密码，安全仍要靠外层的 HTTPS。它也不是压缩，体积只增不减。\n\n## 变体\n\n`+` 和 `/` 在网址和文件名里有特殊含义，因此另有 base64url，把这两个字符换成 `-` 和 `_`，并常省略填充，JWT 用的就是它。标准明确指出它不应与普通 Base64 混称，解码时用错字母表会报错或得到错误结果。\n\n常见用途还有邮件附件、证书的 PEM 文本，以及在网页里直接内嵌小图标的 data URL。大图片不宜这样内嵌，既增大体积，也无法单独缓存。\n\n## 参考\n\n- [RFC 4648：Base16、Base32 与 Base64 数据编码](https://www.rfc-editor.org/info/rfc4648/)\n- [MDN 术语表：Base64](https://developer.mozilla.org/en-US/docs/Glossary/Base64)\n- [RFC 7617：HTTP Basic 认证方案](https://www.rfc-editor.org/rfc/rfc7617.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "official_site": "https://www.rfc-editor.org/info/rfc4648/",
+  "abstraction_level": "framework_library",
+  "popular": 45
+}

@@ -9,7 +9,8 @@
     "database-ecosystem"
   ],
   "domains": [
-    "databases"
+    "databases",
+    "information-retrieval"
   ],
   "abstraction_level": "application_tool",
   "relations": [
@@ -61,6 +62,46 @@
     {
       "relation_type": "competes_with",
       "target_id": "grafana-loki"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "apache-lucene",
+      "context": "Elasticsearch 构建在 Lucene 库之上，由后者负责底层索引段的写入与查询。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "splunk-platform",
+      "context": "两者都常被选作集中检索与分析日志的后端，部署和授权方式不同。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "logstash",
+      "context": "Logstash 通过官方输出插件把处理后的事件写入 Elasticsearch，这是最常见的去向。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "zipkin",
+      "context": "Elasticsearch 可用作 Zipkin 的持久化存储后端之一。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "reciprocal-rank-fusion",
+      "context": "检索接口提供 RRF 检索器，合并多个子检索器的结果集。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "roaring-bitmap",
+      "context": "经由底层的 Lucene，用 Roaring 位图缓存过滤条件命中的文档集合。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "elastic-license",
+      "context": "官方发行包依 Elastic License 2.0 发布，免费部分的源代码也可选择这一许可证。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "filebeat",
+      "context": "Filebeat 可跳过中间环节，直接把日志写入 Elasticsearch 建立索引。"
     }
   ],
   "summary": "Elastic 的分布式搜索与分析引擎。",

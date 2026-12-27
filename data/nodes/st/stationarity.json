@@ -1,0 +1,37 @@
+{
+  "id": "stationarity",
+  "name": "Stationarity",
+  "aliases": [
+    "平稳性",
+    "平稳过程",
+    "平稳时间序列",
+    "Stationary Process"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "statistics",
+    "signal-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "statistical-method"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "autocorrelation",
+      "context": "弱平稳要求自协方差只取决于时间间隔，自相关图衰减缓慢则提示可能不平稳。"
+    }
+  ],
+  "summary": "时间序列的统计特征不随观察时刻而改变的性质。",
+  "description": "平稳性指一个随机过程或时间序列的统计特征不随时间平移而变化。时间序列往往只有一条历史记录，要用过去推断未来，至少需要某些规律保持不变，平稳性就是对这种“不变”的具体表述。\n\n严格平稳要求任意一组时刻的联合分布整体平移后不变。实践中多用较弱的版本：均值恒定，方差有限且恒定，两个时刻的自协方差只取决于间隔。带有趋势、季节变化或方差逐渐放大的序列都不满足；白噪声满足。平稳不等于没有波动，周期长度不固定的起伏也可能是平稳的。\n\n## 检验与处理\n\n除了看时序图和自相关图，还可做单位根检验。ADF 检验的原假设是存在单位根，KPSS 检验的原假设则是平稳（或围绕趋势平稳），两者方向相反，读 p 值时要小心，常配合使用。结论不一致时，可能意味着应先去除趋势，或应做差分。\n\n相邻值相减的差分能消除随机游走式的漂移，拟合并减去趋势适合确定性的走势，取对数可以缓和随水平增大的方差。处理方法要与原因匹配，过度差分会引入多余的相关性。单位根检验在样本短或存在结构突变时也不可靠，未拒绝原假设不等于证明了它。\n\n## 参考\n\n- [NIST/SEMATECH 手册：Stationarity](https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc442.htm)\n- [statsmodels：Stationarity and detrending (ADF/KPSS)](https://www.statsmodels.org/stable/examples/notebooks/generated/stationarity_detrending_adf_kpss.html)\n- [Forecasting: Principles and Practice 第 9 章 ARIMA models（9.1 Stationarity and differencing）](https://otexts.com/fpp3/stationarity.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 22
+}

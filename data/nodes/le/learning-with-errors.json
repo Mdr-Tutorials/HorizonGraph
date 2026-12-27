@@ -1,0 +1,34 @@
+{
+  "id": "learning-with-errors",
+  "name": "Learning With Errors",
+  "abbreviation": "LWE",
+  "aliases": [
+    "容错学习问题",
+    "带误差学习",
+    "LWE",
+    "LWE 问题",
+    "Learning With Errors Problem"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cryptography-pki-ecosystem"
+  ],
+  "domains": [
+    "cryptography",
+    "theoretical-computer-science"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cryptography-concept"
+    }
+  ],
+  "summary": "从带小误差的线性方程组中还原秘密向量的计算难题，格密码的常用假设。",
+  "description": "给你一大堆关于同一组未知数的线性方程，中学方法就能解出来。现在给每个方程的右边悄悄加上一点小误差，再问未知数是多少，问题就突然变得很难：消元时误差不断累加，最后淹没答案。这就是容错学习问题，所有运算都在模 q 意义下进行。\n\n## 两种问法\n\n搜索版要求找出秘密向量 s。判定版只要求分辨：眼前这些数据，究竟是“带误差的方程”，还是完全随机的数。加密方案多依赖判定版，因为密文若与随机数无法区分，就不会泄露明文。\n\n## 难度的依据\n\nOded Regev 证明，若能高效求解 LWE，就能得到求解最坏情况下若干格问题的量子算法，并据此给出了一个公钥加密方案。换句话说，它的难度有格问题作支撑；但格问题本身的难度仍是假设。\n\n## 省空间的变体\n\n原始 LWE 需要存放很大的随机矩阵。Ring-LWE 把向量换成多项式环中的元素，大幅缩小密钥，代价是困难性只能联系到结构特殊的“理想格”。Module-LWE 介于两者之间，用环元素组成的小向量和小矩阵，在效率与结构假设之间折中。\n\nLWE 是一个计算问题，不是算法，也不是可以直接调用的加密方案。虽然名字里有“学习”，它与机器学习中的模型训练并不是一回事。\n\n## 参考\n\n- [Regev：On Lattices, Learning with Errors, Random Linear Codes, and Cryptography](https://cims.nyu.edu/~regev/papers/qcrypto.pdf)\n- [Lyubashevsky、Peikert、Regev：On Ideal Lattices and Learning with Errors Over Rings](https://eprint.iacr.org/2012/230)\n- [Langlois、Stehlé：Worst-Case to Average-Case Reductions for Module Lattices](https://eprint.iacr.org/2012/090)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 22
+}

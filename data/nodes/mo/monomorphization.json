@@ -1,0 +1,37 @@
+{
+  "id": "monomorphization",
+  "name": "Monomorphization",
+  "aliases": [
+    "单态化",
+    "单态化编译",
+    "Monomorphisation"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "rust-ecosystem",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "programming-languages",
+    "compilers"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-mechanism"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "type-erasure",
+      "context": "单态化为每组具体类型各生成一份代码，类型擦除让各类型共用一份代码。"
+    }
+  ],
+  "summary": "编译时为泛型代码用到的每组具体类型各生成一份专用版本的实现策略。",
+  "description": "机器指令必须知道数据有多大、怎样操作，泛型函数却在书写时不指定类型。单态化用最直接的方式填补这个差距：编译器查看程序里实际用到了哪些类型，然后分别生成代码。Rust 程序同时使用 Vec<u64> 和 Vec<String>，编译结果中就会有两套 Vec 的代码。\n\n## 编译器如何处理\n\n单态化是 rustc 后端的第一步。它先做一次收集，从程序入口开始寻找被调用到的泛型实例，得到需要生成的具体函数清单，再把它们划分到代码生成单元。没有被用到的类型组合不会产生代码。\n\n## 收益与代价\n\n生成的版本和手写的专用代码相当，不需要装箱，调用目标也已确定，便于内联和后续优化。代价是编译时间变长、二进制变大，因为同一逻辑可能被重复生成许多份。\n\n## 不是唯一的办法\n\nJava 泛型走的是类型擦除路线，类型参数在运行时并不区分，代码只有一份，但值通常要以引用形式存放。Rust 也允许改用 trait 对象，把选择推迟到运行时，以间接调用换取更少的重复代码。两种策略之间还有折中：Go 1.18 的实现让底层形状相同的类型共用一份实例，再用字典传入类型信息，所有指针类型都归为同一形状。\n\n## 参考\n\n- [Rust Compiler Development Guide：Monomorphization](https://rustc-dev-guide.rust-lang.org/backend/monomorph.html)\n- [The Rust Programming Language：Trait Objects 与动态派发](https://doc.rust-lang.org/book/ch18-02-trait-objects.html)\n- [Go 设计文档：Generics via Dictionaries and Gcshape Stenciling](https://go.googlesource.com/proposal/+/refs/heads/master/design/generics-implementation-dictionaries-go1.18.md)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "runtime_vm",
+  "popular": 28
+}

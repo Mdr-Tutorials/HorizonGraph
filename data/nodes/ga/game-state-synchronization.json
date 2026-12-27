@@ -1,0 +1,42 @@
+{
+  "id": "game-state-synchronization",
+  "name": "Game State Synchronization",
+  "aliases": [
+    "状态同步",
+    "游戏状态同步",
+    "State Synchronization",
+    "服务器权威状态同步"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "game-runtime-ecosystem"
+  ],
+  "domains": [
+    "game-development",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "game-runtime-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "client-server",
+      "context": "由服务器运行权威模拟，客户端上传输入并接收结果。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "udp",
+      "context": "快照会很快过期，常经 UDP 发送，丢失后直接等下一份，不必为重传旧状态而阻塞。"
+    }
+  ],
+  "summary": "服务器计算权威游戏状态，再持续发给各客户端显示的联机方案。",
+  "description": "多人射击游戏里，谁打中了谁不能各说各话。状态同步让服务器成为唯一裁判：客户端上传操作，服务器计算位置、血量和命中结果，再把世界的当前状态分发下去。客户端看到的是服务器世界的近似画面。\n\n## 一份更新里有什么\n\n服务器按固定频率发送快照，内容是相关对象的位置、朝向、速度、生命值等。直接发送全部对象过于昂贵，工程上会：\n\n- 只发送玩家附近或可见的对象；\n- 只发送相对上次确认状态的变化；\n- 按重要程度排序，带宽不够时先发关键对象。\n\n两次快照之间，客户端用插值平滑其他角色的移动；自己的角色则通常配合客户端预测来减轻延迟感。\n\n## 与帧同步对比\n\n帧同步传输入，要求所有机器算得一模一样；状态同步传结果，允许客户端有误差，因为错误会被下一次更新纠正。它因此更容易支持中途加入和断线重连，也能避免把隐藏信息发给客户端，但流量随对象数量增长，服务器还要承担计算开销。\n\n## 术语差异\n\n中文开发者常把服务器权威的整类方案统称为状态同步。英文资料的划分更细：Glenn Fiedler 的文章用 State Synchronization 专指两端同时运行模拟、既传输入又传状态的做法，与纯粹显示快照的插值方案并列。它也不是分布式系统里的状态机复制，后者追求副本之间严格一致的操作顺序。\n\n## 参考\n\n- [Unity Netcode for Entities：Ghost 与快照](https://docs.unity3d.com/Packages/com.unity.netcode@1.5/manual/ghost-snapshots.html)\n- [Glenn Fiedler：State Synchronization](https://gafferongames.com/post/state_synchronization/)\n- [Glenn Fiedler：Snapshot Interpolation](https://gafferongames.com/post/snapshot_interpolation/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 33
+}

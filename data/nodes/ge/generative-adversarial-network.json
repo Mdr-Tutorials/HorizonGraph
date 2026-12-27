@@ -1,0 +1,62 @@
+{
+  "id": "generative-adversarial-network",
+  "name": "Generative Adversarial Network",
+  "abbreviation": "GAN",
+  "aliases": [
+    "生成对抗网络",
+    "生成式对抗网络",
+    "GANs"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "deep-learning",
+    "computer-vision"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "ian-goodfellow",
+      "context": "Goodfellow 是 2014 年提出该框架的论文的第一作者。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "universite-de-montreal",
+      "context": "2014 年提出该方法的论文，作者署名单位为蒙特利尔大学信息学与运筹学系。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "backpropagation",
+      "context": "判别器对生成样本的判断经反向传播变成梯度，用来更新生成器参数。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "variational-autoencoder",
+      "context": "两者都学习从潜在变量到数据的映射；GAN 靠判别器反馈，变分自编码器优化似然下界。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "jensen-shannon-divergence",
+      "context": "原始论文的理论分析用它刻画极小极大目标：判别器取最优时，生成器相当于在最小化数据分布与生成分布的 JS 散度。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "wasserstein-distance",
+      "context": "WGAN 变体用它替代原有的散度目标，以改善分布不重叠时的梯度。"
+    }
+  ],
+  "summary": "让生成器与判别器相互博弈来学习生成数据的框架。",
+  "description": "怎样判断一张生成的图片像不像真的？人工写出评价公式很难。Goodfellow 等人 2014 年的办法是再训练一个网络来当裁判。\n\n## 两个网络的博弈\n\n生成器接收随机噪声，输出伪造样本；判别器同时看到真实数据和伪造数据，估计样本来自真实数据的概率。判别器努力分清真假，生成器努力让它出错，两者交替更新。论文证明，在函数能力不受限制的理想条件下，博弈存在唯一解：生成器恢复数据分布，判别器处处输出 1/2。训练完成后，一般只保留生成器。\n\n## 训练难点\n\n现实中的训练常常不稳定。判别器过强时，生成器可能得不到有效梯度；生成器也可能反复输出少数几种能骗过判别器的结果，称为模式坍塌。两方损失会相互影响，数值下降并不直接表示图像变好，往往还要查看样本或计算专门指标。\n\n## 位置与区分\n\nGAN 不显式给出样本的似然，这一点与自回归模型不同。它可以一次前向生成整个样本，采样较快，至今仍见于语音声码器等场景，例如 HiFi-GAN。\n\n名称中的“对抗”指两个网络之间的训练关系。对抗样本是故意误导模型的输入，对抗训练是用这类输入提高鲁棒性，两者属于模型安全问题，不是 GAN。\n\n## 参考\n\n- [Goodfellow 等：Generative Adversarial Networks](https://arxiv.org/abs/1406.2661)\n- [Google for Developers：GAN Common Problems](https://developers.google.com/machine-learning/gan/problems?hl=en)\n- [Kong 等：HiFi-GAN](https://arxiv.org/abs/2010.05646)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 55
+}

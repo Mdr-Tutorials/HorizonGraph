@@ -1,0 +1,41 @@
+{
+  "id": "scim",
+  "name": "SCIM",
+  "aliases": [
+    "跨域身份管理系统",
+    "System for Cross-domain Identity Management",
+    "SCIM 2.0"
+  ],
+  "type": "protocol",
+  "ecosystems": [
+    "iam-ecosystem"
+  ],
+  "domains": [
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-protocol"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "http",
+      "context": "资源的增删改查直接映射到 HTTP 方法与端点。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "json",
+      "context": "请求和响应中的用户、组等资源以 JSON 表示。"
+    }
+  ],
+  "summary": "在不同系统间自动同步用户与组的 HTTP 协议。",
+  "description": "企业员工入职时要在十几个云应用里开账号，离职时又要逐一关停，靠人工或为每个应用单写接口都容易遗漏。SCIM 把这件事标准化：身份源作为客户端，按统一格式向各应用推送用户和组的变化。\n\n## 两份核心规范\n\n- RFC 7643 定义数据模型，规定 User、Group 等资源有哪些属性，也给出企业用户扩展。例如布尔属性 active 常用来表示账号能否登录，具体含义由服务方决定。\n- RFC 7644 定义协议，用 HTTP 的 POST、GET、PUT、PATCH、DELETE 操作 /Users、/Groups 等端点，并支持过滤查询和批量请求。\n\n客户端可以查询服务方的配置端点，了解它支持哪些功能。PATCH、批量操作并非人人都实现，这也是对接时最常遇到的差异。\n\n## 与单点登录的分工\n\nSAML 和 OpenID Connect 解决“这个人现在是谁、能否登录”，SCIM 解决“账号事先存不存在、资料和分组是否最新”。只接单点登录，离职员工虽然无法再从入口登录，他在应用里的账号和数据却可能还留着。\n\nSCIM 本身不规定新的认证方式，而是沿用已有机制，规范示例使用 OAuth 承载令牌。握有该令牌的一方能够批量改动账号，因此它应按高权限凭据保管。\n\n## 参考\n\n- [RFC 7644：SCIM 协议](https://www.rfc-editor.org/rfc/rfc7644.html)\n- [RFC 7643：SCIM 核心模式](https://www.rfc-editor.org/rfc/rfc7643.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://scim.cloud/",
+  "abstraction_level": "application_tool",
+  "popular": 22
+}

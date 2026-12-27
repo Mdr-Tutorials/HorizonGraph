@@ -1,0 +1,43 @@
+{
+  "id": "discrete-logarithm-problem",
+  "name": "Discrete Logarithm Problem",
+  "aliases": [
+    "离散对数问题",
+    "离散对数难题",
+    "离散对数",
+    "Discrete Logarithm"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cryptography-pki-ecosystem"
+  ],
+  "domains": [
+    "cryptography",
+    "mathematics",
+    "theoretical-computer-science"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cryptography-concept"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "integer-factorization",
+      "context": "两者都是公钥密码采用的困难性假设，设计者可择一作为安全依据。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "learning-with-errors",
+      "context": "两者都可作公钥密码的困难假设，离散对数问题会被 Shor 算法攻破，LWE 尚无已知的高效量子算法。"
+    }
+  ],
+  "summary": "已知底数与幂的结果，在有限循环群中反求指数的计算难题。",
+  "description": "在有限循环群里，给定生成元 g 和元素 y，求整数 x 使 g 的 x 次方等于 y，这就是离散对数问题。最常见的例子是模素数 p 的乘法：由 x 算 g^x mod p 很快，反过来由结果求 x，在参数足够大时没有已知的高效经典算法。\n\n## 小例子\n\n取 p = 7，g = 3。3 的 1 到 6 次方除以 7 的余数依次是 3、2、6、4、5、1。问“哪个指数得到 5”，答案是 5，只能查表或逐个尝试。数字只有一位时这很容易；当 p 有两千多位二进制时，穷举就毫无希望。普通对数可以靠数值大小逐步逼近，而取模后的结果忽大忽小，这条路走不通。\n\n## 难度取决于群\n\n- 对任意群都适用的方法，如大步小步法，计算量约为群规模的平方根。\n- 指标演算类方法快得多，但只在某些群中有效，模素数的乘法群就是其中之一，所以那里需要很大的 p。\n- 适当选取的椭圆曲线群尚无类似的高效方法，因此可以用短得多的密钥。\n\n2019 年的一组计算解出了 795 位素数域上的离散对数，作者同时分解了同样长度的 RSA 模数，发现两者难度相差不大。\n\n## 边界\n\n“难”是长期研究后的经验判断，并没有被证明。Shor 在 1990 年代给出的量子算法能在多项式时间内求解它，这也是迁移到抗量子密码的原因之一。\n\n## 参考\n\n- [《应用密码学手册》第 3 章：离散对数问题（PDF）](https://cacr.uwaterloo.ca/hac/about/chap3.pdf)\n- [Boudot 等：Comparing the difficulty of factorization and discrete logarithm](https://eprint.iacr.org/2020/697)\n- [Shor：量子计算机上的素因数分解与离散对数算法](https://arxiv.org/abs/quant-ph/9508027)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 24
+}

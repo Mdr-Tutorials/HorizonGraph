@@ -1,0 +1,60 @@
+{
+  "id": "nvidia-dynamo",
+  "name": "NVIDIA Dynamo",
+  "aliases": [
+    "NVIDIA Dynamo 分布式推理框架",
+    "Dynamo 推理框架",
+    "ai-dynamo"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "llm-agent-ecosystem",
+    "gpu-computing",
+    "kubernetes-ecosystem"
+  ],
+  "domains": [
+    "mlops",
+    "high-performance-computing",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-serving-and-app-tool"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "nvidia"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "prefill-decode-disaggregation",
+      "context": "把预填充与解码拆成可以独立伸缩的 GPU 池。"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "triton-inference-server",
+      "context": "NVIDIA 开发者页面称 Dynamo 是 Triton Inference Server 的后继，面向多节点生成式推理重新设计。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "vllm",
+      "context": "可选用 vLLM 作为执行后端，由 Dynamo 负责路由与伸缩。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "tensorrt-llm",
+      "context": "可选用 TensorRT-LLM 作为执行后端，由 Dynamo 负责跨节点协调。"
+    }
+  ],
+  "summary": "NVIDIA 开源的分布式推理编排层，协调多节点上的推理引擎。",
+  "description": "单个推理引擎擅长榨取一块 GPU 或一台机器的性能，模型铺到许多节点之后，请求该发给谁、缓存放在哪里、两类计算各配多少卡，就成了另一层问题。Dynamo 处理的是这一层：它架在 vLLM、SGLang、TensorRT-LLM 之上，并不取代它们。\n\n它的主要部件各管一事。路由器同时参考工作节点负载与 KV 缓存重合度，尽量把请求送到已有相同前缀的节点；规划器按延迟目标调整预填充池和解码池的规模；NIXL 库在 GPU 与不同层级的内存、存储之间传输数据。这些部件可以整套部署，也可以只取其中一个。项目用 Rust 编写性能敏感部分，用 Python 提供扩展。\n\n官方文档也给出了不必使用的情形：只在一块 GPU 上运行一个模型时，推理引擎本身往往已经够用。\n\n## 同名辨析\n\n它与亚马逊的 Dynamo 论文、DynamoDB 数据库没有关系，也不是 PyTorch 中负责捕获计算图的 TorchDynamo。\n\n## 参考\n\n- [ai-dynamo/dynamo：项目说明](https://github.com/ai-dynamo/dynamo)\n- [NVIDIA 技术博客：Introducing NVIDIA Dynamo](https://developer.nvidia.com/blog/introducing-nvidia-dynamo-a-low-latency-distributed-inference-framework-for-scaling-reasoning-ai-models/)\n- [NVIDIA Developer：Dynamo 与 Triton 的关系](https://developer.nvidia.com/dynamo)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://docs.nvidia.com/dynamo/",
+  "first_released": "2025-03-18",
+  "abstraction_level": "framework_library",
+  "popular": 42
+}

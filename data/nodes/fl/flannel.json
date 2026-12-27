@@ -1,0 +1,47 @@
+{
+  "id": "flannel",
+  "name": "Flannel",
+  "aliases": [
+    "Flannel 容器网络插件",
+    "flanneld"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "kubernetes-ecosystem",
+    "container-ecosystem"
+  ],
+  "domains": [
+    "networking",
+    "containerization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "cni",
+      "context": "项目提供 CNI 插件，供 Kubernetes 在创建 Pod 时配置网络。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "vxlan",
+      "context": "默认推荐的后端调用内核 VXLAN 封装跨节点的 Pod 流量。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "wireguard",
+      "context": "可选用 WireGuard 后端，为节点之间的流量提供认证与加密。"
+    }
+  ],
+  "summary": "为 Kubernetes 集群提供跨节点三层 Pod 网络的轻量插件。",
+  "description": "Kubernetes 要求每个 Pod 都有集群内可路由的独立 IP，但它自己并不负责把不同机器上的 Pod 连起来。Flannel 专门填补这一空缺：在节点之间搭一张三层网络（默认 IPv4，部分后端也支持 IPv4/IPv6 双栈），让 Pod 不必做端口映射就能互访。\n\n## 工作方式\n\n每台主机运行一个名为 `flanneld` 的小程序。它从预先配置的大地址段里为本机租用一个子网，再把子网分配和节点公网 IP 等信息存进 Kubernetes API 或 etcd。实际转发交给“后端”完成：\n\n- VXLAN：官方推荐，把数据包封装后送往对端节点。\n- host-gw：直接写入主机路由，没有封装开销，但要求节点之间二层直连，云上通常用不了。\n- WireGuard：封装的同时加密。\n- UDP：只建议在调试或内核过旧时使用，自 v0.29.0 起已弃用。\n\n## 使用边界\n\nFlannel 只关心流量如何在主机之间传输，不管容器怎样接入主机。`flanneld` 本身也不执行 NetworkPolicy，需要另外启用策略控制器，或与 Calico 等项目搭配。VXLAN 和 host-gw 后端既不认证也不加密，默认前提是底层网络可信；如果节点流量要穿过公网，应改用 WireGuard 或 IPsec 后端。后端选定之后，也不应在运行中更换。\n\n## 参考\n\n- [Flannel 项目主页与说明](https://github.com/flannel-io/flannel)\n- [Flannel 文档：Backends](https://github.com/flannel-io/flannel/blob/master/Documentation/backends.md)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/flannel-io/flannel",
+  "abstraction_level": "application_tool",
+  "popular": 34
+}

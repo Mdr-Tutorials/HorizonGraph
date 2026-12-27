@@ -1,0 +1,48 @@
+{
+  "id": "segment-routing",
+  "name": "Segment Routing",
+  "abbreviation": "SR",
+  "aliases": [
+    "段路由",
+    "分段路由",
+    "SR-MPLS",
+    "SRv6",
+    "Segment Routing over IPv6"
+  ],
+  "type": "protocol",
+  "ecosystems": [
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "network-protocol"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "mpls",
+      "context": "SR-MPLS 直接沿用 MPLS 转发面，把段编码为标签，把路径编码为标签栈。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ipv6",
+      "context": "SRv6 用 IPv6 地址表示段，并以段路由扩展首部携带路径。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "is-is",
+      "context": "可由 IS-IS 等内部路由协议分发段标识，无需另设标签分发协议。"
+    }
+  ],
+  "summary": "由入口节点把路径写成一串“段”随报文携带的源路由技术。",
+  "description": "普通 IP 转发由每台路由器各自决定下一跳，想让某类流量绕开拥塞链路并不容易。传统的流量工程可以指定路径，但要在沿途设备上逐条维护状态。段路由换了个办法：入口节点把要走的路线写进报文，中间节点照着执行，只有入口需要记住每条流的状态。\n\n## 什么是段\n\n段是一条指令，用段标识（SID）表示。最常用的两种是“沿最短路径到达某节点”和“从某条指定链路出去”。把几个段按顺序排好，就能描述一条路径；大多数情况下，只写几个关键点即可，不必列出每一跳。\n\n## 两种实现\n\n- SR-MPLS：每个段是一个 MPLS 标签，路径就是标签栈，处理完一个弹出一个。转发面无需改动，适合已有 MPLS 的网络。\n- SRv6：每个段是一个 IPv6 地址，列表放在段路由首部（SRH）中，当前段写在目的地址里。SID 还能表示“解封装后查某张表”之类的动作，RFC 8986 称之为网络编程。\n\nSRv6 只要求沿途支持 IPv6，表达能力更强，但完整的 SID 占 16 字节，段多时首部开销明显；RFC 9800 为此定义了压缩段列表的办法。\n\n## 使用范围\n\n段路由默认工作在受信任的管理域内。域边界应过滤外来的段路由信息，否则外部主机就可能指定报文在内网的走向。它也不等于 SDN：路径可以由控制器计算，也可以由路由器自行计算。\n\n## 参考\n\n- [RFC 8402：段路由体系结构](https://www.rfc-editor.org/info/rfc8402)\n- [RFC 8660：SR-MPLS 数据面](https://www.rfc-editor.org/info/rfc8660)\n- [RFC 8986：SRv6 网络编程](https://www.rfc-editor.org/info/rfc8986)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "kernel_os",
+  "popular": 24
+}

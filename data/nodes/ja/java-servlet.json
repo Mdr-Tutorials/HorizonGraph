@@ -1,0 +1,42 @@
+{
+  "id": "java-servlet",
+  "name": "Java Servlet",
+  "aliases": [
+    "Java Servlet 规范",
+    "Jakarta Servlet",
+    "Servlet",
+    "Servlet API"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "jvm-ecosystem"
+  ],
+  "domains": [
+    "web-services"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "api-specification"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "jakarta-ee",
+      "context": "是平台中负责处理 Web 请求的一项，也可由独立的容器单独实现。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "http-session",
+      "context": "定义 HttpSession 接口，让多次请求之间可以共享同一访客的状态。"
+    }
+  ],
+  "summary": "Java 处理 Web 请求的标准接口，由容器管理组件生命周期。",
+  "description": "Servlet 是运行在服务器端的 Java 组件：容器收到 HTTP 请求后，把它包装成请求对象和响应对象交给 Servlet，后者读取参数、执行逻辑、写回结果。开发者不必自己解析协议或管理连接。\n\n## 生命周期\n\n容器负责加载类并创建实例，先调用一次 `init` 做准备，之后每个请求进入 `service`（对 HTTP 会再分派到 `doGet`、`doPost` 等方法），停用时调用 `destroy`。规范还定义了过滤器、监听器和会话，用来处理登录校验、日志、状态保持等横向需求。\n\n## 最容易踩的坑\n\n默认情况下，一个 Servlet 声明在每个 Java 虚拟机里只有一个实例，多个请求会由不同线程同时调用它。因此不要把某个用户的数据存进实例字段，否则会串到别人的请求里。\n\n## 今天还需要学吗\n\n直接手写 Servlet 的项目少了，但 Spring MVC 就建立在这套接口上，遇到过滤器顺序、会话、异步请求等问题时仍要回到这里理解。\n\n该规范现名 Jakarta Servlet，自 5.0 版起包名从 `javax.servlet` 改为 `jakarta.servlet`。它是规范而非服务器，Tomcat 等才是具体的容器实现。\n\n## 参考\n\n- [Jakarta Servlet Specification 6.1](https://jakarta.ee/specifications/servlet/6.1/jakarta-servlet-spec-6.1)\n- [Spring：Spring Web MVC](https://docs.spring.io/spring-framework/reference/web/webmvc.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://jakarta.ee/specifications/servlet/",
+  "abstraction_level": "framework_library",
+  "popular": 42
+}

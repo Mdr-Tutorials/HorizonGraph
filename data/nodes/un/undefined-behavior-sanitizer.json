@@ -1,0 +1,39 @@
+{
+  "id": "undefined-behavior-sanitizer",
+  "name": "UndefinedBehaviorSanitizer",
+  "abbreviation": "UBSan",
+  "aliases": [
+    "未定义行为检测器",
+    "未定义行为消毒器",
+    "UBSan"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "llvm-ecosystem",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "software-testing",
+    "language-tooling"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "testing-and-quality-tool"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "llvm",
+      "context": "Clang 所用的 UBSan 运行时随 LLVM 项目一起维护。"
+    }
+  ],
+  "summary": "编译期插桩、运行时报告 C/C++ 未定义行为的检测工具。",
+  "description": "C 和 C++ 标准把有符号整数溢出、对空指针解引用、移位位数越界等情况归为未定义行为：程序可能看似正常，换个优化级别就出错。UndefinedBehaviorSanitizer（UBSan）让编译器在这类操作前插入检查，一旦真的发生，就指出源文件、行号和具体原因。\n\n它不是单一检查，而是一组可以分别开关的检查项，涵盖整数除以零、有符号溢出、错误对齐的指针、某些可静态确定边界的数组越界等。发现问题后的处理方式也能选择：打印信息后继续、打印后退出，或者直接执行陷阱指令，后者无需链接 UBSan 运行时。\n\n## 与同类工具的分工\n\nUBSan 不改变地址空间布局和 ABI，运行开销较小，Clang 还提供适合生产环境的最小运行时。它不负责查找释放后使用或堆越界，那是 AddressSanitizer 的任务；线程间的数据竞争则交给 ThreadSanitizer。\n\n有两点容易误会。其一，只有执行到的代码才会被检查，仍需要测试或模糊测试提供输入。其二，部分检查针对的并非未定义行为，例如无符号整数回绕在标准中是有定义的，因此不在 `-fsanitize=undefined` 默认组内，要单独开启。\n\n## 参考\n\n- [Clang 文档：UndefinedBehaviorSanitizer](https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html)\n- [GCC 4.9 Release Series：Changes](https://gcc.gnu.org/gcc-4.9/changes.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html",
+  "abstraction_level": "application_tool",
+  "popular": 32
+}

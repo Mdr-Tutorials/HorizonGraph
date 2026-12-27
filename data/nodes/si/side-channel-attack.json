@@ -1,0 +1,47 @@
+{
+  "id": "side-channel-attack",
+  "name": "Side-Channel Attack",
+  "aliases": [
+    "侧信道攻击",
+    "旁路攻击",
+    "边信道攻击",
+    "计时攻击",
+    "Timing Attack",
+    "功耗分析",
+    "缓存侧信道"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cryptography-pki-ecosystem",
+    "hardware_iot"
+  ],
+  "domains": [
+    "cryptography",
+    "security",
+    "computer-architecture"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cryptography-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "cryptanalysis",
+      "context": "不攻击算法的数学结构，而是利用实现运行时泄露的物理或时间信息恢复密钥。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cache-hierarchy",
+      "context": "其中的缓存类攻击根据命中与未命中的访问时间差，推断受害程序访问过哪些地址。"
+    }
+  ],
+  "summary": "利用运行时间、功耗、缓存状态等实现泄露的信息推断机密的攻击方式。",
+  "description": "密码算法在纸面上只有输入和输出，真正运行时却会花费时间、消耗电流、发出电磁辐射，还会在处理器里留下痕迹。这些副产物如果随密钥变化，就构成“侧信道”。攻击者不必破解算法的数学问题，观察实现的表现即可推断机密。\n\n## 常见类型\n\n- **计时**：运算若因密钥取值不同而快慢不一，反复测量就能逐步推出密钥。Brumley 与 Boneh 曾在局域网内用这种方法，从基于 OpenSSL 的服务器中提取出私钥。\n- **功耗与电磁**：差分功耗分析对大量电流曲线做统计，从看似嘈杂的数据里找出与密钥相关的微小差异，智能卡是典型目标。\n- **缓存**：数据在缓存中时读取较快，攻击者测量访问时间，便可推断共用同一缓存的程序碰过哪些地址。\n\nSpectre 与 Meltdown 也借用了缓存侧信道：前者诱导推测执行，后者利用乱序执行，最终都要靠测量缓存把读到的数据带出来。\n\n## 防护思路\n\n软件上常用常数时间编程，让分支和内存访问不依赖机密；硬件上可采用掩码、随机化与屏蔽。单纯加入随机延迟只会增加噪声，更多次测量往往能把它平均掉。算法被证明安全，不等于某个实现没有侧信道。\n\n## 参考\n\n- [NIST CSRC 术语表：Side-Channel Attack](https://csrc.nist.gov/glossary/term/side_channel_attack)\n- [Kocher、Jaffe、Jun：Differential Power Analysis](https://paulkocher.com/doc/DifferentialPowerAnalysis.pdf)\n- [Brumley 与 Boneh：Remote timing attacks are practical](https://crypto.stanford.edu/~dabo/pubs/abstracts/ssl-timing.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 48
+}

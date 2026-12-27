@@ -1,0 +1,45 @@
+{
+  "id": "linearizability",
+  "name": "Linearizability",
+  "aliases": [
+    "线性一致性",
+    "强一致性",
+    "可线性化",
+    "原子一致性",
+    "Linearizable",
+    "Atomic Consistency",
+    "Strong Consistency"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem",
+    "cloud_native"
+  ],
+  "domains": [
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-systems"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "consistency-model",
+      "context": "在单对象操作上附加实时顺序要求，是一致性模型中很强的一种。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "sequential-consistency",
+      "context": "两者都要求存在单一全序，差别在于线性一致性还要求该顺序符合操作的真实先后。"
+    }
+  ],
+  "summary": "多副本数据表现得像只有一份、操作瞬间生效的一致性保证。",
+  "description": "数据存了多份之后，用户最怕的是刚写成功，再读却看到旧值。线性一致性排除了这种情况：每个操作都好像在调用与返回之间的某一瞬间原子地完成；如果操作 A 在 B 开始之前已经返回，那么 B 必须看到 A 之后的状态。\n\nMaurice Herlihy 与 Jeannette Wing 在 1990 年的论文中给出了形式化定义，最初针对的是多线程共享的并发对象，例如队列。论文还证明它具有局部性：只要每个对象各自满足线性一致，整个系统就满足。\n\n## 与相近概念的区别\n\n顺序一致性同样要求所有操作排成一个全序，但不要求这个顺序与真实时间相符，因此可能读到较旧的值。可串行化讨论的是包含多个操作的事务，要求结果等价于某种逐个执行的顺序，本身也不约束真实时间。两者都具备时，通常称为严格可串行化。\n\n## 代价\n\n网络分区期间，提供线性一致性的系统无法让所有节点都继续响应，CAP 定理中的一致性通常指的就是这一性质。平时它也要付出协调开销：etcd 默认的读取要经过 Raft 共识流程，若能接受稍旧的数据，可以改用串行化读取来降低延迟。\n\n“强一致性”是工程上的常用叫法，含义不如线性一致性精确。阅读产品文档时，应确认它具体承诺了什么，以及范围是单个键还是整张表。\n\n## 参考\n\n- [Herlihy、Wing：Linearizability: A Correctness Condition for Concurrent Objects（1990）](https://www.cs.cmu.edu/~wing/publications/HerlihyWing90.pdf)\n- [Jepsen：Linearizability](https://jepsen.io/consistency/models/linearizable)\n- [etcd API guarantees](https://etcd.io/docs/v3.5/learning/api_guarantees/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 40
+}

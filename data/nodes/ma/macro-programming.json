@@ -1,0 +1,35 @@
+{
+  "id": "macro-programming",
+  "name": "Macro",
+  "aliases": [
+    "宏",
+    "程序宏"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "programming-languages",
+    "compilers"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "programming-language-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "metaprogramming",
+      "context": "宏是在编译前或编译期生成代码的一类元编程手段。"
+    }
+  ],
+  "summary": "在运行前把一段代码替换或变换成另一段代码的机制。",
+  "description": "函数在程序运行时处理数据，宏在程序运行之前处理代码。写下一个宏调用，编译器或预处理器会先把它替换成展开后的代码，再继续后面的编译。它适合消除函数难以消除的重复，例如接收任意数量的参数，或者为一个类型自动生成整套实现。\n\n## 两类宏\n\n文本宏以 C 预处理器为代表，它按记号替换，不理解表达式和作用域。`#define min(X, Y) ((X) < (Y) ? (X) : (Y))` 看起来像函数，可是 `min(a, foo(z))` 展开后 `foo(z)` 出现了两次，可能被执行两遍。漏写括号还会改变运算次序。\n\n语法宏处理的是程序结构。Lisp 家族的代码本身就是列表，宏可以像处理数据那样改写它；Racket 的许多基本语法形式就是用宏定义出来的。Rust 提供按模式匹配的 `macro_rules!`，以及直接读入并输出记号流的过程宏。\n\n## 卫生性\n\n宏展开后引入的临时变量，若恰好与调用处的变量同名，就会互相干扰。能自动避免这种冲突的宏称为卫生宏。Racket 的模式宏会保持词法作用域；Rust 的 `macro_rules!` 采用混合规则，局部变量等按定义处查找，其余符号按调用处查找。\n\n宏的定义比函数更难读、难调试，报错位置也可能落在看不见的展开结果里，所以普通函数能胜任时应优先用函数。编辑器里录制的按键序列、电子表格的自动化脚本也叫宏，但含义不同。\n\n## 参考\n\n- [GNU C 预处理器手册：副作用的重复](https://gcc.gnu.org/onlinedocs/cpp/Duplication-of-Side-Effects.html)\n- [Rust 程序设计语言：宏](https://doc.rust-lang.org/book/ch20-05-macros.html)\n- [Racket 指南：基于模式的宏](https://docs.racket-lang.org/guide/pattern-macros.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "runtime_vm",
+  "popular": 37
+}

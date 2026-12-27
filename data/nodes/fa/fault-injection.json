@@ -1,0 +1,38 @@
+{
+  "id": "fault-injection",
+  "name": "Fault Injection",
+  "aliases": [
+    "故障注入",
+    "错误注入",
+    "故障注入测试",
+    "Fault Injection Testing"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "devops_tooling",
+    "cloud_native"
+  ],
+  "domains": [
+    "software-testing",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "software-testing-concept"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "chaos-engineering",
+      "context": "先理解如何可控地制造故障，才能进一步设计带假设与影响范围控制的混沌实验。"
+    }
+  ],
+  "summary": "有意向组件、依赖或系统路径引入故障，以检验错误处理与恢复能力的技术。",
+  "description": "磁盘写满、内存分配失败、下游服务超时，这些情况平时很少出现，对应的处理代码也就很少被执行。故障注入主动制造它们，让错误路径在受控条件下得到检验，而不是等到真实事故时才第一次运行。\n\n## 可以注入在哪里\n\n- 代码与内核层：Linux 内核提供一组故障注入设施，可让内存分配、磁盘读写等操作按配置失败。\n- 网络与服务层：服务网格 Istio 能对指定请求注入延迟或中断；模拟服务也可以返回残缺响应或直接断开连接。\n- 基础设施层：让虚拟机或整个可用区不可用，观察故障转移能否按预期完成。\n\n一次有意义的注入需要说清故障类型、位置、持续时间和范围，并事先写明系统应有的反应，否则只能看到“出错了”，判断不了对错。\n\n## 与混沌工程的区别\n\n故障注入是手段，可以用在单元测试、集成测试或线上演练中；混沌工程是围绕系统稳态提出假设、控制影响范围并分析结果的实验方法，常借助故障注入来完成。\n\n硬件安全领域也有“故障攻击”，即用电压、时钟等干扰让密码芯片算错，从而推断密钥。两者都在制造错误，但那里的目的是攻破设备，不是验证韧性。在生产环境注入故障时，应准备停止条件和回退手段。\n\n## 参考\n\n- [Microsoft Learn：可靠性测试策略](https://learn.microsoft.com/en-us/azure/well-architected/reliability/reliability-test)\n- [Linux 内核文档：故障注入设施](https://docs.kernel.org/fault-injection/fault-injection.html)\n- [Istio 文档：故障注入](https://istio.io/latest/docs/tasks/traffic-management/fault-injection/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 40
+}

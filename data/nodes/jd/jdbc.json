@@ -1,0 +1,56 @@
+{
+  "id": "jdbc",
+  "name": "Java Database Connectivity",
+  "abbreviation": "JDBC",
+  "display_primary": "JDBC",
+  "display_secondary": "Java 数据库连接",
+  "aliases": [
+    "Java 数据库连接",
+    "JDBC",
+    "JDBC API"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "jvm-ecosystem",
+    "database-ecosystem"
+  ],
+  "domains": [
+    "databases",
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "api-specification"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "java",
+      "context": "接口以 java.sql 与 javax.sql 两个包的形式定义，属于 Java SE 平台。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sql",
+      "context": "应用通过语句对象把 SQL 文本交给数据库执行，规范本身不另造查询语言。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "prepared-statement",
+      "context": "通过 PreparedStatement 接口支持占位符与按类型绑定参数。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "odbc",
+      "context": "ODBC 定义的是 C 风格的函数接口，JDBC 面向 Java，两者都用驱动屏蔽数据库差异。"
+    }
+  ],
+  "summary": "Java 访问关系数据库的标准接口，由各数据库的驱动实现。",
+  "description": "每种数据库都有自己的网络协议。如果 Java 程序直接对接，换一个数据库就得重写访问代码。JDBC 定义了一组统一接口，由数据库厂商或社区提供驱动来实现，应用只面向接口编程。\n\n## 一次查询的过程\n\n先通过 DriverManager 或 DataSource 取得 Connection，再创建语句对象执行 SQL，最后逐行读取 ResultSet。三者用完都要关闭，否则容易耗尽连接。\n\n拼接用户输入来组成 SQL 会带来注入风险。PreparedStatement 用问号占位，参数单独传入，不会被当作语句的一部分；需要反复执行时，还可能省去重复解析。占位符只能代替值，不能代替表名或列名。\n\n## 版本与规范\n\n核心接口在 java.sql 包，数据源、连接池等扩展在 javax.sql 包。规范通过 Java 社区进程的 JSR 221 维护，Java 21 的文档对应 JDBC 4.3。部分功能是可选的，各家驱动的支持程度并不一致。\n\n## 它不做什么\n\n- 不屏蔽 SQL 方言，换库后语句仍可能需要修改。\n- 不负责把行映射成对象，这是 JPA 实现、MyBatis 等上层框架的工作。\n- 不自带连接池实现，生产环境一般另配连接池库。\n\nSpring Data JDBC 是建立在它之上的持久化框架，名称相似但不是同一层次。\n\n## 参考\n\n- [Java SE 21 API：java.sql 包说明](https://docs.oracle.com/en/java/javase/21/docs/api/java.sql/java/sql/package-summary.html)\n- [Oracle Java 教程：JDBC Introduction](https://docs.oracle.com/javase/tutorial/jdbc/overview/index.html)\n- [Java SE 21 API：PreparedStatement](https://docs.oracle.com/en/java/javase/21/docs/api/java.sql/java/sql/PreparedStatement.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "official_site": "https://www.jcp.org/en/jsr/detail?id=221",
+  "abstraction_level": "framework_library",
+  "popular": 56
+}

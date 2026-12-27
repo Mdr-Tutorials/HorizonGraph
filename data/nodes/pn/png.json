@@ -10,13 +10,39 @@
   ],
   "domains": [
     "graphics",
-    "web-development"
+    "web-development",
+    "multimedia-codecs"
   ],
   "abstraction_level": "runtime_vm",
   "relations": [
     {
       "relation_type": "is_instance_of",
       "target_id": "graphics-asset-format"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "lossless-compression",
+      "context": "先逐行滤波再用 DEFLATE 压缩，解码后样本值与编码前完全一致。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cyclic-redundancy-check",
+      "context": "每个数据块末尾带有 CRC，用于发现传输或存储造成的损坏。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "color-space",
+      "context": "文件可用 sRGB、iCCP 或 cICP 等数据块声明像素数值所属的色彩空间。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "gamma-correction",
+      "context": "gAMA 数据块记录图像的 gamma 值，解码器据此把样本换算到显示设备。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "deflate",
+      "context": "过滤后的扫描线数据以 zlib 封装的 DEFLATE 流存入图像数据块。"
     }
   ],
   "summary": "无损图像格式，截图与透明通道的标准。",

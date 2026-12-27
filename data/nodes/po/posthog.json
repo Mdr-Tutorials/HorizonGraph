@@ -1,0 +1,52 @@
+{
+  "id": "posthog",
+  "name": "PostHog",
+  "aliases": [
+    "PostHog 产品分析平台",
+    "PostHog 开源产品分析"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "devops_tooling",
+    "enterprise_industry"
+  ],
+  "domains": [
+    "data-engineering",
+    "software-process"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "saas"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "open-core",
+      "context": "主体代码采用 MIT 许可，仓库中的 ee 目录另有许可，付费功能只在云端提供。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "feature-toggle",
+      "context": "内置特性开关服务，由应用通过开发包请求开关的取值。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "clickhouse",
+      "context": "事件写入以 ClickHouse 为基础的分析仓库，漏斗等查询在其上执行。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "kafka",
+      "context": "采集服务先把事件写入 Kafka，再由后续服务消费处理。"
+    }
+  ],
+  "summary": "开源核心的产品分析平台，兼有会话回放、特性开关与实验。",
+  "description": "想知道用户怎样使用产品，团队常要拼凑好几种服务：一个统计事件，一个录制操作过程，一个控制灰度发布。PostHog 把这些放进同一平台，共用一份用户与事件数据，并把主体代码公开。\n\n## 数据流向\n\n应用里的开发包把事件发到采集服务，采集服务写入 Kafka，处理程序补充用户信息后，再存进分析仓库。网页界面与接口由 Django 提供，它使用的应用数据保存在 PostgreSQL 中。\n\n## “开源”的范围\n\n仓库整体采用 MIT 许可证，但 `ee` 目录适用另外的许可；官方另设了一个去掉专有代码的 posthog-foss 仓库。\n\n任何人都可以用 Docker Compose 自行部署，不过官方文档讲得很直白：自托管属于不受正式支持的方式，没有带版本号的发布，也不提供客服，付费套餐里的功能只在云服务上提供。项目说明建议，自托管大致适合每月约 10 万个事件的规模，超过后应迁往云端。\n\n## 如何取舍\n\n因此，“能自托管”并不等于“自托管与云端完全相同”。看重数据自主、能承担运维的小团队可以自行部署；用量较大或需要支持的团队，更适合使用云服务。与 Amplitude 相比，它的特点在于源代码公开，并把更多面向工程师的工具放在一起。\n\n## 参考\n\n- [PostHog 文档：Self-host PostHog](https://posthog.com/docs/self-host)\n- [PostHog 文档：PostHog's architecture](https://posthog.com/docs/how-posthog-works)\n- [GitHub：PostHog/posthog](https://github.com/PostHog/posthog)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://posthog.com/",
+  "abstraction_level": "application_tool",
+  "popular": 34
+}

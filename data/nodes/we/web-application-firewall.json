@@ -1,0 +1,44 @@
+{
+  "id": "web-application-firewall",
+  "name": "Web Application Firewall",
+  "abbreviation": "WAF",
+  "aliases": [
+    "Web 应用防火墙",
+    "网站应用防火墙",
+    "网页应用防火墙",
+    "WAF"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cybersecurity-ecosystem",
+    "web_frontend"
+  ],
+  "domains": [
+    "security",
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "firewall",
+      "context": "把过滤对象从地址和端口推进到 HTTP 请求与响应的内容。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "reverse-proxy",
+      "context": "常以反向代理形式部署在网站前面，请求先经它检查再转发给后端。"
+    }
+  ],
+  "summary": "检查 HTTP 流量并按规则拦截针对 Web 应用攻击的防护设施。",
+  "description": "传统防火墙按地址和端口放行流量。网站必须对外开放 443 端口，于是夹带 SQL 注入或跨站脚本的请求与正常请求走的是同一扇门。Web 应用防火墙（WAF）解析 HTTP 内容，检查 URL、参数、请求头和正文，再按规则决定放行、记录还是拦截。\n\n它可以是硬件设备、Web 服务器插件，也可以是云端或 CDN 上的服务，常以反向代理的位置挡在应用前面。\n\n## 规则从哪里来\n\n一种思路是描述已知攻击的特征，例如开源的 OWASP CRS 规则集，可与 ModSecurity 等兼容引擎配合使用。另一种是只允许符合预期格式的请求，更严格，但需要随应用一起维护。检测越严，误报也越多：CRS 用四档“偏执级别”让使用者在两者间取舍。因此上线时通常先只记录不拦截，调整规则后再启用阻断。\n\n## 能做什么，不能做什么\n\nWAF 的一大价值是争取时间。应用暂时无法修改时，可以先加一条规则挡住已知的攻击请求，称为虚拟补丁。\n\n它并不修复漏洞本身。攻击者可能通过变换编码等方式绕过规则；越权访问这类业务逻辑问题，请求在格式上完全正常，规则也难以识别。所以它是纵深防御中的一层，不能代替安全编码和及时更新。\n\nWAF 与下一代防火墙也有分工：后者面向整个网络的各类应用流量，前者专注于保护 Web 应用。\n\n## 参考\n\n- [OWASP：Web Application Firewall](https://owasp.org/www-community/Web_Application_Firewall)\n- [OWASP CRS 文档](https://coreruleset.org/docs/)\n- [OWASP CRS：Paranoia Levels](https://coreruleset.org/docs/2-how-crs-works/2-2-paranoia_levels/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 44
+}

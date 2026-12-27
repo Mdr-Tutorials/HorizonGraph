@@ -1,0 +1,47 @@
+{
+  "id": "jadx",
+  "name": "JADX",
+  "aliases": [
+    "JADX 安卓反编译器"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "android-ecosystem",
+    "jvm-ecosystem",
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "mobile-app-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "security-and-network-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "decompiler",
+      "context": "把 Dalvik 字节码还原为可阅读的 Java 源代码。"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "jvm",
+      "context": "命令行与图形界面都需要 64 位 Java 11 或更高版本的运行环境。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "static-analysis",
+      "context": "不运行应用，直接从安装包中的字节码与资源还原程序结构。"
+    }
+  ],
+  "summary": "把安卓安装包中的字节码还原成 Java 代码的反编译器。",
+  "description": "安卓应用发布时，Java 或 Kotlin 代码已被编译成 DEX 文件，打包进 APK。JADX 做的是反方向的工作：读取这些字节码，生成接近原意的 Java 代码，让没有源码的人也能看懂应用的逻辑。\n\n## 能处理什么\n\n输入可以是 APK、DEX、AAB 等安卓格式，也可以是 JAR、CLASS 和 AAR 里的 Java 字节码，还支持 smali 文件。除了代码，它会解码 AndroidManifest.xml 和资源表，这两处分别记录了应用申请的权限、对外组件，以及界面文字等资源。\n\n项目同时提供命令行版 jadx 与图形版 jadx-gui。图形版带有语法高亮、跳转到声明、查找引用和全文搜索，并附带 smali 调试器，适合顺着调用关系阅读。\n\n## 常见用途\n\n安全人员用它排查应用里是否硬编码了密钥、通信是否校验证书，恶意软件分析员借它判断样本行为，开发者也可以用来检查混淆之后还暴露了多少信息。\n\n## 边界\n\n项目自己提醒，多数情况下无法百分之百还原，遇到错误属于正常现象。编译会丢掉注释等信息，混淆工具还会把名称替换成无意义的短词，内置的反混淆功能只能改善可读性，不能找回原名。用 Kotlin 编写的应用同样以 Java 形式呈现。写在原生 .so 库中的逻辑不在它的处理范围内，需要改用 Ghidra 等工具。\n\n## 参考\n\n- [GitHub：skylot/jadx](https://github.com/skylot/jadx)\n- [JADX Wiki：jadx-gui features overview](https://github.com/skylot/jadx/wiki/jadx-gui-features-overview)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/skylot/jadx",
+  "abstraction_level": "application_tool",
+  "popular": 28
+}

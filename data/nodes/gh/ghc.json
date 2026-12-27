@@ -1,0 +1,57 @@
+{
+  "id": "ghc",
+  "name": "Glasgow Haskell Compiler",
+  "abbreviation": "GHC",
+  "aliases": [
+    "GHC",
+    "格拉斯哥 Haskell 编译器"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "compilers",
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-and-build-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "haskell",
+      "context": "支持完整的 Haskell 2010 语言，并提供大量语言扩展。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "simon-peyton-jones",
+      "context": "Simon Peyton Jones 名列 GHC 官方贡献者名单。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "foreign-function-interface",
+      "context": "提供 Haskell 2010 标准规定的外部函数接口，用于和 C 等语言互相调用，并另有扩展。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "transactional-memory",
+      "context": "并发支持中包含软件事务内存（STM）。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "llvm",
+      "context": "可用 -fllvm 选择 LLVM 作为替代后端，默认仍是自带的本机代码生成器。"
+    }
+  ],
+  "summary": "Haskell 的开源编译器与交互环境，支持 Haskell 2010 及众多扩展。",
+  "description": "GHC 是 Haskell 语言的开源编译器，同时附带交互式环境 GHCi。前者把程序批量编译成可执行文件，后者把代码快速编成字节码，便于边写边试；已经编译好的模块也能载入交互会话，和字节码混合运行。\n\n## 从源码到机器码\n\nGHC 在后端之前使用一种名为 Cmm 的中间表示，它类似一种简单的 C。不同后端都从 Cmm 出发：默认的本机代码生成器直接产出汇编，编译速度最快；LLVM 后端需要另外安装 LLVM，对数值与数组密集的代码有时能生成快得多的程序，代价是编译时间明显变长。另有 C 后端用于把 GHC 移植到新平台，JavaScript 后端从 9.6 起以技术预览的形式出现。\n\n## 语言与实现的关系\n\nHaskell 是由语言报告定义的语言，GHC 是它的一个实现。很多 Haskell 代码会在文件开头写 LANGUAGE 编译指示，打开的正是 GHC 提供的扩展，并不都属于 Haskell 2010 标准，因此“能在 GHC 上编译”和“符合标准”不是一回事。\n\n优化方面，GHC 会跨模块内联函数。提高优化级别通常会带来更多跨模块优化，也就意味着上游模块改动后，可能有更多下游模块需要重新编译。\n\n## 参考\n\n- [GHC 官网](https://www.haskell.org/ghc/)\n- [GHC 用户指南：后端](https://downloads.haskell.org/ghc/latest/docs/users_guide/codegens.html)\n- [GHC 贡献者名单](https://www.haskell.org/ghc/contributors)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.haskell.org/ghc/",
+  "abstraction_level": "application_tool",
+  "popular": 32
+}

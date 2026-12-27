@@ -1,0 +1,46 @@
+{
+  "id": "kubernetes-deployment",
+  "name": "Kubernetes Deployment",
+  "aliases": [
+    "Deployment 部署对象",
+    "Kubernetes 部署对象",
+    "K8s Deployment"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "kubernetes-ecosystem",
+    "cloud_native"
+  ],
+  "domains": [
+    "containerization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "container-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "kubernetes"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "pod-kubernetes",
+      "context": "Deployment 通过 ReplicaSet 按模板创建一组可以互相替换的 Pod。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "rolling-update",
+      "context": "默认更新策略是逐步增加新版本 Pod、减少旧版本 Pod。"
+    }
+  ],
+  "summary": "声明无状态应用的副本与版本，并控制滚动更新的对象。",
+  "description": "这里的 Deployment 是 Kubernetes 的一种资源对象，不是泛指“把软件部署上线”这件事。它用来运行无状态应用：写明容器镜像、副本数和更新方式，剩下的由控制器处理。\n\n它并不直接管理 Pod，中间还有一层 ReplicaSet。ReplicaSet 只做一件事，即保持指定数量的相同 Pod；Deployment 则管理 ReplicaSet 的更替。修改 Pod 模板后，控制器会建立新的 ReplicaSet，一边扩大它，一边缩小旧的。默认设置下，更新期间不可用的 Pod 不超过期望数的 25%，额外多出的 Pod 也不超过 25%。\n\n旧 ReplicaSet 默认保留 10 个，所以能够回滚到之前的版本。需要注意，只有改动 Pod 模板才会触发发布，单纯调整副本数不会。回滚恢复的也只是模板，数据库结构变更之类的外部改动不会跟着倒退。\n\n日常使用中很少需要自己写 ReplicaSet，官方建议直接用 Deployment。如果每个副本要有固定名称和独立存储，应选择 StatefulSet；如果要求每个节点一份，则用 DaemonSet。\n\n## 参考\n\n- [Kubernetes：Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)\n- [Kubernetes：ReplicaSet](https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "official_site": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+  "abstraction_level": "framework_library",
+  "popular": 40
+}

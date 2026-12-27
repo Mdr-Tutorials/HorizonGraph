@@ -1,0 +1,42 @@
+{
+  "id": "kubernetes-control-plane",
+  "name": "Kubernetes Control Plane",
+  "aliases": [
+    "Kubernetes 控制平面",
+    "K8s 控制平面",
+    "Kubernetes 控制面"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "kubernetes-ecosystem",
+    "cloud_native"
+  ],
+  "domains": [
+    "containerization",
+    "cloud-infrastructure"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "container-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "kubernetes"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "high-availability",
+      "context": "生产集群通常把控制平面实例分布到多台机器，避免单台故障导致集群无法管理。"
+    }
+  ],
+  "summary": "Kubernetes 中保存集群状态并作出全局决策的组件集合。",
+  "description": "一个 Kubernetes 集群分成两部分：工作节点负责运行应用，控制平面负责决定应用该怎么运行。用户提交“要三个副本”之后，记录这个要求、挑选节点、发现副本变少并补齐，都是控制平面的事。\n\n它由几个组件配合完成。kube-apiserver 是唯一对外的入口，其他组件都通过它读写状态；etcd 保存集群数据；kube-scheduler 为还没有落脚点的 Pod 选择节点；kube-controller-manager 运行许多控制循环，不断把实际状态拉向期望状态。接入云厂商时，还可能有 cloud-controller-manager 处理云上的负载均衡器和路由。\n\n使用托管 Kubernetes 服务时，这些组件通常由云厂商运维，用户只管理工作负载和节点。自建高可用集群则要部署多个实例：kubeadm 文档建议，采用 etcd 与控制平面同机的拓扑时至少准备三个控制平面节点。\n\n控制平面暂时不可用，不等于已经运行的容器会立刻停止，因为容器由各节点上的 kubelet 和运行时维持；受影响的是新的部署、调度和自动修复。etcd 中的数据则需要另做备份，多副本并不能代替备份。\n\n## 参考\n\n- [Kubernetes：集群架构](https://kubernetes.io/docs/concepts/architecture/)\n- [Kubernetes：高可用拓扑选项](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/ha-topology/)\n- [Kubernetes：节点与控制平面之间的通信](https://kubernetes.io/docs/concepts/architecture/control-plane-node-communication/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "official_site": "https://kubernetes.io/docs/concepts/architecture/",
+  "abstraction_level": "framework_library",
+  "popular": 36
+}

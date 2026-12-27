@@ -1,0 +1,40 @@
+{
+  "id": "stream-cipher",
+  "name": "Stream Cipher",
+  "aliases": [
+    "流密码",
+    "序列密码",
+    "流加密"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cryptography-pki-ecosystem"
+  ],
+  "domains": [
+    "cryptography"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cryptography-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "symmetric-encryption",
+      "context": "双方以同一密钥生成相同的密钥流，加密与解密是同一种异或操作。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cryptographic-nonce",
+      "context": "现代设计同时输入密钥与每条消息唯一的值，以免两条消息得到相同的密钥流。"
+    }
+  ],
+  "summary": "用密钥生成伪随机密钥流，再与明文逐位或逐字节组合的对称密码。",
+  "description": "流密码先把短密钥扩展成一长串看似随机的比特，称为密钥流，再把它与明文逐位异或得到密文。接收方用同样的密钥生成同样的密钥流，再异或一次就恢复原文。\n\n## 思想来源\n\n一次性密码本用与消息等长的真随机密钥做异或，理论上无法破解，但密钥太长，难以分发。流密码是它的实用折中：密钥流由短密钥计算得出，安全性随之变成“在计算上难以区分真假随机”，而不再是绝对的。\n\n## 特点\n\n- 来多少数据就处理多少，不需要凑满一整块或填充，适合语音、网络流等场景。\n- 传输中某一位出错，只影响明文的对应位；但丢失或多出若干位会使收发双方错位，后面全部解错。\n- 同一段密钥流绝不能用两次。把两份密文相异或，密钥流就被抵消，剩下两段明文的异或值。\n- 只提供保密。攻击者翻转密文某一位，就能准确翻转明文的对应位，所以实际使用时要配上认证标签。\n\n## 代表算法\n\nRC4 曾广泛用于网页加密和无线局域网，后来发现其输出存在统计偏差，RFC 7465 于 2015 年要求 TLS 禁用它。目前常见的是 ChaCha20，通常与 Poly1305 组合使用。AES 本身是分组密码，但在 CTR 或 GCM 模式下以同样的方式工作，使用时要遵守相同的禁忌。\n\n## 参考\n\n- [《应用密码学手册》第 6 章：Stream Ciphers（PDF）](https://cacr.uwaterloo.ca/hac/about/chap6.pdf)\n- [RFC 8439：ChaCha20 与 Poly1305](https://datatracker.ietf.org/doc/html/rfc8439)\n- [RFC 7465：禁止使用 RC4 密码套件](https://datatracker.ietf.org/doc/html/rfc7465)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 28
+}

@@ -1,0 +1,41 @@
+{
+  "id": "hough-transform",
+  "name": "Hough Transform",
+  "aliases": [
+    "霍夫变换",
+    "哈夫变换",
+    "Hough 变换"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "computer-vision",
+    "signal-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "computer-vision-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "edge-detection",
+      "context": "通常先用 Canny 等算子得到二值边缘图，再让边缘像素参与投票。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "ransac",
+      "context": "两者都能从含噪点集中找出直线；霍夫变换遍历参数格累计票数，RANSAC 随机抽取小样本并检验。"
+    }
+  ],
+  "summary": "让边缘点在参数空间投票，从而检出直线、圆等形状的方法。",
+  "description": "边缘检测给出的是一堆零散像素，中间有断裂也有噪点，哪些像素属于同一条直线并不明显。霍夫变换换了一个角度：不去连接像素，而是让每个像素为所有可能经过它的直线各投一票，票数集中的那组参数就是图中的直线。\n\n直线用法线形式表示：ρ = x·cosθ + y·sinθ，其中 ρ 是原点到直线的距离，θ 是法线方向。把 (ρ, θ) 平面划成网格作累加器，一个像素对应其中一条正弦曲线，共线像素的曲线交于一点，形成峰值。Paul Hough 于 1962 年获得授权的专利用的是斜率与截距，竖直线的斜率会趋于无穷；Duda 与 Hart 在 1972 年的论文中改用法线参数，避开了这个问题。\n\n## 代价与变体\n\n网格过细会让票数分散，过粗又会合并邻近直线，阈值也要按线段长度调整。参数每多一个，累加器就多一维：圆需要圆心坐标和半径三个参数，OpenCV 因此借助梯度方向先找圆心，再定半径。概率霍夫变换只取部分边缘点投票，并直接返回线段端点。\n\n优点是能容忍断线和局部遮挡；缺点是纹理密集的区域会产生偶然对齐的伪峰，而且标准形式只给出无限长的直线，不说明线段的起止位置。\n\n## 参考\n\n- [OpenCV 教程：Hough Line Transform](https://docs.opencv.org/4.x/d6/d10/tutorial_py_houghlines.html)\n- [Duda & Hart：Use of the Hough Transformation to Detect Lines and Curves in Pictures](https://inspirehep.net/files/d2b7249ff6544c8dcf494a3e5356ebdd)\n- [US3069654A：Method and means for recognizing complex patterns](https://patents.google.com/patent/US3069654A/en)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 22
+}

@@ -1,0 +1,40 @@
+{
+  "id": "zerotier",
+  "name": "ZeroTier",
+  "aliases": [
+    "ZeroTier 虚拟组网",
+    "ZeroTier One"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "networking_security"
+  ],
+  "domains": [
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "security-and-network-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "overlay-network",
+      "context": "在互联网之上叠加一层虚拟以太网，让分散各地的设备像接在同一台交换机上。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "nat-traversal",
+      "context": "根服务器向双方提供对端的地址线索，促使设备尝试建立直连。"
+    }
+  ],
+  "summary": "把分散各地的设备连成同一虚拟局域网的组网软件。",
+  "description": "在外地想访问家里的 NAS，或者让几台云主机与办公室电脑互通，传统做法要配置 VPN 服务器和端口映射。ZeroTier 简化了这件事：每台设备装上客户端，加入同一个网络编号，经管理者授权后，就仿佛接在同一台交换机上。\n\n它的协议分成两层。下层 VL1 是加密的点对点网络，负责找到对方并传送数据；上层 VL2 在此之上模拟以太网，还能下发访问控制规则。每个节点有一个 40 位地址，每个虚拟网络有一个 64 位编号。\n\n## 数据怎么走\n\n设备刚启动时只与根服务器相连。甲要发包给乙，先由根服务器代为转发，同时双方会收到有关对方位置的提示并尝试直连。成功后数据不再经过中转；如果网络环境不允许直连，就继续走较慢的中继。流量在两端之间加密，文档说明密钥只由用户掌握，中继只负责传送。\n\n## 产品、公司与许可\n\nZeroTier 既指这款软件，也是开发它的公司 ZeroTier, Inc. 的名称。公司运营公共根服务器和管理平台 ZeroTier Central。源码仓库大部分采用 MPL 2.0，标为 nonfree 的目录则使用另外的源码可见许可，不能把整个仓库都当成开源代码来用，商用自建前应先读许可条款。\n\n## 参考\n\n- [ZeroTier 文档：The Protocol](https://docs.zerotier.com/protocol/)\n- [GitHub：zerotier/ZeroTierOne](https://github.com/zerotier/ZeroTierOne)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://www.zerotier.com/",
+  "abstraction_level": "application_tool",
+  "popular": 30
+}

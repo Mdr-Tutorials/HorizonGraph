@@ -1,0 +1,47 @@
+{
+  "id": "lerna",
+  "name": "Lerna",
+  "aliases": [
+    "Lerna 多包管理工具",
+    "Lerna 多包仓库工具"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "node-js-ecosystem",
+    "devops_tooling"
+  ],
+  "domains": [
+    "web-development",
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-and-build-tool"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "nx-build-system",
+      "context": "第 6 版起把任务调度交给 Nx 的任务运行器，并以它为安装依赖。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "semantic-versioning",
+      "context": "升级版本时按补丁、次版本、主版本等级递增各个包的版本号。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "npm",
+      "context": "核心功能之一是把仓库里的多个包发布到 npm 注册表。"
+    }
+  ],
+  "summary": "在一个仓库里批量运行脚本、统一升级版本并发布多个 npm 包的工具。",
+  "description": "把几十个相互依赖的 JavaScript 包放进同一个仓库后，两件事会变得麻烦：按正确顺序构建它们，以及在发布时算清楚哪些包该升到哪个版本。Lerna 就是针对这两件事的命令行工具。\n\n## 两类能力\n\n`lerna run` 在选定的包上执行脚本，并遵守包之间的依赖顺序。`lerna version` 找出有改动的包，更新版本号，再提交并打标签；`lerna publish` 把它们发布到注册表。版本策略有两种：默认的固定模式让所有包共用一条版本线，出现不兼容升级时所有包都会跟着发新版；独立模式允许每个包各自升级，适合彼此关联不强的组件。\n\n## 维护权的变化\n\nLerna 一度面临无人维护的风险，2022 年由 Nx 背后的公司接手。第 5 版是交接后的首个版本，第 6 版起任务运行改由 Nx 完成，因此也获得了缓存结果和跨机器分发任务的能力。早期文章里关于它速度慢、停止维护的说法，需要对照版本来看。\n\n## 边界\n\n它不是包管理器，安装依赖、把包互相链接应交给 npm、Yarn 或 pnpm 的工作区功能，旧版本里承担这类工作的命令已被归入遗留用法。只需要任务编排、不发布包的团队，也可以直接使用 Nx 一类构建系统。\n\n## 参考\n\n- [Lerna 文档：Introduction](https://lerna.js.org/docs/introduction)\n- [Lerna 文档：Version and Publish](https://lerna.js.org/docs/features/version-and-publish)\n- [Lerna 文档：Legacy Package Management](https://lerna.js.org/docs/legacy-package-management)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://lerna.js.org/",
+  "abstraction_level": "application_tool",
+  "popular": 25
+}

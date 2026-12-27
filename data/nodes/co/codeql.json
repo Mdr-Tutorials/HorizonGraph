@@ -1,0 +1,74 @@
+{
+  "id": "codeql",
+  "name": "CodeQL",
+  "display_primary": "CodeQL",
+  "display_secondary": "语义代码分析引擎",
+  "aliases": [
+    "CodeQL 语义代码分析引擎",
+    "GitHub CodeQL",
+    "CodeQL CLI"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "cybersecurity-ecosystem",
+    "devops_tooling"
+  ],
+  "domains": [
+    "security",
+    "software-quality"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "testing-and-quality-tool"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "github"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "sast",
+      "context": "不运行程序，而是查询由源码生成的数据库来寻找漏洞模式。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "datalog",
+      "context": "查询语言 QL 的语义以 Datalog 为基础，并继承了递归谓词。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ast",
+      "context": "提取阶段把每个文件的语法树连同名称绑定、类型信息写入数据库。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "github-actions",
+      "context": "GitHub 的代码扫描通过 Actions 工作流运行 CodeQL，并把结果显示为警报。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "taint-analysis",
+      "context": "其数据流库提供污点跟踪，可查询外部输入能否到达危险操作。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "semgrep",
+      "context": "两者都用可编写的规则查找代码缺陷；Semgrep 规则近似源码，CodeQL 使用专门的查询语言。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "coverity",
+      "context": "CodeQL 与 Coverity 都以静态分析在源码中寻找安全漏洞，供团队接入开发流程。"
+    }
+  ],
+  "summary": "GitHub 的代码分析引擎，把源码转为数据库后用查询寻找漏洞。",
+  "description": "CodeQL 是 GitHub 开发的静态代码分析引擎，思路是把代码当作数据来查询。漏洞常常不是孤例：同一种写法错误会在一个项目甚至许多项目里反复出现。CodeQL 让安全人员把某个漏洞的模式写成查询，再到整个代码库中寻找相似之处，这种做法称为变体分析。\n\n## 三个步骤\n\n- 建库：提取器分析源码，把语法树、名称绑定、类型等信息存进关系数据库。对编译型语言，它通常会跟随正常的构建过程。\n- 查询：用 QL 语言描述要找的模式，例如“外部输入未经处理就进入命令执行函数”。\n- 解读：把结果标注到代码位置上，数据流类问题还会给出从源头到危险点的完整路径。\n\nQL 写法接近 SQL，但属于面向对象的声明式语言，语义以 Datalog 为基础，适合表达“沿调用关系一直追下去”这类递归问题。官方查询库开源，多数人直接使用现成查询即可，不必自己编写。\n\n## 限制\n\n它只支持特定的几种语言，PHP 就不在其中。找不到的框架或自定义封装需要补充模型，否则数据流会断开，造成漏报。查询虽然开源，CodeQL 引擎却有单独的许可条款：学术研究和分析开源代码库可以免费使用，私有代码的自动化分析则需要相应的 GitHub 付费授权。\n\n## 参考\n\n- [CodeQL 文档：About CodeQL](https://codeql.github.com/docs/codeql-overview/about-codeql/)\n- [CodeQL 文档：About the QL language](https://codeql.github.com/docs/ql-language-reference/about-the-ql-language/)\n- [GitHub CodeQL CLI 许可条款](https://github.com/github/codeql-cli-binaries/blob/main/LICENSE.md)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://codeql.github.com/",
+  "abstraction_level": "application_tool",
+  "popular": 30
+}

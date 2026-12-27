@@ -1,0 +1,48 @@
+{
+  "id": "digital-signal-processor",
+  "name": "Digital Signal Processor",
+  "aliases": [
+    "数字信号处理器",
+    "DSP 芯片",
+    "DSP 处理器"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot",
+    "embedded-ecosystem"
+  ],
+  "domains": [
+    "signal-processing",
+    "computer-architecture",
+    "embedded-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "computer-architecture"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "harvard-architecture",
+      "context": "程序与数据分用存储器和总线，使取指令和取操作数可以同时进行。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "vliw",
+      "context": "TI C6000 系列用超长指令字让八个功能单元并行执行，由编译器安排指令。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "fpga",
+      "context": "同一滤波或变换任务，既可在 DSP 上用软件实现，也可在 FPGA 中做成并行电路。"
+    }
+  ],
+  "summary": "为滤波、变换等连续数值运算优化的可编程处理器。",
+  "description": "降噪耳机、调制解调器和电机控制器都要在下一个采样到来之前，把当前数据算完。数字信号处理器就是为这种节奏设计的可编程芯片：声音、振动等信号经模数转换后送入，它快速完成加法和乘法，再把结果输出或转换回模拟信号。\n\n## 为何适合这类运算\n\n以 FIR 滤波为例，每得到一个输出，都要把一串输入样本分别乘以系数再累加。DSP 因此普遍配备单周期乘加单元、循环缓冲寻址和低开销循环。存储结构也相应调整：哈佛架构把指令与数据分开，避免争抢同一条总线；有的型号再加指令缓存，使指令、样本和系数能在一个周期内到位。TI 的 C6000 系列则采用超长指令字，让多个功能单元并行工作。\n\n## 与其他芯片的分工\n\n微控制器重在外设与控制，通用处理器擅长分支复杂的程序，FPGA 用可配置电路换取并行度。界线正在变得模糊：许多微控制器内核增加了 DSP 指令，手机芯片则把 DSP 作为内部模块。选择时要看运算量、延迟、功耗和开发成本。\n\n## 缩写辨析\n\nDSP 既可以指这种处理器，也可以指“数字信号处理”这门技术；后者可以在任何处理器上实现。广告行业里的 DSP 是需求方平台，与芯片无关。\n\n## 参考\n\n- [Analog Devices：数字信号处理入门](https://www.analog.com/en/lp/001/beginners-guide-to-dsp.html)\n- [Smith《DSP 指南》第 28 章：DSP 的体系结构](https://www.dspguide.com/ch28/3.htm)\n- [TI：C66x CPU 与指令集参考（VLIW 架构）](https://www.ti.com/lit/pdf/sprugh7)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 46
+}

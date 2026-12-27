@@ -1,0 +1,48 @@
+{
+  "id": "evpn",
+  "name": "Ethernet VPN",
+  "abbreviation": "EVPN",
+  "aliases": [
+    "以太网虚拟专用网",
+    "EVPN",
+    "BGP EVPN",
+    "EVPN-VXLAN"
+  ],
+  "type": "protocol",
+  "ecosystems": [
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "networking",
+    "cloud-infrastructure"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "network-protocol"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "bgp",
+      "context": "通过多协议 BGP 通告 MAC 与 IP 可达信息，替代跨站点的泛洪学习。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "vxlan",
+      "context": "数据中心中常以 VXLAN 作为数据面封装，由 EVPN 充当控制面。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "mpls",
+      "context": "RFC 7432 的基础方案以 MPLS 标签在运营商骨干中转发以太网帧。"
+    }
+  ],
+  "summary": "以 BGP 作控制面、跨网络延伸以太网二层的技术。",
+  "description": "传统网桥靠泛洪认路：遇到不认识的 MAC 地址就向所有方向发送，再从回包里学习。把多个站点或大批机架连成一个二层网络时，这种做法会浪费带宽，也很难让一台设备同时接两条上行链路。EVPN 的改变是把学习过程搬进控制面：边缘设备知道本地有哪些 MAC 后，用多协议 BGP 告诉其他边缘设备。\n\n## 控制面与数据面分开\n\nEVPN 决定“谁在哪里”，实际搬运报文的封装可以更换。RFC 7432 以 MPLS 为基础，面向运营商；RFC 8365 把它扩展为网络虚拟化方案，可搭配 VXLAN、NVGRE 等 IP 隧道，也就是数据中心里常说的 EVPN-VXLAN。\n\n几类路由各有分工：2 类通告 MAC（可附带 IP），3 类用于处理广播、未知单播和组播流量，1 类与 4 类支撑多归属。\n\n## 带来的能力\n\n- 多活接入：同一台服务器或交换机可连接多台边缘设备，并同时转发。\n- 策略控制：能限制谁可以学到哪些地址。\n\n## 不要混淆\n\n名字里虽有 VPN，它却不是让员工在家连回公司的远程接入 VPN。这里的“专用”指租户或站点之间相互隔离，EVPN 本身并不加密报文；需要保密时，要另外使用 IPsec 或 MACsec。\n\n## 参考\n\n- [RFC 7432：BGP MPLS-Based Ethernet VPN](https://www.rfc-editor.org/info/rfc7432)\n- [RFC 8365：基于 EVPN 的网络虚拟化覆盖方案](https://www.rfc-editor.org/info/rfc8365)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "kernel_os",
+  "popular": 32
+}

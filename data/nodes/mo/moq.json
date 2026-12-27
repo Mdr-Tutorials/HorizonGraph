@@ -1,0 +1,46 @@
+{
+  "id": "moq",
+  "name": "Moq",
+  "aliases": [
+    "Moq .NET 模拟库",
+    "Moq 模拟框架"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "dotnet-ecosystem",
+    "devops_tooling"
+  ],
+  "domains": [
+    "software-testing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "testing-and-validation-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "mocking",
+      "context": "提供 Setup、Returns、Verify 等接口，用代码配置替身行为并核对调用。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "dotnet",
+      "context": "以 .NET 程序包形式发布，只能在 .NET 测试项目里使用。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "csharp",
+      "context": "第 4 版用 C# 的 lambda 表达式指明要模拟的成员，而不是写方法名字符串。"
+    }
+  ],
+  "summary": "用 C# 表达式配置接口与类的替身、并核对调用情况的 .NET 模拟库。",
+  "description": "测试一段业务逻辑时，它依赖的数据库、邮件服务或时钟往往不方便真的启动。Moq 让测试代码当场造出一个假的依赖对象，规定它被调用时返回什么，事后还能检查它是否按预期被调用。\n\n## 用法\n\n第 4 版的典型写法是 `new Mock<IFoo>()` 得到模拟对象，用 `Setup` 选中成员，再接 `Returns` 或 `Throws` 规定结果；`mock.Object` 才是交给被测代码的实例；最后用 `Verify` 核对调用次数。选中成员靠的是 lambda 表达式，因此方法改名后编译器会报错，不会留下失效的字符串。项目说明里特别强调它不采用“先录制、再回放”的写法。\n\n## 能模拟什么\n\n第 4 版在内部用 Castle DynamicProxy 拦截调用，可以模拟接口，也可以模拟类，但对类只能改写可重写的成员。主分支上开发中的第 5 版改为在编译期生成模拟代码，写法也有变化，查资料时要先看清版本。\n\n## 争议与边界\n\n2023 年 8 月，有用户在仓库中反映 4.20 版带入的 SponsorLink 组件会在构建时读取开发者邮箱并上传其哈希值，引发隐私讨论，这也常被当作审查测试依赖的例子。另外，替身只能证明代码按预设方式调用了依赖，不能证明真实依赖就是那样工作的。\n\n## 参考\n\n- [Moq 第 4 版说明文档](https://github.com/devlooped/moq/tree/v4)\n- [Moq Wiki：Quickstart](https://github.com/devlooped/moq/wiki/Quickstart)\n- [Moq Issue 1372：SponsorLink 隐私问题](https://github.com/devlooped/moq/issues/1372)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://github.com/devlooped/moq",
+  "abstraction_level": "framework_library",
+  "popular": 22
+}

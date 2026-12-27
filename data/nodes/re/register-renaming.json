@@ -1,0 +1,34 @@
+{
+  "id": "register-renaming",
+  "name": "Register Renaming",
+  "aliases": [
+    "寄存器重命名",
+    "寄存器换名"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "computer-architecture"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "computer-architecture"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "processor-register",
+      "context": "把指令集规定的少量架构寄存器映射到数量更多的物理寄存器上。"
+    }
+  ],
+  "summary": "把架构寄存器映射到更多物理寄存器，消除虚假的名称依赖。",
+  "description": "指令集给程序员的寄存器数量有限，编译器只好反复使用同一个名字。于是会出现这种情况：前一段计算还没用完 `r1` 的旧值，后一段毫不相干的计算又要往 `r1` 写新值。两段计算没有数据往来，却因为抢同一个名字而不能同时进行。寄存器重命名让处理器在内部给每次写入分配一个新的存放位置，冲突随之消失。\n\n## 能消除什么\n\n读后写（WAR）和写后写（WAW）属于名称依赖，重命名可以消除。写后读（RAW）是真正的数据依赖，后一条指令确实需要前一条的结果，重命名无能为力，只能等待或转发。\n\n## 一种常见实现\n\nMIPS R10000、Alpha 21264 等处理器使用统一的物理寄存器堆：\n\n- 映射表记录每个架构寄存器当前对应哪个物理寄存器；\n- 指令改名时，源操作数查表换成物理编号，目的寄存器则从空闲列表取一个新的；\n- 等到覆盖同一架构寄存器的后续指令提交，旧的物理寄存器才能回收。\n\n分支预测失败时，映射表也要退回去。做法之一是在每个被预测的分支处保存快照，出错便恢复。\n\n## 与其他机制的关系\n\n更早的 Tomasulo 算法用保留站标签达到了类似效果，不需要单独的物理寄存器堆。重命名通常与乱序执行配合使用，但两者不是一回事：前者处理名字冲突，后者决定执行次序。它对软件完全透明；内存地址上的依赖不能用同样方法简单处理，因为地址要到执行时才知道。\n\n## 参考\n\n- [MIT 6.5900 讲义 L09：乱序执行与寄存器重命名](https://csg.csail.mit.edu/6.5900F23/Lectures/L09.pdf)\n- [普林斯顿大学 COS 375：Instruction-Level Parallelism](https://www.cs.princeton.edu/courses/archive/fall15/cos375/lectures/22a-ILP.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 20
+}

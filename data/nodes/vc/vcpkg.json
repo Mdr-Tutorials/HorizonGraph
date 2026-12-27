@@ -1,0 +1,51 @@
+{
+  "id": "vcpkg",
+  "name": "vcpkg",
+  "aliases": [
+    "vcpkg C/C++ 包管理器",
+    "微软 vcpkg"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "native-cpp-ecosystem",
+    "windows-ecosystem"
+  ],
+  "domains": [
+    "language-tooling",
+    "software-supply-chain"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-and-build-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "package-manager"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "microsoft",
+      "context": "由微软与 C++ 社区共同维护。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "cmake",
+      "context": "每个 port 的构建配方都是一份 CMake 脚本，安装包时由它下载并编译源码。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "xmake",
+      "context": "xmake 可通过 vcpkg:: 前缀引用 vcpkg 仓库里的包。"
+    }
+  ],
+  "summary": "微软维护的跨平台 C/C++ 库管理器。",
+  "description": "vcpkg 是微软与 C++ 社区共同维护的开源包管理器，支持 Windows、macOS 和 Linux，用来为 C/C++ 项目获取第三方库。它以源码构建为主：用你的编译器和选项现场编译依赖，从而避开预编译库与项目二进制不兼容的问题。\n\n## 几个术语\n\n- port：某个库的构建配方，由 CMake 脚本和描述文件组成。\n- triplet：用一个名字概括目标环境，如处理器、系统、运行库以及动态或静态链接。\n- 注册表：port 与版本的集合。官方注册表由社区共同整理，企业也可以自建。\n\n## 清单模式\n\n推荐做法是在项目里放一份 vcpkg.json 声明依赖，每个项目有自己的安装目录。另一种经典模式把库装在全局，每个 port 只能有一个版本，项目一多便容易冲突。\n\n版本选择采用最小版本策略：在满足所有约束的前提下取最低版本，再用基线统一其余库的版本。新版发布后结果不会自行改变，想升级需要主动调整基线或约束。\n\n## 二进制缓存\n\n第一次构建大型库可能很慢，vcpkg 会把结果存入缓存，编译环境与输入一致时直接取用。缓存可以放在本地目录、网络共享或云端，供持续集成复用。\n\n它与 Conan 定位相近，也与 NuGet 有交集；微软建议一般的 C/C++ 依赖使用 vcpkg，而不是 NuGet。\n\n## 参考\n\n- [Microsoft Learn：vcpkg overview](https://learn.microsoft.com/en-us/vcpkg/get_started/overview)\n- [Microsoft Learn：版本选择](https://learn.microsoft.com/en-us/vcpkg/users/versioning.concepts)\n- [Microsoft Learn：Binary Caching](https://learn.microsoft.com/en-us/vcpkg/users/binarycaching)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/microsoft/vcpkg",
+  "abstraction_level": "application_tool",
+  "popular": 27
+}

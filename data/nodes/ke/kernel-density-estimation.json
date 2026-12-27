@@ -1,0 +1,33 @@
+{
+  "id": "kernel-density-estimation",
+  "name": "Kernel Density Estimation",
+  "abbreviation": "KDE",
+  "aliases": [
+    "核密度估计",
+    "核密度图",
+    "Kernel Density Estimate",
+    "Parzen 窗"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "statistics",
+    "data-visualization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "statistical-method"
+    }
+  ],
+  "summary": "在每个样本处放一个小鼓包并叠加，得到平滑密度曲线。",
+  "description": "核密度估计根据一组样本推测其概率密度，不预先假定数据服从正态等特定分布。直方图也能做这件事，但箱子的起点稍微平移，图形就可能变样，曲线还是阶梯状的。\n\n做法可以想象成在每个数据点上放一个小鼓包，再把所有鼓包相加并归一化。鼓包的形状称为核函数，常用高斯核；宽度称为带宽。样本密集的地方鼓包重叠得多，曲线就高。\n\n## 带宽是关键\n\n带宽太小，曲线会跟着个别样本抖动；带宽太大，两个真实的峰会被抹成一个。这是方差与偏差之间的取舍。Scott 与 Silverman 规则能给出默认值，不过遇到多峰数据时最好多试几个带宽，看结论是否稳定。\n\n## 读图时注意\n\n纵轴是密度，曲线下的面积才是概率，密度值大于 1 并不奇怪。用高斯核处理有边界的数据时，曲线会伸到不可能出现的区域，例如负的消费金额。它还会让很少的样本看起来像一条确定的光滑曲线，因此宜标出样本量。维度升高后估计效果会明显变差。\n\nLinux 用户熟悉的 KDE 是桌面软件社区，不要与这里的统计方法弄混。\n\n## 参考\n\n- [NIST Dataplot：Kernel Density Plot](https://www.itl.nist.gov/div898/software/dataplot/refman1/auxillar/kernplot.htm)\n- [scikit-learn：Density Estimation](https://scikit-learn.org/stable/modules/density.html)\n- [seaborn：Visualizing distributions of data](https://seaborn.pydata.org/tutorial/distributions.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 25
+}

@@ -1,0 +1,44 @@
+{
+  "id": "criu",
+  "name": "CRIU",
+  "abbreviation": "CRIU",
+  "aliases": [
+    "CRIU 用户态检查点恢复工具",
+    "Checkpoint/Restore In Userspace",
+    "Checkpoint and Restore in Userspace"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "linux-gnu-ecosystem",
+    "container-ecosystem"
+  ],
+  "domains": [
+    "operating-systems",
+    "containerization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "checkpointing",
+      "context": "把运行中的进程状态写成一组文件，之后从冻结时刻继续执行。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "linux-kernel",
+      "context": "只支持 Linux，并依赖内核提供的 TCP 修复模式等接口读取和重建进程状态。"
+    }
+  ],
+  "summary": "在 Linux 上冻结进程、保存状态并在之后恢复运行的工具。",
+  "description": "笔记本合上盖子再打开，程序还停在原处。CRIU 对单个程序或容器做类似的事：把它冻结，将内存、打开的文件、网络连接等状态写成磁盘上的一组文件，之后在本机或另一台机器上从同一时刻继续运行。项目起源于 Virtuozzo 为 OpenVZ 容器做热迁移的需求，代码以 GPLv2 为主。\n\n## 为什么强调“用户态”\n\n保存进程状态听起来像是内核的工作，CRIU 却把主要逻辑放在普通程序里，内核只提供必要的接口。为了取得目标进程的内部信息，它会临时把一小段代码注入该进程执行，用完撤走，这部分已独立成 libcompel 库。已建立的 TCP 连接也能保存，靠的是内核的 TCP 修复模式，它允许直接设定连接状态而不真的收发报文。\n\n## 用在哪里\n\nOpenVZ、LXC、Docker、Podman 和 Kubernetes 等都集成了它，用途包括容器迁移、快照和远程调试。\n\n## 限制\n\n不是什么都能保存。进程若打开了真实硬件设备，或正被调试器附着，默认无法转储；持有文件锁等情况需要额外选项。检查点文件包含全部内存内容，密钥和隐私数据也在其中，应按敏感文件保管。它保存的是进程，不包括整个操作系统，这与虚拟机快照不同。\n\n## 参考\n\n- [CRIU 官方仓库：README](https://github.com/checkpoint-restore/criu)\n- [CRIU Wiki：What cannot be checkpointed](https://criu.org/What_cannot_be_checkpointed)\n- [Kubernetes 文档：Kubelet Checkpoint API](https://kubernetes.io/docs/reference/node/kubelet-checkpoint-api/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://criu.org/",
+  "abstraction_level": "kernel_os",
+  "popular": 16
+}

@@ -1,0 +1,52 @@
+{
+  "id": "cosine-similarity",
+  "name": "Cosine Similarity",
+  "aliases": [
+    "余弦相似度",
+    "余弦相似性",
+    "夹角余弦"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "information-retrieval",
+    "machine-learning",
+    "mathematics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "mathematical-foundations"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "inner-product",
+      "context": "分子是两个向量的内积；若向量已归一化，余弦相似度就等于内积。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "norm-mathematics",
+      "context": "分母是两个向量的欧几里得范数之积，用来消除长度的影响。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "pearson-correlation-coefficient",
+      "context": "把两个向量各自减去均值后再求余弦相似度，结果就是皮尔逊相关系数；是否中心化是两者的差别。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "simhash",
+      "context": "指纹中相异位的比例估计的是向量夹角，理解余弦相似度才能解释其含义。"
+    }
+  ],
+  "summary": "用两个向量夹角的余弦衡量方向接近程度的函数。",
+  "description": "余弦相似度比较两个向量的方向是否一致，而不关心它们有多长。计算方法是用两个向量的内积除以各自长度的乘积：cos(a, b) = a·b / (|a| |b|)。结果为 1 表示方向相同，0 表示正交，-1 表示方向相反。\n\n## 为什么忽略长度\n\n比较文本时，长文章的词数天然更多，若用欧氏距离，一篇短文和一篇主题相同的长文可能相距很远。改看方向，只要各词的比例相近就会被判为相似。同样的理由使它常用来比较文本嵌入、图像特征和用户偏好向量。\n\n以 [1, 2] 与 [2, 4] 为例，后者是前者的两倍，余弦相似度为 1，欧氏距离却不为 0。\n\n## 实用要点\n\n- 向量先归一化为单位长度后，余弦相似度与内积相等，而且按欧氏距离从小到大排序，会得到与余弦从大到小相同的次序。因此只支持内积的向量索引也能做余弦检索。\n- 分量全为非负数时（如 TF-IDF 向量），取值落在 0 到 1 之间；一般嵌入则可能为负。\n- 零向量没有方向，数学上无定义，各个库会自行约定返回值。\n\n“余弦距离”一般指 1 减去余弦相似度，但它不满足三角不等式，不是严格意义上的度量。另外，0.8 分在不同模型之间不可直接比较，判断阈值要用自己的数据校准。\n\n## 参考\n\n- [scikit-learn 用户指南：Pairwise metrics, Affinities and Kernels](https://scikit-learn.org/stable/modules/metrics.html)\n- [Speech and Language Processing 第 11 章：Document Scoring](https://web.stanford.edu/~jurafsky/slp3/11.pdf)\n- [Faiss Wiki：索引类型（内积与余弦）](https://github.com/facebookresearch/faiss/wiki/Faiss-indexes)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 45
+}

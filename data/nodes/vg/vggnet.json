@@ -1,0 +1,55 @@
+{
+  "id": "vggnet",
+  "name": "VGGNet",
+  "aliases": [
+    "VGG 网络",
+    "VGG",
+    "VGG-16",
+    "VGG-19",
+    "Very Deep Convolutional Networks"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "computer-vision",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "cnn",
+      "context": "VGGNet 是卷积神经网络的一种具体架构，特点是以 3×3 小卷积核为主，并把带权层加到 16–19 层。"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "alexnet",
+      "context": "论文说明其层配置沿用 Ciresan 与 Krizhevsky 等人的设计原则，再把大卷积核换成多层 3×3 卷积以研究深度的作用。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "relu",
+      "context": "所有隐藏层都接 ReLU 非线性，三层小卷积因此比一层大卷积多出两次非线性变换。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "pooling-layer",
+      "context": "部分卷积层之后接 2×2、步长 2 的最大池化，逐段缩小特征图。"
+    }
+  ],
+  "summary": "以多层 3×3 小卷积堆叠来加深网络的经典卷积架构。",
+  "description": "VGGNet 是牛津大学视觉几何组（Visual Geometry Group）的 Karen Simonyan 与 Andrew Zisserman 于 2014 年提出的一组卷积网络。它想回答的问题很单纯：其他条件尽量不变，只增加深度，图像识别的准确率会怎样变化？\n\n## 结构\n\n输入是 224×224 的 RGB 图像，之后主要使用步长为 1 的 3×3 卷积（论文的配置 C 另含少量 1×1 卷积），中间穿插 2×2 最大池化，末尾是三个全连接层。连续三层 3×3 卷积的感受野等于一层 7×7 卷积，但参数更少，还多了两次非线性变换。论文比较了 11 到 19 个带权层的配置，其中配置 D 和 E 就是常说的 VGG-16 与 VGG-19，数字只计卷积层和全连接层，不计池化层。\n\n## 影响与代价\n\n团队以这些网络参加 ImageNet 2014 挑战赛，获得定位任务第一名、分类任务第二名，并公开了两个最佳模型的权重。结构规整、特征易迁移，使它长期被用作特征提取主干。代价是体量偏大：论文列出的 VGG-16 约有 1.38 亿个参数，其中大部分落在全连接层。\n\n它也说明“更深”并非没有上限。VGGNet 没有残差连接，继续简单堆叠会遇到优化困难，后来的 ResNet 正是针对这一点。阅读代码时还要留意带 bn 后缀的版本，那是框架实现加入批归一化的变体，原论文中没有。\n\n## 参考\n\n- [Very Deep Convolutional Networks for Large-Scale Image Recognition（原始论文）](https://arxiv.org/abs/1409.1556)\n- [牛津大学 Visual Geometry Group 项目页](https://www.robots.ox.ac.uk/~vgg/research/very_deep/)\n- [Torchvision：VGG 模型构建函数](https://docs.pytorch.org/vision/stable/models/vgg.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.robots.ox.ac.uk/~vgg/research/very_deep/",
+  "abstraction_level": "theoretical",
+  "first_released": "2014-09-04",
+  "popular": 42
+}

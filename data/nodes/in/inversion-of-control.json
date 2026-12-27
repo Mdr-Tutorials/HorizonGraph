@@ -1,0 +1,38 @@
+{
+  "id": "inversion-of-control",
+  "name": "Inversion of Control",
+  "abbreviation": "IoC",
+  "aliases": [
+    "控制反转",
+    "控制反转原则",
+    "好莱坞原则",
+    "Hollywood Principle"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes",
+    "devops_tooling"
+  ],
+  "domains": [
+    "software-design"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "software-architecture"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "callback-function",
+      "context": "应用把处理函数登记给框架，由框架决定调用时机，是最直接的反转手段。"
+    }
+  ],
+  "summary": "由框架掌握主流程，在合适时机反过来调用应用代码。",
+  "description": "写命令行小程序时，何时提问、何时读入、何时处理都由自己的代码安排。换成图形界面，程序只登记“点击按钮时执行这个函数”，然后把控制权交给事件循环，之后何时调用由框架说了算。流程控制的方向倒了过来，这就是控制反转，俗称好莱坞原则：“别打电话给我们，我们会打给你”。\n\nRalph Johnson 与 Brian Foote 在讨论可复用类的文章中指出，框架往往扮演主程序的角色，负责协调和安排应用活动。Martin Fowler 据此把它看作框架与库的分界：库由你调用，框架调用你。\n\n实现方式不止一种：注册回调或事件处理器、继承并重写模板方法、实现容器规定的生命周期接口，都算控制反转。测试框架自动执行准备和清理方法，也是同一个道理。\n\n## 与依赖注入的关系\n\n2004 年前后，一批 Java 轻量容器以“控制反转”自称。Fowler 认为这个词太宽泛，应先问清反转的是哪方面的控制；这些容器反转的是“对象如何找到所依赖的实现”，于是与同行商定改用更具体的名称“依赖注入”。所以依赖注入是控制反转的一种，用了回调却没有注入的程序同样存在控制反转。Spring 等产品沿用了“IoC 容器”的叫法。\n\n它与 SOLID 中的依赖倒置原则也不相同：后者规定源码依赖应指向抽象，前者说的是运行时由谁发起调用。\n\n## 参考\n\n- [Martin Fowler：Inversion Of Control](https://martinfowler.com/bliki/InversionOfControl.html)\n- [Johnson 与 Foote：Designing Reusable Classes](https://www.laputan.org/drc/drc.html)\n- [Martin Fowler：Inversion of Control Containers and the Dependency Injection pattern](https://martinfowler.com/articles/injection.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 32
+}

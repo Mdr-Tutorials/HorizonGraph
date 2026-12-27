@@ -1,0 +1,42 @@
+{
+  "id": "approximate-nearest-neighbor-search",
+  "name": "Approximate Nearest Neighbor Search",
+  "abbreviation": "ANN",
+  "aliases": [
+    "近似最近邻搜索",
+    "近似最近邻检索",
+    "近似近邻搜索",
+    "Approximate Nearest Neighbour Search",
+    "ANN Search",
+    "ANNS"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "database-ecosystem"
+  ],
+  "domains": [
+    "information-retrieval",
+    "databases",
+    "data-structures-and-algorithms"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "information-retrieval-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "k-means",
+      "context": "倒排文件一类的方法用 k-means 把向量空间划成若干单元，查询时只扫描邻近的几个。"
+    }
+  ],
+  "summary": "允许少量遗漏，以换取高维向量快速查找的一类方法。",
+  "description": "近似最近邻搜索处理这样的问题：给定一个查询向量，在海量向量中找出离它最近的若干个。逐一比较能保证结果正确，但每次查询的开销随数据量线性增长。近似方法事先建立索引，只检查一小部分候选，代价是偶尔漏掉真正的近邻。\n\n## 主要思路\n\n- 分区：用聚类把空间划成许多单元，查询时只扫描最近的几个，扫描得越多越准也越慢。\n- 图：把向量连成邻近图，从入口点出发逐步走向更近的节点，HNSW 属于此类。\n- 哈希：设计让相近向量更可能落入同一桶的函数，即局部敏感哈希。\n- 量化：把向量压缩成短编码，减少内存和距离计算，常与分区结合。\n\n## 如何评价\n\n没有脱离参数的“最快算法”。通常把召回率（真实近邻中被找回的比例）与每秒查询数画在一起比较，还要计入建索引时间和内存。ANN-Benchmarks 就是为这种对比建立的工具，其作者观察到，思路差别很大的方法也可能得到相近的质量与性能折中。\n\n## 易混概念\n\nk 近邻是利用邻居标签做分类或回归的学习算法，本条目只关心如何找到邻居。缩写 ANN 也常指人工神经网络，要靠上下文区分。数据量不大时，精确的暴力搜索往往已经够快，而且没有召回损失。\n\n## 参考\n\n- [ANN-Benchmarks（论文）](https://arxiv.org/abs/1807.05614)\n- [Faiss Wiki：索引类型](https://github.com/facebookresearch/faiss/wiki/Faiss-indexes)\n- [Sentence Transformers 文档：Semantic Search](https://www.sbert.net/examples/sentence_transformer/applications/semantic-search/README.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 33
+}

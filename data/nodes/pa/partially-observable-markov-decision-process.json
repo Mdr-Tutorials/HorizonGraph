@@ -1,0 +1,43 @@
+{
+  "id": "partially-observable-markov-decision-process",
+  "name": "Partially Observable Markov Decision Process",
+  "aliases": [
+    "部分可观测马尔可夫决策过程",
+    "部分可观察马尔可夫决策过程",
+    "部分可观马尔可夫决策过程"
+  ],
+  "abbreviation": "POMDP",
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "robotics-ecosystem"
+  ],
+  "domains": [
+    "reinforcement-learning",
+    "robotics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "reinforcement-learning-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "bayes-theorem",
+      "context": "每次行动并得到观测后，按观测似然与状态转移概率更新对隐藏状态的信念分布。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "value-iteration",
+      "context": "经典精确解法把价值迭代推广到信念空间，用分段线性的凸函数表示有限步价值。"
+    }
+  ],
+  "summary": "智能体只能通过观测间接推断真实状态的序贯决策模型。",
+  "description": "马尔可夫决策过程假设智能体始终知道自己处于哪个状态。现实中的机器人却可能分不清两条相似的走廊，传感器也会出错。部分可观测马尔可夫决策过程（POMDP）在状态、动作、转移和奖励之外，再加入观测集合与观测函数，后者说明在某种情况下看到各种观测的概率。\n\n## 用信念代替状态\n\n单看眼前的观测不足以决定行动，历史信息也很重要。POMDP 的做法是维护信念状态，即对所有可能真实状态的概率分布：执行动作后先按转移规律推演，再按新观测修正。给定正确模型，信念已经概括了历史中对决策有用的全部信息，于是原问题可以改写为一个以信念为状态的连续空间决策过程。\n\n这种表述还自然地包含了信息的价值。停下来看路牌不会让机器人更接近终点，却能减少不确定性；在 POMDP 中，这类探查动作与直接推进任务的动作放在同一套收益计算里比较，无需另写规则。\n\n## 求解与边界\n\n有限步的最优价值函数在信念空间上是分段线性且凸的，可以据此设计精确算法，但表示规模容易迅速膨胀，较大的问题多用近似解法。若观测能唯一确定状态，模型就退回普通的马尔可夫决策过程。它也不同于隐马尔可夫模型：后者同样有隐藏状态，但不含由决策者选择的动作和奖励。\n\n## 参考\n\n- [Kaelbling, Littman & Cassandra：Planning and acting in partially observable stochastic domains（1998）](https://people.csail.mit.edu/lpk/papers/aij98-pomdp.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

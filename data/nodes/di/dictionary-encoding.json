@@ -1,0 +1,36 @@
+{
+  "id": "dictionary-encoding",
+  "name": "Dictionary Encoding",
+  "aliases": [
+    "字典编码",
+    "列字典编码"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem",
+    "big-data-ecosystem"
+  ],
+  "domains": [
+    "databases",
+    "data-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-concept"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "run-length-encoding",
+      "context": "同为列存的轻量编码：取值种类少时用字典，连续重复多时用游程；字典产生的整数编号还可再做游程编码。"
+    }
+  ],
+  "summary": "把列中重复出现的值换成整数编号，另存一张编号对照表的列存编码。",
+  "description": "一列“省份”有一亿行，却只有几十种取值，逐行存字符串非常浪费。字典编码先收集列中出现过的不同值，给每个值一个整数编号，数据部分只保存编号，读取时再查字典还原。\n\n## 除了省空间\n\n编号可以定长，变长字符串因此变成整齐的整数数组，便于 CPU 批量处理。过滤条件也能改写到编号上：查找“省份 = 浙江”时，先在字典里找到对应编号，然后只比较整数。整列共用一个全局字典时最容易这样做。\n\n## 字典放在哪个范围\n\n全局字典可能很大，更新也麻烦；按数据块建字典更灵活，但同一个值在不同块里的编号可能不同。Parquet 为每个列块保存一个字典页，编号再用游程与位打包的混合方式存储。若字典过大，写入方会退回普通编码。ClickHouse 的 LowCardinality 类型也采用字典编码，并说明效果取决于数据中不同值的多少。\n\n取值几乎不重复的列，例如用户编号，用字典反而多存一份对照表，没有收益。\n\n## 与相近方法的区别\n\n- LZ77 等“字典压缩”算法在字节流中引用前面出现过的片段，不了解列和值，通常要先解压才能比较；字典编码以完整的列值为单位。\n- 游程编码记录“某值连续出现多少次”，依赖数据的排列顺序；字典编码不要求相同的值相邻。\n\n## 参考\n\n- [Parquet 文档：Encodings](https://parquet.apache.org/docs/file-format/data-pages/encodings/)\n- [The Design and Implementation of Modern Column-Oriented Database Systems](http://www.cs.umd.edu/~abadi/papers/abadi-column-stores.pdf)\n- [ClickHouse 文档：LowCardinality(T)](https://clickhouse.com/docs/reference/data-types/lowcardinality)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 22
+}

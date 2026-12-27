@@ -1,0 +1,52 @@
+{
+  "id": "lfu",
+  "name": "Least Frequently Used",
+  "abbreviation": "LFU",
+  "aliases": [
+    "最不经常使用算法",
+    "最不经常使用",
+    "LFU 缓存",
+    "LFU"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "data-structures-and-algorithms",
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "algorithm"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "cache-eviction-policy"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "linked-list",
+      "context": "常数时间实现用按频次分组的双向链表维护条目的淘汰次序。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "hash-table",
+      "context": "以键索引缓存条目，查找时直接定位其所在的频次分组。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "lru",
+      "context": "LFU 按累计访问次数淘汰，LRU 按最近一次访问的先后淘汰。"
+    }
+  ],
+  "summary": "缓存满时优先淘汰访问次数最少的条目的策略。",
+  "description": "LFU 用“过去被访问了多少次”估计一个条目今后的价值：缓存空间不足时，淘汰计数最小的那个。它适合热点长期稳定的负载，例如网站中几乎每个页面都会引用的静态资源。\n\n## 怎样做到常数时间\n\n直观的实现是哈希表加最小堆，查找后要调整堆，单次操作为 O(log n)。Shah、Mitra 与 Matani 给出的方案改用按频次分组的双向链表：同一频次的条目挂在同一个频次节点下，访问一次就把条目移到相邻的“频次加一”节点，淘汰时直接从最小频次节点取。插入、访问和淘汰因此都是 O(1)。\n\n## 与 LRU 的取舍\n\nLRU 只看最近一次访问的先后，循环扫描的数据量略大于缓存时会接连失效，此时 LFU 往往保得住热点。反过来，LFU 的纯计数会让曾经很热、如今无人问津的条目长期占位，新条目则因计数低而容易被立刻赶走。\n\n工程实现因此常加入衰减。Redis 的 LFU 模式并不保存精确次数，而是用只占少量比特的 Morris 概率计数器估计频率，并随时间降低计数，使策略能跟上访问模式的变化；它也是抽样近似，而非全局精确排序。\n\n## 参考\n\n- [Shah、Mitra、Matani：An O(1) algorithm for implementing the LFU cache eviction scheme](https://arxiv.org/abs/2110.11602)\n- [Redis 文档：Key eviction](https://redis.io/docs/latest/develop/reference/eviction/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 40
+}

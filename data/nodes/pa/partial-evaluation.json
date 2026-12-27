@@ -1,0 +1,37 @@
+{
+  "id": "partial-evaluation",
+  "name": "Partial Evaluation",
+  "aliases": [
+    "部分求值",
+    "偏求值",
+    "程序特化"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes",
+    "jvm-ecosystem"
+  ],
+  "domains": [
+    "compilers",
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-mechanism"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "constant-folding",
+      "context": "对只依赖已知输入的表达式提前算出结果，并继续向外传播。"
+    }
+  ],
+  "summary": "用已知的部分输入预先执行程序，得到更专用的剩余程序。",
+  "description": "一个程序有两份输入，其中一份提前已知，另一份运行时才来。部分求值把能算的先算掉，留下一个只等待第二份输入的新程序，称为剩余程序。例如求幂函数 `power(x, n)` 在 n 固定为 2 时，可以特化成直接返回 `x * x` 的函数，循环和判断都不见了。\n\n提前知道的输入叫静态输入，其余叫动态输入。特化过程兼有解释与代码生成两种成分：遇到只依赖静态数据的部分就执行，遇到依赖动态数据的部分就生成代码。\n\n## 二村映射\n\n二村良彦在 1971 年指出，把这一思路用到解释器上会得到三个推论。\n\n1. 用部分求值器把解释器针对某个源程序特化，结果相当于编译后的程序。\n2. 把部分求值器针对解释器特化，得到一个编译器。\n3. 把部分求值器针对它自己特化，得到能够制造编译器的工具。\n\n## 实际应用\n\nGraalVM 的 Truffle 框架走的是第一条路：语言作者只写解释器，系统在运行时把解释器连同热点程序一起做部分求值，导出机器码，不必另写一套编译器。不过解释器要按规则编写，标明哪些值可视为常量，效果才好。\n\n## 边界\n\n特化可能让代码膨胀，静态循环展开过多时尤其如此，处理不当甚至不会终止。它也不同于函数式编程的部分应用：后者只固定参数、返回新函数，并不对函数体做化简。\n\n## 参考\n\n- [Revisiting the Futamura Projections: A Diagrammatic Approach](https://arxiv.org/abs/1611.09906)\n- [Graal 文档：Truffle 中的部分求值](https://github.com/oracle/graal/blob/master/truffle/docs/PartialEvaluation.md)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 14
+}

@@ -1,0 +1,46 @@
+{
+  "id": "nuclei-scanner",
+  "name": "Nuclei",
+  "aliases": [
+    "Nuclei 漏洞扫描器",
+    "ProjectDiscovery Nuclei"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "cybersecurity-ecosystem",
+    "go-ecosystem"
+  ],
+  "domains": [
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "security-and-network-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "dast",
+      "context": "向运行中的目标发送模板规定的请求，根据响应判断是否存在问题。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "yaml",
+      "context": "检测模板以 YAML 描述请求内容、匹配条件和严重程度。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "openvas",
+      "context": "同样用于探测联网目标的已知漏洞，但以轻量命令行和社区模板为中心。"
+    }
+  ],
+  "summary": "以 YAML 模板描述检测逻辑的开源漏洞扫描器。",
+  "description": "Nuclei 是 ProjectDiscovery 开发的开源漏洞扫描器。它的特点是把“怎么检测”从程序里拿出来，写成一份份 YAML 模板：发送什么请求，响应满足什么条件就算命中，问题的严重程度如何。新漏洞公开之后，只要有人写出模板，使用者无需升级扫描器就能检查自己的系统。\n\n## 如何工作\n\n引擎读取模板，对目标并行发出请求，并把多个模板中相同的请求合并起来以减少流量。除了 HTTP，模板还能描述 DNS、TCP 等协议的交互。社区共同维护一个公开模板库，团队也可以为内部系统编写私有模板。\n\n模板化带来两个实用的好处。一是便于复测，修复后重跑同一份模板就能确认结果；二是可以把曾经出过的问题固化成回归检查，放进持续集成流程，防止旧漏洞重新出现。\n\n## 边界\n\n结果的好坏取决于模板。没有对应模板的问题它看不到，业务逻辑缺陷也很难用固定的请求与匹配条件表达，仍需人工测试。模板可能包含可执行的代码，运行来源不明的模板有风险，工具为此提供了签名校验和禁用未签名模板的选项。\n\n它会主动向目标发送请求，与只比对软件清单的依赖扫描不同，因此只能用于已获授权的系统，并应控制并发，以免影响线上服务。本词条说的是安全工具，与原子核或同名的其他软件无关。\n\n## 参考\n\n- [ProjectDiscovery Docs：Nuclei Overview](https://docs.projectdiscovery.io/opensource/nuclei/overview)\n- [ProjectDiscovery Docs：Introduction to Nuclei Templates](https://docs.projectdiscovery.io/templates/introduction)\n- [GitHub：projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://projectdiscovery.io/nuclei",
+  "abstraction_level": "application_tool",
+  "popular": 28
+}

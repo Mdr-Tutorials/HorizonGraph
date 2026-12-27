@@ -1,0 +1,48 @@
+{
+  "id": "self-attention",
+  "name": "Self-Attention",
+  "aliases": [
+    "自注意力",
+    "自注意力机制",
+    "内部注意力",
+    "Intra-Attention"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "llm-agent-ecosystem",
+    "ai_data_science"
+  ],
+  "domains": [
+    "deep-learning",
+    "natural-language-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "attention-mechanism",
+      "context": "查询、键、值都取自同一序列时的注意力。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "softmax-function",
+      "context": "把每个位置对全序列的打分归一化为和为 1 的权重。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "rotary-position-embedding",
+      "context": "先理解查询与键如何打分，才能看懂为什么旋转它们就能编码位置。"
+    }
+  ],
+  "summary": "序列内每个位置直接参考同一序列其他位置的计算方式。",
+  "description": "读到“它”这个字时，要弄清指代谁，就得回看同一句话里的其他词。自注意力让模型做类似的事：序列中的每个位置都去查看整条序列，再把有关的内容汇总成自己的新表示。\n\n“自”指的是信息来源。同一组向量经过三个不同的线性变换，分别充当查询、键和值。如果查询来自解码器，而键和值来自编码器，那就是交叉注意力，不属于自注意力。\n\n## 可见范围\n\n编码器中的自注意力通常允许每个位置看到全部内容。生成文本的解码器则要加因果掩码，把未来位置的分数设为负无穷，经过 Softmax 后权重变为 0，避免模型在训练时偷看答案。\n\n## 与循环网络、卷积的取舍\n\n循环网络要按顺序逐步计算，相隔很远的两个词需要经过许多步才能互相影响。自注意力让任意两个位置一步相连，整条序列可以并行处理。\n\n代价是两两打分，计算量随长度的平方增长，长文本场景因此常把注意力限制在局部窗口内，或采用稀疏变体。它还不包含顺序信息：不加掩码时，打乱输入次序只会让输出跟着同样打乱，所以必须配合位置编码。注意力权重可以画出来辅助观察，但权重高不等于已经解释了模型的判断理由。\n\n## 参考\n\n- [Vaswani 等：Attention Is All You Need](https://arxiv.org/abs/1706.03762)\n- [Dive into Deep Learning：Positional Information](https://d2l.ai/chapter_attention/positional-information.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 45
+}

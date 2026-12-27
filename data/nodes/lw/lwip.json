@@ -1,0 +1,48 @@
+{
+  "id": "lwip",
+  "name": "lwIP",
+  "aliases": [
+    "轻量级 TCP/IP 协议栈",
+    "lwIP 协议栈",
+    "Lightweight IP"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "embedded-ecosystem",
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "embedded-systems",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "systems-and-networking-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "tcp",
+      "context": "提供带拥塞控制、往返时间估计和快速重传的完整 TCP。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "ipv6",
+      "context": "同时支持 IPv4 与 IPv6，含邻居发现和无状态地址配置。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "socket",
+      "context": "可选启用 BSD 风格的套接字接口，方便移植现有网络程序。"
+    }
+  ],
+  "summary": "为内存有限的嵌入式设备编写的开源 TCP/IP 协议栈。",
+  "description": "lwIP 是一个小型、独立的 TCP/IP 协议栈，最初由 Adam Dunkels 在瑞典计算机科学研究所开发，以 BSD 许可证发布。桌面系统的网络协议栈动辄占用大量内存，单片机承受不起；lwIP 的目标是在保留完整 TCP 的前提下压低内存用量，适合只有几十 KB 空闲 RAM、约 40 KB 代码空间的系统。\n\n除 IPv4、IPv6、TCP、UDP 外，它还带有 DHCP、DNS、PPP，以及 HTTP 服务器、MQTT 客户端等应用模块，可在编译时裁剪。\n\n## 三种编程接口\n\n- raw API：注册回调函数，由协议栈在事件发生时调用，开销最小，没有操作系统时只能用它；\n- 顺序式 API：调用可以阻塞，写起来更直观，需要多线程环境；\n- 套接字 API：建立在顺序式 API 之上，形式接近 BSD socket。\n\n## 最常见的坑\n\nraw API 不是线程安全的，回调和应用要与协议栈处在同一执行上下文，也不能在回调里阻塞。多线程系统里随意从别的任务调用它，往往表现为偶发死机。raw API 也不等于“原始套接字”，后者是直接收发 IP 或以太网数据。\n\n芯片厂商常附带自己的修改版，例如 ESP-IDF 中的 esp-lwip，支持的接口与上游不同，应以该厂商的文档为准。\n\n## 参考\n\n- [lwIP 源码镜像与说明](https://github.com/lwip-tcpip/lwip)\n- [lwIP 文档源文件：main_page.h](https://github.com/lwip-tcpip/lwip/blob/master/doc/doxygen/main_page.h)\n- [ESP-IDF 文档：lwIP](https://github.com/espressif/esp-idf/blob/master/docs/en/api-guides/lwip.rst)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://savannah.nongnu.org/projects/lwip/",
+  "abstraction_level": "kernel_os",
+  "popular": 28
+}

@@ -1,0 +1,40 @@
+{
+  "id": "use-after-free",
+  "name": "Use-After-Free",
+  "abbreviation": "UAF",
+  "aliases": [
+    "释放后使用",
+    "释放后重用",
+    "悬垂指针",
+    "UAF",
+    "Dangling Pointer",
+    "CWE-416"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cybersecurity-ecosystem",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "systems-programming"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "borrow-checker"
+    }
+  ],
+  "summary": "内存释放后仍经旧指针访问的内存安全缺陷。",
+  "description": "在 C、C++ 这类手动管理内存的语言里，`free` 或 `delete` 只是把内存还给分配器，并不会让已有的指针失效。仍保存旧地址的指针叫**悬垂指针**；通过它读写或调用，就是释放后使用，对应弱点编号 CWE-416。\n\n危险在于那块内存很快会被重新分给别的对象。旧指针读到的可能是别人的数据，写入则会破坏新对象。攻击者若能控制重新占位的内容，例如换掉对象中的函数指针，就可能执行任意代码；轻一些的后果是崩溃或信息泄露。常见成因包括多个指针共享对象却没说清谁负责释放、错误处理分支提前释放，以及并发时一个线程释放而另一个线程仍在使用。\n\n它的症状往往很隐蔽：内存尚未被复用时程序看起来一切正常，错误可能在很远的地方才显现。Chromium 团队统计 2015 年以来的 912 个高危及以上安全漏洞，约 70% 属于内存安全问题，其中一半是释放后使用。\n\n防范可从几方面入手：用智能指针或所有权规则明确释放责任，采用自动内存管理或 Rust 这类在编译期检查引用有效性的语言，测试时开启 AddressSanitizer。释放后把指针置空有帮助，但管不到其他副本。它与重复释放（CWE-415）相近，后者是对同一块内存释放两次；与缓冲区溢出也不同，溢出错在越过边界，这里错在时间。\n\n## 参考\n\n- [MITRE CWE-416：Use After Free](https://cwe.mitre.org/data/definitions/416.html)\n- [Chromium：Memory safety](https://www.chromium.org/Home/chromium-security/memory-safety/)\n- [Clang 文档：AddressSanitizer](https://clang.llvm.org/docs/AddressSanitizer.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "runtime_vm",
+  "popular": 34
+}

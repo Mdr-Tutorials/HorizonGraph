@@ -1,0 +1,38 @@
+{
+  "id": "slab-allocator",
+  "name": "Slab Allocator",
+  "aliases": [
+    "Slab 分配器",
+    "slab 分配机制",
+    "SLUB",
+    "SLOB",
+    "Slab Allocation"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "operating_systems",
+    "linux-gnu-ecosystem"
+  ],
+  "domains": [
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "os-mechanism"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "buddy-memory-allocation",
+      "context": "在 Linux 中向伙伴系统成页申请内存，再切成小对象供内核使用。"
+    }
+  ],
+  "summary": "为内核常用对象预留缓存、反复复用的内存分配器。",
+  "description": "Slab 分配器专门服务于内核里大量重复出现的小对象，如进程描述符、inode、网络缓冲区。Jeff Bonwick 在 1994 年的论文中介绍了这一设计，它当时用在 SunOS 5.4 内核里。\n\n## 两个问题，一种办法\n\n页分配器一次至少给一页，拿来存几十字节的结构太浪费。另一方面，许多对象带有锁、引用计数、链表头，初始化的开销可能比分配内存本身还大。\n\n它的办法是给每种对象建一个缓存。缓存向页分配器要来若干连续的页，称为一个 slab，切成等大的格子。对象释放后并不立刻还给系统，而是留在缓存里等待下次使用；需要复杂初始化的对象还能保留已构造好的状态。内存紧张时，完全空闲的 slab 再整体归还。\n\n格子大小与对象匹配，内部碎片很小。论文还提出“着色”，让不同 slab 的对象错开起始位置，减少缓存行冲突。\n\n## Linux 的三个实现\n\nLinux 曾同时维护三种接口兼容的实现：SLAB 是最早的一种；SLOB 面向内存极小的设备；SLUB 于 2007 年提出，理由之一是 SLAB 自身的缓存占用内存太多。SLOB 在 6.4 版移除，SLAB 在 6.8 版移除，现在只剩 SLUB。因此“slab”既可以指这一类设计，也可以指已被删除的那份代码，阅读旧资料时要分清。\n\n运行 slabtop 或查看 /proc/slabinfo 可以知道各缓存占用多少内存。这里说的是内核内存，应用程序的 malloc 由用户态分配器负责。\n\n## 参考\n\n- [Bonwick：The Slab Allocator（USENIX 1994 摘要页）](https://www.usenix.org/legacy/publications/library/proceedings/bos94/bonwick.html)\n- [LWN：A slab allocator (removal) update](https://lwn.net/Articles/932201/)\n- [Kernel Newbies：Linux 6.8](https://kernelnewbies.org/Linux_6.8)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "kernel_os",
+  "popular": 20
+}

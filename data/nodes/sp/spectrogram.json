@@ -1,0 +1,39 @@
+{
+  "id": "spectrogram",
+  "name": "Spectrogram",
+  "aliases": [
+    "声谱图",
+    "语谱图",
+    "时频谱图",
+    "频谱图",
+    "Sonogram"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "hardware_iot"
+  ],
+  "domains": [
+    "audio-and-speech-processing",
+    "signal-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "signal-processing-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "short-time-fourier-transform",
+      "context": "把信号切成重叠的短窗逐段变换，取其幅度或功率作为图中的亮度。"
+    }
+  ],
+  "summary": "显示信号各频率强度随时间变化的二维图像，横轴为时间，纵轴为频率。",
+  "description": "声谱图把声音画成一张图：横轴是时间，纵轴是频率，颜色深浅表示该时刻该频率有多强。普通频谱只说明一段信号整体包含哪些频率，却看不出它们何时出现；对语音和音乐而言，变化过程往往才是关键。\n\n## 怎样得到\n\n把信号切成一段段短窗，相邻窗口部分重叠，对每段加窗后做傅里叶变换，再把各段的幅度并排放在一起，这就是短时傅里叶变换的幅度图。强弱差距很大，所以通常改用分贝等对数刻度，否则较弱的成分几乎看不见。\n\n## 窗口长短的取舍\n\n窗口长，频率分得清，时间就模糊；窗口短，瞬间的爆破音看得准，相近的频率却混在一起。两者无法同时做到最好，要按目的选择。语音分析常用几十毫秒的窗口，因为在这样短的时间内，发音状态大致稳定。\n\n## 能看出什么\n\n元音呈现为几条较亮的横带，即共振峰；清辅音像散开的噪点；乐器的谐波则是等间距的平行线。除了语音，声谱图也用于鸟鸣识别、机械振动诊断和雷达信号分析。\n\n## 边界\n\n一般的声谱图只保留幅度，丢掉了相位，因此不能直接反算出原声，通常要用算法估计相位。把纵轴换成贴近听感的刻度，就得到梅尔频谱。日常所说的“频谱”和“声谱图”常被混用，严格说前者是某一时刻或整段信号的一维曲线，后者才包含时间轴。\n\n## 参考\n\n- [Julius O. Smith：Spectrograms（CCRMA）](https://ccrma.stanford.edu/~jos/mdft/Spectrograms.html)\n- [Aalto 大学：Spectrogram and the STFT](https://speechprocessingbook.aalto.fi/representations/spectrogram-and-the-stft/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 48
+}

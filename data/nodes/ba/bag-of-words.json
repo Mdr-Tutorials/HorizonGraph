@@ -1,0 +1,48 @@
+{
+  "id": "bag-of-words",
+  "name": "Bag-of-Words Model",
+  "abbreviation": "BoW",
+  "aliases": [
+    "词袋模型",
+    "词袋",
+    "Bag of Words",
+    "BoW"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "natural-language-processing",
+    "information-retrieval"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "natural-language-processing-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sparse-matrix",
+      "context": "一篇文档只含词表的一小部分词，因此通常只存非零计数。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "embeddings",
+      "context": "以可解释的高维计数表示文本，嵌入则用低维稠密向量表达语义。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "tf-idf",
+      "context": "先理解按词计数的向量，再看如何按稀有程度调整各维权重。"
+    }
+  ],
+  "summary": "忽略词序、只记录每个词出现次数的文本表示方法。",
+  "description": "把一篇文章的词全剪下来扔进袋子摇匀，再数每个词有几张纸片，剩下的就是词袋模型保留的信息。它为计算机解决了一个入门难题：文章长短不一，怎样变成长度固定的数字向量。\n\n做法是先由全部文档建立词表，词表有多少个词，向量就有多少维，每一维填该词在文档中的次数，或只填是否出现。例如词表为“我、爱、猫、狗”，“我爱猫”写成 `[1,1,1,0]`。中文没有空格，需要先分词，或者直接以字、字的组合为单位。\n\n由此得到的向量可以交给朴素贝叶斯、逻辑回归做垃圾邮件识别和情感分类，也可以比较文档之间的相似度。它计算便宜，每一维对应一个看得见的词，结果容易解释，至今仍适合作为基线。\n\n## 丢掉了什么\n\n“狗咬人”和“人咬狗”的词袋完全相同；“汽车”和“轿车”则被当成毫无关系的两维。加入 n 元片段能找回一点局部顺序，TF-IDF 能压低常见词的影响，但同义关系要靠词向量一类方法处理。词表一大，向量会变得又长又稀疏。\n\n计算机视觉借用过同样的思路：把图像局部特征聚成若干“视觉词”，再统计它们在图中的出现情况，称为视觉词袋。\n\n## 参考\n\n- [Speech and Language Processing 附录 B：Naive Bayes, Text Classification, and Sentiment](https://web.stanford.edu/~jurafsky/slp3/B.pdf)\n- [Gensim：Core Concepts](https://radimrehurek.com/gensim/auto_examples/core/run_core_concepts.html)\n- [Video Google：视觉词的早期应用（Sivic 与 Zisserman，2003）](https://www.robots.ox.ac.uk/~vgg/publications/2003/Sivic03/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 40
+}

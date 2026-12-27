@@ -1,0 +1,51 @@
+{
+  "id": "graceful-degradation",
+  "name": "Graceful Degradation",
+  "aliases": [
+    "服务降级",
+    "优雅降级",
+    "降级策略"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cloud_native",
+    "devops_tooling"
+  ],
+  "domains": [
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-systems"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "circuit-breaker",
+      "context": "依赖持续超时时停止调用它，改为立即返回预设的替代结果。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "caching",
+      "context": "下游不可用时返回稍旧的缓存内容，保住主要流程。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "feature-toggle",
+      "context": "用开关临时关闭非核心功能，把资源让给关键请求。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "load-shedding",
+      "context": "同样用于应对过载：负载丢弃直接拒绝一部分请求，服务降级则接下请求但给出质量较低的结果。"
+    }
+  ],
+  "summary": "过载或依赖故障时主动降低服务质量以保住核心功能。",
+  "description": "大促时商品页的“猜你喜欢”忽然消失，但仍能正常下单，这多半就是服务降级。它的想法是：当系统过载或某个下游出问题时，与其整体瘫痪，不如放弃次要部分，把关键功能保下来。\n\n常见做法有几类。其一是减少工作量，例如搜索只查内存里的部分数据，或换用较粗但更快的排序算法；其二是提供替代结果，例如返回缓存中的旧数据、默认值，或直接隐藏某个模块；其三是关闭非核心功能。AWS 的可靠性指南把这种思路概括为：把原本“没有它就不行”的硬依赖，改造成“没有它也能将就运行”的软依赖。\n\n它与邻近手段的分工不同。限流和负载丢弃是拒绝一部分请求，被放行的请求仍得到完整结果；熔断是停止调用出问题的依赖；降级则是回答“停了之后给用户什么”。三者常常串联使用。\n\n降级方案平时很少触发，这恰好是它的风险。谷歌的 SRE 书提醒，从不运行的代码路径往往是坏的，所以要保持逻辑简单，并定期让一小部分服务器接近过载来演练，同时监控进入降级状态的实例数量。还要事先与业务方约定哪些功能可以牺牲：支付金额、库存扣减这类数据不能用陈旧值糊弄。\n\n前端开发也用“优雅降级”一词，指网页在旧浏览器中仍能提供基本功能，与这里的服务端语境不同。\n\n## 参考\n\n- [Google SRE Book：应对级联故障](https://sre.google/sre-book/addressing-cascading-failures/)\n- [AWS 可靠性支柱 REL05-BP01：实现优雅降级](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_mitigate_interaction_failure_graceful_degradation.html)\n- [MDN 术语表：Graceful degradation](https://developer.mozilla.org/en-US/docs/Glossary/Graceful_degradation)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 35
+}

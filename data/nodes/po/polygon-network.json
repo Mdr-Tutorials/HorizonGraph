@@ -1,0 +1,58 @@
+{
+  "id": "polygon-network",
+  "name": "Polygon",
+  "aliases": [
+    "Polygon 网络",
+    "Polygon PoS",
+    "Polygon Chain",
+    "Matic Network",
+    "Matic"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "web3-blockchain-ecosystem"
+  ],
+  "domains": [
+    "blockchain-and-web3"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "blockchain-network"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "evm",
+      "context": "执行层 Bor 源自 Geth，运行与以太坊兼容的合约字节码。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "ethereum",
+      "context": "质押合约、检查点存储与官方桥合约部署在以太坊主网。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "proof-of-stake",
+      "context": "验证者在以太坊合约中锁定 POL，据此参与 Heimdall 层的共识。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "tendermint",
+      "context": "Heimdall-v2 基于 CometBFT，即 Tendermint Core 软件的延续，来达成验证者共识。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cross-chain-bridge",
+      "context": "资产经官方桥进出，提款须等对应检查点在以太坊上得到确认。"
+    }
+  ],
+  "summary": "兼容 EVM、定期向以太坊提交检查点的区块链网络，旧名 Matic。",
+  "description": "以太坊主网容量有限，繁忙时手续费高。Polygon 的思路是另开一条由自己的验证者运行的链来执行交易，再定期把状态摘要写回以太坊。项目早期叫 Matic，如今 Polygon 这个名字覆盖多种产品，日常所说的“在 Polygon 上转账”多指 Polygon PoS，官方文档现称 Polygon Chain。\n\n## 两层结构\n\n- **Bor** 是执行层，源自 Go 语言的以太坊客户端 Geth，负责打包和执行 EVM 交易。\n- **Heimdall** 是共识层，由权益证明验证者运行，选出出块者、确认区块，并把一段区块的 Merkle 根作为检查点提交到以太坊。\n\n链内交易的最终性由 Heimdall 的里程碑机制给出，几秒内即可确认；把资产提回以太坊则要等检查点。\n\n## 它是侧链，不是 Rollup\n\nethereum.org 把 Polygon PoS 列为侧链。侧链有自己的共识，要自行负责安全；提交检查点并不表示以太坊验证了其中每笔交易的执行。Rollup 则把交易数据发布到以太坊，并用欺诈证明或有效性证明约束结果，安全假设不同。\n\nPolygon zkEVM 是另一款独立产品，属于零知识 Rollup。它的主网测试版已于 2026 年 7 月 3 日停用，排序器不再出块；这不影响 Polygon PoS，两者的性质和现状都不能混为一谈。图形学里的多边形（polygon）与本词条无关。\n\n## 参考\n\n- [Polygon Docs：Polygon Chain 概览](https://docs.polygon.technology/pos/overview)\n- [ethereum.org：侧链](https://ethereum.org/developers/docs/scaling/sidechains/)\n- [Polygon 支持中心：zkEVM 停用与资金取回](https://support.polygon.technology/support/solutions/articles/82000927750-recovering-funds-from-polygon-zkevm-the-claims-interface)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://polygon.technology/",
+  "abstraction_level": "runtime_vm",
+  "popular": 45
+}

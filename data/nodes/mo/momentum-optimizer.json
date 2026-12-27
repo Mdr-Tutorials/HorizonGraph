@@ -1,0 +1,40 @@
+{
+  "id": "momentum-optimizer",
+  "name": "Momentum",
+  "aliases": [
+    "动量法",
+    "动量优化",
+    "重球法",
+    "Momentum Method",
+    "Heavy Ball Method",
+    "SGD with Momentum"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "dl-framework-ecosystem"
+  ],
+  "domains": [
+    "deep-learning",
+    "mathematical-optimization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "gradient-descent",
+      "context": "在梯度下降的每一步上累积历史梯度，用累积量代替当前梯度更新参数。"
+    }
+  ],
+  "summary": "累积历史梯度来平滑并加速下降的优化方法。",
+  "description": "梯度下降在狭长的谷地里会来回震荡：陡的方向反复越过谷底，平缓的方向又走得很慢。动量法为参数维护一个速度变量，每步先让旧速度按系数衰减，再加上当前梯度，然后沿速度方向更新。\n\n反复变号的梯度分量会相互抵消，方向一致的分量则不断累积，所以震荡减弱、平缓方向前进加快。系数越接近 1，记忆越长，惯性也越大。常见的比喻是小球滚下山坡，因此又叫重球法；它有助直觉，却解释不了系数和步长该如何选。\n\nNesterov 动量改变了求梯度的位置：先按旧速度向前试探一步，在那里计算梯度再修正，发现走过头时能更早回拉。Sutskever 等人 2013 年的研究显示，配合合适的初始化与动量安排，这类简单方法也能训练好深层网络和循环网络。\n\n不同框架的公式略有出入，例如学习率是乘在梯度上还是乘在速度上，中途调整学习率时效果会不同，迁移超参数前应核对文档。这里的动量与物理动量只是类比，和量化投资中的动量因子更没有关系。\n\n## 参考\n\n- [Sutskever 等：On the importance of initialization and momentum in deep learning（PDF）](https://www.cs.utoronto.ca/~ilya/pubs/2013/1051_2.pdf)\n- [Distill：Why Momentum Really Works](https://distill.pub/2017/momentum/)\n- [PyTorch 文档：SGD](https://docs.pytorch.org/docs/2.16/generated/torch.optim.SGD.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 32
+}

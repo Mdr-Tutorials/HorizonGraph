@@ -1,0 +1,36 @@
+{
+  "id": "apriori-algorithm",
+  "name": "Apriori Algorithm",
+  "aliases": [
+    "Apriori 关联规则算法",
+    "Apriori 算法",
+    "Apriori"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "machine-learning",
+    "data-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "machine-learning-method"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "association-rule-learning",
+      "context": "是求解关联规则挖掘的一种具体算法，靠逐层生成并剪除候选项集来找频繁项集。"
+    }
+  ],
+  "summary": "利用“频繁项集的子集必频繁”逐层找出关联规则的算法。",
+  "description": "超市的交易记录里常有“买了甲的人也买乙”这样的规律。商品有上千种时，可能的组合多到无法逐一统计。Apriori 由 Agrawal 与 Srikant 在 1994 年的 VLDB 会议上提出，用一条简单性质砍掉了大部分无用的组合。\n\n## 三个度量\n\n对规则“甲 → 乙”，支持度是同时包含甲和乙的交易所占的比例；置信度是在包含甲的交易中也包含乙的比例；提升度是二者实际同时出现的频率除以假定相互独立时的期望频率，等于 1 表示独立，大于 1 表示正相关。只看置信度会误判：若乙本来就几乎人人都买，任何规则指向它都会显得很强。\n\n## 算法步骤\n\n一个项集若频繁，它的所有子集也必然频繁；反过来，只要某个子集不频繁，整个项集就不必再数。算法先统计单个商品，再由频繁的 k-1 项集拼出 k 项候选，剪掉含有不频繁子集的候选，扫描数据库计数，直到没有新的频繁项集。最后从频繁项集中生成满足最低置信度的规则。\n\n## 代价与替代\n\n每增加一层就要再扫描一遍数据，阈值设低时候选数量仍会膨胀。FP-Growth 换了思路：把交易压缩成一棵 FP 树，直接从树中提取频繁项集，不再“先生成候选再检验”。\n\n关联规则只说明共同出现，不说明因果。算法名中的 Apriori 与贝叶斯统计的先验概率不是一回事。\n\n## 参考\n\n- [Agrawal 与 Srikant：Fast Algorithms for Mining Association Rules（VLDB 1994）](https://www.vldb.org/conf/1994/P487.PDF)\n- [Tan 等《Introduction to Data Mining》第 5 章：Association Analysis](https://www-users.cse.umn.edu/~kumar001/dmbook/ch5_association_analysis.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 30
+}

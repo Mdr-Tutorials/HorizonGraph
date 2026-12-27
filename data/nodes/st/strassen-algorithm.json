@@ -1,0 +1,41 @@
+{
+  "id": "strassen-algorithm",
+  "name": "Strassen Algorithm",
+  "aliases": [
+    "Strassen 矩阵乘法算法",
+    "施特拉森算法",
+    "斯特拉森算法",
+    "Strassen's Algorithm"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "data-structures-and-algorithms",
+    "mathematics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "algorithm"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "matrix-multiplication"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "divide-and-conquer",
+      "context": "把矩阵分成四块，递归求出 7 个子块乘积后再以加减合并。"
+    }
+  ],
+  "summary": "用 7 次而非 8 次子块乘法递归计算矩阵乘积的分治算法。",
+  "description": "按定义计算两个 n×n 矩阵的乘积需要约 n³ 次乘法。把矩阵各切成四块后递归，表面上仍要做 8 次子块乘法，展开后依旧是立方级。Volker Strassen 在 1969 年的论文《Gaussian Elimination is not Optimal》中指出，先对子块作适当的加减组合，7 次乘法就足以拼出结果。\n\n少掉的这一次会在每层递归中累积。运行时间满足 T(n)=7T(n/2)+O(n²)，解得约 O(n^2.81)，指数是以 2 为底 7 的对数。加法次数虽然增多，但矩阵加法只需平方级时间，不影响渐近阶。这一结果说明立方级并非矩阵乘法的下限，此后出现了指数更低的一系列算法，不过它们的常数过大，很少用于实际计算。\n\n## 什么时候值得用\n\n- 规模较小时，多出的加法和数据搬移会抵消收益，实现通常递归到某个阈值后就换回普通乘法，阈值随硬件和底层库而变。\n- 数值稳定性不如常规乘法，对精度敏感的计算要评估影响。\n- 稀疏或有特殊结构的矩阵，应优先利用结构本身。\n\n传统看法认为它只适合极大的方阵，且需要大量临时空间。Huang 等人 2016 年的实现把它嵌入高性能 DGEMM 的打包过程，在不另加工作区的情况下，对较小和非方形的矩阵也获得了加速。\n\n## 参考\n\n- [Cornell CS 4820 讲义：Strassen Matrix Multiplication](https://www.cs.cornell.edu/courses/cs4820/2026sp/notes/matrix%20notes.pdf)\n- [Huang 等：Implementing Strassen’s Algorithm with BLIS](https://arxiv.org/abs/1605.01078)\n- [TAMU CSCE 411 课件：Strassen 的实际限制](https://people.engr.tamu.edu/andreas-klappenecker/csce411-s17/csce411-set4b.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 40
+}

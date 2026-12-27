@@ -1,0 +1,53 @@
+{
+  "id": "kubernetes-ingress",
+  "name": "Kubernetes Ingress",
+  "aliases": [
+    "Ingress 入口资源",
+    "Kubernetes 入口资源",
+    "Ingress 资源",
+    "K8s Ingress"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "kubernetes-ecosystem",
+    "cloud_native"
+  ],
+  "domains": [
+    "containerization",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "container-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "kubernetes"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "kubernetes-service",
+      "context": "Ingress 规则的后端通常是 Service，匹配到的请求会转发给它。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "http",
+      "context": "规则依据 HTTP 请求的主机名和路径来选择后端。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "tls",
+      "context": "可引用保存证书的 Secret，在入口处终止 TLS 连接。"
+    }
+  ],
+  "summary": "声明集群外 HTTP/HTTPS 请求如何路由到 Service 的对象。",
+  "description": "集群里有十几个 Web 服务时，给每个服务单独申请一个外部负载均衡器既费钱又难管理。Ingress 允许在一个入口后面写路由规则，例如 shop.example.com 转给商城服务，/api 开头的路径转给接口服务。\n\n它只是一份声明，记录主机名、路径、目标 Service 和可选的 TLS 证书，本身不处理流量。集群中必须另外运行 Ingress 控制器，由它读取规则并配置真正的代理或负载均衡器；只创建 Ingress 而没有控制器，不会产生任何效果。一个集群可以装多个控制器，用 ingressClassName 指明由谁负责。\n\n它的适用范围只有 HTTP 和 HTTPS。要暴露数据库这类使用其他协议的服务，一般改用 NodePort 或 LoadBalancer 类型的 Service。重写路径、限流等功能不在 Ingress 规范内，各控制器往往用自己的注解实现，所以换控制器时配置未必能直接沿用。\n\nIngress API 自 Kubernetes 1.19 起稳定，目前已冻结：官方没有移除它的计划，但也不再增加功能，并推荐改用 Gateway API。\n\n## 参考\n\n- [Kubernetes：Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/)\n- [Kubernetes：Ingress 控制器](https://kubernetes.io/docs/concepts/services-networking/ingress-controllers/)\n- [Kubernetes：Gateway API](https://kubernetes.io/docs/concepts/services-networking/gateway/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://kubernetes.io/docs/concepts/services-networking/ingress/",
+  "abstraction_level": "framework_library",
+  "popular": 36
+}

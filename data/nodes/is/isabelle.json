@@ -1,0 +1,40 @@
+{
+  "id": "isabelle",
+  "name": "Isabelle",
+  "aliases": [
+    "Isabelle 证明助手",
+    "Isabelle/HOL",
+    "Isabelle 定理证明器"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "formal-methods"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "formal-verification-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "theorem-prover"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "smt-solver",
+      "context": "Isabelle/HOL 能把目标交给外部的 SMT 求解器，再在自己的内核中重建证明。"
+    }
+  ],
+  "summary": "通用的交互式证明助手，最常用的形态是基于高阶逻辑的 Isabelle/HOL。",
+  "description": "Isabelle 是一个证明助手：人用形式语言写下定义和命题，再与工具协作，一步步得到由机器检查过的证明。它最初由剑桥大学和慕尼黑工业大学开发，主要用于数学证明的形式化，以及验证软硬件、编程语言和协议的性质。\n\n## 一个框架，多种逻辑\n\n“通用”是指 Isabelle 本身只提供一套很小的元逻辑 Isabelle/Pure，具体的逻辑再定义在它上面。日常所说的 Isabelle 大多指其中的 Isabelle/HOL，它采用高阶逻辑，附带归纳定义、递归函数、数据类型等规约手段和大量现成理论。\n\n证明通常用 Isar 语言书写，结构接近数学论文，人也能读懂。繁琐的步骤可以交给自动化：化简器处理等式，经典推理器串起较长的推理链，Sledgehammer 则调用外部证明器寻找线索。可执行的规约还能导出为 SML、OCaml、Haskell 或 Scala 代码。\n\n## 可信在哪里\n\nIsabelle 沿用 LCF 的做法：定理只能经由内核提供的推理规则产生，用户编写的证明策略即使有错，也不会造出假定理。不过内核只保证“证明符合规约”，规约是否写对了真实需求，仍要靠人审查。seL4 微内核的规约与证明就写在 Isabelle/HOL 中。\n\n## 参考\n\n- [Isabelle：Overview](https://isabelle.in.tum.de/overview.html)\n- [Isabelle 主页](https://isabelle.in.tum.de/)\n- [seL4 的规约与证明仓库 l4v](https://github.com/seL4/l4v)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://isabelle.in.tum.de/",
+  "abstraction_level": "application_tool",
+  "popular": 30
+}

@@ -1,0 +1,41 @@
+{
+  "id": "tile-based-rendering",
+  "name": "Tile-Based Rendering",
+  "abbreviation": "TBR",
+  "aliases": [
+    "基于图块的渲染",
+    "分块渲染",
+    "瓦片式渲染",
+    "TBR",
+    "Tiled Rendering"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot",
+    "graphics_gaming"
+  ],
+  "domains": [
+    "graphics",
+    "real-time-rendering",
+    "computer-architecture"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "real-time-rendering-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "rasterization",
+      "context": "先统计各图元落入哪些图块，再逐块完成光栅化与着色。"
+    }
+  ],
+  "summary": "把画面切成小块并在片上内存逐块绘制的 GPU 架构。",
+  "description": "手机 GPU 与系统共用内存，反复读写颜色和深度既慢又耗电。基于图块的渲染把帧缓冲拆成许多小矩形，让每一块的中间结果尽量留在芯片内部的高速存储里，画完才写回主存。\n\n## 两遍处理\n\n第一遍处理几何并分箱，记录每个三角形会影响哪些图块；第二遍按图块取出相关图元，做光栅化和着色。与之相对的立即模式 GPU 收到图元便向整个画面绘制。图块尺寸由硬件决定，附件格式越宽、采样数越多，每像素占用越大，图块可能被迫变小。\n\n## TBDR 多了什么\n\nPowerVR 与苹果 GPU 采用的基于图块的延迟渲染（TBDR）更进一步：先对一个图块内的全部几何做可见性判断，再只为看得见的部分着色，从而减少不透明物体的重复绘制。这里“延迟”的是硬件着色时机；软件层面的延迟渲染是先写几何缓冲、后算光照，两者名字相近，解决的问题不同。\n\n## 对开发者的影响\n\n在 Vulkan 里，不需要旧内容就把附件加载操作设为清除或忽略，用完即弃的深度可以不存回内存。中途频繁切换渲染目标会迫使数据在片上与主存之间往返，抵消架构优势。\n\n## 参考\n\n- [Vulkan Guide：Tile Based Rendering 最佳实践](https://docs.vulkan.org/guide/latest/tile_based_rendering_best_practices.html)\n- [Imagination：Tile-Based Deferred Rendering](https://docs.imgtec.com/starter-guides/powervr-architecture/html/topics/tile-based-deferred-rendering-index.html)\n- [Apple：面向 Apple GPU 与 TBDR 调整应用](https://developer.apple.com/documentation/metal/tailor-your-apps-for-apple-gpus-and-tile-based-deferred-rendering)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 22
+}

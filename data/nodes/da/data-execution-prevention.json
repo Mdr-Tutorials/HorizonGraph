@@ -1,0 +1,51 @@
+{
+  "id": "data-execution-prevention",
+  "name": "Data Execution Prevention",
+  "abbreviation": "DEP",
+  "aliases": [
+    "数据执行保护",
+    "数据执行防护",
+    "DEP",
+    "NX 位",
+    "NX Bit",
+    "No-Execute Bit",
+    "XD 位",
+    "Execute Disable Bit",
+    "不可执行内存"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "operating_systems",
+    "hardware_iot",
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "operating-systems",
+    "computer-architecture"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "page-table",
+      "context": "借助页表项中的不可执行位，按页标出哪些内存不允许取指。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "return-oriented-programming",
+      "context": "返回导向编程正是为绕过数据页不可执行而出现，先懂前者才能理解它的动机。"
+    }
+  ],
+  "summary": "把数据所在内存页标为不可执行，阻止注入代码运行的防护机制。",
+  "description": "早期的溢出攻击很直接：把机器指令当作数据写进栈里，再让程序跳过去执行。之所以可行，是因为处理器不区分内存中的内容是数据还是代码。数据执行保护（DEP）补上这一区分：栈、堆等存放数据的页被标为不可执行，一旦从那里取指就触发异常，进程通常随之终止。\n\n## 软硬件分工\n\n硬件提供标记和检查。AMD 称为 NX（不可执行）位，Intel 称为 XD（执行禁用）位，在 64 位 x86 上位于页表项的第 63 位。操作系统决定哪些页要标记，并处理异常。微软从 Windows XP SP2 起使用 DEP 这一名称；Linux、OpenBSD 等系统有同类机制，常见说法还有 NX、W^X（可写与可执行二选一）。所以 NX 位是硬件支撑，DEP 是由系统落实的防护。\n\n## 即时编译的麻烦\n\nJavaScript 引擎、JVM 要在运行时生成机器码，同一块内存要先写入、后执行，与“数据页不可执行”直接冲突。较稳妥的做法是先以可写方式写入，再改为可执行并取消写权限，避免两种权限同时存在。\n\n## 挡不住什么\n\nDEP 只阻止执行“新注入的”代码。攻击者可以改用程序里已有的指令片段，返回导向编程就是为此而生。微软也说明它不是全面防御。通常要与地址空间布局随机化配合，让现成代码的位置难以预测；内存越界本身仍要靠修复代码或使用内存安全的语言解决。\n\n## 参考\n\n- [Microsoft Learn：Data Execution Prevention](https://learn.microsoft.com/en-us/windows/win32/memory/data-execution-prevention)\n- [Microsoft：Windows XP SP2 内存保护技术](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-xp/bb457155(v=technet.10))\n- [PaX：NOEXEC 设计文档](https://pax.grsecurity.net/docs/noexec.txt)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "kernel_os",
+  "popular": 32
+}

@@ -1,0 +1,38 @@
+{
+  "id": "symbolic-link",
+  "name": "Symbolic Link",
+  "aliases": [
+    "符号链接",
+    "软链接",
+    "符号连接",
+    "Symlink",
+    "Soft Link"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "operating_systems",
+    "linux-gnu-ecosystem"
+  ],
+  "domains": [
+    "operating-systems",
+    "command-line-tools"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "os-mechanism"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "file-system"
+    }
+  ],
+  "summary": "内容为另一条路径的特殊文件，访问时被解析到目标。",
+  "description": "符号链接是一种特殊文件，里面存的不是数据，而是另一个文件或目录的路径。程序打开它时，系统会读出这条路径并转到目标，所以多数程序感觉不到中间隔了一层。常见用途是给版本目录起固定的名字，例如让 `current` 指向正在使用的那个版本，升级时只改链接。\n\n在 Unix 类系统上用 `ln -s 目标 链接名` 创建。Windows 也从 Vista 起在 NTFS 上支持符号链接。\n\n## 与硬链接的区别\n\n硬链接是同一个 inode 的又一个目录项，几个名字地位相同，删掉其中一个，文件仍在。符号链接指向的是名字而不是文件本身，由此带来三点差异：它可以跨文件系统，可以指向目录，也可以指向根本不存在的路径。目标被删除或改名后，链接就悬空了，打开时会报“文件不存在”。硬链接不能跨文件系统，通常也不允许指向目录，以免目录树出现环。\n\n使用时注意相对路径：链接里写的相对路径以链接所在的目录为起点，而不是当前工作目录。链接还可能首尾相接形成循环，Linux 解析一条路径时最多跟随 40 个符号链接，超过就返回 `ELOOP`。高权限程序若不加检查地跟随他人创建的链接，可能误改别的文件，这是一类常见的安全漏洞。\n\n## 参考\n\n- [Linux man-pages：symlink(7)](https://man7.org/linux/man-pages/man7/symlink.7.html)\n- [Linux man-pages：path_resolution(7)](https://man7.org/linux/man-pages/man7/path_resolution.7.html)\n- [Microsoft Learn：Symbolic Links](https://learn.microsoft.com/en-us/windows/win32/fileio/symbolic-links)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "kernel_os",
+  "popular": 42
+}

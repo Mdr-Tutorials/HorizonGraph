@@ -1,0 +1,59 @@
+{
+  "id": "aws-cdk",
+  "name": "AWS Cloud Development Kit",
+  "aliases": [
+    "AWS 云开发工具包",
+    "AWS CDK"
+  ],
+  "abbreviation": "AWS CDK",
+  "type": "tool",
+  "ecosystems": [
+    "iac-ecosystem",
+    "public-cloud-ecosystem"
+  ],
+  "domains": [
+    "cloud-infrastructure",
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "aws"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "iac"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "aws-cloudformation",
+      "context": "CDK 程序先合成为 CloudFormation 模板，再由后者创建和更新资源。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "typescript",
+      "context": "核心库以 TypeScript 编写，再由 jsii 生成其他语言的绑定。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "pulumi"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "terraform"
+    }
+  ],
+  "summary": "用通用编程语言定义 AWS 资源并经 CloudFormation 部署的开源工具。",
+  "description": "手写 CloudFormation 模板描述一套网络加服务，动辄数百行，重复结构也难以复用。AWS CDK 让开发者用 TypeScript、JavaScript、Python、Java、C# 或 Go 写出同样的内容，可以使用循环、函数、类和单元测试。\n\n## 从代码到资源\n\n程序运行后并不直接调用云接口创建资源，而是“合成”出 CloudFormation 模板，部署、回滚和状态记录都由 CloudFormation 完成。首次在某个账号与地域使用前，还要执行一次引导（bootstrap），预先创建存放部署文件的存储桶、镜像仓库和角色。\n\n## 三层构件\n\n基本单位叫构件（construct）：\n\n- L1 与 CloudFormation 资源一一对应，没有额外抽象。\n- L2 仍对应单个资源，但带有合理默认值和授权等辅助方法，使用最多。\n- L3 又称模式，把多个资源组合成一套常见架构，例如带负载均衡的 Fargate 服务。\n\n抽象层次越高写得越少，也越需要查看合成结果，确认实际会创建什么、授予了哪些权限。\n\n## 与同类工具的区别\n\nTerraform 主要使用自己的声明式语言，面向多家厂商。Pulumi 同样采用通用语言，但自带部署引擎和状态管理。AWS CDK 以 AWS 为目标，因而继承 CloudFormation 的能力，也受其限制。\n\n## 参考\n\n- [AWS：What is the AWS CDK?](https://docs.aws.amazon.com/cdk/v2/guide/home.html)\n- [AWS：AWS CDK Constructs](https://docs.aws.amazon.com/cdk/v2/guide/constructs.html)\n- [AWS：AWS CDK bootstrapping](https://docs.aws.amazon.com/cdk/v2/guide/bootstrapping.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://aws.amazon.com/cdk/",
+  "abstraction_level": "application_tool",
+  "popular": 36
+}

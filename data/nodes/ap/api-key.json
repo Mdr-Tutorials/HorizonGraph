@@ -1,0 +1,36 @@
+{
+  "id": "api-key",
+  "name": "API Key",
+  "aliases": [
+    "API 密钥",
+    "接口密钥",
+    "API 访问密钥"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "api-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "oauth",
+      "context": "只需识别调用项目时用密钥较简单；要代表用户并限定授权范围时宜用 OAuth。"
+    }
+  ],
+  "summary": "随请求提交、供服务方识别调用者的一串密钥。",
+  "description": "API 密钥是服务方签发给开发者的一段字符串，调用接口时带上它，服务方就知道请求算在谁的账上。它主要用于识别调用项目、统计用量、计费和限流，因为接入简单，在地图、天气、大模型等开放接口中很常见。\n\n## 它证明了什么\n\n密钥认的是“谁持有这串字符”，不是“谁在操作”。以 Google Cloud 为例，标准 API 密钥只把请求关联到项目，不标识任何主体，因此无法据此做细粒度的权限检查；绑定服务账号的密钥则会以该账号的身份执行请求。不同厂商赋予密钥的权力差别很大，使用前要看清文档。\n\n如果应用需要代表最终用户访问数据，应采用 OAuth 一类能够限定范围、有效期并允许用户撤回的授权方式。\n\n## 常见事故与做法\n\n任何拿到密钥的人都能冒用，泄露往往来自几处疏忽：\n\n- 写进前端代码、移动应用安装包，或提交到代码仓库。\n- 放在 URL 查询参数中，随日志、浏览器历史流出。用请求头传递更稳妥。\n- 多个应用共用一把，出事后不敢吊销。\n\n相应的办法是让密钥留在服务端，为每个应用单独签发，限制可调用的接口和来源，定期轮换，并删除不再使用的密钥。OWASP 也提醒，发给第三方客户端的密钥较易失窃，不宜单靠它保护敏感资源。\n\n## 参考\n\n- [Google Cloud：管理 API 密钥的最佳做法](https://docs.cloud.google.com/docs/authentication/api-keys-best-practices)\n- [Google Cloud：管理 API 密钥](https://docs.cloud.google.com/docs/authentication/api-keys)\n- [OWASP：REST 安全速查表](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 58
+}

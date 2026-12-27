@@ -1,0 +1,55 @@
+{
+  "id": "package-manager",
+  "name": "Package Manager",
+  "aliases": [
+    "包管理器",
+    "软件包管理器",
+    "包管理工具",
+    "Package Management System",
+    "软件包管理系统"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "devops_tooling",
+    "languages_runtimes"
+  ],
+  "domains": [
+    "developer-environments",
+    "programming-languages",
+    "software-supply-chain"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "developer-environment-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "semantic-versioning",
+      "context": "许多语言级包管理器按语义化版本规则，判断哪些新版本落在允许范围内。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dependency-lockfile",
+      "context": "把解析出的确切版本写入锁文件，使他人和 CI 安装到相同的依赖。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "component-dependency-graph",
+      "context": "安装前展开直接与间接依赖，找出一组互相兼容的版本。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "dependency-hell",
+      "context": "版本冲突在包管理器为整组依赖求解时暴露出来，了解它的工作方式是理解困境的前提。"
+    }
+  ],
+  "summary": "自动下载、安装、升级和卸载软件包，并处理依赖的工具。",
+  "description": "手动装一个软件，要先找到下载地址，再发现它还需要另外三个库，而其中一个版本又不对。包管理器把这些事自动化：给出名字，它就从仓库取回软件包，连同所需的依赖一起装好，并记下装了什么，方便日后升级或卸载。\n\n## 由哪些部分组成\n\n- 软件包：打包好的文件，加上名称、版本、依赖等元数据。\n- 仓库：集中存放软件包的服务器，例如 npm 的公共 registry。\n- 客户端：解析依赖、下载、校验并安装的程序。\n\n依赖解析是其中最难的一步。甲包要求丙包 1.x，乙包要求丙包 2.x 时，各工具的处理并不相同：Cargo 会让两个互不兼容的版本同时进入构建，npm 也可以把它们装在不同的目录层级；而 pip 在一个环境里只能装一个版本，选不出都能接受的版本就会报告冲突。\n\n## 两个层次\n\n系统级工具管理整台机器上的软件。Debian 中，底层的 dpkg 负责处理单个软件包，上层的 APT 负责从仓库获取并补齐依赖。它们通常需要管理员权限，软件由发行版统一打包和测试。\n\n语言级工具管理某个项目用到的库，例如 JavaScript 的 npm、Rust 的 Cargo。依赖写在项目自己的清单文件里，不同项目可以使用不同版本。Cargo.toml 描述大致需求，Cargo.lock 记录确切结果，两者配合才能让别人重现同样的安装。\n\n两类工具混用容易互相覆盖文件，所以常把语言依赖装进项目目录或虚拟环境。\n\n## 边界与风险\n\n包管理器不等于应用商店，后者还包含审核、支付与展示。它也不能保证软件包安全：安装脚本可以执行任意代码，仿冒包名和依赖混淆都是已有的攻击方式。固定版本、核对校验和与来源，仍要由使用者把关。\n\n## 参考\n\n- [Cargo Book：Dependency Resolution](https://doc.rust-lang.org/cargo/reference/resolver.html)\n- [Cargo Book：Cargo.toml vs Cargo.lock](https://doc.rust-lang.org/cargo/guide/cargo-toml-vs-cargo-lock.html)\n- [Debian FAQ：Debian 软件包管理工具](https://www.debian.org/doc/manuals/debian-faq/pkgtools.en.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "application_tool",
+  "popular": 58
+}

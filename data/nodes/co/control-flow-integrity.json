@@ -1,0 +1,36 @@
+{
+  "id": "control-flow-integrity",
+  "name": "Control-Flow Integrity",
+  "aliases": [
+    "控制流完整性",
+    "控制流完整性保护"
+  ],
+  "abbreviation": "CFI",
+  "type": "concept",
+  "ecosystems": [
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "compilers"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "control-flow-analysis",
+      "context": "需预先分析出合法的跳转与调用目标，作为运行时检查的依据。"
+    }
+  ],
+  "summary": "运行时检查跳转目标，阻止攻击者劫持执行流程。",
+  "description": "内存破坏漏洞常被用来改写函数指针或返回地址，让程序跳到攻击者选定的位置。数据执行保护禁止运行注入的代码后，攻击者改为拼接程序中已有的代码片段。控制流完整性针对的正是这一步：无论内存怎样被改，执行路径都不得偏离事先确定的控制流图。\n\n这个概念由 Abadi、Budiu、Erlingsson 与 Ligatti 在 2005 年的论文中提出，当时通过改写机器码加入检查。\n\n## 前向与后向\n\n- 前向边指间接调用和跳转，目标在运行时才知道。Clang 在编译链接时收集类型信息，调用前核对目标函数的类型是否相符；Windows 的 Control Flow Guard 也属于这一方向。\n- 后向边指函数返回。影子栈另存一份返回地址，返回时与普通栈上的值比较，不一致就报错。\n\nIntel CET 把两者做进处理器：影子栈保护返回地址，间接分支跟踪（IBT）要求间接跳转落在编译器标记过的位置。\n\n## 保护有多强\n\n关键在于“允许集合”的大小。检查粒度粗时，攻击者仍可在合法目标之间挑选可用的函数。另外，CFI 不修复漏洞本身，也不阻止只篡改数据、不改变流程的攻击，应与内存安全语言、地址随机化等措施配合。启用时还要考虑兼容性，Clang 的多数方案就依赖链接时优化。\n\n## 参考\n\n- [Microsoft Research：Control-Flow Integrity（论文主页）](https://www.microsoft.com/en-us/research/publication/control-flow-integrity/)\n- [Clang 文档：Control Flow Integrity](https://clang.llvm.org/docs/ControlFlowIntegrity.html)\n- [Linux 内核文档：CET Shadow Stack](https://docs.kernel.org/arch/x86/shstk.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "runtime_vm",
+  "popular": 16
+}

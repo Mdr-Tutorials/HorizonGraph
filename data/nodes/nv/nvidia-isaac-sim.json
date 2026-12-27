@@ -1,0 +1,56 @@
+{
+  "id": "nvidia-isaac-sim",
+  "name": "NVIDIA Isaac Sim",
+  "aliases": [
+    "Isaac Sim",
+    "NVIDIA Isaac Sim 机器人仿真平台",
+    "Isaac Sim 仿真器"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "robotics-ecosystem",
+    "gpu-computing"
+  ],
+  "domains": [
+    "robotics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-and-content-tool"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "nvidia"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "nvidia-omniverse",
+      "context": "构建在 Omniverse 的库与 Kit SDK 之上，编译时需要下载对应组件。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "physx",
+      "context": "可选用 PhysX 作为物理后端，计算刚体、关节与接触。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "ros-2",
+      "context": "通过 ROS 桥接发布传感器数据、接收控制指令，用来验证外部机器人软件。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "urdf",
+      "context": "提供导入流程，把 URDF 机器人模型转换为 USD 场景资产。"
+    }
+  ],
+  "summary": "NVIDIA 基于 Omniverse 的机器人仿真与合成数据平台。",
+  "description": "在真机上反复试错既慢又危险，还很难拿到带标注的数据。Isaac Sim 是 NVIDIA 推出的仿真应用，让开发者在虚拟场景里搭建机器人、模拟物理与传感器，再把软件拿到真机上验证。\n\n## 工作流程\n\n机器人模型可以从 URDF、MJCF 或 CAD 导入，并统一转换为 USD 场景。随后为资产配置材质、关节和碰撞属性，加入相机、激光雷达等传感器。物理计算可使用 PhysX 或 Newton，画面由 RTX 渲染。常见产出有两类：一是带标签的合成数据，用于训练感知模型；二是软件在环或硬件在环测试，即通过 ROS 2 连接真实的控制程序，观察它在仿真中的表现。\n\n## 几个相近的名字\n\nIsaac Lab 是建立在 Isaac Sim 平台上的机器人学习框架，提供强化学习、模仿学习所需的环境与训练接口。Isaac Gym 是更早的独立预览版，官方已标注为不再支持的旧软件，并建议改用 Isaac Lab。\n\n仓库中的源代码采用 Apache 2.0 许可，但 Omniverse Kit SDK 和 NVIDIA 提供的资产另有条款，不能笼统地当作全部开源。仿真与现实之间的摩擦、延迟和传感器噪声差异仍然存在，仿真通过不等于真机可用。\n\n## 参考\n\n- [Isaac Sim 官方文档](https://docs.isaacsim.omniverse.nvidia.com/latest/index.html)\n- [Isaac Sim 源码仓库与许可说明](https://github.com/isaac-sim/IsaacSim)\n- [NVIDIA：Isaac Gym 停止支持说明](https://developer.nvidia.com/isaac-gym)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://developer.nvidia.com/isaac/sim",
+  "abstraction_level": "application_tool",
+  "popular": 42
+}

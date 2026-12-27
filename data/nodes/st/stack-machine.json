@@ -1,0 +1,38 @@
+{
+  "id": "stack-machine",
+  "name": "Stack Machine",
+  "aliases": [
+    "栈式机器",
+    "栈式虚拟机",
+    "堆栈机",
+    "基于栈的虚拟机",
+    "Stack-Based Virtual Machine"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "compilers",
+    "computer-architecture"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-mechanism"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "stack",
+      "context": "操作数栈按后进先出存取，指令隐式地从栈顶取操作数并压回结果。"
+    }
+  ],
+  "summary": "用操作数栈存放中间值、指令从栈顶取数并压回结果的计算机器模型。",
+  "description": "栈式机器是一种指令执行模型：运算所需的操作数不写在指令里，而是默认位于一个操作数栈的顶部。执行加法时，机器弹出两个值，相加后把结果压回去。\n\n计算 `a + b * c` 时，指令序列大致是：压入 a，压入 b，压入 c，乘，加。编译器只要按后序遍历表达式树就能得到这个序列，不必考虑变量该放进哪个寄存器。\n\n## 与寄存器式虚拟机的取舍\n\n寄存器式虚拟机的指令要写明操作数的位置，单条指令更长，但省去了许多压栈和弹栈，指令条数更少。Lua 5.0 就从栈式改为寄存器式。2005 年的一项研究把 Java 字节码翻译成寄存器形式，执行的指令平均减少 47% 以上，代码体积增加约 25%。这类数字与解释器的分派方式和测试程序有关，不能当成普遍结论。\n\n## 容易混淆的地方\n\n- Java 虚拟机和 WebAssembly 都以操作数栈描述指令语义，但具体实现可以再编译成使用物理寄存器的机器码，\"栈式\"说的是指令集的样子，不是硬件必须照做的方式。\n- 操作数栈保存的是表达式的中间值，调用栈保存的是函数调用的现场，两者职责不同。Java 虚拟机的每个栈帧里都有一个自己的操作数栈。\n- 下推自动机也带栈，但它是识别语言的理论模型，并不用来描述算术指令。\n\n## 参考\n\n- [Java 虚拟机规范 SE 21：第 2 章（操作数栈）](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html)\n- [Shi 等：Virtual Machine Showdown: Stack Versus Registers（VEE 2005）](https://www.usenix.org/legacy/events/vee05/full_papers/p153-yunhe.pdf)\n- [The Implementation of Lua 5.0](https://www.lua.org/doc/jucs05.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "runtime_vm",
+  "popular": 30
+}

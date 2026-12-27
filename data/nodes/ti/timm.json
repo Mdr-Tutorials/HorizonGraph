@@ -1,0 +1,57 @@
+{
+  "id": "timm",
+  "name": "timm",
+  "aliases": [
+    "timm 图像模型库",
+    "PyTorch Image Models",
+    "pytorch-image-models"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "python-ecosystem",
+    "dl-framework-ecosystem",
+    "open-source-ai-ecosystem"
+  ],
+  "domains": [
+    "computer-vision",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-data-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "vision-transformer",
+      "context": "收录 ViT 及多种衍生结构，并附带可直接加载的预训练权重。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "resnet",
+      "context": "提供 ResNet 及 ResNet-RS、SEResNet 等变体的统一实现。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "pytorch"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "torchvision"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "imagenet",
+      "context": "仓库说明其自训权重以 ImageNet 训练为主，因而涉及该数据集的使用条款。"
+    }
+  ],
+  "summary": "集中提供图像骨干网络、预训练权重与训练脚本的 PyTorch 库。",
+  "description": "timm 是 PyTorch Image Models 的简称，由 Ross Wightman 发起，仓库现位于 Hugging Face 组织之下。视觉论文的官方实现风格各异，权重格式也不统一；timm 用同一套接口重写或收录这些骨干网络，换模型往往只需改一个名称字符串。\n\n典型用法是 `timm.create_model('resnet50', pretrained=True, num_classes=10)`：前两个参数取得结构与权重，最后一个替换分类头以便微调。把 `num_classes` 设为 0 则去掉分类头，得到池化后的特征；需要检测或分割所用的多尺度特征图时，可用特征提取模式构造模型。除模型外，它还包含优化器、学习率调度、数据增强以及完整的训练与验证脚本，官方文档称附带的预训练模型超过 700 个。\n\n它提供的是骨干与分类训练，不含检测框架或标注工具，这些要由上层库完成。加载权重时还应使用与之匹配的输入尺寸、归一化参数和插值方式，否则精度会偏离公布值。\n\n许可需分开看：代码为 Apache 2.0，权重则因训练数据与来源不同而各有限制，README 特别提醒 ImageNet 权重用于商业产品前应咨询法律意见。\n\n## 参考\n\n- [timm 官方文档](https://huggingface.co/docs/timm/index)\n- [timm：特征提取](https://huggingface.co/docs/timm/feature_extraction)\n- [pytorch-image-models 仓库与许可说明](https://github.com/huggingface/pytorch-image-models)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://huggingface.co/docs/timm/index",
+  "abstraction_level": "framework_library",
+  "popular": 30
+}

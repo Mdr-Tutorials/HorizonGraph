@@ -1,0 +1,45 @@
+{
+  "id": "multi-agent-reinforcement-learning",
+  "name": "Multi-Agent Reinforcement Learning",
+  "aliases": [
+    "多智能体强化学习",
+    "多代理强化学习",
+    "Multi-Agent RL"
+  ],
+  "abbreviation": "MARL",
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "reinforcement-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "reinforcement-learning-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "reinforcement-learning"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "game-theory",
+      "context": "以马尔可夫博弈和扩展式博弈刻画多个学习者的相互影响，并借均衡概念说明什么算学好了。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "actor-critic",
+      "context": "MADDPG 一类算法让评论家在训练时参考其他智能体的动作策略，各演员则分别学习自己的策略。"
+    }
+  ],
+  "summary": "多个智能体在同一环境中交互并各自学习策略的强化学习。",
+  "description": "单智能体强化学习假定环境规律固定，学习者只需适应它。多智能体强化学习（MARL）研究同一环境里有多个决策者的情形：每一方得到的结果都取决于其他各方的行动，而其他各方也在学习。按利益关系，任务可分为完全合作、完全竞争以及两者混合。\n\n## 难在哪里\n\n从某个智能体的角度看，队友和对手的策略不断变化，环境因此是非平稳的，直接套用 Q 学习会失去稳定的学习目标；策略梯度的方差则会随智能体数量增加而变大。如果干脆把所有智能体合并成一个决策者，又要面对庞大的联合动作空间，还要假设执行时能随时通信。\n\n常见折中是“集中训练、分散执行”：在仿真中训练时允许使用全局状态，部署后每个智能体只看自己的局部观测。QMIX 用网络把各智能体的价值组合成联合价值，并约束组合关系单调，使各自选择的最优动作与联合最优保持一致；MADDPG 把同样的思路用在演员—评论家结构上。\n\n## 不要与智能体编排混淆\n\n大语言模型应用中的“多智能体”多指若干代理分工、传递消息和调用工具，通常并不在运行中通过奖励更新策略。MARL 的重点是学习过程本身。\n\n## 参考\n\n- [Zhang 等：Multi-Agent Reinforcement Learning: A Selective Overview of Theories and Algorithms](https://arxiv.org/abs/1911.10635)\n- [Lowe 等：Multi-Agent Actor-Critic（MADDPG）](https://arxiv.org/abs/1706.02275)\n- [Rashid 等：QMIX](https://arxiv.org/abs/1803.11485)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 40
+}

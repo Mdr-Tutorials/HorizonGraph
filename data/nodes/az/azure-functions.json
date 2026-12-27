@@ -1,0 +1,44 @@
+{
+  "id": "azure-functions",
+  "name": "Azure Functions",
+  "aliases": [
+    "Azure 函数服务",
+    "Azure 函数",
+    "Microsoft Azure Functions"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "public-cloud-ecosystem",
+    "edge-serverless-ecosystem"
+  ],
+  "domains": [
+    "cloud-infrastructure"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cloud-and-infra-service"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "azure"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "microsoft"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "function-as-a-service"
+    }
+  ],
+  "summary": "微软 Azure 的函数计算服务，由事件触发代码并按计划伸缩。",
+  "description": "开发者写一段响应事件的代码，Azure Functions 负责准备运行环境、在事件到来时调用它，并随负载增减实例。文件上传、定时器、HTTP 请求、消息队列和数据库变更都可以成为触发源。\n\n## 触发器与绑定\n\n每个函数只有一个触发器，决定它何时运行；另外可以声明若干输入或输出绑定，让平台代为读取数据或写出结果，省去连接代码。官方支持 C#、Java、JavaScript、PowerShell、Python 和 Go，其他语言可通过自定义处理程序接入。\n\n## 托管计划影响很大\n\n同一份代码放在不同计划下，伸缩方式、超时和费用都不同。官方目前推荐 Flex Consumption 计划作为按用量付费的选择；Premium 计划保留预热实例，用来缩短空闲后的启动等待；Dedicated 计划运行在已有的 App Service 资源上；也可以部署到 Container Apps。早期的 Consumption 计划已被标为旧版，资料中关于其限制的说法不宜直接套用到新应用。\n\n## 有状态流程\n\n普通函数不应依赖实例内存保存状态。需要多步编排时，可使用扩展 Durable Functions，用代码写出协调逻辑，由运行时保存检查点并在中断后恢复，定位上接近 AWS 的 Step Functions，只是流程以代码而非状态机文档表达。\n\n## 参考\n\n- [Microsoft Learn：Azure Functions overview](https://learn.microsoft.com/en-us/azure/azure-functions/functions-overview)\n- [Microsoft Learn：Triggers and bindings in Azure Functions](https://learn.microsoft.com/en-us/azure/azure-functions/functions-triggers-bindings)\n- [Microsoft Learn：Durable Functions overview](https://learn.microsoft.com/en-us/azure/durable-task/durable-functions/durable-functions-overview)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://azure.microsoft.com/en-us/products/functions/",
+  "abstraction_level": "application_tool",
+  "popular": 42
+}

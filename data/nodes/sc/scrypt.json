@@ -1,0 +1,42 @@
+{
+  "id": "scrypt",
+  "name": "scrypt",
+  "aliases": [
+    "scrypt 口令密钥派生函数",
+    "scrypt 密码哈希",
+    "scrypt KDF",
+    "RFC 7914"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cryptography-pki-ecosystem"
+  ],
+  "domains": [
+    "cryptography",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cryptography-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "key-derivation-function"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "pbkdf2",
+      "context": "首尾两步各调用一次迭代数为 1 的 PBKDF2-HMAC-SHA256，中间夹着消耗内存的混合过程。"
+    }
+  ],
+  "summary": "通过大量占用内存来抬高硬件暴力猜测成本的口令密钥派生函数。",
+  "description": "口令往往很短，拿到口令哈希的人可以离线逐个猜测。单纯增加迭代次数能拖慢普通电脑，却难以限制专用电路：芯片可以在同样成本下塞进成千上万个并行计算单元。scrypt 的思路是让每次计算都必须占用一大块内存，使并行硬件的面积和造价跟着上涨。它由 Colin Percival 提出，最初服务于 Tarsnap 在线备份系统，RFC 7914 为其提供了稳定的参考文本。\n\n## 计算过程\n\n先用 PBKDF2 把口令和盐扩展成若干数据块，再对每块执行 ROMix：顺序生成并保存 N 个中间值，随后按照数据本身决定的位置反复读回并混合。若不保存这些中间值，就得不断重算。最后再经过一次 PBKDF2 得到指定长度的密钥。\n\n## 参数\n\n- N 同时决定计算量与内存量，必须是大于 1 的 2 的幂；\n- r 决定块大小；\n- p 是相互独立的混合次数，可单独增加计算量。\n\n单次 ROMix 保存的数据约为 128·N·r 字节。参数过低时，它相对 PBKDF2 的优势会随之缩小；参数过高则可能让登录服务器自身耗尽内存，所以要按实际机器测量后再定。盐仍须随机且每个口令各不相同。\n\n## 参考\n\n- [RFC 7914：The scrypt Password-Based Key Derivation Function](https://www.rfc-editor.org/rfc/rfc7914.html)\n- [Tarsnap：scrypt 密钥派生函数](https://www.tarsnap.com/scrypt.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.tarsnap.com/scrypt.html",
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

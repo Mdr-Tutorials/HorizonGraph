@@ -1,0 +1,45 @@
+{
+  "id": "latch-digital",
+  "name": "Latch",
+  "display_primary": "锁存器",
+  "display_secondary": "Latch",
+  "aliases": [
+    "锁存器",
+    "D 锁存器",
+    "SR 锁存器",
+    "电平敏感锁存器",
+    "D Latch",
+    "Transparent Latch"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "digital-design"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "digital-design-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "logic-gate",
+      "context": "由带反馈的逻辑门构成，反馈回路使状态得以保持。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "multiplexer",
+      "context": "D 锁存器可看作把输出反馈到自身一个数据端的二选一选择器。"
+    }
+  ],
+  "summary": "使能有效时让输入直通、失效时保持原值的电平敏感存储单元。",
+  "description": "锁存器是能保存一位数据的基本数字电路。组合逻辑的输出随输入而变，无法记住过去；把输出反馈回输入，电路便有了两种可以自我维持的状态，这就是存储的起点。\n\n## 工作方式\n\n以 D 锁存器为例，它有数据端 D、使能端 G 和输出 Q。使能有效时，D 的变化会直接反映到 Q，称为“透明”；使能失效的瞬间，当时的 D 被留下，此后 D 怎样变化都不影响 Q。用一个二选一选择器就能理解它：使能时选外部数据，否则选自己的输出。更基础的 SR 锁存器用两个交叉连接的门，由置位、复位两个输入控制。\n\n关闭使能的前后，D 必须保持稳定一小段时间，这就是建立时间和保持时间的由来，不满足时可能进入亚稳态。\n\n## 与触发器的差别\n\n锁存器对电平敏感，在整个使能期间都透明；触发器只在时钟边沿采样一次。把两个使能相反的锁存器串接，前一个打开时后一个关闭，就构成了边沿触发的 D 触发器。透明期内信号可能连续穿过多级，时序较难分析，所以同步设计多以触发器为主。\n\n## 写代码时的陷阱\n\n用硬件描述语言写组合逻辑时，若某个分支没有给信号赋值，综合工具会认为需要保持旧值，从而推断出并不想要的锁存器。为所有分支赋值或先给默认值即可避免。\n\n数据库内核里保护内存结构的短期锁也叫 latch，中文常译“闩锁”，与这里无关。\n\n## 参考\n\n- [MIT 6.004：5.1 时序逻辑讲义（D 锁存器）](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s1/)\n- [MIT 6.111：第 4 讲（锁存器与触发器对比）](https://web.mit.edu/6.111/volume2/www/f2019/handouts/L04.pdf)\n- [Doulos：Synthesizing Latches（不完整赋值如何产生锁存器）](https://www.doulos.com/knowhow/verilog/synthesizing-latches)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 36
+}

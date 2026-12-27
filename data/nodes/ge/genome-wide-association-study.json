@@ -1,0 +1,43 @@
+{
+  "id": "genome-wide-association-study",
+  "name": "Genome-Wide Association Study",
+  "abbreviation": "GWAS",
+  "aliases": [
+    "全基因组关联分析",
+    "全基因组关联研究",
+    "GWAS"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "medical-informatics-ecosystem"
+  ],
+  "domains": [
+    "bioinformatics",
+    "statistics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "bioinformatics-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "logistic-regression",
+      "context": "性状为患病与否等二分类时，用它逐位点检验关联并纳入协变量。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "linear-regression",
+      "context": "性状为身高等连续数值时，以各位点基因型为自变量逐一回归。"
+    }
+  ],
+  "summary": "在大量个体中扫描基因组变异、寻找其与性状统计关联的方法。",
+  "description": "全基因组关联分析（GWAS）在许多人的基因组中逐一检查常见变异，看哪些变异在患者中明显更常见，或与身高、血压等性状一同变化。它不需要预先假设某个基因有关，因此能发现意料之外的线索。例如 2005 年的研究就把一种常见致盲疾病与补体因子 H 基因的变异联系起来。\n\n## 基本做法\n\n研究者测定大量单核苷酸多态性（SNP），经过质量控制后，对每个位点单独做一次关联检验。二分类性状多用逻辑回归，连续性状多用线性回归，并加入协变量。\n\n一次分析包含大量检验，偶然的“显著”必然很多，所以门槛远比普通研究严格，通常以 p < 5×10⁻⁸ 作为全基因组显著水平。结果常画成曼哈顿图：横轴是染色体位置，纵轴是显著程度。\n\n## 解释时的陷阱\n\n- 连锁不平衡：相邻变异常常一起遗传，信号最强的位点可能只是真正起作用的变异的“邻居”。\n- 群体分层：不同祖源人群的等位基因频率本来就不同，若不加校正，会产生虚假关联，也会掩盖真实关联。\n- 关联不等于因果：命中位点仍需精细定位和功能研究。\n\n由众多位点累加得到的多基因风险评分属于 GWAS 的下游应用，反映的是统计意义上的遗传风险，不是诊断结论。\n\n## 参考\n\n- [NHGRI：Genome-Wide Association Studies Fact Sheet](https://www.genome.gov/about-genomics/fact-sheets/Genome-Wide-Association-Studies-Fact-Sheet)\n- [A tutorial on conducting genome-wide association studies](https://pmc.ncbi.nlm.nih.gov/articles/PMC6001694/)\n- [GWAS Catalog：Frequently Asked Questions](https://www.ebi.ac.uk/gwas/docs/faq)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 46
+}

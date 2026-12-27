@@ -1,0 +1,41 @@
+{
+  "id": "steganography",
+  "name": "Steganography",
+  "aliases": [
+    "隐写术",
+    "信息隐写",
+    "隐写"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "cryptography",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cryptography-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "kerckhoffs-principle",
+      "context": "合格的隐写系统假定方法已公开，只依靠密钥使对手找不到隐藏信息的证据。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "pseudorandom-number-generator",
+      "context": "用密钥驱动的伪随机序列挑选嵌入位置，避免固定改动所有最低有效位。"
+    }
+  ],
+  "summary": "把信息藏进普通载体、使旁人察觉不到通信存在的技术。",
+  "description": "加密让人看不懂内容，但密文本身会说明“这里有秘密”。隐写术要掩盖的是通信这件事：把消息嵌进图片、音频、文本或其他普通载体，旁观者只看到一张寻常照片。这个词的希腊语词根意为“遮盖的书写”，希罗多德就记录过把字写在木板上再覆蜡的办法。\n\n## 数字载体中的做法\n\n图像和音频里有些数值的细微变化人难以察觉。最直接的方法是改写最低有效位，但这种规律性的改动容易被检测，也经不起重新压缩。改进办法是由密钥生成伪随机序列来选择像素，并避开大片纯色区域等改动显眼的位置。载体越小、嵌入越多，留下的统计痕迹越明显，容量与隐蔽性因此相互牵制。\n\n## 与邻近技术的区别\n\n- **加密**保护内容，隐写隐藏存在；两者可以叠加，先加密再嵌入。\n- **数字水印**的重点是标识版权或来源，存在与否往往可以公开，而且要求抗去除；隐写更在意不被发现。\n\n安全领域也关注它的滥用。MITRE ATT&CK 将其列为混淆手段的一种，记录过恶意软件把窃得的信息藏入图片后外传。找出隐写内容的工作叫隐写分析，通常依靠统计特征，或把可疑文件与原始载体对照。\n\n## 参考\n\n- [Petitcolas、Anderson、Kuhn：Information Hiding — A Survey](https://www.petitcolas.net/fabien/publications/ieee99-infohiding.pdf)\n- [NIST CSRC 术语表：steganography](https://csrc.nist.gov/glossary/term/steganography)\n- [MITRE ATT&CK T1027.003：Steganography](https://attack.mitre.org/techniques/T1027/003/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 52
+}

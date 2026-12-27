@@ -1,0 +1,48 @@
+{
+  "id": "datahub-project",
+  "name": "DataHub",
+  "aliases": [
+    "DataHub 元数据平台",
+    "LinkedIn DataHub"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "big-data-ecosystem"
+  ],
+  "domains": [
+    "data-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-and-content-tool"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "linkedin-company",
+      "context": "由 LinkedIn 元数据团队发起，是其早先项目 WhereHows 的后继。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "data-catalog"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "data-lineage"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "kafka",
+      "context": "元数据变更以事件形式经 Kafka 传播，供索引更新和外部订阅。"
+    }
+  ],
+  "summary": "起源于 LinkedIn 的开源元数据平台与数据目录。",
+  "description": "新同事想知道“订单金额以哪张表为准”，过去只能四处问人。DataHub 把数据集、报表、作业、机器学习模型及其负责人汇集到一处，让人可以搜索、查看上下游血缘，并补充说明与标签。\n\n## 来历\n\nLinkedIn 在 2016 年开源了数据发现门户 WhereHows，后来重新设计为 DataHub，并于 2020 年 2 月正式介绍其开源过程。当时 LinkedIn 内部另有一套版本，与开源代码分开维护。\n\n## 模型\n\n元数据被组织成图。实体是图中的节点，例如一个数据集或一名用户，用 URN 唯一标识；切面是附着在实体上的一组属性，例如归属、标签或字段结构，也是写入的最小单位，因此不同系统可以各自更新自己负责的切面，互不覆盖。实体之间再以关系相连。\n\n变更经 Kafka 流动，搜索索引和图随之更新，外部程序也可以订阅，例如发现新增了个人信息字段就触发复核。接口方面同时提供 GraphQL 与 REST。\n\n## 使用上的提醒\n\n平台能自动采集技术元数据，却无法替团队写出业务定义；缺少负责人维护时，目录会很快过时。阿里云也有名为 DataHub 的产品，那是流式数据服务，与此项目无关。\n\n## 参考\n\n- [What is DataHub?](https://docs.datahub.com/docs/features)\n- [The Metadata Model](https://docs.datahub.com/docs/metadata-modeling/metadata-model)\n- [LinkedIn：Open Sourcing DataHub](https://www.linkedin.com/blog/engineering/open-source/open-sourcing-datahub-linkedins-metadata-search-and-discovery-p)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://datahub.com/",
+  "abstraction_level": "application_tool",
+  "popular": 30
+}

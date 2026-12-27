@@ -1,0 +1,67 @@
+{
+  "id": "amazon-dynamo",
+  "name": "Dynamo",
+  "aliases": [
+    "Dynamo 键值存储系统",
+    "Amazon Dynamo",
+    "Dynamo 论文"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "database-ecosystem",
+    "cloud_native"
+  ],
+  "domains": [
+    "distributed-systems",
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-product"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "amazon"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "consistent-hashing",
+      "context": "把节点映射到哈希环上划分数据，并用虚拟节点让负载更均匀。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "eventual-consistency",
+      "context": "写入异步传播到各副本，允许读到多个版本并在读取时合并。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "vector-clock",
+      "context": "为对象的每个版本附上向量时钟，用来判断两个版本是先后覆盖还是并发分叉。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "merkle-tree",
+      "context": "副本之间比较 Merkle 树，只同步不一致的键范围，以修复长期分歧。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "leaderless-replication",
+      "context": "写入由键所在的多个副本共同接受，并以可调的 N、R、W 控制一致性与延迟。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "anti-entropy",
+      "context": "在后台用默克尔树比较副本，找出并同步长期故障造成的数据差异。"
+    }
+  ],
+  "summary": "亚马逊 2007 年论文公开的内部键值存储，优先保证可写。",
+  "description": "Dynamo 是亚马逊为自家电商平台开发的内部键值存储，2007 年在 SOSP 会议上以论文公开。它面对的需求很具体：即使磁盘损坏、网络抖动甚至机房故障，顾客也应该能往购物车里加东西。论文因此选择“始终可写”，把冲突留到读取时再解决。\n\n它的价值在于把一组已有技术拼成了能用于生产的系统：\n\n- 用一致性哈希划分数据，每个键复制到环上的 N 个节点；\n- 读写分别只需 R 个和 W 个节点响应，应用可调整三个参数来权衡延迟、持久性和一致性；\n- 某个副本暂时不可达时，写入先交给其他健康节点代存，等它恢复再转交，这叫“宽松的法定人数”加“提示移交”；\n- 用向量时钟识别并发版本，用 Merkle 树在后台比对副本，用 Gossip 协议传播成员信息。\n\n代价也很清楚：应用必须能处理同一个键返回多个版本的情况。以购物车为例，合并两个版本能保住每次“加入”，但已删除的商品可能重新出现。论文还假设运行环境可信，没有设计身份认证。\n\n请不要把它与云服务 Amazon DynamoDB 混为一谈。Dynamo 是只在公司内部使用的系统；DynamoDB 是 2012 年发布的托管服务，设计受到这位前身的经验启发，但其复制组采用 Multi-Paxos 选出领导者来处理写入，与 Dynamo 的无主方案不同。\n\n## 参考\n\n- [Dynamo：亚马逊的高可用键值存储（SOSP 2007 论文 PDF）](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf)\n- [Werner Vogels：Amazon DynamoDB 发布文章（2012）](https://www.allthingsdistributed.com/2012/01/amazon-dynamodb.html)\n- [USENIX ATC 2022：Amazon DynamoDB 论文](https://www.usenix.org/conference/atc22/presentation/elhemali)",
+  "status": "historical",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.amazon.science/publications/dynamo-amazons-highly-available-key-value-store",
+  "abstraction_level": "application_tool",
+  "popular": 34
+}

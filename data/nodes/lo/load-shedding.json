@@ -1,0 +1,32 @@
+{
+  "id": "load-shedding",
+  "name": "Load Shedding",
+  "aliases": [
+    "负载丢弃",
+    "过载保护",
+    "降载"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cloud_native",
+    "devops_tooling"
+  ],
+  "domains": [
+    "distributed-systems",
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-systems"
+    }
+  ],
+  "summary": "服务接近过载时主动拒绝部分请求，保住其余请求的处理能力。",
+  "description": "负载丢弃是服务端的一种自保手段：当服务器接近过载时，主动拒收一部分流量，让剩下的请求仍能按时完成。它要避免的是“来者不拒、谁都没服务好”——内存耗尽、健康检查失败、延迟高到客户端早已放弃等待。\n\nAWS 的工程文章用两个词解释其中的道理。吞吐量是每秒发到服务器的请求总数，有效吞吐量（goodput）只算处理无误、而且快到客户端还用得上的那部分。过载时服务器仍在忙碌，做的却多是已经超时的活，客户端再一重试，压力继续放大。尽早且低成本地拒绝，才能让有效吞吐量维持平稳。\n\n## 常见做法\n\n- 按 CPU、内存、队列长度或在途请求数设门槛，超过后直接返回 HTTP 503。\n- 排队时改用后进先出或 CoDel 一类算法，丢掉多半已经没人等待的旧请求。\n- 区分优先级：负载均衡器的健康检查最先保证，爬虫之类可以错峰的请求先舍弃。\n\n## 与近邻手段的区别\n\n限流按调用方的配额放行，即使服务器很空闲，超额也会被拒；负载丢弃看的是服务器自身的状态，与谁超额无关。服务降级是接下请求但少做一些工作，例如只查内存中的部分数据。三者可以叠加使用。\n\n配置不当也会添乱：如果丢弃门槛和自动扩容门槛都设在相近的 CPU 水位，丢弃会把 CPU 压住，扩容就迟迟不触发。被拒请求的延迟极低，也应与正常请求分开统计，否则延迟曲线会显得过于好看。\n\n## 参考\n\n- [Google SRE Book：应对级联故障](https://sre.google/sre-book/addressing-cascading-failures/)\n- [AWS：Using load shedding to avoid overload](https://builder.aws.com/content/3Eun1EEyX6p2e3VYNyRLSJzLuMV/using-load-shedding-to-avoid-overload)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

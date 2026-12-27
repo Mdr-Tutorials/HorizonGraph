@@ -1,0 +1,47 @@
+{
+  "id": "hierarchical-clustering",
+  "name": "Hierarchical Clustering",
+  "aliases": [
+    "层次聚类",
+    "系统聚类",
+    "Agglomerative Clustering",
+    "凝聚层次聚类"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "machine-learning",
+    "statistics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "machine-learning-method"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "cluster-analysis",
+      "context": "输出的不是一种划分，而是由细到粗的整套嵌套簇。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "minimum-spanning-tree",
+      "context": "采用单连接准则时，可先求样本间的最小生成树再得到合并次序，SciPy 便是如此实现。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "k-means",
+      "context": "不必事先确定簇数，可在树状图上选取切分高度，但难以承受很大的样本量。"
+    }
+  ],
+  "summary": "逐步合并或拆分样本，得到一棵嵌套簇之树的聚类方法。",
+  "description": "把动物分成“种、属、科”这样的层级，比只分成三堆更有信息。层次聚类给出的就是这种嵌套结构：树根是包含全部样本的一个大簇，树叶是单个样本。结果常画成树状图（dendrogram），两个分支汇合处的高度表示它们合并时的距离。\n\n## 两个方向\n\n凝聚式自下而上，开始时每个样本自成一簇，每步合并距离最近的两簇，直到只剩一簇；这是最常用的做法。分裂式自上而下，从一个大簇开始逐步拆开。\n\n## 簇与簇之间怎么量距离\n\n这由连接准则决定。单连接取两簇间最近的一对点，能跟随细长形状，但对噪声不稳健，几个零星的点就可能把两簇连到一起。全连接取最远的一对点，倾向于得到紧凑的簇。平均连接取所有点对距离的平均值。Ward 法选择使簇内平方和增加最少的合并，目标与 k-means 相近，簇的大小通常较均匀，一般配合欧氏距离使用。\n\n## 怎么用、何时不用\n\n在选定的高度横切树状图，就得到具体的簇；换个高度，粗细随之改变，无需重新计算。不过，合并一旦发生便不会撤销，早期的错误会一直保留。SciPy 的实现需要与样本数平方成正比的内存，样本很多时难以直接使用。换一种距离或连接准则，树的形状可能大不相同，所以树状图是探索工具，不能当作数据必然存在层级的证据。\n\n## 参考\n\n- [scikit-learn 用户指南：Clustering（Hierarchical clustering 一节）](https://scikit-learn.org/stable/modules/clustering.html)\n- [SciPy 文档：scipy.cluster.hierarchy.linkage](https://docs.scipy.org/doc/scipy/reference/generated/scipy.cluster.hierarchy.linkage.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 34
+}

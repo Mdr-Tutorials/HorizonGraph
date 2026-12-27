@@ -1,0 +1,45 @@
+{
+  "id": "pregel",
+  "name": "Pregel",
+  "aliases": [
+    "Pregel 图计算系统",
+    "Google Pregel",
+    "Pregel 模型"
+  ],
+  "type": "framework",
+  "ecosystems": [
+    "big-data-ecosystem"
+  ],
+  "domains": [
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-and-cloud-framework"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "google"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "bulk-synchronous-parallel",
+      "context": "计算由一系列超步组成，超步之间设全局同步点，消息在下一超步才可见。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "checkpointing",
+      "context": "主节点定期要求各工作机保存分区状态，机器故障后从最近的检查点恢复。"
+    }
+  ],
+  "summary": "谷歌以顶点为中心的大规模图计算系统，按超步迭代。",
+  "description": "网页链接图、社交关系图可能有几十亿个顶点，单机装不下。用 MapReduce 也能算，但图算法往往要迭代很多轮，每轮都得把整张图的状态重新传一遍。谷歌为此设计了 Pregel，2010 年在 SIGMOD 会议上发表。名字取自流经哥尼斯堡的河，欧拉研究的七桥问题就发生在那里。\n\n## 像顶点一样思考\n\n程序员只写一个函数，描述单个顶点该做什么：读取上一轮收到的消息，更新自己的值，再给其他顶点发消息。系统让所有顶点并行执行这个函数，一轮称为一个超步。各顶点无事可做时投票停止，若又收到消息则重新激活；当全部顶点停止且没有消息在途，计算结束。\n\n以求最大值为例，每个顶点把已知的最大值告诉邻居，收到更大的就更新并继续转发，几轮之后全图取得同一个结果。\n\n## 性能与容错\n\n顶点和边留在各自的机器上，只有消息经过网络。合并器可以把发往同一顶点的消息先行合并，聚合器用于统计全局信息。故障恢复依靠检查点。\n\n## 边界\n\n同步执行便于推理，也避免了死锁和数据竞争，但每轮都要等最慢的机器，度数极高的顶点容易拖慢整体。Pregel 是批量计算系统，不是用来在线查询的图数据库，也没有对外发布。开源世界里，Apache Giraph 与 Spark 的 GraphX 提供过类似的编程接口，其中 Giraph 已经退役。\n\n## 参考\n\n- [Malewicz 等：Pregel 论文](https://kowshik.github.io/JPregel/pregel_paper.pdf)\n- [Google Research：Pregel 论文页面](https://research.google/pubs/pregel-a-system-for-large-scale-graph-processing/)\n- [Spark 文档：GraphX 的 Pregel API](https://spark.apache.org/docs/latest/graphx-programming-guide.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://research.google/pubs/pregel-a-system-for-large-scale-graph-processing/",
+  "abstraction_level": "framework_library",
+  "popular": 20
+}

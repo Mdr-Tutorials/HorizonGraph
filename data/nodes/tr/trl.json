@@ -1,0 +1,59 @@
+{
+  "id": "trl",
+  "name": "TRL",
+  "aliases": [
+    "TRL 后训练库",
+    "Transformer Reinforcement Learning",
+    "Transformers Reinforcement Learning"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "open-source-ai-ecosystem",
+    "llm-agent-ecosystem",
+    "python-ecosystem"
+  ],
+  "domains": [
+    "deep-learning",
+    "reinforcement-learning",
+    "natural-language-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-data-library"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "huggingface"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "dpo",
+      "context": "由 DPOTrainer 提供。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "grpo",
+      "context": "由 GRPOTrainer 与 AsyncGRPOTrainer 提供。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "supervised-fine-tuning",
+      "context": "由 SFTTrainer 提供。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "transformers",
+      "context": "各训练器是对 Transformers 训练器的轻量封装。"
+    }
+  ],
+  "summary": "Hugging Face 维护的大模型后训练库。",
+  "description": "预训练得到的模型会续写文本，却未必按人的意图回答。TRL 收集了把这类底座模型进一步训练成可用助手的方法，也就是通常所说的后训练。\n\n库的组织单位是训练器：SFTTrainer 用示范数据做监督微调，RewardTrainer 训练奖励模型，DPOTrainer 直接从成对偏好中学习，GRPOTrainer 则让模型生成多个回答，再依据奖励更新策略。它们是 Transformers 训练器的轻量封装，因此可以沿用同一套模型与分词器；扩展到多卡时借助 Accelerate、DDP 或 DeepSpeed，显存紧张时可与 PEFT 配合使用 LoRA、QLoRA。库中还附带命令行工具，简单任务不必写代码。\n\n名称源自 Transformer Reinforcement Learning，但它现在的范围已不限于强化学习，监督微调和 DPO 都不需要在线采样。中文资料里的 TRL 也常指“技术成熟度等级”（Technology Readiness Level），两者没有关系。另外，训练器只负责优化过程，奖励函数设计得不当，模型仍可能学会钻空子。\n\n## 参考\n\n- [TRL 官方文档](https://huggingface.co/docs/trl/index)\n- [TRL：GitHub 仓库](https://github.com/huggingface/trl)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://huggingface.co/docs/trl/index",
+  "abstraction_level": "framework_library",
+  "popular": 29
+}

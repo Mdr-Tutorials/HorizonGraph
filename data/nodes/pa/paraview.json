@@ -1,0 +1,52 @@
+{
+  "id": "paraview",
+  "name": "ParaView",
+  "aliases": [
+    "ParaView 科学可视化工具",
+    "ParaView 并行可视化应用"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "ai_data_science",
+    "enterprise_industry"
+  ],
+  "domains": [
+    "data-visualization",
+    "scientific-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-and-content-tool"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "vtk",
+      "context": "以 VTK 作为数据处理与渲染引擎，读取器、过滤器和写出器沿用其流水线模型。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "qt",
+      "context": "桌面版图形界面使用 Qt 编写。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "mpi",
+      "context": "在具备 MPI 的计算资源上，批处理程序可以并行运行，以处理大规模数据。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "scientific-visualization",
+      "context": "对网格、体数据等仿真结果做等值面提取、切片和三维渲染。"
+    }
+  ],
+  "summary": "分析和呈现大规模科学与工程数据的开源可视化应用。",
+  "description": "ParaView 是用于查看和分析科学计算结果的开源软件。流体、气象、结构等仿真会产出带空间位置的大型网格数据，普通图表工具难以表达；ParaView 可以对它们做切片、提取等值面、着色和三维渲染，再交互地观察内部结构。\n\n## 流水线\n\n使用时先由读取器载入数据，再依次接上过滤器，最后在视图中显示或写出文件。每一步都保留在流水线浏览器里，修改前面的参数，后面的结果可以随之更新。这套模型来自底层的 VTK：VTK 是供程序员调用的可视化库，ParaView 则在其上提供了界面、脚本和并行运行能力。\n\n## 从笔记本到集群\n\n数据可以留在高性能计算机上，由 pvserver 负责处理乃至渲染，本地界面只做操控。批量出图可用 pvpython 或 pvbatch 执行 Python 脚本，后者能借助 MPI 并行运行。\n\n项目始于 2000 年 Kitware 与洛斯阿拉莫斯国家实验室的合作，首个公开版本 0.6 于 2002 年 10 月发布，采用 BSD 许可证。\n\nParaView 是后处理工具，不负责求解物理方程；图像是否可信，仍取决于上游仿真、网格质量和过滤参数。\n\n## 参考\n\n- [ParaView 用户指南：Introduction](https://docs.paraview.org/en/latest/UsersGuide/introduction.html)\n- [About ParaView](https://www.paraview.org/about/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://www.paraview.org/",
+  "abstraction_level": "application_tool",
+  "popular": 22
+}

@@ -1,0 +1,41 @@
+{
+  "id": "beam-search",
+  "name": "Beam Search",
+  "aliases": [
+    "束搜索",
+    "集束搜索",
+    "波束搜索"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "natural-language-processing",
+    "data-structures-and-algorithms"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "algorithm"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "top-p",
+      "context": "同为生成下一个 token 的解码策略，束搜索追求高概率序列，核采样从高概率集合中随机抽取。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "top-k-sampling",
+      "context": "开放式写作中改用 Top-k 采样这类随机抽样，可避开束搜索偏向简短、雷同文本的问题。"
+    }
+  ],
+  "summary": "每一步只保留得分最高的若干候选的启发式搜索，常用于序列解码。",
+  "description": "模型逐词生成一句译文时，每一步都有成千上万个候选词，把所有组合都试一遍不可行；每步只选当前概率最高的词又可能一步走错、无法回头。束搜索取中间路线：同时保留 k 条得分最高的半成品序列，k 称为束宽。\n\n具体做法是，每一步把这 k 条序列分别接上词表中的所有词，累加对数概率，再从全部新序列里挑出最好的 k 条，其余剪掉。遇到结束符的序列移入完成列表，最后按总分选出结果。束宽为 1 时就是贪心解码；生成 T 个词的打分次数约为束宽、词表大小与 T 三者之积。由于每多一个词总概率都会变小，长句天然吃亏，实现中常按长度对分数做归一化。\n\n剪枝意味着它不保证找到概率最高的序列。更值得注意的是，找得更准未必更好：2019 年一项研究用精确搜索分析机器翻译模型，发现超过一半的句子，模型给分最高的竟是空译文。这说明问题出在模型的打分，而不只是搜索。\n\n束搜索适合答案较为确定的任务，如机器翻译和语音识别。写故事、聊天等开放式生成若一味追求高概率，容易得到重复而平淡的文字，因此多改用带温度或核采样的随机解码。算法本身并不限于语言，凡是逐步扩展、可以比较中间得分的搜索问题都能使用。\n\n## 参考\n\n- [Dive into Deep Learning：解码与生成](https://d2l.ai/chapter_recurrent-neural-networks/decoding.html)\n- [Stahlberg 与 Byrne，2019：神经机器翻译的搜索错误与模型错误](https://aclanthology.org/D19-1331/)\n- [Hugging Face Transformers：生成策略](https://huggingface.co/docs/transformers/generation_strategies)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 30
+}

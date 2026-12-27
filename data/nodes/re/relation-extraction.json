@@ -1,0 +1,49 @@
+{
+  "id": "relation-extraction",
+  "name": "Relation Extraction",
+  "aliases": [
+    "关系抽取",
+    "实体关系抽取"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "natural-language-processing",
+    "knowledge-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "natural-language-processing-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "information-extraction"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "named-entity-recognition",
+      "context": "常先圈定句中的实体，再判断每一对实体之间是什么关系。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dependency-parsing",
+      "context": "特征类方法把两个实体之间的依存路径当作判断关系的线索。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "knowledge-base",
+      "context": "远程监督以知识库中已有的实体关系自动标注语料。"
+    }
+  ],
+  "summary": "识别文本中实体之间的语义关系，如任职、隶属、出生地。",
+  "description": "读到“发言人蒂姆·瓦格纳代表美国航空表示”，关系抽取会得到一条三元组：（蒂姆·瓦格纳，任职于，美国航空）。大量这样的三元组汇集起来，就能扩充知识图谱或填满数据库表格。\n\n## 训练数据从哪来\n\n最早的方法靠手写句式，例如“X，诸如 Y”提示 Y 是 X 的一种，结果准，但覆盖面窄。监督学习把任务变成分类：给出句子和两个实体，从固定的关系清单中选一项，代价是标注昂贵。2009 年 Mintz 等人提出远程监督：若知识库记载甲乙有某种关系，就假定同时提到甲乙的句子可能在表达它，由此自动得到海量训练样本。\n\n这个假定时常落空。知识库说某人出生于某城市，提到二者的句子却可能只讲他去那里演出，由此产生的噪声需要专门处理。\n\n“没有关系”也是一个必须学会的答案。TACRED 数据集含 41 种关系，约八成样本标为无关系；若评测只挑有关系的句子，成绩会虚高。关系的方向同样要紧，“收购”与“被收购”不能颠倒。\n\n关系清单事先固定时称为封闭式抽取；开放式抽取直接从句子中取出关系短语，不受清单限制，但“任职于”“在……工作”等同义说法还得再归并。\n\n## 参考\n\n- [Distant supervision for relation extraction without labeled data](https://aclanthology.org/P09-1113/)\n- [Position-aware Attention and Supervised Data Improve Slot Filling（TACRED）](https://aclanthology.org/D17-1004/)\n- [Speech and Language Processing 第 21 章：Information Extraction](https://web.stanford.edu/~jurafsky/slp3/21.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 27
+}

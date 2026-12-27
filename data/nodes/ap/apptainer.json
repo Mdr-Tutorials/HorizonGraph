@@ -1,0 +1,52 @@
+{
+  "id": "apptainer",
+  "name": "Apptainer",
+  "aliases": [
+    "Apptainer 科学计算容器",
+    "Singularity",
+    "Singularity 容器"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "container-ecosystem",
+    "linux-gnu-ecosystem"
+  ],
+  "domains": [
+    "containerization",
+    "high-performance-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "containers"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "user-namespace",
+      "context": "默认借助非特权用户命名空间搭建容器，不必安装 setuid 程序。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "linux-foundation",
+      "context": "2021 年 11 月加入 Linux 基金会时更名，由技术指导委员会负责项目管理。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "mpi",
+      "context": "官方文档给出宿主机 MPI 与容器内 MPI 配合启动并行作业的混合模式。"
+    }
+  ],
+  "summary": "面向超算与共享集群的容器平台，一个镜像就是一个文件。",
+  "description": "Apptainer 是为高性能计算环境设计的容器平台，最初在劳伦斯伯克利国家实验室开发，原名 Singularity。超算由许多用户共用，管理员不会让普通用户操作拥有 root 权限的守护进程，而科研软件又常常依赖复杂、难以重现的环境，它就是为这种矛盾而生。\n\n## 设计特点\n\n- 单文件镜像：SIF 格式把整个环境装进一个不可变文件，可以像普通文件一样复制、归档和签名。\n- 身份不变：容器内外是同一个用户，默认不能获得额外权限。\n- 默认重集成、轻隔离：GPU、高速网络和并行文件系统可以方便地直接使用。\n\n它能拉取 Docker/OCI 镜像并转换为 SIF，所以常见做法是在个人电脑上构建镜像，再到集群中运行。\n\n## 与 Docker 及同名分支的区别\n\nDocker 常用于长期运行的服务，强调容器之间的隔离；Apptainer 更像把一个命令放进指定环境中执行，作业仍由 Slurm 等调度器管理。集成优先也意味着，不应把它当作防范恶意代码的强隔离边界。\n\n项目在 2021 年 11 月加入 Linux 基金会时改用现名。此前 Sylabs 公司已从中分出一支，并沿用 Singularity 之名，其社区版叫 SingularityCE。该仓库现已声明，4.6.0 预计是 Sylabs 维护的最后一版。阅读旧教程时，要分清所说的是哪一支。\n\n## 参考\n\n- [Apptainer 用户指南：Introduction](https://apptainer.org/docs/user/latest/introduction.html)\n- [Singularity 更名公告（2021）](https://apptainer.org/news/community-announcement-20211130/)\n- [SingularityCE 仓库](https://github.com/sylabs/singularity)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://apptainer.org/",
+  "abstraction_level": "application_tool",
+  "popular": 18
+}

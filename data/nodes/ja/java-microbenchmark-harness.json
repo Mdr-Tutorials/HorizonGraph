@@ -1,0 +1,47 @@
+{
+  "id": "java-microbenchmark-harness",
+  "name": "Java Microbenchmark Harness",
+  "abbreviation": "JMH",
+  "aliases": [
+    "JMH Java 微基准测试工具",
+    "Java 微基准测试框架",
+    "JMH"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "jvm-ecosystem"
+  ],
+  "domains": [
+    "software-testing",
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "testing-and-quality-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "microbenchmark"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "jvm",
+      "context": "用于测量以 Java 及其他 JVM 语言编写的代码。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "maven",
+      "context": "官方推荐用 Maven 原型生成独立的基准工程，再依赖被测应用的 jar。"
+    }
+  ],
+  "summary": "OpenJDK 项目提供的基准测试工具，用于可靠测量 JVM 上小段代码的性能。",
+  "description": "在循环前后各取一次时间，看似就能测出一段 Java 代码有多快，结果却常常误导人：JVM 会边运行边优化，甚至把没有用到结果的计算整个删掉。JMH 是 OpenJDK Code Tools 下的项目，负责构建、运行和分析基准测试，帮助开发者避开这些陷阱。\n\n## 它处理了哪些干扰\n\n- 死代码消除：如果方法算出的值没人使用，编译器可能直接去掉这段计算。让基准方法返回结果，或交给 `Blackhole` 消费，JMH 便会设法保留它。\n- 运行画像相互影响：JVM 依据执行情况做优化，先后运行的测试会彼此干扰。JMH 默认为测试另起进程，减轻这种影响。\n\n开发者用 `@Benchmark` 标注方法，由注解处理器等机制生成实际的测量代码。官方建议用 Maven 建立独立工程；在 IDE 或现有工程里直接运行也可以，但设置更复杂，结果也较不可靠。\n\n## 解读结果\n\n工具减少了测量错误，却不能保证结论适用于真实系统。微基准里的数据规模、缓存状态和调用方式都与线上不同，差几纳秒未必影响整体响应时间。更稳妥的顺序是先用性能剖析找出热点，再用 JMH 比较候选实现，最后回到完整应用中验证。\n\n## 参考\n\n- [openjdk/jmh 项目说明](https://github.com/openjdk/jmh)\n- [JMH 示例：死代码消除](https://github.com/openjdk/jmh/blob/master/jmh-samples/src/main/java/org/openjdk/jmh/samples/JMHSample_08_DeadCode.java)\n- [JMH 示例：独立进程运行](https://github.com/openjdk/jmh/blob/master/jmh-samples/src/main/java/org/openjdk/jmh/samples/JMHSample_12_Forking.java)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://openjdk.org/projects/code-tools/jmh/",
+  "abstraction_level": "application_tool",
+  "popular": 28
+}

@@ -1,0 +1,51 @@
+{
+  "id": "clock-signal",
+  "name": "Clock Signal",
+  "aliases": [
+    "时钟信号",
+    "时钟",
+    "时钟脉冲",
+    "Clock"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "digital-design"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "digital-design-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "phase-locked-loop",
+      "context": "片上时钟常由锁相环根据外部参考振荡信号产生，其漂移也是抖动的来源之一。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "clock-domain-crossing",
+      "context": "先理解时钟与时钟域，才能分析信号跨到另一时钟时的问题。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "clock-gating",
+      "context": "先了解时钟如何驱动触发器更新，才能判断何时停掉时钟而不改变功能。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "clock-tree-synthesis",
+      "context": "时钟偏斜与抖动的含义，是理解时钟树为何需要平衡的前提。"
+    }
+  ],
+  "summary": "在高低电平间周期翻转、为同步数字电路提供统一节拍的信号。",
+  "description": "时钟信号是在高低电平之间周期性翻转的信号，用来统一数字电路各部分的动作时刻。组合逻辑算完一次结果需要时间，期间输出可能来回跳变；同步电路约定只在时钟边沿采样，于是中间的不稳定过程不会被记录下来。\n\n## 周期由什么决定\n\n信号从一个寄存器出发，经过组合逻辑，要在下一个时钟边沿之前到达并稳定在另一个寄存器的输入端。周期因此至少要容纳三部分：前级寄存器的输出延迟、组合逻辑的最长延迟、后级寄存器的建立时间。周期的倒数就是频率，1 ns 的周期对应 1 GHz。\n\n## 偏斜与抖动\n\n- 时钟偏斜（skew）：同一个时钟边沿到达不同寄存器的时间差，主要由走线长度和缓冲器差异造成，相对固定。\n- 时钟抖动（jitter）：同一位置上各周期边沿时刻的随机变动，来源包括振荡源误差、锁相环漂移和邻近信号串扰。\n\n两者都会挤占可用时间。建立时间不满足时，降低频率即可缓解；保持时间出错则与周期无关，降频也没有用，必须修改电路。芯片常用 H 形等对称的时钟树，让各处的走线延迟尽量接近。\n\n## 名称上的区分\n\n这里讨论的是电路内部的节拍信号。网络授时中所说的时钟偏移、时钟漂移，描述的是两台设备的时间读数相差多少，是另一类问题。\n\n## 参考\n\n- [斯坦福大学 EE183 第 4 讲：时钟偏斜、抖动与时序约束](https://web.stanford.edu/class/ee183/handouts_win2003/lect4.pdf)\n- [MIT 6.004：5.1 时序逻辑讲义](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s1/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "hardware",
+  "popular": 52
+}

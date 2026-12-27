@@ -1,0 +1,52 @@
+{
+  "id": "mediapipe",
+  "name": "MediaPipe",
+  "aliases": [
+    "MediaPipe 端侧感知框架",
+    "MediaPipe Framework",
+    "MediaPipe Solutions"
+  ],
+  "type": "framework",
+  "ecosystems": [
+    "google-ai-ecosystem"
+  ],
+  "domains": [
+    "computer-vision",
+    "edge-computing",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-agent-framework"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "google"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "hand-tracking",
+      "context": "Hand Landmarker 先检测手掌，再回归每只手 21 个三维关键点，视频模式下跨帧跟踪。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "opencv",
+      "context": "构建 Framework 示例流水线时需要在各平台配置 OpenCV。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "litert",
+      "context": "各个 Task 把预处理、LiteRT 模型执行与后处理打包，在 CPU 或 GPU 上运行。"
+    }
+  ],
+  "summary": "Google 开源的端侧媒体流水线框架，附带手部、人脸等现成方案。",
+  "description": "在手机上做实时手势或人脸应用，模型推理只占一部分工作，还要处理取帧、缩放、时间戳对齐、跟踪与绘制。MediaPipe 把这些步骤组织成可复用的数据流图，让同一条感知流水线能部署到 Android、iOS、网页和桌面端。\n\n## 两层用法\n\n底层的 MediaPipe Framework 是 C++ 图引擎。图中的节点叫 Calculator，实现 Open、Process、Close 三个生命周期函数；节点之间传递的是带时间戳且不可变的 Packet，可以是图像帧、张量或关键点。整张图用配置描述，常用片段可封装成子图；较重的推理节点还可放到单独的执行器上，避免拖慢实时预览。\n\n上层的 MediaPipe Solutions 面向应用开发者，提供跨平台的 Tasks 接口与预训练模型，涵盖视觉、文本、音频等任务，多数场景不必接触图配置。\n\n它不是训练框架，也不等于某个手势识别模型：模型在别处训练，转换后作为流水线中的一环执行。选型时要分清，需要自定义多路流处理才值得直接使用 Framework，只想调用现成能力则用 Tasks 即可。项目代码采用 Apache-2.0 许可证。\n\n## 参考\n\n- [MediaPipe: A Framework for Building Perception Pipelines](https://arxiv.org/abs/1906.08172)\n- [MediaPipe Framework 官方文档](https://developers.google.com/edge/mediapipe/framework)\n- [Hand Landmarker 官方指南](https://developers.google.com/edge/mediapipe/solutions/vision/hand_landmarker)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://developers.google.com/edge/mediapipe",
+  "abstraction_level": "framework_library",
+  "popular": 42
+}

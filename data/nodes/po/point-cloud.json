@@ -1,0 +1,49 @@
+{
+  "id": "point-cloud",
+  "name": "Point Cloud",
+  "aliases": [
+    "点云",
+    "点云数据",
+    "三维点云"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "robotics-ecosystem",
+    "graphics_gaming",
+    "geospatial-ecosystem"
+  ],
+  "domains": [
+    "graphics",
+    "computer-vision",
+    "robotics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "digital-content-concept"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "polygon-mesh",
+      "context": "都能表示三维形状：点云只记录采样位置，网格还记录顶点之间如何连成表面。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "point-cloud-perception",
+      "context": "先了解点云无序且疏密不均，才能理解检测与分割算法为何需要专门设计。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "pointnet",
+      "context": "先认识点云无序、疏密不均的特点，再理解网络为何使用对称函数。"
+    }
+  ],
+  "summary": "用一组带三维坐标的离散点表示物体或场景表面的数据形式。",
+  "description": "激光雷达向四周发射脉冲，每次回波都给出一个空间位置；把成千上万个位置放在一起，就得到点云。它是三维采集设备常见的直接产物，航空测绘中的激光雷达数据，最初也是以点云形式得到的，其中既有地面，也有建筑和植被。\n\n## 一个点里有什么\n\n最基本的内容是 x、y、z 坐标，还可以附带颜色、反射强度、法线或采集时间。点与点之间没有连接关系，所以点云本身并不说明哪些点属于同一个面，也不说明两点之间是实体还是空隙。\n\n## 有组织与无组织\n\n深度相机和双目相机输出的点可以按图像的行列排列，称为有组织点云，查找邻近点时能直接利用行列关系。多次扫描拼接的结果通常只是一个列表，需要借助 k-d 树、八叉树等空间索引来加速查询。PCL 的 PCD 文件用宽和高两个字段区分这两种情况。\n\n## 常见处理\n\n原始数据往往有噪声、重复和远近疏密不一的问题，使用前要先滤波、下采样，并把多次扫描配准到同一坐标系。之后可以重建成网格、直接渲染，或交给识别算法。\n\n点云是数据表示，不等于激光雷达，也不等于对它做目标检测；由普通照片恢复三维结构，同样能得到点云。\n\n## 参考\n\n- [PCL 教程：PCD 点云文件格式](https://pcl.readthedocs.io/projects/tutorials/en/latest/pcd_file_format.html)\n- [美国地质调查局：激光雷达数据是什么](https://www.usgs.gov/faqs/what-lidar-data-and-where-can-i-download-it)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 45
+}

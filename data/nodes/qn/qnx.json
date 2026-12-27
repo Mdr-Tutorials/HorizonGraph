@@ -1,0 +1,54 @@
+{
+  "id": "qnx",
+  "name": "QNX",
+  "aliases": [
+    "QNX 实时操作系统",
+    "QNX Neutrino",
+    "QNX OS",
+    "QUNIX"
+  ],
+  "type": "architecture",
+  "ecosystems": [
+    "operating_systems",
+    "embedded-ecosystem"
+  ],
+  "domains": [
+    "operating-systems",
+    "embedded-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "operating-system-platform"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "real-time-operating-system",
+      "context": "面向有时限要求的任务，内核依据优先级和进程状态调度。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "posix",
+      "context": "把提供 POSIX 接口列为首要目标，便于移植既有的 Unix 类代码。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "inter-process-communication",
+      "context": "以同步消息传递贯穿全系统，应用、驱动和文件系统之间都靠它协作。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "vxworks",
+      "context": "两者同为商业实时操作系统，都面向需要安全认证的嵌入式设备。"
+    }
+  ],
+  "summary": "采用微内核和消息传递的商用实时操作系统，多用于汽车等。",
+  "description": "汽车仪表、医疗设备、工业控制器这类产品不能随便重启，也不能因为一个驱动出错就整机停摆。QNX 是面向这类场景的商用实时操作系统。研发它的 QNX Software Systems 于 1980 年创立，总部在加拿大渥太华；2004 年被哈曼国际收购，2010 年又由 Research In Motion（即后来的 BlackBerry）宣布收购，现为其下属部门。\n\n## 微内核加消息\n\nQNX 的内核很小，只负责调度、进程间通信等最基本的功能，文件系统、网络和设备驱动都是普通进程。程序调用 `open()` 或 `read()` 时，背后其实是向负责该资源的进程发一条消息，再等待答复。发送方在得到答复前会停住，所以消息既传数据，也起到同步作用。官方称它是同类商用系统中最早以消息传递作为基本通信方式的。\n\n好处是隔离：驱动作为独立进程崩溃时，不一定拖垮内核。代价是每次服务都多了消息往返。\n\n## 注意区分\n\n“实时”指在规定时限内可预测地完成，不等于速度最快。它对外提供 POSIX 接口，但并不基于 Unix 或 Linux 的代码。与多为单片机准备的小型实时系统相比，QNX 需要带内存管理单元的处理器，能运行的软件也更复杂。它是商业产品，使用条件以厂商授权为准。\n\n## 参考\n\n- [QNX 文档：QNX OS as a message-passing operating system](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.sys_arch/topic/intro_Message_passing_OS.html)\n- [QNX 文档：The Philosophy of the QNX OS](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.sys_arch/topic/intro.html)\n- [QNX 新闻稿：RIM 收购 QNX（2010）](https://www.qnx.com/news/pr_4114_1.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://qnx.software/",
+  "abstraction_level": "kernel_os",
+  "popular": 40
+}

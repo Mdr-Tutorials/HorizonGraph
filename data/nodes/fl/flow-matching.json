@@ -1,0 +1,42 @@
+{
+  "id": "flow-matching",
+  "name": "Flow Matching",
+  "abbreviation": "FM",
+  "aliases": [
+    "流匹配",
+    "Conditional Flow Matching",
+    "条件流匹配"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "open-source-ai-ecosystem"
+  ],
+  "domains": [
+    "deep-learning",
+    "computer-vision"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ordinary-differential-equation",
+      "context": "网络给出每个时刻的速度，采样时用数值求解器积分这个常微分方程，把噪声推向数据。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "normalizing-flow",
+      "context": "以回归速度场的方式训练连续归一化流，免去训练时的数值模拟。"
+    }
+  ],
+  "summary": "训练网络预测速度场，把噪声连续变成数据的生成方法。",
+  "description": "设想有一团随机噪声点，要把它们搬运成图像数据的分布。流匹配训练的网络就像一张导航图：给定当前位置和时间，它告诉这个点下一刻该往哪个方向、以多快的速度移动。\n\n理想的整体速度场不容易直接计算，条件流匹配把问题化简了。每次取一个数据样本，为它规定一条从噪声出发的简单路径，再让网络回归这条路径上的速度。论文证明，这样得到的梯度与匹配整体速度场等价。训练只是一个回归问题，不必在每一步都模拟整条轨迹。\n\n生成时从噪声出发，用常微分方程求解器沿速度场积分即可。路径越直，用较少步数造成的误差通常越小。\n\n## 与相近概念的关系\n\n- **整流流**（Rectified Flow）同期提出，主张尽量沿直线连接噪声与数据，还可以反复执行“reflow”使轨迹更直。它与采用直线路径的流匹配关系密切，但两篇论文各自独立发表。\n- **扩散模型**的概率路径可以纳入流匹配框架，两者并非完全对立。\n- 它训练的是连续归一化流，但不像传统最大似然训练那样需要反复求解方程。\n\nStable Diffusion 3 的论文采用整流流目标，配合 Transformer 做高分辨率文生图。计算机网络中匹配数据包的“流规则”与本概念无关。\n\n## 参考\n\n- [Flow Matching for Generative Modeling](https://arxiv.org/abs/2210.02747)\n- [Flow Straight and Fast: Learning to Generate and Transfer Data with Rectified Flow](https://arxiv.org/abs/2209.03003)\n- [Scaling Rectified Flow Transformers for High-Resolution Image Synthesis](https://arxiv.org/abs/2403.03206)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

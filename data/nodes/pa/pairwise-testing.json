@@ -1,0 +1,43 @@
+{
+  "id": "pairwise-testing",
+  "name": "Pairwise Testing",
+  "aliases": [
+    "成对组合测试",
+    "成对测试",
+    "配对测试",
+    "两两组合测试",
+    "All-Pairs Testing",
+    "2-Way Testing"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "devops_tooling"
+  ],
+  "domains": [
+    "software-testing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "software-testing-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "black-box-testing",
+      "context": "依据输入参数和配置项的取值设计用例，不需要了解内部实现。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "combinatorics",
+      "context": "借助覆盖阵列这类组合结构，用较少的行包含任意两列的全部取值组合。"
+    }
+  ],
+  "summary": "让任意两个参数的所有取值组合至少出现一次，从而压缩用例数量的方法。",
+  "description": "十个只有“开/关”两种取值的选项，全部组合就有 1024 种；参数再多一些，穷举便不可行。成对组合测试退而求其次：不要求覆盖全部组合，只要求任意两个参数的每一对取值至少在某条用例中出现过。一条用例同时包含许多对取值，所以总数能大幅减少。\n\n## 为什么有效\n\n依据来自经验观察。NIST 对多个领域的故障研究发现，多数失效由单个参数或两个参数的相互作用引发，涉及三个及以上参数的依次减少。比如，路由器可能只在“特定协议”遇上“高流量”时才出错，单独测试任何一项都发现不了。\n\n## 推广到 t 路组合\n\n把“两个”换成 t 个，就得到 t 路组合测试，所用的表格称为覆盖阵列。NIST 举例说明，十个二值参数的全部三路组合只需 13 条用例。同一份资料也提醒，仅做成对测试可能漏掉一成到四成以上的缺陷，不足以用于关键任务软件，这时应提高 t 值。\n\n## 使用时注意\n\n连续取值要先归并成少量代表值；不可能同时出现的组合应写成约束，交给 PICT 等工具排除。它只负责挑选输入，每条用例的预期结果仍要另行确定；与操作顺序有关的错误也不在它的覆盖目标之内。\n\n## 参考\n\n- [NIST SP 800-142：Practical Combinatorial Testing](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-142.pdf)\n- [NIST CSRC：组合方法项目](https://csrc.nist.gov/projects/automated-combinatorial-testing-for-software)\n- [Microsoft PICT 项目说明](https://github.com/microsoft/pict)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 28
+}

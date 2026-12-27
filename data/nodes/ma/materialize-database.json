@@ -1,0 +1,47 @@
+{
+  "id": "materialize-database",
+  "name": "Materialize",
+  "aliases": [
+    "Materialize 流式数据库",
+    "Materialize 数据库",
+    "MaterializeInc"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "database-ecosystem",
+    "big-data-ecosystem"
+  ],
+  "domains": [
+    "data-engineering",
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-product"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "materialized-view",
+      "context": "核心能力就是增量维护物化视图：底表变化时只更新受影响的结果，而不是整段重算。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "stream-processing"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cdc",
+      "context": "从 PostgreSQL、MySQL 的复制流读取变更，使视图随上游业务库持续更新。"
+    }
+  ],
+  "summary": "用 SQL 定义视图并随数据变化增量更新的流式数据库。",
+  "description": "普通数据库在你按下回车时才开始计算；Materialize 则在数据到达时就把答案更新好，查询只需读取现成结果。对于欺诈检测、实时看板这类反复询问同一问题的场景，这能省去大量重复扫描。\n\n## 工作过程\n\n它从 PostgreSQL、MySQL 的复制流、Kafka 主题或 Webhook 接入数据，把用户写的 SQL 改写为数据流计算。插入、更新、删除沿着数据流传播，只修正受影响的输出。结果有两种保留方式：物化视图写入持久存储；在视图上建索引，则把结果保持在集群内存中。\n\n客户端使用 PostgreSQL 协议和方言即可连接，但它支持的是 PostgreSQL 功能的一个较大子集，并不是 PostgreSQL 的分支。默认隔离级别为严格可串行化，新鲜度要求与等待时间之间需要取舍。\n\n## 使用边界\n\n持续维护视图要占用计算与内存资源，偶尔才跑一次的探索性查询未必划算。它提供云托管版和自管理版，社区许可证对规模设有限制，选用前应查看当前条款。\n\n名称上还要注意两点：物化视图是许多数据库都有的通用功能，而 Materialize 是一款具体产品；前端领域的 Materialize CSS 框架与它无关。\n\n## 参考\n\n- [GitHub：MaterializeInc/materialize](https://github.com/MaterializeInc/materialize)\n- [Materialize 文档：Views](https://materialize.com/docs/fundamentals/concepts/views/)\n- [Materialize 文档：Isolation levels](https://materialize.com/docs/serve-results/isolation-level/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://materialize.com/docs/",
+  "abstraction_level": "application_tool",
+  "popular": 26
+}

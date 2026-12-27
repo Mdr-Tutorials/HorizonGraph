@@ -1,0 +1,60 @@
+{
+  "id": "vtk",
+  "name": "Visualization Toolkit",
+  "abbreviation": "VTK",
+  "aliases": [
+    "VTK 可视化工具包",
+    "可视化工具包",
+    "VTK"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "native-cpp-ecosystem",
+    "graphics-api-ecosystem"
+  ],
+  "domains": [
+    "scientific-computing",
+    "data-visualization",
+    "graphics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "graphics-and-media-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "scientific-visualization",
+      "context": "为网格、体数据等带空间结构的科学数据提供从过滤到成像的完整算法。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "marching-cubes",
+      "context": "vtkMarchingCubes 过滤器以体数据为输入，按给定的等值输出一个或多个等值面。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "volume-rendering",
+      "context": "提供体数据绘制的类与映射器，可用于医学影像和科学计算结果。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "opengl",
+      "context": "渲染层封装底层图形库，主要通过 OpenGL 绘制几何与体数据。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "mpi",
+      "context": "借助 MPI 在分布式内存集群上并行处理和渲染大规模数据。"
+    }
+  ],
+  "summary": "开源 C++ 库，用于三维图形、体渲染与科学可视化。",
+  "description": "CT 扫描或流体仿真的结果是大量带空间位置的数值，要变成看得懂的图像，得先提取几何再渲染。VTK 把这一过程做成可以复用的组件，覆盖三维图形、图像处理、体渲染和二维图表。\n\n## 管线式结构\n\n数据从读取器或数据源出发，经过一连串过滤器，例如提取等值面、切片、简化网格，最后映射成可绘制的对象交给渲染器。过滤器首尾相连形成数据流网络，修改上游参数，下游就能重新计算。渲染层建立在 OpenGL 等底层图形库之上，用户不必直接编写绘制指令。它的数据模型支持规则网格、非结构网格等类型，适合表达有限差分、有限元的计算结果和医学影像。\n\n核心以 C++ 编写，并提供 Python 等语言的封装；大数据场景可以使用多线程或 MPI 并行。\n\n## 来源与相关软件\n\nVTK 起初是 Will Schroeder、Ken Martin、Bill Lorensen 所写教材的配套软件，工作始于 1993 年 12 月，当时三人在通用电气研发中心任职。1998 年，Schroeder 与 Martin 等人离开并创办 Kitware，由该公司持续维护，许可为 BSD。\n\nParaView 是 Kitware 等机构在 VTK 之上开发的桌面应用，不写代码就能分析数据；VTK 则是供程序调用的库。与游戏引擎相比，它看重数据的准确表达，而不是实时画面效果。\n\n## 参考\n\n- [VTK 官方：项目介绍与历史](https://vtk.org/about/)\n- [VTK 文档：About](https://docs.vtk.org/en/latest/about.html)\n- [VTK 源码仓库](https://github.com/Kitware/VTK)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://vtk.org/",
+  "abstraction_level": "framework_library",
+  "popular": 32
+}

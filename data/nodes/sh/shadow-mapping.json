@@ -1,0 +1,46 @@
+{
+  "id": "shadow-mapping",
+  "name": "Shadow Mapping",
+  "aliases": [
+    "阴影贴图",
+    "阴影映射",
+    "Shadow Map"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "graphics-api-ecosystem"
+  ],
+  "domains": [
+    "graphics",
+    "real-time-rendering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "real-time-rendering-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "depth-testing",
+      "context": "第一遍靠深度测试留下离光源最近的表面，第二遍再与记录的深度做同类比较。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "render-target",
+      "context": "先把光源视角的深度写入离屏目标，之后作为纹理供主画面读取。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "camera-projection",
+      "context": "为光源建立视图与投影矩阵，把场景点变换到阴影图的坐标与深度。"
+    }
+  ],
+  "summary": "先从光源视角记录深度，再逐点比较以判断是否处于阴影的方法。",
+  "description": "站在灯的位置向外看，能看到的地方被照亮，看不到的地方就是阴影。阴影贴图把这个常识变成两遍绘制。Lance Williams 在 SIGGRAPH 1978 的论文中，利用 Z 缓冲提出了这一思路，只要表面能用深度缓冲求可见性，就能投射和接收阴影，曲面也不例外。\n\n## 两遍绘制\n\n1. 把相机放到光源处，只写深度，得到一张“离灯最近的表面有多远”的图。\n2. 正常绘制画面。对每个像素，把位置变换到光源空间，比较它到灯的深度与图中记录：更远，说明中间隔着东西，处于阴影中。\n\n聚光灯用透视投影，太阳这类平行光用正交投影，点光源要覆盖各个方向，常画六个面。\n\n## 典型瑕疵\n\n- **阴影痤疮**：深度图分辨率与精度有限，受光表面误判自己挡住自己，出现条纹。加一点深度偏移可以缓解，加得过多，影子又会与物体脱开。\n- **锯齿**：相机近处的许多像素共用深度图的同一格。级联阴影贴图按距离分段，给近处单独分配更密的图。\n- **边缘过硬**：深度值不能像颜色那样先模糊再比较，那样得到的平均深度没有意义。百分比渐近滤波（PCF）改为先逐个比较，再平均结果。\n\nPCF 得到的软边宽度通常固定，不等于真实半影随距离变宽的效果。阴影贴图只回答直射光是否到达，不负责间接光；光线追踪阴影没有上述分辨率问题，但开销和硬件要求更高。\n\n## 参考\n\n- [Williams：Casting Curved Shadows on Curved Surfaces（SIGGRAPH 档案）](https://history.siggraph.org/learning/casting-curved-shadows-on-curved-surfaces-by-williams/)\n- [Microsoft：Common Techniques to Improve Shadow Depth Maps](https://learn.microsoft.com/en-us/windows/win32/dxtecharts/common-techniques-to-improve-shadow-depth-maps)\n- [GPU Gems 第 11 章：Shadow Map Antialiasing](https://developer.nvidia.com/gpugems/gpugems/part-ii-lighting-and-shadows/chapter-11-shadow-map-antialiasing)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "framework_library",
+  "popular": 44
+}

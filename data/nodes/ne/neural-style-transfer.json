@@ -1,0 +1,42 @@
+{
+  "id": "neural-style-transfer",
+  "name": "Neural Style Transfer",
+  "aliases": [
+    "神经风格迁移",
+    "图像风格迁移",
+    "神经网络风格迁移"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "computer-vision",
+    "deep-learning",
+    "digital-content-creation"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "vggnet",
+      "context": "原始方法以训练好的 VGG 网络提取内容特征与风格特征。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "gradient-descent",
+      "context": "从白噪声出发迭代更新像素，使内容与风格两项损失同时下降。"
+    }
+  ],
+  "summary": "用神经网络把一张图的内容与另一张图的风格合成为新图像的方法。",
+  "description": "神经风格迁移能让一张普通照片呈现某幅画的笔触和色彩，同时保留原来的景物。2015 年 Gatys、Ecker 与 Bethge 的论文表明，为识别物体而训练的卷积网络，其内部特征可以把“内容”和“风格”分开表示。\n\n## 原始方法\n\n内容由较深层的特征表示，因为深层保留了物体和布局，丢掉了精确像素。风格由同一层各特征之间的相关性表示，数学上是格拉姆矩阵，它只记录哪些纹理和颜色一起出现，不记录位置。算法从白噪声图像开始，反复做梯度下降，使新图的内容特征接近照片、格拉姆矩阵接近画作。两项损失的权重之比决定结果偏向哪一边。\n\n这里被更新的是图像像素，不是网络权重；网络本身是训练好的 VGG，全程不变。每生成一张图都要重新优化，所以很慢。\n\n2016 年 Johnson 等人改为训练一个前馈网络来直接输出结果，质量相近，速度快约三个数量级，但在他们的方案里，一个网络只对应一种风格。\n\n它与文生图不同：输入是两张现成的图像，不需要文字提示。所谓“风格”也只是纹理和色彩的统计特征，不包含构图意图或作品含义。\n\n## 参考\n\n- [A Neural Algorithm of Artistic Style](https://arxiv.org/abs/1508.06576)\n- [Perceptual Losses for Real-Time Style Transfer and Super-Resolution](https://arxiv.org/abs/1603.08155)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 45
+}

@@ -1,0 +1,48 @@
+{
+  "id": "littles-law",
+  "name": "Little's Law",
+  "aliases": [
+    "利特尔法则",
+    "利特尔定律",
+    "律特法则",
+    "L=λW",
+    "Little's Formula"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cloud_native",
+    "enterprise_industry"
+  ],
+  "domains": [
+    "operations-research",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "optimization-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "queueing-theory"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "throughput",
+      "context": "稳定系统中以吞吐量作为到达率 λ，与停留时间相乘得到平均并发量。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "latency",
+      "context": "以平均延迟作为停留时间 W，由此推算系统内同时存在的请求数。"
+    }
+  ],
+  "summary": "系统内平均数量等于平均到达率乘以平均停留时间，即 L=λW。",
+  "description": "一家店平均每小时进来 60 人，每人平均停留 10 分钟，店里平均就有 10 人。利特尔法则把这个直觉写成 L=λW：L 是系统内的平均数量，λ 是平均到达率，W 是每个对象的平均停留时间。John Little 于 1961 年发表了它的证明。\n\n## 为什么成立\n\n设一段时间 T 内共到达 n 个对象，开始和结束时系统都为空。把“系统内的数量”对时间画成曲线，曲线下的面积等于所有对象停留时间之和。面积除以 T 是 L，除以 n 是 W，而 n/T 就是 λ，三者自然相乘成立。推广到无限长时间，只要求 λ 与 W 的长期平均存在且有限。它不要求到达服从泊松过程，也不限定服务时间分布和排队规则。\n\n## 估算系统容量\n\n服务每秒处理 200 个请求，平均延迟 50 毫秒，平均就有 10 个请求在处理中；若吞吐要到每秒 2000 而延迟不变，并发能力需要达到 100。线程数、连接池和在制品数量都可以这样粗算，也能用两个易测的量反推第三个。\n\n## 常见误用\n\n三个量必须取自同一系统边界和同一时间段，被拒绝的请求不能一边计入 λ、一边不计入 W。公式只联系平均值，说明不了 P99 延迟。它也不保证 λ 增大时 W 不变，接近饱和时延迟往往会上升。若积压一直增长，长期平均不存在，便不能套用长期形式。\n\n## 参考\n\n- [Little：Little's Law as Viewed on Its 50th Anniversary](https://people.cs.umass.edu/~emery/classes/cmpsci691st/readings/OS/Littles-Law-50-Years-Later.pdf)\n- [JEP 444：以利特尔法则分析线程数与吞吐](https://openjdk.org/jeps/444)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 42
+}

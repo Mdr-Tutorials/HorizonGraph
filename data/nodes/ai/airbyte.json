@@ -1,0 +1,48 @@
+{
+  "id": "airbyte",
+  "name": "Airbyte",
+  "aliases": [
+    "Airbyte 数据同步平台"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "big-data-ecosystem",
+    "database-ecosystem"
+  ],
+  "domains": [
+    "data-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-and-content-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "elt"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cdc",
+      "context": "对支持的数据库源，可读取变更日志做增量同步，从而捕获删除。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "apache-airflow",
+      "context": "可由 Airflow 触发并等待同步任务。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "fivetran"
+    }
+  ],
+  "summary": "以连接器把数据从各类源同步到仓库或数据湖的平台。",
+  "description": "把 CRM、广告平台和业务库的数据搬进数据仓库，难点往往不在单个接口，而在接口太多且各自变化。Airbyte 的办法是把每个来源和目的地做成独立连接器，由平台统一处理配置、调度、状态和日志。\n\n## 协议决定可扩展性\n\n连接器与平台之间按 Airbyte 协议通信。源先报告自己有哪些数据流及字段，用户选定后，它输出记录消息和状态消息；状态记下读到的位置，下次据此增量续传。传统方式是在标准输入输出上传 JSON，新版协议还支持经 Unix 套接字传递 Protocol Buffers。只要遵守协议，连接器用什么语言编写并不重要，也可以用低代码构建器制作。\n\n它主要承担抽取和加载，复杂的业务转换通常留给仓库内的工具。即使启用变更数据捕获，同步也是按间隔启动的一批批作业，不等同于毫秒级流处理。\n\n## 许可证\n\n官方许可证页写明，公开仓库的内容（含连接器）采用 Elastic License 2.0，协议仓库采用 MIT；云服务与企业版需商业许可。ELv2 允许自用和修改，但不得把软件作为托管服务提供给第三方，所以它公开源码，却不属于 OSI 认可的开源许可证。官网个别旧页面仍称连接器为 MIT，使用前应查看具体连接器的 metadata.yaml。\n\n## 参考\n\n- [Airbyte 许可证说明](https://docs.airbyte.com/community/licenses/)\n- [Airbyte Protocol](https://docs.airbyte.com/platform/understanding-airbyte/airbyte-protocol)\n- [Airbyte：Change Data Capture](https://docs.airbyte.com/platform/understanding-airbyte/cdc)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://airbyte.com/",
+  "abstraction_level": "application_tool",
+  "popular": 32
+}

@@ -1,0 +1,41 @@
+{
+  "id": "nvidia-nsight",
+  "name": "NVIDIA Nsight",
+  "aliases": [
+    "NVIDIA Nsight 性能分析工具",
+    "Nsight",
+    "Nsight Systems",
+    "Nsight Compute",
+    "Nsight Graphics"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "gpu-computing"
+  ],
+  "domains": [
+    "high-performance-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "testing-and-quality-tool"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "nvidia"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "roofline-model",
+      "context": "Nsight Compute 可根据采样结果为 GPU 内核绘制 Roofline 图。"
+    }
+  ],
+  "summary": "NVIDIA 的 GPU 性能分析与调试工具家族。",
+  "description": "GPU 程序跑得慢，原因可能在完全不同的层面：CPU 没有及时送数据、内核之间有空档，或者内核本身访存效率低。Nsight 不是单独一个程序，而是 NVIDIA 按这些层面拆开的一组工具，最常用的是下面两个。\n\n## Nsight Systems：先看全局\n\n它在一条时间线上同时显示 CPU 线程、CUDA 等库的调用、数据传输、GPU 上的执行和网络活动。看时间线上哪里有空白，就能判断 GPU 是否在等别人。它也支持多节点分析，可以从一台工作站扩展到集群。\n\n## Nsight Compute：再看单个内核\n\n它专门分析某个 CUDA 或 OptiX 内核，给出显存吞吐、计算单元利用率等硬件指标，并能对应到具体源码行。内置的规则会指出可能的限制因素并给出建议，也可以把两次运行放在一起对比。\n\n顺序很重要：如果一开始就钻进某个内核，很可能花大力气优化了一段只占总时间百分之几的代码。\n\n## 其他成员与边界\n\nNsight Graphics 面向图形开发，用来调试和分析 Direct3D、Vulkan、OpenGL 渲染的画面。采集硬件指标本身有开销，Nsight Compute 为凑齐所需计数器可能要反复运行同一内核，因此其中的耗时不宜当作程序的真实运行时间。这些工具围绕 NVIDIA 平台设计，不能用来分析其他厂商 GPU 的内部指标。\n\n## 参考\n\n- [NVIDIA Developer：Nsight Systems](https://developer.nvidia.com/nsight-systems)\n- [NVIDIA Developer：Nsight Compute](https://developer.nvidia.com/nsight-compute)\n- [NVIDIA Developer：Nsight Graphics](https://developer.nvidia.com/nsight-graphics)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 30
+}

@@ -1,0 +1,50 @@
+{
+  "id": "statsmodels",
+  "name": "statsmodels",
+  "aliases": [
+    "statsmodels 统计建模库"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "python-ecosystem",
+    "ai_data_science"
+  ],
+  "domains": [
+    "statistics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-data-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "generalized-linear-model",
+      "context": "GLM 类支持选择分布族与连接函数，并给出系数的标准误。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "hypothesis-testing",
+      "context": "提供 t 检验、方差分析及多种模型诊断检验。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "pandas",
+      "context": "安装时要求 pandas，公式接口直接按 DataFrame 的列名取变量。"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "scipy",
+      "context": "前身是 scipy.stats 中的 models 模块，移出后经 2009 年 Google 编程之夏整理为独立软件包。"
+    }
+  ],
+  "summary": "Python 的统计建模与检验库，拟合后给出标准误和 p 值。",
+  "description": "同一条线性回归，机器学习库关心预测准不准，统计分析者却想知道系数的标准误、置信区间和 p 值。statsmodels 面向后一种需求：拟合之后调用 `summary()`，就能得到一张与传统统计软件相近的结果表。\n\n它涵盖线性回归、广义线性模型、混合效应模型、离散选择模型、时间序列分析以及大量假设检验，偏重统计与计量经济分析的需求。据官方说明，大多数结果都与 R、Stata、SAS 中的至少一种核对过。\n\n## 两套接口\n\n- 公式接口接受类似 R 的写法，如 `smf.ols(\"销量 ~ 价格 + 广告\", data=df)`，变量直接取自 pandas 数据框。\n- 数组接口需要自己准备矩阵，官方示例会先用 `sm.add_constant(X)` 加上常数列；忘记这一步，拟合的就是过原点的模型。\n\n文档中的 endog 和 exog 分别指被解释变量与解释变量，即通常所说的 y 和 X，初学者常因这两个名字卡住。\n\n它不擅长大规模预测流水线，交叉验证和特征处理等工作更适合 scikit-learn；需要完整的后验分布时，则应考虑 PyMC 这类贝叶斯工具。\n\n## 参考\n\n- [statsmodels 文档首页](https://www.statsmodels.org/stable/index.html)\n- [About statsmodels](https://www.statsmodels.org/stable/about.html)\n- [endog, exog, what’s that?](https://www.statsmodels.org/stable/endog_exog.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.statsmodels.org/",
+  "abstraction_level": "framework_library",
+  "popular": 32
+}

@@ -1,0 +1,49 @@
+{
+  "id": "clustered-index",
+  "name": "Clustered Index",
+  "aliases": [
+    "聚簇索引",
+    "聚集索引",
+    "聚类索引"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "domains": [
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "database-indexes"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "b-plus-tree",
+      "context": "InnoDB 与 SQL Server 的行存聚簇索引都把数据行放在 B+ 树的叶子层，沿树查到底就拿到了行。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "primary-key",
+      "context": "InnoDB 默认以主键作为聚簇键，行按主键顺序组织。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "secondary-index",
+      "context": "InnoDB 的二级索引以主键值指回聚簇索引，需先知道整行数据存放在哪里。"
+    }
+  ],
+  "summary": "让表中数据行按索引键组织存放的索引，查到索引项即查到整行。",
+  "description": "普通索引像书末的词汇表：查到词条后，还要按页码翻回正文。聚簇索引则像字典正文，内容本身就按键的顺序编排，找到键的位置也就找到了整行数据。由于数据行只能按一种顺序存放，一张表最多只有一个聚簇索引。\n\n## 两种实现\n\n在 MySQL 的 InnoDB 中，每张表都有聚簇索引。定义了主键就用主键；没有主键时，选第一个所有列都为 NOT NULL 的唯一索引；两者都没有，则生成一个隐藏的聚簇索引。它的二级索引不记录行的物理位置，而是记录主键值，因此按二级索引查询往往要再走一次聚簇索引，中文资料称为“回表”。主键越长，每个二级索引占用的空间也越大。\n\nSQL Server 则把选择权交给用户：创建主键时默认建立聚簇索引，但也可以指定为非聚簇；没有聚簇索引的表以无序的“堆”存放。\n\n## 不要混淆\n\n“聚簇”说的是行与索引存放在一起，不等于主键，也不保证磁盘页在物理上连续。PostgreSQL 的表就不采用这种结构，它的所有索引都与表的主数据区分开存储。\n\n## 参考\n\n- [MySQL 8.4 手册：聚簇索引与二级索引](https://dev.mysql.com/doc/refman/8.4/en/innodb-index-types.html)\n- [微软文档：聚集索引与非聚集索引](https://learn.microsoft.com/en-us/sql/relational-databases/indexes/clustered-and-nonclustered-indexes-described)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "framework_library",
+  "popular": 40
+}

@@ -1,0 +1,46 @@
+{
+  "id": "openresty",
+  "name": "OpenResty",
+  "aliases": [
+    "OpenResty Web 平台",
+    "ngx_openresty"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "linux-gnu-ecosystem"
+  ],
+  "domains": [
+    "web-services",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cloud-and-infra-service"
+    },
+    {
+      "relation_type": "extends",
+      "target_id": "nginx",
+      "context": "以 Nginx 核心为基础，打包 Lua 模块和多种第三方模块，使其可以编程。"
+    },
+    {
+      "relation_type": "embeds",
+      "target_id": "luajit",
+      "context": "发行包内置自行维护的 LuaJIT 分支，用来在 Nginx 中执行 Lua 代码。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "lua",
+      "context": "开发者用 Lua 脚本在请求处理的各个阶段编写逻辑。"
+    }
+  ],
+  "summary": "把 Nginx 与 LuaJIT 打包在一起、可用 Lua 编程的 Web 平台。",
+  "description": "标准 Nginx 主要靠配置文件工作，稍复杂的动态逻辑往往要写 C 模块并重新编译。OpenResty 把 Nginx 核心、LuaJIT、一批第三方模块和 Lua 库打包在一起，让开发者用 Lua 脚本扩展服务器。项目由章亦春（agentzh）发起并维护。\n\n## 能做什么\n\n核心组件 lua-nginx-module 把 Lua 嵌入 Nginx 的 HTTP 处理流程，脚本可以在改写请求、检查访问权限、生成响应、过滤输出等阶段介入。网关、鉴权、限流、灰度路由，以及直接访问缓存或数据库的轻量接口，都是常见用途。\n\nLua 代码运行在 Nginx 的事件驱动模型中。配套的网络库在等待 I/O 时让出执行权，写法看似同步，却不会占住工作进程。反过来，如果在请求中调用普通的阻塞函数，或长时间占用 CPU，同一进程上的其他连接都会跟着变慢，这是使用时最需要避免的问题。\n\n## 边界\n\n- 它是包含 Nginx 的发行包，不是装在任意 Nginx 上的单个插件，版本号也沿用所含的 Nginx 版本再加一位。\n- 只需静态文件和普通反向代理时，直接用 Nginx 更简单。\n- LuaJIT 以 Lua 5.1 的语言特性为主，较新 Lua 版本的语法不能想当然地使用。\n\n## 参考\n\n- [OpenResty 常见问题（版本号与 Lua 5.1 兼容性）](https://openresty.org/en/faq.html)\n- [OpenResty 仓库](https://github.com/openresty/openresty)\n- [lua-nginx-module](https://github.com/openresty/lua-nginx-module)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://openresty.org/",
+  "abstraction_level": "application_tool",
+  "popular": 34
+}

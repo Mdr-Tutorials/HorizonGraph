@@ -1,0 +1,57 @@
+{
+  "id": "kubeedge",
+  "name": "KubeEdge",
+  "aliases": [
+    "KubeEdge 边缘编排平台",
+    "KubeEdge 边缘计算框架"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "kubernetes-ecosystem",
+    "hardware_iot"
+  ],
+  "domains": [
+    "edge-computing",
+    "containerization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "edge-computing",
+      "context": "把容器化应用下发到靠近数据产生地的节点运行，减少云边之间的数据传输。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "huawei",
+      "context": "由华为云团队于 2018 年开源，后来交由基金会托管，贡献者来自多家机构。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "kubernetes",
+      "context": "云端控制面沿用 Kubernetes，边缘节点作为集群节点接受调度与管理。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "mqtt",
+      "context": "边缘侧的 EventBus 组件作为 MQTT 客户端，与现场设备所用的消息服务器交换数据。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "cncf",
+      "context": "2019 年进入 CNCF 沙箱，2024 年达到毕业级别，由基金会中立托管。"
+    }
+  ],
+  "summary": "把 Kubernetes 的应用编排与设备管理延伸到边缘节点的开源平台。",
+  "description": "Kubernetes 默认节点与控制面之间网络稳定，而工厂、路口、门店里的边缘机器常常带宽有限、时断时续。KubeEdge 在保留 Kubernetes 使用方式的前提下，补上弱网运行和设备接入这两块能力。\n\n它由华为云于 2018 年开源，次年进入云原生计算基金会，2024 年毕业。\n\n## 云边两侧\n\n云端运行控制器，监听 Kubernetes 中的资源变化，经 CloudHub 通过 WebSocket 连接发往边缘。边缘侧的主要组件有：\n\n- EdgeHub：与云端保持连接，同步资源更新并上报状态；\n- Edged：管理本节点上的容器，作用类似 kubelet；\n- MetaManager：把元数据保存到本地 SQLite；\n- EventBus：接入 MQTT 消息服务器；\n- DeviceTwin：保存设备状态并与云端同步。\n\n由于元数据落在本地，云边连接中断或节点离线重启后，已有应用仍能恢复运行，官方称之为边缘自治。\n\n## 与相近方案的区别\n\nK3s 是精简打包的 Kubernetes 发行版，适合在边缘现场独立跑一个小集群；KubeEdge 则让控制面留在云端，边缘只放轻量代理，并提供设备管理模型。两者解决的是不同层面的问题。\n\n自治不等于断网时一切照旧：离线期间收不到新的调度与配置，要等连接恢复后再同步。\n\n## 参考\n\n- [KubeEdge：Why KubeEdge](https://kubeedge.io/docs/)\n- [GitHub：kubeedge/kubeedge](https://github.com/kubeedge/kubeedge)\n- [CNCF：KubeEdge 毕业公告](https://www.cncf.io/announcements/2024/10/15/cloud-native-computing-foundation-announces-kubeedge-graduation/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://kubeedge.io/",
+  "abstraction_level": "application_tool",
+  "popular": 32
+}

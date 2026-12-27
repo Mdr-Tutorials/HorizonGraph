@@ -1,0 +1,59 @@
+{
+  "id": "apache-skywalking",
+  "name": "Apache SkyWalking",
+  "aliases": [
+    "SkyWalking 应用性能监控",
+    "SkyWalking",
+    "SkyWalking 链路追踪"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "cloud_native",
+    "devops_tooling",
+    "jvm-ecosystem"
+  ],
+  "domains": [
+    "devops",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "application-performance-monitoring",
+      "context": "采集服务的调用、指标和日志，给出拓扑、慢调用与告警等分析。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "apache-software-foundation",
+      "context": "2017 年 12 月进入 Apache 孵化器，2019 年 4 月成为顶级项目。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "distributed-tracing",
+      "context": "由探针在服务之间传递上下文，把一次请求经过的各个环节连成链路。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "zipkin",
+      "context": "可接收 Zipkin 格式的追踪数据，已有埋点无需重做。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "opentelemetry",
+      "context": "可接收 OpenTelemetry 的追踪、指标与日志。"
+    }
+  ],
+  "summary": "面向微服务与云原生系统的开源应用性能监控平台。",
+  "description": "一个页面请求可能穿过十几个服务，变慢时很难看出耽搁在哪一段。SkyWalking 自动记录这些调用，画出服务之间的依赖拓扑，并统计每个服务、实例和接口的响应时间与成功率。\n\n## 四个部分\n\n- 探针：采集数据。Java、Go、Node.js、Python 等语言有自动探针，例如 Java 程序启动时加上 `-javaagent` 参数，就能在运行时改写代码完成埋点，业务源码通常不用动。\n- 平台后端：接收、分析、聚合数据，并执行告警规则，常简称 OAP。\n- 存储：接口可插拔，可选 Elasticsearch、MySQL，或项目自研的 BanyanDB。\n- 界面：展示拓扑、链路、指标和日志。\n\n除语言探针外，它也能从 Istio、Envoy 等服务网格获取数据，或用 eBPF 代理做性能剖析。\n\n## 数据的组织方式\n\nSkyWalking 以“服务、服务实例、端点”三级描述系统：服务是提供相同行为的一组工作负载，实例是其中的一个，端点则是具体的访问路径。看懂这三个词，界面上的大部分图表就好理解了。\n\n## 选择时的考虑\n\n项目最初开发于 2015 年，早期重点是链路追踪，后来扩展为综合的监控平台。与只管追踪的 Zipkin 相比，它自带指标分析、拓扑和告警，部署和存储开销也随之增加。自动探针只认识它支持的框架，自研通信组件仍需手工埋点。\n\n## 参考\n\n- [SkyWalking 文档：Overview](https://skywalking.apache.org/docs/main/latest/en/concepts-and-designs/overview/)\n- [SkyWalking 文档：Probe Introduction](https://skywalking.apache.org/docs/main/latest/en/concepts-and-designs/probe-introduction/)\n- [ASF：Apache SkyWalking 成为顶级项目](https://news.apache.org/?p=3902)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://skywalking.apache.org/",
+  "abstraction_level": "application_tool",
+  "popular": 27
+}

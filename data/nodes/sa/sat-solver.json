@@ -1,0 +1,42 @@
+{
+  "id": "sat-solver",
+  "name": "SAT Solver",
+  "aliases": [
+    "SAT 求解器",
+    "布尔可满足性求解器",
+    "Boolean Satisfiability Solver"
+  ],
+  "type": "concept",
+  "domains": [
+    "formal-methods"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "formal-methods-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "propositional-logic",
+      "context": "输入是命题逻辑公式，通常先化为合取范式再求解。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "backtracking",
+      "context": "对变量试探赋值，遇到冲突便撤销部分决定并改走其他分支。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dpll-algorithm",
+      "context": "完备求解器的搜索骨架来自它的决策、单元传播与回溯，现代实现再加入子句学习。"
+    }
+  ],
+  "summary": "判断布尔公式能否被满足并给出赋值的程序。",
+  "description": "SAT 求解器接收一个由布尔变量组成的公式，判断是否存在一组真假赋值使整个公式为真。存在就返回“可满足”并附上赋值，不存在则返回“不可满足”。硬件验证、软件包依赖解析、排程和组合谜题，都可以翻译成这种公式后交给它。\n\n它是解题的程序；所解的问题叫布尔可满足性问题，后者的理论地位属于另一个话题。\n\n## 从 DPLL 到 CDCL\n\n公式一般先写成合取范式：许多子句同时成立，每个子句中至少一个文字为真。若一个子句只剩一个未定文字、其余全为假，那个文字就必须为真，这叫单元传播。DPLL 算法交替进行单元传播和试探赋值，出现冲突就退回上一步。\n\nDPLL 的弱点是不总结教训，只逐层回退。CDCL（冲突驱动的子句学习）在每次冲突后分析原因，生成一条新子句防止重犯，并直接跳回真正引发冲突的层级；同时优先选择近期频繁卷入冲突的变量。今天有竞争力的通用求解器大多采用这一框架。\n\n## 怎样看待它的能力\n\n实际问题往往有结构，求解器能处理规模很大的实例；但最坏情况下时间仍可能爆炸式增长，小而难的公式也存在。它只懂真假值，若约束里有整数运算、数组等内容，需要先编码成布尔形式，或改用 SMT 求解器。\n\n## 参考\n\n- [华盛顿大学 CSE P590B：CDCL 讲义](https://courses.cs.washington.edu/courses/csep590b/26sp/lecture/l02/02-theory/)\n- [Eén 与 Sörensson：An Extensible SAT-solver（MiniSat 论文）](http://minisat.se/downloads/MiniSat.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 32
+}

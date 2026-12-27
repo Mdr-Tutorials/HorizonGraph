@@ -1,0 +1,44 @@
+{
+  "id": "vq-vae",
+  "name": "Vector-Quantized Variational Autoencoder",
+  "abbreviation": "VQ-VAE",
+  "display_primary": "VQ-VAE",
+  "display_secondary": "矢量量化变分自编码器",
+  "aliases": [
+    "矢量量化变分自编码器",
+    "向量量化变分自编码器",
+    "VQ-VAE",
+    "Vector Quantised-Variational AutoEncoder"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "deep-learning",
+    "computer-vision"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "variational-autoencoder"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "autoregressive-model",
+      "context": "先学好离散编码，再训练自回归模型作为编码的先验，逐个生成编码。"
+    }
+  ],
+  "summary": "用可学习码本把连续特征变成离散编号的自编码器。",
+  "description": "图像和声音是连续信号，而语言模型一类的序列模型擅长处理离散符号。VQ-VAE 在两者之间搭了一座桥：它把输入压缩成一串编号，每个编号指向码本里的一个向量，解码器再据此还原原始数据。该模型由 van den Oord、Vinyals 与 Kavukcuoglu 于 2017 年提出。\n\n## 码本怎样工作\n\n编码器先输出若干连续向量，每个向量被替换成码本中离它最近的那一个，这一步就是矢量量化。取最近邻不可导，训练时把解码器一侧的梯度直接复制给编码器输出，同时让码本向量与编码器输出互相靠拢。\n\n相比普通变分自编码器，它有两处改动：编码是离散而非连续的；先验不是预先固定的分布，而是事后另行学习。离散化也有助于避免“后验坍塌”，即解码器太强、索性忽略隐变量的现象。\n\n## 怎样用来生成\n\nVQ-VAE 本身负责压缩与还原。要生成新样本，还需在编号序列上再训练一个先验模型，采样出编号后交给解码器。后续的 VQ-VAE-2 改用多尺度的分层编码来生成大图；音频领域的 SoundStream 则使用残差矢量量化器，做成神经音频编解码器。\n\n这里的“量化”指把连续向量归到有限个码字，与为了节省显存而把模型权重从 16 位降到 4 位的模型量化不是一回事。\n\n## 参考\n\n- [van den Oord 等：Neural Discrete Representation Learning](https://arxiv.org/abs/1711.00937)\n- [Razavi 等：VQ-VAE-2](https://arxiv.org/abs/1906.00446)\n- [Zeghidour 等：SoundStream](https://arxiv.org/abs/2107.03312)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 32
+}

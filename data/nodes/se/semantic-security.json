@@ -1,0 +1,45 @@
+{
+  "id": "semantic-security",
+  "name": "Semantic Security",
+  "aliases": [
+    "语义安全",
+    "语义安全性"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cryptography-pki-ecosystem"
+  ],
+  "domains": [
+    "cryptography",
+    "theoretical-computer-science"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cryptography-concept"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "shafi-goldwasser",
+      "context": "与 Micali 在 1982 年的“概率加密”论文中给出形式化定义。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "silvio-micali",
+      "context": "与 Goldwasser 共同提出，并论证了加密需要随机化。"
+    },
+    {
+      "relation_type": "describes",
+      "target_id": "encryption",
+      "context": "用攻击游戏刻画加密方案应达到的保密程度：高效对手看到密文后，几乎得不到明文的有用信息。"
+    }
+  ],
+  "summary": "要求高效攻击者无法从密文得到明文有用信息的加密安全定义。",
+  "description": "“看不懂密文”算不上合格的安全定义：攻击者即使还原不了全文，也可能判断出两条消息是否相同，或者猜中其中一位。Goldwasser 与 Micali 在 1982 年把要求说得更严格：任何计算能力受限的对手，拿到密文后对明文的了解都不应比没拿到时多出不可忽略的部分。消息长度通常被允许泄露。\n\n## 用游戏来判定\n\n实际证明多采用等价的“不可区分”形式。对手选出两条等长消息，挑战者随机加密其中一条，对手猜是哪条。如果没有高效对手能明显胜过瞎猜，方案就满足要求。\n\n- **IND-CPA**：对手还能取得自选明文的密文。公钥加密天然属于这种情形，因为公钥人人可用。\n- **IND-CCA**：对手进一步可以请求解密其他密文，但不能提交挑战密文本身。\n\n## 这个定义带来的结论\n\n同一密钥下的确定性加密做不到 IND-CPA，因为重复的明文会产生重复的密文，所以加密必须引入随机数或不重复的 nonce。\n\n达到 IND-CPA 也不代表能防篡改。随机计数器模式满足它，攻击者却可以翻转密文比特来改动明文；若系统会对改过的密文作出反应，内容仍可能泄露。实践中因此优先选用认证加密。\n\n## 参考\n\n- [Boneh 与 Shoup：A Graduate Course in Applied Cryptography（2.2、5.3、9.2 节）](https://toc.cryptobook.us/book.pdf)\n- [MIT News：Goldwasser 与 Micali 获图灵奖](https://news.mit.edu/2013/goldwasser-and-micali-win-turing-award-0313)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 22
+}

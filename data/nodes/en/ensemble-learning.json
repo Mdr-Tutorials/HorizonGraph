@@ -1,0 +1,46 @@
+{
+  "id": "ensemble-learning",
+  "name": "Ensemble Learning",
+  "aliases": [
+    "集成学习",
+    "模型集成",
+    "集成方法",
+    "Ensemble Methods"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "machine-learning-method"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "decision-tree",
+      "context": "决策树对训练数据的变化敏感且训练快，是最常用的基学习器。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cross-validation",
+      "context": "Stacking 以交叉验证产生的基模型预测来训练最后一层组合模型，避免直接使用训练集内的预测。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "model-merging",
+      "context": "集成学习保留多个模型并合并预测；模型合并把权重合成一份，推理时只运行一个模型。"
+    }
+  ],
+  "summary": "组合多个模型的预测，以取得比单个模型更稳健的结果。",
+  "description": "请一位医生看病可能误诊，请几位医生各自判断再综合意见，往往更可靠，前提是他们水平都不差，而且不会犯同样的错误。集成学习遵循同样的道理：训练多个基学习器，再把它们的输出合并。Dietterich 的综述指出，分类器集成要优于其中任何一个成员，关键在于成员既有一定准确度，又彼此有差异。\n\n## 三类常见做法\n\n- Bagging：对训练集随机抽样，得到多个版本，各训练一个模型，再投票或取平均。各模型可以并行训练，主要作用是降低方差。随机森林在此基础上还随机挑选特征。\n- Boosting：依次训练，后一个模型重点弥补前面的不足。AdaBoost 提高被分错样本的权重，梯度提升则拟合当前损失的负梯度。\n- Stacking：先训练几种不同的模型，再用一个新模型学习怎样组合它们的预测。\n\n此外也可以简单投票，或给不同模型的概率加权平均。\n\n## 代价\n\n模型数量增加，训练时间、存储和预测延迟都会上升，解释起来也更困难。成员若高度相似，增加数量几乎没有收益。Boosting 如果轮数过多，还可能过拟合。Stacking 必须用未参与训练的预测来拟合组合模型，否则会高估某些基模型。\n\n集成合并的是各模型的输出。把多个网络的权重合成为一个网络属于模型合并；混合专家则在一个模型内部选择子网络，两者都不是通常所说的集成学习。\n\n## 参考\n\n- [scikit-learn：Ensembles: Gradient boosting, random forests, bagging, voting, stacking](https://scikit-learn.org/stable/modules/ensemble.html)\n- [Dietterich：Ensemble Methods in Machine Learning](https://web.engr.oregonstate.edu/~tgd/publications/mcs-ensembles.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 28
+}

@@ -1,0 +1,42 @@
+{
+  "id": "eip-4844",
+  "name": "EIP-4844",
+  "aliases": [
+    "Proto-Danksharding",
+    "EIP-4844 数据块交易",
+    "Blob 交易",
+    "Shard Blob Transactions"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "web3-blockchain-ecosystem"
+  ],
+  "domains": [
+    "blockchain-and-web3"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "specification"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "ethereum-improvement-proposal",
+      "context": "以太坊改进提案系列中的一份，类别为标准轨道下的 Core。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "commitment-scheme",
+      "context": "每个 blob 附带 KZG 多项式承诺，合约据此验证其中某一点的取值而不必读取整块数据。"
+    }
+  ],
+  "summary": "为以太坊增加临时数据块交易及独立费用市场的提案。",
+  "description": "Rollup 在链下执行交易，却要把数据发布到以太坊，供他人核对。过去这些数据写在 calldata 里，所有节点永久保存，费用很高，而核对其实只需要一段有限的时间。EIP-4844 为此新增一种携带数据块（blob）的交易类型，随 2024 年 3 月 13 日的 Dencun 升级在主网启用。\n\n## Blob 是什么\n\n每个 blob 含 4096 个 32 字节的域元素，约 128 KB。它由共识层节点保存，约 18 天后即可删除；EVM 读不到内容，只能拿到承诺的哈希，并通过一个预编译合约验证指定位置的取值。\n\n## 单独的费用市场\n\nBlob 使用自己的计量单位 blob gas，基础费按近期用量升降：高于目标就涨，低于目标就跌，与普通 Gas 价格分开浮动。这样数据需求激增时不会直接推高普通转账的费用。\n\n提案最初定为每块目标 3 个、上限 6 个，后来的 [EIP-7691](https://eips.ethereum.org/EIPS/eip-7691) 提高到 6 个与 9 个，2026 年 1 月启用的 [BPO2](https://eips.ethereum.org/EIPS/eip-8135) 又定为 14 个与 21 个。这类参数还会再变，引用时要注明时间。[EIP-7918](https://eips.ethereum.org/EIPS/eip-7918) 又为 blob 价格加上了与执行费用挂钩的下限。\n\n## 与完整分片的关系\n\n别名 Proto-Danksharding 取自两位研究者的名字。它先铺好交易格式，本身并不分片，按该提案节点仍要下载全部 blob；只下载一部分并抽样验证，由后来的 [EIP-7594](https://eips.ethereum.org/EIPS/eip-7594) （PeerDAS）实现。\n\n## 参考\n\n- [EIP-4844：Shard Blob Transactions](https://eips.ethereum.org/EIPS/eip-4844)\n- [ethereum.org：Danksharding](https://ethereum.org/roadmap/danksharding/)\n- [ethereum.org：以太坊分叉时间线](https://ethereum.org/ethereum-forks/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://eips.ethereum.org/EIPS/eip-4844",
+  "abstraction_level": "runtime_vm",
+  "popular": 24
+}

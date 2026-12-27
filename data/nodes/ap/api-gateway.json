@@ -1,0 +1,56 @@
+{
+  "id": "api-gateway",
+  "name": "API Gateway",
+  "aliases": [
+    "API 网关",
+    "API Gateway Pattern",
+    "API 网关模式"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cloud_native"
+  ],
+  "domains": [
+    "api-engineering",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-architecture"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "reverse-proxy",
+      "context": "以反向代理的方式接收外部请求，再按七层路由规则转发给对应的后端服务。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "authentication",
+      "context": "在入口处统一核验调用方身份，各服务不必各自重复实现登录校验。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "rate-limiting",
+      "context": "对客户端的调用频率设限，避免突发流量直接压到后端服务。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "circuit-breaker",
+      "context": "调用下游服务失败时用熔断器快速返回，防止网关线程被慢服务拖住。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "api-key",
+      "context": "可在入口处校验调用方携带的密钥，并据此区分调用方、控制配额。"
+    }
+  ],
+  "summary": "客户端与后端服务之间的统一入口，负责路由、聚合与通用治理。",
+  "description": "API 网关是一种架构模式：所有客户端只面对一个入口，由它把请求交给背后的多个服务。应用拆成微服务之后，一个商品详情页可能要分别向商品、价格、库存、评论等服务取数。若让客户端直接调用，它就得记住每个服务的地址和协议，服务一拆分或合并，客户端也要跟着改。\n\n## 三类职责\n\n- 路由：按路径、主机名等七层信息把请求转给合适的服务，对外隐藏内部划分。\n- 聚合：把一次客户端请求拆成多次内部调用，再合并结果，减少移动网络上的往返次数。\n- 卸载：把 TLS 终止、身份认证、限流、日志、响应缓存等通用工作集中到入口处理。\n\n## 代价与边界\n\n网关本身是需要开发、部署和扩容的组件，会多出一跳延迟；若把业务规则也塞进去，它还会变成各团队争相修改的瓶颈。它与几个近邻的分工不同：负载均衡器关心把流量分给哪个实例；服务网格主要管理服务之间的内部流量；前端专属后端（BFF）则是它的变体，为每类客户端单设一个网关。\n\n本词条讲的是通用模式。Amazon API Gateway、Azure API Management 等是云厂商提供的托管产品，Nginx 之类的反向代理也可以承担同样的角色。\n\n## 参考\n\n- [微软 Azure 架构中心：在微服务中使用 API 网关](https://learn.microsoft.com/en-us/azure/architecture/microservices/design/gateway)\n- [microservices.io：API Gateway / Backends for Frontends 模式](https://microservices.io/patterns/apigateway.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "framework_library",
+  "popular": 55
+}

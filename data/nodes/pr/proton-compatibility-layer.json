@@ -1,0 +1,53 @@
+{
+  "id": "proton-compatibility-layer",
+  "name": "Proton",
+  "aliases": [
+    "Proton 兼容层",
+    "Steam Play Proton",
+    "Valve Proton"
+  ],
+  "type": "architecture",
+  "ecosystems": [
+    "graphics_gaming",
+    "linux-gnu-ecosystem",
+    "game-runtime-ecosystem"
+  ],
+  "domains": [
+    "operating-systems",
+    "game-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "operating-system-platform"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "valve"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "wine-compatibility-layer",
+      "context": "以修改过的 Wine 承担 Windows 程序加载和系统接口转换。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "vulkan",
+      "context": "借助 DXVK 与 VKD3D-Proton，把游戏发出的 Direct3D 调用转换为 Vulkan 调用。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "steam",
+      "context": "作为 Steam 客户端的兼容工具，在 Linux 上启动只有 Windows 版本的游戏。"
+    }
+  ],
+  "summary": "Valve 基于 Wine 的兼容层，让 Windows 游戏在 Linux 上运行。",
+  "description": "Steam 上大量游戏只有 Windows 版本。要让 Linux 玩家也能玩，Valve 没有等开发商逐个移植，而是在 2018 年 8 月随新版 Steam Play 推出 Proton。玩家在 Steam 里点击运行，兼容层自动介入，一般不必手动配置。Steam Deck 掌机运行 Linux，能玩大多数 Windows 游戏靠的就是它。\n\n## 由哪些部分组成\n\n- 修改过的 Wine：加载 Windows 程序，把系统调用接口换成 Linux 上的对应功能。\n- DXVK 与 VKD3D-Proton：把 Direct3D 图形调用翻译为 Vulkan，前者面向较早的版本，后者面向 Direct3D 12。\n- 与 Steam 客户端衔接的部分，负责手柄、联机服务等接口。\n\n在常见的 x86 电脑和 Steam Deck 上，它转换的只是接口，处理器指令仍直接执行，所以不属于模拟器。2026 年开始测试的 ARM64 版本则不同，要另外借助 FEX 把 x86 指令翻译成 ARM 指令。\n\n## 哪些游戏会有问题\n\n最常见的障碍是反作弊。Easy Anti-Cheat 和 BattlEye 可以支持，但需要开发商主动开启；运行在内核态的反作弊目前不受支持。某些数字版权保护、.NET 启动器和专有视频编码也可能出问题。因此同一款游戏能否运行，会随游戏更新和 Proton 版本变化。\n\n它与 Wine 的关系是下游与上游：Proton 针对游戏挑选补丁和组件，普通办公软件通常直接用 Wine 更合适。这个名字也与提供加密邮箱的 Proton 公司无关。\n\n## 参考\n\n- [Steamworks 文档：Steam Hardware and Proton](https://partner.steamgames.com/doc/steamhardware/proton)\n- [GamingOnLinux：Proton 11 测试版与 ARM64 上的 FEX](https://www.gamingonlinux.com/2026/05/proton-11-0-1-beta-3-brings-fex-upgrades-for-linux-arm64-like-the-steam-frame/)\n- [GamingOnLinux：Valve 公布新版 Steam Play](https://www.gamingonlinux.com/2018/08/valve-officially-confirm-a-new-version-of-steam-play-which-includes-a-modified-version-of-wine)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/ValveSoftware/Proton",
+  "abstraction_level": "runtime_vm",
+  "popular": 50
+}

@@ -1,0 +1,42 @@
+{
+  "id": "git-submodule",
+  "name": "Git Submodule",
+  "aliases": [
+    "Git 子模块",
+    "子模块",
+    "git submodule"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "git-ecosystem",
+    "devops_tooling"
+  ],
+  "domains": [
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "version-control-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "git",
+      "context": "依靠 Git 的 gitlink 条目和 .gitmodules 文件工作。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "monorepo",
+      "context": "子模块让各部分留在独立仓库再组合起来，单体仓库则把它们放进同一个仓库。"
+    }
+  ],
+  "summary": "在一个 Git 仓库中嵌入另一个仓库，并固定到某个提交。",
+  "description": "项目要用到另一个仓库的源码，直接复制进来就会丢掉它的历史，升级也麻烦。子模块让外层仓库（superproject）引用另一个仓库，两边各自保留完整历史。\n\n## 记录了什么\n\n外层仓库并不保存子模块的文件内容，只记两样东西：目录树中的一个 gitlink 条目，写明应使用哪个提交；以及 `.gitmodules` 文件，写明路径和仓库地址。因此子模块固定在某个提交上，不会自动跟随上游更新。\n\n## 容易踩的坑\n\n- 普通克隆后子模块目录是空的，需要 `git submodule update --init`，或在克隆时加 `--recurse-submodules`。\n- 更新后子模块通常处于分离头指针状态，直接在里面提交，改动容易丢失。\n- 只推送了外层仓库，却忘记推送子模块里的新提交，别人就取不到对应版本。\n\n## 与 git subtree 比较\n\n`git subtree` 把对方的文件乃至历史直接并入本仓库的一个子目录，使用者不必学习额外命令，克隆后即可使用；代价是外层仓库会变大，把改动送回上游时还要先拆分历史。若只是使用已发布的库，包管理器往往比两者都省事。\n\n## 参考\n\n- [Git 文档：gitsubmodules](https://git-scm.com/docs/gitsubmodules)\n- [Pro Git：Submodules](https://git-scm.com/book/en/v2/Git-Tools-Submodules)\n- [Git 源码：git-subtree 文档](https://github.com/git/git/blob/master/contrib/subtree/git-subtree.adoc)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://git-scm.com/docs/gitsubmodules",
+  "abstraction_level": "application_tool",
+  "popular": 44
+}

@@ -1,0 +1,46 @@
+{
+  "id": "inverse-reinforcement-learning",
+  "name": "Inverse Reinforcement Learning",
+  "aliases": [
+    "逆强化学习",
+    "逆向强化学习",
+    "反向强化学习"
+  ],
+  "abbreviation": "IRL",
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "reinforcement-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "reinforcement-learning-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "markov-decision-process",
+      "context": "把示范者看作在某个马尔可夫决策过程中行动，已知状态、动作与转移，唯独奖励函数待求。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "reinforcement-learning",
+      "context": "许多算法在内层反复求解给定候选奖励下的最优策略，再与示范行为比较并修正奖励。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "maximum-entropy-principle",
+      "context": "最大熵逆强化学习用该原理在众多能解释示范的轨迹分布中作出唯一选择。"
+    }
+  ],
+  "summary": "由观察到的示范行为反推其背后奖励函数的问题与方法。",
+  "description": "普通强化学习从给定的奖励函数出发寻找策略，逆强化学习（IRL）把方向倒过来：已经看到某个主体怎样行动，要推断它在优化什么。它的动机之一是，像“把车开好”这样的目标很难手写成奖励，而熟练者的示范却容易收集。\n\n## 为什么解不唯一\n\n同一套行为往往能被许多奖励函数解释。最极端的例子是处处为常数的奖励，此时任何策略都是最优的。Ng 与 Russell 在 2000 年的论文中把这种退化性列为关键问题，并用启发式准则挑选能把示范策略与其他策略拉开差距的奖励，再转成线性规划求解。Ziebart 等人 2008 年的最大熵方法则为整条决策序列定义概率分布，用最大熵原理消除歧义，也能容纳带噪声、并非处处最优的示范；论文以出租车 GPS 轨迹中的路线偏好做了实验。\n\n## 与模仿学习的分工\n\n行为克隆直接学习“状态到动作”的映射，不关心动机；IRL 先恢复奖励，再据此求策略。奖励描述的是目标，因而常比策略更简洁。代价是计算较重，不少方法需要多次完整求解决策问题；推断出的奖励也只是与示范相容的一种解释，不能当成示范者真实意图的证明。\n\n## 参考\n\n- [Ng & Russell：Algorithms for Inverse Reinforcement Learning（ICML 2000）](https://ai.stanford.edu/~ang/papers/icml00-irl.pdf)\n- [Ziebart 等：Maximum Entropy Inverse Reinforcement Learning（AAAI 2008）](https://cdn.aaai.org/AAAI/2008/AAAI08-227.pdf)\n- [Arora & Doshi：A Survey of Inverse Reinforcement Learning](https://arxiv.org/abs/1806.06877)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 34
+}

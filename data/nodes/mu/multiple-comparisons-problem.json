@@ -1,0 +1,50 @@
+{
+  "id": "multiple-comparisons-problem",
+  "name": "Multiple Comparisons Problem",
+  "aliases": [
+    "多重比较问题",
+    "多重检验问题",
+    "多重假设检验",
+    "Multiple Testing Problem",
+    "Multiplicity"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "statistics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "statistical-method"
+    },
+    {
+      "relation_type": "can_bias",
+      "target_id": "statistical-significance",
+      "context": "同时检验许多假设却仍逐项使用原显著性水平，会使至少一项假阳性的概率远高于标称值。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "p-hacking"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "backtest-overfitting"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "genome-wide-association-study",
+      "context": "先理解大量检验会累积假阳性，才能明白全基因组显著阈值为何如此严格。"
+    }
+  ],
+  "summary": "同时做许多次检验时，偶然出现假阳性的机会随之增大。",
+  "description": "多重比较问题说的是：检验做得越多，越容易碰巧得到“显著”的结果。单次检验把误报率控制在 5%，若同时做 20 次相互独立的检验，而实际上都没有差异，至少出现一次误报的概率约为 64%（1 − 0.95 的 20 次方）。筛查上万个基因、比较多个实验版本或把用户切成许多人群时，都会遇到它。\n\n## 两种控制目标\n\n第一种控制“至少误报一次”的概率，称为族错误率。Bonferroni 校正最简单：做 g 次检验，就把每次的显著性水平改为 α/g。它不要求检验相互独立，但次数很多时偏保守，会漏掉不少真实差异。\n\n第二种控制错误发现率，即被宣布显著的结果中误报所占比例的期望。Benjamini 与 Hochberg 1995 年的方法把 p 值从小到大排序，再与逐级放宽的界线比较。它允许少量误报来换取更高的检出能力，适合先筛选、后验证的场景。\n\n## 使用时注意\n\n该把哪些检验算作“一族”，要依研究问题事先说明，没有统一公式。只报告显著的那几项而不交代总共试了多少，校正也就无从谈起。事先限定少数关键比较，可以减少需要校正的次数。\n\n## 参考\n\n- [NIST/SEMATECH 手册：How can we make multiple comparisons?](https://www.itl.nist.gov/div898/handbook/prc/section4/prc47.htm)\n- [NIST/SEMATECH 手册：Bonferroni's method](https://www.itl.nist.gov/div898/handbook/prc/section4/prc473.htm)\n- [Benjamini 与 Yekutieli：The control of the false discovery rate in multiple testing under dependency](https://projecteuclid.org/journals/annals-of-statistics/volume-29/issue-4/The-control-of-the-false-discovery-rate-in-multiple-testing/10.1214/aos/1013699998.full)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 26
+}

@@ -1,0 +1,45 @@
+{
+  "id": "quantum-annealing",
+  "name": "Quantum Annealing",
+  "aliases": [
+    "量子退火",
+    "量子退火算法"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "quantum-computing",
+    "mathematical-optimization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "quantum-computing-concept"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "simulated-annealing",
+      "context": "承接模拟退火逐步降低扰动以寻找低能态的框架，把热涨落换成由横向场产生的量子涨落。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "quantum-superposition",
+      "context": "退火开始时各比特处于 0 与 1 的叠加态，随后横向场减弱，系统逐渐落到经典取值。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "quantum-approximate-optimization-algorithm",
+      "context": "两者都面向组合优化：量子退火让系统连续演化，QAOA 则在门电路上交替执行有限层操作。"
+    }
+  ],
+  "summary": "让量子系统缓慢演化到低能态，以求解优化或采样问题的方法。",
+  "description": "许多优化问题可以改写成“找出能量最低的状态”：每个变量对应一个自旋，约束和目标写进自旋之间的耦合强度。量子退火就是让一个真实或模拟的量子系统去寻找这个低能态。\n\n过程从一个容易制备的状态开始，此时横向场很强，所有比特都处于叠加态。随后横向场逐渐减弱，代表问题的能量项逐渐增强。结束时读出每个比特的 0 或 1，就得到一个候选解。单次结果不保证最优，通常要重复多次再挑选。\n\n## 与两个近邻的区别\n\n模拟退火是运行在普通计算机上的经典算法，用逐渐降低的“温度”帮助搜索跳出局部最优。Kadowaki 与西森秀稔在 1998 年的论文中把这种热涨落换成了量子涨落。\n\n门电路模型的量子计算机按顺序执行量子门，可以表达 Shor 算法这样的通用算法。D-Wave 退火机则通过设置偏置和耦合来输入问题，只适合能写成这种能量形式的任务。\n\n## 有没有加速\n\n目前不能笼统回答。2014 年一项针对 D-Wave Two 的测试在随机自旋玻璃问题上没有发现量子加速的证据，作者同时说明这不排除其他问题存在加速。此后关于物理模拟任务的优势声明也受到新的经典算法挑战。这类结论都与具体问题和对照算法绑定，不能推广成“退火机解优化题更快”。\n\n## 参考\n\n- [Kadowaki、Nishimori：Quantum Annealing in the Transverse Ising Model](https://arxiv.org/abs/cond-mat/9804280)\n- [D-Wave 文档：What is Quantum Annealing?](https://docs.dwavequantum.com/en/latest/quantum_research/quantum_annealing_intro.html)\n- [Rønnow 等：Defining and detecting quantum speedup](https://arxiv.org/abs/1401.2910)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 46
+}

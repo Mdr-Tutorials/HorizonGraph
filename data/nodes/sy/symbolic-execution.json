@@ -1,0 +1,32 @@
+{
+  "id": "symbolic-execution",
+  "name": "Symbolic Execution",
+  "aliases": [
+    "符号执行",
+    "符号化执行"
+  ],
+  "type": "concept",
+  "domains": [
+    "formal-methods",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "formal-methods-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "smt-solver",
+      "context": "把某条路径上的分支条件交给求解器，判断路径能否走到并求出触发它的具体输入。"
+    }
+  ],
+  "summary": "用符号代替具体输入来分析程序各条执行路径的技术。",
+  "description": "符号执行在“运行”程序时不给输入填具体值，而是用符号表示它们，由此一次分析一整类输入。随机测试很难碰巧猜中 `if (x == 73521)` 这种条件，符号执行则能直接从条件反推出所需的 x。\n\n## 工作过程\n\n设输入为符号 a。每遇到分支，执行引擎就分成两份：一份附加“条件成立”，另一份附加“条件不成立”。沿途累积的条件称为路径约束。到达断言、除法或内存访问处时，引擎把路径约束和出错条件一起交给约束求解器；若有解，这个解就是能复现错误的具体输入。\n\n该技术在 20 世纪 70 年代中期提出，如今用于自动生成测试和发现漏洞，KLEE 就是构建在 LLVM 之上的开源引擎。\n\n## 困难在哪里\n\n分支和循环会让路径数量指数式增长，称为路径爆炸，因此通常只能覆盖一部分路径。复杂的非线性运算可能难以求解，操作系统调用和外部库也不容易符号化。混合执行（concolic execution）的办法是同时跑一次真实输入，必要时用具体值代替难以处理的部分，代价是可能漏掉一些行为。\n\n没有找到错误不代表程序正确，除非所有可行路径确实都被分析过。它也不是普通的静态检查，结果依赖对执行语义和环境的建模精度。\n\n## 参考\n\n- [A Survey of Symbolic Execution Techniques](https://arxiv.org/abs/1610.00502)\n- [KLEE 论文（OSDI 2008）](https://www.usenix.org/legacy/event/osdi08/tech/full_papers/cadar/cadar_html/index.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 32
+}

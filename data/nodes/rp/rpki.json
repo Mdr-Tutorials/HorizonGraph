@@ -1,0 +1,48 @@
+{
+  "id": "rpki",
+  "name": "Resource Public Key Infrastructure",
+  "aliases": [
+    "资源公钥基础设施",
+    "互联网码号资源公钥基础设施",
+    "RPKI"
+  ],
+  "type": "architecture",
+  "ecosystems": [
+    "cryptography-pki-ecosystem",
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "networking",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "platform"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "pki",
+      "context": "把证书体系用于证明 IP 地址段和自治系统号的持有关系。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "digital-signature",
+      "context": "地址持有者对路由起源授权签名，验证方据此确认授权真实。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "ietf",
+      "context": "体系结构与对象格式由 IETF 以 RFC 6480、RFC 9582 等文档规定。"
+    }
+  ],
+  "summary": "用证书证明地址归属、供验证 BGP 路由起源的公钥体系。",
+  "description": "BGP 诞生时默认各网络说的都是真话：某个自治系统宣称“这段地址在我这里”，邻居一般就会相信。配置失误或恶意宣告因此能把别人的流量引走。RPKI 为这种宣告提供了可以核对的凭据。\n\n## 从地址分配到授权\n\n证书沿着地址分配关系逐级签发，地区互联网注册机构及其下级机构为资源持有者签发证书，证明其持有哪些 IP 地址段和自治系统号。持有者再签署路由起源授权（ROA），写明允许哪个自治系统宣告哪些前缀，还可以限定最大前缀长度。\n\n各网络运行验证软件，下载并核对这些签名对象，把结果提供给路由器。收到的路由会得到三种状态之一：\n\n- Valid：有授权与之匹配。\n- Invalid：有授权覆盖该前缀，但起源或前缀长度不符。\n- NotFound：没有任何授权覆盖它。\n\nRFC 6811 只规定如何判定，是否拒收 Invalid 路由由各网络自行决定。未签署 ROA 的地址会落入 NotFound，而不是 Invalid。\n\n## 能防什么\n\n起源验证主要针对“谁有权宣告”这一问题，对误宣告很有帮助。它不检查 AS 路径的其余部分，攻击者若伪造路径，把合法自治系统放在末尾，仅凭起源验证发现不了。\n\n它也不同于网站所用的公钥体系：RPKI 证书证明的是号码资源的使用权，并不用来证明持有者的现实身份。\n\n## 参考\n\n- [RFC 6480：支持安全互联网路由的基础设施](https://www.rfc-editor.org/rfc/rfc6480.html)\n- [RFC 6811：BGP 前缀起源验证](https://www.rfc-editor.org/rfc/rfc6811.html)\n- [RFC 9582：路由起源授权（ROA）格式](https://www.rfc-editor.org/rfc/rfc9582.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 18,
+  "abbreviation": "RPKI"
+}

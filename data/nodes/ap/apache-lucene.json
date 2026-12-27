@@ -1,0 +1,63 @@
+{
+  "id": "apache-lucene",
+  "name": "Apache Lucene",
+  "aliases": [
+    "Lucene 全文检索库",
+    "Lucene",
+    "Lucene Core"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "jvm-ecosystem",
+    "database-ecosystem"
+  ],
+  "domains": [
+    "information-retrieval",
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-data-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "full-text-search",
+      "context": "提供分词、建索引、查询解析到相关性排序的完整全文检索功能。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "inverted-index",
+      "context": "编解码层负责倒排索引结构的写入与读取，并允许更换存储格式。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "bm25",
+      "context": "BM25Similarity 是对 Okapi BM25 的优化实现，k1 与 b 两个参数可调。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "java",
+      "context": "Lucene Core 完全用 Java 编写，需要 Java 运行环境。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "apache-software-foundation",
+      "context": "Lucene 是 Apache 软件基金会的顶级项目，由基金会负责社区治理与发布托管。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "stemming",
+      "context": "分析器模块提供 PorterStemFilter 等词干过滤器。"
+    }
+  ],
+  "summary": "Java 编写的开源检索库，供应用内嵌全文与向量搜索。",
+  "description": "Apache Lucene 是一个可以嵌入应用程序的搜索库。它解决的是“怎样在大量文本中快速找到相关内容并排好顺序”，但只提供代码接口，不附带服务器、管理界面或网页爬虫。\n\n## 工作流程\n\n写入时，程序把内容组织成由若干命名字段构成的文档，分析器将文本切成词元并做归一化，IndexWriter 再写入倒排索引。查询时，查询解析器把用户输入变成查询对象，IndexSearcher 返回得分最高的若干文档。索引由多个段组成，这种结构让新数据可以增量写入，而不必重建整个索引。\n\n评分方式可以替换。库中既有基于向量空间模型的 ClassicSimilarity，也有 BM25Similarity 等实现；官方提醒，更换评分类时索引端和查询端必须同时更换。除关键词检索外，当前版本还支持高维向量的最近邻搜索，并带有 HNSW 相关组件。\n\n## 来历与定位\n\n据 Apache 软件基金会介绍，Lucene 最早于 1997 年开始开发，创建者是 Doug Cutting；2001 年进入 Apache 的 Jakarta 项目，2005 年成为顶级项目。\n\n常见误解是把它与 Elasticsearch 或 Solr 视为同类产品。后两者是构建在 Lucene 之上的搜索服务器，补足了 HTTP 接口、分布式与运维能力。只需要单机内嵌检索时可以直接用 Lucene，需要集群时通常选上层产品。\n\n## 参考\n\n- [Apache Lucene Core 官方页](https://lucene.apache.org/core/)\n- [Lucene 相似度与排序模型文档](https://lucene.apache.org/core/10_0_0/core/org/apache/lucene/search/similarities/package-summary.html)\n- [Apache 软件基金会：Lucene 十周年公告](https://news.apache.org/foundation/entry/the_apache_software_foundation_announces16)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "official_site": "https://lucene.apache.org/core/",
+  "abstraction_level": "framework_library",
+  "popular": 42
+}

@@ -1,0 +1,46 @@
+{
+  "id": "systemc",
+  "name": "SystemC",
+  "aliases": [
+    "SystemC 系统级建模库",
+    "IEEE 1666"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "hardware_iot",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "digital-design"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "library"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "cpp",
+      "context": "以 C++ 类库的形式提供，模型就是可以用普通 C++ 编译器编译的程序。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "ieee",
+      "context": "类库的语义由 IEEE 1666 语言参考手册规定，参考实现则由 Accellera 工作组维护。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "verilator",
+      "context": "除 C++ 外，Verilator 也能把 Verilog 设计转换为 SystemC 模块，接入系统级仿真。"
+    }
+  ],
+  "summary": "用 C++ 类库描述软硬件系统的建模与仿真标准。",
+  "description": "在写出寄存器级代码之前，团队需要先回答：哪些功能做成硬件，哪些留给软件，总线会不会成为瓶颈。SystemC 为这类早期问题提供建模手段。它常被称作一门语言，但严格说来是标准 C++ 之上的一套类库，由 IEEE 1666 定义，现行版本为 IEEE 1666-2023。\n\n## 如何工作\n\n类库补上了普通 C++ 缺少的硬件概念，例如模块、端口、并发执行的进程和仿真时间。写好的模型编译后就是一个可执行的仿真程序。\n\n它的事务级建模（TLM）部分规定了模型之间的接口，把一次总线读写当作一次函数调用来处理，而不逐个描述信号翻转。细节少了，仿真也就快得多，足以在芯片造出之前搭成虚拟原型，供人提前开发驱动和嵌入式软件。\n\n## 与硬件描述语言的分工\n\nVerilog 和 VHDL 主要面向可综合的寄存器级设计，SystemC 主要面向更高的系统层次。并非所有 SystemC 代码都能变成电路：供高层次综合使用的写法被单独限定为一个可综合子集。模拟与混合信号部分由另一份标准 IEEE 1666.1 扩展。\n\n## 参考\n\n- [SystemC.org：SystemC 概览](https://systemc.org/overview/systemc/)\n- [IEEE SA：IEEE 1666-2023](https://standards.ieee.org/ieee/1666/7293/)\n- [Verilator 文档：Overview](https://verilator.org/guide/latest/overview.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://systemc.org/overview/systemc/",
+  "abstraction_level": "hardware",
+  "popular": 28
+}

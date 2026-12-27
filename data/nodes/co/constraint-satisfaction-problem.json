@@ -1,0 +1,36 @@
+{
+  "id": "constraint-satisfaction-problem",
+  "name": "Constraint Satisfaction Problem",
+  "abbreviation": "CSP",
+  "aliases": [
+    "约束满足问题",
+    "约束可满足性问题"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "mathematical-optimization",
+    "operations-research"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "optimization-concept"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "constraint-programming",
+      "context": "先理解变量、取值域与约束构成的问题形式，才能理解约束规划怎样建模与求解。"
+    }
+  ],
+  "summary": "给一组变量各选一个值，使所有约束同时成立的问题。",
+  "description": "约束满足问题由三部分组成：一组变量、每个变量的取值域，以及限定变量之间取值组合的约束。给所有变量各赋一个值且不违反任何约束，就得到一个解。N 皇后、员工排班和字母算式谜题都能写成这种形式。\n\n约束按涉及的变量个数区分：“B≤3”只限制一个变量，是一元约束；“A≤B”是二元约束；“A+B=C”牵涉三个变量。约束所涉及的变量集合叫作它的作用域。\n\n## 怎样求解\n\n最直接的办法是枚举全部赋值再逐个检查，变量一多，组合数便呈指数增长。回溯搜索一次只给一个变量赋值，某条约束的变量都已取值而约束不成立时，立即放弃这一支，从而省去大片无效组合。求解器还会借助约束传播提前删掉不可能的取值。局部搜索走另一条路：从一组完整赋值出发反复修改，可能很快碰到解，却无法证明问题无解。\n\n## 边界\n\n基本形式只问“能否全部满足”，没有好坏之分；加上目标函数或允许以代价违反的软约束，就成为约束优化。它描述的是问题本身，约束规划则是围绕这类问题的建模与求解方法。\n\nCSP 这个缩写还常指浏览器的内容安全策略，以及并发理论中的通信顺序进程，三者没有关系。\n\n## 参考\n\n- [Artificial Intelligence: Foundations of Computational Agents，4.1 Variables and Constraints](https://artint.info/3e/html/ArtInt3e.Ch4.S1.html)\n- [同书 4.2 Solving CSPs by Searching](https://artint.info/3e/html/ArtInt3e.Ch4.S2.html)\n- [OR-Tools：Constraint Optimization](https://developers.google.com/optimization/cp)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 32
+}

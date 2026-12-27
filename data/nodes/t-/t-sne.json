@@ -1,0 +1,57 @@
+{
+  "id": "t-sne",
+  "name": "t-SNE",
+  "aliases": [
+    "t 分布随机邻域嵌入",
+    "t-SNE 降维",
+    "t-distributed Stochastic Neighbor Embedding",
+    "tSNE"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "machine-learning",
+    "data-visualization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "machine-learning-method"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "dimensionality-reduction",
+      "context": "面向可视化的非线性降维，优先保留局部邻近关系。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "geoffrey-hinton",
+      "context": "Hinton 与 Laurens van der Maaten 合著了 2008 年提出该方法的论文。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "kl-divergence",
+      "context": "以高维与低维两组邻近概率之间的 KL 散度作为优化目标。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "gradient-descent",
+      "context": "从随机初始布局出发，用梯度下降迭代移动低维点的位置。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "umap",
+      "context": "两者都常用于高维数据的二维可视化，UMAP 还可用于更高维的嵌入。"
+    }
+  ],
+  "summary": "把高维数据画成二维或三维散点图、着重保留邻近关系的降维方法。",
+  "description": "图像特征、词向量或单细胞数据动辄成百上千维，人眼看不了。t-SNE 把每个样本放到平面或三维空间的一个点上，尽量让原来相邻的样本在图上也相邻，方便观察数据里有没有成团的结构。它由 van der Maaten 与 Hinton 在 2008 年发表。\n\n算法先用高斯分布把高维空间里的距离换算成“互为邻居”的概率，再在低维图上用自由度为 1 的 t 分布计算同类概率，最后以梯度下降缩小两组概率之间的 KL 散度。低维一侧改用尾部更厚的 t 分布，是为了缓解拥挤问题：让中等距离的点在图上可以隔得更开。困惑度（perplexity）参数大致对应每个点关注多少个邻居，原论文建议取 5 到 50。\n\n## 读图时最容易犯的错\n\n- **簇的大小没有含义。** 算法会适应局部密度，把密集的簇撑开、稀疏的簇压缩。\n- **簇与簇之间的距离可能没有含义。** 两团离得远，不能据此断定它们差别更大。\n- 困惑度很低时，纯随机噪声也会呈现成团的假象，应换几组参数对照。\n\n目标函数非凸，不同的随机初始化会得到不同的图。原作者只针对二、三维可视化评估该方法，明确表示降到更高维度时效果不明，因此不宜当作通用的特征压缩手段。\n\n## 参考\n\n- [van der Maaten 与 Hinton：Visualizing Data using t-SNE（JMLR，2008，PDF）](https://www.jmlr.org/papers/volume9/vandermaaten08a/vandermaaten08a.pdf)\n- [Distill：How to Use t-SNE Effectively](https://distill.pub/2016/misread-tsne/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 38
+}

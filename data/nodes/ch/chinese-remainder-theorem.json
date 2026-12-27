@@ -1,0 +1,42 @@
+{
+  "id": "chinese-remainder-theorem",
+  "name": "Chinese Remainder Theorem",
+  "aliases": [
+    "中国剩余定理",
+    "孙子定理",
+    "中国余数定理"
+  ],
+  "abbreviation": "CRT",
+  "type": "concept",
+  "ecosystems": [
+    "networking_security"
+  ],
+  "domains": [
+    "mathematics",
+    "cryptography"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "discrete-mathematics-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "modular-arithmetic",
+      "context": "定理陈述的对象是一组同余式，合并结果也在模各模数乘积的意义下唯一。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "euclidean-algorithm",
+      "context": "构造解时需要一个模数在另一模数下的逆元，通常由扩展欧几里得算法求出。"
+    }
+  ],
+  "summary": "模数两两互素时，一组余数唯一确定模乘积下的整数。",
+  "description": "一个数除以 5 余 2、除以 7 余 3，它是多少？中国剩余定理回答的就是这类问题：若各模数两两互素，那么无论余数怎样指定，方程组都有解，并且解在“模所有模数之积”的意义下只有一个。上例的答案是 17（模 35）。\n\n《孙子算经》中的“物不知数”题是已知最早的此类问题：三三数之剩二，五五数之剩三，七七数之剩二，答案为 23。原书给出的做法是把三个余数分别乘以 70、21、15 再相加，超出部分减去 105 的倍数。这三个系数各自只对一个模数余 1，对另外两个余 0，与今天的构造思路相同。\n\n定理的工程价值在于拆分计算：把对大模数的运算换成对几个小模数的运算，最后再合并。RSA 私钥可以附带 dP、dQ、qInv 三个量，先分别模 p、模 q 求幂，再用它们恢复结果。\n\n互素条件不能省略。模数有公因子时，余数之间可能互相矛盾而无解；即使有解，唯一性也只在模最小公倍数下成立。\n\n## 参考\n\n- [Ben Lynn（Stanford）：The Chinese Remainder Theorem](https://crypto.stanford.edu/pbc/notes/numbertheory/crt.html)\n- [RFC 8017：RSA 的 CRT 私钥表示](https://www.rfc-editor.org/rfc/rfc8017.html)\n- [MacTutor：Sun Zi 与《孙子算经》](https://mathshistory.st-andrews.ac.uk/Biographies/Sun_Zi/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 50
+}

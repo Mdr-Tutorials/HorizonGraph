@@ -1,0 +1,41 @@
+{
+  "id": "kernel-method",
+  "name": "Kernel Method",
+  "aliases": [
+    "核方法",
+    "核技巧",
+    "Kernel Methods",
+    "Kernel Trick"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "machine-learning-method"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "inner-product",
+      "context": "核函数直接给出样本在特征空间中的内积，算法只通过内积接触数据。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "regularization",
+      "context": "在再生核希尔伯特空间中常以函数范数作惩罚项，限制解的复杂度。"
+    }
+  ],
+  "summary": "用核函数代替特征空间内积，让线性算法处理非线性关系。",
+  "description": "线性模型理论清晰、便于求解，但现实数据的规律常常是非线性的。一种办法是先把样本映射到更高维的特征空间，再在那里做线性学习；问题是显式计算这个映射可能代价很大，甚至维度无穷。核方法绕开了这一步。\n\n## 核技巧\n\n如果一个算法只通过样本之间的内积使用数据，就可以把内积换成核函数 k(x, y)。只要核是正定的，就存在一个特征空间，使 k(x, y) 恰好等于两点映射后的内积，于是无需写出映射本身。常用的有线性核、多项式核和高斯（RBF）核；字符串、图等非向量对象也能定义核。\n\n表示定理进一步说明，一大类带正则化的优化问题，其解可以写成训练样本上核函数的线性组合。这使看似无穷维的问题变成有限维求解。支持向量机、核主成分分析和高斯过程都建立在这套思路上。\n\n## 代价与边界\n\n许多核算法需要样本两两之间的核矩阵，存储量随样本数平方增长，数据很大时往往要用近似。选核相当于选择相似性的定义，选得不合适效果会很差。\n\n此处的“核”与操作系统内核无关；它也不是图像处理和卷积网络中的卷积核，后者是一组滑动计算的权重。\n\n## 参考\n\n- [Hofmann、Schölkopf 与 Smola：Kernel methods in machine learning](https://arxiv.org/abs/math/0701907)\n- [scikit-learn：Pairwise metrics, Affinities and Kernels](https://scikit-learn.org/stable/modules/metrics.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 30
+}

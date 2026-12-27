@@ -1,0 +1,38 @@
+{
+  "id": "conjugate-gradient-method",
+  "name": "Conjugate Gradient Method",
+  "abbreviation": "CG",
+  "aliases": [
+    "共轭梯度法",
+    "共轭梯度算法",
+    "CG 法",
+    "CG Method"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "mathematical-optimization",
+    "scientific-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "optimization-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "sparse-linear-solver",
+      "context": "面向对称正定稀疏方程组的迭代解法，只通过矩阵与向量相乘访问系数矩阵。"
+    }
+  ],
+  "summary": "求解对称正定线性方程组的迭代法，沿互相共轭的方向逐步逼近解。",
+  "description": "共轭梯度法用来解形如 Ax=b 的线性方程组，要求 A 对称且正定。偏微分方程离散后常得到规模很大、绝大多数元素为零的矩阵，直接分解会填入大量非零元而占满内存；共轭梯度法每步只需做一次矩阵与向量的乘法，再加少量向量运算，因此适合这类稀疏问题。\n\nA 正定时，解方程等价于寻找二次函数 f(x)=½xᵀAx−bᵀx 的最低点。最速下降法每次沿当前残差方向走，在狭长的谷底里会来回折返。共轭梯度法改为选取关于 A 共轭的方向，即任意两个方向满足 pᵢᵀApⱼ=0，走过的方向不必再返工。新方向由当前残差和上一个方向组合得到，不用保存全部历史。\n\n## 理论与实际的差别\n\n不计舍入误差时，n 维问题至多 n 步得到精确解。浮点误差会破坏共轭性，所以实践中把它当作迭代法，残差足够小就停。矩阵条件数越大收敛越慢，常配合预条件子使用，也就是找一个近似 A 又容易求解的矩阵来改善条件数。\n\n把同样的思路用于一般可微函数，得到非线性共轭梯度法，常见的系数公式有 Fletcher–Reeves 与 Polak–Ribière。此时需要线搜索确定步长，也不再有 n 步终止的保证。\n\n## 参考\n\n- [Shewchuk：An Introduction to the Conjugate Gradient Method Without the Agonizing Pain](https://www.cs.cmu.edu/~quake-papers/painless-conjugate-gradient.pdf)\n- [Wolfram MathWorld：Conjugate Gradient Method](https://mathworld.wolfram.com/ConjugateGradientMethod.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 30
+}

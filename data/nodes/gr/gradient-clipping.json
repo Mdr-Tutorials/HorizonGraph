@@ -1,0 +1,35 @@
+{
+  "id": "gradient-clipping",
+  "name": "Gradient Clipping",
+  "aliases": [
+    "梯度裁剪",
+    "梯度截断",
+    "梯度范数裁剪"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "dl-framework-ecosystem"
+  ],
+  "domains": [
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "norm-mathematics",
+      "context": "按范数裁剪时，以梯度向量的范数是否超过阈值决定缩放比例。"
+    }
+  ],
+  "summary": "在更新参数前限制梯度大小，防止训练因梯度爆炸失稳。",
+  "description": "训练循环网络时，误差曲面上可能出现陡峭的“悬崖”，一次过大的梯度就会把参数甩到很远的地方，损失随之骤增甚至变成 NaN。梯度裁剪在反向传播之后、优化器更新之前检查梯度，把过大的部分压回允许范围。\n\n按范数裁剪把全部参数的梯度视为一个长向量，范数超过阈值时整体乘以同一比例，方向不变、步长变短。按值裁剪则逐元素限制在给定区间内，做法简单，但各分量被截断的程度不同，更新方向可能随之改变。PyTorch 分别提供 clip_grad_norm_ 与 clip_grad_value_，两者都会原地修改梯度。\n\nPascanu 等人在分析循环网络时提出范数裁剪，并建议观察一段训练中梯度范数的统计量来设定阈值。他们把它看作解决优化困难的手段，而不是正则化方法。它对梯度消失没有帮助，因为过小的梯度不会被放大；如果几乎每一步都触发裁剪，更应检查学习率、初始化或数据。差分隐私训练也会裁剪梯度，但那是逐样本进行，目的是限制单个样本的影响。\n\n## 参考\n\n- [On the difficulty of training Recurrent Neural Networks](https://arxiv.org/abs/1211.5063)\n- [PyTorch 文档：clip_grad_norm_](https://docs.pytorch.org/docs/2.16/generated/torch.nn.utils.clip_grad_norm_.html)\n- [PyTorch 文档：clip_grad_value_](https://docs.pytorch.org/docs/2.16/generated/torch.nn.utils.clip_grad_value_.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 24
+}

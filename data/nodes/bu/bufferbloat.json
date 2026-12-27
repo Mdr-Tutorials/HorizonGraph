@@ -1,0 +1,40 @@
+{
+  "id": "bufferbloat",
+  "name": "Bufferbloat",
+  "aliases": [
+    "缓冲膨胀",
+    "缓冲区膨胀",
+    "Buffer Bloat"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "networking-concept"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "active-queue-management",
+      "context": "过大的缓冲区长期积压会拖高时延，这正是主动队列管理要处理的问题。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "bbr",
+      "context": "了解缓冲区如何被基于丢包的发送方填满，有助于理解 BBR 为何改用带宽与时延建模。"
+    }
+  ],
+  "summary": "网络设备缓冲过多数据包而造成的过高排队时延。",
+  "description": "一边上传大文件，一边开视频会议，网速测试数字正常，画面却卡得厉害，这类现象常常来自缓冲膨胀：数据包没有丢，只是在路由器、调制解调器或操作系统的队列里排了太久。\n\n缓冲区本身有用。分组网络的流量天然有突发，队列能吸收到达速率与发送速率的短暂差异。麻烦出在缓冲区过大时。以丢包作为拥塞信号的 TCP 发送方在队列装满之前收不到减速提示，会继续加大发送量，于是瓶颈处形成一条长期不消退的队列，后来的每个包都要跟着等待。CoDel 规范把前一种称为“好队列”，后一种称为“坏队列”。\n\n这个名称由 Jim Gettys 提出。他解释说，内存便宜之后，工程师往往不加考量地增加缓冲，又很少在满载条件下测试时延，问题因而藏在系统的许多角落。\n\n## 应对与误区\n\n把缓冲区一律改小并不是答案，太小会丢掉正常的突发流量。更常用的思路是主动队列管理，在队列填满之前就丢弃或标记数据包，让发送方及早放慢，例如 CoDel 和 fq_codel。检查时也不能只看带宽，要在链路跑满的同时测量往返时延。\n\n## 参考\n\n- [Bufferbloat.net：Introduction](https://www.bufferbloat.net/projects/bloat/wiki/Introduction/)\n- [Jim Gettys：What is Bufferbloat, Anyway?](https://gettys.wordpress.com/what-is-bufferbloat-anyway/)\n- [RFC 8289：CoDel 主动队列管理](https://www.rfc-editor.org/rfc/rfc8289.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "kernel_os",
+  "popular": 22
+}

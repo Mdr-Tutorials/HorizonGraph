@@ -1,0 +1,50 @@
+{
+  "id": "onetbb",
+  "name": "oneAPI Threading Building Blocks",
+  "abbreviation": "oneTBB",
+  "aliases": [
+    "oneTBB 线程构建模块",
+    "oneTBB",
+    "Intel TBB",
+    "Threading Building Blocks",
+    "TBB"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "high-performance-computing",
+    "systems-programming"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "systems-and-networking-library"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "cpp",
+      "context": "整个库以 C++ 模板接口提供，依赖泛型编程表达并行算法。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "work-stealing",
+      "context": "每个线程维护自己的任务双端队列，空闲时从随机选中的其他线程队列顶端偷取最早的任务。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "openmp",
+      "context": "两者都面向共享内存多核并行：oneTBB 用模板库表达任务，OpenMP 用编译指令标注循环。"
+    }
+  ],
+  "summary": "面向多核处理器的 C++ 任务并行库，原名 Intel TBB。",
+  "description": "直接用线程写并行程序，要自己决定开几个线程、怎样切分工作、负载不均时怎么办。oneTBB 让程序员只描述“哪些事可以同时做”，也就是逻辑任务，再由库把任务映射到线程上。它的前身叫 Threading Building Blocks，常称 Intel TBB，改名是为了表明属于 oneAPI 体系；现在项目归 UXL 基金会，以 Apache 2.0 许可证开源。\n\n## 它提供什么\n\n最常用的是并行算法模板，如 `parallel_for`、`parallel_reduce`；此外还有流图、并发容器和可扩展的内存分配器。接口沿用 C++ 标准模板库的思路，对类型只提要求，不限定具体类型。\n\n## 任务怎样分配\n\n每个线程有一个任务队列。线程新产生的任务压到队列底部，自己也从底部取，因此总在处理最近的任务，数据多半还在缓存里。自己的队列空了，就随机挑一个线程，从对方队列顶部偷走最早的任务。早期任务通常代表更大的一块工作，偷一次能忙很久。这样不需要中央调度，负载也能自动摊平。\n\n## 适用边界\n\n它适合计算密集、能拆成许多小任务的程序。任务里如果长时间阻塞等待 I/O，会占住工作线程，拖累整体并行度。它只管一台机器内的共享内存并行，跨节点要另用 MPI 等手段。\n\n## 参考\n\n- [oneTBB 官方仓库：README](https://github.com/uxlfoundation/oneTBB)\n- [oneTBB 文档：How Task Scheduler Works](https://uxlfoundation.github.io/oneTBB/main/tbb_userguide/How_Task_Scheduler_Works.html)\n- [oneTBB 文档：When Task-Based Programming Is Inappropriate](https://uxlfoundation.github.io/oneTBB/main/tbb_userguide/When_Task-Based_Programming_Is_Inappropriate.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/uxlfoundation/oneTBB",
+  "abstraction_level": "framework_library",
+  "popular": 26
+}

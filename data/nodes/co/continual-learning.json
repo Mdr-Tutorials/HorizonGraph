@@ -1,0 +1,47 @@
+{
+  "id": "continual-learning",
+  "name": "Continual Learning",
+  "aliases": [
+    "持续学习",
+    "终身学习（机器学习）",
+    "增量学习",
+    "Lifelong Learning"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "machine-learning",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "machine-learning-method"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "machine-learning",
+      "context": "研究数据分布随时间变化、任务依次到来时怎样学习。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "regularization",
+      "context": "弹性权重巩固等方法用惩罚项限制对旧任务重要的参数发生大的变动。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "distillation",
+      "context": "Learning without Forgetting 让新模型在当前数据上贴近旧模型的输出概率，以此保住旧能力。"
+    }
+  ],
+  "summary": "让模型依次学习新任务，同时尽量不忘记已学内容的研究方向。",
+  "description": "人学会骑车之后再学游泳，不会因此忘了骑车；神经网络却常常如此。用新任务的数据继续训练时，参数被改写，旧任务的表现会急剧下降，这叫灾难性遗忘。持续学习研究的就是：在数据分步到来、旧数据又不能全部重看的条件下，怎样吸收新知识而保留旧能力。\n\n## 三类思路\n\n重放：保存少量旧样本，或用生成模型造出类似样本，与新数据混在一起训练。\n\n正则化：估计每个参数对旧任务有多重要，学习新任务时放慢重要参数的变化，代表是弹性权重巩固（EWC）。\n\n结构：为不同任务分配不同的子网络，或随任务增加而扩展网络。\n\n## 评测场景决定难度\n\nvan de Ven 与 Tolias 按“测试时是否告知任务身份”区分了三种场景。如果模型必须自行判断样本属于哪个任务，即类别增量学习，那么在他们的实验中，EWC 这类正则化方法会失败，重放似乎不可缺少。所以比较两篇论文的数字之前，要先确认场景相同。\n\n## 容易混淆的说法\n\n持续训练（Continuous Training）是工程流程，指新数据到来或性能下降时自动重新训练模型，完全可以拿全部历史数据重训，并不涉及遗忘。迁移学习只在乎新任务做得好不好，通常不要求保住旧任务。中文“终身学习”也常指人的继续教育，这里仅指机器学习中的 Lifelong Learning。\n\n## 参考\n\n- [Parisi 等：Continual Lifelong Learning with Neural Networks: A Review（arXiv）](https://arxiv.org/abs/1802.07569)\n- [Kirkpatrick 等：Overcoming catastrophic forgetting in neural networks（arXiv）](https://arxiv.org/abs/1612.00796)\n- [van de Ven 与 Tolias：Three scenarios for continual learning（arXiv）](https://arxiv.org/abs/1904.07734)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 33
+}

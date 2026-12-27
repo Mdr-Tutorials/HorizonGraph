@@ -1,0 +1,43 @@
+{
+  "id": "layout-versus-schematic",
+  "name": "Layout Versus Schematic",
+  "abbreviation": "LVS",
+  "aliases": [
+    "版图与电路图一致性检查",
+    "版图与原理图一致性检查",
+    "LVS",
+    "LVS 检查"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "digital-design",
+    "semiconductor-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "digital-design-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "netlist",
+      "context": "从版图提取出一份网表，再与电路图对应的参考网表逐项比较。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "process-design-kit",
+      "context": "器件由哪些图层构成、各层如何连通，依据工艺设计套件中的定义识别。"
+    }
+  ],
+  "summary": "从芯片版图反推电路连接，并与原电路图比对的验证步骤。",
+  "description": "版图与电路图一致性检查（LVS）回答的是：画出来的这些几何图形，做成芯片后是不是设计者想要的那个电路。版图只是多层多边形，本身并不标明“这里有一个晶体管”，线路接错时，单看图形往往毫无异样。\n\n## 两步走\n\n第一步是提取。工具用图层之间的布尔运算识别器件，例如多晶硅跨过有源区的地方构成晶体管；再沿着金属、接触孔和通孔追踪哪些图形连在一起，得到一份提取网表。并联的多指晶体管可以合并成一个器件，以便与电路图的画法对应。\n\n第二步是比较。把提取网表与电路图导出的参考网表当作两张图来匹配，检查器件类型、连接关系和参数。报告中常见的问题有短路、断路、器件数目不符和引脚接反。已经单独验证过的大模块可以当作黑盒，只核对引脚。\n\n## 与相邻检查的分工\n\n设计规则检查只管图形能否制造，不管电路对不对；LVS 只管连接对不对，不判断电路设计得好不好。如果电路图本身有错，版图忠实照做，LVS 一样会通过。它也不测量连线的寄生电阻和电容，那是寄生参数提取的工作。\n\n服务器领域的 LVS 指 Linux 虚拟服务器，是一种负载均衡方案，两者只有缩写相同。\n\n## 参考\n\n- [KLayout 手册：Layout vs. Schematic (LVS) Overview](https://www.klayout.de/doc-qt5/manual/lvs_overview.html)\n- [KLayout 手册：LVS Introduction](https://www.klayout.de/doc-qt5/manual/lvs_intro.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 12
+}

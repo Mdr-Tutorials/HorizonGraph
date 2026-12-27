@@ -1,0 +1,51 @@
+{
+  "id": "dp-sgd",
+  "name": "DP-SGD",
+  "display_primary": "DP-SGD",
+  "display_secondary": "差分隐私随机梯度下降",
+  "aliases": [
+    "差分隐私随机梯度下降",
+    "差分隐私 SGD",
+    "Differentially Private Stochastic Gradient Descent",
+    "Differentially Private SGD"
+  ],
+  "abbreviation": "DP-SGD",
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "privacy-and-compliance",
+    "deep-learning",
+    "ai-safety"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "privacy-compliance-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "stochastic-gradient-descent",
+      "context": "在随机梯度下降的每一步加入逐样本裁剪与噪声，其余更新方式保持不变。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "differential-privacy",
+      "context": "以差分隐私的 ε 与 δ 衡量整个训练过程对单个样本的泄露上限。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "gradient-clipping",
+      "context": "对每个样本的梯度单独限制范数，从而约束任何一条数据的影响。"
+    }
+  ],
+  "summary": "逐样本裁剪梯度并加入噪声，使训练满足差分隐私的方法。",
+  "description": "神经网络可能记住训练样本。只对训练完的参数加噪声并不好办，因为很难算清参数对某一条数据有多敏感，噪声加得太保守又会毁掉模型。DP-SGD 改为在训练途中控制每条数据的影响，Abadi 等人在 2016 年的论文中给出了用于深度网络的算法与隐私核算方法。\n\n每一步先随机抽取一组样本，分别求出各自的梯度，再把每个梯度的 L2 范数限制在阈值 C 以内；汇总后加入高斯噪声，用得到的平均值更新参数。裁剪保证单条数据的贡献有上限，噪声则掩盖剩下的差别。训练会反复访问数据，隐私损失逐步累积，需要由隐私会计计算总的 ε 和 δ；论文提出的 moments accountant 能给出比通用组合定理更紧的界。\n\n## 容易混淆之处\n\n普通训练里的梯度裁剪通常针对整批的合并梯度，用来防止梯度爆炸，本身不提供隐私保证；这里必须逐样本裁剪，而且要与噪声配合。\n\n代价体现在两方面：逐样本梯度增加计算与内存开销，噪声可能降低准确率。它保护的单位通常是一条训练记录，若同一个人贡献了多条数据，需要另行设计用户级保护。它也不能替代访问控制，数据在进入训练之前仍须妥善保管。\n\n## 参考\n\n- [Abadi 等：Deep Learning with Differential Privacy](https://arxiv.org/abs/1607.00133)\n- [TensorFlow Privacy：Privacy in Machine Learning](https://www.tensorflow.org/responsible_ai/privacy/guide)\n- [NIST SP 800-226：Guidelines for Evaluating Differential Privacy Guarantees](https://www.nist.gov/publications/guidelines-evaluating-differential-privacy-guarantees)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 32
+}

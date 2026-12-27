@@ -1,0 +1,47 @@
+{
+  "id": "dimensionality-reduction",
+  "name": "Dimensionality Reduction",
+  "aliases": [
+    "降维",
+    "数据降维",
+    "维数约简",
+    "Dimension Reduction"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "machine-learning",
+    "statistics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "machine-learning-method"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "singular-value-decomposition",
+      "context": "截断奇异值分解只保留最大的若干个奇异值及其方向，得到低维近似。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "autoencoder",
+      "context": "以自编码器较窄的中间层输出作为非线性的低维表示。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "feature-selection",
+      "context": "两者都减少输入维数：特征选择保留原始列，主成分分析等降维方法则生成新的组合变量。"
+    }
+  ],
+  "summary": "用较少的变量表示高维数据，并尽量保留重要结构。",
+  "description": "一张 100×100 的灰度图有一万个像素，一份基因数据可能有上万列。维度过高时，计算慢、难以画图，样本之间的距离也变得不易区分。降维就是找到一组更少的变量，用它们代替原来的数据，同时尽可能保住有用的信息。\n\n## 线性与非线性\n\n线性方法把数据投影到少数几个方向上。主成分分析保留方差最大的方向，速度快，还能用同一套投影处理新数据。\n\n数据若分布在弯曲的结构上，直线投影就不够用。t-SNE 和 UMAP 关注邻近关系，常用于把数据画成二维散点图；Isomap 尽量保持沿曲面的距离。自编码器则用神经网络学习压缩与还原两个方向的映射，Hinton 与 Salakhutdinov 在 2006 年展示了深层自编码器用于降维的效果。\n\n另一种减少变量的办法是特征选择，它直接删掉部分原始列，留下的列含义不变；上面这些方法得到的新变量则往往是原变量的组合，较难直接命名。\n\n## 读图与使用的陷阱\n\n除非原始变量之间有完全的冗余，降维通常会丢失信息；保留的方差多，也不代表对预测有用。t-SNE 图不能明确保持全局结构，簇的大小和簇间距离不宜直接解读，换一个随机种子或参数，画面就可能不同，不能单凭一张图断定数据分成几类。\n\n用于预测任务时，降维的参数只能由训练集确定，再应用到验证集和测试集，否则会造成数据泄漏。\n\n## 参考\n\n- [scikit-learn：Manifold learning](https://scikit-learn.org/stable/modules/manifold.html)\n- [Hinton、Salakhutdinov：Reducing the Dimensionality of Data with Neural Networks](https://www.cs.toronto.edu/~hinton/absps/science.pdf)\n- [Wattenberg 等：How to Use t-SNE Effectively](https://distill.pub/2016/misread-tsne/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 32
+}

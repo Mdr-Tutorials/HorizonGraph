@@ -1,0 +1,48 @@
+{
+  "id": "starlark",
+  "name": "Starlark",
+  "aliases": [
+    "Starlark 配置语言",
+    "Starlark 语言",
+    "Skylark"
+  ],
+  "type": "language",
+  "ecosystems": [
+    "devops_tooling",
+    "languages_runtimes"
+  ],
+  "domains": [
+    "programming-languages",
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "query-and-markup-dsl"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "google",
+      "context": "由 Google 为构建描述文件设计，用以取代其中的 Python。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "domain-specific-language",
+      "context": "核心语言刻意精简，由宿主程序补充领域内的函数与类型。"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "python",
+      "context": "保留 Python 的语法和数据类型，为保证确定性和并行安全去掉了无界循环、递归与异常。"
+    }
+  ],
+  "summary": "语法取自 Python 的小型配置语言，执行结果确定且与环境隔离。",
+  "description": "Google 内部的构建文件曾经要先经过 Python 解释器预处理。写法灵活，但执行慢、难以保证结果一致，工具也读不懂文件内容。Starlark（旧名 Skylark）保留了大家熟悉的 Python 语法，把不利于大规模构建的能力拿掉，后来随 Bazel 开源，并有了独立的语言规范。\n\n## 为什么要做减法\n\n规范要求执行确定且封闭：同一文件重复运行得到相同结果，代码默认不能访问文件、网络和时钟。语言不允许递归和无界循环，所以程序必定结束。它也没有类继承和异常，出错就直接终止。\n\n## 并行加载\n\n一个模块执行完毕后，其中的列表、字典会被“冻结”成只读。多个线程因此可以共享加载结果，不会产生数据竞争，模块也只需求值一次。\n\n## 用法与边界\n\n它一般嵌入在宿主程序中，由宿主提供额外函数。Bazel 的 BUILD 文件和 `.bzl` 扩展都用它书写，Buck2 的语言规则也是。它看起来像 Python，却不能导入 Python 包，也不适合写通用应用或计算密集的任务。\n\n## 参考\n\n- [Starlark 语言规范](https://github.com/bazelbuild/starlark/blob/master/spec.md)\n- [Bazel：Starlark Language](https://bazel.build/rules/language)\n- [A glimpse of the design of Skylark](https://blog.bazel.build/2017/03/21/design-of-skylark.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://github.com/bazelbuild/starlark",
+  "abstraction_level": "application_tool",
+  "popular": 24
+}

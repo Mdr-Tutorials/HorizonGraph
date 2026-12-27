@@ -1,0 +1,35 @@
+{
+  "id": "semi-supervised-learning",
+  "name": "Semi-Supervised Learning",
+  "aliases": [
+    "半监督学习",
+    "半监督机器学习"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "machine-learning",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "machine-learning-method"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "data-augmentation",
+      "context": "一致性正则类方法对同一无标签样本做强弱不同的增强，并要求预测一致。"
+    }
+  ],
+  "summary": "同时利用少量有标签样本和大量无标签样本训练模型的方法。",
+  "description": "给数据打标签往往要请专家，收集原始数据却便宜得多。半监督学习处理的就是这种局面：任务仍是分类或回归，目标由少量标签给出，但训练时也让大量无标签样本参与，借它们看清数据整体的分布形状。\n\n## 无标签数据怎样帮上忙\n\n- **自训练与伪标签**：先用有标签数据训练模型，再把它有把握的预测当作标签加入训练集，如此迭代。\n- **标签传播**：按样本间的相似度建图，让标签沿着边扩散到邻近的无标签点。\n- **一致性正则**：要求同一样本经过不同扰动后预测保持一致。FixMatch 把它和伪标签合在一起：对弱增强图像的高置信预测，被用来监督同一图像的强增强版本。\n\n这些做法都依赖对数据分布的假设，例如彼此靠近的点多半同类。假设不成立时，错误的伪标签会被模型反复强化，无标签数据反而拖累效果。Oliver 等人的评测发现，如果无标签集中混入了任务之外的类别，性能可能明显下降；他们还指出，只用有标签数据的简单基线常被低估，比较时应认真调好。\n\n## 与自监督学习的区别\n\n自监督学习从数据自身构造训练目标，预训练阶段不需要人工标签；半监督学习从一开始就有一部分真实标签指明任务。两者可以先后配合使用。\n\n## 参考\n\n- [scikit-learn 文档源文件：半监督学习](https://github.com/scikit-learn/scikit-learn/blob/main/doc/modules/semi_supervised.rst)\n- [Oliver 等：Realistic Evaluation of Deep Semi-Supervised Learning Algorithms](https://arxiv.org/abs/1804.09170)\n- [Sohn 等：FixMatch](https://arxiv.org/abs/2001.07685)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 40
+}

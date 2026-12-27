@@ -1,0 +1,51 @@
+{
+  "id": "filecoin",
+  "name": "Filecoin",
+  "aliases": [
+    "Filecoin 去中心化存储网络",
+    "FIL"
+  ],
+  "type": "protocol",
+  "ecosystems": [
+    "web3-blockchain-ecosystem"
+  ],
+  "domains": [
+    "blockchain-and-web3",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "blockchain-protocol"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "consensus",
+      "context": "采用预期共识，按存储算力加权随机选出每轮的出块者。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "blockchain",
+      "context": "用自己的链记录存储承诺、证明与支付。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "smart-contract",
+      "context": "存储的购买、付款与管理可以由链上合约自动完成。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "ipfs",
+      "context": "同样以内容标识符寻址，暖存储服务商可通过 IPFS 网关提供所存内容。"
+    }
+  ],
+  "summary": "存储商以密码学证明持有数据并据此获得报酬的去中心化存储网络。",
+  "description": "把文件交给陌生人的硬盘保管，怎么知道他没有偷偷删掉？Filecoin 的回答是让存储商定期在链上提交密码学证明，证明通过才拿得到报酬，数据主人不必只凭对方的承诺。\n\n## 如何证明“还存着”\n\n- **复制证明**（PoRep）：证明存储商在某一时刻确实制作了一份独有的封装副本。\n- **时空证明**（PoSt）：此后按固定周期抽查，证明该副本一直保留；错过抽查会受到处罚。\n- **数据持有证明**（PDP）：用于需要频繁读取的“暖存储”，数据不封装，检查随机抽取的片段即可。\n\n前两者配合用于归档存储。它们还与出块挂钩：共识机制按存储商贡献的存储算力加权抽签，中签者再提交一次时空证明才有资格出块，因此竞争的是存储量，而不是哈希计算。\n\n## 与 IPFS 的分工\n\nIPFS 解决“怎样按内容命名和传输”，用内容标识符查找数据，却不承诺有人会一直保存。Filecoin 在此之上增加了付费与可验证的保存义务。两者可以搭配，也可以各自独立使用。\n\n存储证明说明数据仍在某处，不保证随时能以很快的速度取回，也不等于加密。敏感文件应在上传前自行加密，并弄清合约期限和到期后的续存安排。\n\n## 参考\n\n- [Filecoin Docs：存储证明](https://docs.filecoin.io/protocol/proofs)\n- [Filecoin Docs：Filecoin 与 IPFS](https://docs.filecoin.io/core-concepts/filecoin-and-ipfs)\n- [Filecoin Docs：共识](https://docs.filecoin.io/protocol/consensus)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://filecoin.io/",
+  "abstraction_level": "application_tool",
+  "popular": 30
+}

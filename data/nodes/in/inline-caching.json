@@ -1,0 +1,33 @@
+{
+  "id": "inline-caching",
+  "name": "Inline Caching",
+  "abbreviation": "IC",
+  "aliases": [
+    "内联缓存",
+    "内联高速缓存",
+    "Inline Cache"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes",
+    "browser-engine-ecosystem"
+  ],
+  "domains": [
+    "compilers",
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-mechanism"
+    }
+  ],
+  "summary": "在调用点或属性访问处就地缓存上次查找结果的加速技术。",
+  "description": "在动态语言里，`obj.x` 究竟读哪个位置，要等运行时知道对象的类型才能确定，每次都完整查找会很慢。内联缓存利用一个经验事实：同一行代码反复执行时，遇到的对象类型往往不变。于是把“上次见到的类型”和“查到的结果”直接存放在这处代码旁边，下次先核对类型，相符就跳过查找。\n\n## 几种状态\n\n只见过一种类型时称为单态，速度最快。1991 年 Hölzle、Chambers 与 Ungar 在 Self 语言上提出多态内联缓存，让一处调用点能记住多个类型及其结果，还能把收集到的类型信息反馈给编译器。类型过多时缓存失去意义，这种状态通常称为超多态，此后退回较慢的通用查找。各虚拟机能记住几种类型、何时放弃，规则并不统一。\n\n## 隐藏类\n\nJavaScript 对象可以随时增删属性，本身没有固定的类。V8 为此在内部给对象附上隐藏类（源码中称 Map），记录属性及其位置；属性相同且添加顺序一致的对象可以共用一个隐藏类，核对类型只需比较指针。这也是以一致顺序初始化属性有利于性能的原因。\n\n## 容易混淆之处\n\n名字里的“内联”指缓存就地嵌在代码中，与把函数体展开到调用处的函数内联是两项技术。不过前者记录的类型信息，常被编译器用来决定后者能否进行。该技术也不限于即时编译器，CPython 3.11 的解释器就把缓存直接放在字节码里。\n\n## 参考\n\n- [Self 论文：多态内联缓存](https://bibliography.selflanguage.org/pics.html)\n- [V8：Maps (Hidden Classes)](https://v8.dev/docs/hidden-classes)\n- [Python 3.11 更新说明：自适应解释器](https://docs.python.org/3/whatsnew/3.11.html#whatsnew311-pep659)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "runtime_vm",
+  "popular": 24
+}

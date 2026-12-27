@@ -1,0 +1,35 @@
+{
+  "id": "distributed-file-system",
+  "name": "Distributed File System",
+  "aliases": [
+    "分布式文件系统",
+    "Distributed Filesystem"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cloud_native",
+    "big-data-ecosystem"
+  ],
+  "domains": [
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-systems"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "replication",
+      "context": "HDFS 一类系统把数据块在多台机器上保存多份，以便在机器或磁盘故障时继续读取；单服务器的 NFS 不自带这一机制。"
+    }
+  ],
+  "summary": "让多台机器经网络共享文件的系统，数据可分散存于多台服务器。",
+  "description": "分布式文件系统让程序通过网络访问存放在别处的文件，用起来仍是熟悉的目录和路径。它解决两类需求：一是共享，多台电脑看到同一份文件；二是规模，把一台机器放不下的数据分散到许多机器上，并在其中一些损坏时照常工作。\n\n不同系统侧重点不一样。早期的 NFS 主要解决共享，一台服务器保存数据，众多客户端远程读写，协议设计得尽量无状态，服务器重启后客户端重试即可。面向大数据的 HDFS 则把大文件切成块，散布到大量普通机器上并保留多个副本，另设一个节点管理目录和块的位置，让计算程序能并行读取。CephFS 又走了另一条路，对外提供兼容 POSIX 的接口，底层建在对象存储集群之上。\n\n缓存是设计中的难点。客户端把文件留在本地能大幅提速，但别人改了文件，旧副本何时失效？NFS 靠定期检查，AFS 让服务器在文件变化时主动通知。所以“打开就能看到最新内容”并非总是成立，要看具体系统的承诺。\n\n它与对象存储不同：对象存储以键存取整个对象，一般没有真正的目录树，也不支持就地改写一部分。它也不同于块存储，后者只提供一块裸磁盘，文件系统由使用方自己建立。很多分布式文件系统为吞吐量优化，存放海量小文件时表现会变差。\n\n## 参考\n\n- [OSTEP 教材第 49 章：Sun 的网络文件系统（PDF）](https://pages.cs.wisc.edu/~remzi/OSTEP/dist-nfs.pdf)\n- [Hadoop 文档：HDFS Architecture](https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HdfsDesign.html)\n- [Ceph 文档：Ceph File System](https://docs.ceph.com/en/latest/cephfs/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "kernel_os",
+  "popular": 42
+}

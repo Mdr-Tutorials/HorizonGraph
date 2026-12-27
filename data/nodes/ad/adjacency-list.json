@@ -1,0 +1,46 @@
+{
+  "id": "adjacency-list",
+  "name": "Adjacency List",
+  "aliases": [
+    "邻接表",
+    "邻接链表",
+    "Adjacency-List Representation",
+    "Adjacency Lists"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "data-structures-and-algorithms"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-structure"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "linked-list",
+      "context": "经典写法为每个顶点挂一条链表，逐个存放它的邻居。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "array",
+      "context": "用以顶点编号为下标的数组，定位每个顶点对应的邻居列表。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "adjacency-matrix",
+      "context": "稀疏图多用邻接表节省空间，稠密图或频繁判断某条边时可用邻接矩阵。"
+    }
+  ],
+  "summary": "为每个顶点保存一份邻居列表，从而表示整张图的结构。",
+  "description": "要在程序里存一张图，最常见的办法是给每个顶点准备一份列表，写下它连着谁。一个含 V 个顶点、E 条边的图，就对应 V 份列表，这就是邻接表。\n\n例如有向边 1→2、1→3、3→2，对应的邻接表是：1 的列表为 [2,3]，2 的列表为空，3 的列表为 [2]。带权图把邻居和权重成对存放；无向图的每条边要在两端各记一次。\n\n## 为什么它是默认选择\n\n占用空间与 V+E 成正比，只为真实存在的边付费。现实中的图大多稀疏，一个社交网络用户的好友数远小于用户总数，用矩阵会留下大量空格。\n\n遍历某个顶点的全部邻居，耗时与它的度数成正比。深度优先搜索、广度优先搜索和 Dijkstra 算法的主要动作正是逐个查看邻居，所以用邻接表时，前两者的总时间为 O(V+E)。\n\n它的短处是判断“u 和 v 之间有没有边”：要扫一遍 u 的列表。如果这种查询很多，可以把列表换成哈希集合，或改用邻接矩阵。\n\n## 实现上的变化\n\n名字里虽有“表”，却不一定是链表。用动态数组存邻居，内存更连续，遍历通常也更快。图建好后不再改动时，还可以把所有列表首尾相接压进一个大数组，另用一个数组记录每段的起点，这就是压缩稀疏行（CSR）格式。竞赛中常说的“链式前向星”，则是用数组模拟链表的写法。\n\n需要快速找到“谁指向我”时，要为有向图再存一份反向邻接表。\n\n## 参考\n\n- [Sedgewick 与 Wayne《算法（第 4 版）》：4.1 Undirected Graphs](https://algs4.cs.princeton.edu/41graph/)\n- [NIST 算法与数据结构词典：adjacency-list representation](https://xlinux.nist.gov/dads/HTML/adjacencyListRep.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 44
+}

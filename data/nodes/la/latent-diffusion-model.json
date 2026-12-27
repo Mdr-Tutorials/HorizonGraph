@@ -1,0 +1,66 @@
+{
+  "id": "latent-diffusion-model",
+  "name": "Latent Diffusion Model",
+  "abbreviation": "LDM",
+  "aliases": [
+    "潜在扩散模型",
+    "隐空间扩散模型",
+    "潜空间扩散模型",
+    "LDM",
+    "Latent Diffusion"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "open-source-ai-ecosystem"
+  ],
+  "domains": [
+    "computer-vision",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "diffusion-model",
+      "context": "把扩散与去噪过程从像素空间移到自编码器的潜在空间。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "autoencoder",
+      "context": "由预训练自编码器压缩图像，并把去噪后的潜在表示还原为像素。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "u-net",
+      "context": "以 U-Net 作为在潜在空间中预测噪声的主干网络。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "attention-mechanism",
+      "context": "用交叉注意力层把文本等条件注入去噪网络。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cross-attention",
+      "context": "在去噪网络中加入该层，把文本等条件信息注入图像潜变量的生成。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "classifier-free-guidance",
+      "context": "采样时可同时计算有条件与无条件的去噪预测，以两者之差加强文字或类别条件。"
+    }
+  ],
+  "summary": "先压缩图像、再在低维潜在空间做扩散的生成模型架构。",
+  "description": "直接在像素上做扩散，每一步去噪都要处理整幅高分辨率图像，训练动辄消耗数百个 GPU 日。Rombach 等人在 2021 年底发布的论文指出，图像的大部分比特只是人眼难以察觉的细节，不必让扩散模型反复计算。\n\n## 分两步走\n\n1. 训练自编码器：编码器把图像的长宽各缩小若干倍，得到紧凑的潜在表示，解码器负责还原。论文比较多种压缩倍率后认为，4 倍和 8 倍较好地兼顾了效率与质量；压缩太狠会损失细节，太轻则训练缓慢。\n2. 在潜在空间训练扩散模型：加噪和去噪都针对这份小得多的表示，生成结束后只需解码一次。\n\n自编码器训练好以后可以重复用于不同的生成任务。\n\n## 接入条件\n\n论文在去噪网络中加入交叉注意力层，文本、类别或布局先经各自的编码器转成向量，再由这些层影响图像生成。同一框架因此能用于文生图、修补和超分辨率。\n\n## 与 Stable Diffusion 的关系\n\n潜在扩散是论文提出的架构，Stable Diffusion 则是按这一架构训练并公开权重的模型：其 v1 版采用 8 倍压缩的自编码器与 CLIP 文本编码器。架构的代价也随之而来，自编码器的还原能力可能成为瓶颈，论文承认，需要像素级精确的任务会因此受限。\n\n## 参考\n\n- [Rombach 等：High-Resolution Image Synthesis with Latent Diffusion Models](https://arxiv.org/abs/2112.10752)\n- [GitHub：CompVis/latent-diffusion](https://github.com/CompVis/latent-diffusion)\n- [GitHub：CompVis/stable-diffusion](https://github.com/CompVis/stable-diffusion)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/CompVis/latent-diffusion",
+  "abstraction_level": "theoretical",
+  "popular": 44
+}

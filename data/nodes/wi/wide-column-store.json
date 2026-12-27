@@ -1,0 +1,37 @@
+{
+  "id": "wide-column-store",
+  "name": "Wide-Column Store",
+  "aliases": [
+    "宽列存储",
+    "宽列数据库",
+    "列族数据库",
+    "Column-Family Database"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem",
+    "big-data-ecosystem"
+  ],
+  "domains": [
+    "databases",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "nosql"
+    }
+  ],
+  "summary": "按行键分布数据、每行可有不同列的一类 NoSQL 数据库。",
+  "description": "宽列存储是一类 NoSQL 数据库。它也有表、行、列，但各行不必拥有相同的列，没有写入的列不占空间，一行可以有非常多的列。Bigtable 论文把这种模型描述为稀疏、分布式、持久的多维有序映射：由行键、列键和时间戳共同定位一个值。\n\n## 数据怎样组织\n\n- 行键决定数据放在哪个节点，也是主要的查询入口。\n- 在 Bigtable 和 HBase 中，列归入列族，相关的列放在一起存储和管理。\n- 这两者的同一单元格还可以按时间戳保留多个版本；Cassandra 的时间戳只用来判定哪次写入最新。\n\n这种结构适合写入量大、数据稀疏、按已知键读取的场景，如设备读数、用户行为记录、消息历史。\n\n代表系统有 Google Bigtable、Apache HBase 和 Apache Cassandra。Cassandra 结合了 Dynamo 的分布与复制方法和 Bigtable 的数据与存储引擎模型，它的 CQL 看起来像 SQL，但表要按分区键来设计。\n\n## 与列式存储不是一回事\n\n两者名字都带“列”，解决的问题却不同。列式存储（如 ClickHouse、Parquet）把同一列在许多行中的值连续存放，扫描少数几列做聚合很快，面向分析。宽列存储把一行内同一列族的数据放在一起，擅长按行键快速读写少量行；拿它做全表聚合通常并不划算。Bigtable 可以把列族分到不同的局部性组，从而少读无关的列，但这不等于逐列存储。\n\n## 使用时的限制\n\n连接和临时查询能力弱于关系数据库，通常要先列出查询，再设计行键，必要时把同一份数据按不同的键存多份。行键设计不当会让流量集中在少数节点。\n\n## 参考\n\n- [Bigtable 论文（Google Research）](https://research.google/pubs/bigtable-a-distributed-storage-system-for-structured-data/)\n- [Microsoft Learn：Understand Data Models](https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models)\n- [Cassandra 文档：Overview](https://cassandra.apache.org/doc/latest/cassandra/architecture/overview.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 30
+}

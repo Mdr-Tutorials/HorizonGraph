@@ -1,0 +1,44 @@
+{
+  "id": "vertical-synchronization",
+  "name": "Vertical Synchronization",
+  "aliases": [
+    "垂直同步",
+    "VSync",
+    "V-Sync",
+    "Vertical Sync"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "graphics_gaming",
+    "graphics-api-ecosystem"
+  ],
+  "domains": [
+    "graphics",
+    "real-time-rendering",
+    "game-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "real-time-rendering-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "framebuffer",
+      "context": "新帧先画在后台缓冲，等到垂直消隐期才与正在显示的前台缓冲交换。"
+    },
+    {
+      "relation_type": "can_bias",
+      "target_id": "frames-per-second",
+      "context": "开启后帧率被限制在刷新率或其约数附近，此时测得的数字不能代表硬件的真实渲染能力。"
+    }
+  ],
+  "summary": "让新画面只在显示器刷新间隙切换，以避免画面撕裂的机制。",
+  "description": "显示器从上到下逐行刷新。如果刷到一半时换上了新的一帧，屏幕上半是旧画面、下半是新画面，横向移动时能看到明显的断层，这就是撕裂。垂直同步（VSync）要求等到两次刷新之间的空档，即垂直消隐期，才切换画面。\n\n## 开与关的代价\n\n打开后没有撕裂，但渲染节奏受刷新率约束。在 60 Hz 屏幕上，一帧必须在约 16.7 毫秒内完成；若错过一次机会，就要再等一轮，在简单的双缓冲下，帧率可能从 60 直接落到 30。画好的帧需要排队等候，从操作到看见结果的延迟也随之增加。关闭则相反：响应更快，可能撕裂。\n\n图形 API 把选择交给应用。DXGI 的 `Present` 用同步间隔参数表示等待几次垂直消隐，0 表示不等。Vulkan 提供多种呈现模式：FIFO 依次排队且不会撕裂，是唯一必须支持的模式；MAILBOX 也不撕裂，但用新帧替换尚未显示的旧帧；IMMEDIATE 立即更新，可能撕裂。\n\n## 与可变刷新率的关系\n\nVSync 让画面等显示器，可变刷新率（如 G-SYNC、FreeSync）则让显示器在其支持的范围内跟随画面，可以减少等待与卡顿。帧率限制器也不能代替它：把帧率限制在 60，并没有对齐刷新时刻，仍可能撕裂。另外，部分平台不允许关闭同步，例如 Unity 文档说明其在 Android 与 iOS 上会忽略相应设置。\n\n## 参考\n\n- [Vulkan 参考页：VkPresentModeKHR](https://docs.vulkan.org/refpages/latest/refpages/source/VkPresentModeKHR.html)\n- [Microsoft：IDXGISwapChain::Present](https://learn.microsoft.com/en-us/windows/win32/api/dxgi/nf-dxgi-idxgiswapchain-present)\n- [Unity 脚本参考：QualitySettings.vSyncCount](https://docs.unity3d.com/ScriptReference/QualitySettings-vSyncCount.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 58
+}

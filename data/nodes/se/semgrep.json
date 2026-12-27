@@ -1,0 +1,44 @@
+{
+  "id": "semgrep",
+  "name": "Semgrep",
+  "aliases": [
+    "Semgrep 静态分析工具",
+    "语义代码搜索工具 Semgrep",
+    "Semgrep Community Edition",
+    "sgrep"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "cybersecurity-ecosystem",
+    "cicd-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "software-quality"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "testing-and-quality-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "sast",
+      "context": "不运行程序，直接扫描源码并报告匹配安全规则的位置。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "taint-analysis",
+      "context": "污点模式规则指定来源、净化与汇点，追踪不可信数据的流动。"
+    }
+  ],
+  "summary": "用类似源码的模式查找漏洞和违规写法的静态分析工具。",
+  "description": "用 grep 搜危险函数，会被换行、空格和变量名干扰；写专门的语法树分析器，门槛又太高。Semgrep 取其中间：规则写得像要找的代码，匹配时按语法结构理解，而不是逐字比较。\n\n## 规则长什么样\n\n模式 `$X == $X` 能找出“左右两边相同”的可疑比较，`$X` 可以代表任意表达式。规则用 YAML 保存，可附带说明和修复建议，团队也能把自己的约定写成规则，在编辑器、提交前检查或流水线里执行。\n\n除了形状匹配，它还支持污点模式：指明不可信数据从哪里来、经过哪些函数算净化、到哪里就危险，由引擎追踪其间的数据流动。\n\n## 来历与版本\n\n它起源于 Facebook 的开源项目 sgrep，原作者 Yoann Padioleau 后来加入 r2c 公司继续开发。这家公司如今也叫 Semgrep，提供商业平台。\n\n社区版开源、可本地运行，但分析范围限于单个函数或文件内部；跨函数、跨文件的分析属于商业版。项目说明也直言，社区版用于安全检查时会漏掉不少真实问题。\n\n## 与 CodeQL 的取舍\n\nSemgrep 不要求代码能够编译，上手快，适合快速检查和推行规范。CodeQL 先建立代码数据库再查询，更适合深入的数据流分析，学习成本也更高。\n\n## 参考\n\n- [Semgrep 项目仓库](https://github.com/semgrep/semgrep)\n- [Semgrep Docs：Taint analysis overview](https://docs.semgrep.dev/writing-rules/data-flow/taint-mode/overview)\n- [Semgrep Blog：Semgrep: a static analysis journey](https://semgrep.dev/blog/2021/semgrep-a-static-analysis-journey)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://docs.semgrep.dev/",
+  "abstraction_level": "application_tool",
+  "popular": 29
+}

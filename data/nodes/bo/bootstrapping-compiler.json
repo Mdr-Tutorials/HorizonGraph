@@ -1,0 +1,37 @@
+{
+  "id": "bootstrapping-compiler",
+  "name": "Bootstrapping (Compilers)",
+  "aliases": [
+    "编译器自举",
+    "自举",
+    "自托管编译器",
+    "Self-hosting Compiler",
+    "Compiler Bootstrapping"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "compilers"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-mechanism"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cross-compiler",
+      "context": "移植到还没有可用编译器的新平台时，可先在旧平台上交叉编译出首个工具链。"
+    }
+  ],
+  "summary": "用一种语言编写它自己的编译器，并由旧版编译出新版。",
+  "description": "如果 Rust 编译器是用 Rust 写的，那第一个 Rust 编译器由谁来编译？答案是先借用别的语言。早期的 rustc 用 OCaml 写成，等 Rust 自身够用后改用 Rust 重写，此后总是用稍旧的版本编译新版本。Go 走过相似的路：编译器原先用 C 编写，1.5 版起改为 Go。这个过程叫自举，做到之后的编译器称为自托管。\n\n自举常分几个阶段。GCC 默认做三次：先用系统现有的编译器编出第一阶段，再用它编出第二阶段，最后用第二阶段编出第三阶段。后两个阶段由同一份源码、行为相同的编译器产生，结果理应一致；如果比对不同，往往说明编译器把自己编错了。这使自举同时成为一次大规模测试。\n\n好处是编译器开发者天天使用自己的语言，改进优化后编译器自身也会受益。代价是构建链变长，而且离不开一个已有的二进制文件。\n\n这个起点还涉及信任。Ken Thompson 在图灵奖演讲中演示，被植入后门的编译器二进制可以在编译自身时把后门续传下去，源码中却看不到痕迹。\n\n统计学里的自助法（bootstrap）和计算机开机引导都用了同一个英文词，含义与此不同。\n\n## 参考\n\n- [Rust 编译器开发指南：Bootstrapping the compiler](https://rustc-dev-guide.rust-lang.org/building/bootstrapping/intro.html)\n- [GCC 安装文档：三阶段自举构建](https://gcc.gnu.org/install/build.html)\n- [Ken Thompson：Reflections on Trusting Trust](https://www.cs.cmu.edu/~rdriley/487/papers/Thompson_1984_ReflectionsonTrustingTrust.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "runtime_vm",
+  "popular": 34
+}

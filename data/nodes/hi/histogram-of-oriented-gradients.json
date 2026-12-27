@@ -1,0 +1,42 @@
+{
+  "id": "histogram-of-oriented-gradients",
+  "name": "Histogram of Oriented Gradients",
+  "abbreviation": "HOG",
+  "aliases": [
+    "方向梯度直方图",
+    "HOG",
+    "HOG 特征",
+    "梯度方向直方图"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "computer-vision"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "computer-vision-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "histogram",
+      "context": "在每个小单元内按梯度方向分箱累计幅值，单元直方图拼接后成为特征向量。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "sift-algorithm",
+      "context": "两者都统计梯度方向；HOG 在窗口内密集计算，SIFT 只在检测到的关键点周围计算。"
+    }
+  ],
+  "summary": "统计局部梯度方向分布来刻画物体轮廓的手工图像特征。",
+  "description": "行人的衣着、姿势和光照千差万别，直接比较像素几乎不可行，但头肩与四肢的轮廓走向相对稳定。Navneet Dalal 与 Bill Triggs 在 2005 年的 CVPR 论文中提出 HOG，用局部梯度方向的分布来描述这种形状，不要求知道边缘的精确位置。\n\n## 计算过程\n\n1. 求每个像素的梯度方向和幅值，论文发现简单的 [-1, 0, 1] 差分且不预先平滑效果最好。\n2. 把检测窗口划成小单元，每个单元内按方向投票；默认取 0 到 180 度的 9 个方向箱。\n3. 相邻单元组成互相重叠的块，在块内作对比度归一化，减轻光照与阴影影响。\n4. 拼接所有块的结果，得到整个窗口的特征向量。\n\n以论文的默认设置为例，64×128 的窗口采用 8×8 单元、2×2 单元的块和 8 像素步长，共 7×15 个块，每块 36 维，合计 3780 维。\n\nHOG 只是特征，不是检测器：论文中由线性 SVM 作判断，再在多尺度图像上滑动窗口，并以非极大值抑制合并重复框。它能容忍小幅形变，却不具备旋转不变性，遇到大角度旋转、严重遮挡或非常规姿态会失效。检测精度方面它已让位于学习得到的卷积特征，不过在数据少、算力有限或需要解释特征含义时仍有用处。\n\n## 参考\n\n- [Histograms of Oriented Gradients for Human Detection（CVPR 2005）](https://www.cs.princeton.edu/courses/archive/fall19/cos429/papers/Dalal-cvpr05.pdf)\n- [OpenCV：HOGDescriptor 参考](https://docs.opencv.org/4.x/d5/d33/structcv_1_1HOGDescriptor.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 22
+}

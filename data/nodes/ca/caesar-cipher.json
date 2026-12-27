@@ -1,0 +1,42 @@
+{
+  "id": "caesar-cipher",
+  "name": "Caesar Cipher",
+  "aliases": [
+    "凯撒密码",
+    "恺撒密码",
+    "移位密码",
+    "Shift Cipher"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cryptography-pki-ecosystem"
+  ],
+  "domains": [
+    "cryptography",
+    "computer-history"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cryptography-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "symmetric-encryption",
+      "context": "收发双方共用同一个位移量，加密向后移、解密向前移。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "modular-arithmetic",
+      "context": "把字母编号后做加法并对字母表长度取余，超出末尾的字母绕回开头。"
+    }
+  ],
+  "summary": "把每个字母按固定位数平移的古典替换密码，现仅用于教学与游戏。",
+  "description": "凯撒密码把字母表整体平移：位移为 3 时，A 写成 D，B 写成 E，末尾的 X 绕回 A。收信人知道位移量，反向移回即可读出原文。\n\n## 名称由来\n\n古罗马作家苏埃托尼乌斯在《神圣的尤利乌斯传》第 56 节记载，凯撒写给亲信的私信若涉及机密，就用这种办法改写；想要读懂，须把 D 换成 A，其余字母依此类推。它因此得名，但这段记载不能证明他是首创者。\n\n## 用数学描述\n\n把 A 到 Z 编为 0 到 25，加密是“（字母编号 + 密钥）除以 26 取余”，解密则减去密钥。它是单表替换密码中最简单的一种：同一个字母在整篇文字里总被换成同一个字母。\n\n## 为什么不安全\n\n- 密钥太少：26 个字母只有 25 种有效位移，逐个试完就能看到原文。\n- 保留了语言规律：英文里 E 出现最多，密文中最常见的字母很可能就是它移位后的结果，数一数频率便能猜出位移量。\n\n它今天的价值在于教学：用很少的代码就能演示密钥、模运算、穷举和频率分析。常见的 ROT13 是位移 13 的特例，因为 13 是 26 的一半，做两次就回到原文，论坛用它遮挡剧透，本来就不打算保密。不要用它保护任何真实数据。\n\n## 参考\n\n- [苏埃托尼乌斯《神圣的尤利乌斯传》第 56 节英译](https://lexundria.com/suet_jul/56/r)\n- [《应用密码学手册》第 7 章：移位密码示例（PDF）](https://cacr.uwaterloo.ca/hac/about/chap7.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 52
+}

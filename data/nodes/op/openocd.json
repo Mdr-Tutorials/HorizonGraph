@@ -1,0 +1,36 @@
+{
+  "id": "openocd",
+  "name": "OpenOCD",
+  "aliases": [
+    "OpenOCD 片上调试器",
+    "Open On-Chip Debugger",
+    "开源片上调试器"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "embedded-ecosystem"
+  ],
+  "domains": [
+    "embedded-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "tool"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "jtag",
+      "context": "通过调试适配器以 JTAG 信号访问目标芯片，进行调试和边界扫描。"
+    }
+  ],
+  "summary": "连接调试探针与 GDB 的开源工具，用于烧录和调试芯片。",
+  "description": "调试电脑上的程序时，调试器和程序跑在同一台机器上；调试单片机时，程序却在另一颗芯片里。OpenOCD（Open On-Chip Debugger）充当两边的翻译：一头通过 USB 调试探针连接芯片的调试接口，另一头以网络端口等待调试器接入。\n\n## 三项功能\n\n- 片上调试：暂停内核、设置断点、读写内存与寄存器。\n- 在系统编程：把固件写进芯片内部或外接的闪存。\n- 边界扫描：借助 JTAG 检查芯片引脚与电路板的连接。\n\n典型用法是启动 OpenOCD 并加载探针和目标芯片的配置文件，然后让 GDB 连接它默认的 3333 端口，之后的操作就与调试普通程序相似。配置文件用 Tcl 脚本编写，项目自带许多常见开发板的现成配置。\n\n## JTAG 与 SWD\n\n二者是 OpenOCD 常用的传输方式。SWD 引脚更少，常见于 Arm 内核，但只支持调试；需要边界扫描时得用 JTAG。\n\n## 边界\n\nOpenOCD 是软件，仍然需要实际的调试适配器，不少开发板已经把它集成在板上。它也不提供图形界面，IDE 里的“调试”按钮可能只是在后台启动了 OpenOCD。芯片若关闭了调试接口或启用读保护，它同样无法绕过。\n\n项目源自 Dominic Rath 2005 年在奥格斯堡应用技术大学完成的毕业论文。\n\n## 参考\n\n- [OpenOCD 用户指南：About](https://openocd.org/doc/html/About.html)\n- [OpenOCD 用户指南：GDB and OpenOCD](https://openocd.org/doc/html/GDB-and-OpenOCD.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://openocd.org/",
+  "abstraction_level": "application_tool",
+  "popular": 20
+}

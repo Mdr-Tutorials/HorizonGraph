@@ -1,0 +1,50 @@
+{
+  "id": "cache-aside-pattern",
+  "name": "Cache-Aside Pattern",
+  "aliases": [
+    "旁路缓存模式",
+    "旁路缓存",
+    "缓存旁路模式",
+    "Cache Aside",
+    "Cache-Aside",
+    "Look-Aside Cache"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem",
+    "cloud_native"
+  ],
+  "domains": [
+    "databases",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-systems"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "caching",
+      "context": "它规定由应用自己负责查缓存、回源和失效，是缓存的一种具体用法。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "cache-penetration",
+      "context": "只在查到数据后回填的旁路读流程，正是不存在的键每次都要查库的原因。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "cache-stampede",
+      "context": "在旁路读流程里，未命中的请求各自查库并回填，热点键一过期就会出现重复重建。"
+    }
+  ],
+  "summary": "由应用代码自行读写缓存、未命中时查库并回填的模式。",
+  "description": "数据库前面放一层缓存，谁来保证两边同步？旁路缓存的回答是：由应用负责，缓存只是放在旁边的一个存储，不认识数据库。\n\n读的时候先查缓存，命中就直接返回；没有命中，再查数据库，把结果写进缓存，然后返回。写的时候先更新数据库，再删除缓存里的旧值，等下次有人读取时重新加载。这样只有真正被访问的数据才会占用缓存；缓存整体故障时，应用仍可以直接查库，前提是数据库扛得住这部分流量。\n\n## 为什么是删除而不是更新\n\n两个请求同时修改同一条数据时，如果都去改写缓存，到达缓存的顺序可能与数据库里的顺序相反，留下错误的旧值。删除可以重复执行，更不容易出错。\n\n它依然不保证强一致。例如一个读请求未命中，从数据库取到旧值，还没来得及回填，另一个请求就已更新数据库并删掉缓存，随后旧值才被写进去。Facebook 在论文中把这种情况称为 stale set，并用租约令牌来防止。普通系统至少应设置过期时间，给不一致加一个上限。\n\n## 与相近方案的区别\n\n读穿（read-through）和写穿（write-through）由缓存组件代为访问数据库，应用只跟缓存打交道；旁路缓存则把逻辑留在应用里，适用于缓存产品没有这些功能的情形。命中率很低，或者读完必须看到最新值时，这个模式就不划算了。\n\n## 参考\n\n- [Azure 架构中心：Cache-Aside 模式](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside)\n- [Redis 文档：Redis cache-aside](https://redis.io/docs/latest/develop/use-cases/cache-aside/)\n- [Scaling Memcache at Facebook（NSDI 2013）](https://www.usenix.org/conference/nsdi13/technical-sessions/presentation/nishtala)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "application_tool",
+  "popular": 30
+}

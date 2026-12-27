@@ -1,0 +1,42 @@
+{
+  "id": "binomial-distribution",
+  "name": "Binomial Distribution",
+  "aliases": [
+    "二项分布",
+    "Binomial"
+  ],
+  "type": "concept",
+  "domains": [
+    "statistics",
+    "mathematics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "mathematical-foundations"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "probability-distribution",
+      "context": "描述固定次数独立试验中成功次数的离散分布。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "combinatorics",
+      "context": "用组合数计算恰有 k 次成功的排列方式有多少种。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "poisson-distribution",
+      "context": "令试验次数增大、成功概率减小而均值不变，可导出泊松分布。"
+    }
+  ],
+  "summary": "固定次数的独立试验中，成功次数所服从的离散分布。",
+  "description": "一批零件的次品率是 2%，随机检查 50 件，恰好发现 3 件次品的概率是多少？只要每件是否为次品互不影响、概率都一样，次品数就服从参数为 n=50、p=0.02 的二项分布。\n\n## 公式从哪里来\n\n某一种特定的“k 次成功、n−k 次失败”的排列，概率是 `p^k · (1-p)^(n-k)`。这样的排列共有 `C(n,k)` 种，两者相乘就是恰好成功 k 次的概率。均值为 `np`，方差为 `np(1-p)`，把它看成 n 个独立伯努利变量之和便能直接得到。\n\n## 三个前提\n\n使用前应核对：试验次数事先固定；每次只有两种结果；各次独立且成功概率相同。“一直抛到出现正面为止”不满足第一条，抛掷次数服从几何分布。从小批产品中不放回地抽样会破坏独立性，应使用超几何分布；总体远大于样本时，两者差别才可忽略。\n\n## 两种近似\n\nn 较大时可用同均值、同方差的正态分布近似，经验条件因教材而异，例如参考中的斯坦福读本要求方差 `np(1-p)` 大于 10；计算时还要把整数边界外移半个单位作连续性修正。n 很大而 p 很小时，更适合用均值为 np 的泊松分布。现在软件能直接算出精确值，近似主要用于推导和估算。\n\n## 参考\n\n- [NIST/SEMATECH 统计手册：Binomial Distribution](https://www.itl.nist.gov/div898/handbook/eda/section3/eda366i.htm)\n- [Chris Piech：Binomial（斯坦福概率课程读本）](https://chrispiech.github.io/probabilityForComputerScientists/en/part2/binomial/)\n- [Chris Piech：Binomial Approximation（同一读本，两种近似的条件）](https://chrispiech.github.io/probabilityForComputerScientists/en/part2/binomial_approx/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 42
+}

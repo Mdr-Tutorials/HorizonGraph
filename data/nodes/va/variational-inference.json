@@ -1,0 +1,42 @@
+{
+  "id": "variational-inference",
+  "name": "Variational Inference",
+  "aliases": [
+    "变分推断",
+    "变分贝叶斯",
+    "变分贝叶斯方法",
+    "Variational Bayes"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "machine-learning",
+    "statistics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "statistical-method"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "kl-divergence",
+      "context": "以近似分布到真实后验的 KL 散度定义接近程度，并通过 ELBO 间接最小化。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "jensens-inequality",
+      "context": "把对数边缘似然中的对数移入期望，得到证据下界。"
+    }
+  ],
+  "summary": "把难算的后验分布换成简单分布，用优化找到最接近者的近似推断方法。",
+  "description": "贝叶斯建模常卡在同一处：后验的分母要对所有隐变量积分，多数模型里算不出来。变分推断不硬算积分，而是先划定一族容易处理的分布，再从中找出与真实后验最接近的一个，把积分问题变成了优化问题。\n\n## ELBO 从何而来\n\n“接近”用 KL 散度衡量，可这个散度本身又含有未知的后验。解决办法是改为最大化证据下界（evidence lower bound，ELBO）。对数证据恰好等于 ELBO 加上该 KL 散度，而对数证据与近似分布无关，所以抬高 ELBO 就等于缩小散度。ELBO 只用到联合分布，可以计算。\n\n最常用的分布族是平均场：假设各隐变量相互独立，轮流更新每一个。数据量大时可改用随机优化，每次只看一小批样本。\n\n## 与 MCMC 的取舍\n\nMCMC 靠采样，运行足够久可以逼近真实后验；变分推断通常更快，也更容易扩展到大数据，但误差受所选分布族限制，算得再久也未必消除。\n\n常用的 KL 方向还带来一个系统倾向：近似分布往往偏窄，低估后验方差。平均场更会丢掉变量间的相关性。因此当任务看重误差范围而不只是均值时，应当格外小心。\n\n变分自编码器是它与神经网络结合的例子，由编码器直接输出近似后验的参数。\n\n## 参考\n\n- [Blei 等：Variational Inference: A Review for Statisticians](https://arxiv.org/abs/1601.00670)\n- [Stanford CS228 讲义：Variational inference](https://ermongroup.github.io/cs228-notes/inference/variational/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 26
+}

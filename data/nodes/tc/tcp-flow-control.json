@@ -1,0 +1,42 @@
+{
+  "id": "tcp-flow-control",
+  "name": "TCP Flow Control",
+  "aliases": [
+    "TCP 流量控制",
+    "流量控制",
+    "滑动窗口流量控制",
+    "TCP 滑动窗口",
+    "接收窗口机制"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "networking-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "tcp",
+      "context": "窗口字段写在 TCP 首部里，由连接两端的接收方各自通告。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "congestion-control",
+      "context": "发送方实际能发多少取接收窗口与拥塞窗口中较小者，先弄清前者才能看懂后者限制的是什么。"
+    }
+  ],
+  "summary": "接收方用窗口字段告诉发送方还能收多少字节，防止自己的缓冲区被撑满。",
+  "description": "服务器以千兆速度发数据，手机上的程序却隔很久才读一次，多出来的字节放在哪？TCP 的答案是由接收方说了算：每个报文段的首部都带一个窗口值，表示从确认号开始还愿意接收多少字节。发送方在途未确认的数据不能超过这个数。\n\n## 滑动窗口\n\n把待发送的字节排成一行，可发送的区间像一个框。左边的数据得到确认，框的左沿右移；接收程序读走数据、腾出缓冲区，新通告的窗口又让右沿右移，框就这样向前滑动。窗口按字节计，不按报文段计。应用迟迟不读，窗口会缩到零，发送方随即停下，并定期发出零窗口探测，避免“窗口已重新打开”的通知丢失后双方一直互等。\n\n首部里的窗口字段只有 16 位，最多表示 65535 字节，在高带宽、长时延的链路上远远不够。RFC 7323 的窗口扩大选项在握手时协商一个移位数，把上限提高到 1 GiB。若接收方每腾出几个字节就通告一次，会引出大量小报文，这就是糊涂窗口综合征，标准要求收发两端都实现避免算法。\n\n## 与拥塞控制的区别\n\n两者常被混为一谈。流量控制保护的是对端主机，依据是对方明确告知的接收窗口；拥塞控制保护的是中间网络，拥塞窗口由发送方自己根据丢包、时延等迹象推测，并不写进报文。实际发送量受两者中较小的一个约束，所以网络很空而传输仍慢时，也可能是接收端读得不够快。\n\n## 参考\n\n- [RFC 9293：传输控制协议（3.8.6 节，窗口管理）](https://www.rfc-editor.org/rfc/rfc9293.html)\n- [RFC 7323：TCP 高性能扩展（窗口扩大）](https://datatracker.ietf.org/doc/html/rfc7323)\n- [RFC 5681：TCP 拥塞控制](https://datatracker.ietf.org/doc/html/rfc5681)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 5,
+  "abstraction_level": "kernel_os",
+  "popular": 40
+}

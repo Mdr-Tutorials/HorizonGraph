@@ -1,0 +1,33 @@
+{
+  "id": "buddy-memory-allocation",
+  "name": "Buddy Memory Allocation",
+  "aliases": [
+    "伙伴系统",
+    "伙伴分配算法",
+    "伙伴内存分配",
+    "Buddy System",
+    "Buddy Allocator"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "operating_systems",
+    "linux-gnu-ecosystem"
+  ],
+  "domains": [
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "os-mechanism"
+    }
+  ],
+  "summary": "按 2 的幂对半拆分内存块，释放时与伙伴合并的分配算法。",
+  "description": "伙伴系统是一种管理连续内存的分配算法，由 Kenneth Knowlton 在 1965 年的论文中公开描述，Knuth 后来作了进一步介绍。它要解决的问题是：反复分配和释放之后，怎样快速找到够大的连续空间，又能把零散的空闲块重新拼起来。\n\n## 拆分与合并\n\n所有块的大小都是 2 的幂。申请时找不到合适大小的块，就把更大的块对半切开，切出的两半互为“伙伴”，一半继续拆或直接分配，另一半留作空闲。释放时检查伙伴是否也空闲，若空闲就合并成大一级的块，再继续向上检查。\n\n举例来说，手里只有一个 16 页的空闲块，而程序需要 3 页：先拆成 8+8，再把其中一个 8 拆成 4+4，分出 4 页，剩下一个 4 页块和一个 8 页块。归还以后，两次合并又得到 16 页。\n\n这种规则的好处在于伙伴的地址不用查表：块按自身大小对齐，把地址中对应的那一位取反就是伙伴的地址。\n\n## Linux 中的用法\n\nLinux 用它分配物理页，空闲块按“阶”挂在不同链表上，n 阶表示连续 2 的 n 次方页。/proc/buddyinfo 会列出各内存区每一阶还有多少空闲块，适合排查“内存还有剩，却分不出大块连续页”的问题。\n\n## 代价\n\n大小只能取 2 的幂，上例中申请 3 页却占了 4 页，这类内部碎片是它最突出的缺点。外部碎片也不会消失：只要伙伴有一方仍被占用就无法合并。因此内核不用它直接供应几十字节的小对象，而是在它上面再放一层 slab 分配器。\n\n## 参考\n\n- [Mel Gorman：Physical Page Allocation](https://www.kernel.org/doc/gorman/html/understand/understand009.html)\n- [Linux 内核文档：/proc 文件系统（buddyinfo）](https://docs.kernel.org/filesystems/proc.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "kernel_os",
+  "popular": 22
+}

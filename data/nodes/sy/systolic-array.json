@@ -1,0 +1,32 @@
+{
+  "id": "systolic-array",
+  "name": "Systolic Array",
+  "aliases": [
+    "脉动阵列",
+    "收缩阵列",
+    "Systolic Architecture"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot",
+    "ai_data_science"
+  ],
+  "domains": [
+    "computer-architecture",
+    "digital-design"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "computer-architecture"
+    }
+  ],
+  "summary": "数据在规则排列的处理单元间逐拍流动并被反复利用的结构。",
+  "description": "许多计算的瓶颈不在运算器，而在取数：每算一次都要访问内存，再多的乘法器也只能空等。脉动阵列的办法是让一个数据从内存取出后，依次流过许多处理单元，每经过一个就被用一次，最后才返回内存。这个名称来自心脏收缩推动血液循环的比喻。\n\n## 结构\n\n阵列由许多相同的简单单元组成，排成一条线或二维网格，只与相邻单元相连。每一拍，单元接收邻居传来的数据，完成一次乘加之类的运算，再把数据和中间结果传下去。连线短而规则，便于在芯片上大量复制。它与普通流水线的差别在于：可以是二维的，输入数据和部分结果可以按不同方向、不同速度流动。\n\nH. T. Kung 在 1982 年的文章中总结了这一方法，并说明这一概念是在卡内基梅隆大学发展起来的。他强调的理由正是计算与输入输出的平衡：在内存带宽不变的条件下，让每次访问支撑更多次运算。\n\n## 在 AI 芯片中的应用\n\n矩阵乘法的数据复用规律非常适合这种结构。Google 的 TPU 用脉动阵列构成矩阵乘法单元，权重预先装入阵列，激活值流过时逐步累加，中间结果不必写回存储器。\n\n## 局限\n\n它适合规则、运算密集的任务。若矩阵尺寸与阵列不匹配，部分单元会闲置；稀疏数据和分支很多的程序也难以发挥作用，所以它通常作为加速器的一部分，由其他单元处理剩余工作。\n\n## 参考\n\n- [H. T. Kung（1982）：Why Systolic Architectures?](https://www.eecs.harvard.edu/~htk/publication/1982-kung-why-systolic-architecture.pdf)\n- [Google Cloud：TPU architecture](https://docs.cloud.google.com/tpu/docs/system-architecture-tpu-vm)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 26
+}

@@ -1,0 +1,42 @@
+{
+  "id": "single-page-application",
+  "name": "Single-Page Application",
+  "aliases": [
+    "单页应用",
+    "单页面应用",
+    "单页 Web 应用"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "web_frontend",
+    "modern-web-frameworks-ecosystem"
+  ],
+  "domains": [
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "web-frontend-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "client-side-rendering",
+      "context": "首个文档加载后，后续视图由浏览器中的脚本生成并替换到页面上。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "fetch-api",
+      "context": "切换视图时在后台请求所需数据，而不是向服务器索取整张新页面。"
+    }
+  ],
+  "summary": "只加载一个文档，之后由脚本更新内容的网页应用形态。",
+  "description": "在传统网站里点一个链接，浏览器会丢掉当前页面，再向服务器要一张完整的新页面。单页应用只在开头加载一次文档，之后的“换页”由 JavaScript 拦截点击、取回数据、改写页面内容完成。\n\n## 换页是怎样模拟出来的\n\n地址栏仍要变化，否则无法收藏、分享或后退。为此应用调用 History API 的 `pushState()` 写入新的历史记录，并监听 `popstate` 事件处理前进与后退。把地址映射到视图的工作通常交给前端路由库。服务器也要配合：直接访问某个深层地址时，应返回同一份入口页面，否则刷新会得到 404。\n\n## 得与失\n\n好处是切换时不丢状态，只传输变化的部分，适合编辑器、后台管理这类长时间停留的应用。代价是首屏要先下载并执行脚本；导航、焦点管理、错误状态码等原本由浏览器处理的事情，都要自己补上；不执行脚本的爬虫也可能看不到内容。\n\n## 不要混淆\n\n单页指的是导航方式，不等于“只有一个界面”，也不等于只能在浏览器端渲染。许多框架先由服务器生成首屏 HTML，再在客户端接管后续导航。内容为主、停留短暂的站点，多页结构往往更简单。\n\n## 参考\n\n- [MDN：SPA (Single-page application)](https://developer.mozilla.org/en-US/docs/Glossary/SPA)\n- [MDN：Working with the History API](https://developer.mozilla.org/en-US/docs/Web/API/History_API/Working_with_the_History_API)\n- [Google Search Central：Understand JavaScript SEO Basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abbreviation": "SPA",
+  "abstraction_level": "application_tool",
+  "popular": 46
+}

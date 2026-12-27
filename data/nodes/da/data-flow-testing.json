@@ -1,0 +1,47 @@
+{
+  "id": "data-flow-testing",
+  "name": "Data Flow Testing",
+  "aliases": [
+    "数据流测试",
+    "定义使用测试",
+    "Def-Use Testing",
+    "Dataflow Testing"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "devops_tooling",
+    "languages_runtimes"
+  ],
+  "domains": [
+    "software-testing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "software-testing-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "white-box-testing",
+      "context": "依据代码内部变量的定义与使用关系设计用例，属于需要查看源代码的方法。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "data-flow-analysis",
+      "context": "先分析每处定义能到达哪些使用位置，才能列出需要覆盖的定义—使用对。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cfg",
+      "context": "在控制流图的结点和边上标注变量的定义与使用，并沿图寻找路径。"
+    }
+  ],
+  "summary": "依据变量从定义到使用的路径设计用例的白盒测试方法。",
+  "description": "分支都走过，不代表数据传递就正确。例如变量在一个分支里被赋了错误的值，只有当后面某处恰好读取它时才会出错；若测试没有把这两处连起来执行，缺陷仍然隐藏着。数据流测试关注的正是“值在哪里产生，又在哪里被用到”。\n\n## 定义—使用对\n\n给变量赋值的位置称为定义，读取它的位置称为使用。使用又分两类：参与计算或输出的是计算使用（c-use），出现在分支条件中的是谓词使用（p-use）。从定义到使用的路径上，如果该变量没有被重新定义，这条路径就是“定义清晰”的，两端构成一个定义—使用对。\n\n## 覆盖准则\n\n- 全定义：每处定义至少有一条路径到达某个使用。\n- 全使用：每处定义都要到达它能影响的每一个使用。\n- 全定义—使用路径：不仅到达，还要走遍两者之间符合条件的各条路径，要求最高。\n\n## 实际困难\n\n有些定义—使用对在任何输入下都无法执行，静态分析却难以全部排除，因此覆盖率未必能达到百分之百。指针、别名和副作用也会让“究竟是谁在修改这个变量”变得难以判断。它与数据流分析不是一回事：后者是编译器也使用的静态推导技术，前者用推导结果指导实际运行的测试。\n\n## 参考\n\n- [ISTQB 术语表：Data Flow Testing](https://istqb-glossary.page/data-flow-testing/)\n- [马里兰大学课程讲义：数据流测试准则](https://www.cs.umd.edu/~atif/Teaching/Fall2005/Lectures/12.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 18
+}

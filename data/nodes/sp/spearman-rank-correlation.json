@@ -1,0 +1,37 @@
+{
+  "id": "spearman-rank-correlation",
+  "name": "Spearman's Rank Correlation Coefficient",
+  "aliases": [
+    "斯皮尔曼等级相关系数",
+    "斯皮尔曼秩相关系数",
+    "斯皮尔曼相关系数",
+    "Spearman's Rho",
+    "Spearman Correlation"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "statistics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "mathematical-foundations"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "pearson-correlation-coefficient",
+      "context": "先把两列数据换成名次，再对名次计算皮尔逊相关系数。"
+    }
+  ],
+  "summary": "先把数据换成名次再求相关，衡量两变量是否同升同降。",
+  "description": "广告投入翻倍，销量也涨，但涨得越来越慢：两者关系明确，却不是直线。皮尔逊相关系数针对线性关系，会低估这种联系。斯皮尔曼系数改问另一件事：一个变量变大时，另一个是否总是跟着变大（或变小）？\n\n做法分两步。先把每列数据替换成各自的名次，再对两列名次计算皮尔逊相关系数。遇到相同的数值，通常取它们所占名次的平均值。没有并列时可以化简为 `1 − 6Σd² / (n(n² − 1))`，d 是每对数据的名次差；有并列就应回到名次的皮尔逊公式。\n\n结果介于 −1 和 1 之间。等于 1 表示严格同升，等于 −1 表示一升一降，中间的弯曲程度不影响结果。对数据做取对数这类保序变换，系数也不变。由于只看名次，一个离谱的极端值最多占据首位或末位，影响远小于它对皮尔逊系数的影响。\n\n解读时有三点容易出错。系数为 0 不代表独立，先升后降的 U 形关系就可能得到接近 0 的值。名次丢掉了间距，无法说明变化幅度。显著性方面，SciPy 文档提示默认的 p 值在样本很大（超过 500）时才准确，小样本可以改用置换检验。\n\n## 参考\n\n- [OpenTURNS 文档：Spearman correlation coefficient](https://openturns.github.io/openturns/1.26/theory/data_analysis/spearman_coefficient.html)\n- [SciPy 文档：scipy.stats.spearmanr](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.spearmanr.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 30
+}

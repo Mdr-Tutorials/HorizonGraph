@@ -1,0 +1,41 @@
+{
+  "id": "early-stopping",
+  "name": "Early Stopping",
+  "aliases": [
+    "早停",
+    "提前停止",
+    "早停法"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "deep-learning",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "regularization",
+      "context": "不改动损失函数，而是通过限制训练时长来约束模型。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "training-epoch",
+      "context": "通常以训练轮次为检查单位，连续若干轮没有改善便停止。"
+    }
+  ],
+  "summary": "验证集表现不再改善时终止训练，以抑制过拟合。",
+  "description": "训练误差往往会一直下降，验证误差却可能先降后升，后半段学到的多是训练样本里的噪声。早停的思路很朴素：在验证表现变差之前收手，并取回当时最好的那份参数。\n\n基本流程是从训练数据中留出一部分作验证集，定期计算其误差，一旦满足停止条件就结束。难点在条件本身。真实的验证曲线起伏不平，刚一回升就停很可能停早了，所以实践中会设置“耐心值”，允许连续若干次没有进步，再配合最小改善幅度过滤微小波动。Prechelt 比较多类停止准则后发现，较慢的准则平均能换来稍好的泛化，但训练时间明显更长。\n\n使用时有两点常被忽略。其一，停止时的参数不一定是最佳参数，例如 Keras 的回调默认并不恢复最佳权重，需要显式打开。其二，验证集参与了何时停止的决定，就不再是无偏的评估数据，最终成绩应在独立测试集上报告。另外，用于发现异常而中断任务属于运维判断，与这里的正则化含义不同。\n\n## 参考\n\n- [Prechelt：Automatic Early Stopping Using Cross Validation（PDF）](https://publikationen.bibliothek.kit.edu/7398/1205)\n- [Keras 文档：EarlyStopping](https://keras.io/api/callbacks/early_stopping/)\n- [Dive into Deep Learning：Generalization in Deep Learning](https://d2l.ai/chapter_multilayer-perceptrons/generalization-deep.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 33
+}

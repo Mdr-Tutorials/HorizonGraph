@@ -54,6 +54,31 @@
       "relation_type": "uses",
       "target_id": "ast",
       "context": "通过词法语法分析构造 AST，并逐级降级为 HIR 与 MIR 驱动类型推导、单态化与代码生成。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "bootstrapping-compiler",
+      "context": "构建时先下载较早的 rustc 作为 stage0，再逐级编译出当前源码对应的编译器。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "monomorphization",
+      "context": "rustc 在后端开始时收集泛型实例，并为每组具体类型生成代码。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "name-mangling",
+      "context": "以 v0 方案为每个条目编码唯一的链接符号名。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "llvm-ir",
+      "context": "默认后端把 MIR 翻译成 LLVM IR，由 LLVM 完成优化和机器码生成。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "rustup",
+      "context": "rustup 安装各版本的 rustc 编译器，并以代理程序把 rustc 命令转交给当前选中的工具链。"
     }
   ],
   "summary": "基于 HIR/MIR 与 LLVM 后端的 Rust 官方自举编译器。",

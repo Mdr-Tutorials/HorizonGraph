@@ -1,0 +1,34 @@
+{
+  "id": "g-code",
+  "name": "G-code",
+  "aliases": [
+    "G 代码",
+    "G代码",
+    "G 指令",
+    "RS-274",
+    "RS-274-D",
+    "RS274/NGC"
+  ],
+  "type": "language",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "industrial-automation",
+    "computational-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "query-and-markup-dsl"
+    }
+  ],
+  "summary": "逐行描述刀具或喷头运动的数控编程语言，也用于 3D 打印。",
+  "description": "G 代码告诉机床“往哪里走、走多快、主轴转多少”。数控铣床、车床、激光切割机和多数桌面 3D 打印机都接受这类程序。它也叫 RS-274，这个名称来自早期的行业标准；NIST 在 2000 年发布过 RS274/NGC 方言的解释器及完整语言说明，开源数控系统 LinuxCNC 的语言即以它为基础。\n\n程序由一行行“程序段”组成，每段是若干“字母加数字”的字。例如 `G1 X10 Y5 F300` 表示以进给速度 300 直线移动到指定坐标。G 开头的多为运动与准备功能，M 开头的是冷却、换刀等辅助功能，F 是进给，S 是主轴转速，T 是选刀。许多指令是模态的：写过一次后持续有效，直到同组的另一条指令取代它，读程序时要记住当前状态。\n\n## 谁来写\n\n简单零件可以手工编程，复杂曲面通常由 CAM 软件生成刀路，再经后处理输出。3D 打印则由切片软件生成，并加入 `M104`（设定喷头温度）这类打印机专用指令。\n\n## 边界\n\nG 代码没有统一到可以随处运行的程度。不同控制器和固件支持的指令、单位与循环各不相同，同一个编号甚至可能含义不同，换机器前要核对手册并先行仿真。它描述的是加工动作，不保存零件的几何模型，所以很难从中还原设计意图。\n\n## 参考\n\n- [NIST：The NIST RS274NGC Interpreter – Version 3](https://www.nist.gov/publications/nist-rs274ngc-interpreter-version-3)\n- [LinuxCNC：G-code Overview](https://linuxcnc.org/docs/html/gcode/overview.html)\n- [RepRap Wiki：G-code](https://reprap.org/wiki/G-code)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 45
+}

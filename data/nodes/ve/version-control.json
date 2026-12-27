@@ -1,0 +1,46 @@
+{
+  "id": "version-control",
+  "name": "Version Control",
+  "aliases": [
+    "版本控制",
+    "版本管理",
+    "源代码管理",
+    "分布式版本控制",
+    "Version Control System",
+    "VCS",
+    "Distributed Version Control System",
+    "DVCS"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "devops_tooling"
+  ],
+  "domains": [
+    "devops",
+    "software-process"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "version-control-concept"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "continuous-integration",
+      "context": "持续集成围绕共享仓库的每次提交触发构建，先要会用版本控制协作。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "monorepo",
+      "context": "单仓与多仓的取舍建立在提交、分支和仓库边界这些概念之上。"
+    }
+  ],
+  "summary": "记录文件随时间的变化，支持回溯、比较与多人并行修改的方法和系统。",
+  "description": "版本控制记录一组文件随时间发生的变化，让人可以找回任意历史版本，比较两次修改的差别，查明某一行由谁在什么时候引入。没有它，人们只能靠“终稿_v3_最终版”这样的文件名区分版本，多人同时修改时还会互相覆盖。源代码是最典型的对象，文档、配置等文件同样适用。\n\n## 三代结构\n\n早期的本地工具（如 RCS）只在一台机器上保存差异，解决不了协作问题。集中式系统（如 CVS、Subversion）把历史放在一台服务器上，权限管理简单，但提交和查看历史多半需要联网，服务器停机或损坏的影响也很大。\n\n分布式系统（如 Git、Mercurial）让每个克隆都带有完整历史。提交、分支和合并在本地就能完成，任何一份克隆都可用来恢复仓库。\n\n## 分布式不等于没有中心\n\n工具层面各仓库地位平等，团队实际协作时仍会约定一个主仓库和主分支作为依据，否则无法判断哪份代码才是正式版本。Git 与 GitHub 也常被混为一谈：前者是版本控制工具，后者是围绕它提供托管和协作的平台。\n\n并行修改的处理方式也有两种：先锁定再编辑，或者各自修改、最后合并。后者更灵活，但可能产生需要人工解决的冲突。另外，版本控制不能完全代替备份，只存在本地、从未推送的提交会随硬盘一起丢失；密码一旦提交，删掉文件后仍留在历史中。\n\n## 参考\n\n- [Pro Git：About Version Control](https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control)\n- [Software Engineering at Google：版本控制与分支管理](https://abseil.io/resources/swe-book/html/ch16.html)\n- [Subversion 手册：Version Control Basics](https://svnbook.red-bean.com/en/1.7/svn.basic.version-control-basics.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 5,
+  "abstraction_level": "application_tool",
+  "popular": 58
+}

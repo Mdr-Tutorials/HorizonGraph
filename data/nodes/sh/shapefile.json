@@ -1,0 +1,42 @@
+{
+  "id": "shapefile",
+  "name": "Shapefile",
+  "aliases": [
+    "Shapefile 矢量数据格式",
+    "SHP 文件",
+    "ESRI Shapefile",
+    "SHP"
+  ],
+  "type": "format",
+  "ecosystems": [
+    "geospatial-ecosystem"
+  ],
+  "domains": [
+    "geospatial-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "geospatial-specification"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "vector-geospatial-data",
+      "context": "以点、线、面坐标和属性表保存矢量要素。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "coordinate-reference-system",
+      "context": "坐标系定义写在可选的 .prj 文件中，缺失时使用者只能另行确认。"
+    }
+  ],
+  "summary": "Esri 公布的多文件地理矢量数据格式。",
+  "description": "Shapefile 是保存点、线、面要素及其属性的地理矢量格式，由 Esri 制定，1998 年公开技术说明。它原为自家软件服务，但因为文档公开、结构简单，各类 GIS 软件普遍支持，也常被政府机构用来发布数据。\n\n它不是单个文件，而是一组同名文件。三个必不可少：.shp 存几何，.shx 存索引，.dbf 用 dBASE 表存属性，几何与属性按记录顺序一一对应。常见的 .prj 记录坐标系，.cpg 标明字符编码。只拷贝 .shp 是初学者最常犯的错误，属性会丢失，软件也可能打不开。\n\n## 主要限制\n\n- 字段名最长 10 个字符，中文字段名很容易被截断。\n- 单个组成文件有 2 GB 上限。\n- 日期字段不能保存时刻，空值无法可靠表示。\n- 不同软件对字符编码处理不一，中文属性可能乱码。\n- 不保存拓扑关系，相邻多边形的公共边会各存一份，编辑后可能出现缝隙或重叠。\n\n一份 Shapefile 只能放一种几何类型。新项目如无兼容要求，可以考虑 GeoPackage；网页传输小型数据则常用 GeoJSON。压缩打包时应把整组文件一起放入。\n\n## 参考\n\n- [Esri：Shapefile Technical Description](https://www.esri.com/content/dam/esrisites/sitecore-archive/Files/Pdfs/library/whitepapers/pdfs/shapefile.pdf)\n- [美国国会图书馆：ESRI Shapefile](https://www.loc.gov/preservation/digital/formats/fdd/fdd000280.shtml)\n- [ArcGIS 文档：Shapefile 输出的注意事项](https://desktop.arcgis.com/en/arcmap/latest/manage-data/shapefiles/geoprocessing-considerations-for-shapefile-output.htm)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.esri.com/content/dam/esrisites/sitecore-archive/Files/Pdfs/library/whitepapers/pdfs/shapefile.pdf",
+  "abstraction_level": "framework_library",
+  "popular": 38
+}

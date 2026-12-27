@@ -1,0 +1,42 @@
+{
+  "id": "kubernetes-network-policy",
+  "name": "Kubernetes NetworkPolicy",
+  "aliases": [
+    "Kubernetes 网络策略",
+    "NetworkPolicy",
+    "网络策略"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "kubernetes-ecosystem"
+  ],
+  "domains": [
+    "containerization",
+    "networking",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "container-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "kubernetes",
+      "context": "属于 networking.k8s.io API 组的内置资源，离开集群的 Pod 与命名空间便无从表达。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cidr",
+      "context": "ipBlock 规则以 CIDR 网段描述允许通信的地址范围，并可用 except 排除子网段。"
+    }
+  ],
+  "summary": "按 Pod、命名空间和网段声明允许哪些流量的 Kubernetes 资源。",
+  "description": "NetworkPolicy 是 Kubernetes 用来限制 Pod 通信的资源对象。默认情况下 Pod 的进出连接都不受限制，某个服务被攻破后，攻击者便可能在集群内四处探测；网络策略让团队写明“只有前端能访问数据库的 6379 端口”这样的规则。\n\n## 规则如何生效\n\n策略先用标签选中一组 Pod，再分别描述入站与出站方向允许的对象：其他 Pod、某些命名空间或一段 IP 地址，并可限定端口。一个 Pod 只要在某个方向被任意策略选中，该方向就转为“只放行清单内的流量”。多条策略取并集，没有先后顺序，也不存在互相冲突。两个 Pod 之间要连通，源端的出站规则和目的端的入站规则必须同时允许。\n\n## 最容易踩的坑\n\n策略由网络插件执行，Kubernetes 自身不拦截数据包。集群使用的插件若不支持，对象仍能创建成功，却没有任何效果，因此配置后要实际测试连通性。\n\n它工作在第 3、4 层，不能按 HTTP 路径过滤，也不处理 TLS；这类需求要交给服务网格或入口控制器。标准资源同样没有显式的“拒绝”规则和拦截日志，部分插件用自己的扩展资源来补充。另外，Pod 与所在节点之间的流量始终放行。\n\n## 参考\n\n- [Kubernetes：Network Policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 30
+}

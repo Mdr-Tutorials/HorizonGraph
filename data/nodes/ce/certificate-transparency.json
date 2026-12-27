@@ -1,0 +1,49 @@
+{
+  "id": "certificate-transparency",
+  "name": "Certificate Transparency",
+  "aliases": [
+    "证书透明度",
+    "证书透明",
+    "CT",
+    "CT 日志"
+  ],
+  "type": "protocol",
+  "ecosystems": [
+    "cryptography-pki-ecosystem",
+    "browser-engine-ecosystem"
+  ],
+  "domains": [
+    "cryptography",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "security-protocol"
+    },
+    {
+      "relation_type": "extends",
+      "target_id": "pki",
+      "context": "不改变 CA 签发证书的方式，只在外围加上公开记录与监督。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "google",
+      "context": "RFC 6962 的三位作者 Laurie、Langley 与 Käsper 均来自 Google。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "merkle-tree",
+      "context": "日志以哈希树组织条目，用简短的证明说明某证书已收录、日志只增不改。"
+    }
+  ],
+  "summary": "把 TLS 证书写入公开的只追加日志，使误签发的证书能被发现。",
+  "description": "浏览器信任的任何一家证书机构，都有能力为任意域名签发证书。如果某家机构出错或被入侵，域名所有者过去很难知道有人持有自己网站的证书。证书透明度要求把签发记录公开：它不能阻止误签，但能让误签暴露出来。\n\n## 参与角色\n\n- **日志**接收证书链，返回签名证书时间戳（SCT），承诺在规定期限内收录；\n- **监视者**持续读取日志，网站所有者可借此留意自己域名下的陌生证书；\n- **浏览器**等客户端检查证书是否附带足够的 SCT。\n\n为了把 SCT 直接放进证书，CA 会先向日志提交一份带特殊扩展、客户端不会接受的预证书，拿到时间戳后再签发正式证书。\n\n日志用 Merkle 树保存条目。查询者可索取包含证明，确认某份证书确实在其中；也可索取一致性证明，确认新版本日志是旧版本的延伸，没有删改历史。\n\n## 标准与现状\n\n2013 年的 RFC 6962 定义了第一版，2021 年的 RFC 9162 定义 2.0 版并在文档上取代前者，两者都属于实验性类别。是否强制由客户端决定，Chrome 对公开信任的证书执行自己的 CT 政策。\n\n## 副作用\n\n日志人人可查，写进证书的内部主机名也会随之公开。不希望暴露名称时，可以改用通配符证书或私有 CA。发现可疑证书后，仍须联系 CA 吊销，日志本身不负责处置。\n\n## 参考\n\n- [RFC 9162：Certificate Transparency Version 2.0](https://www.rfc-editor.org/rfc/rfc9162.html)\n- [How CT Works](https://certificate.transparency.dev/howctworks/)\n- [Chrome Certificate Transparency Policy](https://googlechrome.github.io/CertificateTransparency/ct_policy.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://certificate.transparency.dev/",
+  "abstraction_level": "application_tool",
+  "popular": 34
+}

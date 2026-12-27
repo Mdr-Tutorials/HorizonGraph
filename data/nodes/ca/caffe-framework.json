@@ -1,0 +1,52 @@
+{
+  "id": "caffe-framework",
+  "name": "Caffe",
+  "aliases": [
+    "Caffe 深度学习框架",
+    "Convolutional Architecture for Fast Feature Embedding"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "dl-framework-ecosystem",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "deep-learning",
+    "computer-vision"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-data-library"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "uc-berkeley",
+      "context": "由伯克利视觉与学习中心（BVLC）及社区贡献者开发。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "cnn",
+      "context": "内置卷积、池化、局部响应归一化等层，主要面向大规模视觉识别。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "protocol-buffers",
+      "context": "网络结构写成 Protocol Buffers 文本配置，训练好的模型也用它序列化保存。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cuda",
+      "context": "GPU 计算路径通过 CUDA 核函数执行，并负责主存与显存间的数据同步。"
+    }
+  ],
+  "summary": "伯克利开发的早期卷积网络框架，以配置文件描述网络。",
+  "description": "Caffe 是伯克利视觉与学习中心主导开发的深度学习框架，核心用 C++ 编写，提供 Python 与 MATLAB 接口。2014 年的论文把它定位为面向多媒体研究者和工程师的卷积网络工具，并随框架发布参考模型，方便他人复现和微调。\n\n它的特点是把模型描述与实现分开。用户在 Protocol Buffers 格式的配置文件里逐层声明网络，不必写训练循环；运行时数据、参数和梯度都放在称为 blob 的多维数组中，每一层只需实现前向与反向两个过程，由框架按有向无环图依次调度，并可在 CPU 与 GPU 之间切换。\n\n这种静态声明适合结构固定的视觉网络，遇到带复杂控制流的模型就不够灵活。Caffe2 是源自 Facebook 的另一个框架，侧重跨平台部署；2018 年其团队宣布与 PyTorch 合并，官网也注明 Caffe2 已成为 PyTorch 的一部分。因此“Caffe 并入 PyTorch”的说法不准确，并入的是 Caffe2。如今接触原版 Caffe，多半是为了维护旧模型或阅读早期论文代码。\n\n## 参考\n\n- [Caffe: Convolutional Architecture for Fast Feature Embedding](https://arxiv.org/abs/1408.5093)\n- [Caffe：GitHub 仓库](https://github.com/BVLC/caffe)\n- [Caffe2 博客：Caffe2 与 PyTorch 合并计划](https://caffe2.ai/blog/2018/05/02/Caffe2_PyTorch_1_0.html)",
+  "status": "historical",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://github.com/BVLC/caffe",
+  "abstraction_level": "framework_library",
+  "popular": 36
+}

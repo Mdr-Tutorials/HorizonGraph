@@ -1,0 +1,41 @@
+{
+  "id": "dominator-tree",
+  "name": "Dominator Tree",
+  "aliases": [
+    "支配树",
+    "支配者树",
+    "必经结点树"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "llvm-ecosystem"
+  ],
+  "domains": [
+    "compilers",
+    "data-structures-and-algorithms"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-mechanism"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cfg",
+      "context": "支配关系定义在控制流图上，以从入口出发的全部路径为准。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "data-flow-analysis",
+      "context": "迭代算法把求支配集合表述为前向数据流方程并反复求解。"
+    }
+  ],
+  "summary": "以树形表示控制流图中“必经”关系的数据结构。",
+  "description": "在控制流图中，如果从入口到达 B 的每条路径都要经过 A，就说 A 支配 B。每个结点也支配自己。离 B 最近的那个严格支配者称为直接支配者，除入口外每个可达结点恰有一个；把结点挂到各自的直接支配者之下，就得到支配树。某个结点的全部后代，正是它所支配的结点。\n\n## 用来做什么\n\n支配关系告诉编译器“走到这里时，哪些代码必定已经执行过”。因此可以判断一处定义是否覆盖某次使用，也能识别循环：如果一条边从 A 指回 B，而 B 支配 A，这条回边就对应一个自然循环。\n\n## 支配边界与 SSA\n\n支配边界是支配范围刚好终止的地方：A 支配 B 的某个前驱，却不严格支配 B，那么 B 就在 A 的支配边界上。这些位置正是不同定义汇合之处，构造静态单赋值形式时，便在变量定义的支配边界上放置 φ 函数；新放的 φ 本身也是定义，需要继续处理直到不再增加。\n\n## 如何计算\n\n一种做法把它当作数据流问题反复迭代，另一种是渐近复杂度更低的 Lengauer–Tarjan 算法。Cooper 等人的论文指出，在编译器常见的图规模上，精心实现的迭代法反而更快。\n\n把方向倒过来，要求从 B 到出口的每条路径都经过 A，则称为后支配，常用于分析控制依赖。\n\n## 参考\n\n- [A Simple, Fast Dominance Algorithm](https://www.cs.tufts.edu/~nr/cs257/archive/keith-cooper/dom14.pdf)\n- [康奈尔 CS 6120：Global Analysis & SSA](https://www.cs.cornell.edu/courses/cs6120/2020fa/lesson/5/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 16
+}

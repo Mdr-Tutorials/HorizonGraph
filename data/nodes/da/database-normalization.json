@@ -1,0 +1,55 @@
+{
+  "id": "database-normalization",
+  "name": "Database Normalization",
+  "aliases": [
+    "数据库范式",
+    "数据库规范化",
+    "关系规范化",
+    "1NF",
+    "2NF",
+    "3NF",
+    "BCNF",
+    "Boyce-Codd Normal Form"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "domains": [
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-concept"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "edgar-f-codd",
+      "context": "第二、第三范式的首次形式化论述出自他的论文，BCNF 以他与 Boyce 的姓氏命名。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "functional-dependency",
+      "context": "第二范式到 BCNF 都以属性之间的函数依赖来判定一张表是否需要拆分。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "foreign-key",
+      "context": "拆分后的表之间依靠外键保留原有联系，查询时再连接起来。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "denormalization",
+      "context": "规范化消除重复以保护写入一致性，反规范化保留重复以减少读取时的连接。"
+    }
+  ],
+  "summary": "按属性间的依赖关系拆分表，减少冗余和更新异常的设计方法。",
+  "description": "把学生、学院和所选课程塞进一张大表，会引出三类麻烦：学院改名要改许多行（更新异常）；还没人选的课无法登记（插入异常）；最后一名学生退学，学院信息也随之消失（删除异常）。规范化通过拆表，让每个事实只记录一处。\n\n## 从 1NF 到 BCNF\n\n- 第一范式（1NF）：每个字段的值不可再分，没有重复组。\n- 第二范式（2NF）：非主属性依赖整个候选键，而不是复合键的一部分。\n- 第三范式（3NF）：非主属性不经由其他非主属性间接依赖于键。\n- BCNF：每个非平凡函数依赖的左边都必须是超键，对主属性也不例外。\n\n后一级都包含前一级的要求。更高的第四、第五范式处理多值依赖等问题，实践中较少专门讨论。\n\n## 拆到哪一步\n\n分解应当无损，即重新连接后能还原原表。达到 3NF 总能同时做到无损和保持依赖；达到 BCNF 总能无损，却可能让某些依赖无法在单张表内检查，这是许多设计停在 3NF 的理由。\n\n规范化也不是越高越好。拆得越细，读取时连接越多；分析型数据库常有意保留冗余，称为反规范化。这里的“范式”与编程范式无关。\n\n## 参考\n\n- [剑桥大学数据库课程讲义：函数依赖与范式（PDF）](https://www.cl.cam.ac.uk/teaching/1011/Databases/db_2011_05_to_07.pdf)\n- [William Kent：关系数据库理论中五种范式的简明指南](https://www.bkent.net/Doc/simple5.htm)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 5,
+  "abstraction_level": "theoretical",
+  "popular": 43
+}

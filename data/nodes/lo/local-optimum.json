@@ -1,0 +1,44 @@
+{
+  "id": "local-optimum",
+  "name": "Local Optimum",
+  "aliases": [
+    "局部最优",
+    "局部最优解",
+    "局部极小值",
+    "局部极大值",
+    "Local Minimum",
+    "Local Maximum"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "mathematical-optimization",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "optimization-concept"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "metaheuristic",
+      "context": "知道普通局部搜索会停在哪里，才能理解元启发式为何要设计跳出机制。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "convex-optimization",
+      "context": "凸问题的重要好处正是任何局部最优都同时是全局最优。"
+    }
+  ],
+  "summary": "在自身邻域内最好、但不一定在整个可行域内最好的解。",
+  "description": "如果一个解比它附近的所有可行解都不差，就称它为局部最优；全局最优则要求比整个可行域里的所有解都不差。全局最优必定也是局部最优，反过来不成立。爬山时雾太大，只能看清脚边几步，一直往高处走会停在某个山头，但那未必是最高峰。\n\n以 `f(x) = x^4 − 3x^2 + x` 为例，它有两个谷底，分别在 x 约为 −1.30 和 1.13 处，前者函数值约 −3.51，后者约 −1.07。从 x = 2 出发沿下坡走，会停在较浅的右侧谷底。能走到同一个谷底的所有起点，构成该谷底的吸引域。\n\n## 为什么难以摆脱\n\n依靠局部信息的方法只知道周围没有更好的方向，无法判断远处是否有更低的谷。常见对策包括从多个起点分别求解、允许暂时接受更差的解（如模拟退火），或同时维护一群解（如遗传算法）。这些做法提高找到好解的机会，但一般不给出最优性证明。分支定界等全局方法可以给出证明，代价是计算量可能随规模急剧增长。\n\n## 三点澄清\n\n- 凸优化问题中，任何局部最优都是全局最优，因此不存在这个困难。\n- 梯度为零不等于局部最优，也可能是鞍点。有研究认为，在高维神经网络训练中，鞍点比较差的局部极小值更值得担心。\n- 离散问题同样有局部最优，取决于“邻居”怎么定义：换一种邻域，原来的局部最优可能就不再是了。\n\n## 参考\n\n- [Boyd、Vandenberghe《Convex Optimization》1.4、4.2 节](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf)\n- [MathWorks：全局优化与吸引域](https://www.mathworks.com/help/gads/what-is-global-optimization.html)\n- [Dauphin 等：高维非凸优化中的鞍点问题](https://arxiv.org/abs/1406.2572)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 50
+}

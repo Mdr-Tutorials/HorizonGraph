@@ -1,0 +1,42 @@
+{
+  "id": "bloodhound",
+  "name": "BloodHound",
+  "aliases": [
+    "BloodHound 域权限分析工具",
+    "BloodHound CE"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "cybersecurity-ecosystem",
+    "windows-ecosystem",
+    "iam-ecosystem"
+  ],
+  "domains": [
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "security-and-network-tool"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "neo4j",
+      "context": "社区版用 Neo4j 图数据库保存身份对象及其权限关系。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "graph-theory",
+      "context": "把用户、组、计算机作为节点，把权限与会话作为边，再查找通向高权限对象的路径。"
+    }
+  ],
+  "summary": "用图模型找出活动目录等身份系统中的攻击路径。",
+  "description": "BloodHound 把企业身份系统里的权限关系画成一张图，用来找出从普通账号通向域管理员的路径。大型活动目录中，单看每条授权往往都合理：某人属于某个组，这个组能管理某台服务器，服务器上又登录着管理员。把它们连起来，就可能形成一条没人设计过的提权通道，而逐个查看属性很难发现。\n\n## 组成\n\n数据由采集器获取，SharpHound 面向本地活动目录，AzureHound 面向微软的云端目录 Entra ID。服务端使用 Go 编写，网页界面基于 React，应用数据存放在 PostgreSQL，关系图存放在 Neo4j。图中的边带有方向和类型，例如“属于”“可重置密码”，并区分能否沿它继续前进。后来加入的 OpenGraph 机制还允许导入其他身份平台的数据。\n\n## 攻防双方的用法\n\n渗透测试与红队用它快速判断一个账号能走多远。防守方则用同一张图反推应当切断哪条关系，常见做法是移除多余的组成员身份、限制高权限账号在普通主机上登录。\n\n## 边界\n\nBloodHound 显示的是可能的路径，不代表路径已经被利用，也不会自动修复权限。图的准确性取决于采集时的权限和时间，会话信息变化尤其快。工具由 SpecterOps 维护，免费开源的社区版与商业企业版并存。在生产域中采集数据之前，应先取得授权。\n\n## 参考\n\n- [GitHub：SpecterOps/BloodHound](https://github.com/SpecterOps/BloodHound)\n- [BloodHound Docs：About BloodHound Edges](https://bloodhound.specterops.io/resources/edges/overview)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://bloodhound.specterops.io/",
+  "abstraction_level": "application_tool",
+  "popular": 28
+}

@@ -1,0 +1,46 @@
+{
+  "id": "liveness-analysis",
+  "name": "Liveness Analysis",
+  "aliases": [
+    "活跃变量分析",
+    "活性分析",
+    "Live Variable Analysis",
+    "活跃性分析"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "llvm-ecosystem",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "compilers"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-mechanism"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "data-flow-analysis"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cfg",
+      "context": "沿控制流图从后继向前驱反向传播活跃集合，直到不再变化。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "register-allocation",
+      "context": "只有知道哪些值同时活跃，才能决定谁可以共用一个寄存器。"
+    }
+  ],
+  "summary": "求出程序各点上哪些变量的当前值以后还会用到的分析。",
+  "description": "程序执行到某一点时，如果一个变量现在的值以后还可能被读取，就说它在此处是活跃的。假如下一次出现就是被重新赋值，那么旧值已经没有用处，变量在这段区间里便不活跃。\n\n## 如何计算\n\n判断活跃要看未来，所以信息从后往前传播。对一条语句而言，执行前活跃的变量，等于它要读取的变量，加上执行后活跃且没有被它覆盖的变量。遇到分支时，任一后继需要的值都要保留，因此取并集。循环会让信息绕回来，算法需要反复迭代，直到各点的集合稳定。\n\n例如 `b = a + 2; c = b * b; return c` 这段代码，算完 b 之后 a 就不再活跃，两者可以先后使用同一个寄存器。\n\n## 用途\n\n最直接的用户是寄存器分配：同时活跃的值不能放进同一个寄存器，互不重叠的则可以共享。如果某次赋值之后变量立即不活跃，而赋值又没有副作用，这次计算就可以删掉。\n\n## 为什么是近似\n\n精确结果不可计算，因为它牵涉程序是否会停机。实际分析会高估，把“也许用到”也算作活跃；这样只会多占资源，不会破坏程序。\n\n中文里的“活性”还有别的含义。并发理论的活性指系统最终能够取得进展，容器平台的存活探针检查进程是否健康，都与这里的变量活跃无关。\n\n## 参考\n\n- [康奈尔 CS 4120：Live Variable Analysis](https://www.cs.cornell.edu/courses/cs4120/2022sp/notes/livevar/)\n- [GCC Internals：活跃信息](https://gcc.gnu.org/onlinedocs/gccint/Liveness-information.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 15
+}

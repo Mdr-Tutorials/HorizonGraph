@@ -1,0 +1,40 @@
+{
+  "id": "pseudorandom-number-generator",
+  "name": "Pseudorandom Number Generator",
+  "abbreviation": "PRNG",
+  "aliases": [
+    "伪随机数生成器",
+    "伪随机数发生器",
+    "PRNG",
+    "Pseudo-Random Number Generator"
+  ],
+  "type": "concept",
+  "domains": [
+    "mathematics",
+    "statistics",
+    "scientific-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "algorithm"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "modular-arithmetic",
+      "context": "线性同余类生成器以模运算更新内部状态。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "shift-register",
+      "context": "硬件实现中，常把移位寄存器的若干抽头异或后反馈到输入端，以产生伪随机序列。"
+    }
+  ],
+  "summary": "由种子出发，用确定性算法产生看似随机的数列。",
+  "description": "计算机按指令行事，本身不会“随机”。伪随机数生成器给出一种替代：从一个称为种子的初始值开始，用固定的公式不断更新内部状态，并输出看上去杂乱无章的数。\n\n确定性是缺点，也是优点。同一个种子会产生完全相同的序列，科学实验和程序调试因此可以复现；但只要状态有限，序列终会循环，这个长度叫周期。\n\n## 常见算法\n\n线性同余法最简单，用 `x ← (a·x + c) mod m` 更新状态，速度快，统计质量较弱。Python 的 `random` 模块采用梅森旋转算法，周期为 2^19937−1。NumPy 提供 PCG64、Philox 等多种生成器，后者便于为并行任务生成相互独立的数据流。评价它们要看周期、速度、状态大小，以及能否通过统计检验。\n\n## 选用时的界线\n\n统计上像随机，不等于无法预测。Python 文档明确指出，梅森旋转完全确定，不能用于密码学；生成密钥、令牌或验证码应使用密码学安全的生成器（CSPRNG），Python 中对应 `secrets` 模块。模拟、抽样和游戏则通常用普通生成器即可。\n\n另一个常见错误是在循环里反复用当前时间重新播种，这会让相邻几次得到相同或相关的结果。通常在程序开始时播种一次就够了。\n\n## 参考\n\n- [NIST 术语表：pseudorandom number generator](https://csrc.nist.gov/glossary/term/pseudorandom_number_generator)\n- [Python 文档：random](https://docs.python.org/3/library/random.html)\n- [NumPy 文档：Bit generators](https://numpy.org/doc/stable/reference/random/bit_generators/index.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "popular": 40
+}

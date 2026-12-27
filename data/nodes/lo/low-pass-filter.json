@@ -1,0 +1,37 @@
+{
+  "id": "low-pass-filter",
+  "name": "Low-Pass Filter",
+  "aliases": [
+    "低通滤波器",
+    "低通滤波",
+    "低通"
+  ],
+  "abbreviation": "LPF",
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "signal-processing",
+    "analog-electronics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "signal-processing-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "rc-circuit",
+      "context": "最简单的模拟实现是从电容两端取输出的一阶 RC 网络。"
+    }
+  ],
+  "summary": "保留低频成分、衰减高于截止频率成分的滤波器或算法。",
+  "description": "许多信号里，有用信息变化缓慢，干扰却抖动很快，温度读数上的毛刺就是一例。低通滤波器让低频成分基本通过，把较高频率压低，从而得到更平滑的结果。\n\n它可以是电路，也可以是程序。一个电阻加一个电容就构成一阶模拟低通，截止频率为 `1/(2πRC)`；数字实现则有滑动平均、单极点递归和加窗 sinc 等。单极点递归只需一行更新：`y ← y + a·(x − y)`，系数越小越平滑，响应也越慢。\n\n描述频率特性时要看通带、过渡带和阻带。模拟设计通常以幅度降到 0.707 倍（−3 dB）处作为截止频率，数字滤波器的约定则不统一，引用参数前应确认定义。截止频率不是一堵墙，高于它的成分只是逐渐减弱，衰减快慢取决于阶数和结构。\n\n典型用途是模数转换之前的抗混叠：必须在采样前去掉奈奎斯特频率以上的成分，一旦混叠发生，事后再做数字滤波也无法分辨。数模转换之后同样用它平滑阶梯波形。\n\n代价主要是延迟和边沿变钝。时域表现好的滤波器往往频率分离能力弱，反之则容易出现振铃。在闭环控制中，过重的滤波带来的相位滞后还可能损害稳定性。图像处理里的模糊也是低通，只是频率换成了空间频率。\n\n## 参考\n\n- [DSP Guide：滤波器的频域参数](https://www.dspguide.com/ch14/4.htm)\n- [DSP Guide：数据转换中的模拟滤波器](https://www.dspguide.com/ch3/4.htm)\n- [DSP Guide：加窗 sinc 滤波器](https://www.dspguide.com/ch16.htm)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 54
+}

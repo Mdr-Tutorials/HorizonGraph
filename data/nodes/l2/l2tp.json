@@ -1,0 +1,49 @@
+{
+  "id": "l2tp",
+  "name": "L2TP",
+  "abbreviation": "L2TP",
+  "aliases": [
+    "第二层隧道协议",
+    "L2TP",
+    "L2TPv2",
+    "L2TPv3",
+    "Layer Two Tunneling Protocol"
+  ],
+  "type": "protocol",
+  "ecosystems": [
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "networking",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "network-protocol"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ppp-protocol",
+      "context": "L2TPv2 的隧道里装的是 PPP 帧，用户认证与地址分配沿用 PPP。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ipsec",
+      "context": "自身没有隧道加密能力，实际部署常由 IPsec 提供机密性与完整性。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "udp",
+      "context": "在 IP 网络上以 UDP 承载，注册端口为 1701。"
+    }
+  ],
+  "summary": "把 PPP 等二层连接延伸到远端网络的隧道协议，自身不加密。",
+  "description": "拨号上网时代，用户拨入哪台接入设备，PPP 会话就在哪台设备上终结。L2TP 把这两件事拆开：用户就近接入，PPP 帧则穿过分组网络，送到远处真正负责认证和分配地址的服务器。企业由此可以让出差员工从各地接入总部，而不必自己在各地铺设拨号设备。\n\n## 两个端点\n\n- LAC（接入集中器）：靠近用户，把收到的 PPP 帧装进隧道。\n- LNS（网络服务器）：隧道的另一端，是 PPP 会话逻辑上的终点。\n\n用户的电脑也可以自己充当 LAC，直接与 LNS 建立隧道。控制消息和数据消息共用一个 UDP 流，端口为 1701；控制消息有可靠传递机制，数据消息没有。\n\n## 安全要靠别人\n\nL2TP 能对隧道端点做认证，却不定义对隧道内容的保护，单独使用时流量等于明文。因此常见的选项写作“L2TP/IPsec”：先由 IPsec 建立加密通道，再在里面跑 L2TP，RFC 3193 专门说明了如何组合。\n\nRFC 3931 定义的第三版（L2TPv3）不再限于 PPP，可以在两台 IP 设备之间承载多种二层连接，更像运营商使用的伪线技术。看到“L2TP”时，应先分清说的是哪一版。\n\n## 参考\n\n- [RFC 2661：第二层隧道协议 L2TP](https://www.rfc-editor.org/info/rfc2661)\n- [RFC 3193：用 IPsec 保护 L2TP](https://www.rfc-editor.org/info/rfc3193)\n- [RFC 3931：L2TPv3](https://www.rfc-editor.org/info/rfc3931)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "kernel_os",
+  "popular": 36
+}

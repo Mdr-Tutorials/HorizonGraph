@@ -1,0 +1,31 @@
+{
+  "id": "stemming",
+  "name": "Stemming",
+  "aliases": [
+    "词干提取",
+    "词干化",
+    "Stemmer"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "natural-language-processing",
+    "information-retrieval"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "natural-language-processing-concept"
+    }
+  ],
+  "summary": "按规则削去词缀，把同一词的不同词形归并为共同词干。",
+  "description": "搜索 connected 的人，多半也愿意看到含有 connection 或 connecting 的文章。词干提取把这些词形都削成 connect，索引里只存一个词项，查询时便能一并命中。\n\n常见做法是一串针对后缀的改写规则。Martin Porter 于 1980 年发表的算法是英语中使用很广的一种，按步骤剥去 -s、-ed、-ing 等词尾，或把 -ational 这类长后缀改写成较短的 -ate；他后来又设计了专门编写词干算法的语言 Snowball，覆盖多种语言。规则法快、占内存少，但只看拼写，不理解词义。\n\n结果不一定是真正的单词，例如 Porter 算法把 happy 与 happiness 都变成 happi。这对检索无妨，只要相关词落到同一形式即可，不过不适合直接展示给用户。\n\n## 两种错误\n\n削得太狠，organization 与 organ 会被并到一起，搜出无关内容；削得不够，mouse 与 mice 这类不规则变化又合不拢。建立索引和处理查询必须使用同一套规则，否则两边的词对不上。\n\n## 与词形还原的区别\n\n词形还原（lemmatization）要得到词典里的原形，如把 was 还原为 be，通常要查表或借助词性，因此更慢，也更准确。二者目的相近，却不是同义词。汉语没有类似的屈折词尾，中文检索的重点在分词，一般不需要这一步。\n\n## 参考\n\n- [The Porter Stemming Algorithm（作者主页）](https://tartarus.org/martin/PorterStemmer/)\n- [Elasticsearch 文档：Stemming](https://www.elastic.co/docs/manage-data/data-store/text-analysis/stemming)\n- [spaCy 文档：Linguistic Features（词形还原）](https://spacy.io/usage/linguistic-features)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 25
+}

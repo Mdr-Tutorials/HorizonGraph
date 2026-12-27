@@ -1,0 +1,43 @@
+{
+  "id": "digital-rights-management",
+  "name": "Digital Rights Management",
+  "abbreviation": "DRM",
+  "aliases": [
+    "数字版权管理",
+    "数字权限管理",
+    "DRM"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "networking_security",
+    "w3c-standards-ecosystem"
+  ],
+  "domains": [
+    "multimedia-codecs",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "encryption",
+      "context": "媒体内容先加密分发，播放端取得许可证后才拿到解密密钥。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "arm-trustzone",
+      "context": "Arm 设备常把版权保护所需的密钥与解密环节放在安全世界中，普通系统无法直接读取。"
+    }
+  ],
+  "summary": "用加密与许可证控制数字内容如何播放、复制和使用的技术体系。",
+  "description": "文件一旦下载到用户设备，发行方就很难约束它的去向。数字版权管理把内容加密后再分发，并把“谁能看、看多久、能否输出到外接屏”写进许可证，由播放端的受信组件执行。\n\n## 流媒体播放的过程\n\n播放器读到加密视频，向许可证服务器提出请求；服务器核对账号与业务规则，返回受保护的密钥；内容解密模块据此解密并送去解码。在商用系统中，密钥不会直接交给网页脚本。\n\n常见系统有谷歌的 Widevine、苹果的 FairPlay Streaming 与微软的 PlayReady，各自覆盖的设备不同。通用加密标准（CENC）让同一份加密媒体可以配合多套系统，减少重复存储。\n\n## EME 的角色\n\nW3C 的 Encrypted Media Extensions 常被误称为“浏览器 DRM”。它只定义网页与内容解密模块沟通的接口，自身不是保护系统，规范要求实现的基线只有明文密钥方案 Clear Key。\n\n## 争议与边界\n\nDRM 限制的是使用方式，无法阻止对屏幕翻拍，也可能妨碍合法备份、无障碍改造与长期保存；规避它是否违法，取决于各法域的规定。数字水印侧重追查来源，与访问控制互补。Linux 图形子系统里的 DRM 是 Direct Rendering Manager，含义不同。\n\n## 参考\n\n- [W3C：Encrypted Media Extensions](https://www.w3.org/TR/encrypted-media-2/)\n- [Google Widevine DRM 概览](https://developers.google.com/widevine/drm/overview)\n- [Microsoft Learn：PlayReady Overview](https://learn.microsoft.com/en-us/playready/overview/overview)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 52
+}

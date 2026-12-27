@@ -11,7 +11,8 @@
     "ai_data_science"
   ],
   "domains": [
-    "machine-learning"
+    "machine-learning",
+    "deep-learning"
   ],
   "relations": [
     {
@@ -30,6 +31,36 @@
     {
       "relation_type": "prerequisite_of",
       "target_id": "transformer"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "automatic-differentiation",
+      "context": "是反向模式自动微分用于标量损失函数、求取网络参数梯度的特例。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "chain-rule",
+      "context": "由损失向前逐层把局部导数相乘，复用中间结果得到各参数的梯度。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "partial-derivative",
+      "context": "借助链式法则逐层求出损失对每个参数的偏导数。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "vanishing-gradient-problem",
+      "context": "梯度消失发生在误差逐层回传的连乘中，须先明白回传如何进行。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "computational-graph",
+      "context": "沿计算图从输出向输入逐节点应用链式法则，累积各参数的梯度。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "gradient-checkpointing",
+      "context": "先了解反向传播为何需要中间激活，才能理解重算换来的显存。"
     }
   ],
   "summary": "沿计算图回传梯度，深度网络能训练的算法基础。",

@@ -1,0 +1,35 @@
+{
+  "id": "dynamic-typing",
+  "name": "Dynamic Typing",
+  "aliases": [
+    "动态类型",
+    "动态类型语言",
+    "动态类型检查"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "type-system"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "static-typing",
+      "context": "两者的差别在于检查时机：动态类型在执行到该操作时检查，静态类型在运行前检查。"
+    }
+  ],
+  "summary": "类型附着在值上、在运行时才检查操作是否合法。",
+  "description": "在 Python 里，`x = 1` 之后再写 `x = \"one\"` 完全合法。类型属于值，而不属于变量名：`1` 是整数，`\"one\"` 是字符串，`x` 只是先后指向它们。操作是否合理，要到执行那一行时才检查。JavaScript、Ruby、PHP 也是如此。\n\n这样写代码起步快，不必事先声明，一个函数可以接受任何具备所需方法的对象。后面这种风格叫鸭子类型：不问它是不是鸭子，只看会不会嘎嘎叫。代价是错误发现得晚，藏在少走的分支里的类型错误，可能到上线后才暴露，编辑器能给出的提示也较少。因此这类项目更依赖测试，近年也常配合类型标注和检查工具。\n\n## 动态不等于弱\n\n“动态还是静态”问的是什么时候检查，“强还是弱”问的是遇到类型不符时管得严不严，两者是独立的维度：\n\n- Python 动态而偏强，`1 + \"1\"` 直接报错；\n- JavaScript 动态而偏弱，`1 + \"1\"` 会得到字符串 `\"11\"`；\n- C 静态而偏弱，指针可以随意转换；\n- Java 静态而偏强。\n\n强弱没有统一的正式定义，讨论时最好说清具体行为。类型理论文献的用词又有不同，例如卡德利把 LISP 归为“无类型”但“强检查”的语言，因为它在运行时会拦住非法操作。\n\n动态类型也不表示没有类型，更不是说语言一定要解释执行，这类语言同样可以编译。\n\n## 参考\n\n- [Luca Cardelli：Type Systems](https://lucacardelli.name/Papers/TypeSystems.pdf)\n- [Python 术语表：鸭子类型](https://docs.python.org/3/glossary.html#term-duck-typing)\n- [Python 类型规范：静态、动态与渐进类型](https://typing.python.org/en/latest/spec/concepts.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "runtime_vm",
+  "popular": 42
+}

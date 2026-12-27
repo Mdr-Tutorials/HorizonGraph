@@ -1,0 +1,45 @@
+{
+  "id": "two-generals-problem",
+  "name": "Two Generals' Problem",
+  "aliases": [
+    "两军问题",
+    "两将军问题",
+    "两将军悖论",
+    "协同攻击问题",
+    "Two Generals Paradox",
+    "Coordinated Attack Problem"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "networking_security",
+    "cloud_native"
+  ],
+  "domains": [
+    "distributed-systems",
+    "theoretical-computer-science"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-systems"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "two-phase-commit",
+      "context": "Gray 在 1978 年的讲义中先用它说明定长协议无法奏效，再引出两阶段提交为何允许任意多次重发。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "consensus",
+      "context": "它是较早广为人知的分布式一致难题，先理解消息丢失带来的限制，再学共识算法会更清楚。"
+    }
+  ],
+  "summary": "信道可能丢失消息时，双方无法保证就同时行动达成一致的难题。",
+  "description": "两支友军驻扎在敌人两侧，只有同时进攻才能取胜，单独行动必败。两位将军只能派信使联络，而信使随时可能被俘。问题是：有没有一套通信约定，能保证双方要么一起进攻，要么都不进攻，并且在通信正常时确实能发起进攻（而不是事先写死结果）？\n\n答案是没有。甲送信“明早进攻”，不知道乙是否收到；乙回信确认，又不知道确认是否送达；再确认一次，疑虑仍留给最后发信的一方。\n\n## 证明思路\n\n假设存在这样的约定，取其中往返次数最少的一种，看它的最后一封信。这封信可能丢失，而约定仍须成立，说明有没有它结果都一样，那就可以把它删掉，得到一个更短的约定，与“最少”矛盾。按此一直删下去，会得到一封信都不送的约定，此时双方无法根据对方的情况作决定，结果只能事先写死，与要求不符。\n\nJim Gray 在 1978 年的数据库讲义中以“将军悖论”之名讲述了它；同样的问题此前已以别的名称出现过。\n\n## 对工程的意义\n\n结论针对的是“保证”，不是“大概率”。现实系统靠重发、超时和幂等把风险降到可以接受，或像两阶段提交那样放弃固定的消息条数，允许参与者等待和反复重试。\n\nTCP 的三次握手也没有推翻这个结论：RFC 9293 说明，三次握手主要是为了避免旧的重复连接请求造成混乱，最后一个确认同样可能丢失。\n\n它与拜占庭将军问题常被混淆。两军问题里双方都诚实，出错的是信道；拜占庭问题里则有参与者可能故意发送矛盾的消息。\n\n## 参考\n\n- [Gray：Notes on Data Base Operating Systems（5.8.3.3.1 节）](https://jimgray.azurewebsites.net/papers/dbos.pdf)\n- [耶鲁大学 James Aspnes 课程笔记：TwoGenerals](https://cs.yale.edu/homes/aspnes/pinewiki/TwoGenerals.html)\n- [RFC 9293：Transmission Control Protocol](https://www.rfc-editor.org/rfc/rfc9293.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 42
+}

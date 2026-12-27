@@ -1,0 +1,66 @@
+{
+  "id": "graalvm",
+  "name": "GraalVM",
+  "aliases": [
+    "GraalVM 高性能运行时",
+    "Graal 虚拟机"
+  ],
+  "type": "architecture",
+  "ecosystems": [
+    "jvm-ecosystem"
+  ],
+  "domains": [
+    "programming-languages",
+    "compilers"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "virtual-machine"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "oracle",
+      "context": "由 Oracle 的 GraalVM 团队开发，分社区版与 Oracle GraalVM。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "aot",
+      "context": "Native Image 在构建时把 Java 应用编译为独立可执行文件。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "jit",
+      "context": "Graal 编译器可在运行时把字节码编译成机器码。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "hotspot-jvm",
+      "context": "JDK 形态以 HotSpot 为基础，加入 Graal 编译器。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "partial-evaluation",
+      "context": "Truffle 框架对语言解释器做部分求值，从而导出客体程序的机器码。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "spring-boot",
+      "context": "Spring Boot 官方支持将应用构建为 GraalVM 原生镜像。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "quarkus",
+      "context": "Quarkus 应用可借助 GraalVM 或其下游发行版 Mandrel 编译成本地可执行文件。"
+    }
+  ],
+  "summary": "Oracle 的 JDK 发行版，可把 Java 程序编译成原生可执行文件。",
+  "description": "GraalVM 是在 HotSpot 之上构建的 JDK，加入了用 Java 编写的 Graal 编译器。它最常见的用途是 Native Image：提前把 Java 应用编译成不依赖 JVM 的可执行文件，以缩短启动时间、减少内存占用，适合容器和命令行工具。\n\nNative Image 从入口开始做静态分析，只把可能用到的类、方法和运行时组件放进成品。这依赖“封闭世界”假设，也就是运行时不会冒出构建时没见过的代码。因此反射、序列化等动态特性需要额外的元数据说明，缺了就会在运行时出错。\n\n除此之外，Graal 还能当即时编译器使用；Truffle 框架则帮助开发者实现其他语言，GraalJS、GraalPy 都建立在它上面。\n\n它的定位近年有过调整。Oracle 在 2025 年 9 月宣布让 GraalVM 与 Java 的发布节奏脱钩：GraalVM for JDK 24 是最后一个随 Java SE 产品提供支持的版本，团队转而侧重 GraalPy、GraalJS 等非 Java 语言，Java 启动优化则转向 OpenJDK 的 Leyden 项目。项目本身没有停止，从 25.1 起改为每月发布功能版本，Native Image 仍在更新。选型时应查看当前的发布日历和许可条款。\n\n## 参考\n\n- [GraalVM 文档：简介](https://www.graalvm.org/latest/introduction/)\n- [GraalVM：发布日历](https://www.graalvm.org/release-calendar/)\n- [Oracle 博客：GraalVM 与 Java 发布节奏脱钩](https://blogs.oracle.com/java/post/detaching-graalvm-from-the-java-ecosystem-train)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.graalvm.org/",
+  "abstraction_level": "runtime_vm",
+  "popular": 42
+}

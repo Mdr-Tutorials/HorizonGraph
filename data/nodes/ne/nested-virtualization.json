@@ -1,0 +1,44 @@
+{
+  "id": "nested-virtualization",
+  "name": "Nested Virtualization",
+  "aliases": [
+    "嵌套虚拟化",
+    "虚拟机套虚拟机"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "virtualization-ecosystem"
+  ],
+  "domains": [
+    "virtualization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "virtualization-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "hypervisor",
+      "context": "宿主与客体中各运行一个虚拟机监控器，由底层监控器为上层模拟虚拟化指令。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "hardware-assisted-virtualization",
+      "context": "底层监控器把处理器仅有的一级虚拟化支持复用给多层监控器。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "second-level-address-translation",
+      "context": "把多层地址映射合并进硬件提供的两级页表，以减少内存虚拟化开销。"
+    }
+  ],
+  "summary": "在虚拟机内部再运行虚拟机监控器和虚拟机的技术。",
+  "description": "嵌套虚拟化让一台虚拟机自己也能充当宿主，在里面创建虚拟机。常用编号来区分层次：L0 是物理机上的监控器，L1 是运行在虚拟机里的监控器，L2 是最里层的客体。\n\n## 什么时候用得上\n\n租来的云主机本身就是虚拟机，若要在里面使用 WSL 2、安卓模拟器，或测试一套虚拟化平台，就需要它。Hyper-V 隔离的容器放进虚拟机时也是如此。\n\n## 如何实现\n\n以 x86 为例，处理器只提供一级虚拟化支持。L1 执行虚拟化指令时会陷入 L0，由 L0 模拟这些指令，再实际代为运行 L2。内存方面，L0 要把“L2 到 L1”和“L1 到物理机”两张映射合并，才能交给只认两级页表的硬件。IBM 研究人员的 Turtles 项目在 KVM 上实现了这一思路，论文报告常见负载的开销可比单层虚拟化只多 6% 到 8%。\n\n## 限制\n\n- 这一开销数字来自特定负载；频繁陷入的 I/O 密集任务可能慢得多。\n- 需要底层平台主动开放。Linux 4.20 起 KVM 在 x86 上默认启用，云厂商则通常只在部分机型上支持。\n- 内外层组合不是都受支持，例如微软不支持在 Hyper-V 虚拟机中运行其他厂商的虚拟化软件。\n- 在虚拟机里运行普通容器不算嵌套虚拟化，因为容器没有第二层监控器。\n\n## 参考\n\n- [Linux 内核文档：Running nested guests with KVM](https://docs.kernel.org/virt/kvm/x86/running-nested-guests.html)\n- [Turtles 项目论文（OSDI 2010）](https://www.usenix.org/legacy/event/osdi10/tech/full_papers/Ben-Yehuda.pdf)\n- [Microsoft Learn：什么是嵌套虚拟化](https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/nested-virtualization)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "kernel_os",
+  "popular": 32
+}

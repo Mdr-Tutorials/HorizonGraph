@@ -1,0 +1,41 @@
+{
+  "id": "over-the-air-update",
+  "name": "Over-the-Air Update",
+  "aliases": [
+    "空中升级",
+    "OTA",
+    "OTA 升级",
+    "空中下载升级",
+    "远程固件升级",
+    "OTA Update",
+    "FOTA"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "embedded-ecosystem",
+    "android-ecosystem"
+  ],
+  "domains": [
+    "embedded-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "embedded-systems-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "digital-signature",
+      "context": "设备在写入或启动新固件之前验证签名，以确认来源可信且内容未被改动。"
+    }
+  ],
+  "summary": "通过无线或网络远程更新设备固件与系统的机制。",
+  "description": "设备卖出之后仍会发现漏洞和缺陷。召回或让用户插线刷机成本很高，OTA 让设备自己通过网络取得新固件并完成安装。手机系统升级、汽车软件更新和智能家电固件更新都属于这一类。这里的 OTA 与指代在线旅游平台的 OTA 只是缩写相同。\n\n## 基本过程\n\n服务器告知有新版本，设备下载固件及描述它的清单，清单写明适用的型号、版本和校验信息，并带有数字签名。设备验证通过后写入存储，重启并切换到新版本。IETF 的 RFC 9019 为物联网设备描述了这一架构。\n\n## 最怕中途失败\n\n升级途中断电，或者新版本无法启动，设备就可能变砖。常见对策是 A/B 分区：系统分为两份，正在运行的一份不动，把新版本写进另一份，重启后切换；若启动失败，就退回原来的分区。用户只需等待一次重启。代价是要占用更多存储。Android 后来采用的虚拟 A/B 改用快照保存差异，确认启动成功后再合并，以减少空间占用。\n\n## 常见误解\n\n有加密传输不等于升级安全。如果设备不验证固件签名，攻击者控制服务器后仍可推送恶意版本。差分包能缩小下载量，但要求设备上的旧版本与制作差分时完全一致。\n\n## 参考\n\n- [RFC 9019：A Firmware Update Architecture for Internet of Things](https://www.rfc-editor.org/rfc/rfc9019.html)\n- [AOSP：A/B (seamless) system updates](https://source.android.com/docs/core/ota/ab)\n- [AOSP：Virtual A/B overview](https://source.android.com/docs/core/ota/virtual_ab)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abbreviation": "OTA",
+  "abstraction_level": "kernel_os",
+  "popular": 60
+}

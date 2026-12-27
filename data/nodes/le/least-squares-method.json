@@ -1,0 +1,65 @@
+{
+  "id": "least-squares-method",
+  "name": "Least Squares Method",
+  "aliases": [
+    "最小二乘法",
+    "最小平方法",
+    "最小二乘估计",
+    "Least Squares",
+    "Ordinary Least Squares",
+    "OLS"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "statistics",
+    "mathematical-optimization",
+    "mathematics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "statistical-method"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "singular-value-decomposition",
+      "context": "设计矩阵病态或不满秩时，可用奇异值分解求出数值稳定的最小范数解。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "maximum-likelihood-estimation",
+      "context": "两者都是参数估计准则；误差独立、同方差且服从正态时给出相同的系数估计，其他误差分布下一般不同。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "carl-friedrich-gauss",
+      "context": "高斯 1809 年给出概率论证并自称更早已在使用；勒让德 1805 年首先发表，通常视为两人各自得出，优先权有争议。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "moore-penrose-pseudoinverse",
+      "context": "秩亏或欠定时，以伪逆乘右端项给出范数最小的最小二乘解。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "qr-decomposition",
+      "context": "满秩时把设计矩阵写成 QR，只需解一个上三角方程组，无需形成法方程。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "levenberg-marquardt-algorithm",
+      "context": "先理解残差平方和准则，才能理解模型非线性时为何需要迭代求解。"
+    }
+  ],
+  "summary": "通过最小化残差平方和来估计模型参数的方法。",
+  "description": "测量总有误差，方程数又往往多于未知数，找不到一组参数能精确满足所有观测。最小二乘法给出折中准则：选择使残差平方和最小的参数，残差即观测值与模型预测值之差。\n\n## 求解\n\n模型对参数是线性的，问题就有明确解法。对残差平方和求导并令其为零，得到正规方程；数值软件更常用 QR 分解或奇异值分解，以减轻病态矩阵带来的误差。这里的“线性”针对参数而言，用 x² 或 log x 作自变量仍属线性最小二乘。模型对参数非线性时，一般要迭代求解，结果可能依赖初值。\n\n## 为什么用平方\n\n平方使正负误差不会抵消，目标函数光滑且便于计算。误差均值为零、方差相同且互不相关时，线性最小二乘在线性无偏估计中方差最小。各观测精度不同时，可按精度加权。\n\n代价是大误差被平方放大，一两个离群点就可能拉偏结果，此时应检查数据，或改用绝对误差、Huber 损失等稳健准则。\n\n## 名称与归属\n\n它是估计方法，线性回归是常用它拟合的模型，均方误差则是评价预测的指标，三者相关但不同。勒让德最先公开发表这一方法，高斯 1809 年发表自己的版本并主张更早已在使用，优先权由此引发争执。\n\n## 参考\n\n- [NIST/SEMATECH 手册：Least Squares](https://www.itl.nist.gov/div898/handbook/pmd/section4/pmd431.htm)\n- [NIST/SEMATECH 手册：Linear Least Squares Regression](https://www.itl.nist.gov/div898/handbook/pmd/section1/pmd141.htm)\n- [MacTutor 数学史档案：Adrien-Marie Legendre](https://mathshistory.st-andrews.ac.uk/Biographies/Legendre/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 57
+}

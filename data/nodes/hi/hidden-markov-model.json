@@ -1,0 +1,58 @@
+{
+  "id": "hidden-markov-model",
+  "name": "Hidden Markov Model",
+  "abbreviation": "HMM",
+  "aliases": [
+    "隐马尔可夫模型",
+    "隐马尔科夫模型",
+    "HMM"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "machine-learning",
+    "statistics",
+    "audio-and-speech-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "statistical-method"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "markov-chain",
+      "context": "隐藏状态按马尔可夫链转移，下一状态只取决于当前状态。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "expectation-maximization-algorithm",
+      "context": "没有状态标注时用 Baum–Welch 算法学习参数，它是 EM 的特例。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dynamic-programming",
+      "context": "前向算法与维特比算法复用中间结果，避免枚举指数多的状态路径。"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "probabilistic-graphical-model",
+      "context": "可画成沿时间展开的有向图，隐状态构成链，并各自产生观测。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "viterbi-algorithm",
+      "context": "给定观测序列时，用它求出最可能的隐藏状态序列。"
+    }
+  ],
+  "summary": "用不可见的马尔可夫状态序列解释观测序列的概率模型。",
+  "description": "有些过程只能看到结果，看不到原因：听到的是声音，想知道的是说了哪些音；读到的是词，想知道的是词性。隐马尔可夫模型把这种情况描述为两层：底层是一串看不见的状态，每个状态按概率产生一个看得见的观测。\n\n## 两条假设\n\n- 下一个状态只取决于当前状态。\n- 当前观测只取决于当前状态。\n\n模型由初始状态概率、转移概率和发射概率三组参数确定。\n\n## 三个基本问题\n\nRabiner 1989 年的教程沿用 Jack Ferguson 的归纳，使这一划分广为流传：\n\n1. 似然：给定模型，某段观测出现的概率是多少？用前向算法。\n2. 解码：最可能的隐藏状态序列是什么？用维特比算法。\n3. 学习：只有观测，怎样估计参数？用前向–后向（Baum–Welch）算法。\n\n若训练语料已标出状态，直接统计频率即可，不需要第三种算法。\n\n## 应用与局限\n\n语音识别、词性标注和生物序列分析都曾广泛使用它。两条假设让计算变得高效，却也难以刻画长距离依赖，许多任务后来转向神经网络。它与马尔可夫链的区别是状态不可直接观察，与马尔可夫决策过程的区别是没有动作和奖励。\n\n## 参考\n\n- [Jurafsky 与 Martin：Speech and Language Processing，附录 A（Hidden Markov Models）](https://web.stanford.edu/~jurafsky/slp3/A.pdf)\n- [hmmlearn：Tutorial](https://hmmlearn.readthedocs.io/en/latest/tutorial.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 32
+}

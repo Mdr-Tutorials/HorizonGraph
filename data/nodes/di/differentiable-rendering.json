@@ -1,0 +1,43 @@
+{
+  "id": "differentiable-rendering",
+  "name": "Differentiable Rendering",
+  "aliases": [
+    "可微渲染",
+    "可微分渲染",
+    "可导渲染"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "graphics_gaming",
+    "ai_data_science"
+  ],
+  "domains": [
+    "graphics",
+    "computer-vision",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "real-time-rendering-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "automatic-differentiation",
+      "context": "常借助自动微分，把图像误差的导数沿渲染计算传回场景参数。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "gradient-descent",
+      "context": "得到梯度后，以梯度下降类方法反复调整形状、材质或光照。"
+    }
+  ],
+  "summary": "能对场景参数求导的渲染方法，用图像误差反推形状、材质与光照。",
+  "description": "普通渲染从场景算出图像。如果手上只有照片，想知道物体的形状和材质，就要反过来求解。可微渲染让这个方向变得可计算：它不仅输出图像，还能算出“某个顶点移动一点，像素会怎样变化”，于是可以用优化算法逐步修改场景，直到渲染结果接近照片。\n\n## 一次迭代\n\n1. 用当前参数渲染图像。\n2. 与参考图比较，得到误差。\n3. 求误差对几何、材质、光源或相机参数的导数。\n4. 沿减小误差的方向更新参数，然后重复。\n\n## 难点在遮挡边界\n\n颜色随材质的变化通常是平滑的，物体轮廓却不是：边缘移过一个像素时，结果会突然跳变，普通光栅化在这里得不到有用的导数。有的方法把硬边界改成软过渡，用近似换取梯度；基于物理的方法则专门对边界处的积分作处理，结果更准确，计算也更重。\n\n## 用途与边界\n\n它用于三维重建、材质估计和光学元件设计，也可以作为神经网络中的一层，减少对三维标注数据的需求。Mitsuba 3 等渲染器提供了成套的逆向渲染教程。\n\n可微不代表一定能还原真实场景。不同的形状与光照组合可能产生同样的照片，优化也可能停在局部最优，因此往往需要多个视角或额外约束。另外，可微渲染不要求使用神经网络，两者只是经常配合。\n\n## 参考\n\n- [Kato 等：Differentiable Rendering: A Survey](https://arxiv.org/abs/2006.12057)\n- [Mitsuba 3 文档：逆向渲染教程](https://mitsuba.readthedocs.io/en/stable/src/inverse_rendering_tutorials.html)\n- [EPFL：Mitsuba 2 论文页](https://rgl.epfl.ch/publications/NimierDavidVicini2019Mitsuba2)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 27
+}

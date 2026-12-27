@@ -1,0 +1,48 @@
+{
+  "id": "deterministic-lockstep",
+  "name": "Deterministic Lockstep",
+  "aliases": [
+    "帧同步",
+    "确定性锁步",
+    "锁步同步",
+    "Lockstep Synchronization",
+    "Lockstep"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "game-runtime-ecosystem"
+  ],
+  "domains": [
+    "game-development",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "game-runtime-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "fixed-timestep",
+      "context": "各端必须以相同的固定步长推进模拟，否则同样的输入也会算出不同结果。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "game-state-synchronization",
+      "context": "帧同步只传输入、要求各端计算完全一致；状态同步传结果、允许各端有误差，是联机方案选型时的主要对照。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "rollback-netcode",
+      "context": "两者同样要求确定性模拟并只交换输入；确定性锁步要停下来等对方输入，回滚同步则先按预测推进，出错再回滚。"
+    }
+  ],
+  "summary": "各端只交换玩家输入，靠完全相同的计算得到一致的游戏世界。",
+  "description": "即时战略游戏里可能同时有上千个单位在移动，如果每帧都传输它们的位置，带宽很快就不够用。帧同步换了思路：所有机器从相同的初始状态出发，只交换“谁在第几回合下了什么命令”，然后各自算出同样的结果。带宽取决于操作数量，与单位数量无关。\n\n## 怎样保证步调一致\n\n每个回合必须收齐所有人的输入才能推进。《帝国时代》的开发者为此把命令安排到两个通信回合之后执行：在典型 200 毫秒一回合的节奏里，网络收发可以在后台完成，画面仍能继续播放。代价是操作带有固定延迟，且整局游戏会迁就最慢的那台机器。\n\n## 确定性很难\n\n同样的输入必须得到逐位相同的状态。随机数种子不统一、容器遍历顺序不同、浮点运算在不同编译器或处理器上的细微差别，都会让世界悄悄分叉，这叫“不同步”。常见对策是使用定点数、统一随机源，并定期比对状态校验和。\n\n## 适用范围\n\n它适合单位多、玩家少的策略类和部分格斗、多人在线战术类游戏，录像只需保存输入，体积很小。缺点是中途加入困难，而且每台客户端都掌握完整世界状态，容易被用来开全图透视。\n\n中文语境的“帧同步”在通信工程里另有所指，即接收端识别数据帧边界（Frame Synchronization），与本词条无关。\n\n## 参考\n\n- [Glenn Fiedler：Deterministic Lockstep](https://gafferongames.com/post/deterministic_lockstep/)\n- [1500 Archers on a 28.8：《帝国时代》的网络编程](https://www.gamedeveloper.com/programming/1500-archers-on-a-28-8-network-programming-in-age-of-empires-and-beyond)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 32
+}

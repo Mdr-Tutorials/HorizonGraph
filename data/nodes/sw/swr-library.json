@@ -1,0 +1,51 @@
+{
+  "id": "swr-library",
+  "name": "SWR",
+  "aliases": [
+    "SWR 数据请求库",
+    "useSWR",
+    "Vercel SWR"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "modern-web-frameworks-ecosystem",
+    "node-js-ecosystem"
+  ],
+  "domains": [
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "web-and-ui-library"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "vercel"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "react",
+      "context": "以 React Hooks 形式提供接口，并把 React 列为对等依赖。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "react-hooks",
+      "context": "核心接口 useSWR 就是一个 Hook，由它返回数据、错误和加载状态。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "tanstack-query",
+      "context": "两者都为组件管理服务端数据的缓存、去重与重新验证。"
+    }
+  ],
+  "summary": "先显示缓存、再在后台更新数据的 React 数据请求库。",
+  "description": "在组件里请求数据，常要自己处理加载状态、错误、重复请求和数据过期。SWR 把这些收进一个 Hook：`useSWR(key, fetcher)`，返回 `data`、`error` 和 `isLoading`。`key` 标识一份数据，通常就是接口地址；`fetcher` 是任意返回数据的异步函数，因此用什么方式发请求由使用者决定。\n\n## 名称的来历\n\nstale-while-revalidate 原是 RFC 5861 为 HTTP 的 `Cache-Control` 定义的扩展：缓存过期后的一段时间内，可以先返回旧响应，同时在后台重新验证，从而隐藏等待时间。SWR 库把这个思路搬到了界面层：先给出缓存里的旧数据，再发请求，最后换成新数据。库本身并不依赖服务器是否返回这条指令。\n\n## 何时重新获取\n\n默认情况下，切回页面和网络恢复时都会重新验证，也可以设置轮询间隔。多个组件使用同一个 `key` 时，请求会合并，数据也共享。修改数据后调用 `mutate`，可以先更新本地缓存，再向服务器核实。\n\n## 边界\n\n它管理的是来自服务器的数据，不是通用的全局状态库。先显示旧数据意味着界面可能短暂过时，余额、库存这类要求准确的场景应明确提示或等待新结果。`key` 若漏掉了用户编号等参数，不同请求就会错误地共用缓存。\n\n## 参考\n\n- [SWR 源码仓库说明](https://github.com/vercel/swr)\n- [RFC 5861：HTTP Cache-Control Extensions for Stale Content](https://www.rfc-editor.org/rfc/rfc5861.html)\n- [SWR 文档：Automatic Revalidation](https://swr.vercel.app/docs/revalidation)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://swr.vercel.app/",
+  "abstraction_level": "framework_library",
+  "popular": 27
+}

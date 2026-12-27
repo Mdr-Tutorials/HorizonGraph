@@ -1,0 +1,45 @@
+{
+  "id": "ransomware",
+  "name": "Ransomware",
+  "aliases": [
+    "勒索软件",
+    "勒索病毒",
+    "勒索程序"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "malware",
+      "context": "以敲诈为目的的恶意软件，典型做法是让受害者无法使用自己的文件或系统。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "encryption",
+      "context": "加密受害者的文件并扣住解密密钥，以此作为索要赎金的筹码。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "data-exfiltration",
+      "context": "在双重勒索中，加密之前先窃走数据，再以公开相威胁。"
+    }
+  ],
+  "summary": "加密文件或扣押数据，以此向受害者索要赎金的恶意软件。",
+  "description": "勒索软件通过让受害者失去对数据的使用能力来敲诈。最常见的做法是加密文件，然后留下说明，要求付款换取解密。它把加密这种保护手段反过来用：算法本身可能很可靠，而密钥在攻击者手里。\n\n## 如何得手\n\n攻击者通常经由钓鱼邮件、泄露的远程登录凭据或未修补的对外服务进入网络，随后横向扩散、寻找并删除备份，最后才集中加密。因此从入侵到文件被锁往往有一段时间，这也是防守方发现它的机会。\n\n早期做法只有加密。后来攻击者还会先把数据偷走，威胁不付款就公开，CISA 称之为“双重勒索”。在这种情况下，即使备份完好，数据泄露的后果依然存在。\n\n## 应对\n\nCISA 与合作机构的指南把离线、加密并定期演练恢复的备份放在重要位置；联网的备份可能一并被加密。此外还有修补对外暴露的漏洞、启用多因素认证和网络分段。发现感染后应先隔离受影响的主机。\n\n支付赎金不保证能恢复数据，也不保证被盗数据会被删除。\n\n## 近似概念\n\n有些程序同样加密或改写数据，却没有留下可用的恢复途径，实际目的是破坏，通常称为擦除器（wiper），不应当作普通勒索软件处理。\n\n## 参考\n\n- [CISA：#StopRansomware 指南](https://www.cisa.gov/stopransomware/ransomware-guide)\n- [NIST IR 8374：勒索软件风险管理](https://csrc.nist.gov/pubs/ir/8374/final)\n- [MITRE ATT&CK：Data Encrypted for Impact（T1486）](https://attack.mitre.org/techniques/T1486/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "application_tool",
+  "popular": 72
+}

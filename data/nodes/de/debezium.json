@@ -72,6 +72,21 @@
       "relation_type": "integrates_with",
       "target_id": "mongodb-database",
       "context": "通过监听 MongoDB 副本集 Change Streams 捕获集合级文档增删改事件。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "mysql-binary-log",
+      "context": "MySQL 连接器读取二进制日志中的行级事件，再转换为变更消息。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "transactional-outbox",
+      "context": "提供发件箱事件路由转换，捕获发件箱表的变更并分发到对应的 Kafka 主题。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "kafka-connect",
+      "context": "最常见的部署方式是作为源连接器运行在 Kafka Connect 中，把数据库变更写入 Kafka 主题。"
     }
   ],
   "summary": "基于数据库事务日志的非侵入式开源分布式变更数据捕获（CDC）平台。",

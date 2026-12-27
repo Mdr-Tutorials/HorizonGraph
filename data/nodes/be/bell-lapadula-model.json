@@ -1,0 +1,37 @@
+{
+  "id": "bell-lapadula-model",
+  "name": "Bell–LaPadula Model",
+  "aliases": [
+    "Bell-LaPadula 模型",
+    "贝尔-拉帕杜拉模型",
+    "BLP 模型"
+  ],
+  "abbreviation": "BLP",
+  "type": "concept",
+  "ecosystems": [
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "formal-methods"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "mandatory-access-control",
+      "context": "以主体许可级别和客体密级的比较来强制决定读写，是强制访问控制的形式化模型。"
+    }
+  ],
+  "summary": "以“不上读、不下写”保护机密性的多级安全形式模型。",
+  "description": "多个密级的数据放在同一台计算机上，怎样保证机密内容不会流向无权知悉的人？1972 至 1975 年间，MITRE 公司的 David Bell 与 Leonard LaPadula 为美国空军的项目研究这个问题，用状态机的方式给出了可以证明的答案。\n\n## 规则\n\n每个主体有许可级别，每个客体有密级，级别之间可以比较。\n\n- 简单安全性质：主体只能读级别不高于自己的客体，即“不上读”。\n- 星性质：主体只能写级别不低于自己的客体，即“不下写”。\n- 自主安全性质：访问还须得到访问矩阵的许可。\n\n第二条最容易让人意外。它防的不是用户本人，而是用户运行的程序：木马若以机密级身份读到文件，也无法把内容抄进公开文件。只要系统从安全状态出发，每一步转换都保持这些性质，后续状态就仍然安全。\n\n## 它不管什么\n\n模型只考虑机密性。低级别主体可以向高级别客体“盲写”，这不泄密，却可能破坏数据。Biba 模型针对完整性，规则恰好相反：不下读、不上写，避免可信数据被低可信来源污染。\n\nBLP 也不处理隐蔽信道，且现实系统总有加密、降密等程序需要例外，只能作为“可信主体”单独审查。\n\n## 参考\n\n- [David Bell：Looking Back at the Bell-La Padula Model](https://www.acsac.org/2005/papers/Bell.pdf)\n- [康奈尔大学 CS 5430：访问控制讲义](https://www.cs.cornell.edu/courses/cs5430/2011sp/NL.accessControl.html)\n- [普渡大学 CS 526：完整性保护与 Biba 模型](https://www.cs.purdue.edu/homes/ninghui/courses/Spring18/handouts/06_integrity.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 18
+}

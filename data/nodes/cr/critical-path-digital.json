@@ -1,0 +1,41 @@
+{
+  "id": "critical-path-digital",
+  "name": "Critical Path (Digital Circuit)",
+  "aliases": [
+    "关键路径（数字电路）",
+    "关键时序路径",
+    "最长延迟路径",
+    "Critical Timing Path"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "digital-design"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "digital-design-concept"
+    },
+    {
+      "relation_type": "governs",
+      "target_id": "clock-signal",
+      "context": "最长的寄存器间延迟为时钟周期设定下限，也就限定了最高工作频率。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "setup-time",
+      "context": "计算周期约束时，需要在路径延迟之外加上目的寄存器的建立时间。"
+    }
+  ],
+  "summary": "同步数字电路中延迟最长、决定最高时钟频率的信号路径。",
+  "description": "关键路径是数字电路里对时钟周期要求最苛刻的那条信号路径，通常从一个寄存器的输出出发，穿过组合逻辑，到达下一个寄存器的输入。所有寄存器共用一个时钟，周期必须迁就最慢的一条，其他路径再快也无济于事。\n\n## 怎样算\n\n对每条路径，把寄存器输出延迟、组合逻辑延迟、建立时间，以及时钟偏斜和抖动的影响相加，得到它需要的最短周期；其中最大的一个对应关键路径。举例来说，输出延迟 1 ns、逻辑 10 ns、建立时间 1 ns、偏斜与抖动各 2 ns，周期至少为 16 ns，最高频率约 62.5 MHz。\n\n静态时序分析工具会自动检查所有路径，并用裕量（slack）表示实际到达时间与要求时间的差：裕量为负说明违例，最差的那条就是优化时首先要看的对象。\n\n## 怎样改善\n\n- 调整逻辑结构，例如把链式运算改成树形；\n- 在路径中间插入寄存器，切成多级流水线，以增加延迟周期数换取更高频率；\n- 让相关单元在版图上靠近，减少连线延迟。\n\n一条路径优化之后，原来次慢的路径会成为新的关键路径，所以这是反复迭代的过程。还有一些路径在实际工作中永远不会被触发，称为伪路径，需要在约束里排除，以免误导优化。\n\n项目管理里也有“关键路径法”，指决定工期的最长任务链。两者都在找“最长的一条”，但研究对象和计算方法不同。\n\n## 参考\n\n- [斯坦福大学 EE183 第 4 讲：最长路径约束与静态时序工具](https://web.stanford.edu/class/ee183/handouts_win2003/lect4.pdf)\n- [MIT 6.004：7.1 性能度量讲义（流水线与时钟周期）](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c7/c7s1/)\n- [北卡罗来纳大学 COMP 311 第 17 讲：时钟周期与最长组合路径](https://www.cs.unc.edu/~kakiryan/teaching/311-fa25/slides/lecture17.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 34
+}

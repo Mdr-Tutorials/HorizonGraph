@@ -1,0 +1,42 @@
+{
+  "id": "lazy-evaluation",
+  "name": "Lazy Evaluation",
+  "aliases": [
+    "惰性求值",
+    "懒求值",
+    "延迟求值",
+    "传需求调用",
+    "Call by Need"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "programming-language-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "memoization",
+      "context": "传需求调用在表达式首次求值后保存结果，后续取用直接返回，避免重复计算。"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "evaluation-strategy",
+      "context": "把实参的计算推迟到真正需要时，并保存结果避免重复计算。"
+    }
+  ],
+  "summary": "把表达式推迟到结果真正被用到时才计算的求值策略。",
+  "description": "调用 `f(a(), b())` 时，多数语言会先把 `a()` 和 `b()` 都算完再进入 `f`，这叫及早求值。惰性求值把顺序倒过来：先记下“怎么算”，直到结果真被用到才动手；若一直没用到，就永远不算。\n\n实现时，未计算的表达式被包成一个小对象，常称 thunk。第一次取值时执行它，并把结果存起来，以后再取就直接返回。只推迟、不保存的做法叫传名调用，每次使用都会重算；推迟并保存的叫传需求调用，通常所说的惰性求值指后者。\n\n由此可以写出无限的数据结构。例如先定义全体自然数，再取前十个，程序只会生成十个。条件分支、短路的 `&&` 也体现了同样的道理，只是范围限于特定语法。\n\n## 代价\n\n什么时候计算变得不直观，内存占用也较难预测。一长串未执行的 thunk 可能堆积起来，形成 Haskell 程序员熟悉的空间泄漏。若表达式带有输出、修改变量等副作用，推迟执行还会打乱先后次序，因此惰性语言大多强调纯函数。\n\n有一处术语常被混用：Haskell 规范只要求语义是“非严格”的，惰性求值是满足这一要求最常见的实现技术，两者并不等同。其他语言多在库里局部采用，如 Java Stream 的中间操作和 C# LINQ 的延迟执行，都要等到取结果时才真正遍历数据。\n\n## 参考\n\n- [HaskellWiki：惰性与非严格的区别](https://wiki.haskell.org/Lazy_vs._non-strict)\n- [SICP 4.2：Scheme 的变体——惰性求值](https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book-Z-H-27.html)\n- [Java SE 8 API：java.util.stream 包说明](https://docs.oracle.com/javase/8/docs/api/java/util/stream/package-summary.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "runtime_vm",
+  "popular": 32
+}

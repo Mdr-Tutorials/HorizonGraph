@@ -1,0 +1,42 @@
+{
+  "id": "softirq",
+  "name": "Softirq",
+  "aliases": [
+    "软中断",
+    "软中断机制",
+    "Linux 软中断",
+    "Software Interrupt Request",
+    "Soft IRQ",
+    "tasklet"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "linux-gnu-ecosystem"
+  ],
+  "domains": [
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "os-mechanism"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "linux-kernel"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "interrupt",
+      "context": "硬中断处理程序只做必要工作并标记待办，退出时由内核接着执行被标记的处理函数。"
+    }
+  ],
+  "summary": "Linux 内核把中断中的非紧急工作推迟执行的下半部机制。",
+  "description": "硬件中断处理程序要尽快结束，否则会拖住后续中断。但收完一个网络包之后，还有协议解析等不少活要干。Linux 的办法是把处理分成两半：上半部应答硬件、记下待办，下半部稍后完成其余工作。软中断就是最底层的一种下半部。\n\n软中断的种类在编译内核时就已固定，包括网络收发、定时器、块设备、调度等少数几类，驱动不能随意新增。上半部将某一类标记为待处理，内核在硬中断处理程序退出等时机检查并执行。若软中断接连不断，处理到一定限度后会转交每个 CPU 上的 `ksoftirqd` 线程，避免普通进程长时间得不到运行。\n\n它运行在中断上下文，可以被硬中断打断，但不能睡眠。同一种软中断还可能同时在多个 CPU 上运行，因此处理函数要自己处理好并发。\n\n**tasklet** 建立在软中断之上，可以动态注册，并保证同一个 tasklet 不会同时在两个 CPU 上运行，写起来更省心。不过内核社区多年来一直想淘汰它，新代码更倾向使用工作队列或线程化中断；工作队列后来也增加了在软中断上下文执行的 BH 类型。\n\n中文“软中断”还常指程序执行 x86 `INT` 之类指令主动触发的软件中断。那是进入内核的一种方式，与本条的延迟处理机制不是一回事。\n\n## 参考\n\n- [Linux 内核文档：Unreliable Guide To Hacking The Linux Kernel](https://docs.kernel.org/kernel-hacking/hacking.html)\n- [Linux Kernel Labs：Interrupts](https://linux-kernel-labs.github.io/refs/heads/master/lectures/interrupts.html)\n- [LWN：The end of tasklets](https://lwn.net/Articles/960041/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "kernel_os",
+  "popular": 24
+}

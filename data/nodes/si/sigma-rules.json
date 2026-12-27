@@ -1,0 +1,44 @@
+{
+  "id": "sigma-rules",
+  "name": "Sigma",
+  "display_primary": "Sigma 检测规则",
+  "display_secondary": "Sigma",
+  "aliases": [
+    "Sigma 检测规则",
+    "Sigma 规则",
+    "Sigma Rules",
+    "Sigma Detection Format"
+  ],
+  "type": "format",
+  "ecosystems": [
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "format"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "yaml",
+      "context": "规则文件按 YAML 编写，规范还约定了缩进、编码和引号用法。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "mitre-attack",
+      "context": "用 attack 命名空间的标签标出规则对应的 ATT&CK 战术或技术编号。"
+    }
+  ],
+  "summary": "描述日志检测逻辑的通用开放规则格式，可转换为各家 SIEM 的查询。",
+  "description": "这里的 Sigma 指安全领域的日志检测规则格式，与数学符号 Σ、六西格玛或同名设计软件无关。各家日志平台的查询语言互不相同，一条好用的检测思路换个平台就要重写，也不方便分享。Sigma 用统一的结构描述“在什么日志里找什么现象”，项目自己的类比是：Sigma 之于日志，如同 Snort 之于网络流量、YARA 之于文件。\n\n一条规则是一个 YAML 文件。logsource 说明适用的日志类别和产品，例如 Windows 的进程创建事件；detection 给出若干组字段匹配条件，再用 condition 把它们组合起来；另有级别、误报说明、参考资料和标签等可选信息。Sigma 自身不会执行检测，要先由 pySigma 之类的工具配合对应后端，转换成目标平台的查询语句。规范还定义了关联规则与过滤器，用来表达多事件关系和本地排除条件。\n\n## 使用时要注意\n\n“写一次到处用”有前提：各平台字段名不同，需要字段映射；日志没有采集到，规则再好也不会命中。规则带有 stable、test、experimental 等状态，实验性规则可能误报较多，上线前应在自己的数据上验证。格式规范和官方规则仓库分开维护，后者是社区评审的规则集合，并非格式的一部分。\n\n## 参考\n\n- [GitHub：SigmaHQ/sigma](https://github.com/SigmaHQ/sigma)\n- [GitHub：SigmaHQ/sigma-specification](https://github.com/SigmaHQ/sigma-specification)\n- [GitHub：SigmaHQ/pySigma](https://github.com/SigmaHQ/pySigma)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://sigmahq.io/",
+  "abstraction_level": "application_tool",
+  "popular": 30
+}

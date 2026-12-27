@@ -1,0 +1,57 @@
+{
+  "id": "tekton",
+  "name": "Tekton",
+  "aliases": [
+    "Tekton 流水线框架",
+    "Tekton Pipelines"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "kubernetes-ecosystem",
+    "cicd-ecosystem"
+  ],
+  "domains": [
+    "devops",
+    "containerization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "cicd",
+      "context": "提供搭建持续集成与交付系统所需的任务、流水线和触发器。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "kubernetes",
+      "context": "作为集群扩展安装，每个任务以 Pod 运行，每个步骤是其中的一个容器。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "custom-resource-definition",
+      "context": "Task、Pipeline 及其运行记录都以自定义资源表示。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "directed-acyclic-graph",
+      "context": "流水线把任务连接成有向无环图后依次执行，可设置扇入与扇出。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "cncf",
+      "context": "2026 年 3 月 13 日以孵化级项目加入 CNCF。"
+    }
+  ],
+  "summary": "以自定义资源搭建 CI/CD 流水线的 Kubernetes 原生开源框架。",
+  "description": "许多 CI 系统自带一套服务器和执行机。Tekton 换了个思路：既然团队已经有 Kubernetes，就把流水线的零件也做成 Kubernetes 资源，让集群来运行。\n\n## 零件\n\n- 步骤（Step）：在指定镜像里执行一条命令，对应一个容器。\n- 任务（Task）：一组有序步骤，对应一个 Pod，步骤之间可以共享存储卷。\n- 流水线（Pipeline）：把任务连成有向无环图。\n\n以上只是定义。真正运行时要创建 TaskRun 或 PipelineRun，填入仓库地址等具体参数，运行状态也记录在里面，因此同一份定义可以反复使用。为了保证步骤依次执行，Tekton 会在容器里注入入口程序，等前一步完成才放行。\n\n除了核心的 Pipelines，还有按事件启动流水线的 Triggers、命令行工具 tkn，以及为构建产物生成并签署来源证明的 Chains。\n\n## 定位与归属\n\n官方把平台工程师列为典型用户，因为它给的是积木而不是成品：网页界面 Dashboard、对接代码平台的 Pipelines-as-Code 等都是独立组件，要自行选装和配置，也可以采用基于它的商业产品。只想尽快跑通构建的小团队，用现成的托管 CI 更省事。\n\n2026 年 3 月 13 日，Tekton 以孵化级项目加入 CNCF。\n\n## 参考\n\n- [Tekton 文档：概览](https://tekton.dev/docs/concepts/overview/)\n- [Tekton 文档：概念模型](https://tekton.dev/docs/concepts/concept-model/)\n- [CNCF：Tekton 项目页](https://www.cncf.io/projects/tekton/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://tekton.dev/",
+  "abstraction_level": "application_tool",
+  "popular": 18
+}

@@ -1,0 +1,53 @@
+{
+  "id": "distributed-transaction",
+  "name": "Distributed Transaction",
+  "aliases": [
+    "分布式事务",
+    "跨库事务",
+    "全局事务",
+    "Global Transaction"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem",
+    "enterprise-apps-ecosystem"
+  ],
+  "domains": [
+    "distributed-systems",
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-systems"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "transactions",
+      "context": "把提交或回滚的边界从单个数据库扩大到多个独立的资源。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "two-phase-commit",
+      "context": "先让各参与者确认能够提交，再统一下达结果，以保证原子性。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "saga",
+      "context": "放弃全程加锁，改为逐步提交本地事务，失败时执行补偿操作。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "three-phase-commit",
+      "context": "在两阶段之间加入预提交，尝试减少协调者故障造成的阻塞。"
+    }
+  ],
+  "summary": "涉及多个数据库或服务、要求整体成功或整体撤销的事务。",
+  "description": "用户下单时，订单库要新增记录，库存库要减一，两者可能在不同的机器上。只成功一半就会出错。单库事务管不到别的数据库，让跨越多个独立资源的操作作为一个整体生效，就是分布式事务要解决的问题。\n\nX/Open 的 XA 规范给出了经典的分工：应用程序划定事务边界，事务管理器居中协调，数据库等资源管理器各自执行。提交采用两阶段方式，先问所有参与者“能不能提交”，全部同意后再统一提交，否则一起回滚。它的语义清楚，缺点是参与者作出承诺后必须锁住资源等候结果，若协调者此时失联，这些锁可能迟迟不释放。三阶段提交在中间加了一步预提交来减少这种阻塞，但网络分区时各方仍可能得出不同结论，实际采用较少。\n\n微服务常换一种思路，接受短暂的不一致以换取可用性。Saga 把大事务拆成一串各自提交的本地事务，中途失败就执行反向的补偿操作，例如退款。TCC 要求业务自行提供预留、确认、取消三个接口。这类方案缺少隔离性，过程中其他请求可能看到中间状态，需要业务层防范。\n\n有两点容易弄错。一是“分布式事务”不等于“两阶段提交”，后者只是其中一种原子提交协议。二是原子性不等于隔离性：保证大家同时提交，并不自动保证别的事务看不到中间过程。实践中最省事的做法往往是调整数据划分，让需要一起变化的数据落在同一个库里。\n\n## 参考\n\n- [The Open Group：Distributed TP: The XA Specification（PDF）](https://pubs.opengroup.org/onlinepubs/009680699/toc.pdf)\n- [Azure 架构中心：Saga 设计模式](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga)\n- [Apache Seata 文档：AT、TCC、Saga 与 XA 模式](https://seata.apache.org/docs/overview/what-is-seata/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 42
+}

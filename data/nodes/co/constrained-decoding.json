@@ -1,0 +1,47 @@
+{
+  "id": "constrained-decoding",
+  "name": "Constrained Decoding",
+  "aliases": [
+    "约束解码",
+    "受限解码",
+    "引导式生成",
+    "Guided Generation",
+    "Guided Decoding"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "llm-agent-ecosystem"
+  ],
+  "domains": [
+    "natural-language-processing",
+    "agent-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "decode"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "automata",
+      "context": "把正则表达式编译成有限状态机，按当前状态查出允许的词元。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "context-free-grammar",
+      "context": "对 JSON 这类可嵌套格式，用文法和解析栈判断后续词元是否合法。"
+    }
+  ],
+  "summary": "生成时逐步屏蔽会违反语法或模式的词元，使输出必然合规。",
+  "description": "只在提示词里要求“请返回 JSON”，模型仍可能多写一句寒暄或漏掉括号。约束解码把要求搬进生成过程：模型每走一步，先算出哪些词元接上去仍可能构成合法结果，其余词元的概率置零，再从剩下的里面选。\n\n## 怎样算出允许的词元\n\n格式可用正则表达式描述时，可以把它转成有限状态机，并预先为每个状态建立“可用词元”索引；JSON、代码等带嵌套的结构需要上下文无关文法，还得维护一个解析栈。难点在于词元边界与语法符号并不对齐，一个词元可能横跨引号、冒号和字段名，而词表动辄数万项，逐个检查会拖慢推理。Outlines 的索引和 XGrammar 对词表的预先划分都是为了压低这笔开销。\n\n## 它保证什么\n\n得到保证的只有形式。字段齐全不代表数值正确，输出长度用尽时也可能停在半截。有研究比较了自由作答与限定格式，发现限定格式会让部分推理任务的表现下降，所以一种稳妥的安排是先让模型自由推理，再约束最终答案。\n\n“结构化输出”说的是最终交付的产物及接口，约束解码是实现它的一种办法；靠训练或失败重试同样可以得到结构化结果。\n\n## 参考\n\n- [Efficient Guided Generation for Large Language Models（Outlines）](https://arxiv.org/abs/2307.09702)\n- [XGrammar: Flexible and Efficient Structured Generation Engine](https://arxiv.org/abs/2411.15100)\n- [Let Me Speak Freely?：格式限制对模型表现的影响](https://arxiv.org/abs/2408.02442)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 34
+}

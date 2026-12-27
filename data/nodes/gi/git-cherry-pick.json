@@ -1,0 +1,43 @@
+{
+  "id": "git-cherry-pick",
+  "name": "Git Cherry-pick",
+  "aliases": [
+    "Git 拣选提交",
+    "拣选",
+    "挑拣提交",
+    "git cherry-pick"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "git-ecosystem",
+    "devops_tooling"
+  ],
+  "domains": [
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "version-control-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "git",
+      "context": "是 Git 自带的命令，用来重放指定提交的改动。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "three-way-merge",
+      "context": "以被拣选提交的父提交为共同基准，把该提交的改动与当前分支合并。"
+    }
+  ],
+  "summary": "把指定提交引入的改动重新应用到当前分支，生成新提交。",
+  "description": "线上版本需要一个修复，而这个修复已经提交在开发分支上，该分支还有许多不能发布的内容。此时不必合并整条分支，用 `git cherry-pick <提交>` 单独取来那一次改动即可。\n\n## 实际发生了什么\n\nGit 取出该提交相对其父提交的变化，应用到当前分支，再建立一个新提交。底层并不是简单套用补丁，而是做一次三路合并：以被拣选提交的父提交作为共同基准，一边是当前分支，另一边是被拣选的提交。\n\n遇到冲突时，操作会停在上一个成功的提交上。解决后运行 `git cherry-pick --continue`，不想继续则用 `--abort` 退回。\n\n## 常见误解\n\n拣选得到的是内容相近的另一个提交，哈希与原提交不同，历史中也没有连线表示两者同源。加上 `-x` 选项，可以在提交信息里注明来源，方便日后追查。\n\n如果被拣选的代码依赖更早的改动，即使没有冲突，也可能编译失败或行为不对。需要长期保持两条分支同步时，反复拣选会留下许多重复提交，通常合并更合适。\n\n## 参考\n\n- [Git 文档：git-cherry-pick](https://git-scm.com/docs/git-cherry-pick)\n- [Julia Evans：How git cherry-pick and revert use 3-way merge](https://jvns.ca/blog/2023/11/10/how-cherry-pick-and-revert-work/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://git-scm.com/docs/git-cherry-pick",
+  "abstraction_level": "application_tool",
+  "popular": 48
+}

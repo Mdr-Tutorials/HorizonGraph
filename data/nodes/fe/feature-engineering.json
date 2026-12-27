@@ -1,0 +1,49 @@
+{
+  "id": "feature-engineering",
+  "name": "Feature Engineering",
+  "aliases": [
+    "特征工程"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "machine-learning",
+    "mlops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "mlops-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "tf-idf",
+      "context": "处理文本时可用词频与逆文档频率把文档转成数值特征。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "feature-store",
+      "context": "先明确特征如何计算与复用，才能理解统一管理特征的需求。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "feature-interaction",
+      "context": "人工把两个或多个类别特征组合成新特征，让线性模型也能利用它们的联合作用，是常见的特征构造手法。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "training-serving-skew",
+      "context": "先了解特征怎样从原始数据加工得到，才能理解离线与在线两套口径为何会不一致。"
+    }
+  ],
+  "summary": "把原始数据转换成模型更容易利用的输入特征。",
+  "description": "原始日志里的一个时间戳对模型帮助有限，换成“星期几”“距上次购买多少天”，规律就容易显现。特征工程就是这类加工：清洗、变换、组合和筛选原始字段，把领域知识写进模型的输入。\n\n## 常见操作\n\n- 数值：归一化或标准化、分桶、多项式变换。\n- 类别：建立词表并做独热编码，或用哈希控制维度。\n- 组合：把两个类别特征交叉，使线性模型也能表达两者的共同作用。\n- 文本与图像：转成词频、TF-IDF 等数值表示。\n- 筛选：去掉不再使用的特征，它们只会增加维护负担。\n\n特征提取与特征选择不同：前者从原始数据算出数值，后者在已有特征中做取舍。\n\n## 工程上的两道坎\n\n**数据泄漏**：均值、词表等统计量只能从训练集计算，再应用到测试集。若用全部数据计算，或用到了预测时还拿不到的信息，离线成绩会虚高。\n\n**训练与服务不一致**：离线和在线各写一套计算逻辑，结果容易出现偏差。Google 的实践指南建议尽量复用代码，并记录线上实际使用的特征供训练。\n\n深度学习能从图像、文本中自动学习表示，减少了手工设计，但表格数据、推荐与风控等场景仍大量依赖特征工程。\n\n## 参考\n\n- [Google：Rules of Machine Learning](https://developers.google.com/machine-learning/guides/rules-of-ml)\n- [Google：Categorical data: Feature crosses](https://developers.google.com/machine-learning/crash-course/categorical-data/feature-crosses)\n- [scikit-learn：Feature extraction](https://scikit-learn.org/stable/modules/feature_extraction.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "application_tool",
+  "popular": 48
+}

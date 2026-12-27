@@ -1,0 +1,44 @@
+{
+  "id": "second-order-cone-programming",
+  "name": "Second-Order Cone Programming",
+  "abbreviation": "SOCP",
+  "aliases": [
+    "二阶锥规划",
+    "二阶锥优化",
+    "锥二次优化",
+    "Second-Order Cone Program",
+    "Conic Quadratic Optimization"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "enterprise_industry"
+  ],
+  "domains": [
+    "mathematical-optimization",
+    "operations-research"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "optimization-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "convex-optimization",
+      "context": "目标为线性、约束由仿射等式与二阶锥约束构成的一类凸优化问题。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "interior-point-method",
+      "context": "常用原始对偶内点法求解，迭代次数随规模增长缓慢。"
+    }
+  ],
+  "summary": "在“范数不超过线性函数”这类约束下优化线性目标的凸优化问题。",
+  "description": "二阶锥规划的目标函数是线性的，特别之处在约束：每条都形如 ‖Ax+b‖₂ ≤ cᵀx+d，即一个向量的长度不得超过某个线性表达式。满足 ‖u‖₂ ≤ t 的点 (u,t) 在三维中围成一个冰淇淋蛋筒，这就是名称里的“二阶锥”。\n\n这种形式值得单独研究，是因为它的表达力与求解难度恰好平衡。令 A 为零，约束退化为线性不等式，所以线性规划是它的特例；凸二次规划和带凸二次约束的问题也能改写进来。另一方面，它仍是凸问题，局部最优就是全局最优，并有高效的内点法。\n\n## 哪些问题会用到\n\n距离、合力大小、标准差都是平方和再开方，天然适合写成锥约束。文献中的例子包括天线阵列权重设计、桁架设计、带摩擦的机械手抓取，以及系数在椭球内变动的鲁棒线性规划。\n\n## 建模时的分寸\n\n不是任何二次约束都行。不等号方向相反，要求长度“不小于”某值时，可行域通常不再是凸的。有些式子初看不像锥约束，如 x≥0 时的 t≥x^(3/2)，引入辅助变量后也能表示。建模工具能自动完成多数改写，但前提是原式符合它的凸性规则。\n\n约束需要整个矩阵半正定时，就超出了二阶锥的范围，应改用半正定规划。\n\n## 参考\n\n- [Lobo、Vandenberghe、Boyd 与 Lebret：Applications of Second-Order Cone Programming](https://web.stanford.edu/~boyd/papers/socp.html)\n- [MOSEK Modeling Cookbook：Conic quadratic optimization](https://docs.mosek.com/modeling-cookbook/cqo.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 12
+}

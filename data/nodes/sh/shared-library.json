@@ -1,0 +1,57 @@
+{
+  "id": "shared-library",
+  "name": "Shared Library",
+  "aliases": [
+    "动态库",
+    "共享库",
+    "动态链接库",
+    "共享对象",
+    "Dynamic Library",
+    "Dynamic-Link Library",
+    "DLL",
+    "Shared Object"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "native-cpp-ecosystem",
+    "operating_systems"
+  ],
+  "domains": [
+    "systems-programming",
+    "compilers"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-mechanism"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "abi",
+      "context": "只要对外的二进制接口保持兼容，就能单独换成新版本而不必重新编译调用它的程序。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "elf",
+      "context": "在 Linux 上以 ELF 共享对象的形式保存，文件里记录了动态链接所需的信息。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "position-independent-code",
+      "context": "Linux 等系统的 .so 通常以 -fPIC 编译，使代码页无需改写便可由多个进程共享。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "dependency-hell",
+      "context": "DLL 地狱源于多个程序共用同一份动态库，先懂共享库才能理解覆盖为何会牵连其他程序。"
+    }
+  ],
+  "summary": "独立成文件、可由多个程序在运行时共用的代码库。",
+  "description": "如果每个程序都把压缩、加密、界面控件的代码各复制一份，磁盘和内存会被重复内容占满，修一个漏洞还得把所有程序重新构建一遍。共享库把这些代码放进单独的文件，程序只记录自己需要哪个库，等到启动时或运行中再装入。\n\n不同系统的叫法和扩展名不同：Linux 等系统是 `.so`，Windows 是 `.dll`，macOS 是 `.dylib`。中文里“动态库”“共享库”“动态链接库”大多指同一类东西。以 Windows 为例，多个进程可以共用同一份库代码，而库中的数据一般由各进程分别持有。\n\n## 版本是最麻烦的地方\n\n库可以独立更新，这既是好处也是风险。新版本改动了函数或结构体布局，依赖旧接口的程序就可能无法启动。Linux 常用 soname 应对：文件名里的主版本号只在接口不兼容时增加，程序只记录带主版本号的名字，于是不同主版本可以并存。Windows 上则发生过一个程序的安装覆盖了另一个程序所需 DLL 的问题，后来通过系统文件保护、把私有库放在程序目录等办法减轻。\n\n## 与相邻概念的区别\n\n共享库是文件，动态链接是把程序和这些文件连接起来的过程。静态库则在构建时就被并入可执行文件，运行时不再需要它。程序还可以在运行中主动装载共享库，插件系统常这样实现；从不可信的目录装载库，会让他人的代码以本程序的权限执行。\n\n## 参考\n\n- [Program Library HOWTO：共享库](https://tldp.org/HOWTO/Program-Library-HOWTO/shared-libraries.html)\n- [Microsoft Learn：动态链接库](https://learn.microsoft.com/en-us/windows/win32/dlls/dynamic-link-libraries)\n- [Microsoft Learn：DLL 依赖冲突、系统文件保护与私有 DLL](https://learn.microsoft.com/en-us/troubleshoot/windows-client/setup-upgrade-and-drivers/dynamic-link-library)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "kernel_os",
+  "popular": 40
+}

@@ -1,0 +1,59 @@
+{
+  "id": "intel-vtune-profiler",
+  "name": "Intel VTune Profiler",
+  "aliases": [
+    "VTune 性能分析器",
+    "英特尔 VTune",
+    "VTune",
+    "Intel VTune Amplifier",
+    "VTune Profiler"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "x86-ecosystem",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "high-performance-computing",
+    "language-tooling"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "testing-and-quality-tool"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "intel-oneapi",
+      "context": "作为性能分析组件随工具套件提供。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "intel"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "flame-graph",
+      "context": "用火焰图展示热点代码路径，以及各函数及其被调函数的耗时。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "nvidia-nsight",
+      "context": "都用于定位性能瓶颈：Nsight 面向 NVIDIA GPU 与相关平台，VTune 以 Intel 硬件为中心。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "perf",
+      "context": "都能按函数和硬件事件定位热点；perf 是 Linux 命令行工具，VTune 提供图形界面和面向英特尔处理器的瓶颈归类。"
+    }
+  ],
+  "summary": "英特尔的性能分析工具，定位程序在 CPU、GPU、内存和线程上的瓶颈。",
+  "description": "程序跑得慢，凭直觉猜原因常常猜错。VTune 在程序运行时采集数据，指出时间花在哪些函数、哪些代码行，并进一步说明处理器为什么慢。它由英特尔开发，旧名 VTune Amplifier，既可单独下载，也包含在 oneAPI 工具包中。\n\n## 两种采集方式\n\n用户态采样由操作系统定时器触发，周期性地记录各线程正在执行的指令和调用栈。英特尔文档给出的平均开销约为 5%，条件是使用默认的 10 毫秒间隔。\n\n基于硬件事件的采样则利用处理器内部的计数器，可以观察缓存未命中、流水线停顿等现象。英特尔建议为此安装采样驱动；Linux 上没有驱动时，可以改用系统自带的 perf 接口，但要采集整个系统的数据，需由管理员放宽内核的权限设置。\n\n## 常见分析类型\n\n- 热点分析：最耗时的函数，适合作为第一步。\n- 微架构探索：时间损失在取指、执行还是内存访问上。\n- 线程分析：并行程度够不够，是否在等锁。\n- GPU、内存和输入输出相关的专项分析。\n\n它支持 C、C++、Fortran、Python、Java、Go 等多种语言，也能分析 SYCL 和 OpenMP 程序。\n\n## 使用提醒\n\n采样得到的是统计估计，只出现一瞬间的短函数可能被漏掉或估不准。分析时应使用开启优化的构建并保留调试符号，否则看到的热点与正式版本不符，或对应不到源码。硬件层面的归因主要针对英特尔处理器，换平台时应选用相应厂商的工具。\n\n## 参考\n\n- [Intel VTune Profiler 产品页](https://www.intel.com/content/www/us/en/developer/tools/oneapi/vtune-profiler.html)\n- [VTune 用户指南：User-Mode Sampling and Tracing Collection](https://www.intel.com/content/www/us/en/docs/vtune-profiler/user-guide/2025-0/user-mode-sampling-and-tracing-collection.html)\n- [VTune 用户指南：Hardware Event-based Sampling Collection](https://www.intel.com/content/www/us/en/docs/vtune-profiler/user-guide/2026-1/hw-event-based-sampling-collection.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.intel.com/content/www/us/en/developer/tools/oneapi/vtune-profiler.html",
+  "abstraction_level": "application_tool",
+  "popular": 38
+}

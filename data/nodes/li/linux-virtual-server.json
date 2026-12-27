@@ -1,0 +1,55 @@
+{
+  "id": "linux-virtual-server",
+  "name": "Linux Virtual Server",
+  "abbreviation": "LVS",
+  "aliases": [
+    "Linux 虚拟服务器",
+    "IPVS",
+    "IP Virtual Server",
+    "LVS 负载均衡"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "linux-gnu-ecosystem",
+    "networking_security"
+  ],
+  "domains": [
+    "networking",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "security-and-network-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "load-balancing",
+      "context": "在传输层把发往同一虚拟地址的连接分配给多台真实服务器。"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "linux-kernel",
+      "context": "核心组件 IPVS 位于 Linux 内核中，2.4 与 2.6 版内核已收录其代码。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "nat",
+      "context": "VS/NAT 模式改写地址，请求与响应都要经过负载均衡器。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "least-connections",
+      "context": "提供最少连接及加权最少连接等调度算法来挑选后端。"
+    }
+  ],
+  "summary": "在 Linux 内核中做四层负载均衡的项目，核心组件是 IPVS。",
+  "description": "一个网站的访问量超过单机能力时，可以让多台服务器共用一个地址，由前面的调度器分配连接。Linux Virtual Server 把这个调度器做进了 Linux 内核，其核心叫 IPVS，工作在传输层，只看地址和端口，不解析 HTTP 内容。管理员一般用 `ipvsadm` 或 Keepalived 配置规则。\n\n## 三种转发方式\n\n- NAT：请求和响应都经过调度器，后端可用私有地址；流量集中在一处，调度器容易成为瓶颈。\n- IP 隧道：调度器把请求封装后转给后端，响应由后端直接发回用户，服务器可以分布在不同网络。\n- 直接路由：同样只处理请求方向，没有隧道开销，但调度器与后端须处在同一物理网段，后端还要避免抢答虚拟 IP 的 ARP 请求。\n\n很多服务的请求小、响应大，后两种方式让响应绕开调度器，因而能带动更多后端。\n\n## 在 Kubernetes 中的变化\n\nkube-proxy 曾提供 IPVS 模式。Kubernetes 文档显示，该模式自 1.35 版起弃用，原因是 IPVS 接口与 Service 的语义并不契合，官方建议改用 nftables 模式。这是 kube-proxy 的取舍，不表示内核中的 IPVS 停止使用。\n\n缩写 LVS 在芯片设计里另指版图与原理图一致性检查，两者无关。\n\n## 参考\n\n- [LVS 项目：About LVS](https://www.linuxvirtualserver.org/about.html)\n- [LVS 项目：How virtual server works](https://www.linuxvirtualserver.org/how.html)\n- [Kubernetes：Virtual IPs and Service Proxies](https://kubernetes.io/docs/reference/networking/virtual-ips/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.linuxvirtualserver.org/about.html",
+  "abstraction_level": "kernel_os",
+  "popular": 25
+}

@@ -1,0 +1,48 @@
+{
+  "id": "lz4",
+  "name": "LZ4",
+  "aliases": [
+    "LZ4 压缩格式",
+    "LZ4 压缩算法",
+    "LZ4 库"
+  ],
+  "type": "format",
+  "ecosystems": [
+    "big-data-ecosystem",
+    "linux-gnu-ecosystem"
+  ],
+  "domains": [
+    "information-theory",
+    "systems-programming"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "serialization-format"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "lossless-compression",
+      "context": "提供可逐字节还原的压缩格式与参考实现。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "lz77",
+      "context": "块格式属于 LZ77 类型，由“字面量加匹配复制”的序列组成，匹配距离最多 65535 字节。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "zstd",
+      "context": "同为通用无损压缩：LZ4 省去熵编码换取更快的解压，Zstandard 保留熵编码以取得更高压缩率。"
+    }
+  ],
+  "summary": "以压缩和解压速度优先的无损压缩格式与算法。",
+  "description": "磁盘和网络越快，压缩本身就越容易成为瓶颈。LZ4 的取舍是宁可压得少一些，也要压得快、解得更快。项目自述单核压缩速度超过 500 MB/s，解压可达每秒数 GB；具体数字取决于数据和硬件。\n\n## 为什么快\n\nLZ4 的块由一串序列组成。每个序列以一个字节的标记开头，高 4 位记录字面量长度，低 4 位记录匹配长度；随后是原样存放的字面量，再加 2 字节的回溯距离。匹配至少 4 字节，距离最多 65535 字节。格式里没有霍夫曼一类的熵编码，解压基本上就是反复复制内存。\n\n## 格式与实现\n\n名称同时指格式和参考实现。块格式不记录原始长度等信息，需要由使用者另行保存；帧格式在块外加上描述信息和可选的 xxHash-32 校验，适合写成独立文件。参考库还提供 LZ4_HC 模式，花更多时间寻找匹配以提高压缩率，产物仍用同样的方式解压，解压速度不受影响。\n\n## 与 Zstandard 的选择\n\nZstandard 在匹配之后还有霍夫曼与 FSE 熵编码，通常压得更小，计算也更多。对延迟敏感、数据只是短暂停留的场合倾向 LZ4；长期存放或带宽昂贵时更适合 Zstandard。最终应以自己的数据实测为准。\n\n## 参考\n\n- [LZ4 源码仓库与性能说明](https://github.com/lz4/lz4)\n- [LZ4 Block Format](https://raw.githubusercontent.com/lz4/lz4/dev/doc/lz4_Block_format.md)\n- [RFC 8878：Zstandard 的熵编码](https://www.rfc-editor.org/rfc/rfc8878.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/lz4/lz4",
+  "abstraction_level": "framework_library",
+  "popular": 30
+}

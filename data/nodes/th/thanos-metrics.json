@@ -1,0 +1,58 @@
+{
+  "id": "thanos-metrics",
+  "name": "Thanos",
+  "aliases": [
+    "Thanos 长期指标存储",
+    "Thanos 监控",
+    "Thanos Prometheus"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "cloud_native",
+    "kubernetes-ecosystem"
+  ],
+  "domains": [
+    "devops",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cloud-and-infra-service"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "promql",
+      "context": "查询组件在汇集多个数据源后，按 PromQL 求值。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "prometheus",
+      "context": "官方列出的依赖就是一套或多套带持久磁盘的 Prometheus。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "cncf",
+      "context": "2019 年进入 CNCF，2020 年成为孵化项目。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "object-storage",
+      "context": "边车把 Prometheus 产生的数据块上传到对象存储，供长期查询。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "victoriametrics",
+      "context": "两者都用于延长 Prometheus 指标的保存时间，并提供全局查询。"
+    }
+  ],
+  "summary": "为已有 Prometheus 增加全局查询、高可用与长期存储的组件集。",
+  "description": "假设每个集群各有一套 Prometheus，为防故障还各跑两个副本。此时想看全公司的总量，就得逐个打开；两个副本的数据又各有缺口。Thanos 在不替换这些 Prometheus 的前提下，把它们连成一个整体。\n\n## 主要组件\n\n- 边车（Sidecar）：部署在 Prometheus 旁边，对外提供统一的读取接口，并可把每 2 小时生成的数据块上传到对象存储。\n- 存储网关：读取对象存储里的历史数据。\n- 查询器：向各个数据源取数，按 PromQL 计算，并合并高可用副本的重复序列，填补其中的缺口。\n- 压缩器：合并小数据块，并对较旧的数据降采样，生成 5 分钟和 1 小时精度的版本。\n- 接收器：另一种接入方式，由 Prometheus 通过远程写入主动推送。\n\n各项能力可以分步采用，例如先只部署边车和查询器来获得全局视图。\n\n## 使用时的注意点\n\n启用上传并不意味着 Prometheus 可以完全无状态：在下一个数据块上传前崩溃，仍可能丢失约 2 小时的数据，所以依旧建议使用持久磁盘。\n\n对同一组数据块，只能运行一个压缩器，否则可能产生需要人工处理的重叠。对象存储里的数据默认永久保留，要控制成本就得自行设置保留时间。\n\n降采样也不是为了省空间，它会额外生成数据，好处是加快长时间跨度的查询。\n\n## 参考\n\n- [Thanos：Sidecar](https://thanos.io/tip/components/sidecar.md/)\n- [Thanos：Querier](https://thanos.io/tip/components/query.md/)\n- [Thanos：Compactor](https://thanos.io/tip/components/compact.md/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://thanos.io/",
+  "abstraction_level": "application_tool",
+  "popular": 35
+}

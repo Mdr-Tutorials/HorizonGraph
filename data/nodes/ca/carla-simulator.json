@@ -1,0 +1,42 @@
+{
+  "id": "carla-simulator",
+  "name": "CARLA",
+  "aliases": [
+    "CARLA 自动驾驶仿真器",
+    "CARLA Simulator",
+    "CARLA 仿真平台"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "robotics-ecosystem",
+    "unreal-engine-ecosystem"
+  ],
+  "domains": [
+    "autonomous-driving"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-and-content-tool"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "unreal-engine",
+      "context": "仿真服务器建立在虚幻引擎之上，由其完成场景与传感器画面渲染。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "ros",
+      "context": "1.0 版服务器原生支持 ROS 2，0.9.x 版另有独立的 ROS Bridge，用来交换传感器数据和控制指令。"
+    }
+  ],
+  "summary": "基于虚幻引擎、用于自动驾驶研发与验证的开源城市驾驶仿真器。",
+  "description": "CARLA 是面向自动驾驶研究的开源仿真器。真实道路上的危险场景难以重复，采集和标注数据也很昂贵；在仿真中，研究者可以反复生成同一路口、天气和交通流，检验感知模型或驾驶策略。\n\n## 工作方式\n\n系统采用客户端—服务器结构。服务器负责物理计算、传感器渲染和世界状态更新，官方建议在有独立显卡的机器上运行；客户端通过 Python 或 C++ 接口控制车辆、行人、天气和传感器。道路使用 ASAM OpenDRIVE 标准描述。\n\n一个典型实验是：客户端生成一辆车并挂载摄像头和激光雷达，把读到的数据交给待测算法，再将算法给出的转向和油门写回仿真世界。由于动作会影响下一时刻的画面，它适合做闭环测试。\n\n## 使用时要注意\n\n项目论文发表于 2017 年。2026 年 11 月发布的 1.0 版基于虚幻引擎 5.8；基于虚幻引擎 4 的 0.9.x 系列已被官方标为过时，不再更新。两者的系统要求差异明显，客户端与服务器也不能跨版本混用，复现旧论文前应先核对版本。CARLA 自有代码采用 MIT 许可证，自有素材采用 CC-BY，虚幻引擎则另有许可条款，三者不能混为一谈。仿真画面和车辆动力学与现实仍有差距，仿真得分高不能直接推出实车安全。\n\n## 参考\n\n- [CARLA 1.0 文档：Introduction](https://carla-ue5.readthedocs.io/en/latest/start_introduction/)\n- [CARLA 源码仓库](https://github.com/carla-simulator/carla)\n- [CARLA: An Open Urban Driving Simulator](https://arxiv.org/abs/1711.03938)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://carla.org/",
+  "abstraction_level": "application_tool",
+  "popular": 36
+}

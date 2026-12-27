@@ -1,0 +1,45 @@
+{
+  "id": "functor-functional-programming",
+  "name": "Functor",
+  "aliases": [
+    "函子",
+    "Functor 类型类",
+    "可映射类型"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "programming-language-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "category-theory",
+      "context": "名称以及保持恒等与复合这两条定律都取自范畴论的函子定义。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "type-class",
+      "context": "在 Haskell 中写成带 fmap 方法的类型类，由各个类型分别给出实例。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "higher-order-function",
+      "context": "核心操作 fmap 以函数为参数，把它作用到结构内部的值上。"
+    }
+  ],
+  "summary": "能把普通函数作用到内部值、同时保持自身结构不变的类型。",
+  "description": "手里有一个把整数变成字符串的函数，而数据却是“整数列表”或“可能不存在的整数”。函子描述的就是这类带有外层结构的类型：它提供一个统一操作，把函数送进去作用于里面的值，外层原样保留。Haskell 把这个操作叫 `fmap`，类型是 `(a -> b) -> f a -> f b`。\n\n## 例子与定律\n\n对列表，`fmap` 就是逐个元素的 map；对 `Maybe`，有值就变换，`Nothing` 仍是 `Nothing`；对 `Either`，只变换右侧的值。合格的函子还须满足两条定律：用恒等函数映射等于什么都没做；先后映射两个函数，等于一次映射它们的复合。定律保证 `fmap` 不会偷偷增删元素或改变结构。\n\n## 与范畴论的关系\n\n范畴论中的函子是两个范畴之间的映射，对象与态射都要对应，并保持恒等与复合。编程里的函子是它的特例：类型充当对象，函数充当态射。应用函子和单子都在它的基础上增加了能力。\n\n## 同名异物\n\nStandard ML 与 OCaml 所说的函子是以模块为参数、返回模块的参数化模块。C++ 口语中的 functor 指重载了调用运算符的函数对象。三者互不相同。\n\n## 参考\n\n- [Haskell base：Data.Functor](https://hackage.haskell.org/package/base/docs/Data-Functor.html)\n- [nLab：functor](https://ncatlab.org/nlab/show/functor)\n- [OCaml：Functors（参数化模块）](https://ocaml.org/docs/functors)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

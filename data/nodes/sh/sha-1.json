@@ -1,0 +1,50 @@
+{
+  "id": "sha-1",
+  "name": "SHA-1",
+  "display_primary": "SHA-1",
+  "aliases": [
+    "安全散列算法 1",
+    "安全哈希算法 1",
+    "Secure Hash Algorithm 1",
+    "SHA1"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "cryptography-pki-ecosystem"
+  ],
+  "domains": [
+    "cryptography",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "supply-chain-specification"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "cryptographic-hash-function",
+      "context": "把长度小于 2 的 64 次方位的消息压缩成 160 位摘要。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "nist",
+      "context": "由 NIST 在 FIPS 180 系列标准中规定，其停用时间表也由 NIST 公布。"
+    },
+    {
+      "relation_type": "deprecated_by",
+      "target_id": "sha-2",
+      "context": "NIST 要求停用 SHA-1，并建议迁移到 SHA-2 或 SHA-3。"
+    }
+  ],
+  "summary": "输出 160 位摘要的旧哈希标准，碰撞已被实际构造，正在淘汰。",
+  "description": "SHA-1 能把一段数据变成 160 位的“指纹”，曾长期用于数字签名、证书和文件校验。它 1995 年随 FIPS 180-1 发布，是对 1993 年初版 SHA 的小幅修改。现在它属于应当淘汰的算法：新系统不该再选它，旧系统需要迁移。\n\n## 哪里出了问题\n\n哈希函数用于签名时，要求找不到两份摘要相同的不同内容，即抗碰撞。SHA-1 在这一点上已经失守：\n\n- 2017 年，研究者公开了首个完整 SHA-1 碰撞：两份显示内容不同的 PDF，摘要完全一样。\n- 2020 年发表的论文实现了选择前缀碰撞，攻击者可以为两段任意指定的开头补上数据，使它们摘要相同，并演示了伪造 PGP 身份认证。\n\nNIST 2022 年 12 月宣布，SHA-1 应在 2030 年 12 月 31 日前停用，改用 SHA-2 或 SHA-3。\n\n## 不要混淆的两件事\n\n碰撞是同时造出两份“撞车”的数据；原像攻击是从一个给定摘要反推出数据。上面的攻击都属于前者，所以并不等于能还原原文，也不直接推翻 HMAC-SHA1 这类不依赖抗碰撞的用法。不过 NIST 的停用计划覆盖全部用途，不能拿这个区别当作继续使用的理由。\n\nGit 历史上用 SHA-1 给对象命名，2.13.0 起默认换成能抵御已知碰撞攻击的加固实现，并设计了向 SHA-256 过渡的方案。\n\n## 参考\n\n- [NIST：NIST Retires SHA-1 Cryptographic Algorithm](https://www.nist.gov/news-events/news/2022/12/nist-retires-sha-1-cryptographic-algorithm)\n- [The first collision for full SHA-1（2017）](https://eprint.iacr.org/2017/190)\n- [Git 文档：hash-function-transition](https://git-scm.com/docs/hash-function-transition)",
+  "status": "deprecated",
+  "deprecated_at": "2022-12-15",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
+  "abstraction_level": "runtime_vm",
+  "popular": 52
+}

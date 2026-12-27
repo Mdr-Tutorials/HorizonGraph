@@ -1,0 +1,35 @@
+{
+  "id": "dependency-parsing",
+  "name": "Dependency Parsing",
+  "aliases": [
+    "依存句法分析",
+    "依存分析",
+    "依存解析"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "natural-language-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "natural-language-processing-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "part-of-speech-tagging",
+      "context": "许多依存分析器以词性作为判断支配关系的输入特征。"
+    }
+  ],
+  "summary": "用词与词之间的有向支配关系表示句子的语法结构。",
+  "description": "“我喜欢早班飞机”中，“喜欢”是核心，“我”是它的主语，“飞机”是它的宾语，“早班”修饰“飞机”。依存句法分析把这些关系画成从中心词指向从属词的箭头，并标上主语、宾语、修饰等类型，整句构成一棵以核心词为根的树。\n\n## 两类主要算法\n\n- **基于转移**：从左到右读词，借助一个栈，每步在移进、连左弧、连右弧之间选择，速度快。2014 年 Chen 与 Manning 用神经网络来做这一选择。\n- **基于图**：给任意两个词之间的可能连线打分，再求总分最高的生成树，便于处理箭头相互交叉的句子。\n\n评测用两个比例：UAS 只看中心词是否找对，LAS 还要求关系类型也正确。不同语言的标注方案本来各不相同，Universal Dependencies 项目为一百多种语言提供了统一的关系集合，跨语言比较因此可行。\n\n另一条传统路线是成分句法分析，它把句子逐层切成名词短语、动词短语，用嵌套括号表示。依存结构没有这些短语节点，词间关系更直接，也更适合语序灵活的语言；需要明确短语边界时，成分分析更合用。\n\n注意与软件工程里的“依赖解析”区分：后者是包管理器计算需要安装哪些库及版本，两者只是英文用词相近。\n\n## 参考\n\n- [Speech and Language Processing 第 20 章：Dependency Parsing](https://web.stanford.edu/~jurafsky/slp3/20.pdf)\n- [Universal Dependencies（Computational Linguistics，2021）](https://aclanthology.org/2021.cl-2.11/)\n- [A Fast and Accurate Dependency Parser using Neural Networks](https://aclanthology.org/D14-1082/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 24
+}

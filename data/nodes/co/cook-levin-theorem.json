@@ -1,0 +1,46 @@
+{
+  "id": "cook-levin-theorem",
+  "name": "Cook–Levin Theorem",
+  "aliases": [
+    "库克-列文定理",
+    "库克定理",
+    "Cook-Levin 定理",
+    "Cook's Theorem"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "theoretical-computer-science"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "theoretical-computer-science-concept"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "stephen-cook",
+      "context": "库克 1971 年发表该结果；列文在苏联独立得到类似结论，论文于 1973 年刊出。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "polynomial-time-reduction",
+      "context": "证明把任意 NP 问题的实例在多项式时间内转换为一个布尔公式。"
+    },
+    {
+      "relation_type": "governs",
+      "target_id": "boolean-satisfiability-problem",
+      "context": "定理断定布尔可满足性问题是 NP 完全的。"
+    }
+  ],
+  "summary": "证明布尔可满足性问题 NP 完全的定理。",
+  "description": "库克-列文定理断言：布尔可满足性问题（SAT）是 NP 完全的。SAT 问的是，给定一个由与、或、非连成的公式，能否给变量取真假值使它为真。这个结论意味着，任何“答案容易验证”的判定问题，都能高效地改写成一个 SAT 问题。\n\n## 证明思路\n\nSAT 属于 NP 很容易看出：给出一组取值，代入即可检验。难点在于另一半，即必须用同一种办法处理 NP 中的所有问题。\n\n关键在于计算是局部的。取一个 NP 问题的验证机器，把它的运行过程写成一连串“快照”，每张快照记录当前状态和读到的符号。某一步是否合法，只取决于前面少数几张快照和对应的输入符号，因此可以用一个大小固定的小公式检查。再加上“开头正确”“结尾接受”的条件，把所有小公式用“与”连起来，就得到一个多项式长度的大公式。它可满足，当且仅当存在能让机器接受的证据。\n\n## 意义与边界\n\n有了 SAT 这个起点，证明新问题是 NP 难的，只需从一个已知的 NP 完全问题归约过来，不必再从图灵机讲起。\n\n定理没有证明 SAT 一定没有快速算法，那正是尚未解决的 P 与 NP 问题。它说的也是最坏情况，现实中的 SAT 求解器常能处理规模很大的公式，两者并不矛盾。库克与列文分别在西方和苏联独立工作，列文关注的是搜索形式的问题。\n\n## 参考\n\n- [Arora 与 Barak：NP and NP completeness（草稿章节）](https://theory.cs.princeton.edu/complexity/NPchap.pdf)\n- [Cook：The Complexity of Theorem-Proving Procedures（1971）](https://www.cs.toronto.edu/~sacook/homepage/1971.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 30
+}

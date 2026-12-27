@@ -1,0 +1,45 @@
+{
+  "id": "ieee-802-15-4",
+  "name": "IEEE 802.15.4",
+  "aliases": [
+    "低速无线个域网标准",
+    "IEEE 802.15.4 标准",
+    "802.15.4",
+    "LR-WPAN",
+    "Low-Rate Wireless Networks"
+  ],
+  "type": "protocol",
+  "ecosystems": [
+    "embedded-ecosystem",
+    "hardware_iot"
+  ],
+  "domains": [
+    "embedded-systems",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "network-protocol"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "ieee",
+      "context": "标准文本及后续修订由 IEEE 标准协会发布。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "csma-ca",
+      "context": "在不使用信标的网络中，设备以非时隙 CSMA/CA 竞争信道后发送数据帧。"
+    }
+  ],
+  "summary": "为低速率、低功耗无线设备定义物理层与 MAC 层的标准。",
+  "description": "IEEE 802.15.4 面向的是数据很少、却要靠电池工作很久的无线设备，例如温湿度传感器和无线开关。它只定义最底下两层：物理层规定频段、调制等无线电参数，MAC 层规定帧格式和设备怎样共用信道。2024 年版的标题是 Low-Rate Wireless Networks，范围里还包括精密测距模式。\n\n## 工作方式\n\n设备分为功能完整和功能精简两类，后者可以做得更简单、更省电。网络可以带信标：协调器定期发出信标让大家同步，并能划出有保障的时隙；也可以不带信标，此时设备用 CSMA/CA，先听信道是否空闲再发送。\n\n以 RFC 4944 讨论的版本为例，物理层数据包最长只有 127 字节，而 IPv6 要求链路至少能承载 1280 字节，中间差距由 6LoWPAN 适配层通过分片和头部压缩来弥补。\n\n## 上层由别人定义\n\n多跳路由、设备配对、灯该怎么开，都不在这份标准里。Zigbee 和 Thread 都建立在它之上，却各自选择了不同的网络层，所以使用同一种射频芯片并不代表两种设备能够互通。\n\n它也不同于 Wi-Fi 所属的 802.11 系列：后者追求更高吞吐量，802.15.4 则以低速率换取低功耗和低复杂度。\n\n## 参考\n\n- [IEEE SA：IEEE 802.15.4-2024](https://standards.ieee.org/ieee/802.15.4/11041/)\n- [RFC 4944：Transmission of IPv6 Packets over IEEE 802.15.4 Networks](https://www.rfc-editor.org/rfc/rfc4944)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://standards.ieee.org/ieee/802.15.4/11041/",
+  "abstraction_level": "hardware",
+  "popular": 28
+}

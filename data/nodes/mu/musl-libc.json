@@ -1,0 +1,46 @@
+{
+  "id": "musl-libc",
+  "name": "musl",
+  "aliases": [
+    "musl C 标准库",
+    "musl libc"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "linux-gnu-ecosystem",
+    "container-ecosystem",
+    "embedded-ecosystem"
+  ],
+  "domains": [
+    "systems-programming"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "systems-and-networking-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "c-standard-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "posix",
+      "context": "除 ISO C 外，还实现 POSIX 规定的接口以及常见扩展。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "linux-kernel",
+      "context": "建立在 Linux 系统调用接口之上，不面向其他内核。"
+    }
+  ],
+  "summary": "面向 Linux、轻量且便于静态链接的 C 标准库。",
+  "description": "几乎每个 Linux 程序都要通过 C 库使用内核功能，如打开文件、分配内存、创建线程。多数桌面和服务器发行版使用 glibc，musl 则是另一种选择。它在 2011 年以现名首次发布，2012 年起采用 MIT 许可证，设计上重视简单、省资源和符合标准。\n\n## 特点\n\n- 适合静态链接：各部分耦合少，只带入用到的代码。官方称最小的静态程序可以不到 10 kB，且不依赖外部库文件，便于单文件部署。\n- 动态链接时，线程、数学函数和动态链接器都集中在一个共享库里。\n- 资源不足时尽量返回可处理的错误，而不是中途崩溃。\n\nmusl 的名声很大程度上来自容器：Alpine Linux 以它为 C 库，得到体积很小的基础镜像。\n\n## 与 glibc 的差异\n\n两者都实现标准接口，但在标准没有规定的地方行为可能不同：\n\n- musl 不支持延迟绑定，符号问题会更早暴露。\n- `dlclose` 不会真正卸载库。\n- 线程默认栈更小，递归较深或使用大数组的程序可能溢出，需要显式设置。\n\n此外，为 glibc 编译的二进制程序一般不能直接放到 musl 系统上运行。把应用换到 Alpine 镜像后出现莫名错误，常与这些差异有关，应重新编译并完整测试。musl 只面向 Linux 系统调用接口，也不包含 C++ 标准库。\n\n## 参考\n\n- [musl：About](https://musl.libc.org/about.html)\n- [musl 维基：Functional differences from glibc](https://wiki.musl-libc.org/functional-differences-from-glibc.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://musl.libc.org/",
+  "abstraction_level": "runtime_vm",
+  "popular": 31
+}

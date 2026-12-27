@@ -1,0 +1,59 @@
+{
+  "id": "arm-cortex-m",
+  "name": "Arm Cortex-M",
+  "aliases": [
+    "Cortex-M",
+    "Cortex-M 处理器系列",
+    "ARM Cortex-M 内核",
+    "Cortex-M 内核"
+  ],
+  "type": "architecture",
+  "ecosystems": [
+    "arm-ecosystem",
+    "embedded-ecosystem"
+  ],
+  "domains": [
+    "embedded-systems",
+    "computer-architecture"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "hardware-architecture-platform"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "arm",
+      "context": "各型号实现 Arm 架构中面向微控制器的 M 系列配置，如 Armv7-M 与 Armv8-M。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "arm-holdings",
+      "context": "由 Arm 设计内核，再授权给芯片厂商集成到各自的微控制器中。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "interrupt-handling",
+      "context": "内核自带嵌套向量中断控制器 NVIC，中断的优先级与嵌套由硬件管理。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "arm-trustzone",
+      "context": "基于 Armv8-M 架构的部分内核提供 TrustZone，用来隔离关键固件与普通应用。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "serial-wire-debug",
+      "context": "该系列微控制器普遍引出 SWDIO 与 SWCLK 两个引脚供下载和调试。"
+    }
+  ],
+  "summary": "Arm 面向微控制器设计的 32 位处理器内核系列。",
+  "description": "买到的 STM32 或其他品牌的单片机，厂商、外设各不相同，里面的处理器却常常是同一种，那就是 Cortex-M。Arm 只设计内核并对外授权，芯片公司再配上存储器和外设做成产品。因此“Cortex-M4”是内核型号，不是能直接买来焊上的芯片。\n\n## 与架构版本的对应\n\n- Armv6-M：M0、M0+，电路规模小，指令集精简。\n- Armv7-M：M3；M4 与 M7 增加了 DSP 指令，并可选配浮点单元。\n- Armv8-M：M23、M33，可选 TrustZone 安全隔离。\n- Armv8.1-M：M52、M55、M85，引入名为 Helium 的向量扩展，便于信号处理和小型机器学习。\n\n系列中的首款 M3 发布于 2004 年。它只支持 Thumb-2 指令，不执行传统的 32 位 ARM 指令。\n\n## 为什么好移植\n\n中断控制器 NVIC、系统节拍定时器 SysTick 等由架构统一规定，Arm 又提供 CMSIS 软件接口，换一家芯片时，内核相关的代码基本可以沿用，需要重写的主要是外设驱动。\n\n## 同门区分\n\nCortex-A 面向能运行 Linux、Android 的应用处理器，Cortex-R 面向高实时性场合。Cortex-M 没有前者那样完整的虚拟内存管理单元，通常运行裸机程序或实时操作系统。\n\n## 参考\n\n- [Arm：CMSIS-Core (Cortex-M)，含各内核与架构对应表](https://arm-software.github.io/CMSIS_6/latest/Core/index.html)\n- [Arm 社区：Armv6-M vs Armv7-M](https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/armv6-m-vs-armv7-m---unpacking-the-microcontrollers)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.arm.com/products/silicon-ip-cpu?families=cortex-m",
+  "abstraction_level": "hardware",
+  "popular": 50
+}

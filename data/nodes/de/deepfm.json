@@ -1,0 +1,57 @@
+{
+  "id": "deepfm",
+  "name": "DeepFM",
+  "display_primary": "DeepFM",
+  "display_secondary": "DeepFM 点击率预估模型",
+  "aliases": [
+    "DeepFM 点击率预估模型",
+    "深度因子分解机"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "recommender-systems",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "recommender-system-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "factorization-machine",
+      "context": "以因子分解机作为其中一路，用隐向量内积刻画两两特征的组合。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "multilayer-perceptron",
+      "context": "另一路把各字段的嵌入拼接后送入多层前馈网络，学习高阶特征组合。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "embeddings",
+      "context": "两路共用同一套特征嵌入，联合训练时同时接收低阶与高阶信号。"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "wide-and-deep",
+      "context": "承接 Wide & Deep 的双路联合训练结构，把需要人工交叉特征的线性部分换成因子分解机，并让两路共享输入。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "feature-interaction",
+      "context": "由因子分解机部分学习低阶交叉、深度网络部分学习高阶交叉，两部分共享输入。"
+    }
+  ],
+  "summary": "并联因子分解机与深度网络、共享嵌入的点击率预估模型。",
+  "description": "DeepFM 是 2017 年提出的点击率预估模型，论文作者来自哈尔滨工业大学深圳研究生院和华为诺亚方舟实验室。它针对的麻烦是：低阶特征组合（如“应用类别 × 时间”）和高阶组合都有用，可当时的模型要么偏向一头，要么需要专家手工设计交叉特征。\n\n## 结构\n\n输入是用户、物品、上下文等稀疏字段，先各自映射成长度相同的嵌入向量。随后分成两路。FM 一路计算一阶项和两两嵌入的内积，负责低阶组合；深度一路把所有嵌入拼起来送进前馈网络，负责高阶组合。两路输出相加，经 sigmoid 函数得到点击概率。\n\n## 与 Wide & Deep 的关系\n\nWide & Deep 的宽部分是线性模型，效果依赖人工写好的交叉特征，而且两部分的输入不同。DeepFM 用 FM 取代宽部分，并让两路共用同一份原始输入和嵌入，既省去特征工程，也不需要像 FNN 那样先用 FM 预训练。\n\n## 怎么看它\n\nDeepFM 是一种网络结构，不是可安装的软件，各框架中的实现细节可能不同。论文报告它在 Criteo 公开数据和一份公司内部数据上优于所比较的基线，但这不意味着换到任何业务都占优；特征质量、样本量和调参常常比选哪一种结构更影响结果。\n\n## 参考\n\n- [Guo 等：DeepFM: A Factorization-Machine based Neural Network for CTR Prediction](https://arxiv.org/abs/1703.04247)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 32
+}

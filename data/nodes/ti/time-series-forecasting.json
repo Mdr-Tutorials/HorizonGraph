@@ -1,0 +1,36 @@
+{
+  "id": "time-series-forecasting",
+  "name": "Time Series Forecasting",
+  "aliases": [
+    "时间序列预测",
+    "时序预测",
+    "Time-Series Forecasting"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "machine-learning",
+    "statistics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "machine-learning-method"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cross-validation",
+      "context": "采用滚动起点的变体：只用过去训练、向后评估，再逐步推进预测起点。"
+    }
+  ],
+  "summary": "根据按时间排列的历史观测，预测未来取值及其不确定性。",
+  "description": "明天的用电量、下个月的销量、下一小时的服务器负载，都要从过去的记录推断未来。时间序列预测与普通回归的主要差别在于观测有先后：相邻时刻往往相关，还可能含有趋势、季节性和节假日影响，样本不能随意打乱。\n\n## 方法谱系\n\n- 基准法：直接沿用上一个值或去年同期的值。复杂模型若赢不过它，就没有使用的必要。\n- 统计模型：指数平滑、ARIMA 等，参数少，适合单条或较短的序列。\n- 机器学习：把滞后值和日历信息做成特征，交给梯度提升树或神经网络，可在多条序列上共同训练。\n- 时序基础模型：先在大量序列上预训练，再直接预测新序列。Google Research 的 TimesFM 是一例，论文报告它在多个公开数据集上的零样本精度接近针对各数据集单独训练的监督模型。\n\n## 评估要点\n\n验证时必须只用过去预测未来，随机划分会把未来信息泄漏给模型。常用做法是让预测起点逐步向后滚动，每次重新评估。除了单一数值，还应给出预测区间，因为决策往往取决于最坏会差多少。\n\n预测外推的是历史规律。遇到政策变化或突发事件，规律本身改变，再精细的模型也可能失灵。\n\n## 参考\n\n- [Petropoulos 等：Forecasting: theory and practice](https://arxiv.org/abs/2012.03854)\n- [Das 等：A decoder-only foundation model for time-series forecasting](https://arxiv.org/abs/2310.10688)\n- [Google Research：TimesFM 代码仓库](https://github.com/google-research/timesfm)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 48
+}

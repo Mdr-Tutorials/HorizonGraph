@@ -1,0 +1,42 @@
+{
+  "id": "sift-algorithm",
+  "name": "Scale-Invariant Feature Transform",
+  "abbreviation": "SIFT",
+  "aliases": [
+    "尺度不变特征变换",
+    "SIFT",
+    "SIFT 特征",
+    "SIFT 算法"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "computer-vision"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "computer-vision-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "gradient-mathematics",
+      "context": "统计关键点周围像素的梯度方向与强度，据此确定主方向并构造描述子。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "kd-tree",
+      "context": "匹配阶段采用 Best-Bin-First，即改变搜索次序的近似 k-d 树查找。"
+    }
+  ],
+  "summary": "检测图像局部关键点，并生成对缩放和旋转稳定的描述子。",
+  "description": "同一座建筑，一张远拍、一张近拍还歪着头，怎样确认两张照片里哪些点是同一处？逐像素比较行不通。David Lowe 提出的 SIFT 先找出容易重复定位的点，再为每个点写一份“指纹”，靠指纹完成匹配。\n\n## 四个阶段\n\n1. 尺度空间极值检测：把图像做不同程度的模糊并相减（高斯差分），在位置和尺度上同时寻找极值；\n2. 关键点定位：拟合精确位置，剔除对比度低或仅位于边缘上的不稳定点；\n3. 方向分配：按局部梯度确定主方向，后续计算都以它为参照，从而抵消旋转；\n4. 生成描述子：统计 4×4 个小区域、每区 8 个方向的梯度直方图，得到 128 维向量。\n\n匹配时，Lowe 建议比较最近邻与次近邻的距离，比值大于 0.8 就舍弃，这样能去掉大量误配。\n\n## 适用范围\n\n它对缩放和旋转保持不变，对光照与视角变化只是部分稳定，视角偏转过大时匹配率会明显下降。美国专利 US6711293B1 归不列颠哥伦比亚大学所有，预计到期日为 2020 年 3 月，此前的商业使用需要考虑授权。\n\nSIFT 描述的是局部外观，本身不知道物体是什么；在识别任务上，学习得到的特征已大多取代它，但在图像拼接和三维重建中仍有使用。\n\n## 参考\n\n- [Lowe：Distinctive Image Features from Scale-Invariant Keypoints](https://people.eecs.berkeley.edu/~malik/cs294/lowe-ijcv04.pdf)\n- [Google Patents：US6711293B1](https://patents.google.com/patent/US6711293B1/en)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 35
+}

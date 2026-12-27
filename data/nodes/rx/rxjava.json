@@ -1,0 +1,52 @@
+{
+  "id": "rxjava",
+  "name": "RxJava",
+  "aliases": [
+    "RxJava 响应式库",
+    "Reactive Extensions for the JVM",
+    "ReactiveX Java"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "jvm-ecosystem",
+    "android-ecosystem"
+  ],
+  "domains": [
+    "mobile-app-development",
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "systems-and-networking-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "reactive-programming",
+      "context": "把异步事件表示为可观察序列，再用操作符声明式地组合。"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "jvm"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "observer-pattern",
+      "context": "在观察者模式上补充完成、出错信号以及序列操作符。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "backpressure",
+      "context": "Flowable 类型允许下游按处理能力向上游请求数据。"
+    }
+  ],
+  "summary": "ReactiveX 在 JVM 上的实现，用可观察序列组合异步事件。",
+  "description": "一次搜索框输入可能牵涉防抖、网络请求、取消旧结果和切回主线程。用回调层层嵌套很难读，RxJava 把每一步都看成事件序列上的操作，用一条链写完。\n\n## 从观察者到序列\n\n它扩展了观察者模式：除了“有新数据”，还规定序列怎样正常结束、怎样报告错误。`map`、`flatMap`、`debounce` 等操作符负责变换与组合，`subscribeOn` 和 `observeOn` 通过调度器指定工作所在线程，安卓主线程的调度器由配套库提供。\n\n## 选对类型\n\n数据量小或来自界面事件时用 Observable；上游可能快于下游时用 Flowable，它遵循 Reactive Streams 约定并支持背压。只有一个结果用 Single，可能没有结果用 Maybe，只关心成败用 Completable。\n\n## 版本与现状\n\n3.x 要求 Java 8 以上或 Android API 21 以上。仓库中的 4.x 分支改以更新的 Java 为基线，写作本条时尚未发布正式版，新旧版本包名不同，不能简单替换。\n\nReactiveX 是一族跨语言库，RxJS、RxSwift 等共享相近的概念与操作符名。新的 Kotlin 项目也常选协程与 Flow；RxJava 的难点主要在操作符数量多、调用栈难读，以及忘记释放订阅造成泄漏。\n\n## 参考\n\n- [ReactiveX/RxJava 3.x 分支说明](https://github.com/ReactiveX/RxJava/tree/3.x)\n- [ReactiveX/RxJava 仓库（4.x 开发分支）](https://github.com/ReactiveX/RxJava)\n- [RxJava Wiki：Backpressure](https://github.com/ReactiveX/RxJava/wiki/Backpressure)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/ReactiveX/RxJava",
+  "abstraction_level": "framework_library",
+  "popular": 32
+}

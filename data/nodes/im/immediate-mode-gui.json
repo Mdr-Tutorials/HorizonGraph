@@ -1,0 +1,34 @@
+{
+  "id": "immediate-mode-gui",
+  "name": "Immediate Mode GUI",
+  "abbreviation": "IMGUI",
+  "aliases": [
+    "即时模式图形界面",
+    "即时模式 GUI",
+    "立即模式图形界面",
+    "IMGUI"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "graphics_gaming",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "desktop-application-development",
+    "game-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "desktop-interface-concept"
+    }
+  ],
+  "summary": "由应用持有状态、每次更新时用代码重新声明控件的界面范式。",
+  "description": "即时模式图形界面（IMGUI）是一种界面 API 的设计方式。应用在更新界面时直接调用“画一个按钮”“画一个滑块”之类的函数，函数当场返回用户是否点击或改动了数值。应用不需要创建按钮对象、保存引用，也不用注册回调。\n\n## 与保留模式的差别\n\n保留模式的工具包会长期保存一棵控件树。数据变化后，应用要找到对应控件并更新；数据与界面各有一份状态，漏掉同步就会显示错误。即时模式让应用数据成为唯一依据：菜单项能不能点，直接在调用时用当前条件算出来。这样写调试面板、关卡编辑器之类频繁变动的工具很省事。\n\nCasey Muratori 在 2002 年开发工具时采用了这一思路并为其命名，2005 年又公开视频作了讲解。Dear ImGui 是知名的实现；Unity 编辑器扩展所用的 IMGUI 通过 OnGUI 函数工作，也属此类。\n\n## 常见误解\n\n- “即时”说的是接口，不是立即把每个图形送往显卡。库可以先收集绘制数据，再合批渲染。\n- 库内部仍可保存焦点、滚动位置等状态，范式只要求减少应用与界面之间的重复状态。\n- 它不必然要求每秒重绘几十次，刷新策略由实现决定。\n\n复杂排版、无障碍访问和精细的视觉设计，通常仍是成熟保留模式工具包的长项。面向玩家的界面，Unity 也建议改用其他 UI 系统。\n\n## 参考\n\n- [Casey Muratori：Immediate-Mode Graphical User Interfaces](https://caseymuratori.com/blog_0001)\n- [Dear ImGui Wiki：About the IMGUI paradigm](https://github.com/ocornut/imgui/wiki/About-the-IMGUI-paradigm)\n- [Unity 手册：IMGUI 简介](https://docs.unity3d.com/Manual/GUIScriptingGuide.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 24
+}

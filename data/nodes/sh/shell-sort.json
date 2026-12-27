@@ -1,0 +1,40 @@
+{
+  "id": "shell-sort",
+  "name": "Shell Sort",
+  "aliases": [
+    "希尔排序",
+    "缩小增量排序",
+    "Shellsort",
+    "Diminishing Increment Sort"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "data-structures-and-algorithms"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "algorithm"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "sorting-algorithm"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "insertion-sort",
+      "context": "每一轮都对相距 h 的元素子序列执行插入排序，最后一轮即普通插入排序。"
+    }
+  ],
+  "summary": "先按较大间隔分组做插入排序，再逐步缩小间隔到 1 的排序算法。",
+  "description": "插入排序每次只把元素移动一格，若最小值在末尾，就要一路挪到最前。希尔排序让元素先进行远距离移动：取一个间隔 h，把相距 h 的元素视为一组，各组分别做插入排序；然后缩小 h 重复，最后以 h=1 收尾。到最后一轮时数组已大致有序，而插入排序恰好擅长处理这种输入。\n\nDonald L. Shell 于 1959 年发表了这一方法。它原地进行、代码很短，但相等元素可能被分到不同组里而改变先后，因此不稳定。\n\n## 性能取决于间隔序列\n\n算法的比较次数由间隔序列决定，不同序列差别很大。Shell 最初建议的 2 的幂在最坏情况下仍是平方级；1、3、7、15 这类序列可降到 O(N^1.5)，Sedgewick 在 1982 年给出 O(N^(4/3)) 的序列，Pratt 的序列能达到 O(N log² N)，不过轮数较多。已知的下界结果表明，只用 O(log N) 个间隔时达不到 O(N log N)。\n\n所以笼统地说“希尔排序的复杂度是某个值”并不严谨，应同时写明所用的序列。在通用排序库中，它已多让位于快速排序和归并排序的改进版，但在代码体积受限、不便使用递归或额外内存的环境里仍有用处。\n\n## 参考\n\n- [Sedgewick：Analysis of Shellsort and Related Algorithms](https://sedgewick.io/wp-content/themes/sedgewick/papers/1996Shellsort.pdf)\n- [Princeton Algorithms 4e：Elementary Sorts](https://algs4.cs.princeton.edu/21elementary/)\n- [NIST 算法与数据结构词典：Shell sort](https://xlinux.nist.gov/dads/HTML/shellsort.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 44
+}

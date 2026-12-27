@@ -1,0 +1,57 @@
+{
+  "id": "highs-solver",
+  "name": "HiGHS",
+  "aliases": [
+    "HiGHS 开源求解器",
+    "HiGHS 线性优化求解器"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "ai_data_science",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "mathematical-optimization",
+    "operations-research"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-data-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "linear-programming",
+      "context": "求解大规模稀疏线性规划，是其最核心的功能。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "quadratic-programming",
+      "context": "支持目标为凸二次函数、变量连续的二次规划模型。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "simplex-method",
+      "context": "求解线性规划时默认采用对偶单纯形法。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "interior-point-method",
+      "context": "提供 IPX 与 HiPO 两个内点法求解器，后者可并行。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "branch-and-cut",
+      "context": "混合整数规划由支持多线程的分支切割求解器处理。"
+    }
+  ],
+  "summary": "求解大规模稀疏线性、混合整数和凸二次规划的开源优化库。",
+  "description": "HiGHS 是一套用 C++11 编写的开源优化软件，处理大规模稀疏的线性规划（LP）、混合整数规划（MIP）和凸二次规划（QP）。它采用 MIT 许可证，核心没有第三方依赖，既能作为独立程序读取 MPS、LP 模型文件，也能通过 C、C#、Fortran、Julia、Python 等接口嵌入其他软件。\n\n## 内部算法\n\n对线性规划，它实现了单纯形法、内点法和一阶的原始对偶混合梯度法（PDLP），默认使用对偶单纯形法。单纯形法给出可行域的一个顶点，修改模型后还能从原来的最优基继续求解。PDLP 可以在 GPU 上运行，官方也说明它在 CPU 上通常不如前两类方法。混合整数规划则由分支切割求解器完成。\n\n## 适用边界\n\n二次规划只接受凸问题，并且不能含有整数变量；一般非线性约束不在支持范围内。HiGHS 负责求解而不负责建模语言，实际项目中常由 JuMP、PuLP 等工具把模型传给它。需要跟踪数值结果时，应同时查看返回的模型状态，而不是只读取变量的值。\n\n## 参考\n\n- [HiGHS：项目主页](https://highs.dev/)\n- [HiGHS Documentation：About](https://ergo-code.github.io/HiGHS/stable/)\n- [HiGHS Documentation：Solvers](https://ergo-code.github.io/HiGHS/stable/solvers/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://highs.dev/",
+  "abstraction_level": "framework_library",
+  "popular": 32
+}

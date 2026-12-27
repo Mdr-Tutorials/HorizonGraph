@@ -1,0 +1,33 @@
+{
+  "id": "convention-over-configuration",
+  "name": "Convention over Configuration",
+  "abbreviation": "CoC",
+  "aliases": [
+    "约定优于配置",
+    "约定大于配置",
+    "惯例优于配置"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "devops_tooling",
+    "modern-web-frameworks-ecosystem"
+  ],
+  "domains": [
+    "software-design",
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "software-design-principle"
+    }
+  ],
+  "summary": "以合理默认约定代替逐项配置，仅在偏离约定时显式声明。",
+  "description": "许多项目的配置其实千篇一律：主键叫什么、源码放哪里、类与表如何对应。约定优于配置的思路是由框架先定好默认答案，开发者照做就不必写配置，只有不符合约定时才需要声明。\n\n## 三个常见例子\n\n- Rails 的 Active Record 会把名为 Book 的模型对应到 books 表，并默认以 id 列为主键；需要时也可以覆盖命名规则。\n- Maven 直接从 src/main/java 和 src/test/java 构建，熟悉一个项目的人很容易看懂另一个。\n- Spring Boot 根据类路径上的依赖推断配置，例如发现 HSQLDB 且没有自定义数据库连接时，自动配置一个内存数据库；开发者定义自己的数据源后，默认配置便会退让。\n\n## 代价\n\n约定把信息从文件挪到了人的脑子里。新手看到程序能运行，却未必知道是哪条规则起了作用，排查问题时更像在猜测。因此好的实现应当文档清楚、可以覆盖，并能解释当前生效的配置，比如 Spring Boot 的 --debug 选项会输出条件评估报告。\n\n它不是取消配置，也不等于“零配置”。真正考验人的，是判断什么时候确有必要偏离约定。\n\n## 参考\n\n- [Rails Guides：Active Record Basics](https://guides.rubyonrails.org/active_record_basics.html)\n- [Maven：Standard Directory Layout](https://maven.apache.org/guides/introduction/introduction-to-the-standard-directory-layout.html)\n- [Spring Boot：Auto-configuration](https://docs.spring.io/spring-boot/reference/using/auto-configuration.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 48
+}

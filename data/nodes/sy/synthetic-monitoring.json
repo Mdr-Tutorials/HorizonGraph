@@ -1,0 +1,38 @@
+{
+  "id": "synthetic-monitoring",
+  "name": "Synthetic Monitoring",
+  "aliases": [
+    "合成监控",
+    "拨测",
+    "主动拨测",
+    "模拟监控",
+    "Synthetic Testing"
+  ],
+  "type": "concept",
+  "domains": [
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "headless-browser",
+      "context": "需要检查完整页面流程时，脚本常在无头浏览器中打开页面并操作。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "browser-automation",
+      "context": "用自动化脚本重复登录、搜索、下单等关键步骤，检验流程是否仍然可用。"
+    }
+  ],
+  "summary": "用脚本定时模拟用户访问，主动检查服务可用性与性能的监控方式。",
+  "description": "网站在深夜出了故障，若没有用户访问，靠真实流量的监控可能毫无察觉。合成监控不等用户上门，而是由探测程序按计划主动访问，国内常称“拨测”。\n\n## 检查什么\n\n简单的检查只向某个地址发请求，看状态码、响应时间和证书有效期。复杂一些的会运行脚本，模拟登录、搜索、结账等完整流程，常借助无头浏览器完成。探测点可以分布在不同地区，以区分服务整体故障和局部网络问题。\n\n它属于黑盒监控：从外部观察系统的表现，不要求在代码中埋点。因为环境、步骤和频率都由自己设定，前后结果容易比较，适合发现版本更新带来的性能回退。\n\n## 看不到什么\n\n脚本只走预先写好的路径，没有覆盖的功能坏了也不会报警。固定环境也代表不了用户各异的设备和网络，所以它通常与真实用户监控配合：一个回答“现在能不能用”，一个回答“用户实际感受如何”。\n\n## 实施提醒\n\n- 页面改版会让脚本失效，需要随产品一起维护。\n- 测试账号和订单要与真实业务数据隔开，避免污染统计。\n- 单次失败可能只是网络抖动，可要求多个探测点同时失败再告警。\n\nAWS 把这类探测脚本叫 canary，与逐步放量的“金丝雀发布”不是一回事。\n\n## 参考\n\n- [MDN 术语：Synthetic monitoring](https://developer.mozilla.org/en-US/docs/Glossary/Synthetic_monitoring)\n- [Amazon CloudWatch：Synthetics canaries](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Synthetics_Canaries.html)\n- [Grafana Cloud：Synthetic Monitoring](https://grafana.com/docs/grafana-cloud/observe-and-act/testing/synthetic-monitoring/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "popular": 20
+}

@@ -1,0 +1,33 @@
+{
+  "id": "thread-local-storage",
+  "name": "Thread-Local Storage",
+  "aliases": [
+    "线程局部存储",
+    "线程本地存储",
+    "线程本地变量",
+    "ThreadLocal"
+  ],
+  "abbreviation": "TLS",
+  "type": "concept",
+  "ecosystems": [
+    "native-cpp-ecosystem",
+    "jvm-ecosystem"
+  ],
+  "domains": [
+    "systems-programming"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "concurrency-theory"
+    }
+  ],
+  "summary": "让同一变量在每个线程中各有一份独立实例的机制。",
+  "description": "同一进程的线程共享全局变量和静态变量，而有些数据虽然写成全局形式，语义上却只属于当前线程，例如 C 库的 `errno`。线程局部存储让这样的变量在每个线程里各有一份：代码写法相同，读写到的却是自己的副本。\n\n## 使用方式\n\n- C++11 提供 `thread_local` 关键字，GCC 另有扩展 `__thread`。\n- Windows 提供按索引存取的 TLS 接口，进程先申请索引，各线程再在自己的槽位中存放数据。\n- Java 用 `ThreadLocal` 类实现，常见用途是保存用户标识或事务标识。\n\n## 底层如何实现\n\n在 ELF 平台上，带初值的线程局部变量放在 `.tdata` 节，未初始化的放在 `.tbss` 节。`.tdata` 只作为初始化模板，每创建一个线程就复制出一份新内存。编译器、链接器、动态装载器和线程库要相互配合；静态访问模型更快，但不能引用程序启动后才动态装入的库里的线程局部变量。\n\n## 容易误解之处\n\n线程局部并不等于访问受保护：在 GCC 中，变量地址可以交给其他线程使用，而线程结束后，指向其线程局部变量的指针随即失效。在线程池里，线程会被反复使用，上一个任务留下的值可能被下一个任务看到，用完应当清理。\n\n缩写 TLS 与传输层安全协议（Transport Layer Security）相同，两者没有关系。\n\n## 参考\n\n- [GCC：Thread-Local Storage](https://gcc.gnu.org/onlinedocs/gcc/Thread-Local.html)\n- [Ulrich Drepper：ELF Handling For Thread-Local Storage（PDF）](https://www.akkadia.org/drepper/tls.pdf)\n- [Microsoft Learn：Thread Local Storage](https://learn.microsoft.com/en-us/windows/win32/procthread/thread-local-storage)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "runtime_vm",
+  "popular": 32
+}

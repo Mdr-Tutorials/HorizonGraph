@@ -1,0 +1,56 @@
+{
+  "id": "crystal-lang",
+  "name": "Crystal",
+  "aliases": [
+    "Crystal 语言",
+    "Crystal 编程语言",
+    "crystal-lang"
+  ],
+  "type": "language",
+  "ecosystems": [
+    "llvm-ecosystem"
+  ],
+  "domains": [
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "general-purpose-language"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "type-inference",
+      "context": "多数局部变量和方法参数无需标注，由编译器推断类型。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "communicating-sequential-processes",
+      "context": "纤程之间通过通道传递数据来协作。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "union-type",
+      "context": "变量可能持有多种类型时，编译器自动给出联合类型。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "llvm",
+      "context": "编译器以 LLVM 完成优化和目标代码生成。"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "ruby",
+      "context": "官方说明其语法受 Ruby 启发，但改为静态检查并编译执行。"
+    }
+  ],
+  "summary": "语法近似 Ruby、带静态类型检查并编译为本机代码的通用语言。",
+  "description": "Ruby 读写顺手，但类型错误要到运行时才暴露，执行也需要解释器。Crystal 想保留相近的书写体验，同时在编译期检查类型，并生成本机可执行文件。它是一门独立的语言，不是 Ruby 的编译器，现有 Ruby 程序和 gem 通常不能直接拿来用。\n\n## 类型系统\n\n大多数地方不必写类型，编译器会自行推断。一个变量在不同分支得到不同类型时，它的类型就是联合类型，例如 String | Nil。空值由此进入类型检查：在没有排除 Nil 之前调用字符串的方法，编译不会通过；经过条件判断后，编译器会在相应分支中自动收窄类型。\n\n## 并发与互操作\n\n并发单位是由运行时调度的轻量纤程，纤程之间用通道通信。默认情况下它们在一个线程上轮流执行，只有并发而没有并行；需要利用多核时，可以调整默认执行上下文的并行度，或另建并行上下文。调用 C 库只需声明函数签名，不用编写胶水代码。元编程由宏完成，在编译期展开。\n\n内存由保守式的 Boehm 垃圾回收器管理。它的库和用户规模远小于 Ruby，选型时应先确认所需的依赖是否已有可用的实现。\n\n## 参考\n\n- [Crystal 官网](https://crystal-lang.org/)\n- [Crystal 文档：Required libraries（LLVM 与 Boehm GC）](https://crystal-lang.org/reference/latest/man/required_libraries.html)\n- [Crystal 博客：Releasing Execution Contexts](https://crystal-lang.org/2026/07/12/releasing-execution-contexts/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://crystal-lang.org/",
+  "abstraction_level": "application_tool",
+  "popular": 26
+}

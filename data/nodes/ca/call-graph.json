@@ -1,0 +1,45 @@
+{
+  "id": "call-graph",
+  "name": "Call Graph",
+  "aliases": [
+    "调用图",
+    "函数调用图"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "language-tooling",
+    "compilers"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "language-tooling-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "directed-graph",
+      "context": "是以函数为节点、以调用关系为有向边的图，边上还可标注调用点。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "static-analysis",
+      "context": "不运行程序时，需要靠静态分析推断每个调用点可能到达的函数。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "interprocedural-analysis",
+      "context": "理解函数之间的可达关系后，才能讨论信息如何跨越函数边界传播。"
+    }
+  ],
+  "summary": "以函数为节点、调用关系为边，描述程序中谁可能调用谁的有向图。",
+  "description": "调用图是描述函数间调用关系的有向图：节点代表函数，从 A 指向 B 的边表示 A 可能调用 B。边通常还带有调用点信息，因此同一对函数之间可以有多条边。它常用来判断某个函数是否可达、修改会波及哪里，以及性能开销从哪条调用路径而来。\n\n## 静态与动态\n\n静态调用图由分析源码或中间表示得到。直接调用容易确定，难点在接口方法、虚函数和函数指针，因为同一个调用点可能对应多个目标。如果图覆盖了程序所有可能执行中的调用，就称它是可靠的（sound）；在可靠的前提下，多余的边越少越精确。Go 的 callgraph 工具提供 static、CHA、RTA、VTA 四种算法，对动态调用的处理依次更精确，计算代价也随之上升；其中只看静态调用的 static 并不可靠。\n\n动态调用图来自实际运行。例如 gprof 的调用图报告会列出每个函数连同其子调用花费的时间，但只反映那一次运行走过的路径。\n\n## 易混概念\n\n控制流图描绘单个函数内部基本块之间的跳转，调用栈则是某一时刻尚未返回的调用序列。调用图不表示先后顺序，图中存在一条边也不保证该调用一定发生。\n\n## 参考\n\n- [Go Packages：callgraph package](https://pkg.go.dev/golang.org/x/tools/go/callgraph)\n- [golang/tools：callgraph 命令源码与用法说明](https://github.com/golang/tools/blob/master/cmd/callgraph/main.go)\n- [GNU gprof：Call Graph](https://sourceware.org/binutils/docs/gprof/Call-Graph.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 40
+}

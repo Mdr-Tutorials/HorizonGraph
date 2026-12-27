@@ -1,0 +1,43 @@
+{
+  "id": "probabilistic-graphical-model",
+  "name": "Probabilistic Graphical Model",
+  "abbreviation": "PGM",
+  "aliases": [
+    "概率图模型",
+    "图模型（概率）",
+    "结构化概率模型",
+    "Graphical Model (Probability)"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "machine-learning",
+    "statistics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "statistical-method"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "graph-theory",
+      "context": "以顶点、边、团和分离等图论概念表达变量间的依赖与条件独立。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "probability-distribution",
+      "context": "把多个随机变量的联合分布分解为定义在局部变量上的因子。"
+    }
+  ],
+  "summary": "用图表示随机变量间依赖关系，把复杂联合分布拆成局部因子的框架。",
+  "description": "概率论能描述不确定性，图论擅长表达“谁和谁有关”，概率图模型把两者合到一起。节点是随机变量，边是直接的依赖；图上缺少的边意味着某种条件独立。正因为有这些缺失的边，庞大的联合分布才能写成许多小因子的乘积，存储、估计和计算都随之变得可行。\n\n## 两大类\n\n**有向图**的代表是贝叶斯网络，每个因子是一个条件概率，适合表达有先后顺序的生成过程。\n\n**无向图**的代表是马尔可夫随机场，因子只表示一组变量取值的相容程度，不必是概率，所以要除以一个归一化常数，也就是配分函数。它适合没有天然方向的关系，例如图像中相邻像素趋于同类。代价是配分函数要对所有取值组合求和，通常很难算。\n\n两类各有对方无法准确表达的独立关系，谁也不能完全取代谁。\n\n## 三类任务\n\n- **表示**：选什么图、什么因子。\n- **推断**：已知部分变量，求其余变量的概率或最可能取值。一般情况下精确推断是 NP 难的，常用采样或变分近似。\n- **学习**：从数据估计参数乃至图结构。\n\n隐马尔可夫模型、条件随机场都可以纳入这个框架。\n\n名称里的“图”指数学上的顶点与边，不是统计图表。它也不同于图神经网络：后者对图结构数据做可学习的计算，边不必具有概率含义。\n\n## 参考\n\n- [Stanford CS228 讲义：Introduction](https://ermongroup.github.io/cs228-notes/preliminaries/introduction/)\n- [Stanford CS228 讲义：Markov random fields](https://ermongroup.github.io/cs228-notes/representation/undirected/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 28
+}

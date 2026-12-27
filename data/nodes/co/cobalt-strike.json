@@ -1,0 +1,57 @@
+{
+  "id": "cobalt-strike",
+  "name": "Cobalt Strike",
+  "display_primary": "Cobalt Strike",
+  "display_secondary": "红队对抗模拟平台",
+  "aliases": [
+    "Cobalt Strike 红队平台",
+    "CobaltStrike"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "security-and-network-tool"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "lateral-movement",
+      "context": "模拟入侵者利用已取得的凭据和信任关系，从一台主机扩展到内网其他主机。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "mimikatz",
+      "context": "可调用 Mimikatz 的能力获取 Windows 凭据，用于后渗透阶段的演练。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "metasploit",
+      "context": "能与 Metasploit 配合使用，衔接漏洞利用与后续控制。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "command-and-control",
+      "context": "自带可封装在 HTTP、HTTPS 或 DNS 中的控制协议，用于红队演练。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "process-injection",
+      "context": "可把多种载荷注入操作者选定的进程，ATT&CK 将其列为该技术的使用实例。"
+    }
+  ],
+  "summary": "商业红队工具，用于在授权演练中模拟攻击者入侵后的行为。",
+  "description": "Cobalt Strike 是一款商业的对抗模拟软件，供获得授权的红队和渗透测试人员使用。漏洞扫描回答“哪里有洞”，它关心的则是另一件事：假如攻击者已经进入内网，防守方能不能发现并处置。该软件由 Raphael Mudge 创建，其公司 Strategic Cyber 成立于 2012 年；2020 年产品被 HelpSystems（现名 Fortra）收购。\n\n## 组成与工作方式\n\n核心是名为 Beacon 的载荷。它在受控主机上运行，按设定的间隔经 DNS、HTTP 或 HTTPS 与控制端联系，领取任务并回传结果，通信节奏刻意放慢以模仿真实威胁。操作者可以通过可塑的通信配置改变流量外观，用来检验检测规则是否只认固定特征。工具还会记录活动时间线，方便演练后与防守方逐项对照。\n\n## 双重用途\n\n正因为贴近真实攻击，它也被犯罪团伙和间谍组织滥用，MITRE ATT&CK 列出了数十个使用过它的攻击组织。防守方发现 Beacon 迹象时，应先核实是否存在经过批准的演练，再按入侵事件处置。检测上不能只依赖默认特征，还要结合进程注入、异常的周期性外联和横向移动等行为。未经书面授权在他人系统上使用，在许多法域构成违法。\n\n## 参考\n\n- [Cobalt Strike 用户指南：Welcome to Cobalt Strike](https://hstechdocs.helpsystems.com/manuals/cobaltstrike/current/userguide/content/topics/welcome_main.htm)\n- [MITRE ATT&CK：Cobalt Strike（S0154）](https://attack.mitre.org/software/S0154/)\n- [Fortra：收购 Cobalt Strike 新闻稿](https://www.fortra.com/about/newsroom/helpsystems-acquires-cobalt-strike-expand-core-security-business)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://www.cobaltstrike.com/",
+  "abstraction_level": "application_tool",
+  "popular": 30
+}

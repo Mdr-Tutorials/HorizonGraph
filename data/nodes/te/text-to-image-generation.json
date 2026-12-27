@@ -1,0 +1,61 @@
+{
+  "id": "text-to-image-generation",
+  "name": "Text-to-Image Generation",
+  "aliases": [
+    "文生图",
+    "文本生成图像",
+    "文本到图像生成",
+    "文字生成图片",
+    "Text-to-Image",
+    "T2I"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "open-source-ai-ecosystem"
+  ],
+  "domains": [
+    "computer-vision",
+    "deep-learning",
+    "digital-content-creation"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "generative-ai",
+      "context": "限定为以自然语言描述为输入、以图像为输出的生成任务。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "diffusion-model",
+      "context": "Imagen、Stable Diffusion 等系统以文本条件引导去噪来生成图像。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "generative-adversarial-network",
+      "context": "2016 年前后的早期研究用文本条件生成对抗网络合成花鸟图像。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "prompt-engineering",
+      "context": "通过调整描述中的主体、构图与风格措辞来控制输出。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "frechet-inception-distance",
+      "context": "论文常报告 FID 来比较不同文生图模型输出与真实图像的分布差距，但它不衡量图文是否一致。"
+    }
+  ],
+  "summary": "根据自然语言描述自动生成相应图像的任务。",
+  "description": "输入“雨夜街角的红色电话亭”，得到一张此前不存在的图片，这就是文生图。它与图片搜索不同：搜索返回已有图像，文生图则由模型合成新的像素。系统通常包含两部分，一部分把文字编码成向量，另一部分在这些向量的引导下产生图像。\n\n## 路线演变\n\n- 生成对抗网络：Reed 等人 2016 年的工作能按描述生成花卉和鸟类图像。\n- 自回归：OpenAI 2021 年的论文把文本与图像都切成 token，用 Transformer 依次预测，未针对评测数据集训练也能取得有竞争力的结果。\n- 扩散模型：Imagen 等系统由文本条件引导去噪。其作者发现，加大文本编码器带来的改善比加大图像模型更明显，说明“读懂描述”与“画得逼真”同样重要。\n\n## 怎样评价\n\n需要分别看两件事：图像是否逼真，内容是否符合文字。FID 一类指标只能给出整体印象，GenEval 则用目标检测器核对物体是否齐全、数量和相对位置是否正确，再用另一个视觉模型判断颜色。它的测试显示，空间关系以及“哪个属性属于哪个物体”仍是普遍弱点。\n\n## 需要留意\n\n描述没有写明的部分由模型按训练数据的习惯补全，偏见和刻板印象会随之出现。生成结果逼真并不表示内容真实，也可能被用来制造误导信息；作品的版权归属因法域而异，没有统一答案。\n\n## 参考\n\n- [Ramesh 等：Zero-Shot Text-to-Image Generation](https://arxiv.org/abs/2102.12092)\n- [Saharia 等：Imagen](https://arxiv.org/abs/2205.11487)\n- [Ghosh 等：GenEval](https://arxiv.org/abs/2310.11513)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 76
+}

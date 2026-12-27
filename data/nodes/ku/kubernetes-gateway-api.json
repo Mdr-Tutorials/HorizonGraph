@@ -1,0 +1,46 @@
+{
+  "id": "kubernetes-gateway-api",
+  "name": "Kubernetes Gateway API",
+  "aliases": [
+    "Kubernetes 网关 API",
+    "Gateway API",
+    "K8s Gateway API"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "kubernetes-ecosystem"
+  ],
+  "domains": [
+    "containerization",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "container-specification"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "kubernetes"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "kubernetes-ingress",
+      "context": "官方称其为 Ingress 等接口的下一代，把过去依赖注解的路由能力写进了标准字段。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "custom-resource-definition",
+      "context": "GatewayClass、Gateway、HTTPRoute 等类型以自定义资源形式安装，不随集群默认提供。"
+    }
+  ],
+  "summary": "Kubernetes 官方的流量路由规范，按角色拆分网关与路由资源。",
+  "description": "Gateway API 是 Kubernetes 官方项目制定的一组流量管理接口，覆盖第 4 层和第 7 层路由。它承接的是 Ingress：Ingress 只标准化了基本的 HTTP 路由，按请求头匹配、按权重分流等需求要靠各家控制器的私有注解，换一个实现就得重写。如今 Ingress API 已经冻结，官方建议新配置使用 Gateway。\n\n## 按职责拆分资源\n\n- GatewayClass 由基础设施提供方定义，说明使用哪一种控制器。\n- Gateway 由集群运维人员管理，描述监听的端口、协议和证书。\n- HTTPRoute、GRPCRoute 由应用团队维护，决定请求送往哪个后端。\n\n路由可以跨命名空间挂接到共享的 Gateway，各团队因此不必争抢同一份配置。其中 GatewayClass、Gateway 与 HTTPRoute 在 2023 年 10 月的 v1.0 中进入正式可用阶段。针对服务网格的 GAMMA 工作则让路由直接绑定 Service，用同一套写法管理集群内部流量。\n\n## 它不是什么\n\n它是规范，不是可以直接运行的网关：安装资源定义之后，还需要 Istio 等实现来真正转发流量，而各实现支持的功能并不完全一致。它也不同于泛指的“API 网关”，后者是鉴权、限流、聚合接口的架构组件；与名称相近的 Amazon API Gateway 云服务同样没有从属关系。\n\n## 参考\n\n- [Gateway API：Introduction](https://gateway-api.sigs.k8s.io/docs/introduction/)\n- [Kubernetes：Gateway API](https://kubernetes.io/docs/concepts/services-networking/gateway/)\n- [Kubernetes 博客：Gateway API v1.0 GA](https://kubernetes.io/blog/2023/10/31/gateway-api-ga/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://gateway-api.sigs.k8s.io/",
+  "abstraction_level": "framework_library",
+  "popular": 32
+}

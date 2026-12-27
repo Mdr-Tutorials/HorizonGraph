@@ -1,0 +1,53 @@
+{
+  "id": "autonomous-system-internet",
+  "name": "Autonomous System",
+  "aliases": [
+    "自治系统",
+    "自治域",
+    "互联网自治系统",
+    "Autonomous System Number",
+    "ASN"
+  ],
+  "abbreviation": "AS",
+  "type": "concept",
+  "ecosystems": [
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "networking-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "internet",
+      "context": "互联网由众多各自管理路由的自治系统相互连接而成。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ip-address",
+      "context": "以一组 IP 地址前缀为单位，向其他自治系统宣告自己能到达的网络。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "icann",
+      "context": "自治系统号在最顶层由 ICANN 协调分配，再交各地区注册机构下发。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "internet-exchange-point",
+      "context": "在交换中心互联的主体是各个自治系统，先理解自治系统才能看懂这里交换的是什么。"
+    }
+  ],
+  "summary": "对外呈现统一路由策略的一组 IP 网络，以 ASN 编号标识。",
+  "description": "互联网没有一个总的路由管理者，它由许多各自管理的网络拼接而成。运营商、大型云平台、高校都可以是其中一块。RFC 1930 把自治系统定义为由一个或多个运营者管理、具有单一且明确路由策略的一组 IP 前缀。对外，它看起来像一个整体；内部用什么路由协议，外界不必知道。\n\n## 编号与路由\n\n每个需要对外交换路由的自治系统有一个编号，即 ASN。编号最初是 16 位，后来扩展为 32 位，由 IANA 分给各地区互联网注册机构，再分给申请者。64512 至 65534 和 4200000000 至 4294967294 保留给私有用途，不应出现在公共互联网的路由里。\n\n自治系统内部运行 OSPF 等内部网关协议，彼此之间使用 BGP。BGP 通告会带上途经的 ASN 列表，路由器看到自己的编号已在其中，就知道出现了环路。\n\n## 几种角色\n\n- 末梢 AS：只连接一个上级网络，只承载自己的流量。\n- 多宿主 AS：连接多个网络，但不替别人转运。\n- 转接 AS：允许他人的流量穿过自己。\n\n## 容易混淆\n\n自治系统不等于一家公司：一家公司可以持有多个 ASN，小公司也可以没有自己的 ASN，直接使用运营商的地址。它与自动驾驶、机器人领域的“自主系统”只是英文同名。\n\n## 参考\n\n- [RFC 1930：Guidelines for creation, selection, and registration of an AS](https://datatracker.ietf.org/doc/html/rfc1930)\n- [RFC 6996：AS Reservation for Private Use](https://datatracker.ietf.org/doc/html/rfc6996)\n- [IANA：Autonomous System (AS) Numbers](https://www.iana.org/assignments/as-numbers/as-numbers.xhtml)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "kernel_os",
+  "popular": 35
+}

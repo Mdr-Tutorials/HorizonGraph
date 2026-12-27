@@ -1,0 +1,42 @@
+{
+  "id": "kubernetes-admission-controller",
+  "name": "Kubernetes Admission Controller",
+  "aliases": [
+    "准入控制器",
+    "Kubernetes 准入控制器",
+    "Admission Controller",
+    "准入 Webhook"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "kubernetes-ecosystem"
+  ],
+  "domains": [
+    "containerization",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "container-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "kube-apiserver",
+      "context": "内置准入控制器编译在 kube-apiserver 中，是写请求处理链上的一个环节。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "webhook",
+      "context": "动态准入通过 HTTP 回调，把待写入的对象交给集群自定义的外部服务审查。"
+    }
+  ],
+  "summary": "在对象写入 Kubernetes 之前，对请求进行修改或拒绝的关卡。",
+  "description": "准入控制器是 Kubernetes API 服务器中的一道检查。请求先经过认证（你是谁）和授权（你能不能做），随后进入准入阶段：这份配置本身是否可以接受。授权只看主体与动作，准入则能读到对象内容，所以“容器必须声明资源上限”这样的规则适合放在这里。\n\n## 两个阶段\n\n第一阶段运行变更型控制器，可以改写对象，例如补上默认存储类；第二阶段运行校验型控制器，只能放行或拒绝。任何一个控制器拒绝，整个请求就立即失败。\n\n## 扩展方式\n\n一部分控制器编译在 kube-apiserver 里，由集群管理员启用或关闭。需要自定义规则时，可以注册变更 Webhook 或校验 Webhook，让 API 服务器回调外部服务；也可以使用准入策略，把 CEL 表达式直接写进集群，省去额外服务。校验型准入策略自 v1.30 起稳定。\n\n## 边界\n\n准入只作用于创建、修改、删除以及连接 Pod 这类请求，读取操作会绕过它；它也不会自动清理早已存在的违规对象。Webhook 处在写入路径上，服务不可用时是放行还是拒绝，需要事先用失败策略定好。名称相近的网络准入控制（NAC）管的是设备能否接入网络，与此无关。\n\n## 参考\n\n- [Kubernetes：Admission Control](https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/)\n- [Kubernetes：Dynamic Admission Control](https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/)\n- [Kubernetes：Validating Admission Policy](https://kubernetes.io/docs/reference/access-authn-authz/validating-admission-policy/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 30
+}

@@ -1,0 +1,50 @@
+{
+  "id": "heroku",
+  "name": "Heroku",
+  "aliases": [
+    "Heroku 云平台"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "public-cloud-ecosystem",
+    "cloud_native"
+  ],
+  "domains": [
+    "cloud-infrastructure"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cloud-and-infra-service"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "salesforce",
+      "context": "Heroku 由独立创业团队创立，2011 年被 Salesforce 收购，此后归 Salesforce 运营。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "platform-as-a-service",
+      "context": "开发者提交代码，由平台完成构建、运行、路由和扩容。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "git",
+      "context": "创建应用时会关联一个 Git 远程仓库，推送代码即触发构建与发布。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "containers",
+      "context": "应用进程运行在称为 dyno 的隔离容器中，按数量横向扩展。"
+    }
+  ],
+  "summary": "推送代码即可构建、部署和扩展应用的平台即服务。",
+  "description": "Heroku 是面向应用开发者的平台即服务。它由 Orion Henry、James Lindenbaum 和 Adam Wiggins 于 2007 年创立，最初支持 Ruby，后来扩展到 Python、Java、Node.js、Go 等语言，2011 年被 Salesforce 收购。\n\n## 一次部署的过程\n\n开发者执行 `git push heroku main`，平台收到源代码后由 buildpack 识别语言、安装依赖，生成可运行的构建产物。产物再与配置变量、附加服务合成一个发布版本。Procfile 写明每类进程的启动命令，进程运行在称为 dyno 的隔离容器里；要承受更多请求，就增加 web 类型 dyno 的数量。数据库、缓存等则以附加组件形式接入。\n\n## 使用时要适应的约束\n\n每个 dyno 的文件系统都是临时的，停止或重启后写入的文件随之丢失，不同 dyno 之间也看不到彼此的文件。用户上传内容应放进对象存储，会话应放进数据库或缓存。\n\n这些限制促使应用保持无状态，也说明了 PaaS 的交换关系：少管服务器，同时接受平台规定的运行方式。需要自定义内核、特殊网络拓扑或精细控制机器时，虚拟机或 Kubernetes 更合适。\n\n## 参考\n\n- [Heroku Dev Center：How Heroku Works](https://devcenter.heroku.com/articles/how-heroku-works)\n- [Heroku Dev Center：Dynos](https://devcenter.heroku.com/articles/dynos)\n- [Heroku：About Heroku](https://www.heroku.com/about/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.heroku.com/",
+  "abstraction_level": "application_tool",
+  "popular": 56
+}

@@ -1,0 +1,43 @@
+{
+  "id": "optimal-control",
+  "name": "Optimal Control",
+  "aliases": [
+    "最优控制",
+    "最优控制理论",
+    "Optimal Control Theory"
+  ],
+  "type": "concept",
+  "domains": [
+    "control-theory",
+    "mathematical-optimization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "robotics-method"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "control-theory",
+      "context": "控制理论的一个分支，以性能指标最优作为设计目标。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dynamic-programming",
+      "context": "以贝尔曼最优性原理从终点倒推，在连续时间下导出 HJB 方程。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "lagrange-multiplier",
+      "context": "用随时间变化的乘子（协态）把系统动态约束并入性能指标。"
+    }
+  ],
+  "summary": "在满足系统动态与约束的前提下，求使性能指标最优的控制方案。",
+  "description": "火箭怎样飞最省燃料，机械臂怎样动最快又不超过电机力矩？这类问题要找的是整段时间里的一条控制曲线，只求一个最好的数值还不够。最优控制研究的就是这种问题。\n\n## 问题由什么组成\n\n- **系统模型**：状态如何随控制变化，通常是一组微分方程。\n- **性能指标**：把时间、能耗、偏差等折算成一个要尽量小的数。\n- **边界与约束**：起点、终点，以及推力上限等限制。\n\n## 三条经典思路\n\n**变分法**研究“以函数为自变量”的极值，是这一理论的源头。它给出最优解必须满足的条件，但难以直接处理控制量有上下限的情形。\n\n**庞特里亚金极小值原理**补上了这一点。它引入协态变量，构造哈密顿函数，要求最优控制在每个时刻都使该函数在允许范围内取最小。许多最短时间问题的解因此呈现“开到最大或最小”的切换形式。\n\n**动态规划**从终点往回推：最优路线的剩余部分本身也必须最优。连续时间下由此得到哈密顿–雅可比–贝尔曼（HJB）方程，它能给出对任意状态都适用的反馈策略，但状态维数一高，计算量就急剧增加。\n\n## 与相关方法的关系\n\n线性系统加二次型代价是少有的简洁特例，即线性二次型调节器（LQR）。模型预测控制则是每隔一小段时间重新求解一次。实际问题大多没有公式解，要离散化后用数值优化求解。所谓“最优”只相对选定的模型和指标而言，指标定错了，求得再准也没有用。\n\n## 参考\n\n- [Scholarpedia：Optimal control](http://www.scholarpedia.org/article/Optimal_control)\n- [Liberzon：Calculus of Variations and Optimal Control Theory](https://liberzon.csl.illinois.edu/teaching/cvoc/cvoc.html)\n- [MathWorks：What Is Model Predictive Control?](https://www.mathworks.com/help/mpc/gs/what-is-mpc.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 22
+}

@@ -1,0 +1,51 @@
+{
+  "id": "voip",
+  "name": "Voice over IP",
+  "abbreviation": "VoIP",
+  "aliases": [
+    "IP 语音",
+    "网络电话",
+    "互联网电话",
+    "VoIP",
+    "Voice over Internet Protocol",
+    "IP Telephony"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "tcp-ip-ecosystem",
+    "mobile-network-ecosystem"
+  ],
+  "domains": [
+    "networking",
+    "telecommunications"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "networking-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "rtp",
+      "context": "通话中的语音帧通常装在 RTP 包里传送，靠其序号和时间戳恢复播放节奏。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "audio-codec",
+      "context": "麦克风采样先经语音编码器压缩成小帧，再放进数据包发出。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "qos",
+      "context": "语音对迟到和抖动敏感，企业网常给语音流量更高的转发优先级。"
+    }
+  ],
+  "summary": "把语音数字化后装进 IP 数据包传送的电话技术，不再独占一条电话线路。",
+  "description": "传统电话在通话期间为双方保留一条固定线路，不说话时也占着。IP 语音换了思路：把声音采样、压缩、切成小包，和网页、邮件的数据一起走同一张 IP 网络。用户可以用电脑、手机应用、专用话机，也可以给旧电话机接一个适配器。对方若是普通电话号码，信号会在途中转换回电话网的格式。\n\n## 两类工作分开做\n\n一类是信令，负责找到对方、振铃、协商编码方式和挂断。常见标准是 SIP，RFC 3261 把它定义为应用层的会话控制协议，自己并不传声音。另一类是媒体传输，语音包通常由 RTP 承载，每个包带序号和时间戳。\n\n## 难点在准时\n\n一份文件晚到半秒没关系，一个音节晚到半秒就没用了，所以实时语音多用 UDP，宁可丢掉个别包也不等重传。包到达的间隔忽快忽慢称为抖动，接收端会先缓冲一小段再播放，用少量额外时延换取平稳。RTP 本身不保证按时送达，也不预留带宽，通话质量仍取决于网络和编码器。\n\n## 边界\n\n它是一类技术，不等于某个应用；有些服务只能在同一平台内互拨，有些能打普通号码。它离不开网络和供电，美国联邦通信委员会特别提醒：不是所有 IP 语音服务都能直接接通 911 紧急电话，换地点使用时尤其要留意。通话是否加密也要看具体实现，不能默认。\n\n## 参考\n\n- [FCC：Voice Over Internet Protocol (VoIP)](https://www.fcc.gov/general/voice-over-internet-protocol-voip)\n- [RFC 3261：会话初始协议 SIP](https://datatracker.ietf.org/doc/html/rfc3261)\n- [RFC 3550：实时传输协议 RTP](https://datatracker.ietf.org/doc/html/rfc3550)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 58
+}

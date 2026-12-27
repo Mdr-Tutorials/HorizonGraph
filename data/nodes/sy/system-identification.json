@@ -1,0 +1,43 @@
+{
+  "id": "system-identification",
+  "name": "System Identification",
+  "aliases": [
+    "系统辨识",
+    "系统识别",
+    "系统参数辨识"
+  ],
+  "type": "concept",
+  "domains": [
+    "control-theory",
+    "statistics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "robotics-method"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "least-squares-method",
+      "context": "通过使模型输出与实测输出之差的加权范数最小来估计参数。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "state-space-representation",
+      "context": "可选的模型结构之一，矩阵元素作为待估参数。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "transfer-function",
+      "context": "可选的模型结构之一，待估参数为零点、极点与增益。"
+    }
+  ],
+  "summary": "利用输入输出实测数据，建立动态系统数学模型的方法。",
+  "description": "控制设计常常需要对象的数学模型，可是很多设备没法从原理推导：摩擦说不清，参数也没有手册可查。系统辨识反过来做：给系统施加输入，记录输出，再从数据中推断模型。\n\n## 基本流程\n\n1. **做实验**：测量输入和输出。输入要足够丰富，如果一直保持不变，数据里就看不到系统的动态特性。\n2. **选模型结构**：差分方程、传递函数、状态空间，或带未知参数的非线性函数。\n3. **估计参数**：调整参数，让模型输出与实测输出的误差尽可能小。\n4. **验证**：把模型与实测响应对照，检查剩余误差是否还有规律。最好使用没有参与估计的数据。\n\n结果不理想时，要回头更换结构或重做实验，这个过程往往要反复几轮。\n\n## 黑箱与灰箱\n\n完全不用物理知识，只要求模型能复现数据且尽量简单，称为黑箱建模。结构由物理定律给出，只有质量、阻尼等数值未知，称为灰箱建模。后者的参数有明确含义，数据需求通常也更少。\n\n## 与机器学习回归的区别\n\n两者都在拟合数据，但动态系统的当前输出还取决于过去，样本之间不是互相独立的。因此要区分“一步预测”和“长时间仿真”：前者每一步都能用上真实的历史输出，误差较小；后者只靠输入往前推，误差会累积。只报告一步预测的精度，容易高估模型的质量。\n\n## 参考\n\n- [MathWorks：System Identification Overview](https://www.mathworks.com/help/ident/gs/about-system-identification.html)\n- [MathWorks：Black-Box Modeling](https://www.mathworks.com/help/ident/ug/black-box-modeling.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 14
+}

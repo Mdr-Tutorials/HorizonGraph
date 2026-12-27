@@ -1,0 +1,53 @@
+{
+  "id": "husky-git-hooks",
+  "name": "Husky",
+  "aliases": [
+    "Husky Git 钩子工具",
+    "husky",
+    "typicode/husky"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "node-js-ecosystem",
+    "git-ecosystem"
+  ],
+  "domains": [
+    "software-quality",
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "vcs-and-collaboration-tool"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "git",
+      "context": "通过 Git 的 core.hooksPath 设置让仓库改用 .husky 目录中的脚本。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "git-hooks",
+      "context": "通过设置 Git 钩子目录，在提交或推送时运行项目脚本。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "npm",
+      "context": "借助 package.json 的 prepare 脚本，在安装依赖时完成钩子配置。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "pre-commit",
+      "context": "同样用于让团队共享提交前检查；Husky 面向 JavaScript 项目，直接写 shell 脚本。"
+    }
+  ],
+  "summary": "让 JavaScript 项目把 Git 钩子随仓库共享的小工具。",
+  "description": "Git 自带钩子机制，可以在提交、推送等时刻运行脚本。麻烦在于默认的钩子放在 `.git/hooks` 里，这个目录不进版本库，新同事克隆项目后什么也得不到。Husky 解决的就是分发问题：把钩子脚本放进仓库中的 `.husky/` 目录，大家装好依赖后就用上同一套检查。\n\n## 它怎么生效\n\nHusky 利用 Git 的 `core.hooksPath` 设置，让 Git 到指定目录寻找钩子。`husky init` 会创建一个 `pre-commit` 脚本，并在 `package.json` 里加上 `prepare` 脚本；此后有人运行 `npm install`，配置就会自动完成。钩子本身只是 shell 脚本，新增一个钩子等于新建一个同名文件，里面写 `npm test` 之类的命令即可。\n\n团队常用它在提交前跑代码检查，用 `commit-msg` 钩子核对提交说明的格式。只检查暂存文件的需求，一般交给 lint-staged 等工具配合完成。\n\n## 容易误解的地方\n\n- 本地钩子不是强制关卡。`git commit -n` 或设置 `HUSKY=0` 都能跳过，必须通过的检查仍要放在持续集成里。\n- 第 4 版把钩子写在 `package.json` 或 `.huskyrc` 中，现在的版本改用脚本文件，网上旧教程不能照抄。\n- 官方建议脚本遵守 POSIX 语法，因为 Windows 用户未必装有 bash。\n- 图形客户端可能找不到由版本管理器安装的 Node，需要在 Husky 的启动文件里补上初始化代码。\n\n## 参考\n\n- [Husky：Get started](https://typicode.github.io/husky/get-started.html)\n- [Husky：How To](https://typicode.github.io/husky/how-to.html)\n- [Husky：Migrate from v4](https://typicode.github.io/husky/migrate-from-v4.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://typicode.github.io/husky/",
+  "abstraction_level": "application_tool",
+  "popular": 27
+}

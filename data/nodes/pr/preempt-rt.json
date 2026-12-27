@@ -1,0 +1,50 @@
+{
+  "id": "preempt-rt",
+  "name": "PREEMPT_RT",
+  "aliases": [
+    "Linux 实时抢占机制",
+    "实时抢占补丁",
+    "RT 补丁",
+    "实时 Linux",
+    "Real-Time Linux",
+    "CONFIG_PREEMPT_RT"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "linux-gnu-ecosystem",
+    "embedded-ecosystem"
+  ],
+  "domains": [
+    "operating-systems",
+    "embedded-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "os-mechanism"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "linux-kernel"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "priority-inheritance",
+      "context": "把自旋锁等换成基于 rtmutex 的可睡眠锁，等待者的优先级会临时传给持锁者。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "real-time-scheduling",
+      "context": "中断处理线程默认采用 SCHED_FIFO 策略，与实时任务一起按优先级接受调度。"
+    }
+  ],
+  "summary": "让 Linux 内核绝大部分代码可被抢占的实时配置。",
+  "description": "PREEMPT_RT 是 Linux 内核的一种实时配置，目的是缩短“高优先级任务已经就绪”到“它真正开始运行”之间的延迟，并让这段延迟更可预测。工业控制、机器人和专业音频需要的正是这种确定性。\n\n## 普通内核差在哪里\n\n普通内核里，持有自旋锁的代码会关闭抢占，中断处理程序也在调度器管不到的地方执行。这些时段内，再紧急的任务也只能等。\n\nPREEMPT_RT 主要做了两件事：\n\n- 把自旋锁等换成可以睡眠、支持优先级继承的锁，持锁期间仍可被抢占。\n- 强制把中断处理放进线程。硬中断里只负责唤醒对应线程，具体工作由调度器安排，高优先级任务可以排在它前面。\n\n这样一来，除了入口代码、调度器和底层中断处理等少数路径，内核都能被抢占。\n\n## 从补丁到主线\n\n它长期以独立补丁集的形式维护，历时约二十年，期间许多成果陆续进入主线。2024 年 11 月 17 日发布的 Linux 6.12 起，可以直接在主线内核中选择编译这一配置。\n\n## 需要留意\n\n实时不等于更快。为了可抢占，锁和中断的开销会增加，吞吐量可能下降，所以普通服务器不必开启。\n\n打开配置也不会自动满足截止时间，还要给任务设置实时调度策略、预先锁定内存，并排除固件、硬件总线和虚拟化带来的延迟。它仍是一个庞大的通用内核，与面向微控制器的小型实时操作系统是不同的选择。\n\n## 参考\n\n- [Linux 内核文档：Real-time preemption 工作原理](https://docs.kernel.org/core-api/real-time/theory.html)\n- [Linux 内核文档：实时内核有何不同](https://docs.kernel.org/core-api/real-time/differences.html)\n- [Kernel Newbies：Linux 6.12](https://kernelnewbies.org/Linux_6.12)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://docs.kernel.org/core-api/real-time/index.html",
+  "abstraction_level": "kernel_os",
+  "popular": 18
+}

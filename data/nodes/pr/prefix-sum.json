@@ -1,0 +1,42 @@
+{
+  "id": "prefix-sum",
+  "name": "Prefix Sum",
+  "aliases": [
+    "前缀和",
+    "前缀和与差分",
+    "Prefix Sums",
+    "Cumulative Sum",
+    "累加和"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "data-structures-and-algorithms"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "algorithm"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "array",
+      "context": "在原数组之外另存一个累加数组，第 i 项是前 i 个元素之和。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "fenwick-tree",
+      "context": "树状数组解决的是元素会变动时如何维护前缀和，先懂静态版本更易理解。"
+    }
+  ],
+  "summary": "预先累加数组前若干项，使任意区间求和只需一次减法。",
+  "description": "前缀和数组 S 的第 i 项，是原数组前 i 个数的总和，并约定 S[0]=0。它可以一趟算完：S[i]=S[i-1]+a[i]。有了它，区间 [l,r] 的和等于 S[r]-S[l-1]，不论区间多长都只做一次减法。\n\n例如 a=[3,1,7,0,4]，则 S=[0,3,4,11,11,15]，第 2 到第 4 项之和为 11-3=8。若有很多次查询，每次都从头加一遍会很慢，先花 O(n) 预处理就能让每次查询降到 O(1)。\n\n推广到二维时，用“大矩形减去两块再补回重叠部分”的容斥，可以常数时间求出任意子矩形的和，图像处理里的积分图正是这样做的。\n\n## 差分数组\n\n差分是前缀和的逆运算：D[i]=a[i]-a[i-1]，对 D 求前缀和就能还原 a。它擅长的是相反的场景：要把 [l,r] 每个数都加上 v，只需让 D[l] 加 v、D[r+1] 减 v。做完所有修改后再累加一遍，得到最终数组。\n\n两者都假定读写分开：前缀和适合数据不变、反复查询；差分适合先集中修改、最后再看结果。若修改和查询交替出现，应改用树状数组或线段树。\n\n## 并行计算中的 scan\n\n前缀和看起来必须逐个累加，其实有高效的并行算法，在 GPU 编程中称为 scan，加法也可以换成任何满足结合律的运算。它是并行基数排序、流压缩等算法的组成部分。\n\n使用时注意累加结果可能溢出；减法求区间值要求运算可逆，所以同样的办法不能直接用于区间最大值。\n\n## 参考\n\n- [OI Wiki：前缀和 & 差分](https://oi-wiki.org/basic/prefix-sum/)\n- [NVIDIA GPU Gems 3 第 39 章：Parallel Prefix Sum (Scan) with CUDA](https://developer.nvidia.com/gpugems/gpugems3/part-vi-gpu-computing/chapter-39-parallel-prefix-sum-scan-cuda)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 39
+}

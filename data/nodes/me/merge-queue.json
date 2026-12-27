@@ -1,0 +1,39 @@
+{
+  "id": "merge-queue",
+  "name": "Merge Queue",
+  "aliases": [
+    "合并队列"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cicd-ecosystem",
+    "git-ecosystem"
+  ],
+  "domains": [
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "version-control-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "continuous-integration",
+      "context": "对“目标分支加排在前面的改动加自身”的组合运行必需检查，通过后才合并。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "queue",
+      "context": "按先进先出的次序处理等待合并的请求。"
+    }
+  ],
+  "summary": "让待合并改动排队，按合并后的组合结果逐一测试再入主干。",
+  "description": "两个拉取请求各自测试都通过，合到一起却可能出错：一个改了函数名，另一个恰好新增了对旧名字的调用。要求每个分支先更新到最新主干再测试，可以避免问题，但主干繁忙时，大家会不断地更新、等待、再更新。合并队列把这件事自动化了。\n\n## 工作过程\n\n以 GitHub 为例，请求入队后，系统建立一条临时分支，内容是目标分支、排在前面的请求和当前请求的总和，再对它运行持续集成。检查通过就合入；若失败或发生冲突，该请求被移出队列，后面的请求去掉它的改动后重新测试。\n\n后面的组合不必等前面的测完才开始，可以并行运行，所以排队不等于完全串行。\n\n## GitLab 的对应功能\n\nGitLab 称之为合并列车（merge train），思路相同：每个合并请求都与前面所有请求的改动一起测试，某一项失败便离开列车，其后的流水线重新开始。\n\n## 限制\n\n队列只能拦住测试能发现的问题。测试不稳定时，请求会被误移出队列，后续任务也要重跑。合并不频繁的仓库，用普通的分支保护往往就够了。\n\n## 参考\n\n- [GitHub Docs：Managing a merge queue](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue)\n- [GitLab Docs：Merge trains](https://docs.gitlab.com/ci/pipelines/merge_trains/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 32
+}

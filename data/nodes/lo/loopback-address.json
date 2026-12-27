@@ -1,0 +1,37 @@
+{
+  "id": "loopback-address",
+  "name": "Loopback Address",
+  "aliases": [
+    "环回地址",
+    "回环地址",
+    "本地回环地址",
+    "127.0.0.1",
+    "localhost"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "networking-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "ip",
+      "context": "环回地址是 IPv4 与 IPv6 地址规划中的特殊保留地址。"
+    }
+  ],
+  "summary": "指向本机自身、数据包不会离开主机的特殊 IP 地址。",
+  "description": "开发网页时在浏览器输入 `127.0.0.1:8080`，请求并没有经过网线或 Wi-Fi，而是在操作系统的协议栈里转了个弯，又交还给本机程序。能产生这种效果的地址就是环回地址。\n\nIPv4 为此保留了整个 127.0.0.0/8 网段，并不只有 127.0.0.1 一个，只是后者最常用。IPv6 只指定了一个地址 `::1`。RFC 1122 规定，127 开头的地址不得出现在主机之外，因此从网络上收到这种来源的包，应视为异常。\n\n## localhost 是名字，不是地址\n\nlocalhost 需要先解析成地址。RFC 6761 将它列为特殊域名，用户可以假定它总是解析到环回地址，解析库也不应把这类查询发给外部 DNS 服务器。同一台机器上，它可能对应 127.0.0.1，也可能对应 ::1。服务若只监听了其中一个，就会出现“用 IP 能打开、用 localhost 打不开”的现象。\n\n## 监听范围的含义\n\n程序监听 127.0.0.1 时，只有本机能连接；监听 0.0.0.0 则表示接受所有 IPv4 接口上的连接。数据库和调试服务默认只绑定环回地址，可以减少暴露面。\n\n容器是常见的混淆点。Linux 的网络命名空间各有独立的网络设备和协议栈，容器里的 127.0.0.1 通常指容器自己，而不是宿主机。\n\n## 参考\n\n- [RFC 6890：特殊用途 IP 地址登记](https://www.rfc-editor.org/rfc/rfc6890.html)\n- [RFC 6761：特殊用途域名（localhost）](https://www.rfc-editor.org/rfc/rfc6761.html)\n- [Linux man-pages：network_namespaces(7)](https://man7.org/linux/man-pages/man7/network_namespaces.7.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "kernel_os",
+  "popular": 58
+}

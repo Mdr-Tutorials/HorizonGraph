@@ -1,0 +1,32 @@
+{
+  "id": "microcode",
+  "name": "Microcode",
+  "aliases": [
+    "微码",
+    "微程序",
+    "微代码",
+    "微程序控制",
+    "Microprogramming"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "computer-architecture"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "computer-architecture"
+    }
+  ],
+  "summary": "处理器内部用来实现机器指令的底层控制程序。",
+  "description": "程序员看到的一条机器指令，在处理器里可能要分成好几步：取操作数、运算、写回，每一步都要给各部件发出控制信号。这些信号可以由固定的逻辑电路产生（硬布线控制），也可以像程序一样存放在一块存储器中逐条读出，后一种做法里的“程序”就是微码。\n\n## 微程序控制的由来\n\n剑桥大学的 Maurice Wilkes 在 1950 年代初提出，把控制单元做成一台微型计算机，并在 1958 年的 EDSAC 2 上实现。1964 年 IBM 的 System/360 系列让这一方法广为人知：性能和价格不同的多款机器，靠各自的微码执行同一套指令集。微码还能在新机器上模拟旧机型。随着 RISC 等设计兴起，把全部控制都放进一个大控制存储器的做法已从主流微处理器中退出。\n\n## 今天的微码\n\n现代 x86 处理器采用混合方式：常见指令由硬件直接译成微操作，复杂指令才查微码。微码如今更为人知的一面是“更新”：厂商发布补丁，由固件或操作系统在启动早期加载，修正处理器的问题。Linux 支持从 initrd 尽早加载；系统运行后再加载风险较高，自内核 5.19 起默认不启用。\n\n## 边界\n\n微码更新由处理器厂商提供，而且从 Linux 的加载流程可见，每次启动都要重新应用，它并没有永久改写芯片。微码也不是固件的同义词：BIOS/UEFI 是由处理器执行的普通机器指令，微码则位于机器指令之下。\n\n## 参考\n\n- [《计算机组成与设计》第 3 版随书资料：5.12 历史回顾](https://course.khoury.northeastern.edu/cs3650/ssl/TEXT-CD/Content/COD3e/CDSections/CD5.12.pdf)\n- [Linux 内核文档：The Linux Microcode Loader](https://docs.kernel.org/arch/x86/microcode.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 34
+}

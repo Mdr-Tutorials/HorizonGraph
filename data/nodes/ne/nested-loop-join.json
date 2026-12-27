@@ -1,0 +1,38 @@
+{
+  "id": "nested-loop-join",
+  "name": "Nested Loop Join",
+  "abbreviation": "NLJ",
+  "aliases": [
+    "嵌套循环连接",
+    "嵌套循环联接",
+    "Nested-Loop Join",
+    "索引嵌套循环连接",
+    "Index Nested Loop Join"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "domains": [
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "database-indexes",
+      "context": "内侧连接列上有索引时，每个外侧行只需做一次索引查找，不必扫描整张内表。"
+    }
+  ],
+  "summary": "对外表每一行到内表查找匹配行的连接算法，可处理任意连接条件。",
+  "description": "它的思路就是两层循环：外层逐行读取一张表，内层为这一行到另一张表里找匹配。写成伪代码不过三四行，却是数据库中用途很广的连接算法。\n\n## 代价差在内层\n\n若内层每次都从头扫描，外表 1 万行、内表 1 万行，就要比较 1 亿次。若内表的连接列上有索引，内层就变成一次索引查找，外表只有几行时，整条查询很快就能完成。所以看到执行计划里的 Nested Loop，不能直接断定好坏，要看外侧有多少行，以及内侧是查索引还是全表扫描。\n\n常见改进还有两类：一是按块处理，攒一批外表行再扫一次内表，减少扫描次数；二是把内侧结果物化在内存中，供后续各轮重复读取，PostgreSQL 的 Materialize 节点就是如此。\n\n## 什么时候选它\n\n- 一侧很小、另一侧大且有索引，联机事务里的点查询大多属于这种情况。\n- 连接条件不是等值比较，例如区间重叠，哈希连接难以直接处理。\n- 只需要前几行结果，它可以边找边输出，不必先完成一轮准备。\n\n两侧都很大时，通常应考虑哈希连接或归并连接。典型的性能事故，是优化器把外侧行数低估为几行，实际却有几十万行，内层于是被执行几十万次。这时更新统计信息，往往比改写 SQL 有效。\n\n## 参考\n\n- [PostgreSQL 文档：使用 EXPLAIN](https://www.postgresql.org/docs/current/using-explain.html)\n- [MySQL 8.4 手册：嵌套循环连接算法](https://dev.mysql.com/doc/refman/8.4/en/nested-loop-joins.html)\n- [微软文档：SQL Server 的连接（含嵌套循环）](https://learn.microsoft.com/en-us/sql/relational-databases/performance/joins)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 23
+}

@@ -1,0 +1,48 @@
+{
+  "id": "spin-model-checker",
+  "name": "SPIN",
+  "aliases": [
+    "SPIN 模型检测器",
+    "Spin"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "formal-methods"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "formal-verification-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "model-checking"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "bell-labs"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "temporal-logic",
+      "context": "用线性时序逻辑公式书写“请求终将得到响应”一类的性质。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "automata",
+      "context": "把时序公式转换成自动机，与系统模型一起搜索违反性质的执行。"
+    }
+  ],
+  "summary": "面向并发软件与通信协议的模型检测器，用 Promela 语言描述被验证的系统。",
+  "description": "并发程序的错误往往只在某种特定的交错顺序下出现，测试很难碰巧撞上。SPIN 的办法是先为系统写一个简化模型，再系统地搜索各进程可能的交错，检查有没有哪一种违反要求。\n\n## 模型与性质\n\n模型用 Promela 书写，名字取自 Process Meta Language。它不是用来写产品的编程语言，而是描述进程、共享变量和消息通道，并允许“不确定地选一个分支”，以表达环境的各种可能。通道既可以是带缓冲的，也可以是双方同步的会合。\n\n要检查的性质有几种写法：在模型中放断言；用线性时序逻辑写出跨越时间的要求，如“始终”“终将”；或直接写成描述错误行为的自动机。SPIN 还能报告死锁、竞态，以及对进程相对快慢的不当假设。它可以先随机模拟，再生成一个 C 程序做穷尽或近似验证。发现违例时，错误路径可以回放。\n\n## 控制状态数量\n\nSPIN 边搜索边生成状态，不必预先造出完整状态图，并用偏序约简跳过效果相同的交错。即便如此，状态仍可能多到放不下，所以模型要有意省略无关细节。验证结论只对模型成立，模型与真实代码是否一致需要另行保证。\n\nSPIN 源自贝尔实验室始于 1980 年的工作，1991 年起可自由获取，2002 年获 ACM 软件系统奖。\n\n## 参考\n\n- [Spin 主页](https://spinroot.com/spin/whatispin.html)\n- [Spin：General Description](https://spinroot.com/spin/what.html)\n- [Promela 参考：ltl](https://spinroot.com/spin/Man/ltl.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://spinroot.com/",
+  "abstraction_level": "application_tool",
+  "popular": 26
+}

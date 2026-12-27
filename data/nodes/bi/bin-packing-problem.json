@@ -1,0 +1,46 @@
+{
+  "id": "bin-packing-problem",
+  "name": "Bin Packing Problem",
+  "aliases": [
+    "装箱问题",
+    "一维装箱问题",
+    "箱子打包问题"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "enterprise_industry"
+  ],
+  "domains": [
+    "operations-research",
+    "data-structures-and-algorithms"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "optimization-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "combinatorial-optimization",
+      "context": "在物品到箱子的离散分配方案中，寻找用箱最少的一种。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "mixed-integer-programming",
+      "context": "以“物品放入哪个箱”和“箱是否启用”为 0/1 变量，可建模后求精确解。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "greedy-algorithm",
+      "context": "首次适应递减等贪心规则可以很快给出质量有保证的近似装法。"
+    }
+  ],
+  "summary": "用最少的等容量箱子装下全部物品的组合优化问题。",
+  "description": "给定一批大小不一的物品和容量相同的箱子，每件物品必须完整放进某个箱子，箱内总量不能超限，最少要用几个箱子？货车配载、按固定长度下料、把文件存进若干张容量相同的磁盘，都有这样的结构。\n\n把所有物品的总大小除以箱容量再向上取整，可得到一个下界，但物品不能切开，实际常常达不到。它是 NP 难问题，目前没有已知的多项式时间精确算法。\n\n## 常用的简单规则\n\n- 下次适应：只看当前箱，放不下就开新箱，用箱数不超过最优的 2 倍。\n- 首次适应：从第一个箱子找起，放进最先容得下的那个。\n- 首次适应递减：先把物品从大到小排序，再做首次适应。问题规模足够大时，用箱数与最优值之比不超过约 11/9。\n\n除非 P=NP，不存在对所有实例都能保证优于 3/2 倍的多项式时间算法。这与 11/9 并不矛盾：前者的障碍出自最优只需两箱的实例，后者是忽略固定常数之后的渐近结论。\n\n物品逐件到来、必须立刻决定的在线版本更难，因为无法事先排序。\n\n## 别与背包问题混淆\n\n背包问题的容量固定，要挑选价值最大的一部分物品；装箱问题没有价值之分，全部物品都得装下，优化的是箱数。真实装车还涉及长宽高、重心和装卸顺序，一维模型只是起点。\n\n## 参考\n\n- [OR-Tools：The Bin Packing Problem](https://developers.google.com/optimization/pack/bin_packing)\n- [Coffman、Garey 与 Johnson：Approximation Algorithms for Bin Packing: A Survey](https://www.ics.uci.edu/~goodrich/teach/cs165/notes/BinPackingSurvey.pdf)\n- [Subramani（西弗吉尼亚大学）：Bin-Packing 讲义](https://community.wvu.edu/~krsubramani/courses/sp14/approx/lecnotes/binp.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 30
+}

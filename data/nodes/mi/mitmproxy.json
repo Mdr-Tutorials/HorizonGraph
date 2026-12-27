@@ -1,0 +1,53 @@
+{
+  "id": "mitmproxy",
+  "name": "mitmproxy",
+  "aliases": [
+    "mitmproxy 中间人代理工具",
+    "mitmweb",
+    "mitmdump"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "networking_security",
+    "python-ecosystem"
+  ],
+  "domains": [
+    "networking",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "security-and-network-tool"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "mitm",
+      "context": "在使用者信任其根证书的前提下，以中间人方式分别与客户端和服务器建立 TLS 连接。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "server-name-indication",
+      "context": "先读取客户端握手中的 SNI，再用同一名称连接上游，以取得正确的证书信息。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "python",
+      "context": "插件脚本用 Python 编写，可在流量经过时检查或改写内容。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "wireguard",
+      "context": "WireGuard 模式会启动一个 VPN 服务端，让手机等设备的流量透明地进入代理。"
+    }
+  ],
+  "summary": "可查看、修改和重放 HTTP(S) 流量的交互式拦截代理。",
+  "description": "调试手机应用时，常想知道它到底发了什么请求，可 HTTPS 流量抓下来只是密文。mitmproxy 的做法是站到中间：客户端先连到它，它再去连真正的服务器，于是两段连接上的内容都能看到，也能修改。\n\n难点在证书。mitmproxy 会从上游服务器的证书中读出域名，当场签发一张对应的证书交给客户端。只有客户端事先信任了 mitmproxy 自己的根证书，这张证书才会被接受。所以使用前要在受测设备上安装它，用完后应移除。\n\n## 三种界面\n\n`mitmproxy` 是终端里的交互界面，`mitmweb` 提供网页界面，`mitmdump` 只在命令行运行，适合配合脚本批量处理。三者共用同一套核心，支持 HTTP/1、HTTP/2 和 WebSocket。流量既可以通过设置系统代理引入，也可以走透明代理、反向代理、WireGuard 等模式。\n\n## 抓不到包的常见原因\n\n有些应用不理会系统代理设置，流量根本没有经过它。另一些应用做了证书固定，只认预先写定的证书，遇到临时签发的证书就会断开，这时仅安装根证书没有用。\n\n它与中间人攻击用的是同一原理，差别在于是否获得授权：只应拦截自己拥有或得到许可的设备和服务。\n\n## 参考\n\n- [mitmproxy 文档：Introduction](https://docs.mitmproxy.org/stable/)\n- [mitmproxy 文档：How mitmproxy works](https://docs.mitmproxy.org/stable/concepts/how-mitmproxy-works/)\n- [mitmproxy 文档：Certificates](https://docs.mitmproxy.org/stable/concepts/certificates/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.mitmproxy.org/",
+  "abstraction_level": "application_tool",
+  "popular": 28
+}

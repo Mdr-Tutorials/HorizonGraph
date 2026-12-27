@@ -1,0 +1,55 @@
+{
+  "id": "dcqcn",
+  "name": "DCQCN",
+  "aliases": [
+    "数据中心量化拥塞通知",
+    "Data Center Quantized Congestion Notification"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "networking",
+    "high-performance-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "networking-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "congestion-control",
+      "context": "面向 RoCEv2 流量、由网卡按速率调节的端到端拥塞控制。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "microsoft",
+      "context": "2015 年论文的作者主要来自微软，并说明正在其数据中心部署。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "mellanox",
+      "context": "论文作者包含 Mellanox 工程师，算法实现于该公司的网卡。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "explicit-congestion-notification",
+      "context": "交换机在出口队列超过阈值时为数据包打上 ECN 标记，作为拥塞信号。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "roce",
+      "context": "沿用 RoCEv2 标准定义的拥塞通知包，把接收端看到的标记告知发送端。"
+    }
+  ],
+  "summary": "用于 RoCEv2 网络、依据 ECN 标记调节发送速率的拥塞控制方案。",
+  "description": "RDMA 搬到以太网上之后，通常靠优先级流量控制（PFC）保证不丢包：下游缓冲告急，就让上游端口暂停。但 PFC 以端口和优先级为单位，不区分具体的流，无辜流量也会被一并叫停，出现队头阻塞和不公平。DCQCN 的目标是让真正造成拥塞的流自己降速，从而减少 PFC 被触发的次数。\n\n## 三个角色\n\n- 交换机是拥塞点。出口队列超过阈值后，它按类似 RED 的概率给数据包打上 ECN 标记。\n- 接收端网卡是通知点。收到带标记的包，就向发送端返回拥塞通知包（CNP），并限制每条流在一段时间内最多发送一个。\n- 发送端网卡是反应点。收到 CNP 便降低速率，之后若一段时间没有新的通知，再经过快速恢复、加性增长等阶段逐步提速。\n\n它按速率调节，不维护 TCP 式的拥塞窗口，也没有慢启动阶段，主机上没有其他活动流时，新流一开始就以线速发送，这样做是为了照顾突发的存储流量。\n\n## 使用时要注意\n\n该方案发表于 SIGCOMM 2015，由微软、Mellanox 和加州大学圣巴巴拉分校的研究者提出，思路继承自 QCN 与 DCTCP。DCQCN 并不取代 PFC，后者仍是防止丢包的最后手段。交换机的标记阈值与 PFC 阈值必须配合：如果 PFC 先于 ECN 生效，端到端降速就来不及发挥作用。\n\n## 参考\n\n- [Congestion Control for Large-Scale RDMA Deployments，SIGCOMM 2015（PDF）](https://conferences.sigcomm.org/sigcomm/2015/pdf/papers/p523.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "kernel_os",
+  "popular": 10
+}

@@ -1,0 +1,36 @@
+{
+  "id": "line-search",
+  "name": "Line Search",
+  "aliases": [
+    "线搜索",
+    "一维搜索",
+    "步长搜索",
+    "Linesearch"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "mathematical-optimization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "optimization-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "gradient-mathematics",
+      "context": "用梯度与搜索方向的内积算出初始斜率，据此判断下降是否足够。"
+    }
+  ],
+  "summary": "方向选定后，决定沿该方向走多远的步长选择方法。",
+  "description": "许多优化算法每一步要回答两个问题：往哪走，走多远。梯度下降、牛顿法和拟牛顿法给出方向，线搜索负责后一个问题。步长过大，函数值可能不降反升；过小，则迟迟到不了终点。\n\n精确线搜索把目标函数限制在这条射线上，求出一维最小点。这样做往往得不偿失，因为方向本身只是近似，下一步还会改变。实际多用非精确搜索，只要求步长“足够好”。\n\n## 常用判据\n\n- 充分下降（Armijo）条件：实际下降量至少达到斜率所预测下降量的一小部分。\n- 曲率条件：新位置的斜率要比起点平缓到一定程度，用来排除过短的步子。\n\n两者合称 Wolfe 条件。只要求函数值变小是不够的，迭代可能在两个点之间来回跳动，数值虽逐次下降，却停在远离最优的地方。\n\n回溯线搜索最容易实现：从一个默认步长开始，不满足充分下降就乘以小于 1 的系数（例如 0.5），直到满足为止。因为从较长的步子往回缩，它通常不必另外检查曲率条件。\n\n## 与相近做法的区别\n\n信赖域方法的顺序相反，先限定可以移动的范围，再在其中同时确定方向和距离。深度学习中按计划衰减的学习率也不是线搜索，因为它不依据当前目标值试探步长。这里的“线”指一维射线，和在数组里逐个查找元素的线性查找无关。\n\n## 参考\n\n- [康奈尔大学 CS 4220 讲义：Broadening the Basin（线搜索与 Wolfe 条件）](https://www.cs.cornell.edu/courses/cs4220/2017sp/lec/2017-04-17.pdf)\n- [Boyd 与 Vandenberghe：Convex Optimization（9.2 节）](https://web.stanford.edu/~boyd/cvxbook/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 18
+}

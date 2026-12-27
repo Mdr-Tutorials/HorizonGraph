@@ -1,0 +1,49 @@
+{
+  "id": "spec-cpu",
+  "name": "SPEC CPU",
+  "aliases": [
+    "SPEC CPU 基准测试",
+    "SPEC CPU 2017",
+    "SPEC CPU 2026",
+    "SPECint",
+    "SPECfp"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "hardware_iot",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "computer-architecture"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "testing-and-quality-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "benchmark",
+      "context": "以固定的源码、数据集和运行规则，把处理器性能比较落实为可复现的测试。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "throughput",
+      "context": "SPECrate 同时运行多份程序，用单位时间完成的工作量评价系统。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "openmp",
+      "context": "CPU 2026 的 26 个 SPECspeed 程序中有 13 个用 OpenMP 并行完成单个任务，SPECrate 则一律关闭它。"
+    }
+  ],
+  "summary": "用一组真实程序衡量处理器、内存与编译器性能的标准基准套件。",
+  "description": "SPEC CPU 是标准性能评估公司（SPEC）发布的计算密集型基准测试套件。SPEC 是 1988 年成立的非营利组织，成员包括软硬件厂商、大学和研究者。只看主频或单个小循环很难公平地比较处理器，SPEC CPU 因此收集编译器、数据库、棋类搜索、流体力学等多由实际应用改编的程序，规定统一的输入和运行规则。\n\n## 测的是什么\n\n套件以源代码形式分发，使用者自行编译，所以分数同时反映处理器、内存层次和编译器，而不是单纯的芯片得分；它不考察网络、图形和磁盘。2026 年发布的 SPEC CPU 2026 含 52 个基准，按整数与浮点、SPECspeed 与 SPECrate 分成四组。26 个 SPECspeed 程序中有 22 个可以并行，其中 13 个借助 OpenMP。SPECspeed 看完成单个任务要多久，SPECrate 同时运行多份副本看吞吐量。\n\n每个程序先算出相对参考机器的性能比，再取几何平均值作为总分，数值越大越好。base 成绩要求同一语言的程序使用同样的编译选项；可选的 peak 允许逐个程序调优，因此两种成绩不能混着比较。\n\n## 使用时的界限\n\n不同年份的版本更换了程序和参考机器，分数不能直接换算。SPEC 自己也提醒，标准基准只能充当参考点，选型时最有说服力的仍是用户自己的工作负载。\n\n## 参考\n\n- [SPEC CPU 2026 Overview / What's New?](https://www.spec.org/cpu2026/Docs/overview.html)\n- [SPEC CPU 2017 Overview](https://www.spec.org/cpu2017/Docs/overview.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.spec.org/cpu2026/",
+  "abstraction_level": "application_tool",
+  "popular": 30
+}

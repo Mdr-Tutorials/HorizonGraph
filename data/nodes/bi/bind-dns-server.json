@@ -1,0 +1,52 @@
+{
+  "id": "bind-dns-server",
+  "name": "BIND",
+  "aliases": [
+    "BIND 域名服务器软件",
+    "BIND 9",
+    "Berkeley Internet Name Domain",
+    "named"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "security-and-network-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "dns",
+      "context": "BIND 9 手册称其为 DNS 协议的完整实现。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "recursive-dns-resolver",
+      "context": "可以配置为带缓存的递归解析器，替客户端完成查询。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "authoritative-name-server",
+      "context": "可以作为主服务器或辅服务器，对外提供区域数据。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "dnssec",
+      "context": "支持对区域签名，也能在解析时验证签名。"
+    }
+  ],
+  "summary": "由 ISC 维护、可作权威服务器或递归解析器的开源 DNS 软件。",
+  "description": "BIND 是一套历史悠久的 DNS 服务器软件，名称来自 Berkeley Internet Name Domain。二十世纪八十年代，加州大学伯克利分校的一组研究生在美国国防部资助下为 Unix 编写了它。从 4.9.3 版起，开发与维护由互联网系统协会（ISC）及其前身负责。现行的 BIND 9 于 2000 年 9 月发布，几乎重写了整个底层架构，BIND 4 和 BIND 8 均已停止开发。\n\n## 能做什么\n\n同一个服务进程 `named` 通过配置文件 `named.conf` 切换角色：\n\n- 权威服务器：保存某个域的区域文件，回答关于这个域的查询，并可在主、辅服务器之间传送数据。\n- 递归解析器：替局域网或运营商用户逐级查询，并缓存结果。\n- 转发器：把查询交给上游服务器。\n\n它还支持 DNSSEC 签名与验证，以及动态更新。常用的查询工具 `dig` 也来自 BIND 项目，不少系统会把它单独打包。\n\n## 选用时考虑\n\n功能齐全的另一面是配置项很多。手册指出，大型运营者通常让每台服务器只承担一种职责，小型网络才会把几种功能合在一起。把递归服务无限制地开放给公网，会给攻击者提供可滥用的反射点，应当用访问控制限定客户端范围。\n\nBIND 9 采用 MPL 2.0 许可证。它是 DNS 的一种实现，并不等于 DNS 协议本身。\n\n## 参考\n\n- [ISC：BIND 9](https://www.isc.org/bind/)\n- [BIND 9 手册：DNS 与 BIND 9 简介](https://bind9.readthedocs.io/en/stable/chapter1.html)\n- [BIND 9 手册：A Brief History of the DNS and BIND](https://bind9.readthedocs.io/en/stable/history.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "official_site": "https://www.isc.org/bind/",
+  "abstraction_level": "application_tool",
+  "popular": 34
+}

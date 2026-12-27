@@ -1,0 +1,40 @@
+{
+  "id": "nyquist-stability-criterion",
+  "name": "Nyquist Stability Criterion",
+  "aliases": [
+    "奈奎斯特稳定判据",
+    "奈氏判据",
+    "奈奎斯特判据",
+    "乃奎斯特稳定判据",
+    "Nyquist Criterion",
+    "奈奎斯特图"
+  ],
+  "type": "concept",
+  "domains": [
+    "control-theory"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "robotics-method"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "transfer-function",
+      "context": "由开环传递函数的频率响应判断闭环是否稳定。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "root-locus",
+      "context": "奈奎斯特判据看开环频率响应，根轨迹看闭环极点随增益的移动，都用于分析反馈系统稳定性。"
+    }
+  ],
+  "summary": "根据开环频率响应绕 −1 点的圈数，判断闭环系统是否稳定的方法。",
+  "description": "给放大器或电机加上反馈，可能让它更准，也可能让它自激振荡。能不能在接通反馈之前就预判结果？奈奎斯特稳定判据给出的答案是：不必求出闭环的极点，只看开环系统对各种频率的响应就够了。\n\n## 判据怎么用\n\n把开环传递函数 `L(s)` 在各个频率上的值画到复平面，得到一条曲线，称为奈奎斯特图。然后数它顺时针环绕 −1 点的圈数 N：\n\n`Z = N + P`\n\n其中 P 是开环在右半平面的极点数，可以直接从 `L(s)` 看出；Z 是闭环在右半平面的极点数。Z 等于 0，闭环稳定；大于 0，就不稳定。最常见的情形是开环本身稳定（P = 0），这时只要曲线不包围 −1 点即可。\n\n−1 之所以特殊，是因为闭环的特征方程为 `1 + L(s) = 0`，也就是 `L(s) = −1`。\n\n## 不只回答“是或否”\n\n曲线离 −1 有多远，反映系统离失稳还有多少余地。**增益裕度**指增益还能放大多少倍，**相位裕度**指相位还能滞后多少度。设计时往往要求留有足够裕度，以应对元件误差和未建模的延迟。\n\n## 不要混淆\n\n它与采样定理都带有奈奎斯特的名字，但那条定理讨论采样频率需要多高才能还原信号，和反馈稳定性是两个问题。此外，开环不稳定时不能套用“不包围就稳定”的简化说法，必须把 P 算进去。\n\n## 参考\n\n- [Swarthmore 学院 Cheever：Determining Stability using the Nyquist Plot](https://lpsa.swarthmore.edu/Nyquist/NyquistStability.html)\n- [MathWorks：nyquist 函数文档](https://www.mathworks.com/help/control/ref/dynamicsystem.nyquist.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 15
+}

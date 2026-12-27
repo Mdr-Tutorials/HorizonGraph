@@ -1,0 +1,53 @@
+{
+  "id": "prophet-forecasting",
+  "name": "Prophet",
+  "display_primary": "Prophet",
+  "display_secondary": "Prophet 时间序列预测库",
+  "aliases": [
+    "Prophet 时间序列预测库",
+    "Facebook Prophet",
+    "fbprophet"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "python-ecosystem",
+    "ai_data_science"
+  ],
+  "domains": [
+    "statistics",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-data-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "time-series-forecasting"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "meta"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "pandas",
+      "context": "Python 版把 pandas 列为必需依赖，以含 ds 与 y 两列的 DataFrame 作为输入，并以 DataFrame 返回预测结果。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "bayesian-inference",
+      "context": "为变点幅度等参数设置先验，默认取最大后验估计，也可改用 MCMC 采样得到更完整的不确定性。"
+    }
+  ],
+  "summary": "以趋势、季节与节假日相加建模的开源时间序列预测库。",
+  "description": "Prophet 是 Meta（原 Facebook）开源的时间序列预测库，提供 Python 和 R 两种接口。它面向的是常见的业务预测，例如日活、销量、访问量：数据有明显的周、年规律，受节假日影响，还夹杂缺失和异常。目标是让不专精时间序列的分析师也能较快得到可用的预测，并能按业务知识调整。\n\n## 模型思路\n\nProphet 把序列拆成几部分相加：长期趋势、周期性季节变化、节假日效应，再加误差。趋势允许在若干“变点”处改变斜率，默认在前 80% 的历史中放置 25 个候选点，再用稀疏先验压掉多余的。拆开的好处是可以分别画图解释，例如看清周末的影响有多大。参数拟合由 Stan 完成。\n\n## 使用要点\n\n输入只需日期列 `ds` 和数值列 `y`。库内置按历史截断点滚动进行的交叉验证，可计算 MAE、MAPE 等误差。上线前应与“沿用上周同一天”之类的简单基线比较，不要因为图画得好看就直接采信。\n\n## 适用边界\n\n官方说明它在季节性强、历史跨越多个季节周期的数据上效果最好。历史很短、没有明显周期，或主要由外部事件驱动的序列并不适合。项目自 v1.4.0 起进入维护模式，只接受缺陷修复和依赖更新等，不再计划新功能。旧教程中的包名 fbprophet 现已改为 prophet。\n\n## 参考\n\n- [Prophet 官方文档首页](https://meta.github.io/prophet/)\n- [Prophet 文档：Trend Changepoints](https://meta.github.io/prophet/docs/trend_changepoints.html)\n- [meta/prophet 代码仓库（含维护状态说明）](https://github.com/meta/prophet)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://meta.github.io/prophet/",
+  "abstraction_level": "framework_library",
+  "popular": 46
+}

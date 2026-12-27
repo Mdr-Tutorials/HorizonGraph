@@ -1,0 +1,41 @@
+{
+  "id": "link-budget",
+  "name": "Link Budget",
+  "aliases": [
+    "链路预算",
+    "链路预算分析"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "mobile-network-ecosystem",
+    "networking_security"
+  ],
+  "domains": [
+    "telecommunications",
+    "rf-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "telecommunications-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "path-loss",
+      "context": "传播路径上的损耗通常是账目中最大的扣减项。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "decibel",
+      "context": "各项增益和损耗都换算成分贝，乘除关系变成加减。"
+    }
+  ],
+  "summary": "把链路上的功率增益与损耗逐项相加，判断信号能否被可靠接收的核算。",
+  "description": "架设一条无线链路之前，工程师要先回答：信号到了对面还剩多少，够不够用？链路预算就是这样一本功率账，从发射机出发，把沿途每一项增益和损耗都记进去。\n\n## 基本算式\n\n全部用分贝表示时，只需加减：\n\n`接收功率 = 发射功率 + 发射天线增益 − 发射端损耗 − 自由空间损耗 − 其他传播损耗 + 接收天线增益 − 接收端损耗`\n\n其中，馈线、接头和天线罩属于两端损耗；衰落、天线指向偏差、极化失配和大气影响归入其他传播损耗。\n\n## 看余量，而不只看接收功率\n\n接收机能正常工作的最低功率称为灵敏度。接收功率减去灵敏度就是链路余量：为正，说明按这组假设链路可以建立；为负，就要增大发射功率、换用高增益天线、缩短距离，或者改用要求更低的传输速率。\n\n举例说，若算得接收功率为 −85 dBm，灵敏度为 −95 dBm，余量就是 10 dB。这 10 dB 要用来应付没有准确计入的衰落和遮挡。\n\n## 容易出错的地方\n\n预算的可信度取决于输入。自由空间公式只适合无遮挡的理想情形，城市和室内要换用相应的传播模型。上行和下行也应分别计算，因为手机的发射功率通常远小于基站，瓶颈往往出现在上行。\n\n## 参考\n\n- [MathWorks：What Is a Link Budget?](https://www.mathworks.com/discovery/link-budget.html)\n- [3GPP：Non-Terrestrial Networks（上行链路预算受限的说明）](https://www.3gpp.org/technologies/deep-dive/ntn-overview)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 20
+}

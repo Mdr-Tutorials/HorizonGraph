@@ -1,0 +1,44 @@
+{
+  "id": "compressed-sensing",
+  "name": "Compressed Sensing",
+  "aliases": [
+    "压缩感知",
+    "压缩采样",
+    "Compressive Sensing",
+    "Compressive Sampling"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot",
+    "medical-informatics-ecosystem"
+  ],
+  "domains": [
+    "information-theory",
+    "signal-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "signal-processing-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "convex-optimization",
+      "context": "常把恢复写成 L1 范数最小化，用凸优化从欠定的线性测量中求出稀疏解。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "wavelet-transform",
+      "context": "自然图像在小波域中只有少数系数较大，小波变换因此常被选作稀疏表示。"
+    }
+  ],
+  "summary": "利用信号的稀疏性，用较少的线性测量恢复信号。",
+  "description": "传统做法是先以足够高的速率采样，再把大部分数据压缩掉。压缩感知问的是：既然最终只留下少量信息，能不能一开始就少测一些？在信号足够稀疏时，答案是可以。相关理论由 Candès、Romberg、Tao 以及 Donoho 的工作奠定。\n\n## 两个条件\n\n- 稀疏性：信号在某组基下只有少数系数显著不为零，例如自然图像的小波系数。\n- 非相干性：测量方式不能与这组基过于相似，让每次测量都包含多个系数的信息。随机测量往往能满足要求。\n\n测量得到的是信号与一组测试函数的内积，方程个数少于未知数，本来有无穷多个解。恢复算法在其中寻找最稀疏的一个，实际常用 L1 范数最小化代替难以求解的非零个数最小化，也可以使用贪心算法。\n\n## 与采样定理的关系\n\n它没有推翻采样定理。采样定理面对任意带限信号，只假设频带有限，靠 sinc 插值线性重建；压缩感知另外假设信号稀疏，换来更少的测量，代价是重建需要非线性计算。如果信号并不稀疏，或者测量矩阵不合适，这种节省就不存在。\n\n磁共振成像是有代表性的应用，减少测量意味着缩短扫描时间。另外，“压缩”发生在测量环节，它不是把现有文件变小的压缩算法。\n\n## 参考\n\n- [Candès 与 Wakin：An Introduction To Compressive Sampling](https://authors.library.caltech.edu/records/epx8s-y1b11)\n- [An Introduction to Compressive Sensing（Baraniuk 等编，开放教材）](https://archive.org/details/cnx-org-col11133)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abbreviation": "CS",
+  "abstraction_level": "theoretical",
+  "popular": 25
+}

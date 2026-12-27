@@ -1,0 +1,42 @@
+{
+  "id": "non-maximum-suppression",
+  "name": "Non-Maximum Suppression",
+  "abbreviation": "NMS",
+  "aliases": [
+    "非极大值抑制",
+    "非最大值抑制",
+    "NMS",
+    "Non-Maximal Suppression"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "computer-vision"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "computer-vision-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "intersection-over-union",
+      "context": "用交并比衡量两个框的重叠程度，超过阈值即视为重复。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "greedy-algorithm",
+      "context": "每轮都选当前得分最高的框并删除其重叠者，不回头修改已作的选择。"
+    }
+  ],
+  "summary": "只保留局部得分最高的候选、去掉重叠重复结果的后处理方法。",
+  "description": "目标检测器往往会对同一辆车给出十几个略有偏移的框，直接输出就成了十几辆车。非极大值抑制负责去重，让每个物体尽量只剩一个框。\n\n## 步骤\n\n1. 按置信度从高到低排列候选框；\n2. 取出得分最高的框，留作结果；\n3. 计算其余框与它的交并比，超过阈值的删除；\n4. 对剩下的框重复以上过程，直到处理完毕。\n\n多类别检测一般逐类执行，避免骑手的框把摩托车的框压掉。\n\n## 阈值的两难\n\n阈值太高，重复框清不干净；太低，则会误删紧挨着的另一个真实物体，人群场景尤其明显。Soft-NMS 不直接删除，而是按重叠程度降低得分，论文只改动这一步，就在 PASCAL VOC 与 COCO 上得到提升，计算复杂度与原算法相同。\n\n## 不只用于检测框\n\nCanny 边缘检测里也有同名步骤，含义是沿梯度方向只留最强的像素，把粗边变细。两者共享“局部最大者胜出”的想法，操作对象却不同。\n\n这一步也并非检测的必需环节。DETR 通过二分图匹配训练，让模型直接输出一组互不重复的结果，从而省去这道后处理。\n\n## 参考\n\n- [PyTorch：torchvision.ops.nms](https://docs.pytorch.org/vision/stable/generated/torchvision.ops.nms.html)\n- [Bodla 等：Soft-NMS](https://arxiv.org/abs/1704.04503)\n- [Carion 等：End-to-End Object Detection with Transformers](https://arxiv.org/abs/2005.12872)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 34
+}

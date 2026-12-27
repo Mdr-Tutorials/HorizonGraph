@@ -1,0 +1,60 @@
+{
+  "id": "sql-join",
+  "name": "SQL Join",
+  "aliases": [
+    "表连接",
+    "连接查询",
+    "SQL 连接",
+    "联表查询",
+    "多表连接",
+    "JOIN",
+    "内连接",
+    "外连接",
+    "左连接"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "domains": [
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "sql",
+      "context": "JOIN 是 SQL 查询语句 FROM 子句的组成部分。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "foreign-key",
+      "context": "常见的连接条件是让一张表的外键等于另一张表的对应键。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "hash-join",
+      "context": "等值连接在执行时可由优化器选用哈希连接这一物理算法完成。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "nested-loop-join",
+      "context": "外侧行数少、内侧有索引或条件并非等值时，优化器常以嵌套循环执行连接。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "n-plus-one-query-problem"
+    }
+  ],
+  "summary": "按条件把两张或多张表的行组合成一个结果集的 SQL 操作。",
+  "description": "关系型数据库把信息拆开存放：订单表里只有客户编号，姓名在客户表里。想在一行里同时看到订单和客户姓名，就要用 JOIN 按编号把两边对上。\n\n## 几种连接\n\n- 内连接（INNER JOIN）：只留下两边匹配得上的组合，没有订单的客户不会出现。\n- 左外连接（LEFT JOIN）：左表的行全部保留，右边没有匹配时用 NULL 填充。右外连接方向相反，全外连接（FULL JOIN）两边都保留。\n- 交叉连接（CROSS JOIN）：不设条件，左右两两组合，3 行乘 4 行得到 12 行。\n\n写法上，条件一般放在 ON 里。标准 SQL 区分 INNER JOIN 与 CROSS JOIN，MySQL 则把 JOIN、INNER JOIN、CROSS JOIN 当作可以互换的写法，移植时要留意。\n\n## 常见错误\n\n连接不是一对一的查找。一位客户有五张订单，客户信息就会重复出现五次，此时直接对客户字段求和会多算。NULL 与 NULL 也不会被视为相等，连接列为空的行在内连接中会被丢掉。另外，左连接之后又在 WHERE 里要求右表某列等于某值，补出来的 NULL 行会被过滤掉，效果就退化成了内连接，这类条件通常应写进 ON。\n\n以上说的都是逻辑含义，也就是结果应该是什么。数据库实际采用嵌套循环、哈希还是归并来计算，由优化器根据数据量和索引决定，不会改变结果。\n\n## 参考\n\n- [Microsoft Learn：Joins (SQL Server)](https://learn.microsoft.com/en-us/sql/relational-databases/performance/joins)\n- [MySQL 8.4 参考手册：JOIN 子句](https://dev.mysql.com/doc/refman/8.4/en/join.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 5,
+  "abstraction_level": "theoretical",
+  "popular": 55
+}

@@ -1,0 +1,38 @@
+{
+  "id": "quantum-key-distribution",
+  "name": "Quantum Key Distribution",
+  "aliases": [
+    "量子密钥分发",
+    "量子密钥分配"
+  ],
+  "abbreviation": "QKD",
+  "type": "concept",
+  "domains": [
+    "quantum-computing",
+    "cryptography"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cryptography-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "quantum-measurement",
+      "context": "利用测量会扰动未知量子态这一点，从误码率中发现窃听。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "authentication",
+      "context": "协商所用的经典信道必须先经过认证，否则无法抵御中间人攻击。"
+    }
+  ],
+  "summary": "借助量子态的物理特性，让通信双方协商出共享密钥并察觉窃听。",
+  "description": "量子密钥分发解决的是“怎样让两地的人得到同一串保密随机数”，它本身并不加密消息，生成的密钥要再交给对称加密或一次性密码本使用。与依赖计算难题的公钥算法不同，它的安全性在理论上不限制窃听者的计算能力。\n\n## 以 BB84 为例\n\nBennett 和 Brassard 在 1984 年提出的协议是最著名的方案。发送方在两组偏振基中随机选一组，把每个比特编码成单个光子的状态；接收方也随机选基测量。之后双方在公开信道上只比对所用的基，丢掉选得不一致的部分，这一步叫筛选。窃听者若在途中测量光子，会留下可以察觉的错误。双方抽样估计误码率，过高就放弃，否则再经纠错和压缩得到最终密钥。\n\n## 限制与误解\n\n- 它需要量子信道、专用设备，还需要一条经过认证的经典信道。量子手段本身不提供身份认证。\n- 光子在光纤中会损耗，直接传输的距离有限，卫星链路是延伸距离的一种途径。\n- 理论安全不代表设备没有漏洞，实际光源和探测器的缺陷需要单独分析。\n\n它也不同于后量子密码。后者是运行在普通计算机上的数学算法，可以部署到现有网络。英国 NCSC 就指出，QKD 不提供认证，实践中必须与其他密码服务配合，不能单靠它保证安全。\n\n## 参考\n\n- [Bennett 与 Brassard：BB84 原始论文](https://arxiv.org/abs/2003.06557)\n- [The Security of Practical Quantum Key Distribution](https://arxiv.org/abs/0802.4155)\n- [NCSC：Quantum networking technologies](https://www.ncsc.gov.uk/paper/quantum-networking-technologies)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 38
+}

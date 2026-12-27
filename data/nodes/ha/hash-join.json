@@ -1,0 +1,39 @@
+{
+  "id": "hash-join",
+  "name": "Hash Join",
+  "aliases": [
+    "哈希连接",
+    "散列连接"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "domains": [
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "hash-table",
+      "context": "先用较小的一侧输入建立哈希表，再用另一侧的行逐一探测。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "nested-loop-join",
+      "context": "两者完成同样的连接，大批量等值连接且缺少可用索引时多选哈希，外侧行很少且内侧有索引时多选嵌套循环。"
+    }
+  ],
+  "summary": "用一侧输入建哈希表、另一侧逐行探测来完成等值连接的算法。",
+  "description": "连接两张大表，又没有合适的索引时，拿一张表的每一行去扫另一张表代价很高。哈希连接改为先花一次扫描做准备：把较小的输入按连接键放入内存哈希表（构建阶段），再扫描另一侧，每行只到对应的桶里查找（探测阶段）。两侧都只需读一遍。\n\n## 内存放不下怎么办\n\n如果构建侧超出可用内存，Grace 哈希连接会先用同一个哈希函数把两侧都切成多个分区并写到磁盘。键相等的行必然落入编号相同的分区，于是大问题变成若干个小连接。SQL Server 会先按内存方式执行，不够时再转为分区方式；MySQL 同样会借助磁盘文件，此时调大 join_buffer_size 往往有帮助。\n\n## 适用条件\n\n- 哈希只能判断键是否相等，因此它依赖等值条件，“大于”“介于”之类的条件只能在匹配之后再过滤。\n- 构建阶段没完成就产不出第一行，对只取前几行的查询不划算。\n- 输出不保证按连接键有序，需要排序时，归并连接可能更合适。\n- 优化器若错估行数，选大表做构建侧，就容易溢出到磁盘。\n\n它是执行层面的物理算法，SQL 里写的仍是普通的 JOIN。用 EXPLAIN 看到 Hash Join 不代表有问题，对大范围的分析查询，这常常正是合理的选择。\n\n## 参考\n\n- [微软文档：SQL Server 的连接（含哈希连接）](https://learn.microsoft.com/en-us/sql/relational-databases/performance/joins)\n- [MySQL 8.4 手册：哈希连接优化](https://dev.mysql.com/doc/refman/8.4/en/hash-joins.html)\n- [PostgreSQL 文档：规划器与优化器](https://www.postgresql.org/docs/current/planner-optimizer.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 24
+}

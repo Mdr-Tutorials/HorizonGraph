@@ -1,0 +1,50 @@
+{
+  "id": "twelve-factor-app",
+  "name": "The Twelve-Factor App",
+  "aliases": [
+    "十二要素应用",
+    "12-Factor App",
+    "Twelve-Factor App",
+    "12 要素应用",
+    "十二因素应用"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cloud_native",
+    "devops_tooling"
+  ],
+  "domains": [
+    "cloud-infrastructure",
+    "software-design"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "software-architecture"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "environment-variable",
+      "context": "第三条要求把随部署环境变化的配置放进环境变量，而不是写在代码里。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "application-logging",
+      "context": "第十一条把日志视为事件流，由运行环境负责收集和路由，应用自身不管理日志文件。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "horizontal-scaling",
+      "context": "第八条主张用增加进程的方式扩容，进程可以分布到多台机器上，而不是只把单个进程做大。"
+    }
+  ],
+  "summary": "构建可移植、可水平扩展的 SaaS 应用的十二条方法论。",
+  "description": "十二要素应用是一套写给 SaaS 开发者和运维者的方法论。它由 Heroku 团队在 2011 年提出，主笔为 Adam Wiggins，要解决的是同一个应用在本地能跑、换到线上就出问题，以及团队和流量变大后难以维护的老毛病。\n\n十二条依次是：基准代码、依赖、配置、后端服务、构建/发布/运行、进程、端口绑定、并发、易处理、开发与生产环境等价、日志、管理进程。它们大多围绕同一个思路：让应用和运行环境之间只留下清楚的接口。例如数据库地址从环境变量读取，换环境时不必改代码；进程不在本机内存或磁盘里保存会话，要持久化的数据交给数据库等后端服务，于是增加进程数就能扩容。\n\n它是经验总结，不是标准规范，没有认证，也没有“合规版本”。原文的对象是以服务形式交付的应用，数据库、桌面软件并不适合逐条套用。有些做法也随平台演变，例如 Kubernetes 除环境变量外还支持把配置挂载成文件。2024 年 11 月，该方法论转为开源协作维护，社区正在修订内容。\n\n## 参考\n\n- [The Twelve-Factor App：导言与十二条目录](https://12factor.net/)\n- [The Twelve-Factor App：III. 配置](https://12factor.net/config)\n- [Twelve-Factor 方法论开源公告（2024）](https://12factor.net/blog/open-source-announcement)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "official_site": "https://12factor.net/",
+  "abstraction_level": "theoretical",
+  "popular": 44
+}

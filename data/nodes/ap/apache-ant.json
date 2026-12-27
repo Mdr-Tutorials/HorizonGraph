@@ -1,0 +1,55 @@
+{
+  "id": "apache-ant",
+  "name": "Apache Ant",
+  "aliases": [
+    "Apache Ant 构建工具",
+    "Ant",
+    "Another Neat Tool"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "jvm-ecosystem"
+  ],
+  "domains": [
+    "language-tooling"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-and-build-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "build-system"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "java",
+      "context": "Ant 用 Java 编写，扩展任务通常也以 Java 类实现。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "xml",
+      "context": "构建文件 build.xml 以 XML 描述项目、目标与任务。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "apache-software-foundation",
+      "context": "属于 Apache 项目，由基金会的社区流程负责治理与发布。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "maven",
+      "context": "同为 Java 构建工具：Ant 由使用者逐步写明任务，Maven 依靠约定的目录与生命周期。"
+    }
+  ],
+  "summary": "用 XML 描述目标与任务的 Java 构建工具。",
+  "description": "Apache Ant 是用 Java 编写的命令行工具和类库，主要用来构建 Java 程序，也能编排其他可以拆成步骤的流程。名称是 Another Neat Tool 的缩写。它最初由 James Duncan Davidson 为构建 Tomcat 而写，2000 年 1 月脱离 Tomcat 独立成项目，同年 7 月 19 日发布首个独立正式版 1.1。\n\n## 工作方式\n\n构建文件通常叫 build.xml，包含一个项目和若干目标（target）。目标由任务（task）组成，例如 javac 编译、jar 打包、copy 复制；目标之间用 depends 声明先后。执行 ant dist 时，Ant 会先运行它依赖的 compile 等目标。\n\n需要注意，depends 只规定执行次序，不会自动判断目标是否已经过期。能否跳过没有变化的文件，取决于具体任务，例如 javac 任务会比较源文件与类文件的时间。\n\n## 与 Maven、Gradle 的差别\n\nAnt 不规定目录结构和编码约定，自由度高，相应地每个项目都要自己写清步骤，构建文件容易越写越长。它本身不负责依赖管理，官方给出的搭配是 Apache Ivy。Maven 以约定和生命周期减少配置，并自带依赖解析。\n\n新的 Java 项目多从 Maven 或 Gradle 起步，Ant 则常见于历史较长的代码库，项目仍在维护。\n\n## 参考\n\n- [Apache Ant 官网](https://ant.apache.org/)\n- [Ant FAQ：名称与历史](https://ant.apache.org/faq.html)\n- [Ant Manual：编写构建文件](https://ant.apache.org/manual/using.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://ant.apache.org/",
+  "abstraction_level": "application_tool",
+  "popular": 35
+}

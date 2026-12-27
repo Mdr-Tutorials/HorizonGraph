@@ -1,0 +1,43 @@
+{
+  "id": "identity-provider",
+  "name": "Identity Provider",
+  "abbreviation": "IdP",
+  "aliases": [
+    "身份提供商",
+    "身份提供方",
+    "身份提供者",
+    "IdP"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "iam-ecosystem",
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "authentication",
+      "context": "先用口令、通行密钥等手段验证用户本人，再据此向外部应用出具结果。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "digital-signature",
+      "context": "对发出的断言签名，应用用对应的验证密钥确认它确实来自这家身份提供商且未被改动。"
+    }
+  ],
+  "summary": "在联合登录中验证用户，并向应用出具身份断言的一方。",
+  "description": "身份提供商（IdP）负责管理用户账号、完成登录验证，再把“这个人已经通过验证”的结论告诉其他应用。没有它时，每个应用都要自己存口令、做多因素认证、处理离职账号；有了它，这些工作集中在一处，应用只需信任它给出的结论。\n\n## 一次登录如何完成\n\n接受结论的应用称为依赖方（RP），SAML 中叫服务提供商（SP）。用户访问应用时被引导到 IdP 登录，IdP 随后针对这次认证事件生成一份断言，写明用户标识、认证时间等信息并签名。应用校验签名、签发者和受众后建立自己的会话，整个过程不接触用户口令。OpenID Connect 把同一角色叫作 OpenID Provider（OP），断言的形式是 ID Token。\n\n## 边界\n\nIdP 回答“你是谁”，能否删除某条记录这类权限通常仍由应用判断。它也不等于单点登录：单点登录是用户得到的效果，IdP 是实现这种效果的常见角色。\n\n集中也带来集中风险。IdP 停机会让依赖它的应用无法登录，签名密钥泄露则可能让攻击者伪造任意用户的断言。NIST SP 800-63C 因此要求依赖方必须验证断言，并在最高的联合保证级别 FAL3 要求用户再向依赖方做一次附加认证，以抵御 IdP 被攻陷的情形。\n\n## 参考\n\n- [NIST SP 800-63C-4：联合与断言](https://pages.nist.gov/800-63-4/sp800-63c.html)\n- [NIST CSRC 术语表：Identity Provider](https://csrc.nist.gov/glossary/term/identity_provider)\n- [OASIS：SAML 2.0 术语表](https://docs.oasis-open.org/security/saml/v2.0/saml-glossary-2.0-os.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 32
+}

@@ -1,0 +1,38 @@
+{
+  "id": "rolling-update",
+  "name": "Rolling Update",
+  "aliases": [
+    "滚动更新",
+    "滚动发布",
+    "滚动部署",
+    "Rolling Deployment"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cloud_native",
+    "kubernetes-ecosystem"
+  ],
+  "domains": [
+    "devops",
+    "containerization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "health-check",
+      "context": "新实例通过就绪检查后才接收流量，更新过程据此决定能否继续替换下一批旧实例。"
+    }
+  ],
+  "summary": "分批用新版本实例替换旧实例，更新期间持续提供服务的部署策略。",
+  "description": "滚动更新是一种部署策略：不一次停掉全部旧实例，而是每次用新版本替换一小批，直到所有实例都换完。它要解决的是停机发布的问题。只要服务有多个副本，就总有一部分实例在处理请求。\n\nKubernetes 的 Deployment 默认采用这种方式，并用两个参数限制节奏。`maxUnavailable` 规定更新中最多允许多少副本不可用，`maxSurge` 规定最多可以比期望数多建多少副本，两者默认都是 25%，且不能同时为 0。例如期望 10 个副本、`maxUnavailable` 为 2、`maxSurge` 为 3 时，更新期间可用副本不少于 8 个，新旧副本之和不超过 13 个。新 Pod 就绪后才会继续缩减旧 Pod；如果新镜像拉取失败，更新会停在中途，剩余的旧副本继续服务。\n\n## 边界\n\n更新窗口内，新旧两个版本同时在线，同一用户的前后两次请求可能落到不同版本上。因此接口、缓存格式和数据库结构都要在两个版本间保持兼容，否则“零停机”只是实例没停，业务仍会出错。服务只有一个副本时，必须允许先多建一个新实例、就绪后再停旧实例；如果设置成先停后建，更新期间就会中断。\n\n与蓝绿部署相比，滚动更新通常更快，但新旧版本之间没有环境隔离，失败时回滚更麻烦。它也不等于金丝雀发布：滚动更新关心的是替换的批次，默认不会根据错误率等业务指标判断新版本好坏。\n\n## 参考\n\n- [Kubernetes：Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)\n- [Kubernetes：执行滚动更新](https://kubernetes.io/docs/tutorials/kubernetes-basics/update/update-intro/)\n- [AWS 白皮书：Rolling deployments](https://docs.aws.amazon.com/whitepapers/latest/overview-deployment-options/rolling-deployments.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "application_tool",
+  "popular": 42
+}

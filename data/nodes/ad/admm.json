@@ -1,0 +1,46 @@
+{
+  "id": "admm",
+  "name": "Alternating Direction Method of Multipliers",
+  "abbreviation": "ADMM",
+  "aliases": [
+    "交替方向乘子法",
+    "ADMM",
+    "交替方向乘子算法"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "mathematical-optimization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "optimization-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "lagrangian",
+      "context": "在拉格朗日函数上加入二次惩罚项，得到每步要最小化的增广函数。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "lagrange-duality",
+      "context": "每轮根据约束残差更新对偶变量，使两组变量逐步满足等式约束。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "proximal-gradient-method",
+      "context": "都能处理光滑项与非光滑项之和，ADMM 通过拆分变量并施加一致约束来实现。"
+    }
+  ],
+  "summary": "把凸优化问题拆成较易子问题，交替求解并更新乘子的迭代算法。",
+  "description": "交替方向乘子法（ADMM）用于求解目标能分成两部分的约束优化问题：最小化 f(x)+g(z)，同时满足线性约束 Ax+Bz=c。直接处理 f 和 g 的组合可能很困难，但单独处理其中一个往往简单，ADMM 正是利用了这一点。\n\n## 一轮迭代\n\n它先构造增广拉格朗日函数，也就是在普通拉格朗日函数上加入约束误差的二次惩罚。每轮依次做三件事：固定 z 更新 x，固定新的 x 更新 z，再按当前约束误差更新乘子。如果两组变量同时最小化，就是乘子法；改为轮流进行，问题才得以拆开。\n\n以 LASSO 为例，平方误差一步可化为解线性方程，绝对值惩罚一步则是逐分量的软阈值运算。数据分散在多台机器时，也可以让每台机器维护局部变量，再用一致性约束把它们拉到一起。\n\n## 何时适合\n\nADMM 在 20 世纪 70 年代中期提出，后来因大规模统计学习重新受到重视。它通常几十轮就能达到中等精度，要得到高精度解则可能很慢，这一点不如内点法。惩罚参数会影响收敛速度。经典收敛结论建立在凸性等条件上，用于非凸问题时不能照搬。\n\n## 参考\n\n- [Boyd 等：Distributed Optimization and Statistical Learning via ADMM（专著主页）](https://stanford.edu/~boyd/papers/admm_distr_stats.html)\n- [Boyd 等：ADMM 专著全文（PDF）](https://stanford.edu/~boyd/papers/pdf/admm_distr_stats.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 33
+}

@@ -1,0 +1,46 @@
+{
+  "id": "kubeadm",
+  "name": "kubeadm",
+  "aliases": [
+    "kubeadm 集群引导工具",
+    "kubeadm 安装工具"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "kubernetes-ecosystem"
+  ],
+  "domains": [
+    "containerization",
+    "cloud-infrastructure"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "kubernetes",
+      "context": "由 Kubernetes 项目维护，版本须遵守与集群相同的版本偏差策略。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "kubelet",
+      "context": "控制平面组件以静态 Pod 形式交给 kubelet 启动，缺少它便无法完成引导。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "certificate-authority",
+      "context": "初始化时生成集群自用的证书颁发机构，并为 API 服务器等组件签发证书。"
+    }
+  ],
+  "summary": "Kubernetes 官方的集群引导工具，负责初始化控制平面和加入节点。",
+  "description": "kubeadm 是 Kubernetes 项目自带的集群引导工具。手工搭建要生成多份证书、编写各组件配置并依次启动，任何一步出错都难以定位；kubeadm 把符合最佳实践的过程收进两条命令：在首台机器上运行 kubeadm init，在其他机器上运行 kubeadm join。\n\n## init 做了什么\n\n它先检查机器条件，再生成集群证书和各组件的 kubeconfig，把 etcd、API 服务器、控制器管理器与调度器写成静态 Pod 清单，由本机 kubelet 拉起，最后给出供其他节点加入的令牌。此后的版本升级、证书续期和撤销安装，也有对应的子命令。\n\n## 有意不做的事\n\nkubeadm 只管引导，不负责创建机器，也不会替用户挑选网络方案。刚初始化完的集群还不能正常组网，必须再安装一个基于 CNI 的 Pod 网络插件；容器运行时和 kubelet 也要预先装好。监控、仪表盘等附加组件同样不在范围之内。这种克制让它适合作为底座：kind 等上层工具就用它完成节点引导。\n\n## 选择建议\n\n想理解 Kubernetes 的组成，或要在自有机器上建集群，可以从 kubeadm 入手。只想在笔记本上试用，minikube 更省事；不愿维护控制平面，则可选择云厂商的托管服务。官方入门教程建立的是单控制平面集群，高可用需要另行规划。\n\n## 参考\n\n- [Kubernetes：Kubeadm](https://kubernetes.io/docs/reference/setup-tools/kubeadm/)\n- [Kubernetes：Creating a cluster with kubeadm](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/)\n- [Kubernetes：kubeadm Implementation details](https://kubernetes.io/docs/reference/setup-tools/kubeadm/implementation-details/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://kubernetes.io/docs/reference/setup-tools/kubeadm/",
+  "abstraction_level": "application_tool",
+  "popular": 30
+}

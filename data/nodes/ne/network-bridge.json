@@ -1,0 +1,42 @@
+{
+  "id": "network-bridge",
+  "name": "Network Bridge",
+  "aliases": [
+    "网桥",
+    "以太网桥",
+    "学习型网桥",
+    "Ethernet Bridge",
+    "Bridge"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "networking-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "mac-table",
+      "context": "记录源 MAC 地址出现在哪个端口，据此决定帧该转发到哪里。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "stp",
+      "context": "生成树协议要消除的正是网桥之间形成的二层环路。"
+    }
+  ],
+  "summary": "在数据链路层连接多个网段、按 MAC 地址转发帧的设备或功能。",
+  "description": "集线器只会把信号复制到所有端口，网桥则会先看一眼地址。它工作在数据链路层，收下整个以太网帧，根据目的 MAC 地址判断该送往哪一侧；如果收发双方本就在同一侧，便不再转发。\n\n## 自己学会的转发表\n\n网桥不需要管理员逐条填写地址。它观察每个帧的源地址，记下“这个地址在那个端口后面”，久未出现的条目会过期。目的地址不在表中时，就向其他端口全部转发，因此转发表只是一种优化，缺了某一条也不会送不到。广播帧同样要向其他端口发送，所以用网桥相连的网段仍属于一个广播域。\n\n一旦多个网桥连成环路，广播帧会在环中反复转发。生成树协议让它们协商出一份无环拓扑，暂时停用多余端口，待故障时再启用。\n\n## 几个相近的词\n\n交换机本质上就是多端口网桥，如今两者常混用，区别更多是历史称呼和硬件形态。路由器则在网络层依据 IP 地址转发，连接的是不同的网络。\n\n桥接也不限于实体设备。虚拟机软件的“桥接模式”用软件网桥把虚拟网卡接入宿主机所在的局域网，虚拟机看起来就像网络里一台独立的机器；Linux 内核自带的实现另见 Linux Bridge。\n\n## 参考\n\n- [Computer Networks: A Systems Approach：交换式以太网](https://book.systemsapproach.org/internetworking/ethernet.html)\n- [Linux 内核文档：Ethernet Bridging](https://docs.kernel.org/networking/bridge.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "kernel_os",
+  "popular": 36
+}

@@ -1,0 +1,41 @@
+{
+  "id": "tcp-slow-start",
+  "name": "TCP Slow Start",
+  "aliases": [
+    "TCP 慢启动",
+    "慢启动",
+    "慢开始",
+    "Slow Start"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "networking-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "congestion-control",
+      "context": "它是 TCP 拥塞控制中负责快速探测可用容量的起步阶段。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "van-jacobson",
+      "context": "二十世纪八十年代末由他把 TCP 拥塞控制引入互联网，慢启动是其中的组成部分。"
+    }
+  ],
+  "summary": "TCP 从小窗口起步、每个往返约翻倍增长以探测容量的阶段。",
+  "description": "新建立的 TCP 连接不知道路径能承受多大流量。如果按接收方允许的窗口一次全部发出，中间路由器的队列可能瞬间溢出。慢启动让发送方从一个小的拥塞窗口（cwnd）开始，边发边看确认是否顺利返回。\n\n发送方每收到一个确认新数据的 ACK，窗口最多增加一个报文段。一轮下来，窗口大约翻倍：10、20、40……这其实是指数增长，“慢”是相对于过去一上来就发满整个接收窗口而言的。初始窗口也不是固定的 1，RFC 5681 按报文段大小规定为 2 至 4 个，RFC 6928 则以实验性规范提出可提高到 10 个。\n\n## 何时交棒\n\n发送方另外维护慢启动阈值 ssthresh。窗口低于阈值时执行慢启动，超过后转入拥塞避免，每个往返大约只增加一个报文段。如果因超时发现丢包，阈值降到在途数据量的一半左右，窗口缩回一个报文段，重新开始慢启动。而通过重复确认发现的丢包通常走快速恢复，不必从头再来。\n\n## 对应用的影响\n\n短连接可能在窗口长大之前就已传完，此时下载时间主要由往返次数决定，单纯提升带宽帮助不大。复用已有连接、缩短往返时延，往往更有效。\n\n它也不同于流量控制：接收窗口反映对方还能收多少，拥塞窗口则是发送方对网络状况的估计，实际发送量受两者中较小者约束。\n\n## 参考\n\n- [RFC 5681：TCP 拥塞控制](https://www.rfc-editor.org/rfc/rfc5681.html)\n- [RFC 6928：增大 TCP 初始窗口](https://www.rfc-editor.org/rfc/rfc6928.html)\n- [Computer Networks: A Systems Approach：TCP 拥塞控制](https://book.systemsapproach.org/congestion/tcpcc.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "kernel_os",
+  "popular": 35
+}

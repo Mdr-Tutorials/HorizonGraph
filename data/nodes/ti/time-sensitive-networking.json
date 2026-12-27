@@ -1,0 +1,50 @@
+{
+  "id": "time-sensitive-networking",
+  "name": "Time-Sensitive Networking",
+  "abbreviation": "TSN",
+  "aliases": [
+    "时间敏感网络",
+    "时间敏感型网络",
+    "TSN"
+  ],
+  "type": "protocol",
+  "ecosystems": [
+    "industrial-automation-ecosystem",
+    "networking_security"
+  ],
+  "domains": [
+    "networking",
+    "industrial-automation",
+    "autonomous-driving"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "network-protocol"
+    },
+    {
+      "relation_type": "extends",
+      "target_id": "ethernet",
+      "context": "在标准以太网桥接上增加定时、调度与冗余能力。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ptp",
+      "context": "其时间同步标准 802.1AS 采用了 IEEE 1588 的相关规定。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "ieee",
+      "context": "由 IEEE 802.1 工作组的 TSN 任务组制定和维护。"
+    }
+  ],
+  "summary": "让以太网提供有界时延与低丢包的 IEEE 802.1 标准族。",
+  "description": "普通以太网尽力而为：平均很快，但谁也不保证某一帧最晚何时到达。机械臂的控制指令、车内的制动信号需要的恰恰是这个上限。工业界过去为此开发了多种互不兼容的专用总线，TSN 则希望在标准以太网上解决问题，让控制流量和普通数据共用一张网。\n\n它的前身是面向音视频的 AVB 任务组，范围扩大后改为现名。\n\n## 几块拼图\n\n- 时间同步（802.1AS）：全网设备对齐到同一时钟，这是按时刻调度的前提。\n- 调度流量（802.1Qbv）：按时间表开关各队列的“门”，为关键流量留出专用时段。\n- 帧抢占（802.1Qbu）：允许紧急帧打断正在发送的长帧。\n- 逐流过滤与监管（802.1Qci）：拦截超发或异常的流，避免牵连他人。\n- 帧复制与消除（802.1CB）：沿不同路径各发一份，接收侧去重，断一条路也不影响。\n\n## 不是一个协议\n\nTSN 是一组可选工具，没有哪个产品必须全部实现。因此写着“支持 TSN”的两台设备未必能配合，要看具体支持哪些标准。各行业另有配置文件来限定组合，例如车载以太网的 802.1DG、工业自动化的 IEC/IEEE 60802。\n\n“确定性”指的是时延有上界，不等于速度更快。TSN 工作在二层；跨路由器的类似需求，由 IETF 的 DetNet 处理。\n\n## 参考\n\n- [IEEE 802.1：Time-Sensitive Networking 任务组](https://1.ieee802.org/tsn/)\n- [IEEE 802.1：802.1AS-2020 及其勘误的项目说明](https://1.ieee802.org/maintenance/802-1as-2020-cor1-corrigendum-to-ieee-standard-802-1as-2020/)\n- [RFC 8655：确定性网络体系结构](https://www.rfc-editor.org/info/rfc8655)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://1.ieee802.org/tsn/",
+  "abstraction_level": "hardware",
+  "popular": 32
+}

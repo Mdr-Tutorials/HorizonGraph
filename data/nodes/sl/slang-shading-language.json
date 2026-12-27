@@ -1,0 +1,58 @@
+{
+  "id": "slang-shading-language",
+  "name": "Slang",
+  "aliases": [
+    "Slang 着色语言",
+    "Slang Shading Language",
+    "shader-slang"
+  ],
+  "type": "language",
+  "ecosystems": [
+    "graphics-api-ecosystem",
+    "graphics_gaming"
+  ],
+  "domains": [
+    "graphics",
+    "real-time-rendering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "systems-and-hardware-language"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "hlsl",
+      "context": "2018 年论文以 HLSL 扩展的形式提出，至今仍能编译大部分既有 HLSL 代码。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "khronos-group",
+      "context": "项目从 NVIDIA 转入 Khronos 托管，由多家厂商共同治理。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "generics",
+      "context": "用带接口约束的泛型表达着色器变体，替代预处理宏拼接。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "automatic-differentiation",
+      "context": "编译器可为着色函数生成前向与反向求导代码。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "spir-v",
+      "context": "可把着色器直接编译为 SPIR-V，供 Vulkan 等接口使用。"
+    }
+  ],
+  "summary": "带模块、泛型与自动微分的跨平台 GPU 着色语言及编译器。",
+  "description": "大型渲染引擎往往要维护许多着色器变体，过去多靠宏和字符串拼接。Slang 试图把现代编程语言的组织能力带进着色代码，同时不牺牲生成代码的性能。\n\n## 语言特点\n\n语法与 HLSL 相近，原有代码常能直接编译或稍作修改。它加入了模块系统，可单独编译成中间表示再链接；泛型配合接口做类型检查，错误在定义处就能发现，不必等到展开之后。编译器还能为含任意控制流的函数生成前向和反向导数，便于做可微渲染，或经 SlangPy 接入 PyTorch 训练。\n\n## 一份源码，多种目标\n\n后端覆盖 Direct3D、Vulkan、Metal、CUDA 等，也能生成在 CPU 上运行的代码；WebGPU 后端仍标为实验性质。各平台功能有差异，能力系统会在类型检查阶段拦住目标不支持的特性，而不是假装处处一致。\n\n## 沿革与同名\n\n项目源自 NVIDIA 与卡内基梅隆等高校研究者的合作，2018 年发表语言机制论文，后来转由 Khronos 以多厂商方式托管。它是编译期工具和语言，不替代 Vulkan 这类图形接口。终端编程库 S-Lang、SystemVerilog 前端 slang 只是名字相近。\n\n## 参考\n\n- [shader-slang/slang 项目说明](https://github.com/shader-slang/slang)\n- [Slang 官方网站](https://shader-slang.org/)\n- [NVIDIA Research：Slang 语言机制论文](https://research.nvidia.com/publication/2018-08_slang-language-mechanisms-extensible-real-time-shading-systems)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://shader-slang.org/",
+  "abstraction_level": "framework_library",
+  "popular": 18
+}

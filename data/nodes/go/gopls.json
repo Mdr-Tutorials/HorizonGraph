@@ -1,0 +1,53 @@
+{
+  "id": "gopls",
+  "name": "gopls",
+  "aliases": [
+    "gopls Go 语言服务器",
+    "Go 官方语言服务器",
+    "Go please"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "go-ecosystem",
+    "editor-ide-ecosystem"
+  ],
+  "domains": [
+    "language-tooling",
+    "developer-environments"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ide-and-editor"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "language-server-protocol",
+      "context": "面向任何兼容 LSP 的编辑器提供导航、补全、诊断和重构功能。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "go",
+      "context": "运行时调用 PATH 中的 go 命令来获取工作区与软件包信息。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "static-analysis",
+      "context": "内置可插拔分析器驱动，编辑时运行与 go vet 同类的静态检查。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "vscode",
+      "context": "VS Code 的 Go 支持会自动安装并更新 gopls。"
+    }
+  ],
+  "summary": "Go 团队开发的官方语言服务器，向编辑器提供补全、导航与重构。",
+  "description": "gopls 读作 “Go please”，是 Go 团队开发和维护的官方语言服务器。使用者一般不直接操作它：VS Code、Vim、Emacs、Zed 等编辑器装好相应插件后，会在后台启动 gopls 并通过语言服务器协议与之通信。\n\n## 能做什么\n\n除补全、悬停提示、跳转和查找引用外，它还能显示调用层次与类型层次，查询某个类型实现了哪些接口，整理导入声明，以及提取或内联函数。静态检查由一组可插拔的分析器完成，与 go vet 使用的属于同一类，其中一些会附带可直接应用的快速修复。\n\n## 内部结构\n\ngopls 借助 go list 取得软件包元数据，并建立工作区的导入图。每次编辑都会产生一个新的快照，缓存层根据依赖关系判断哪些结果需要失效和重算，这也是其实现中最大、最复杂的部分。\n\n## 版本关系\n\n需要分清三个 Go 版本：构建 gopls 所用的工具链、运行时 PATH 上的 go 命令，以及源代码声明的语言版本。升级编辑器插件并不等于升级了这三者。gopls 的命令行接口主要用于调试和脚本，官方标明并不稳定。\n\n## 参考\n\n- [Go：Gopls: The language server for Go](https://go.dev/gopls/)\n- [Go：Gopls 功能索引](https://go.dev/gopls/features/)\n- [Go：Gopls 实现概览](https://go.dev/gopls/design/implementation)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://go.dev/gopls/",
+  "abstraction_level": "application_tool",
+  "popular": 36
+}

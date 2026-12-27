@@ -1,0 +1,45 @@
+{
+  "id": "active-learning-machine-learning",
+  "name": "Active Learning",
+  "aliases": [
+    "主动学习",
+    "主动学习（机器学习）",
+    "Query Learning"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "machine-learning-method"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "supervised-learning",
+      "context": "目标仍是用带标签样本训练预测模型，特别之处在于由学习器决定给哪些样本打标签。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "data-labeling",
+      "context": "每轮挑出样本后，要交给标注者给出标签，再加入训练集。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "semi-supervised-learning",
+      "context": "两者都应对标签稀缺：主动学习挑少量样本去标注，半监督学习直接利用未标注数据的结构。"
+    }
+  ],
+  "summary": "让模型自己挑选最值得标注的样本，以少量标签换取更高精度。",
+  "description": "很多任务并不缺原始数据，缺的是标签：语音转写、医学影像判读都要请专人花时间完成。主动学习的想法是，若允许学习算法自己选择从哪些数据中学习，就可能用更少的标签达到同样的准确率。\n\n## 工作循环\n\n最常见的是“池式”场景：先用少量已标注样本训练模型，再让模型给未标注样本池打分，挑出最有价值的几个请人标注，加入训练集后重新训练，如此往复。此外还有数据逐条到来、当场决定是否询问的流式场景，以及由模型自行构造样本提问的场景。\n\n## 怎样算“有价值”\n\n不确定性采样最简单，选模型最没把握的样本；委员会查询训练多个模型，选它们分歧最大的样本；还有方法估计某个标签会让模型改变多少或让误差下降多少。只看不确定性容易挑中离群点，加入密度权重可以让所选样本更有代表性。\n\n## 需要警惕的地方\n\n这样得到的训练集不再是总体的随机抽样，而且与挑选它的那个模型绑定，换一种模型后未必仍然好用。也有研究发现，主动学习有时反而比随机抽样需要更多标签，所以实践中应保留随机抽样作对照，并用独立抽取的测试集评估。\n\n教育学中的“主动学习”指学生通过讨论、练习等方式参与课堂，与此处无关。\n\n## 参考\n\n- [Settles：Active Learning Literature Survey（PDF）](https://burrsettles.com/pub/settles.activelearning.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 30
+}

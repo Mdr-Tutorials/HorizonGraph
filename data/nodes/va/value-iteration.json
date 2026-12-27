@@ -1,0 +1,45 @@
+{
+  "id": "value-iteration",
+  "name": "Value Iteration",
+  "aliases": [
+    "价值迭代",
+    "值迭代",
+    "值迭代算法"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "reinforcement-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "reinforcement-learning-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "bellman-equation",
+      "context": "把贝尔曼最优方程直接当作赋值规则，反复更新各状态的价值直到变化足够小。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dynamic-programming",
+      "context": "每次更新都借用后继状态已有的价值估计，是有限决策过程的典型动态规划解法。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "markov-decision-process",
+      "context": "计算期望时需要已知的状态转移概率和奖励，折扣因子小于 1 时可保证收敛。"
+    }
+  ],
+  "summary": "反复应用贝尔曼最优更新来求解最优价值函数的规划算法。",
+  "description": "如果知道从每个状态出发最多能获得多少长期回报，选择动作就很简单：挑“即时奖励加上折扣后的下一状态价值”最大的那个。价值迭代就是用来计算这份最优价值表的。\n\n## 计算过程\n\n先给所有状态任意赋初值，例如全部设为 0。随后一遍遍扫描状态：对每个可选动作，用已知的转移概率求出上述期望值，再取其中最大者作为新价值。这正是把贝尔曼最优方程由等式改成了更新规则。对折扣的有限马尔可夫决策过程，价值会收敛到最优解，最后依据价值取贪心动作即可得到策略。\n\n严格来说，精确收敛需要无穷多次更新，实践中会在一轮扫描的最大变化小于阈值时停止。这个阈值可以换算成贪心策略价值损失的上限，而且贪心策略往往在价值尚未完全收敛时就已达到最优。\n\n## 放在哪里理解\n\n策略迭代每轮要先把当前策略评估清楚再改进；价值迭代把评估压缩为一遍扫描，并与改进合并，中间不显式保存策略。单轮更便宜，但通常需要更多轮。\n\n它属于已知模型时的规划方法，不是通过试错学习。Q 学习的更新目标同样含有取最大值的操作，却用实际采样的转移代替对所有后继状态求期望，因而不需要事先掌握转移概率。\n\n## 参考\n\n- [Sutton & Barto：4.4 Value Iteration](http://incompleteideas.net/book/ebook/node44.html)\n- [Kaelbling, Littman & Cassandra：Planning and acting in partially observable stochastic domains（第 2.3 节）](https://people.csail.mit.edu/lpk/papers/aij98-pomdp.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 35
+}

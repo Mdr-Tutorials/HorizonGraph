@@ -1,0 +1,57 @@
+{
+  "id": "grafana-mimir",
+  "name": "Grafana Mimir",
+  "aliases": [
+    "Mimir 指标存储",
+    "Mimir"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "cloud_native",
+    "kubernetes-ecosystem"
+  ],
+  "domains": [
+    "devops",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cloud-and-infra-service"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "time-series-database",
+      "context": "以每个租户独立的时序存储保存样本，并支持长期查询。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "object-storage",
+      "context": "把时序数据块长期保存在 S3、GCS 等对象存储中。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "kafka",
+      "context": "3.0 起推荐的架构用 Kafka 分隔写入与读取路径。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "prometheus",
+      "context": "接收 Prometheus 通过远程写入接口推送的样本，并支持 PromQL 查询。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "thanos-metrics",
+      "context": "两者都为 Prometheus 补充长期存储与跨实例查询。"
+    }
+  ],
+  "summary": "可水平扩展的多租户指标存储，为 Prometheus 提供长期保存。",
+  "description": "单台 Prometheus 把数据放在本机，容量和可用性都受这台机器限制。公司里有许多套 Prometheus 时，还需要一个集中的地方长期保存并统一查询。Mimir 承担的就是这个后端角色。\n\n## 数据怎样进出\n\nPrometheus 照常抓取指标，再通过远程写入接口把样本推给 Mimir；OpenTelemetry 的指标同样可以写入。写入请求由分发器接收，查询由查询前端处理，查询语言沿用 PromQL。数据整理成块之后，存入 S3、Google 云存储或 Azure 存储等对象存储。\n\n每个请求都要带上租户标识，不同租户的数据分开保存。Mimir 本身不负责验证身份，官方架构把认证和授权交给外部的反向代理。\n\n## 部署形态\n\n所有组件编译在同一个程序里，用参数决定它扮演哪个角色。可以单进程运行全部组件，也可以拆开分别扩容。从 3.0 版起，文档推荐用 Kafka 分隔写入和读取的架构，原先依靠有状态写入组件的方式称为“经典架构”。\n\n## 与 Cortex 的关系\n\nMimir 由 Grafana Labs 于 2022 年 3 月公布，从 CNCF 项目 Cortex 分叉而来，加入了部分原属商业产品的功能，并采用 AGPLv3 许可证。\n\n## 是否需要它\n\n指标量不大时，单个 Prometheus 通常已经够用。引入 Mimir 意味着要维护对象存储和一组分布式组件。它也不做抓取，不能替代采集端。\n\n## 参考\n\n- [Grafana Mimir 架构文档](https://grafana.com/docs/mimir/latest/get-started/about-grafana-mimir-architecture/)\n- [GitHub：grafana/mimir](https://github.com/grafana/mimir)\n- [Grafana Labs：Announcing Grafana Mimir](https://grafana.com/blog/announcing-grafana-mimir/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://grafana.com/docs/mimir/latest/",
+  "abstraction_level": "application_tool",
+  "popular": 32
+}

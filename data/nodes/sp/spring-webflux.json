@@ -1,0 +1,46 @@
+{
+  "id": "spring-webflux",
+  "name": "Spring WebFlux",
+  "aliases": [
+    "Spring WebFlux 响应式框架",
+    "Spring 响应式 Web 框架",
+    "WebFlux"
+  ],
+  "type": "framework",
+  "ecosystems": [
+    "jvm-ecosystem"
+  ],
+  "domains": [
+    "web-services"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "web-backend-framework"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "spring-framework",
+      "context": "自 5.0 起作为 spring-webflux 模块随 Spring 框架发布。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "backpressure",
+      "context": "借助 Reactive Streams 让消费者控制上游产生数据的速度。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "reactive-programming",
+      "context": "以 Mono 和 Flux 表示异步结果与数据流，并用操作符组合处理步骤。"
+    }
+  ],
+  "summary": "Spring 的非阻塞 Web 框架，以少量线程处理大量并发连接。",
+  "description": "在每个请求占一个线程的模型里，线程大部分时间可能都在等待数据库或下游接口。Spring WebFlux 在 Spring 5.0 中加入，采用非阻塞 I/O：等待期间线程可以去处理其他请求，因此少量固定线程就能承载许多并发连接。\n\n## 编程方式\n\n返回值通常是 `Mono`（零或一个结果）或 `Flux`（一串结果），来自 Reactor 库。数据流遵循 Reactive Streams 约定，消费者可以限制上游的产生速度，即背压。路由既能沿用 `@RestController` 等注解，也能用函数式端点编写。它可以运行在 Netty 上，也可以运行在支持非阻塞 I/O 的 Servlet 容器上。\n\n## 什么时候值得用\n\n官方文档明确提醒，响应式和非阻塞通常不会让单个应用“跑得更快”，主要收益是在有延迟的场景下以更少的线程和内存扩展。判断是否适合，可以先看依赖：\n\n- 如果使用 JDBC、JPA 等阻塞接口，Spring MVC 往往更合适；\n- 如果需要大量并发远程调用、流式响应或网关转发，WebFlux 更能发挥作用；\n- 现有 MVC 应用运行良好，就没有必要改写。\n\n最常见的错误是在事件循环线程里直接执行阻塞调用，这会拖住大量无关请求。响应式代码的调试和堆栈阅读也更难，团队应把学习成本计算在内。\n\n## 参考\n\n- [Spring WebFlux 参考文档](https://docs.spring.io/spring-framework/reference/web/webflux.html)\n- [WebFlux 概览与适用性](https://docs.spring.io/spring-framework/reference/web/webflux/new-framework.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://docs.spring.io/spring-framework/reference/web/webflux.html",
+  "abstraction_level": "framework_library",
+  "popular": 32
+}

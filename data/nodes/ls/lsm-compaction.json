@@ -1,0 +1,41 @@
+{
+  "id": "lsm-compaction",
+  "name": "LSM Compaction",
+  "aliases": [
+    "LSM 压实",
+    "合并压缩",
+    "LSM 合并",
+    "SSTable 合并"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem",
+    "big-data-ecosystem"
+  ],
+  "domains": [
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "lsm-tree"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "write-amplification",
+      "context": "先了解压实会把已落盘的数据反复重写，才能明白存储引擎层的写放大从何而来、为何随策略变化。"
+    }
+  ],
+  "summary": "LSM 树在后台合并多个有序文件、清除旧版本与删除标记的过程。",
+  "description": "LSM 树不在原处修改数据：写入先进内存，再成批刷成不可变的有序文件（SSTable）。更新是追加新版本，删除是追加一个墓碑标记。文件越积越多，读一个键可能要查许多文件，旧版本也一直占着磁盘。压实就是在后台读取若干文件，归并排序后写出新文件，只留下仍需要的版本，然后删掉旧文件。\n\n## 两类主要策略\n\n- 分层压实（leveled）：除最上层外，每层内部的键范围不重叠，下一层容量是上一层的若干倍。读取要查的文件少，空间浪费小，但数据下沉时要反复重写，写放大较高。\n- 按大小分级（size-tiered）：积累几个大小相近的文件后合并成更大的文件。重写次数少，适合写入密集的负载，但同一个键的多个版本可能散在各文件中，读取和空间开销较大，合并大文件时还要预留临时空间。\n\n读放大、写放大、空间放大难以同时降到最低，选策略就是在三者之间取舍。RocksDB 中名为 Level 的方式，实际是最上层分级、其余层分层的混合形式。\n\n## 运行中的影响\n\n压实占用磁盘带宽和 CPU。它跟不上写入时，文件持续堆积，读取会变慢。墓碑也不能立刻清除：Cassandra 要等宽限期结束，以免尚未收到删除的副本让数据重新出现。\n\n## 名称提醒\n\n这里的“压缩”指合并整理，不是用 LZ4、Zstandard 对数据块编码；后者可以在写新文件时同时进行。它与大语言模型的上下文压缩也没有关系。\n\n## 参考\n\n- [RocksDB Wiki：Compaction](https://github.com/meta/rocksdb/wiki/Compaction)\n- [Cassandra 文档：Compaction overview](https://cassandra.apache.org/doc/latest/cassandra/managing/operating/compaction/overview.html)\n- [Cassandra 文档：Tombstones](https://cassandra.apache.org/doc/latest/cassandra/managing/operating/compaction/tombstones.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 26
+}

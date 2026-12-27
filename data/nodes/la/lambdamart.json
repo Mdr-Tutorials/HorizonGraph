@@ -1,0 +1,46 @@
+{
+  "id": "lambdamart",
+  "name": "LambdaMART",
+  "aliases": [
+    "LambdaMART 排序算法",
+    "Lambda-MART"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "recommender-systems",
+    "information-retrieval",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "recommender-system-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "learning-to-rank",
+      "context": "它是排序学习中以文档对计算梯度、以列表指标加权的一种具体算法。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "gradient-boosting",
+      "context": "以梯度提升回归树逐棵拟合由文档对累加得到的 λ 值。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ndcg-metric",
+      "context": "常用交换两篇文档造成的 NDCG 变化量为梯度加权，使训练更关注靠前位置。"
+    }
+  ],
+  "summary": "以梯度提升树拟合排序梯度，面向 NDCG 等指标优化的排序算法。",
+  "description": "搜索结果的好坏由整个列表的顺序决定，但 NDCG 这类指标只在名次变化时跳变，无法直接求导。LambdaMART 绕开了这个困难：不写出光滑的目标函数，而是直接规定每个文档该往上还是往下移动、力度多大，再让提升树去拟合这些“推力”。\n\n## 三步沿革\n\n- RankNet：比较同一查询下的文档对，用神经网络和交叉熵学习谁应排在前面。\n- LambdaRank：保留 RankNet 的梯度形式，并乘以交换这两篇文档引起的 NDCG 变化，头部错误因而受到更大惩罚。\n- LambdaMART：把 LambdaRank 的梯度与 MART（多重加性回归树，即梯度提升树）结合，用树代替神经网络。\n\n克里斯·伯吉斯（Chris Burges）2010 年的微软研究院技术报告把三者放在一起推导，并提到由 LambdaMART 组成的集成模型赢得了雅虎排序学习挑战赛的第一赛道。\n\n## 使用要点\n\n训练样本必须按查询分组，跨查询比较没有意义。XGBoost 的默认排序目标 rank:ndcg 就基于这一算法。它从文档对构造梯度，却用列表指标加权，因此归入成对还是列表方法，各处说法不一。名称中的 Lambda 指梯度记号 λ，与亚马逊的无服务器产品无关。\n\n## 参考\n\n- [Burges：From RankNet to LambdaRank to LambdaMART](https://www.microsoft.com/en-us/research/publication/from-ranknet-to-lambdarank-to-lambdamart-an-overview/)\n- [XGBoost 文档：Learning to Rank](https://xgboost.readthedocs.io/en/stable/tutorials/learning_to_rank.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 30
+}

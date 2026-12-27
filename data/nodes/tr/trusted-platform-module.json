@@ -1,0 +1,56 @@
+{
+  "id": "trusted-platform-module",
+  "name": "Trusted Platform Module",
+  "abbreviation": "TPM",
+  "aliases": [
+    "可信平台模块",
+    "TPM 芯片",
+    "TPM 2.0",
+    "TPM 2.0 Library Specification",
+    "ISO/IEC 11889"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "hardware_iot",
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "computer-architecture"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "hardware-specification"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "rsa",
+      "context": "规范支持以 RSA 作为非对称算法，芯片的背书密钥常用 RSA 密钥对；TPM 2.0 也可改用椭圆曲线。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "digital-signature",
+      "context": "用芯片内的密钥对平台度量值签名，使远端能核实报告确实来自该设备。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "uefi",
+      "context": "启动过程中，固件把各阶段代码的度量值写入 TPM，留下可供事后核对的启动记录。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "root-of-trust",
+      "context": "以独立的受保护部件保存密钥和度量值，承担存储与报告方面的信任根。"
+    }
+  ],
+  "summary": "规定安全密码处理器的国际规范，用于保管密钥和记录启动状态。",
+  "description": "可信平台模块（TPM）是可信计算组织（TCG）制定的规范，也指按该规范实现的安全密码处理器。它要解决的问题是：操作系统一旦被攻陷，存在硬盘和内存里的密钥就不再可信，因此需要一个独立于主系统、能抗篡改的小型部件来保管秘密。TPM 2.0 库规范的一个版本已作为 ISO/IEC 11889:2015 发布。\n\n## 主要能力\n\n- 密钥保护：密钥可以在芯片内生成和使用，并设置为不能导出；口令猜错次数过多时会触发防暴力猜测的锁定。\n- 启动度量：固件、引导程序等在加载时被计算摘要并记录进 TPM，形成这次启动的“履历”。\n- 封装与证明：可以让密钥只在度量值符合预期时才能使用，也可以把签过名的度量值交给远端核对。\n\nWindows 的 BitLocker 和 Windows Hello 都会用到 TPM，Windows 11 还把 TPM 2.0 列为系统要求，这让它为普通用户所知。\n\n## 它不做什么\n\nTPM 只记录和保管，不会自己拦截恶意软件；是否放行由使用度量结果的软件决定。安全启动则是另一种机制，它在加载前校验签名并拒绝不合格的代码，两者互补。实现形式也不限于主板上的独立芯片。招聘和管理语境里的 TPM 常指技术项目经理，与此无关。\n\n## 参考\n\n- [TCG：TPM 2.0 库规范](https://trustedcomputinggroup.org/resource/tpm-library-specification/)\n- [Microsoft Learn：TPM 基础（度量启动、密钥与防暴力猜测）](https://learn.microsoft.com/en-us/windows/security/hardware-security/tpm/tpm-fundamentals)\n- [Microsoft Learn：可信平台模块技术概述](https://learn.microsoft.com/en-us/windows/security/hardware-security/tpm/trusted-platform-module-overview)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "official_site": "https://trustedcomputinggroup.org/resource/tpm-library-specification/",
+  "abstraction_level": "hardware",
+  "popular": 52
+}

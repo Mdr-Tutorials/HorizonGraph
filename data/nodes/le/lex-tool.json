@@ -1,0 +1,50 @@
+{
+  "id": "lex-tool",
+  "name": "Lex",
+  "aliases": [
+    "Lex 词法分析器生成器",
+    "lex 命令",
+    "Lexical Analyzer Generator"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "native-cpp-ecosystem",
+    "linux-gnu-ecosystem"
+  ],
+  "domains": [
+    "compilers"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-and-build-tool"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "bell-labs"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "regex",
+      "context": "每条规则的左侧是一个正则表达式，说明要识别的字符模式。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "automata",
+      "context": "把所有规则编译成一台确定有限自动机，由它驱动对输入的匹配。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "yacc",
+      "context": "生成的 yylex 函数向 Yacc 分析器逐个提供单词，两者按这一约定配合。"
+    }
+  ],
+  "summary": "把正则表达式规则转换成 C 词法分析程序的 Unix 工具。",
+  "description": "编译器读源代码的第一步，是把一长串字符切成标识符、数字、运算符等小块。手写这种程序琐碎又容易漏掉情况，Lex 让人只写规则：左边是正则表达式，右边是匹配到之后执行的 C 代码。工具据此生成一个名为 `yylex` 的函数，按 POSIX 的约定通常保存在 `lex.yy.c` 里。\n\nLex 由贝尔实验室的 M. E. Lesk 和 E. Schmidt 编写。它把全部表达式合成一台确定有限自动机来识别输入。同一位置有多条规则可用时，先选匹配最长的；长度相同，就选写在前面的。所以关键字规则要放在标识符规则之前，否则 `if` 会被当成普通名字。\n\n正则表达式描述不了任意深度的嵌套括号，Lex 也就不能独自完成语法分析。常见搭配是由它提供单词，交给 Yacc 组合成句子结构。\n\n## 与 flex 的关系\n\n今天系统里的 `lex` 命令往往由 flex 提供。flex 是对 AT&T Lex 的重写，两者不共用代码；它遵循 POSIX 的规定，也增加了自己的扩展，因此依赖扩展的规则文件不一定能拿到别的 Lex 上使用。另外，lexer 泛指做词法分析的程序，Lex 则是生成这种程序的工具，两个词不要混用。\n\n## 参考\n\n- [Lesk 与 Schmidt：Lex - A Lexical Analyzer Generator](https://cs.utexas.edu/~novak/lexpaper.htm)\n- [POSIX：lex 工具](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/lex.html)\n- [flex 手册：与 Lex 和 POSIX 的差异](https://westes.github.io/flex/manual/Lex-and-Posix.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "application_tool",
+  "popular": 28
+}

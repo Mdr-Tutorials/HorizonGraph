@@ -1,0 +1,47 @@
+{
+  "id": "encapsulation-oop",
+  "name": "Encapsulation",
+  "aliases": [
+    "封装",
+    "面向对象封装",
+    "数据封装",
+    "Data Encapsulation"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "programming-languages",
+    "software-design"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "programming-language-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "oop",
+      "context": "与继承、多态并列，通常被视为面向对象编程的基本特征。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "closures",
+      "context": "没有私有成员语法的语言可以把状态藏在闭包里，只返回能访问它的函数。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "information-hiding",
+      "context": "以访问控制把设计决策留在类的内部，只向外公开稳定的操作。"
+    }
+  ],
+  "summary": "把数据与操作它的方法放在一起，只经由公开接口访问内部状态。",
+  "description": "如果程序各处都能直接改账户余额，出现负数时就很难查出是谁改的。封装的做法是把余额和存取款方法放进同一个对象，外部只能调用方法，由方法检查金额是否合法。这样，对象自己就能保证状态始终有效。\n\n## 两层意思\n\n一是“放在一起”：数据和处理它的代码组成一个单元。二是“隐藏内部”：使用者只需了解公开接口，不必知道也不应依赖实现细节。后者又称信息隐藏。它带来的好处是可以替换实现，例如把内部的数组换成哈希表，只要接口不变，调用方就不受影响。\n\n## 语言如何支持\n\n- Java、C# 等用 `private`、`protected`、`public` 控制成员的可见范围。Java 中权限以类为单位，同一个类的不同对象可以互相访问私有成员。\n- Python 没有真正的私有变量，约定以下划线开头的名字属于内部实现；双下划线会触发改名，主要用于避免与子类冲突。\n- JavaScript 在有私有成员语法之前，常用闭包隐藏变量。\n\n## 常见误区\n\n- 把字段设为私有，再机械地为每个字段加上 getter 和 setter，内部结构其实仍暴露在外。更好的接口表达意图，例如提供 `withdraw(amount)`，而不是 `setBalance(x)`。\n- 返回内部可变列表的引用，等于给外部开了后门，应返回副本或只读视图。\n- 访问控制是帮助程序员守规矩的设计手段，不是安全边界，反射等机制往往可以绕过。\n\n它与抽象相关但不同：抽象决定对外呈现什么，封装负责把其余部分收起来。网络协议中给数据逐层加包头、芯片制造中的封装，虽用同一个词，讲的是别的事。\n\n## 参考\n\n- [Oracle Java 教程：What Is an Object?](https://docs.oracle.com/javase/tutorial/java/concepts/object.html)\n- [Oracle Java 教程：成员访问控制](https://docs.oracle.com/javase/tutorial/java/javaOO/accesscontrol.html)\n- [Python 教程：Classes（Private Variables 一节）](https://docs.python.org/3/tutorial/classes.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 5,
+  "abstraction_level": "theoretical",
+  "popular": 50
+}

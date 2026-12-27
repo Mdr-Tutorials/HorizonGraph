@@ -1,0 +1,44 @@
+{
+  "id": "association-rule-learning",
+  "name": "Association Rule Learning",
+  "aliases": [
+    "关联规则学习",
+    "关联规则挖掘",
+    "关联分析",
+    "购物篮分析",
+    "Association Rule Mining",
+    "Market Basket Analysis"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "data-engineering",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "machine-learning-method"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "data-mining",
+      "context": "数据挖掘中专门寻找“哪些项目常一起出现”的一类任务。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "conditional-probability",
+      "context": "置信度就是在前项已出现的交易中，后项也出现的条件概率估计。"
+    }
+  ],
+  "summary": "从大量交易记录中找出“出现 A 时常出现 B”规则的方法。",
+  "description": "一张购物小票是一次“交易”，里面的商品是“项”。关联规则学习要在大量小票中找出形如“面包、黄油 → 牛奶”的规律。1993 年 Agrawal、Imieliński 和 Swami 的论文正是以超市陈列与促销为背景提出这个问题的。\n\n## 三个指标\n\n设共有 100 张小票，20 张同时有 A 和 B，40 张有 A，25 张有 B。\n\n- 支持度：A、B 同时出现的比例，20/100 = 0.2，反映规律是否常见。\n- 置信度：出现 A 的小票中也有 B 的比例，20/40 = 0.5。\n- 提升度：置信度除以 B 本身的比例，0.5/0.25 = 2。等于 1 表示两者独立，大于 1 表示同时出现得比随机情形更多。\n\n## 两步求解\n\n先找出支持度达到阈值的频繁项集，再从中生成置信度足够高的规则。第一步最费力，因为项的组合数随种类急剧增长；Apriori、FP-Growth 等算法主要就是在压缩这部分搜索。\n\n## 解读时的陷阱\n\n只看置信度会上当：如果九成顾客都买购物袋，几乎任何商品推出“购物袋”的置信度都很高，提升度却接近 1。规则说明的是共同出现，不是因果，把 A 降价未必会带动 B。阈值设得过低，还会冒出大量偶然的组合。\n\n## 参考\n\n- [Agrawal 等：Mining Association Rules between Sets of Items in Large Databases（1993）](https://www.comp.hkbu.edu.hk/~markus/teaching/comp7650/Agrawal.pdf)\n- [mlxtend 文档：Association rules](https://rasbt.github.io/mlxtend/user_guide/frequent_patterns/association_rules/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 43
+}

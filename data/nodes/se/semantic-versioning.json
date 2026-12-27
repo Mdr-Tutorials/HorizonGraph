@@ -1,0 +1,34 @@
+{
+  "id": "semantic-versioning",
+  "name": "Semantic Versioning",
+  "aliases": [
+    "语义化版本",
+    "语义化版本控制规范",
+    "语义版本",
+    "SemVer"
+  ],
+  "abbreviation": "SemVer",
+  "type": "specification",
+  "ecosystems": [
+    "devops_tooling"
+  ],
+  "domains": [
+    "software-supply-chain",
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "software-engineering-specification"
+    }
+  ],
+  "summary": "用“主版本.次版本.修订号”表达 API 兼容性变化的版本规范。",
+  "description": "语义化版本规定了版本号每一位的含义，让使用者只看号码就能估计升级风险。版本写作 `X.Y.Z`：作出不兼容的 API 修改时递增主版本号 X，以向下兼容的方式新增功能时递增次版本号 Y，只做向下兼容的问题修正时递增修订号 Z。高位递增后，低位归零。规范由 Gravatar 创办者、GitHub 联合创始人 Tom Preston-Werner 建立，现行文本为 2.0.0。\n\n## 规则细节\n\n采用它的软件必须先声明公共 API，否则“兼容”无从判断。版本一经发布，内容就不能再改，任何改动都要发新版本。预发布版本用连字符追加标识，如 `1.0.0-alpha.1`，优先级低于对应的正式版；构建信息用加号追加，不参与先后比较。各段按数值比较，所以 `1.10.0` 比 `1.9.1` 新。主版本号为 0 表示处于初始开发阶段，随时可能变化。\n\n包管理器利用这套约定表达版本范围。Cargo 默认接受与所写版本兼容的更新，写 `1.2.3` 等同于 `^1.2.3`，即不跨越主版本。\n\n## 局限\n\n版本号是维护者的承诺，不是机器证明。修正一个缺陷也可能破坏依赖旧行为的调用方，所以仍需要测试，并用锁文件固定实际安装的版本。日历版本等其他编号方式不携带这种兼容性含义，不能按同样规则解读。\n\n## 参考\n\n- [语义化版本 2.0.0（中文）](https://semver.org/lang/zh-CN/)\n- [The Cargo Book：指定依赖](https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "official_site": "https://semver.org/",
+  "abstraction_level": "application_tool",
+  "popular": 58
+}

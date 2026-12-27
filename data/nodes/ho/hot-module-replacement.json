@@ -1,0 +1,38 @@
+{
+  "id": "hot-module-replacement",
+  "name": "Hot Module Replacement",
+  "aliases": [
+    "模块热替换",
+    "模块热更新",
+    "热模块替换"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "node-js-ecosystem",
+    "web_frontend"
+  ],
+  "domains": [
+    "web-development",
+    "developer-environments"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "web-frontend-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "websocket",
+      "context": "开发服务器常借一条 WebSocket 连接把文件变动推给页面，这是常见实现而非概念的必要条件。"
+    }
+  ],
+  "summary": "应用运行时只替换改动的模块，不整页刷新的开发技术。",
+  "description": "调试一个三级弹窗里的表单，每改一行样式页面就整个刷新，弹窗要重新点开，填好的内容也没了。模块热替换针对的就是这种损耗：应用继续运行，只把改过的模块换成新版本，其余状态尽量保留。\n\n## 更新怎样生效\n\n开发服务器发现文件变化后，只重新处理受影响的模块并通知页面。页面里的运行时取回新代码，从改动的模块出发，沿“谁引用了它”向上查找，直到遇到声明愿意接受更新的模块。这个模块称为热更新边界，由它决定怎样用新代码重新渲染。如果一路找到入口都没人接受，开发服务器通常退回整页刷新。\n\nwebpack 以 `module.hot` 暴露这套接口，Vite 则用 `import.meta.hot`。日常开发很少手写这些代码，样式处理和主流框架的插件已经代劳。\n\n## 边界\n\n- 旧模块留下的定时器、订阅等副作用不会自动消失，需要在销毁回调里清理，否则会叠加。\n- 它不同于自动刷新：后者重新加载整个页面，状态全部丢失。\n- 它主要服务于开发阶段，与移动应用绕过商店下发补丁的“热更新”是两回事。\n\n## 参考\n\n- [webpack：Hot Module Replacement](https://webpack.js.org/concepts/hot-module-replacement/)\n- [Vite：HMR API](https://vite.dev/guide/api-hmr)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abbreviation": "HMR",
+  "abstraction_level": "application_tool",
+  "popular": 32
+}

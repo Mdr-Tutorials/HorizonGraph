@@ -1,0 +1,44 @@
+{
+  "id": "dbscan",
+  "name": "DBSCAN",
+  "aliases": [
+    "基于密度的聚类算法",
+    "Density-Based Spatial Clustering of Applications with Noise"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "machine-learning-method"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "cluster-analysis",
+      "context": "以“高密度区域被低密度区域隔开”来定义簇。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "kd-tree",
+      "context": "scikit-learn 的实现用 k-d 树或球树查找邻域，避免计算完整的距离矩阵。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "k-means",
+      "context": "不必预先指定簇数，能识别任意形状的簇并标出噪声，但要设定邻域半径和最少点数。"
+    }
+  ],
+  "summary": "把稠密区域连成簇、把稀疏处的点判为噪声的聚类算法。",
+  "description": "DBSCAN 由 Ester、Kriegel、Sander 与 Xu 在 1996 年的 KDD 会议上提出，最初面向大型空间数据库。当时常用的划分式聚类要事先给出簇的数量，得到的簇又总是凸形，难以描出河流两岸房屋那样狭长弯曲的分布。DBSCAN 改用密度来定义簇，绕开了这两个限制。\n\n## 三种点\n\n算法有两个参数：半径 eps 和最少点数 MinPts。某点的 eps 邻域内至少有 MinPts 个点，它就是核心点；自己不够格、但落在某个核心点邻域里的是边界点；其余为噪声。从一个核心点出发，不断并入邻域内的核心点及其周围的点，直到无法扩张，便得到一个簇。\n\n## 参数与代价\n\neps 太小，大量点会被判为噪声；太大，相邻的簇会连成一片。距离对量纲敏感，通常要先做特征缩放。数据顺序不影响核心点的归属，但同时靠近两个簇的边界点可能随顺序不同而归入不同的簇。\n\n## 密度不均时的变体\n\n一组全局参数难以同时照顾疏密不同的簇。OPTICS 把 eps 从单一取值放宽为一个范围，记录各点的可达距离与排列次序，再从中提取簇。HDBSCAN 则考察所有密度尺度，构造层次结构后选出较稳定的簇，不再需要指定 eps。维度很高时距离本身失去区分力，这三种方法都会受影响。\n\n## 参考\n\n- [Ester 等：A Density-Based Algorithm for Discovering Clusters（KDD-96，PDF）](https://cdn.aaai.org/KDD/1996/KDD96-037.pdf)\n- [scikit-learn 用户指南：Clustering](https://scikit-learn.org/stable/modules/clustering.html)\n- [hdbscan 文档：How HDBSCAN Works](https://hdbscan.readthedocs.io/en/latest/how_hdbscan_works.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 32
+}

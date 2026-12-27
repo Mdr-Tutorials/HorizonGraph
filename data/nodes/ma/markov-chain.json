@@ -1,0 +1,46 @@
+{
+  "id": "markov-chain",
+  "name": "Markov Chain",
+  "aliases": [
+    "马尔可夫链",
+    "马尔科夫链",
+    "马氏链"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "statistics",
+    "mathematics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "statistical-method"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "stochastic-process",
+      "context": "附加了马尔可夫性质的随机过程：给定现在，未来与过去条件独立。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "conditional-probability",
+      "context": "用给定当前状态时下一状态的条件概率定义转移规律。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "markov-decision-process",
+      "context": "在马尔可夫链的状态转移上加入动作与奖励，便得到马尔可夫决策过程。"
+    }
+  ],
+  "summary": "下一状态的概率只取决于当前状态的随机过程。",
+  "description": "设想天气只有晴和雨两种状态，明天的概率只由今天决定，与前天无关。这种“给定现在，未来与过去无关”的性质叫马尔可夫性，具有它的随机变量序列就是马尔可夫链。它放宽了各次观测相互独立的假设，又把依赖关系限制在便于计算的范围内。\n\n## 描述与长期行为\n\n状态有限且转移规律不随时间改变时，一条链由初始分布和转移概率矩阵完全确定。矩阵每一行是从某状态出发到各状态的概率，合计为 1；多步转移对应矩阵的幂。\n\n若转移一步后分布保持不变，这个分布称为平稳分布。有限状态的链只要任意两个状态可以互相到达，平稳分布就唯一；若这条链同时是非周期的，即不会只在固定步数的倍数上回到原状态，那么无论从哪里开始，状态分布都会趋近它。PageRank 用随机浏览者的平稳分布给网页排序，MCMC 则反过来设计一条以目标分布为平稳分布的链。\n\n## 来源与边界\n\n马尔可夫 1906 年开始研究相依变量的大数定律，1913 年统计了《叶甫盖尼·奥涅金》前两万个字母中元音与辅音的相继规律，展示了这一模型的应用。\n\n马尔可夫链只描述状态如何自行变化，没有动作和奖励，加入两者才是马尔可夫决策过程。如果状态不能直接看到、只能观测其输出，则是隐马尔可夫模型。现实系统需要更多历史时，可以把最近几步合并为一个状态，代价是状态数迅速增加。\n\n## 参考\n\n- [Hayes：First Links in the Markov Chain（American Scientist，2013）](https://www.americanscientist.org/sites/americanscientist.org/files/201321152149545-2013-03Hayes.pdf)\n- [华盛顿大学 CSE 312：Markov Chains and PageRank](https://courses.cs.washington.edu/courses/cse312/21au/files/slides/lec25.pdf)\n- [Statlect：Markov Chain](https://www.statlect.com/fundamentals-of-statistics/Markov-chains)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 56
+}

@@ -1,0 +1,41 @@
+{
+  "id": "simhash",
+  "name": "SimHash",
+  "aliases": [
+    "SimHash 相似哈希",
+    "相似哈希",
+    "Charikar SimHash",
+    "随机超平面哈希"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "data-structures-and-algorithms",
+    "information-retrieval"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "algorithm"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "locality-sensitive-hashing"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "hash-function",
+      "context": "把每个特征哈希成 f 位串，按各位的取值对累加向量加减权重。"
+    }
+  ],
+  "summary": "把加权特征向量压缩成短指纹，用汉明距离判断近重复文本。",
+  "description": "两个网页正文相同、只有广告和时间戳不同，普通校验和会给出毫不相干的结果。SimHash 生成的指纹则保留相似性：内容越接近，指纹中不同的位越少，于是可以用汉明距离快速找出近重复文档。\n\n## 指纹如何生成\n\n先提取带权特征，例如词及其重要性。准备一个 f 维的累加向量，对每个特征计算 f 位哈希：某一位为 1，就在对应维度加上权重，为 0 则减去。全部处理完后，各维为正记 1，否则记 0，得到 f 位指纹。\n\n其依据来自 Moses Charikar 2002 年的工作。每一位相当于用一个随机超平面切分空间，两个向量落在同侧的概率为 1 减去夹角除以 π，因此不同位的比例反映的是夹角，再由夹角换算余弦相似度。\n\n## 实际应用与限制\n\nGoogle 研究者在 2007 年的论文中，针对 80 亿网页的规模验证了 64 位指纹、最多相差 3 位的判定标准，并设计了把指纹按不同位置分块排序的索引，避免逐一比较。这组阈值是在网页数据上得到的，换成短文本或其他语言应重新标定。\n\n文本很短时特征太少，个别词的变化就会翻转多位，误判随之增多。它也不理解语义，换一种说法的同义句通常不会得到接近的指纹。\n\n## 参考\n\n- [Charikar：Similarity Estimation Techniques from Rounding Algorithms](https://www.cs.princeton.edu/courses/archive/spr04/cos598B/bib/CharikarEstim.pdf)\n- [Manku、Jain、Das Sarma：Detecting Near-Duplicates for Web Crawling](https://archives.iw3c2.org/www2007/papers/paper215.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 32
+}

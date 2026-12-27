@@ -1,0 +1,50 @@
+{
+  "id": "blue-green-deployment",
+  "name": "Blue-Green Deployment",
+  "aliases": [
+    "蓝绿部署",
+    "蓝绿发布",
+    "Blue/Green Deployment"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cicd-ecosystem",
+    "cloud_native"
+  ],
+  "domains": [
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "load-balancing",
+      "context": "常在路由或负载均衡层把请求从旧环境整体切到新环境。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "canary-release",
+      "context": "蓝绿一次切换全部流量，金丝雀则先放少量流量再逐步扩大。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "rolling-update",
+      "context": "蓝绿需要两套完整环境，滚动更新在同一套环境里分批替换实例。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "shadow-deployment",
+      "context": "影子部署用于切换前的观察比较，蓝绿部署着眼于在两套环境间切换正式流量。"
+    }
+  ],
+  "summary": "准备新旧两套生产环境，通过切换流量完成发布和回滚的方式。",
+  "description": "直接在线上机器覆盖安装新版本，过程中服务可能中断，一旦失败又得重新部署旧版。蓝绿部署换了一种思路：保留旧环境不动，另备一套尽量相同的环境安装新版本，就绪后再把流量切过去。\n\n## 发布过程\n\n假设用户当前访问蓝环境。先在绿环境部署新版本并完成最后一轮测试，再让路由器或负载均衡器把请求全部转向绿环境。蓝环境暂时保留，发现问题时把流量切回即可；确认稳定后，它又成为下一次发布的准备环境。颜色只是代号，不代表好坏。\n\n## 为什么难点多在数据库\n\n应用可以有两份，数据却往往只有一份。新版本若修改了表结构，切回旧版时可能无法读写。Martin Fowler 建议把结构变更与应用发布分开：先把数据库改成新旧版本都能使用，确认无误后再发布应用，稳定以后才移除对旧版的支持。切换瞬间尚未完成的事务也要事先考虑。\n\n## 代价与取舍\n\n- 切换前后要同时维持两套环境，资源占用约为平时的两倍；云上可以临时创建，成本有所缓和。\n- 流量一次性切换，新版本若有只在真实负载下才暴露的缺陷，会立刻影响全部用户。担心这一点时，可以改用金丝雀发布，或在两套环境之间逐步调整流量比例。\n\n这一做法在 Jez Humble 与 Dave Farley 的《持续交付》中有专门介绍。\n\n## 参考\n\n- [Martin Fowler：Blue Green Deployment](https://martinfowler.com/bliki/BlueGreenDeployment.html)\n- [AWS 白皮书：Blue/Green Deployments on AWS](https://docs.aws.amazon.com/whitepapers/latest/blue-green-deployments/introduction.html)\n- [Google SRE Workbook：Canarying Releases](https://sre.google/workbook/canarying-releases/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "popular": 32
+}

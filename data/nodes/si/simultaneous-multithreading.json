@@ -1,0 +1,44 @@
+{
+  "id": "simultaneous-multithreading",
+  "name": "Simultaneous Multithreading",
+  "abbreviation": "SMT",
+  "aliases": [
+    "同时多线程",
+    "同步多线程",
+    "超线程",
+    "SMT",
+    "Hyper-Threading",
+    "Hyper-Threading Technology"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "computer-architecture"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "computer-architecture"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "superscalar-architecture",
+      "context": "以多发射的超标量核心为基础，用其他线程的指令填补单线程用不满的发射槽。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "thread",
+      "context": "核心为每个硬件线程保存独立的寄存器状态，操作系统可将软件线程分别调度上去。"
+    }
+  ],
+  "summary": "让一个物理核心在同一周期执行多个线程指令的技术。",
+  "description": "现代核心每周期能发射好几条指令，但单个线程常因等待内存或指令间有依赖而用不满。同时多线程让两个或更多线程共用一个核心，某个线程空出的位置由另一个线程填上。\n\n## 怎样实现\n\n核心为每个硬件线程各留一套架构寄存器和程序计数器，执行单元、缓存等大部分资源则共享。操作系统看到的是多个逻辑处理器。华盛顿大学的 Tullsen、Eggers 和 Levy 在 1995 年的论文中系统评估了这一方案：与只在线程间轮流切换的细粒度多线程不同，它允许同一周期发射来自不同线程的指令；在他们的模拟中，吞吐最高可达超标量处理器的 4 倍。这是特定模型的上限，不能当作商用芯片的预期。\n\n超线程（Hyper-Threading）是英特尔对自家 SMT 实现的商标名，通常每个核心提供两个线程。\n\n## 收益与代价\n\n8 核 16 线程不等于 16 个核心。两个线程争用同一批执行单元和缓存，收益取决于负载：经常等待内存的程序得益较多，执行单元已被占满的数值计算可能几乎没有提升，甚至略有下降。对延迟敏感的系统有时会关闭它，减少线程间干扰。\n\n共享还带来安全问题。Linux 内核文档在介绍 L1TF 漏洞时指出，受影响的处理器上，同一核心的兄弟线程共享一级数据缓存，攻击者可能借此读取另一线程载入的数据，因此关闭 SMT 是某些场景的缓解选项。\n\n## 参考\n\n- [Tullsen、Eggers、Levy：Simultaneous Multithreading（ISCA 1995）](https://homes.cs.washington.edu/~levy/ISCA95.pdf)\n- [英特尔：What Is Hyper-Threading?](https://www.intel.com/content/www/us/en/gaming/resources/hyper-threading.html)\n- [Linux 内核文档：L1TF](https://docs.kernel.org/admin-guide/hw-vuln/l1tf.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 54
+}

@@ -1,0 +1,52 @@
+{
+  "id": "kubernetes-service",
+  "name": "Kubernetes Service",
+  "aliases": [
+    "Service 服务对象",
+    "Kubernetes 服务对象",
+    "K8s Service"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "kubernetes-ecosystem",
+    "cloud_native"
+  ],
+  "domains": [
+    "containerization",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "container-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "kubernetes"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "pod-kubernetes",
+      "context": "Service 通常用标签选择器圈定一组 Pod 作为后端。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "load-balancing",
+      "context": "发往 Service 的连接会分散到多个后端 Pod。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dns",
+      "context": "集群 DNS 为 Service 提供名称，调用方不必记住 IP 地址。"
+    }
+  ],
+  "summary": "为一组会变动的 Pod 提供稳定访问入口的对象。",
+  "description": "Pod 有自己的 IP，但它会被删除重建，IP 也跟着变。如果前端直接记住后端 Pod 的地址，一次滚动更新之后就可能全部失效。Service 在两者之间放了一个稳定的名称和虚拟 IP，调用方只认它。\n\nService 通常用标签选择器圈定后端。控制平面持续把符合条件的 Pod 地址写入 EndpointSlice，各节点上的 kube-proxy 或网络插件据此转发流量。也可以不写选择器、手工填写端点，让集群内的程序用同样方式访问外部数据库。\n\n常见类型有四种。ClusterIP 是默认值，只能在集群内访问；NodePort 在每个节点上开放同一个端口，默认范围是 30000–32767；LoadBalancer 请求外部负载均衡器，需要云平台或额外组件支持；ExternalName 只返回一条 DNS 别名，不做转发。把 clusterIP 设为 None 则得到无头服务，DNS 直接返回各 Pod 的地址，常与 StatefulSet 搭配。\n\n本条目说的是 Service 这种资源对象，不是云厂商出售的“托管 Kubernetes 服务”。它也不理解网址路径，按域名或路径分流要靠 Ingress 或 Gateway。\n\n## 参考\n\n- [Kubernetes：Service](https://kubernetes.io/docs/concepts/services-networking/service/)\n- [Kubernetes：虚拟 IP 与服务代理](https://kubernetes.io/docs/reference/networking/virtual-ips/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "official_site": "https://kubernetes.io/docs/concepts/services-networking/service/",
+  "abstraction_level": "framework_library",
+  "popular": 38
+}

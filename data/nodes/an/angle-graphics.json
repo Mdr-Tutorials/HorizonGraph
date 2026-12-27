@@ -1,0 +1,52 @@
+{
+  "id": "angle-graphics",
+  "name": "ANGLE",
+  "aliases": [
+    "ANGLE 图形转译层",
+    "ANGLE 图形引擎",
+    "Almost Native Graphics Layer Engine"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "graphics-api-ecosystem",
+    "browser-engine-ecosystem"
+  ],
+  "domains": [
+    "graphics",
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "graphics-and-media-library"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "google"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "opengl-es",
+      "context": "对外提供 OpenGL ES 接口，并通过了多个版本的一致性认证。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "vulkan",
+      "context": "作为后端之一，把 OpenGL ES 调用转成 Vulkan 命令执行。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "direct3d",
+      "context": "在 Windows 上可经 Direct3D 11 等后端运行，不依赖厂商的 OpenGL 驱动。"
+    }
+  ],
+  "summary": "把 OpenGL ES 调用转译到各平台原生图形 API 的开源库，浏览器常用。",
+  "description": "网页开发者写的 WebGL 程序基于 OpenGL ES，可用户的电脑未必有可靠的 OpenGL 驱动。ANGLE 夹在两者之间：对上提供 OpenGL ES 和 EGL 接口，对下改用当前系统支持较好的图形 API。名称是 Almost Native Graphics Layer Engine 的缩写，与几何角度无关。\n\n## 工作方式\n\n转译分为两部分。一部分是接口调用，例如把状态设置和绘制命令改写成后端 API 的对应操作；另一部分是着色器，ANGLE 的编译器先检查 GLSL ES 代码是否合法，再翻译成后端所用的着色语言，必要时加入绕过驱动缺陷的改动。\n\n后端包括 Direct3D 11、Vulkan、Metal、桌面 OpenGL 等。各后端支持的 OpenGL ES 版本并不相同，项目说明中有一张随开发进度更新的对照表。\n\n## 谁在使用\n\nANGLE 是 Chrome 与 Firefox 在 Windows 上默认的 WebGL 后端，Chrome 在该平台的图形渲染也都经过它。它的着色器校验器还单独用于其他平台，使各浏览器接受的着色器范围更一致。应用程序也可以直接链接 ANGLE，在缺少原生 OpenGL ES 的系统上运行已有代码。\n\n## 边界\n\n它不是渲染引擎，不提供场景、材质或光照，也不会让画面自动变快。遇到只在某台机器上出现的 WebGL 问题时，切换 ANGLE 后端有助于判断原因是否在驱动。\n\n## 参考\n\n- [ANGLE 官方 README](https://chromium.googlesource.com/angle/angle/+/HEAD/README.md)\n- [google/angle 代码镜像](https://github.com/google/angle)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://chromium.googlesource.com/angle/angle/+/HEAD/README.md",
+  "abstraction_level": "framework_library",
+  "popular": 26
+}

@@ -1,0 +1,31 @@
+{
+  "id": "denormalization",
+  "name": "Denormalization",
+  "aliases": [
+    "反规范化",
+    "反范式化",
+    "逆规范化",
+    "反范式设计"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "domains": [
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-concept"
+    }
+  ],
+  "summary": "有意保留冗余数据以减少连接、换取读取速度的数据库设计做法。",
+  "description": "反规范化是在已经理解规范化的前提下，有意让同一份数据出现在多处。规范化把信息拆到多张表，每个事实只存一次；代价是读取时要把表连接回来。如果某个页面每次都要连五张表，把常用字段直接冗余到一张表里，读取就简单得多。\n\n## 常见形式\n\n- 在订单行里保存下单时的商品名称，省去关联商品表。\n- 保存汇总值，例如文章的评论数，避免每次重新计数。\n- 数据仓库把多级分类压平到同一行维度表中。\n- 文档数据库把经常一起读取的子对象嵌进父文档。\n\n## 要付出的代价\n\n同一事实有了多份副本，修改时就必须全部改到。漏掉一处会产生更新异常：客户改了地址，一张表是新的，另一张还是旧的。副本可以由应用在同一事务里更新，也可以用触发器或异步任务同步；异步方式下，读者会在一段时间内看到不一致。存储占用和写入量也会增加。\n\n冗余也未必是错误。订单上的成交价本来就应该固定在下单时刻，它记录的是历史事实，不需要跟随商品现价变化。\n\n## 何时采用\n\n先按规范化建模，再针对测量到的瓶颈做冗余，并写明哪份是权威数据、怎样校正。没有经过设计的重复字段只是坏的表结构，不能叫反规范化。读取问题有时加索引或物化视图就能解决。\n\n## 参考\n\n- [Microsoft Learn：数据库规范化基础](https://learn.microsoft.com/en-us/previous-versions/troubleshoot/microsoft-365/microsoft-365-apps/access/database-normalization-description)\n- [Kimball Group：Denormalized Flattened Dimensions](https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/denormalized-flattened-dimension/)\n- [MongoDB 文档：Embedded Data](https://www.mongodb.com/docs/manual/data-modeling/embedding/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 32
+}

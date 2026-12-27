@@ -1,0 +1,60 @@
+{
+  "id": "web-crawler",
+  "name": "Web Crawler",
+  "aliases": [
+    "网络爬虫",
+    "爬虫",
+    "网页爬虫",
+    "网络蜘蛛",
+    "Web Spider",
+    "Spiderbot"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "big-data-ecosystem",
+    "web_frontend"
+  ],
+  "domains": [
+    "data-engineering",
+    "information-retrieval"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-engineering-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "http",
+      "context": "以客户端身份发出请求获取页面，并依据状态码判断跳转、失效或稍后重试。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "uri",
+      "context": "从页面中提取链接地址，规范化、去重后放入待抓取队列。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "headless-browser",
+      "context": "遇到靠 JavaScript 填充内容的页面时，先渲染再提取正文与链接。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "simhash",
+      "context": "大规模抓取时可为网页计算 64 位指纹，按汉明距离识别并跳过近重复页面。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "robots-txt",
+      "context": "守规矩的爬虫在抓取站点前先读取该文件，据此跳过不希望被访问的路径。"
+    }
+  ],
+  "summary": "沿链接自动发现并下载网页内容的程序。",
+  "description": "互联网没有一份登记所有网页的总目录，搜索引擎只能自己去找。网络爬虫从一批已知网址出发，下载页面，提取其中的链接，把没见过的网址加入队列，如此往复。\n\n## 核心环节\n\n- 待抓队列：决定先抓哪些、多久重访一次。\n- 去重：同一页面可能有多个网址，不同网址也可能内容相同。\n- 礼貌性：控制对单个站点的访问频率，避免压垮对方服务器。\n- 渲染与解析：不少页面靠 JavaScript 生成内容，需要像浏览器一样执行后才能看到。\n\n抓取只是第一步。谷歌把搜索分为抓取、索引、提供结果三个阶段，被抓到的页面不一定会被收录。\n\n## robots.txt 能做什么\n\n网站可在根目录放置 robots.txt，声明哪些路径允许或不希望被访问。2022 年的 RFC 9309 把这一约定写成标准，其中有两点常被误解：规则是请求爬虫遵守的约定，“不是访问授权的一种形式”；列在文件里的路径反而会公开，敏感内容应使用真正的身份验证来保护。标准还规定，文件返回 4xx 时爬虫可以访问，因服务器或网络错误取不到时则必须视为全部禁止。\n\n遵守 robots.txt 也不等于合法合规。能否抓取和使用，还涉及网站条款、版权、个人信息保护等，各法域规定不同。\n\n爬虫重在发现和遍历页面；“网页抓取”更常指从给定页面提取价格、标题等结构化字段，两者经常结合使用。\n\n## 参考\n\n- [RFC 9309：Robots Exclusion Protocol](https://www.rfc-editor.org/rfc/rfc9309.html)\n- [Google 搜索中心：Google 搜索的工作方式](https://developers.google.com/search/docs/fundamentals/how-search-works)\n- [Google 搜索中心：robots.txt 简介](https://developers.google.com/search/docs/crawling-indexing/robots/intro)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "application_tool",
+  "popular": 82
+}

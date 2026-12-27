@@ -1,0 +1,63 @@
+{
+  "id": "knative",
+  "name": "Knative",
+  "aliases": [
+    "Knative 无服务器框架",
+    "Knative Serving",
+    "Knative Eventing"
+  ],
+  "type": "framework",
+  "ecosystems": [
+    "kubernetes-ecosystem",
+    "edge-serverless-ecosystem",
+    "cloud_native"
+  ],
+  "domains": [
+    "cloud-infrastructure",
+    "containerization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-and-cloud-framework"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "google",
+      "context": "项目 2018 年由谷歌发起，随后与 IBM、Red Hat 等公司共同开发。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "serverless"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "event-driven-architecture",
+      "context": "Eventing 组件用代理和触发器把事件从来源路由到订阅的服务。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "kubernetes",
+      "context": "以自定义资源和控制器的形式安装在 Kubernetes 集群之上。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "cncf",
+      "context": "2022 年进入 CNCF 孵化，2025 年成为毕业项目，由基金会中立托管。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "kserve",
+      "context": "KServe 的 Knative 部署模式借助 Knative Serving 实现按请求伸缩与缩容到零。"
+    }
+  ],
+  "summary": "在 Kubernetes 上提供按需伸缩服务与事件路由的开源框架。",
+  "description": "在 Kubernetes 上发布一个网络服务，要分别写部署、服务、入口和伸缩规则，而且默认至少留一个副本常驻。Knative 在其上加了一层较高的抽象，使团队在自己的集群里也能获得类似无服务器平台的体验。\n\n## Serving\n\n用户提交一个 Service 资源，系统自动建立路由、配置和修订版。每次改动都会生成不可变的修订版，流量可按比例分给多个版本，便于灰度和回退。默认的自动伸缩器依据并发或请求速率增减副本，没有请求时可以缩到零；若改用 Kubernetes 自带的水平自动伸缩器，则不支持缩到零。这里的 Service 与 Kubernetes 原生的 Service 对象同名，但不是同一种资源。\n\n## Eventing\n\n负责异步事件：来源把事件发给代理，触发器按条件筛选并转交给接收方，事件格式遵循 CloudEvents 规范，经 HTTP 传递。它可以独立于 Serving 使用。另有 Functions 组件，简化函数的编写和构建。\n\n## 取舍\n\n集群、升级和容量仍由使用者负责，缩到零也会带来冷启动等待。没有 Kubernetes 运维能力的团队，直接用托管服务更省事；谷歌 Cloud Run 就提供与 Knative Serving 兼容的接口。\n\n## 参考\n\n- [Knative Docs：Knative Serving](https://knative.dev/docs/serving/)\n- [Knative Docs：Autoscaler types](https://knative.dev/docs/serving/autoscaling/autoscaler-types/)\n- [CNCF：Knative’s Graduation](https://www.cncf.io/announcements/2025/10/08/cloud-native-computing-foundation-announces-knatives-graduation/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://knative.dev/",
+  "abstraction_level": "framework_library",
+  "popular": 32
+}

@@ -1,0 +1,43 @@
+{
+  "id": "xpath",
+  "name": "XPath",
+  "aliases": [
+    "XML 路径语言",
+    "XPath 表达式",
+    "XML Path Language"
+  ],
+  "type": "language",
+  "ecosystems": [
+    "w3c-standards-ecosystem",
+    "web_frontend"
+  ],
+  "domains": [
+    "web-development",
+    "browser-automation"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "query-and-markup-dsl"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "xml",
+      "context": "表达式的求值对象是由 XML 文档得到的节点树，其节点种类也源自 XML。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "w3c",
+      "context": "1.0 与 3.1 等版本均作为 W3C 推荐标准发布。"
+    }
+  ],
+  "summary": "用路径表达式在 XML 或 HTML 节点树中定位与计算内容的语言。",
+  "description": "要从一份 XML 文档里取出“所有价格高于 100 的书名”，逐层写循环既啰嗦又容易出错。XPath 用一行表达式描述目标位置，例如 `//book[price>100]/title`，由处理程序负责查找。\n\n## 路径怎么读\n\n路径由若干步组成，每一步包含三部分：沿哪个方向走（轴）、要什么节点（节点测试）、满足什么条件（谓词，写在方括号里）。除了向下找子节点，还可以找父节点、祖先和前后兄弟节点。`//` 是查找任意层级后代的简写，`@id` 表示属性。XPath 1.0 的结果有四种类型：节点集、布尔值、数字和字符串。\n\n## 用在哪里\n\nXPath 通常嵌在其他语言里使用，最初就是为 XSLT 和 XPointer 设计的。浏览器和自动化测试工具也支持它来定位网页元素，网络爬虫常用它抽取字段。3.1 版加入了映射和数组，可以处理 JSON 数据；而浏览器接口沿用的是 1.0 的能力，查资料时要注意版本。\n\n## 使用建议\n\n- 位置从 1 开始计数，不是 0。\n- 从根节点写起的绝对路径很脆弱，页面结构稍有变动就会失效。Playwright 的文档因此建议优先按可见文字或角色定位。\n- 与 CSS 选择器相比，XPath 更擅长按文本筛选和向上回溯，日常样式选择则用 CSS 选择器更简洁。\n\n## 参考\n\n- [W3C：XPath 1.0](https://www.w3.org/TR/1999/REC-xpath-19991116/)\n- [W3C：XPath 3.1](https://www.w3.org/TR/xpath-31/)\n- [MDN：XPath](https://developer.mozilla.org/en-US/docs/Web/XML/XPath)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.w3.org/TR/xpath-31/",
+  "abstraction_level": "framework_library",
+  "popular": 38
+}

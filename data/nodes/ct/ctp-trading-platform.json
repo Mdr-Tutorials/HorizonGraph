@@ -1,0 +1,52 @@
+{
+  "id": "ctp-trading-platform",
+  "name": "Comprehensive Transaction Platform",
+  "aliases": [
+    "CTP 综合交易平台",
+    "综合交易平台",
+    "上期技术 CTP"
+  ],
+  "abbreviation": "CTP",
+  "type": "product",
+  "ecosystems": [
+    "electronic-trading-ecosystem"
+  ],
+  "domains": [
+    "quantitative-finance",
+    "electronic-trading"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "market-and-trading-platform"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "pre-trade-risk-control",
+      "context": "交易核心在报单送往交易所之前，按持仓和资金实时计算并校验每笔报单。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "tcp",
+      "context": "投资者终端通过 TCP 连接交易前置和行情前置。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "publish-subscribe-pattern",
+      "context": "内部信息总线以发布/订阅方式分发行情和交易结果。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "veighna",
+      "context": "VeighNa 通过 vnpy_ctp 接口连接期货公司的 CTP 柜台，收取行情并报单。"
+    }
+  ],
+  "summary": "上期技术为期货公司开发的经纪业务系统，开放行情与交易接口。",
+  "description": "CTP 是上海期货信息技术有限公司（上期技术）专为期货公司开发的经纪业务管理系统，由交易、风险控制和结算三部分组成。国内做期货程序化交易的人常说“接 CTP”，指的是通过它公开的接口，经由所在期货公司的柜台收取行情、发送报单。\n\n## 一笔报单怎么走\n\n客户端先连到交易前置，由前置完成链路管理、协议转换和数据路由。排队服务把请求排成确定的序列，交易核心据此计算资金与仓位、校验报单，再交给报盘程序送往交易所。行情走另一组行情前置。\n\n开发者面对的是成对的 C++ 类：Api 类负责发出请求，Spi 类由使用者继承并实现回调，用来接收响应和回报。请求发出后函数立即返回，真正的结果稍后从回调里到达，这是初学者最容易出错的地方。接口还设有流量限制：按 2016 年版开发指南，查询每秒至多一次，报单上限由期货公司配置，超限的报单会排队而不返回错误。\n\n## 边界\n\nCTP 不是交易所，也不负责撮合，撮合由各期货交易所完成；个人用户须先在期货公司开户才能获得实盘权限。缩写 CTP 在印刷业还指计算机直接制版，在其他领域也另有含义，检索资料时宜加上“期货”。各版本的接口细节有差异，应以上期技术随 API 发布的文档为准。\n\n## 参考\n\n- [上期技术：CTP 客户端开发指南（PDF）](https://www.eastmoneyfutures.com/software/9809db08-c8cb-4cc4-b631-8a16f0c2dfb9/0f757a06-10a5-48c2-817e-362b42202b51/a7a19350-141d-48c0-b586-253cb3ec5b18/CTPcdg_ch_2016-10-27.pdf)\n- [vnpy_ctp：VeighNa 框架的 CTP 交易接口](https://github.com/vnpy/vnpy_ctp)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "application_tool",
+  "popular": 24
+}

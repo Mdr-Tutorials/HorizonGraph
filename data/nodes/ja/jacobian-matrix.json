@@ -1,0 +1,46 @@
+{
+  "id": "jacobian-matrix",
+  "name": "Jacobian Matrix",
+  "aliases": [
+    "雅可比矩阵",
+    "雅各比矩阵",
+    "Jacobian"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "mathematics",
+    "robotics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "mathematical-foundations"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "matrix-mathematics",
+      "context": "它是元素由一阶偏导数填充的矩阵，因而可以相乘、求秩和求行列式。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "partial-derivative",
+      "context": "第 i 行第 j 列是第 i 个输出对第 j 个输入的偏导数。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "vanishing-gradient-problem",
+      "context": "逐层雅可比矩阵的连乘决定梯度衰减还是放大，定量分析这一问题须先懂它。"
+    }
+  ],
+  "summary": "由向量值函数的全部一阶偏导数组成的矩阵，是该函数在一点的最佳线性近似。",
+  "description": "一元函数在一点的导数是一个数；当输入有 n 个分量、输出有 m 个分量时，就需要 m×n 个数才能说清“每个输入动一点，每个输出跟着动多少”。把这些一阶偏导数按输出排行、按输入排列，得到的就是雅可比矩阵。也有教材采用转置的排法，查公式时要先看清约定。\n\n函数可微时，输入的微小变化乘以雅可比矩阵，近似等于输出的变化。复合函数的雅可比矩阵等于各层雅可比矩阵的乘积，这是链式法则的矩阵形式。自动微分正是利用这一点：前向模式计算“雅可比矩阵乘向量”，反向模式计算“向量乘雅可比矩阵”，通常不必写出整个矩阵。\n\n## 在机器人学中\n\n机械臂末端的速度等于雅可比矩阵乘以各关节的速度，同一矩阵还联系着末端受力与关节力矩。当它的列空间维数从最大值跌落时，末端会失去某些方向的运动能力，这种构型叫奇异位形，手臂完全伸直就是一例。\n\n矩阵为方阵时，其行列式常称“雅可比行列式”，用于多重积分换元。中文里两者有时都简称“雅可比”，需要看语境区分。\n\n## 参考\n\n- [Modern Robotics：速度运动学与雅可比矩阵](https://modernrobotics.northwestern.edu/nu-gm-book-resource/velocity-kinematics-and-statics/)\n- [JAX Autodiff Cookbook：JVP、VJP 与雅可比矩阵](https://docs.jax.dev/en/latest/notebooks/autodiff_cookbook.html)\n- [Mathematics for Machine Learning 第 5.3 节：向量值函数的梯度](https://mml-book.github.io/book/mml-book.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 32
+}

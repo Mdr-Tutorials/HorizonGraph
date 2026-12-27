@@ -1,0 +1,49 @@
+{
+  "id": "edge-detection",
+  "name": "Edge Detection",
+  "aliases": [
+    "边缘检测",
+    "边缘提取"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "computer-vision",
+    "signal-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "computer-vision-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "digital-image-processing"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "convolution",
+      "context": "用水平与垂直两个小卷积核近似求取图像的方向导数。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "gradient-mathematics",
+      "context": "以亮度梯度的幅值判断边缘强弱，以梯度方向判断边缘走向。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "non-maximum-suppression",
+      "context": "Canny 沿梯度方向比较相邻像素，只保留局部最大点，把粗边细化为单条细线。"
+    }
+  ],
+  "summary": "找出图像中亮度剧烈变化的位置，以勾勒物体轮廓。",
+  "description": "物体轮廓、表面转折和阴影交界处，图像亮度通常会突然变化。边缘检测把这些位置标出来，用少量线条概括一幅图，供测量、形状匹配或后续识别使用。\n\n## Sobel 算子\n\nSobel 用一对 3×3 卷积核分别估计两个方向上的亮度变化，再合成梯度的大小和方向。卷积核自带平滑作用，比更小的 Roberts 算子耐噪声，但自然图像中的边缘往往会变成几个像素宽的粗线。\n\n## Canny 算子\n\nJohn Canny 于 1986 年发表的方法把流程拆成几步：\n\n1. 高斯平滑，降低噪声；\n2. 求一阶导数，得到梯度强度；\n3. 非极大值抑制，只留下脊线顶部的像素；\n4. 双阈值滞后跟踪：从高于高阈值的点出发，沿途只要不低于低阈值就继续连接，避免边缘被噪声打断。\n\n高斯核越宽，抗噪越强，细节与定位精度的损失也越大；两个阈值则要在漏检与杂线之间取舍。\n\n## 常见误解\n\n边缘不等于物体边界。衣服花纹、阴影都会产生强边缘，而颜色相近的物体与背景之间可能根本没有边缘。要得到有语义的轮廓，需要分割模型一类能够利用上下文的方法。\n\n## 参考\n\n- [爱丁堡大学 HIPR2：Canny Edge Detector](https://homepages.inf.ed.ac.uk/rbf/HIPR2/canny.htm)\n- [爱丁堡大学 HIPR2：Sobel Edge Detector](https://homepages.inf.ed.ac.uk/rbf/HIPR2/sobel.htm)\n- [MIT Foundations of Computer Vision：Image Derivatives](https://visionbook.mit.edu/derivatives.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 45
+}

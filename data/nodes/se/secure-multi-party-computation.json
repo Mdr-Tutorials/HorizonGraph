@@ -1,0 +1,52 @@
+{
+  "id": "secure-multi-party-computation",
+  "name": "Secure Multi-Party Computation",
+  "abbreviation": "MPC",
+  "aliases": [
+    "安全多方计算",
+    "多方安全计算",
+    "Secure Multiparty Computation",
+    "SMPC"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cryptography-pki-ecosystem"
+  ],
+  "domains": [
+    "cryptography",
+    "privacy-and-compliance"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cryptography-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "privacy-preserving-computation"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "andrew-yao",
+      "context": "姚期智在 1982 年的论文中提出安全计算的一般概念，随后给出混淆电路协议；后续协议由众多研究者发展。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "oblivious-transfer",
+      "context": "混淆电路等协议靠它让一方取得与自己输入对应的密钥，而不暴露选了哪一个。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "secret-sharing",
+      "context": "一类通用协议把各方输入拆成份额，在份额上逐门计算后再合并结果。"
+    }
+  ],
+  "summary": "让互不信任的多方共同算出约定结果，而不向彼此公开各自输入的密码协议。",
+  "description": "两位富翁想知道谁更有钱，却都不愿说出自己的财产，这是姚期智在 1982 年引入安全计算时用的例子。推广开来：m 个参与方各持私有输入，要共同计算函数 f，最后只得到约定的输出，除此之外学不到别人的输入。\n\n## 两条常见路线\n\n- **混淆电路**：把函数写成布尔电路，一方加密电路中的真值表，另一方借助不经意传输取得自己输入对应的密钥，然后逐门求值。通信轮数固定，不随电路加深而增长。\n- **基于秘密共享**：输入先被拆成份额，加法可在本地完成，乘法需要各方交互，通常轮数随电路深度增加。\n\n## 安全性取决于对手假设\n\n半诚实模型假定参与者照章执行，只是会从收到的消息里推测信息；恶意模型允许对手任意偏离协议，防护代价也更高。谈论某个协议“安全”时，要同时说明它容忍哪种对手、多少方合谋。\n\n## 容易混淆之处\n\n协议保护的是计算过程，不保护输出本身。如果结果能反推出某人的输入，例如两人求和，MPC 也无法阻止，需要另外限制查询或加入差分隐私。同态加密侧重让他人在密文上代为计算，与本条的多方协作设定不同。缩写 MPC 在控制工程中指模型预测控制，与此无关。\n\n## 参考\n\n- [Evans、Kolesnikov、Rosulek：A Pragmatic Introduction to Secure Multi-Party Computation](https://securecomputation.org/docs/pragmaticmpc.pdf)\n- [Yehuda Lindell：Secure Multiparty Computation (MPC)](https://eprint.iacr.org/2020/300)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 44
+}

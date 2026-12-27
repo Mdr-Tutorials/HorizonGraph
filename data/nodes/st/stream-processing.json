@@ -1,0 +1,48 @@
+{
+  "id": "stream-processing",
+  "name": "Stream Processing",
+  "aliases": [
+    "流处理",
+    "流式计算",
+    "实时流计算",
+    "流计算",
+    "Streaming Data Processing"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "big-data-ecosystem"
+  ],
+  "domains": [
+    "data-engineering",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-engineering-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "event-time",
+      "context": "按事件实际发生的时刻归组，避免网络延迟改变统计结果。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "checkpointing",
+      "context": "定期保存算子状态与输入位置，故障后从最近一次快照恢复并重放后续记录。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "watermark",
+      "context": "用水位线估计某一时刻之前的数据是否到齐，据此决定何时输出。"
+    }
+  ],
+  "summary": "对持续到达、没有终点的数据边到边算的处理方式。",
+  "description": "银行要在刷卡后几秒内判断交易是否可疑，等到半夜再跑一次批处理就太晚了。流处理让程序长期运行，记录一到就更新计算并输出结果。它面对的是无界数据：没有“最后一条”，因此不能先收齐再计算。\n\n## 真正的难点\n\n- 状态：统计“每张卡最近十分钟的消费额”，必须记住此前的事件。状态会随键的数量增长，还要能在扩容时重新分配。\n- 时间：手机离线一小时后才上传的事件，到达时刻与发生时刻相差很大。按发生时刻统计就要处理乱序和迟到。\n- 故障：机器宕机后，既不能丢失已累计的状态，也不能重复计数。Flink 的办法是周期性保存检查点，恢复后从对应的输入位置重放。\n\n无界数据通常要先切成窗口，才能得出有限的聚合结果。\n\n## 边界\n\n“流”说的是数据没有终点，不等于“快”，也不等于“近似”。Tyler Akidau 曾专门撰文区分这些含义，并指出设计良好的流系统同样可以给出正确结果。反过来，批引擎反复运行也能处理无界数据，只是延迟较高。\n\n消息队列负责保存和传递事件，流处理引擎负责计算，两者经常搭配，职责不同。检查点提供的精确一次保证一般只覆盖引擎内部状态；结果写到外部系统时，还需要幂等写入或事务配合。GPU 中的流处理器是硬件计算单元，与本概念无关。\n\n## 参考\n\n- [O’Reilly：Streaming 101（Tyler Akidau）](https://www.oreilly.com/radar/the-world-beyond-batch-streaming-101/)\n- [Apache Flink 文档源文件：有状态流处理](https://github.com/apache/flink/blob/master/docs/content/docs/concepts/stateful-stream-processing.md)\n- [Google：The Dataflow Model 论文页](https://research.google/pubs/the-dataflow-model-a-practical-approach-to-balancing-correctness-latency-and-cost-in-massive-scale-unbounded-out-of-order-data-processing/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "framework_library",
+  "popular": 52
+}

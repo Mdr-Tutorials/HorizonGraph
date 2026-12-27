@@ -1,0 +1,31 @@
+{
+  "id": "learning-rate",
+  "name": "Learning Rate",
+  "aliases": [
+    "学习率",
+    "学习速率"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "dl-framework-ecosystem"
+  ],
+  "domains": [
+    "deep-learning",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    }
+  ],
+  "summary": "决定每次参数更新幅度的超参数，影响收敛速度与稳定性。",
+  "description": "梯度指出往哪个方向调整参数能降低损失，却没有说该走多远。学习率就是这个步幅：在最基本的梯度下降中，参数的改变量等于学习率乘以梯度。\n\n设得太小，训练要很多步才能接近好的结果；设得太大，损失会来回震荡甚至发散。它没有放之四海而皆准的取值，合适范围随模型、优化器、批大小和数据而变。\n\n## 学习率调度\n\n整个训练过程很少只用一个固定值。\n\n- **衰减**：前期用较大的值快速推进，后期逐渐减小，让参数稳定下来。常见形式有阶梯式、线性和余弦衰减。\n- **预热**：从很小的值开始，在最初若干步内升到目标值，避免参数还不稳定时被过大的更新带偏。大批量训练和 Transformer 训练中经常使用。\n- **周期变化**：让学习率在上下界之间往复，或按余弦下降后重启。\n\n## 常见误解\n\nAdam 等自适应方法会为每个参数调整有效步幅，但仍有一个全局学习率需要设置。损失不再下降，也不一定说明学习率太小，可能是数据、模型容量或梯度本身出了问题。\n\n批大小改变时，学习率通常要重新选择。Goyal 等人的线性缩放规则建议两者同比例增加并配合预热，但这是在特定图像训练设置中验证的经验规则，不是定律。学习率也不同于模型从数据中学到的权重，它由人设定，或由超参数搜索选出。\n\n## 参考\n\n- [Google 机器学习速成课程：Hyperparameters](https://developers.google.com/machine-learning/crash-course/linear-regression/hyperparameters?hl=en)\n- [Dive into Deep Learning：Schedules](https://d2l.ai/chapter_optimization/lr-scheduler.html)\n- [Loshchilov、Hutter：SGDR](https://arxiv.org/abs/1608.03983)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 48
+}

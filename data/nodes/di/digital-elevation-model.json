@@ -1,0 +1,52 @@
+{
+  "id": "digital-elevation-model",
+  "name": "Digital Elevation Model",
+  "abbreviation": "DEM",
+  "aliases": [
+    "数字高程模型",
+    "DEM",
+    "高程栅格"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "geospatial-ecosystem"
+  ],
+  "domains": [
+    "geospatial-computing",
+    "remote-sensing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "geospatial-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "raster-geospatial-data",
+      "context": "常见形式是规则格网，每个像元保存一个高程值，是栅格数据表达连续地形的特例。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "lidar",
+      "context": "机载激光雷达点云经分类和插值后生成高分辨率高程格网。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "synthetic-aperture-radar",
+      "context": "航天飞机雷达地形测绘等任务以雷达干涉测量获取大范围高程。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "geodetic-datum",
+      "context": "高程数值必须相对某个垂直基准解释，不同产品的基准可能不同。"
+    }
+  ],
+  "summary": "用规则格网等形式记录地表高程的数字化地形表达。",
+  "description": "数字高程模型用数值描述地表起伏，最常见的形式是规则格网：每个格子对应地面一小块区域，存一个高程值。有了它，计算机就能推算坡度坡向、划分流域、模拟淹没范围，或为影像做地形校正。\n\n## DEM、DSM 与 DTM\n\n- DSM（数字表面模型）记录传感器看到的最上层表面，包含楼房和树冠。\n- DTM（数字地形模型）去掉建筑与植被，表达裸露地面。\n- DEM 的用法并不统一。美国地质调查局的产品以 DEM 指裸地高程；也有文献把它当作总称，涵盖前两者。哥白尼 DEM 虽名为 DEM，官方说明它属于 DSM。\n\n因此使用数据前应查产品说明，不能只看名称。把 DSM 当裸地去算洪水或土方，林区和城区会出现明显偏差。\n\n数据来源包括激光雷达、雷达干涉、立体影像和旧地形图。航天飞机雷达地形测绘任务（SRTM）覆盖北纬 60 度至南纬 56 度之间的大部分陆地，采样间隔约 30 米，激光雷达产品可以细得多。\n\n格网间距小不代表高程准确，两者是不同指标。拼接多份数据还要核对垂直基准：有的相对椭球面，有的相对大地水准面，直接相减会混入系统性误差。\n\n## 参考\n\n- [USGS：What is a digital elevation model (DEM)?](https://www.usgs.gov/faqs/what-a-digital-elevation-model-dem)\n- [USGS：Digital elevation models: Terminology and definitions](https://www.usgs.gov/publications/digital-elevation-models-terminology-and-definitions)\n- [哥白尼数据空间：Copernicus DEM](https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 42
+}

@@ -1,0 +1,62 @@
+{
+  "id": "object-relational-mapping",
+  "name": "Object-Relational Mapping",
+  "abbreviation": "ORM",
+  "aliases": [
+    "对象关系映射",
+    "对象关系映射器",
+    "Object-Relational Mapper",
+    "O/R Mapping"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "domains": [
+    "databases",
+    "software-design"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "relational-model",
+      "context": "把类、对象与引用对应到表、行与外键，读写最终仍落到关系表上。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "oop",
+      "context": "让程序以对象、继承和引用的方式操作数据，由映射层处理与表结构的差异。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "optimistic-concurrency-control",
+      "context": "许多实现支持版本列，在更新时核对版本，防止覆盖他人的修改。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "n-plus-one-query-problem"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "data-mapper-pattern",
+      "context": "一部分 ORM 以独立映射层在对象与表之间搬运数据，使领域类不含持久化代码。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "unit-of-work-pattern",
+      "context": "对象关系映射器常以工作单元记录对象变更，再定期把积累的改动写回数据库。"
+    }
+  ],
+  "summary": "在程序对象与关系表之间自动转换数据的技术，让代码以对象方式存取数据。",
+  "description": "程序里的订单是一个对象，内含明细列表；数据库里它却是两张表中的若干行。手写代码在两种形状之间来回搬运，既琐碎又易错。ORM 根据声明好的映射规则生成 SQL、组装对象，并跟踪对象的改动以便写回。\n\n## 难在哪里\n\n内存中的对象与关系表并不天然对应，通常称为“阻抗不匹配”：关系模型没有继承和嵌套集合；对象靠引用相连，表靠键值相连；两边还都可能被并发修改。Martin Fowler 认为，难点来自内存与数据库这两种表示之间的同步，绕开 ORM 自己写，也要面对同样的问题。\n\n## 两种常见组织方式\n\n活动记录（Active Record）让一个类同时承载数据、业务逻辑和存取方法，上手快，如 Rails 的实现。数据映射器（Data Mapper）用独立的一层负责搬运，领域对象不知道数据库的存在，适合模型较复杂的系统，如 SQLAlchemy 的 ORM 部分。\n\n## 抽象会泄漏\n\n它简化了增删改查，却不能代替对 SQL 的了解。惰性加载可能造成 N+1 查询，复杂报表也往往直接写 SQL 更清楚，成熟的工具大多保留了执行原生语句的入口。参数化查询可以减少注入风险，但拼接原生片段时仍需小心。只负责把查询结果填进对象、不管理状态的工具，常被称为微型 ORM。\n\n## 参考\n\n- [Martin Fowler：OrmHate](https://martinfowler.com/bliki/OrmHate.html)\n- [Martin Fowler：Data Mapper 模式](https://martinfowler.com/eaaCatalog/dataMapper.html)\n- [Martin Fowler：Active Record 模式](https://martinfowler.com/eaaCatalog/activeRecord.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "framework_library",
+  "popular": 50
+}

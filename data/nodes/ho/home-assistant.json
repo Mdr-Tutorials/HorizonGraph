@@ -1,0 +1,57 @@
+{
+  "id": "home-assistant",
+  "name": "Home Assistant",
+  "aliases": [
+    "Home Assistant 智能家居平台",
+    "HA 智能家居",
+    "HASS"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "hardware_iot",
+    "python-ecosystem"
+  ],
+  "domains": [
+    "embedded-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "product"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "python",
+      "context": "核心是一个 Python 应用，设备集成也通过 Python 库与具体产品通信。"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "raspberry-pi",
+      "context": "官方说明它适合装在树莓派或本地服务器上长期运行。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "matter",
+      "context": "通过独立运行的 Matter 服务程序接入 Matter 设备。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "mqtt",
+      "context": "Home Assistant 经 MQTT 代理收发消息，把支持 MQTT 的设备变成平台中的实体。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "z-wave",
+      "context": "借助旁路运行的 Z-Wave JS 控制 Z-Wave 网络中的设备。"
+    }
+  ],
+  "summary": "可自行部署、以本地控制为主的开源智能家居平台。",
+  "description": "Home Assistant 是可以装在自己家里的开源智能家居平台。不同品牌的灯、空调、门锁常常各要一个 App，彼此不能联动，厂商云服务中断时还可能失灵。它把这些设备接到同一处，统一显示状态、执行自动化，并强调本地控制和隐私。项目现由 Open Home Foundation 拥有并监督开发。\n\n## 内部怎样运转\n\n核心程序用 Python 编写。每个品牌或服务对应一个“集成”，它把设备翻译成统一的“实体”，如灯、传感器。实体状态一变，状态机就在事件总线上发出事件，自动化、界面和历史记录各自响应；要控制设备时，则通过动作注册表找到对应集成执行。各部分互不直接调用，所以新接入的设备可以立即用于已有的面板与自动化。\n\n## 安装方式的差别\n\nHome Assistant OS 是官方推荐的完整系统，带有 Supervisor，能安装附加应用、备份和更新。也可以只在容器里运行核心，但没有 Supervisor，MQTT 代理之类的配套程序要自己管理。\n\n## 边界\n\n它不会让设备脱离原厂限制：某个集成若只能走厂商云接口，断网后照样不可用。要用 Zigbee 等无线协议，主机还得配有相应的无线适配器。\n\n## 参考\n\n- [Home Assistant：The big picture](https://contributors.home-assistant.io/architecture/big-picture/)\n- [Home Assistant：Inside Home Assistant Core](https://contributors.home-assistant.io/architecture/core/)\n- [Open Home Foundation：Projects & collabs](https://www.openhomefoundation.org/projects/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.home-assistant.io/",
+  "abstraction_level": "application_tool",
+  "popular": 50
+}

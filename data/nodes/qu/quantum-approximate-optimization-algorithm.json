@@ -1,0 +1,46 @@
+{
+  "id": "quantum-approximate-optimization-algorithm",
+  "name": "Quantum Approximate Optimization Algorithm",
+  "abbreviation": "QAOA",
+  "aliases": [
+    "量子近似优化算法",
+    "QAOA"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "quantum-computing",
+    "mathematical-optimization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "quantum-computing-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "quantum-circuit",
+      "context": "用 p 层带角度参数的量子电路制备候选状态，电路深度随 p 增长。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "quantum-measurement",
+      "context": "每次运行后在计算基下测量，得到一个比特串作为候选解，并据多次结果估计目标函数的平均值。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "variational-quantum-eigensolver",
+      "context": "同属量子与经典交替迭代的变分算法：VQE 通常求物理体系的基态能量，QAOA 面向组合优化。"
+    }
+  ],
+  "summary": "用带参数的浅量子电路为组合优化问题寻找近似解的算法。",
+  "description": "给定一张图，把顶点分成两组，让跨组的边尽量多，这就是最大割问题。QAOA 由 Farhi、Goldstone 和 Gutmann 在 2014 年提出，论文正是拿它作为例子，目标是得到足够好的近似解，而不是保证最优。\n\n## 一层电路做什么\n\n算法先把所有比特串放进均匀叠加态，然后重复 p 次两步操作：\n\n- 按目标函数的取值给每个比特串附加相位，角度为 γ；\n- 对每个比特做一次“混合”旋转，让不同比特串的振幅互相转移，角度为 β。\n\n最后测量，得到一个比特串并计算它的得分。角度怎么选由经典计算机负责：根据多次测量估计平均得分，再调整 γ 和 β。论文还讨论了 p 固定时先在经典计算机上高效求出角度的办法。\n\n## 理论上知道多少\n\np 越大，能达到的最好结果不会变差；p 趋于无穷时趋近最优值。对 3-正则图上的最大割，p=1 时算法保证割的大小至少是最优值的 0.6924 倍。这是可以证明的下界，不是量子优势的证据。\n\n实际机器上，层数增加会带来更多噪声，参数搜索也可能变得困难。它在什么条件下能超过经典算法，综述文献仍把这列为待回答的问题。\n\n## 参考\n\n- [Farhi 等：A Quantum Approximate Optimization Algorithm](https://arxiv.org/abs/1411.4028)\n- [Blekos 等：A Review on QAOA and its Variants](https://arxiv.org/abs/2306.09198)\n- [IBM Quantum 教程：Quantum approximate optimization algorithm](https://quantum.cloud.ibm.com/docs/en/tutorials/quantum-approximate-optimization-algorithm)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 32
+}

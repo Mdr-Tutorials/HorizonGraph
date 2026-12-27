@@ -1,0 +1,46 @@
+{
+  "id": "klee",
+  "name": "KLEE",
+  "aliases": [
+    "KLEE 符号执行引擎",
+    "KLEE Symbolic Execution Engine"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "llvm-ecosystem"
+  ],
+  "domains": [
+    "formal-methods",
+    "software-testing",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "formal-verification-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "symbolic-execution"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "llvm",
+      "context": "建立在 LLVM 之上，直接解释执行 LLVM 位码。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "smt-solver",
+      "context": "用 STP、Z3 等求解器判断路径条件能否满足，并算出触发该路径的具体输入。"
+    }
+  ],
+  "summary": "在 LLVM 位码上做符号执行、自动生成高覆盖率测试用例的引擎。",
+  "description": "KLEE 解决的是“怎样自动找到能走到某段代码的输入”。它不用具体数值运行程序，而是把输入当成未知的符号，边执行边记录这些符号需要满足的条件。\n\n## 工作过程\n\n先用 Clang 把 C 代码编译成 LLVM 位码，并用 klee_make_symbolic() 标出哪些变量是符号输入。执行到依赖符号的分支时，KLEE 询问约束求解器：两边是否都可能走到？若都可能，就分叉成两个状态分别继续，各自把分支条件加入“路径条件”。\n\n一条路径结束或触发错误时，KLEE 解出满足其路径条件的一组具体值，存成 .ktest 文件。官方教程里判断正负号的小函数有三条路径，最终恰好得到三个测试用例。这些用例可以在普通编译的程序上重放，所以报告的错误能够复现。\n\n## 效果与代价\n\n2008 年的 OSDI 论文用 KLEE 检查了 GNU Coreutils 的 89 个独立程序，生成的测试平均行覆盖率超过 90%，还找出三个潜伏逾 15 年的错误。\n\n主要障碍是路径爆炸：每个分支都可能让状态翻倍，循环尤其严重；复杂约束也会拖慢求解。程序与操作系统、网络等环境的交互还得另外建模。因此在较大的程序上，KLEE 通常只能探索一部分路径，没报错不构成正确性证明。\n\n## 参考\n\n- [KLEE 项目主页](https://klee-se.org/)\n- [KLEE 教程：Testing a Small Function](https://klee-se.org/tutorials/testing-function/)\n- [KLEE 论文摘要（OSDI 2008）](https://llvm.org/pubs/2008-12-OSDI-KLEE.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://klee-se.org/",
+  "abstraction_level": "application_tool",
+  "popular": 26
+}

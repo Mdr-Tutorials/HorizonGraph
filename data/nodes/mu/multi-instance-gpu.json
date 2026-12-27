@@ -1,0 +1,38 @@
+{
+  "id": "multi-instance-gpu",
+  "name": "Multi-Instance GPU",
+  "abbreviation": "MIG",
+  "aliases": [
+    "多实例 GPU",
+    "NVIDIA MIG"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "virtualization-ecosystem",
+    "hardware_iot"
+  ],
+  "domains": [
+    "virtualization",
+    "high-performance-computing",
+    "cloud-infrastructure"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "virtualization-concept"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "nvidia"
+    }
+  ],
+  "summary": "NVIDIA 把一块 GPU 从硬件上切成多个隔离实例的技术。",
+  "description": "多实例 GPU（MIG）是 NVIDIA 从 Ampere 架构开始提供的功能，可把一块受支持的 GPU 划分成最多七个实例。小模型推理、交互式开发等任务往往占不满整卡，切分后可以让多个用户同时使用，互不干扰。\n\n## 切的是什么\n\n每个 GPU 实例拥有自己的一部分流处理器，以及独立的显存通路，包括二级缓存、内存控制器和显存带宽。邻居把自己的缓存或带宽用满，也不影响本实例的吞吐和延迟。实例内部还能再分出计算实例，它们各有专属的流处理器，但共用所属实例的显存和引擎。\n\n以 40GB 的 A100 为例，显存分为 8 份，计算单元分为 7 份；配置名 1g.5gb 表示 1 份计算加 5GB 显存。可选规格由驱动预先定义，不能任意取值。\n\n## 与其他共享方式对比\n\n- 时间片共享：多个任务轮流使用同一块 GPU，能容纳更多用户，但任务之间没有显存隔离和故障隔离。\n- vGPU：在虚拟机监控器之上把 GPU 提供给虚拟机。它与 MIG 不互斥，可以让 vGPU 落在 MIG 实例上。\n\n## 局限\n\n切分后单个任务用不到整卡的算力和显存，不适合大规模训练。并非所有 NVIDIA GPU 都支持 MIG，具体要查官方支持列表。缩写 MIG 在其他领域另有所指。\n\n## 参考\n\n- [NVIDIA MIG 用户指南：简介](https://docs.nvidia.com/datacenter/tesla/mig-user-guide/latest/introduction.html)\n- [NVIDIA MIG 用户指南：概念](https://docs.nvidia.com/datacenter/tesla/mig-user-guide/latest/concepts.html)\n- [NVIDIA GPU Operator：GPU 时间片共享](https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/gpu-sharing.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://docs.nvidia.com/datacenter/tesla/mig-user-guide/latest/introduction.html",
+  "abstraction_level": "hardware",
+  "popular": 30
+}

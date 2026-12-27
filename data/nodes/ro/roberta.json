@@ -1,0 +1,51 @@
+{
+  "id": "roberta",
+  "name": "RoBERTa",
+  "aliases": [
+    "RoBERTa 预训练语言模型",
+    "Robustly Optimized BERT Pretraining Approach"
+  ],
+  "type": "model_family",
+  "ecosystems": [
+    "open-source-ai-ecosystem"
+  ],
+  "domains": [
+    "natural-language-processing",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "model-family"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "meta"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "masked-language-modeling",
+      "context": "预训练只保留掩码预测目标，去掉了下一句预测。"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "bert",
+      "context": "保留 BERT 的编码器结构，调整训练时长、批量、数据与遮盖方式。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "byte-pair-encoding",
+      "context": "采用字节级 BPE 切分文本，避免出现未登录词。"
+    }
+  ],
+  "summary": "沿用 BERT 结构、重新调整训练方法与数据量的预训练编码器。",
+  "description": "BERT 之后，各种改进模型接连宣布刷新成绩，却很难说清功劳属于新结构，还是属于更多数据和更久训练。当时的 Facebook AI 与华盛顿大学的研究者于 2019 年 7 月公布了一项复现研究，结论颇为直白：BERT 训练得不够充分，把训练配方调好，就能追平或超过后来的模型。调好的版本取名 RoBERTa。\n\n## 改了哪些地方\n\n1. 训练更久，批量更大，语料由约 16GB 增至 160GB 以上。\n2. 取消“判断两句是否相邻”的训练目标，只做掩码预测。\n3. 使用更长的文本序列。\n4. 每次把句子送入模型时重新随机选择遮盖位置，而不是预处理时一次定死。\n\n网络结构本身没有改动，所以它更像一份训练经验：比较模型之前，先确认双方的数据量和训练预算是否相当。\n\nRoBERTa 是只含编码器的模型，擅长把整段文字变成表示，再接上分类、序列标注或句子匹配等任务的输出层；它不适合像 GPT 那样连续写作。原版以英文训练，多语言任务应改用另行训练的 XLM-RoBERTa。中文社区也有以 RoBERTa 命名的模型，遮盖方式和切词可能不同，使用前要查看其说明。\n\n## 参考\n\n- [RoBERTa: A Robustly Optimized BERT Pretraining Approach](https://arxiv.org/abs/1907.11692)\n- [fairseq 仓库中的 RoBERTa 说明](https://github.com/facebookresearch/fairseq/blob/main/examples/roberta/README.md)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/facebookresearch/fairseq/blob/main/examples/roberta/README.md",
+  "abstraction_level": "framework_library",
+  "first_released": "2019-07-26",
+  "popular": 36
+}

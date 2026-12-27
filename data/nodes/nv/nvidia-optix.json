@@ -1,0 +1,47 @@
+{
+  "id": "nvidia-optix",
+  "name": "NVIDIA OptiX",
+  "aliases": [
+    "OptiX",
+    "OptiX 光线追踪引擎",
+    "NVIDIA OptiX Ray Tracing Engine"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "gpu-computing",
+    "graphics_gaming"
+  ],
+  "domains": [
+    "graphics",
+    "high-performance-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "graphics-and-media-library"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "nvidia"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "ray-tracing",
+      "context": "提供加速结构构建、射线遍历和可编程的求交与着色阶段。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "cuda",
+      "context": "从第 7 版起接口以 CUDA 为中心，显存与计算流由开发者用 CUDA 管理。"
+    }
+  ],
+  "summary": "NVIDIA 基于 CUDA 的 GPU 光线追踪编程框架，多用于离线与专业渲染。",
+  "description": "写一个光线追踪程序，真正因项目而异的部分其实不多：射线从哪里发出、怎样与物体求交、命中后如何着色。OptiX 抓住这一点，由开发者提供这些小程序，由框架负责组织遍历、调度和 GPU 上的执行。NVIDIA 在 2010 年的论文中介绍了它的设计，核心是一个把用户程序组合成光线追踪内核的即时编译器。\n\n## 编程模型\n\n程序按职责分为射线生成、求交、最近命中、任意命中和未命中等类型。场景几何先被构建成加速结构，发射射线时由系统遍历，并在相应时机调用用户代码。在带有 RT 核心的显卡上，遍历和三角形求交可以由专用硬件完成。\n\n2019 年发布的 OptiX 7 改为更底层的接口：库本身不保存状态，内存、多 GPU 分工和 CUDA 流都由应用显式控制。OptiX 还附带基于神经网络的降噪器，能在采样数较少时得到较干净的图像。\n\n## 与图形 API 光追的区别\n\nDirectX Raytracing 和 Vulkan 光线追踪与实时渲染管线结合得更紧，适合游戏；OptiX 侧重影视级渲染，内置运动模糊和多级变换等支持。它也能用于声学传播、碰撞检测等与画面无关的射线查询。\n\n代价是只能在 NVIDIA GPU 上使用。Blender 的 Cycles 渲染器就把它列为多个可选计算后端之一，其他厂商的显卡需要改选别的后端。\n\n## 参考\n\n- [NVIDIA 研究论文页：OptiX: A General Purpose Ray Tracing Engine](https://research.nvidia.com/publication/2010-08_optix-general-purpose-ray-tracing-engine)\n- [NVIDIA 技术博客：OptiX 7 入门](https://developer.nvidia.com/blog/how-to-get-started-with-optix-7/)\n- [Blender 手册：GPU 渲染后端](https://docs.blender.org/manual/en/latest/render/cycles/gpu_rendering.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://developer.nvidia.com/rtx/ray-tracing/optix",
+  "abstraction_level": "framework_library",
+  "popular": 30
+}

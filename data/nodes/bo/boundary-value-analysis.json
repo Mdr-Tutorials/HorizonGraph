@@ -1,0 +1,42 @@
+{
+  "id": "boundary-value-analysis",
+  "name": "Boundary Value Analysis",
+  "aliases": [
+    "边界值分析",
+    "边界值分析法",
+    "边界值测试",
+    "Boundary Value Testing"
+  ],
+  "abbreviation": "BVA",
+  "type": "concept",
+  "ecosystems": [
+    "devops_tooling"
+  ],
+  "domains": [
+    "software-testing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "software-testing-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "black-box-testing",
+      "context": "依据输入与输出的规格边界选取用例，不需要查看内部代码。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "equivalence-partitioning",
+      "context": "先划出有序的等价类，再取每个类的最小值与最大值作为边界。"
+    }
+  ],
+  "summary": "在有序等价类的边界及其邻近取值处设计用例的黑盒测试技术。",
+  "description": "边界值分析针对一种常见错误：开发者更容易在范围的端点上出错，例如把“小于等于”写成“小于”，或让循环多走一次。它不在范围中间随意取值，而是专门检查边界本身和紧邻边界的值。前提是等价类中的元素有顺序，如数量、日期、长度；像颜色这样没有次序的类别，就谈不上边界。\n\n## 取值方法\n\n常见的有两种强度。二值法对每个边界取两个值：边界值，以及相邻等价类中离它最近的值。三值法取三个：边界值和它两侧的邻居。假设规则是“年龄 18 至 60 岁可以报名”，且年龄为整数，围绕有效范围的两端 18 和 60，二值法会得到 17、18、60、61，三值法再加上 19 和 59。\n\n三值法更严格。例如条件 `x ≤ 10` 被误写成 `x = 10`，二值法选的 10 和 11 都会得到正确结果，三值法中的 9 才能暴露问题。覆盖率按已执行的覆盖项占全部覆盖项的比例计算。\n\n## 边界在哪里\n\n除了需求写明的范围，数据类型上限、空集合、最大长度、分页末页也是边界，常常要靠经验补充。邻近值取决于最小刻度，金额精确到分时，1.00 元的邻居是 0.99 和 1.01 元。这种技术逐个检查端点，不负责多个条件之间的组合，后者适合用决策表处理。\n\n## 参考\n\n- [ISTQB CTFL 大纲 v4.0.1（PDF）](https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf)\n- [南卡罗来纳大学 CSCE 747：等价类测试讲义（含边界值测试回顾）](https://cse.sc.edu/~matthews/Courses/747/Lectures/747Lec03-EquivClassTesting.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 43
+}

@@ -1,0 +1,49 @@
+{
+  "id": "minimum-cost-flow-problem",
+  "name": "Minimum-Cost Flow Problem",
+  "aliases": [
+    "最小费用流问题",
+    "最小费用流",
+    "费用流",
+    "最小费用最大流",
+    "Min-Cost Flow",
+    "Minimum-Cost Maximum-Flow"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "data-structures-and-algorithms",
+    "operations-research"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "optimization-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "network-flow",
+      "context": "在容量约束之外给每条弧加上单位费用，并以总费用最低为目标。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "shortest-path-problem",
+      "context": "连续最短路算法每轮在残量网络中找一条费用最低的增广路，再沿它推送流量。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "bellman-ford",
+      "context": "残量网络的反向边带有负费用，寻找最便宜的路径时可用这一能处理负权边的算法。"
+    }
+  ],
+  "summary": "在满足容量与供需的前提下，找出总运输费用最低的流量方案。",
+  "description": "几个工厂要向几个仓库供货，每条线路都有运量上限和单位运费，怎样安排才能满足需求又最省钱？最小费用流就是这类问题的图模型：弧上标容量与单位费用，供应点送出流量，需求点吸收流量，其余节点流入等于流出。\n\n它与最大流的差别在目标。最大流只问“最多能送多少”，不关心走哪条路更贵；最小费用流先规定要送的量，再比较费用。如果要求在所有最大流中选费用最低的一个，则称为最小费用最大流。\n\n## 一种直观的解法\n\n连续最短路算法从零流量开始，每次在残量网络里找一条单位费用最低的路径，沿它尽量多送，直到达到目标流量，或者再也找不到路径。残量网络包含反向边，其费用是原边的相反数，含义是“撤回先前送出的一部分流量”。这种方法便于理解，但最坏情况下的迭代次数与流量数值有关，并不是多项式时间保证。\n\n## 能表示什么\n\n任务分配可以转成这个模型：工人与任务是两侧节点，每条弧容量为 1，费用为相应的分配成本。带有额外组合约束的分配问题则未必能直接套用，可能需要整数规划。\n\n## 参考\n\n- [Google OR-Tools：最小费用流](https://developers.google.com/optimization/flow/mincostflow)\n- [Google OR-Tools：把指派问题表示为最小费用流](https://developers.google.com/optimization/flow/assignment_min_cost_flow)\n- [cp-algorithms：连续最短路算法](https://github.com/cp-algorithms/cp-algorithms/blob/main/src/graph/min_cost_flow.md)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 22
+}

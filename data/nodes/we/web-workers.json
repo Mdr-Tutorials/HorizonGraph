@@ -1,0 +1,50 @@
+{
+  "id": "web-workers",
+  "name": "Web Workers",
+  "aliases": [
+    "Web Worker",
+    "网页工作线程",
+    "Dedicated Worker",
+    "专用 Worker",
+    "Shared Worker",
+    "共享 Worker"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "web_frontend",
+    "browser-engine-ecosystem"
+  ],
+  "domains": [
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "api-specification"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "whatwg",
+      "context": "接口与处理模型定义在 WHATWG 维护的 HTML 标准中。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "event-loop",
+      "context": "每个 Worker 拥有自己的事件循环，用来处理消息、回调和网络活动。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "service-worker",
+      "context": "先理解脱离页面、靠消息通信的脚本环境，再学带网络拦截能力的 Service Worker 会更顺。"
+    }
+  ],
+  "summary": "让网页脚本在后台线程运行、不阻塞界面的浏览器接口。",
+  "description": "网页的脚本、点击响应和页面渲染通常挤在同一条主线程上，一段耗时几秒的计算就会让界面失去反应。Web Workers 允许页面另开一个脚本环境，在后台线程里运行任务。\n\n主线程用 `new Worker(\"task.js\")` 创建 Worker，双方以 `postMessage` 发送消息，用 `message` 事件接收。数据默认按结构化克隆算法复制，两边各持一份；`ArrayBuffer` 等可转移对象能直接移交所有权，省去复制，但原来的一方不能再用。因为默认不共享变量（专门的共享内存对象除外），多线程程序里常见的数据竞争在这里不容易出现。\n\nWorker 里没有 `window`，也不能直接操作 DOM，界面更新仍要把结果发回主线程。`fetch`、WebSocket、IndexedDB 等接口则可以使用。\n\n## 几种 Worker 不要混淆\n\n- 专用 Worker：只服务于创建它的脚本。\n- 共享 Worker：同源的多个窗口可以共用，通过端口通信。\n- Service Worker：由浏览器按事件启动，主要用来拦截网络请求和支持离线，生命周期与页面脱钩。\n- Cloudflare Workers：云端边缘节点上的服务，只是名字相近。\n\nWorker 启动成本和内存占用都较高，不宜大量创建。等待网络这类操作本来就是异步的，搬进 Worker 未必更快。\n\n## 参考\n\n- [HTML 标准：Web workers](https://html.spec.whatwg.org/multipage/workers.html)\n- [MDN：使用 Web Workers](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://html.spec.whatwg.org/multipage/workers.html",
+  "abstraction_level": "runtime_vm",
+  "popular": 32
+}

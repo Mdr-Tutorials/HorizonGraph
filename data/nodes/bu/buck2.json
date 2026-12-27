@@ -1,0 +1,50 @@
+{
+  "id": "buck2",
+  "name": "Buck2",
+  "aliases": [
+    "Buck2 构建系统",
+    "Buck 2"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "native-cpp-ecosystem",
+    "rust-ecosystem"
+  ],
+  "domains": [
+    "language-tooling"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-and-build-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "build-system"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "meta",
+      "context": "由 Meta 为内部大型单体仓库开发，2023 年 4 月开源。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "rust",
+      "context": "核心程序用 Rust 实现，取代了前代的 Java 实现。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "starlark",
+      "context": "所有语言的构建规则都用 Starlark 编写，核心程序不含特定语言的知识。"
+    }
+  ],
+  "summary": "Meta 开源的多语言构建系统，面向大型仓库。",
+  "description": "Buck2 是 Meta 开发的构建系统，于 2023 年 4 月 6 日宣布开源。它要解决的是超大单体仓库的构建：代码横跨 C++、Python、Rust、Kotlin 等多种语言，每次改动只应重新构建真正受影响的部分。\n\n## 前代 Buck\n\n前代 Buck 于 2013 年开源，用 Java 编写，规则写死在程序内部。Buck2 是从零重写，保留了 BUCK 文件和“目标依赖目标”的使用方式，两者的构建文件大体兼容。原 Buck 仓库已在 2023 年 11 月归档为只读。\n\n## 设计要点\n\n- 核心用 Rust 编写，不认识任何具体语言；规则全部用 Starlark 编写，修改规则不必重新编译构建系统。\n- 常驻进程维护单一的增量依赖图，不再划分若干阶段，改动只会使相关节点失效。\n- 以远程执行为优先设计，动作可以分发到多台机器；本地执行被当作它的特例。\n\nMeta 称，在其内部测试中 Buck2 完成构建的速度约为前代的 2 倍，这是该公司自身环境下的结果。\n\n## 使用前考虑\n\n发布公告认为，对外部用户而言，它对中等规模的多语言项目最有吸引力。文件是否声明齐全会影响隔离程度：官方说明配合远程执行时才能强制检查依赖，本地构建的约束较弱。只有一种语言的小项目，直接使用该语言自带的工具通常更省事。\n\n## 参考\n\n- [Meta 工程博客：Buck2 开源公告](https://engineering.fb.com/2023/04/06/open-source/buck2-open-source-large-scale-build-system/)\n- [Buck2 文档：Why Buck2](https://github.com/meta/buck2/blob/main/docs/about/why.md)\n- [前代 Buck 仓库（已归档）](https://github.com/meta/buck)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://github.com/meta/buck2",
+  "abstraction_level": "application_tool",
+  "popular": 15
+}

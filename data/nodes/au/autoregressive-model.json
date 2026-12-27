@@ -1,0 +1,53 @@
+{
+  "id": "autoregressive-model",
+  "name": "Autoregressive Model",
+  "aliases": [
+    "自回归模型",
+    "自回归生成模型",
+    "AR 模型",
+    "Autoregressive Generative Model"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "llm-agent-ecosystem"
+  ],
+  "domains": [
+    "deep-learning",
+    "statistics",
+    "natural-language-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "maximum-likelihood-estimation",
+      "context": "联合概率可逐项写出，因此能直接最大化训练序列的对数似然来学习参数。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "diffusion-model",
+      "context": "两者都可用于图像等内容的生成：自回归按顺序逐个元素采样，扩散模型对整体反复去噪。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "masked-language-modeling",
+      "context": "两者都可作语言模型预训练目标：掩码建模同时看左右文，自回归建模只看左侧并逐个预测。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "decode"
+    }
+  ],
+  "summary": "用已出现的元素预测下一个元素，并逐步展开序列的模型。",
+  "description": "写句子时，下一个词取决于前面写过什么。自回归模型把这一直觉写成概率：整条序列的联合概率，等于每个元素在其全部前文条件下的概率的连乘。模型只需学会“给定前文，预测下一个”，就能描述整条序列。\n\n## 从时间序列到生成模型\n\n这个名字来自统计学。时间序列分析中的 AR(p) 模型把当前值表示为前 p 个历史值的线性组合，再加常数与白噪声，相当于变量对自己的过去做线性回归。深度学习沿用了“以自身历史为条件”的思路，把线性函数换成神经网络，把输出换成概率分布。PixelRNN 逐个像素生成图像，WaveNet 逐个采样点生成音频，GPT-3 则是逐 Token 预测的自回归语言模型。\n\n## 训练与生成的不对称\n\n训练时整条真实序列已知，掩码自注意力或因果卷积可以并行计算所有位置的预测；生成时后一个元素依赖前一个的采样结果，只能一步步进行，长序列因此较慢。先前采样出的错误也会成为后续步骤的条件。\n\n模型描述的是概率如何分解，解码描述的是推理时如何逐个取出 Token，两者不是一回事。自回归也不等于 Transformer：循环网络和卷积网络同样可以构成自回归模型，而 BERT 使用 Transformer 编码器，却不按此方式建模。\n\n## 参考\n\n- [NIST/SEMATECH 手册：Common Approaches to Univariate Time Series](https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc444.htm)\n- [van den Oord 等：WaveNet](https://arxiv.org/abs/1609.03499)\n- [Brown 等：Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

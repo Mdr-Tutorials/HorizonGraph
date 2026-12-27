@@ -1,0 +1,47 @@
+{
+  "id": "anomaly-detection",
+  "name": "Anomaly Detection",
+  "aliases": [
+    "异常检测",
+    "离群点检测",
+    "异常值检测",
+    "Outlier Detection"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "machine-learning",
+    "statistics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "machine-learning-method"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "svm",
+      "context": "单类支持向量机只用正常样本学习边界，把落在边界外的新样本视为异常。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cluster-analysis",
+      "context": "一类方法先对数据聚类，再把远离各簇或只构成极小簇的样本标为可疑。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "out-of-distribution-detection",
+      "context": "异常检测把正常样本看作一个整体；分布外检测通常还要保持对已知类别的分类能力。"
+    }
+  ],
+  "summary": "从大量数据中找出明显偏离正常规律的样本或模式。",
+  "description": "一张信用卡平时只在本市消费，半夜却在国外连刷几笔；一台电机的振动忽然偏离往常的范围。异常检测要做的，就是把这类与多数情况不一致的数据挑出来。它处理的是数据中的离群模式，与编程语言里用 try/catch 处理的“异常”不是一回事。\n\n## 为什么不直接做分类\n\n异常通常很少，种类又多，很难事先收集到足够的标注样本，明天出现的故障可能从未见过。因此常见思路是先刻画“正常”，再衡量新数据偏离了多少。scikit-learn 的文档区分了两种设定：\n\n- 离群点检测：训练数据里混有异常，方法要找出数据密集的区域，忽略偏离的点。\n- 新颖性检测：训练数据被认为是干净的，任务是判断新样本是否异常。\n\n具体方法包括基于均值与标准差的统计规则、孤立森林、局部离群因子、单类支持向量机，以及用自编码器的重建误差打分。\n\n## 落地时的难点\n\n模型给出的多半是一个分数，从哪里划线要由业务决定：门槛低，误报淹没值班人员；门槛高，真正的问题被放过。异常占比极低时，准确率没有参考价值，全部判为正常也能得到很高的数字，应改看精确率、召回率等指标。\n\n“异常”也不等于“有害”。促销日的流量激增可能完全正常，而业务规律变化后，旧模型会把新常态当成问题，所以需要结合时间背景，并定期更新基线。\n\n## 参考\n\n- [scikit-learn：Novelty and Outlier Detection](https://scikit-learn.org/stable/modules/outlier_detection.html)\n- [Chalapathy、Chawla：Deep Learning for Anomaly Detection: A Survey](https://arxiv.org/abs/1901.03407)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 40
+}

@@ -1,0 +1,62 @@
+{
+  "id": "litert",
+  "name": "LiteRT",
+  "aliases": [
+    "LiteRT 端侧推理运行时",
+    "TensorFlow Lite",
+    "TFLite",
+    "TF Lite",
+    "Lite Runtime"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "google-ai-ecosystem",
+    "android-ecosystem",
+    "dl-framework-ecosystem"
+  ],
+  "domains": [
+    "mlops",
+    "edge-computing",
+    "mobile-app-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-serving-and-app-tool"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "google",
+      "context": "由 Google AI Edge 团队开发和维护。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "edge-ai",
+      "context": "在手机、网页与嵌入式设备上本地执行模型推理。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "flatbuffers",
+      "context": ".tflite 模型文件采用 FlatBuffers 格式存储。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "tensorflow",
+      "context": "官方转换器可把 TensorFlow 模型转成 .tflite 文件供其加载。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "mnn-inference-engine",
+      "context": "同为移动与嵌入式设备上的推理运行时，都提供模型转换与硬件加速。"
+    }
+  ],
+  "summary": "Google 的端侧机器学习推理运行时，原名 TensorFlow Lite。",
+  "description": "手机、网页和嵌入式设备的内存与电量有限，装不下完整的训练框架。LiteRT 只负责“运行”这一步：先在电脑上把模型转换、优化成紧凑的文件，再由体积较小的运行时在设备上加载并推理。\n\n## 改名的来龙去脉\n\n它原名 TensorFlow Lite，Google 于 2024 年 9 月宣布更名为 LiteRT，即 Lite Runtime 的缩写。理由是它早已不只服务 TensorFlow，PyTorch、JAX、Keras 的模型也能转换后使用。更名没有改变 `.tflite` 文件格式，这种格式基于 FlatBuffers，旧文件可以继续加载；变的主要是软件包名称和代码仓库。原 TensorFlow Lite 软件包已进入维护模式，只接收关键的安全与稳定性更新。\n\n## 两套接口\n\n- **Interpreter API** 沿用自 TensorFlow Lite，为兼容旧代码而保留。\n- **CompiledModel API** 随 2.x 版本引入，可自动选择 CPU、GPU 或 NPU 加速，官方推荐新项目使用。\n\n大语言模型另由 LiteRT-LM 处理，它补充了流式对话、键值缓存等能力。\n\n## 使用中的限制\n\n转换并不总能成功：模型里的算子若不受支持，就要改写模型或提供自定义算子。量化能缩小体积，也可能损失精度。加速效果因芯片而异，应在目标设备上实测。\n\n面向微控制器的版本现称 LiteRT for Microcontrollers，原名 TensorFlow Lite Micro。它有自己的精简运行时，适合只有几 KB 内存的芯片，与手机上用的 LiteRT 不能直接互换。\n\n## 参考\n\n- [Google 开发者博客：TensorFlow Lite is now LiteRT](https://developers.googleblog.com/en/tensorflow-lite-is-now-litert/)\n- [LiteRT 文档：Getting started](https://developers.google.com/edge/litert/overview)\n- [LiteRT 仓库](https://github.com/google-ai-edge/LiteRT)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "official_site": "https://developers.google.com/edge/litert/overview",
+  "abstraction_level": "runtime_vm",
+  "popular": 42
+}

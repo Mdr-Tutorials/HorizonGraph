@@ -1,0 +1,58 @@
+{
+  "id": "aws-iot-greengrass",
+  "name": "AWS IoT Greengrass",
+  "aliases": [
+    "Greengrass 边缘运行时",
+    "AWS Greengrass",
+    "Greengrass",
+    "亚马逊云科技 IoT Greengrass"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "public-cloud-ecosystem",
+    "hardware_iot"
+  ],
+  "domains": [
+    "edge-computing",
+    "cloud-infrastructure"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cloud-and-infra-service"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "aws"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "edge-computing",
+      "context": "让设备在本地处理数据、运行推理并响应事件，只把需要的结果送往云端。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "mqtt",
+      "context": "本地客户端设备通过 MQTT 连接核心设备，核心设备也可在设备、组件与 AWS IoT Core 之间转发消息。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "aws-lambda",
+      "context": "可以把 Lambda 函数打包为组件，部署到边缘设备上运行。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "docker",
+      "context": "支持以 Docker 容器作为组件的运行形式，便于把已有镜像搬到边缘侧。"
+    }
+  ],
+  "summary": "AWS 的开源物联网边缘运行时，配合云服务部署和管理设备端软件。",
+  "description": "工厂网关或车载设备如果把所有数据都传到云端再等指令，既慢又费流量，断网时还会停摆。AWS IoT Greengrass 让设备自己运行一部分程序：在本地过滤汇总数据、执行机器学习推理、响应事件，再把有用的结果上传。\n\n它由两部分组成：装在设备上的开源运行时，以及用来批量下发和管理软件的云服务。\n\n## 几个核心概念\n\n- 核心设备：安装了 Greengrass 软件的机器。\n- 客户端设备：通过 MQTT 连到核心设备的传感器、控制器等，由核心设备过滤、汇总或转发其消息。\n- 组件：部署的基本单位。“配方”文件描述配置与依赖，“制品”是实际的代码或二进制，形式可以是普通进程、容器或 Lambda 函数。\n- 部署：把一组组件推送到单台设备或设备组，后续修改会持续同步到目标设备。\n\n## 两种内核\n\n负责组件生命周期的核心程序叫 nucleus。原有版本用 Java 编写，跨平台性好，但需要 Java 虚拟机，内存占用较大；从 2.14 版起，另有用 C 编写的 nucleus lite，面向资源紧张的设备，官方称内存占用低于 15 MB，但只支持部分功能。\n\n## 边界\n\n它不是实时操作系统，也不能直接装在小型单片机上，这类设备通常作为客户端接入。第一代 Greengrass 已于 2026 年 10 月 7 日停止支持，查资料时要先确认教程对应 V1 还是 V2。\n\n## 参考\n\n- [AWS：What is AWS IoT Greengrass?](https://docs.aws.amazon.com/greengrass/v2/developerguide/what-is-iot-greengrass.html)\n- [AWS：How AWS IoT Greengrass works](https://docs.aws.amazon.com/greengrass/v2/developerguide/how-it-works.html)\n- [AWS：Greengrass nucleus lite](https://docs.aws.amazon.com/greengrass/v2/developerguide/greengrass-nucleus-lite-component.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://aws.amazon.com/greengrass/",
+  "abstraction_level": "application_tool",
+  "popular": 32
+}

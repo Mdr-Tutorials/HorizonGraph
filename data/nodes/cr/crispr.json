@@ -1,0 +1,45 @@
+{
+  "id": "crispr",
+  "name": "CRISPR Gene Editing",
+  "abbreviation": "CRISPR",
+  "aliases": [
+    "CRISPR 基因编辑",
+    "CRISPR",
+    "CRISPR/Cas9",
+    "CRISPR-Cas9",
+    "基因剪刀"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "medical-informatics-ecosystem"
+  ],
+  "domains": [
+    "computational-biology",
+    "bioinformatics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "bioinformatics-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sequence-alignment",
+      "context": "脱靶预测把向导序列与全基因组比对，找出仅有少量错配的相似位点。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "reference-genome",
+      "context": "设计向导 RNA 时，在参考基因组中检查候选序列的唯一性与邻近 PAM。"
+    }
+  ],
+  "summary": "用向导 RNA 引导 Cas 蛋白到指定 DNA 位置进行编辑的技术。",
+  "description": "CRISPR 原本是细菌和古菌抵御病毒的适应性免疫机制，后来被改造成基因组编辑工具。它的吸引力在于“可编程”：要更换编辑位置，主要改动一段向导 RNA 的序列，而不必为每个目标重新设计蛋白质。\n\n## 机制概要\n\n最常见的 CRISPR/Cas9 系统由两部分组成：向导 RNA 通过碱基配对识别目标，Cas9 蛋白负责切开 DNA 双链。目标旁边还必须有一小段称为 PAM 的特定序列，所以并非任意位置都能编辑。切口由细胞自身修复：一种途径容易留下小的插入或缺失，常用于使基因失活；另一种途径可以依照模板精确修改，但效率较低。\n\n2012 年的一项研究表明，两段 RNA 可以合并成一条向导，引导 Cas9 切割指定序列。Emmanuelle Charpentier 与 Jennifer Doudna 因开发这种基因组编辑方法，获得 2020 年诺贝尔化学奖。\n\n## 计算环节\n\n向导 RNA 设计是一个典型的搜索与排序问题。程序先列出目标区域内带有合适 PAM 的候选序列，再从两方面评分：对目标的切割效率，以及“脱靶”风险，即基因组中相似位点被误切的可能。\n\n2016 年对多种算法的独立评估显示，基于序列的脱靶预测能找出大多数突变率高于 0.1% 的脱靶位点；切割效率的预测与实测的相关程度，则在不同数据集间差异很大。因此预测分数只能帮助缩小候选范围，不能代替实验验证。\n\n名称上，CRISPR 严格说是一类 DNA 重复序列，日常用法则常泛指整套编辑技术。\n\n## 参考\n\n- [诺贝尔奖：2020 年化学奖新闻稿](https://www.nobelprize.org/prizes/chemistry/2020/press-release/)\n- [Addgene：CRISPR Guide](https://www.addgene.org/guides/crispr/)\n- [CRISPOR：脱靶与效率评分算法评估](https://pmc.ncbi.nlm.nih.gov/articles/PMC4934014/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 78
+}

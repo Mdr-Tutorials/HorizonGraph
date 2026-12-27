@@ -1,0 +1,44 @@
+{
+  "id": "uplift-modeling",
+  "name": "Uplift Modeling",
+  "aliases": [
+    "增益模型",
+    "增量模型",
+    "提升模型",
+    "Uplift 建模",
+    "Incremental Modeling"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "recommender-systems",
+    "machine-learning",
+    "statistics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "statistical-method"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "causal-inference",
+      "context": "它估计不同个体的干预效果，属于因果推断中条件平均处理效应的应用形式。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "a-b-testing",
+      "context": "随机分组实验提供可比的干预组与对照组，是训练和评估增益模型较可靠的数据来源。"
+    }
+  ],
+  "summary": "估计一次干预给每个人带来多少额外效果的建模方法。",
+  "description": "发券后下单的人里，有些本来就会买。点击率或转化率模型只回答“他会不会买”，增益模型回答“因为这张券，他购买的可能性增加了多少”。预算应当投给被券改变决定的人，而不是购买概率最高的人。\n\n## 难点与做法\n\n同一个人不可能既收到券又没收到券，个体效果永远观察不到，只能借助相似人群的比较来推断。常见思路包括：\n\n- 双模型：干预组与对照组各训练一个预测模型，再把两者的预测相减；直观，但两边的误差会叠加。\n- 单模型：把是否干预作为输入特征，改变该特征后比较预测差值。\n- 标签变换：构造一个新标签，使其期望恰好等于增益，再用普通模型拟合。\n- 直接建模：例如修改决策树的分裂准则，让叶子之间的增益差异尽可能大。\n\n## 评估与前提\n\n没有个体层面的真值，准确率一类指标用不上。通常按预测增益从高到低排序，画出 Qini 曲线，看优先干预排在前面的人能多带来多少转化。\n\n结论成立的前提是两组可比。随机实验最稳妥；若用历史投放日志，运营人员本就偏向给某类用户发券，必须处理混杂因素，否则估出的可能只是人群差异。\n\n## 参考\n\n- [Zhang 等：处理效应异质性与增益建模综述](https://arxiv.org/abs/2007.12769)\n- [CausalML 文档：Methodology](https://causalml.readthedocs.io/en/latest/methodology.html)\n- [pylift 文档：Introduction to uplift](https://pylift.readthedocs.io/en/latest/introduction.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 32
+}

@@ -1,0 +1,46 @@
+{
+  "id": "ridge-regression",
+  "name": "Ridge Regression",
+  "aliases": [
+    "岭回归",
+    "脊回归",
+    "L2 正则化线性回归"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "machine-learning",
+    "statistics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "machine-learning-method"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "linear-regression",
+      "context": "保留线性预测形式，只在最小二乘目标上增加系数平方和惩罚。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "regularization",
+      "context": "以 L2 范数惩罚限制系数大小，用偏差换取更低的方差。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "feature-scaling",
+      "context": "惩罚项对特征量纲敏感，拟合前通常先做标准化。"
+    }
+  ],
+  "summary": "在最小二乘目标上加系数平方和惩罚，使估计更稳定的线性回归。",
+  "description": "当自变量之间高度相关时，普通最小二乘的系数会变得很不可靠：数据稍有变动，系数就可能大幅跳动，甚至正负号都与常识相反。岭回归的办法是在残差平方和之外，再加上一项 α 乘以系数平方和的惩罚，让模型为“系数太大”付出代价。\n\n从计算上看，它相当于给矩阵 XᵀX 的对角线加上一个正数，再去求解。这正是 Hoerl 与 Kennard 在 1970 年论文中采用的做法，他们还用“岭迹图”展示系数随惩罚强度变化的过程，以便挑选合适的取值。今天更常见的选法是交叉验证。\n\n## 得失\n\n惩罚会把系数往零的方向收缩，估计因此带有偏差；换来的是方差下降。惩罚强度选得合适时，总的预测误差可以低于无偏的最小二乘。α 为 0 时退化为普通线性回归，α 越大收缩越强。\n\n## 使用时注意\n\n- 系数会变小，但一般不会恰好等于零，所以它不做变量筛选；需要稀疏解时应看 LASSO。\n- 惩罚针对系数的数值大小，特征的单位会影响结果，通常要先标准化。\n- 神经网络里的权重衰减思路相近，但在自适应优化器下与 L2 惩罚并不等价，不宜混为一谈。\n\n## 参考\n\n- [Hoerl 与 Kennard：Ridge Regression（Technometrics，1970，PDF）](https://www.stat.cmu.edu/technometrics/70-79/VOL-12-01/v1201055.pdf)\n- [scikit-learn 文档源文件：线性模型](https://github.com/scikit-learn/scikit-learn/blob/main/doc/modules/linear_model.rst)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 34
+}

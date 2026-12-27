@@ -1,0 +1,37 @@
+{
+  "id": "git-hooks",
+  "name": "Git Hooks",
+  "aliases": [
+    "Git 钩子",
+    "githooks"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "git-ecosystem",
+    "devops_tooling"
+  ],
+  "domains": [
+    "devops",
+    "software-quality"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "version-control-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "git",
+      "context": "是 Git 在提交、推送等时点调用外部程序的内置机制。"
+    }
+  ],
+  "summary": "Git 在提交、推送等时刻自动运行指定程序的机制。",
+  "description": "提交前跑一遍格式检查、推送前跑一遍测试，这些步骤靠人记总会漏。Git 钩子允许把可执行程序放进约定目录，Git 执行到某一步时就会调用它。\n\n## 怎样生效\n\n默认目录是仓库里的 `.git/hooks`，也可以用 `core.hooksPath` 配置改到别处。文件名决定触发时机，例如 `pre-commit` 在提交前运行，`commit-msg` 用来检查提交信息，`pre-push` 在推送前运行。文件须有可执行权限，否则会被忽略。\n\n许多 `pre-` 类钩子以非零状态退出时，会中止当前操作。`post-commit` 一类则在操作完成后运行，只适合发通知，无法改变结果。\n\n## 客户端与服务端\n\n上面几种在开发者本机运行。服务器收到推送时，还会触发 `pre-receive`、`update` 等钩子，可以拒绝不符合要求的推送。\n\n## 使用时要注意\n\n`.git/hooks` 不属于版本管理的内容，克隆仓库不会带上别人的钩子，所以团队常借助 pre-commit、Husky 等工具来分发配置。本机钩子也能用 `--no-verify` 跳过，只能算提早提醒；必须遵守的规则应放在服务端或持续集成中检查。\n\n## 参考\n\n- [Git 文档：githooks](https://git-scm.com/docs/githooks)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://git-scm.com/docs/githooks",
+  "abstraction_level": "application_tool",
+  "popular": 46
+}

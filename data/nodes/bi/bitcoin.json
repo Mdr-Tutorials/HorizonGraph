@@ -13,7 +13,8 @@
   ],
   "domains": [
     "networking",
-    "security"
+    "security",
+    "blockchain-and-web3"
   ],
   "abstraction_level": "runtime_vm",
   "relations": [
@@ -52,6 +53,44 @@
     {
       "relation_type": "implements",
       "target_id": "elliptic-curve-cryptography"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "blockchain"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "cryptocurrency"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cryptocurrency-mining",
+      "context": "依靠矿工竞争算力来产生区块，并以新币和手续费奖励先完成者。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "utxo",
+      "context": "用未花费输出的集合记录资金归属，不为地址单独保存余额字段。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ecdsa",
+      "context": "花费者用 secp256k1 曲线上的签名证明自己有权动用某笔输出。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "schnorr-signature",
+      "context": "Taproot 花费规则采用 BIP 340 定义的 64 字节 Schnorr 签名，与原有的 ECDSA 并存。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "secp256k1",
+      "context": "交易授权的 ECDSA 与 Schnorr 签名都定义在这条曲线上。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "xrp-ledger",
+      "context": "三位开发者以“不靠挖矿的比特币”为出发点设计了 XRP Ledger，用可信验证者名单取代工作量证明。"
     }
   ],
   "summary": "第一条公链，用工作量证明给转账排序并发行货币。",

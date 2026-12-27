@@ -1,0 +1,49 @@
+{
+  "id": "binder-ipc",
+  "name": "Binder",
+  "aliases": [
+    "Binder 进程间通信机制",
+    "Binder 机制",
+    "Android Binder",
+    "Binder 驱动",
+    "Binder IPC"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "android-ecosystem"
+  ],
+  "domains": [
+    "mobile-app-development",
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "os-mechanism"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "inter-process-communication",
+      "context": "是 Android 采用的一种进程间通信机制，以“调用对方对象的方法”为基本形式。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "remote-procedure-call",
+      "context": "客户端调用本地代理，由它打包参数并在另一进程中执行真正的方法。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "linux-kernel",
+      "context": "事务由 Linux 内核中的 binder 驱动转交，并由驱动选择目标进程的线程处理。"
+    }
+  ],
+  "summary": "Android 的跨进程调用机制，由内核驱动在进程之间传递方法调用。",
+  "description": "Android 让每个应用运行在各自的进程里，互相看不到对方的内存。可应用又离不开相机、窗口管理等系统服务，它们都在别的进程中。Binder 负责让一个进程像调用普通函数那样，调用另一个进程里的对象。\n\n## 一次调用怎样完成\n\n1. 客户端持有代理对象（proxy），调用其上的方法。\n2. 代理把目标对象标识、方法编号和参数打包成一个事务，交给内核里的 binder 驱动。\n3. 驱动找到服务端进程，把数据复制到它的地址空间，并交给其中一个线程。\n4. 服务端拆包、执行真正的方法，结果按原路返回。\n\n默认情况下客户端会一直等到结果返回，所以在主线程上调用耗时的服务会造成界面卡顿。应用开发者很少直接操作驱动，通常写 AIDL 接口文件，由工具生成代理代码；Intent、系统服务和内容提供者的底层也依赖它。\n\n## 特点与限制\n\n常说的“一次拷贝”，指数据由驱动直接复制到接收方可读的内存，而不像管道那样先写入内核再读出。它适合传递小而频繁的调用，不适合搬运大块数据；图片、视频帧一般改用共享内存，只通过 Binder 传递句柄。\n\nBinder 的设计源于 OpenBinder：它由 Be 公司的工程师着手开发，后在 PalmSource 完成并开源。Android 使用的驱动后来进入 Linux 主线内核，但主要使用者仍是 Android。桌面 Linux 上更常见的是 D-Bus 与 Unix 域套接字。\n\n## 参考\n\n- [AOSP：Binder overview](https://source.android.com/docs/core/architecture/ipc/binder-overview)\n- [AOSP：Use binder IPC](https://source.android.com/docs/core/architecture/hidl/binder-ipc)\n- [OSnews：Introduction to OpenBinder and Interview with Dianne Hackborn](https://www.osnews.com/story/13674/introduction-to-openbinder-and-interview-with-dianne-hackborn/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://source.android.com/docs/core/architecture/ipc/binder-overview",
+  "abstraction_level": "kernel_os",
+  "popular": 22
+}

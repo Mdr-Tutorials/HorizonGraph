@@ -1,0 +1,53 @@
+{
+  "id": "kong-gateway",
+  "name": "Kong Gateway",
+  "aliases": [
+    "Kong 网关",
+    "Kong",
+    "Kong API Gateway"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "cloud_native",
+    "kubernetes-ecosystem"
+  ],
+  "domains": [
+    "api-engineering",
+    "cloud-infrastructure"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "security-and-network-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "api-gateway",
+      "context": "在客户端与上游服务之间统一承担代理、路由、鉴权和流量控制。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "openresty",
+      "context": "Kong 主体是运行在定制版 OpenResty 上的 Lua 应用，离开它无法启动。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "lua",
+      "context": "网关核心与随附的标准插件都用 Lua 编写。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "postgresql",
+      "context": "需要数据库的部署方式把路由、服务与插件等实体存入 PostgreSQL；无数据库模式不需要它。"
+    }
+  ],
+  "summary": "基于 OpenResty 的 API 网关，以插件扩展鉴权、限流与转换能力。",
+  "description": "Kong Gateway 是一层放在 API 前面的代理软件。运维人员定义“服务”（上游是谁）和“路由”（什么请求送过去），再把鉴权、限流、日志等插件挂上去，业务代码就不必各自实现这些横切功能。这里说的是网关软件本身，不是开发它的 Kong 公司。\n\n## 请求如何经过插件\n\n开发文档把 Kong 描述为以 Lua 源文件为主的 OpenResty 应用。随附的标准插件是 Lua 模块，自定义插件也可以用 Go、Python 或 JavaScript 编写。插件可以在请求生命周期的不同阶段插入逻辑，例如转发前检查凭证，或在收到上游响应时逐块处理内容。\n\n## 三种部署拓扑\n\n- **传统模式**：每个节点同时是控制面和数据面，都要连接数据库。\n- **混合模式**：控制面管理配置并连接数据库，数据面只负责转发；控制面离线时，数据面继续使用最后一次收到的配置。\n- **无数据库模式**：所有实体写在一份 YAML 或 JSON 声明式文件里，适合 CI/CD 自动化。\n\n选择时要留意功能差异。依赖数据库保存状态的插件，例如采用集群策略的限流和 OAuth 2.0，按文档只能用于传统模式。网关集中了入口能力，也因此成为需要冗余部署和单独监控的关键节点。\n\n## 参考\n\n- [Kong Docs：部署拓扑](https://developer.konghq.com/gateway/deployment-topologies/)\n- [Kong Docs：开发自定义插件](https://developer.konghq.com/custom-plugins/)\n- [Kong 仓库：DEVELOPER.md](https://github.com/Kong/kong/blob/master/DEVELOPER.md)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://developer.konghq.com/gateway/",
+  "abstraction_level": "application_tool",
+  "popular": 46
+}

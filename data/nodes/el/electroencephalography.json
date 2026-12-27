@@ -1,0 +1,44 @@
+{
+  "id": "electroencephalography",
+  "name": "Electroencephalography",
+  "abbreviation": "EEG",
+  "aliases": [
+    "脑电图",
+    "脑电描记术",
+    "脑电",
+    "EEG",
+    "Electroencephalogram"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "medical-informatics-ecosystem"
+  ],
+  "domains": [
+    "medical-informatics",
+    "signal-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "medical-informatics-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "digital-filter",
+      "context": "用高通滤波去除慢漂移，用陷波或低通滤波处理工频干扰。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "frequency-spectrum",
+      "context": "常按 δ、θ、α、β 等频段的能量描述脑电信号。"
+    }
+  ],
+  "summary": "用头皮电极记录大脑群体电活动的检查与信号。",
+  "description": "脑细胞靠微小的电信号通信。脑电图把多个电极放在头皮上，记录这些活动叠加后的电压变化。它不需要开颅，能跟上毫秒级的变化；代价是信号微弱，又经过颅骨和头皮，难以准确说出来自脑内何处。\n\n## 信号怎么读\n\n每个通道的数值都是电极与参考电极之间的电位差，所以换一个参考，波形就会改变，发布数据时必须写明参考方式。电极位置通常按国际 10–20 系统命名。\n\n分析时常把信号按频率分段：δ 约在 4 Hz 以下，α 约为 8–13 Hz，θ 介于两者之间，β 更快。不同文献的分界并不一致，比较结果前要先核对定义。α 波在闭眼放松时较明显，慢波多见于深睡眠。\n\n## 处理流程\n\n原始记录混有眨眼、心跳、慢漂移和工频干扰。常见步骤是滤波、标出坏通道、重设参考，再用独立成分分析等方法修复伪影，然后切成片段提取特征或送入模型。以公开的 CHB-MIT 数据库为例，它收录儿童癫痫患者的头皮脑电，采样率 256 Hz，标注了发作的起止时间，常用来研究发作检测。\n\n脑电图不能读出具体想法，也不能测量智力。本词条讲信号与处理，不提供诊疗建议。\n\n## 参考\n\n- [MNE-Python：Setting the EEG reference](https://mne.tools/stable/auto_tutorials/preprocessing/55_setting_eeg_reference.html)\n- [PhysioNet：CHB-MIT Scalp EEG Database](https://physionet.org/content/chbmit/1.0.0/)\n- [IntechOpen：Effective EEG Artifact Removal from EEG Signal](https://www.intechopen.com/chapters/80529)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 72
+}

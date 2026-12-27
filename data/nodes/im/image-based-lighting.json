@@ -1,0 +1,42 @@
+{
+  "id": "image-based-lighting",
+  "name": "Image-Based Lighting",
+  "abbreviation": "IBL",
+  "aliases": [
+    "基于图像的光照",
+    "图像光照",
+    "IBL"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "graphics_gaming"
+  ],
+  "domains": [
+    "graphics",
+    "real-time-rendering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "real-time-rendering-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "environment-mapping",
+      "context": "以环境贴图保存来自各个方向的入射光，再按方向查询。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "importance-sampling",
+      "context": "预先过滤环境图时，按反射分布重点抽取贡献较大的方向。"
+    }
+  ],
+  "summary": "把环境图像当作来自四面八方的光源，为物体计算光照的方法。",
+  "description": "把一个金属球放进虚拟房间，只靠几盏灯照亮，它往往显得像贴在画面上。真实物体还会受到天空、墙壁和地面反射光的影响。基于图像的光照用一张全景图记录这些光：图上每个方向的亮度，都作为从那个方向射来的光参与着色。\n\n## 为什么要预先计算\n\n严格来说，表面上每一点都要对半个球面上的入射光积分，实时程序负担不起。常见做法是拆成两部分：\n\n- 漫反射只与法线方向有关，可预先算成低分辨率的辐照度图，或压缩为少量球谐系数。\n- 镜面反射与粗糙度有关，可把环境图按不同粗糙度过滤后存进各级 mipmap，再配合一张查找表近似材质的响应。\n\n这样，运行时只需几次纹理读取。离线渲染器则可以直接对环境图采样，不必作这些近似。\n\n## 与环境贴图反射的区别\n\n环境贴图强调“按反射方向查一张图”，得到的是镜子般的倒影。基于图像的光照把同类图像当作光源，漫反射和不同粗糙度的高光都由它计算。\n\n## 局限\n\n全景图默认环境在无穷远处，物体在室内移动时，反射的位置会不准确，需要摆放局部探针来补救。单靠环境图也不会自动得到物体之间的遮挡，因此常与环境光遮蔽一起使用。环境图最好采用高动态范围格式，否则太阳等强光会被截断。\n\n## 参考\n\n- [Google Filament 设计文档：Image based lights](https://google.github.io/filament/Filament.md.html)\n- [PBRT 第 4 版：Infinite Area Lights](https://pbr-book.org/4ed/Light_Sources/Infinite_Area_Lights)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 26
+}

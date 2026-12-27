@@ -1,0 +1,51 @@
+{
+  "id": "nanopore-sequencing",
+  "name": "Nanopore Sequencing",
+  "aliases": [
+    "纳米孔测序",
+    "纳米孔测序技术",
+    "Oxford Nanopore 测序",
+    "ONT 测序"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "bioinformatics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "bioinformatics-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "dna-sequencing",
+      "context": "以离子电流信号识别碱基，是直接读取单分子的一类测序方法。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "rnn",
+      "context": "碱基识别软件曾用循环神经网络把电流信号转换为碱基序列。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "connectionist-temporal-classification",
+      "context": "部分碱基识别器以该方法解码，处理信号长度与碱基数不对应的问题。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "next-generation-sequencing",
+      "context": "需要长读长、实时结果或便携设备时，可替代以短读段为主的高通量测序。"
+    }
+  ],
+  "summary": "通过核酸穿过纳米孔时的电流变化读取碱基的长读长测序技术。",
+  "description": "纳米孔测序让一条 DNA 或 RNA 分子穿过膜上的微小蛋白孔，同时测量流过孔道的离子电流。不同碱基组合对电流的阻碍不同，记录电流的起伏就能反推序列。由于读取的是单个分子，它不必先合成互补链，也可以直接测 RNA。\n\n## 从电流到碱基\n\n膜两侧施加电压，牵引带负电的核酸穿孔；马达蛋白负责解开双链并控制移动速度。得到的原始数据是一条电流曲线，还要经过“碱基识别”（basecalling）才能变成碱基序列。早期软件用隐马尔可夫模型，后来转向神经网络。因此同一份原始信号用更新的模型重新识别，结果可能改善，保存原始数据有实际价值。\n\n## 优势与代价\n\n读长主要取决于分子本身的长度，文献记录过超过 200 万个碱基的单条读段。长读段有利于拼接基因组、跨越重复区和识别大的结构变异；信号里还带有碱基修饰的信息。数据边测边出，小型设备也便于在现场使用。\n\n代价是单条读段的错误率历来高于主流短读长平台，连续重复的同一种碱基尤其难数清。准确率随孔蛋白、试剂和识别模型的版本变化很大，引用数字时必须注明版本，并区分单条读段准确率和多条读段合并后的一致性准确率。\n\nOxford Nanopore Technologies 于 2005 年从牛津大学分拆成立，其首款设备 MinION 在 2014 年提供给早期用户。它是该技术的主要商业化公司，但公司名和技术名不应混用。\n\n## 参考\n\n- [Oxford Nanopore：How nanopore sequencing works](https://nanoporetech.com/platform/technology)\n- [Nanopore sequencing technology, bioinformatics and applications](https://pmc.ncbi.nlm.nih.gov/articles/PMC8988251/)\n- [Oxford Nanopore：About](https://nanoporetech.com/about)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 42
+}

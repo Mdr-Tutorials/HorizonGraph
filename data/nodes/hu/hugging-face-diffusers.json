@@ -1,0 +1,62 @@
+{
+  "id": "hugging-face-diffusers",
+  "name": "Diffusers",
+  "aliases": [
+    "Hugging Face Diffusers 扩散模型库",
+    "Hugging Face Diffusers",
+    "huggingface/diffusers"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "open-source-ai-ecosystem",
+    "python-ecosystem"
+  ],
+  "domains": [
+    "computer-vision",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-data-library"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "huggingface"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "diffusion-model",
+      "context": "以流水线、模型和调度器三类组件实现扩散模型的推理与训练。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "controlnet",
+      "context": "提供 ControlNet 模型与配套流水线，可在生成时附加边缘、姿态等空间条件。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "pytorch",
+      "context": "模型与采样流程以 PyTorch 模块和张量实现，生成图像前需要安装 torch。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "safetensors",
+      "context": "安装时即引入 safetensors，用它读取流水线各组件的权重文件。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "image-inpainting",
+      "context": "提供 AutoPipelineForInpainting，输入原图、掩码与提示词即可重绘指定区域。"
+    }
+  ],
+  "summary": "Hugging Face 维护的 Python 库，用于加载、组合和训练扩散模型。",
+  "description": "Diffusers 是一个 Python 软件库，不是某个模型。扩散模型的论文代码往往各写各的加载方式和采样循环，换一个模型就要重读一遍仓库；这个库把它们收进统一接口，几行代码就能从 Hugging Face Hub 取回预训练权重并生成图像、视频或音频。\n\n## 三类组件\n\n- 流水线（pipeline）：把一次生成所需的全部部件打包，适合直接推理。\n- 模型：通常是预测噪声残差的网络，例如 UNet2DModel。\n- 调度器（scheduler）：规定去噪的时间步，并根据模型预测算出下一步噪声更少的图像。\n\n三者可以拆开重组。同一个模型换一种调度器，生成速度与画质会随之改变，不必重新训练；LoRA 等适配器也能挂到现成流水线上。\n\n## 容易混淆之处\n\n项目自述把易用性放在性能之前，因此默认写法不一定最快，显存紧张时要另行启用卸载或量化。库本身采用 Apache-2.0 许可证，但这不等于从 Hub 下载的每份权重都可自由商用，模型许可证需要逐个查看。它与同门的 Transformers 库分工不同：后者面向通用的预训练模型，前者围绕扩散式生成的采样过程设计。\n\n## 参考\n\n- [Hugging Face：Diffusers 文档](https://huggingface.co/docs/diffusers/index)\n- [Hugging Face：流水线、模型与调度器](https://huggingface.co/docs/diffusers/using-diffusers/write_own_pipeline)\n- [GitHub：huggingface/diffusers](https://github.com/huggingface/diffusers)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://huggingface.co/docs/diffusers/index",
+  "abstraction_level": "framework_library",
+  "popular": 42
+}

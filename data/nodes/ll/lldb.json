@@ -1,0 +1,60 @@
+{
+  "id": "lldb",
+  "name": "LLDB",
+  "aliases": [
+    "LLDB 调试器",
+    "LLVM 调试器",
+    "LLDB Debugger"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "llvm-ecosystem",
+    "macos-darwin-ecosystem",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "developer-environments",
+    "language-tooling",
+    "systems-programming"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ide-and-editor"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "debugger",
+      "context": "以命令行和可编程接口提供断点、单步、变量与内存检查等调试操作。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "debug-adapter-protocol",
+      "context": "随附的 lldb-dap 程序通过该协议向 VS Code 等编辑器提供 LLDB 的能力。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "llvm",
+      "context": "调试器由可复用组件搭成，直接使用 LLVM 的反汇编器等库。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "clang",
+      "context": "把调试信息转换为 Clang 类型，并用 Clang 解析和编译用户输入的表达式。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dwarf-debug-format",
+      "context": "解析 DWARF 条目以还原类型、变量位置和源码行号。"
+    }
+  ],
+  "summary": "LLVM 项目中的原生程序调试器，也是 Xcode 的默认调试器。",
+  "description": "LLDB 是 LLVM 项目里的调试器，用来停住正在运行的 C、C++、Objective-C 等程序，查看变量、线程和调用栈。它是 macOS 上 Xcode 的默认调试器，也支持调试 iOS 真机和模拟器中的程序。\n\n## 设计上的取舍\n\n调试器需要“懂”源语言：用户在断点处输入一个 C++ 表达式，工具必须知道类型、重载和调用约定才能求值。自己重写一套语言前端代价很高，LLDB 的做法是复用编译器：它把调试信息转换成 Clang 的类型，让 Clang 解析表达式，再借助 LLVM 完成反汇编。这样语言支持能跟着编译器走，断点处也可以写多行表达式并声明局部变量。\n\nLLDB 还提供 Python 接口，可以编写自定义命令、变量显示格式和断点触发脚本。图形界面则常通过 lldb-dap 接入，它把 LLDB 的功能翻译成调试适配器协议，供 VS Code、Emacs、Neovim 等使用。\n\n## 和 GDB 怎么选\n\n两者用途重叠，命令写法不同；官网有一份 GDB 到 LLDB 的命令对照表。苹果平台上一般直接用 LLDB，GNU 工具链环境里 GDB 更常见。名字相近的 LLD 是链接器，与调试无关。\n\n## 参考\n\n- [LLDB 文档首页](https://lldb.llvm.org/)\n- [GDB to LLDB command map](https://lldb.llvm.org/use/map.html)\n- [Getting started with lldb-dap](https://lldb.llvm.org/use/lldbdap.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://lldb.llvm.org/",
+  "abstraction_level": "application_tool",
+  "popular": 42
+}

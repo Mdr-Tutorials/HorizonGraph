@@ -1,0 +1,36 @@
+{
+  "id": "row-level-security",
+  "name": "Row-Level Security",
+  "aliases": [
+    "行级安全",
+    "行级安全策略",
+    "行安全策略"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "domains": [
+    "databases",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "access-control"
+    }
+  ],
+  "summary": "由数据库按策略逐行判断，限制用户能看到或修改哪些行的访问控制。",
+  "description": "GRANT 只能决定某个角色能不能访问一张表。多个客户的数据放在同一张表里时，还需要“每人只能看自己的行”。若把这个条件写进每条查询，漏掉一处就会泄露数据。行级安全把条件写成表上的策略，由数据库自动套用到所有查询。\n\n## 以 PostgreSQL 为例\n\n先执行 ALTER TABLE … ENABLE ROW LEVEL SECURITY，再用 CREATE POLICY 建策略。策略是一个返回布尔值的表达式：USING 决定哪些已有行可见、可改，WITH CHECK 检查新写入的行。例如让 manager = current_user，经理就只能操作自己名下的账户。\n\n启用后若没有任何策略，默认全部拒绝。多条宽松策略之间按“或”合并，限制性策略则按“与”叠加。策略可以只针对某种命令或某些角色。\n\n## 谁不受约束\n\n超级用户和带 BYPASSRLS 属性的角色总是绕过策略，表的所有者通常也绕过，除非设置 FORCE ROW LEVEL SECURITY。用所有者账号连接来测试策略，很容易误以为已经生效或没有生效。TRUNCATE 之类针对整表的操作也不受行策略约束。\n\n## 局限\n\n- 唯一约束和外键检查会绕过策略，用户可能从报错中推断出看不见的行是否存在。\n- 策略表达式随查询执行，涉及的列缺少索引或表达式里带子查询时会拖慢查询。\n- 应用共用一个数据库账号时，需要把当前用户身份可靠地传给数据库，否则策略无从判断。\n\nSQL Server 也有同名功能，用筛选谓词和阻止谓词实现，语法与 PostgreSQL 不同。\n\n## 参考\n\n- [PostgreSQL 文档：Row Security Policies](https://www.postgresql.org/docs/current/ddl-rowsecurity.html)\n- [Microsoft Learn：Row-Level Security](https://learn.microsoft.com/en-us/sql/relational-databases/security/row-level-security?view=sql-server-ver17)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 30,
+  "abbreviation": "RLS"
+}

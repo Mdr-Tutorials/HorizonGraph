@@ -1,0 +1,48 @@
+{
+  "id": "optical-character-recognition",
+  "name": "Optical Character Recognition",
+  "abbreviation": "OCR",
+  "aliases": [
+    "光学字符识别",
+    "文字识别",
+    "OCR",
+    "OCR 文字识别"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "computer-vision",
+    "natural-language-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "computer-vision-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "connectionist-temporal-classification",
+      "context": "CRNN 等行识别模型用它对齐图像特征序列与文字，无需逐字切割。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "digital-image-processing",
+      "context": "识别前常做二值化、去噪、缩放和倾斜校正以提高准确率。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cnn",
+      "context": "用卷积层从文字图像中提取特征序列。"
+    }
+  ],
+  "summary": "把图像中的印刷或手写文字转换为可编辑、可检索文本的技术。",
+  "description": "扫描件里的一页合同，对计算机只是像素，不能搜索，也不能复制。光学字符识别把其中的文字还原成字符编码，票据录入、古籍数字化、车牌读取和拍照翻译都要用到它。\n\n## 典型流程\n\n1. 预处理：二值化、去噪、把歪斜的页面转正；\n2. 版面分析与文字检测：找到段落、文本行或场景中的文字区域；\n3. 识别：把每一行图像转成字符序列；\n4. 后处理：借助词典或语言模型纠正不合理的结果。\n\n早期系统多按单个字符切分再分类，遇到粘连或手写就容易出错。CRNN 把卷积层、循环层与 CTC 转录层连成一体，按整行训练，免去逐字切割；TrOCR 则改用图像与文本两端的 Transformer 直接生成文字。\n\n## 边界\n\nOCR 负责“读出写了什么”，并不等于理解文档：知道某串数字是发票金额，属于信息抽取。准确率受图像质量影响很大，Tesseract 文档建议输入至少 300 DPI 的图像。原本就带文字层的 PDF 可以直接提取文本，不必再识别一遍。\n\n## 参考\n\n- [Tesseract：Improving the quality of the output](https://tesseract-ocr.github.io/tessdoc/ImproveQuality.html)\n- [Shi 等：CRNN 场景文字识别](https://arxiv.org/abs/1507.05717)\n- [Li 等：TrOCR](https://arxiv.org/abs/2109.10282)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 78
+}

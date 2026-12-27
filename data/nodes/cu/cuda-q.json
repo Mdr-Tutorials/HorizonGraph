@@ -1,0 +1,48 @@
+{
+  "id": "cuda-q",
+  "name": "CUDA-Q",
+  "aliases": [
+    "CUDA-Q 量子计算平台",
+    "CUDA Quantum",
+    "cuda-quantum"
+  ],
+  "type": "framework",
+  "ecosystems": [
+    "gpu-computing",
+    "python-ecosystem",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "quantum-computing",
+    "high-performance-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "engineering-and-scientific-framework"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "nvidia"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cpp",
+      "context": "提供 C++ 编程接口与 nvq++ 编译器，也提供 Python 接口。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "quantum-circuit",
+      "context": "量子内核推广了电路模型，每个电路都可以写成一个内核。"
+    }
+  ],
+  "summary": "英伟达开源的量子经典混合编程平台，统一调度 CPU、GPU 与 QPU。",
+  "description": "CUDA-Q 原名 CUDA Quantum，是英伟达面向异构计算推出的编程模型与工具链，提供 C++ 和 Python 两套接口。许多量子算法并非全程运行在量子处理器上，而是由经典程序反复调整参数、提交线路、汇总结果。CUDA-Q 让 CPU、GPU 和量子处理器（QPU）出现在同一个程序里，减少在多套工具之间来回搬运的麻烦。\n\n## 量子内核\n\n基本单位是量子内核，即在 QPU 或模拟 QPU 上执行的函数。电路都可以写成内核，内核却不限于电路：它可以带参数、调用其他内核，也可以包含条件和循环，并根据中途测量结果决定后续操作。C++ 代码由 nvq++ 编译，编译器内部用名为 Quake 的中间表示描述量子操作。\n\n执行目标可以切换。没有量子硬件时，可选 CPU 或 GPU 加速的模拟器；有访问权限时，可以改投 IonQ、Quantinuum、IQM 等厂商的设备。\n\n## 与 CUDA 的区别\n\n名字相近，用途不同。CUDA 是在英伟达 GPU 上做通用并行计算的平台，CUDA-Q 处理的是量子程序，GPU 在其中主要承担模拟与经典计算。它也不是量子计算机：用 GPU 模拟的比特数受内存限制，状态向量每增加一个比特，存储量就要翻倍。\n\n## 参考\n\n- [NVIDIA CUDA-Q 文档首页](https://nvidia.github.io/cuda-quantum/latest/)\n- [CUDA-Q：What is a CUDA-Q kernel?](https://nvidia.github.io/cuda-quantum/latest/using/basics/kernel_intro.html)\n- [GitHub：NVIDIA/cuda-quantum](https://github.com/NVIDIA/cuda-quantum)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://nvidia.github.io/cuda-quantum/latest/",
+  "abstraction_level": "framework_library",
+  "popular": 26
+}

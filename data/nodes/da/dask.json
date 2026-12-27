@@ -1,0 +1,58 @@
+{
+  "id": "dask",
+  "name": "Dask",
+  "aliases": [
+    "Dask 并行计算库",
+    "Dask 并行计算框架"
+  ],
+  "type": "framework",
+  "ecosystems": [
+    "python-ecosystem",
+    "big-data-ecosystem"
+  ],
+  "domains": [
+    "distributed-systems",
+    "data-engineering",
+    "scientific-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-and-cloud-framework"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "python",
+      "context": "本身就是一个 Python 库，主要以 Python 编写并只面向 Python 用户。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "pandas",
+      "context": "一个 Dask DataFrame 由许多 pandas DataFrame 分区组成，沿用其接口与内存模型。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "numpy",
+      "context": "Dask Array 把大数组拆成多个 NumPy 数组块并行计算。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "directed-acyclic-graph",
+      "context": "计算被表示为任务图，节点是函数调用，边是任务之间传递的数据。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "xarray",
+      "context": "Xarray 可把数据切成 Dask 分块惰性计算，处理超出内存的数据集。"
+    }
+  ],
+  "summary": "把 NumPy、pandas 等 Python 计算扩展到多核和集群的库。",
+  "description": "用 pandas 分析数据很顺手，可是数据超过内存，或者想用上全部 CPU 核心时就遇到了限制。Dask 的办法是把大任务切成许多小块，每块仍交给熟悉的 NumPy 或 pandas 处理，自己负责安排顺序、并行执行和合并结果。\n\n## 两层结构\n\n上层是接口：DataFrame 对应 pandas，Array 对应 NumPy，Delayed 和 Futures 则可以并行化任意 Python 函数。除 Futures 外，这些接口通常是惰性的，写下表达式只会生成任务图，调用 `compute()` 时才真正计算。\n\n下层是调度器：单机调度器用线程或进程执行，无需额外部署；分布式调度器既能在本机运行，也能管理一个集群，并提供查看进度的面板。\n\n## 与 Spark 的区别\n\nSpark 以 Scala 编写，自成一套完整生态，流处理和 SQL 能力突出。Dask 更轻，依附于已有的 Python 科学计算库，适合多维数组、自定义算法等不太符合表格模型的计算。\n\n## 使用提醒\n\n- 线程调度器受全局解释器锁影响，纯 Python 的字符串、字典运算宜换用进程或分布式调度器。\n- 每个任务都有调度开销，切得太碎反而更慢。\n- pandas 接口并未全部实现，需要全局排序或大量数据交换的操作代价较高。\n- 数据放得进内存时，直接用 pandas 往往更简单。\n\n## 参考\n\n- [Dask 文档首页](https://docs.dask.org/en/stable/)\n- [Dask 文档：Scheduling](https://docs.dask.org/en/stable/scheduling.html)\n- [Dask 文档：Comparison to Spark](https://docs.dask.org/en/stable/spark.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.dask.org/",
+  "abstraction_level": "framework_library",
+  "popular": 38
+}

@@ -1,0 +1,38 @@
+{
+  "id": "toctou",
+  "name": "Time-of-Check to Time-of-Use",
+  "aliases": [
+    "检查时与使用时竞态",
+    "TOCTTOU",
+    "Time-of-Check to Time-of-Use Race"
+  ],
+  "abbreviation": "TOCTOU",
+  "type": "concept",
+  "ecosystems": [
+    "operating_systems",
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "symbolic-link",
+      "context": "经典的文件类攻击在两步之间把路径换成符号链接，使特权程序操作到别的文件。"
+    }
+  ],
+  "summary": "检查之后、使用之前，资源被改变而使检查结论失效的缺陷。",
+  "description": "程序先确认“这个文件用户有权写”，再去打开它。两步之间隔着极短的时间，如果有人恰好在此时把文件换掉，程序就会拿着旧的结论去操作新的对象。这类缺陷叫 TOCTOU，即检查时与使用时不一致。\n\n## 经典例子\n\n以高权限运行的 Unix 程序用 access() 检查真实用户的权限，通过后再用 open() 打开同一路径。攻击者在中间把该路径改成指向系统文件的符号链接，程序便用自己的高权限写了不该写的地方。Linux 手册因此直接提醒，不要用这种方式先查权限再打开文件。\n\n问题的根子在于路径名只是一个名字，两次使用同一名字，未必指向同一个对象。Bishop 和 Dilger 在 1996 年的论文中研究了这类“绑定”缺陷，并指出文件描述符直接指向已打开的对象，不受改名影响。\n\n## 怎样消除\n\n- 不要先问后做，直接执行操作并处理失败，由系统在一步之内完成检查与动作。\n- 先打开文件取得描述符，后续的检查和读写都针对这个描述符。\n- 临时切换到目标用户的身份再打开，让内核按该用户的权限判断。\n- 必须分两步时，在检查之前就加锁，且锁要对所有参与者有效。\n\n缩短两步之间的间隔不算修复，攻击者可以反复尝试，也能设法拖慢程序。\n\n## 不止于文件\n\n先查余额再扣款、先验证优惠券再核销、先校验共享内存中的长度再复制，都可能出现同样的窗口。与一般竞态相比，这里关注的是安全判断被架空：程序做过检查，只是检查过的已不是最终使用的那个东西。\n\n## 参考\n\n- [CWE-367：检查时与使用时竞态条件](https://cwe.mitre.org/data/definitions/367.html)\n- [Linux 手册：access(2)](https://man7.org/linux/man-pages/man2/access.2.html)\n- [Bishop 与 Dilger：检查文件访问中的竞态条件（1996）](https://www.usenix.org/legacy/publications/compsystems/1996/spr_bishop.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "kernel_os",
+  "popular": 32
+}

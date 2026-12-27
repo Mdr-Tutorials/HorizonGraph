@@ -1,0 +1,51 @@
+{
+  "id": "openacc",
+  "name": "OpenACC",
+  "aliases": [
+    "OpenACC 并行指令标准",
+    "Open Accelerators"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "gpu-computing",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "high-performance-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "api-specification"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "cray",
+      "context": "该公司与 NVIDIA、PGI、CAPS 在 2011 年共同公布这一标准。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "nvidia",
+      "context": "该公司是 2011 年公布标准的发起方之一。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "heterogeneous-computing",
+      "context": "规范以宿主 CPU 加附属加速器为模型，规定代码和数据如何在两者间分配。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "openmp",
+      "context": "两者都用编译指令标注并行区域，也都能把计算卸载到加速器。"
+    }
+  ],
+  "summary": "用编译指令把循环卸载到 GPU 等加速器的并行编程标准。",
+  "description": "许多科学计算程序是几十年积累下来的 C、C++ 或 Fortran 代码，为 GPU 全部重写代价很高。OpenACC 的思路是保留原来的代码，只在关键循环前加一行指令，由编译器生成加速器版本。\n\n```c\n#pragma acc parallel loop\nfor (int i = 0; i < n; i++) y[i] = a * x[i] + y[i];\n```\n\n## 两类主要工作\n\n- 计算：用 `parallel`、`kernels` 和 `loop` 指令说明哪些循环可以并行。\n- 数据：CPU 与 GPU 往往各有内存，用 `copyin`、`copyout` 等子句说明数据何时传送。频繁的来回复制常常抵消加速效果，所以调优的重点多半在这里。\n\n加指令并不会消除循环里的数据依赖。如果各次迭代之间互相影响，强行并行会得到错误结果，仍需程序员自己判断。\n\n## 与 OpenMP、CUDA 的关系\n\n标准由 NVIDIA、Cray、PGI 和 CAPS 于 2011 年 11 月公布，几家公司当时也参与 OpenMP 的加速器讨论，并希望经验能汇入后者。如今 OpenMP 也有面向加速器的 `target` 指令，两套标准并存。\n\nCUDA 需要显式编写 GPU 函数，控制更细；OpenACC 抽象更高，迁移较快，但性能取决于编译器。它是一份规范而不是软件，使用前要确认编译器支持的版本。\n\n## 参考\n\n- [OpenACC 规范](https://www.openacc.org/specification)\n- [OpenACC 入门](https://www.openacc.org/get-started)\n- [NVIDIA 新闻稿：OpenACC 标准公布](https://nvidianews.nvidia.com/news/nvidia-cray-pgi-caps-unveil-openacc-programming-standard-for-parallel-computing-6622866)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://www.openacc.org/",
+  "abstraction_level": "framework_library",
+  "popular": 22
+}

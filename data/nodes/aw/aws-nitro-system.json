@@ -1,0 +1,53 @@
+{
+  "id": "aws-nitro-system",
+  "name": "AWS Nitro System",
+  "aliases": [
+    "AWS Nitro 系统",
+    "Nitro System",
+    "Nitro Hypervisor",
+    "Nitro 卡"
+  ],
+  "type": "architecture",
+  "ecosystems": [
+    "public-cloud-ecosystem",
+    "virtualization-ecosystem"
+  ],
+  "domains": [
+    "virtualization",
+    "cloud-infrastructure"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "platform"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "aws"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "nested-virtualization",
+      "context": "在受支持的实例类型上向客体开放处理器虚拟化扩展，使实例内可以再运行虚拟机。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "kvm",
+      "context": "其中的 Nitro Hypervisor 以 KVM 核心技术为基础，并去掉了通用操作系统组件。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sr-iov",
+      "context": "Nitro Hypervisor 把 Nitro 卡提供的 SR-IOV 虚拟功能分配给虚拟机。"
+    }
+  ],
+  "summary": "AWS 用专用硬件卸载虚拟化工作的 EC2 服务器底层架构。",
+  "description": "AWS Nitro System 是 EC2 服务器的底层架构。传统虚拟化主机要在同一批 CPU 上既跑客户负载，又跑网络、存储和管理软件；Nitro 把后一部分逐步移到独立硬件，让主板 CPU 主要服务客户。AWS 的白皮书称，从 2017 年推出的 C5 实例开始，主机上不再需要承担这些工作的 Dom0 管理域。\n\n## 三个组成部分\n\n- Nitro 卡：带有自己的处理器和专用芯片，承担 VPC 网络、EBS 与本地存储等 I/O 及管理接口，其中的控制器是整机的信任根。\n- Nitro 安全芯片：集成在主板上，拦截并管控对固件存储的操作；开机时先扣住主 CPU，等固件校验通过才放行。\n- Nitro Hypervisor：基于 KVM 技术的精简虚拟机监控器，负责划分 CPU、内存并分配设备，不含网络栈、通用文件系统和交互式命令行。\n\n## 带来的结果\n\nI/O 虚拟化已不依赖主机上的虚拟机监控器，所以 EC2 可以提供裸金属实例：客户直接使用整台服务器，固件仍受安全芯片保护。\n\n## 不要混淆\n\n它不是用户可以下载安装的软件，也和 JavaScript 服务端框架 Nitro 无关。\n\n## 参考\n\n- [AWS 白皮书：Nitro System 的组成](https://docs.aws.amazon.com/whitepapers/latest/security-design-of-aws-nitro-system/the-components-of-the-nitro-system.html)\n- [AWS 白皮书：Nitro System 的演进](https://docs.aws.amazon.com/whitepapers/latest/security-design-of-aws-nitro-system/the-nitro-system-journey.html)\n- [Amazon EC2 文档：嵌套虚拟化](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-nested-virtualization.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://aws.amazon.com/ec2/nitro/",
+  "abstraction_level": "hardware",
+  "popular": 32
+}

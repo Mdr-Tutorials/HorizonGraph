@@ -1,0 +1,46 @@
+{
+  "id": "puppet",
+  "name": "Puppet",
+  "aliases": [
+    "Puppet 配置管理工具",
+    "Puppet 自动化运维工具"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "iac-ecosystem",
+    "devops_tooling"
+  ],
+  "domains": [
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "configuration-management",
+      "context": "代理定期核对节点上的软件包、文件和服务，把偏差改回声明的状态。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "iac",
+      "context": "用可版本化的清单文件描述服务器应有的样子。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "idempotency",
+      "context": "同一份目录可以反复应用，已符合要求的资源不会再被改动。"
+    }
+  ],
+  "summary": "用声明式语言描述并持续维持服务器配置状态的自动化工具。",
+  "description": "管理三台服务器可以逐台登录修改，管理三百台时，总有几台漏改或被人临时动过。使用 Puppet 时，先写下“服务器应该是什么样子”，再由它负责让每台机器达到并保持这个样子。\n\n## 描述结果，而非步骤\n\nPuppet 语言围绕“资源”展开，一个软件包、一个文件、一项服务都是资源。例如声明 `nginx` 软件包已安装、对应服务正在运行，至于用哪条系统命令实现，由工具按操作系统决定。描述写在称为清单的文件里，可以像代码一样评审和版本化。\n\n## 一次运行\n\n1. 节点上的代理收集主机名、操作系统等信息，发给主服务器。\n2. 主服务器结合清单和外部数据，编译出仅供该节点使用的目录。\n3. 代理逐项核对目录中的资源，不一致就改正，最后回传报告。\n\n若只想预览差异，可用 noop 模式运行。双方通过证书相互认证的 HTTPS 通信。\n\n## 优势与代价\n\n持续核对能自动纠正配置漂移，但只覆盖已声明的资源；手工多装的软件若未写进清单，它并不知晓。此外还需维护主服务器、证书和代理，机器很少时会显得繁重。\n\n## 版本与重名\n\n官方当前提供的 Puppet Core 和 Puppet Enterprise 是专有版本，社区另有名为 OpenVox 的实现延续开源路线，选用前应核对许可。浏览器自动化库 Puppeteer 只是名字相似，两者没有关系。\n\n## 参考\n\n- [Puppet 文档：Overview of Puppet's architecture](https://help.puppet.com/core/current/Content/PuppetCore/architecture.htm)\n- [Puppet 文档：Puppet Core vs Puppet Enterprise (PE)](https://help.puppet.com/core/current/Content/PuppetCore/osp_vs_pe.htm)\n- [GitHub：OpenVoxProject/openvox](https://github.com/OpenVoxProject/openvox)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://help.puppet.com/core/current/Content/PuppetCore/puppet_overview.htm",
+  "abstraction_level": "application_tool",
+  "popular": 34
+}

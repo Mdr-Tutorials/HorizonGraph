@@ -1,0 +1,46 @@
+{
+  "id": "automl",
+  "name": "AutoML",
+  "aliases": [
+    "自动化机器学习",
+    "自动机器学习",
+    "Automated Machine Learning"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "machine-learning",
+    "mlops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-ml-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "hyperparameter-optimization",
+      "context": "把学习率、树深等配置当作搜索变量，由程序反复试验后选出表现好的组合。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ensemble-learning",
+      "context": "auto-sklearn 等系统会把搜索过程中评估过的多个模型组合成集成，而不是只留下最好的一个。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "meta-learning",
+      "context": "借助模型在相似数据集上的历史表现，为新任务的搜索挑选较好的起点。"
+    }
+  ],
+  "summary": "把特征处理、模型选择与调参交给程序搜索的方法总称。",
+  "description": "AutoML 针对的是建模中依赖经验、又需要反复试错的那部分工作：该用哪种预处理、选哪类算法、超参数取多少。它把这些决定合成一个搜索问题，在给定数据、评价指标和时间预算下，由程序自动给出可用的模型，让非专家也能得到像样的结果，也让专家少做重复劳动。\n\n## 覆盖范围\n\n一份常被引用的综述按流水线把 AutoML 分成数据准备、特征工程、超参数优化和神经架构搜索几段。针对表格数据的 auto-sklearn 是较早的完整系统：它建立在 scikit-learn 之上，用贝叶斯优化同时挑选算法、预处理步骤和超参数，再参考相似数据集上的历史表现，并把评估过的模型组成集成。\n\n## 与近邻概念的区别\n\n超参数优化只在算法已定时调参数，神经架构搜索只找网络结构，两者都是 AutoML 可以调用的环节，不能与它画等号。MLOps 关注模型的交付、监控与再训练，和“自动选模型”是两件事。\n\n## 局限\n\n搜索只会朝给定的指标努力。问题定义不当、标签有误、数据泄漏或指标选错，AutoML 都不会替人发现；反复在同一验证集上比较大量候选，还可能把验证集也“拟合”了，因此仍要保留独立测试集。\n\n## 参考\n\n- [AutoML: A Survey of the State-of-the-Art（arXiv）](https://arxiv.org/abs/1908.00709)\n- [Efficient and Robust Automated Machine Learning（auto-sklearn，NIPS 2015）](https://papers.nips.cc/paper/2015/hash/11d0e6287202fced83f79975ec59a3a6-Abstract.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 42
+}

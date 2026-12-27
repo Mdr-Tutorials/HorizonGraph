@@ -1,0 +1,32 @@
+{
+  "id": "continuous-profiling",
+  "name": "Continuous Profiling",
+  "aliases": [
+    "持续性能剖析",
+    "持续剖析",
+    "持续性能分析"
+  ],
+  "type": "concept",
+  "domains": [
+    "devops",
+    "systems-programming"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "flame-graph",
+      "context": "常把一段时间内的调用栈样本汇总成火焰图，用来查看资源消耗集中在哪些函数。"
+    }
+  ],
+  "summary": "在生产环境中长期低开销采样，记录代码的资源消耗以供回溯。",
+  "description": "指标能告诉你 CPU 在凌晨三点升高，却说不出是哪个函数造成的。传统剖析要等人连上机器、手动运行工具，问题往往已经消失。持续性能剖析让采样一直开着，并把结果存下来，事后可以回到任意时段查看。\n\n## 怎么做到一直开着\n\n关键在于采样。剖析器不记录每次函数调用，而是隔一小段时间抓取调用栈，用样本出现的频率估计各函数占用的 CPU、内存等资源。这样得到的是统计近似，换来的是较低的开销；具体数值因语言和工具而异，Grafana Pyroscope 的文档给出的是大约 2%–5%。\n\n2010 年，Google 发表论文介绍其数据中心级的持续剖析系统 Google-Wide Profiling，是这一做法较早的公开案例。\n\n## 能回答什么\n\n- 新版本比旧版本多花的 CPU 落在哪些代码上。\n- 整个机群里最耗资源的公共函数是什么。\n- 某次延迟升高时，进程当时在忙什么。\n\nOpenTelemetry 也为剖析数据制定了规范，要求它能与追踪、指标、日志关联，从一次慢请求找到对应的代码。\n\n它擅长解释“资源花在哪里”，不适合逐条还原某次请求的经过，后者要靠分布式追踪。很少执行的代码路径，也可能因为样本太少而看不出来。\n\n## 参考\n\n- [Google Research：Google-Wide Profiling](https://research.google/pubs/google-wide-profiling-a-continuous-profiling-infrastructure-for-data-centers/)\n- [Grafana Pyroscope：What is continuous profiling?](https://grafana.com/docs/pyroscope/latest/introduction/continuous-profiling/)\n- [OpenTelemetry：Profiles 规范](https://opentelemetry.io/docs/specs/otel/profiles/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "popular": 14
+}

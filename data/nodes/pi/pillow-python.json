@@ -1,0 +1,41 @@
+{
+  "id": "pillow-python",
+  "name": "Pillow",
+  "aliases": [
+    "Pillow 图像处理库",
+    "PIL Fork",
+    "Python Imaging Library",
+    "PIL"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "python-ecosystem"
+  ],
+  "domains": [
+    "computer-vision"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-data-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "digital-image-processing",
+      "context": "提供点运算、卷积滤波、颜色空间转换、缩放与仿射变换等基础处理操作。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "python"
+    }
+  ],
+  "summary": "Python 常用图像读写与基础处理库，由停更的 PIL 分支而来。",
+  "description": "写 Python 时要生成缩略图、转换格式或在图片上加字，通常第一个想到的就是 Pillow。它是 Python Imaging Library（PIL）的分支：原项目最后一个版本 1.1.7 发布于 2009 年，此后停止更新，Pillow 接手维护并在 2.0.0 加入 Python 3 支持。安装包名是 `Pillow`，导入时仍写 `from PIL import Image`，这是初学者常见的困惑来源。\n\n库的核心是 Image 对象。每张图有尺寸和模式，模式决定通道与位深，例如 `L` 为 8 位灰度、`RGB` 为三通道、`P` 借助调色板存储。`Image.open` 是惰性操作，只识别文件头，像素到真正处理时才读取，因此文件句柄会保持打开；遇到像素数过大的图片，它会发出解压炸弹警告或直接报错，用以防范恶意文件耗尽内存。\n\n适用范围要看清：它擅长文件读写和常规编辑，对每通道超过 8 位的多通道图像支持有限，也不提供检测、特征匹配一类视觉算法。这类需求通常交给 OpenCV 或 scikit-image，Pillow 则负责把图片读进来、存出去。许可证为 MIT-CMU。\n\n## 参考\n\n- [Pillow：项目由来与许可](https://pillow.readthedocs.io/en/stable/about.html)\n- [Pillow：图像模式等概念](https://pillow.readthedocs.io/en/stable/handbook/concepts.html)\n- [Pillow：Image 模块参考](https://pillow.readthedocs.io/en/stable/reference/Image.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "official_site": "https://pillow.readthedocs.io/",
+  "abstraction_level": "framework_library",
+  "popular": 45
+}

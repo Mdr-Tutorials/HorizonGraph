@@ -1,0 +1,57 @@
+{
+  "id": "pulp-python",
+  "name": "PuLP",
+  "aliases": [
+    "PuLP 线性规划建模库",
+    "PuLP Python 线性规划库"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "python-ecosystem",
+    "ai_data_science"
+  ],
+  "domains": [
+    "mathematical-optimization",
+    "operations-research"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-data-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "linear-programming",
+      "context": "提供线性目标、线性约束和连续变量的建模接口。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "mixed-integer-programming",
+      "context": "允许把变量声明为整数或二元类型，构造混合整数线性模型。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "python",
+      "context": "以 Python 编写，用 Python 对象和运算符表达模型。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "optimization-solver",
+      "context": "生成 MPS 或 LP 文件并调用 CBC、HiGHS、Gurobi 等外部求解器。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "pyomo",
+      "context": "同为 Python 建模库，PuLP 只面向线性模型，Pyomo 支持的问题类型更广。"
+    }
+  ],
+  "summary": "用 Python 编写线性与混合整数线性规划模型的开源建模库。",
+  "description": "PuLP 是一个 Python 建模库，用来描述线性规划和混合整数线性规划。运输、配料、排班这类问题可以写成一组变量、一个线性目标和若干线性约束，PuLP 让这些内容直接用 Python 表达式写出来。它属于 COIN-OR 项目，与管理软件仓库的 Pulp 无关。\n\n## 它做什么，不做什么\n\nPuLP 只负责建模，真正的计算由外部求解器完成。它可以把模型写成 MPS 或 LP 文件，再调用 CBC、GLPK、HiGHS、SCIP、CPLEX、Gurobi、COPT 等。求解结束后，应先检查状态是否为最优，再读取变量取值，因为问题也可能不可行或无界。\n\n## 版本差异\n\n网上许多教程默认安装 PuLP 后就能直接求解，那是因为旧版本捆绑了 CBC。现在的版本不再内置，需要用 pulp[cbc] 这样的附加选项安装，或自行准备可执行文件；4.0 版在创建变量等接口上也有不兼容的改动。照着旧代码操作报错时，应先核对版本。\n\n## 适用范围\n\n目标或约束中出现变量相乘等非线性表达时，PuLP 无法直接处理，可考虑线性化，或改用 Pyomo、CVXPY。对于课堂练习和中小规模的线性模型，它的概念少、上手快。\n\n## 参考\n\n- [PuLP：Optimization with PuLP](https://coin-or.github.io/pulp/)\n- [PuLP：How to configure a solver](https://coin-or.github.io/pulp/guides/how_to_configure_solvers.html)\n- [GitHub：coin-or/pulp](https://github.com/coin-or/pulp)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://coin-or.github.io/pulp/",
+  "abstraction_level": "framework_library",
+  "popular": 32
+}

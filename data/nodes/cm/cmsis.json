@@ -1,0 +1,54 @@
+{
+  "id": "cmsis",
+  "name": "CMSIS",
+  "aliases": [
+    "Cortex 微控制器软件接口标准",
+    "通用微控制器软件接口标准",
+    "Common Microcontroller Software Interface Standard",
+    "Cortex Microcontroller Software Interface Standard"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "arm-ecosystem",
+    "embedded-ecosystem"
+  ],
+  "domains": [
+    "embedded-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "api-specification"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "arm-holdings",
+      "context": "由 Arm 主导，并与芯片和软件厂商协作制定。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "hardware-abstraction-layer",
+      "context": "最初就定位为与厂商无关的硬件抽象层，统一处理器内核一侧的访问方式。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "arm-cortex-m",
+      "context": "CMSIS-Core 的寄存器定义与内核访问函数以 Cortex-M 内核的结构为前提。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "freertos",
+      "context": "Arm 维护的 CMSIS-FreeRTOS 把 FreeRTOS 适配到 CMSIS-RTOS2 接口之下。"
+    }
+  ],
+  "summary": "Arm 为 Cortex 微控制器制定的一组通用软件接口。",
+  "description": "几十家厂商都在生产基于 Arm Cortex-M 的单片机，内核相同，外围电路各异。如果每家都自己定义中断控制器和系统定时器的访问方法，代码换一款芯片就要重写。CMSIS 把相同的那部分统一下来，由 Arm 与芯片、软件厂商合作制定，并以开源方式发布。\n\n## 主要组成\n\n它是一族规范与组件，不是单独一个库：\n\n- CMSIS-Core 规定启动代码以及内核寄存器的访问方式，几乎每个 Cortex-M 工程都会用到。\n- CMSIS-Driver 为串口、SPI、以太网等外设定义供中间件调用的通用驱动接口，具体实现由芯片厂商或第三方提供。\n- CMSIS-RTOS2 为实时操作系统定义一套通用接口。\n- CMSIS-DSP 与 CMSIS-NN 提供优化过的信号处理和神经网络函数。\n- CMSIS-Pack 规定器件支持包的打包与分发格式，SVD 文件则向调试器描述外设寄存器。\n\n## 边界\n\nCMSIS 不规定芯片上应有哪些外设，也不统一它们的寄存器。CMSIS-Driver 只覆盖一部分常见通信与存储类外设，而且要有对应的实现才能使用；引脚、时钟和模数转换器等模块怎样配置，多半仍要看意法半导体、恩智浦等各家的驱动库。因此“用了 CMSIS 就能随意更换芯片”是误解，它省下的主要是内核、中间件接口和工具链这几层的移植工作。\n\n首字母 C 早期代表 Cortex，现在官方全称以 Common 开头，因为适用范围后来扩展到了部分入门级 Cortex-A 处理器。\n\n## 参考\n\n- [Arm：CMSIS Introduction](https://arm-software.github.io/CMSIS_6/latest/General/index.html)\n- [Arm：CMSIS-Core (Cortex-M) Overview](https://arm-software.github.io/CMSIS_6/latest/Core/index.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abbreviation": "CMSIS",
+  "official_site": "https://arm-software.github.io/CMSIS_6/latest/General/index.html",
+  "abstraction_level": "hardware",
+  "popular": 36
+}

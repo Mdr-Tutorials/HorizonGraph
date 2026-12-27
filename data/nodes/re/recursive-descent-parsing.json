@@ -1,0 +1,42 @@
+{
+  "id": "recursive-descent-parsing",
+  "name": "Recursive Descent Parser",
+  "aliases": [
+    "递归下降分析",
+    "递归下降分析器",
+    "递归下降解析",
+    "Recursive Descent Parsing"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes",
+    "llvm-ecosystem"
+  ],
+  "domains": [
+    "compilers"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-mechanism"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "parser",
+      "context": "是自顶向下的一类语法分析器，把每个非终结符对应成一个函数。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "recursion",
+      "context": "规则相互引用时函数也相互调用，用调用栈记录当前所处的嵌套层次。"
+    }
+  ],
+  "summary": "为每条文法规则写一个函数、靠互相调用完成的语法分析法。",
+  "description": "这是手写语法分析器最常见的办法。文法里有“语句”“表达式”“因子”几条规则，程序里就有同名的几个函数；规则右边提到谁，就调用谁。解析 `(1+2)*3` 时，遇到左括号的函数会再次调用解析表达式的函数，嵌套结构由函数的递归自然处理，“递归下降”由此得名。\n\n它从最外层规则开始向内展开，属于自顶向下分析。如果看一两个后续单词就能确定走哪条规则，全程无需回退，称为预测分析；否则可以先试一条，失败再退回重来，但设计不当会很慢。\n\n左递归需要专门处理。`expr → expr + term` 照字面写成函数，会在读入任何单词之前无休止地调用自己。通常改写成循环：先读一个 term，只要后面还是加号就继续读。运算符层级较多时，也常配合按优先级驱动的算法来解析表达式。\n\n它不需要生成工具，代码能直接单步调试，报错信息和特殊语法也容易定制，因此工业编译器同样采用。Clang 使用手写的递归下降分析器；GCC 3.4 也用它替换了原先由 Yacc 生成的 C++ 分析器。不足之处是，文法只体现在代码里，难以像生成器那样自动报告歧义。\n\n## 参考\n\n- [Crafting Interpreters：Parsing Expressions](https://craftinginterpreters.com/parsing-expressions.html)\n- [Clang 特性与目标：统一的手写分析器](https://clang.llvm.org/features.html)\n- [GCC 3.4 发布说明：新的 C++ 分析器](https://gcc.gnu.org/gcc-3.4/changes.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "runtime_vm",
+  "popular": 30
+}

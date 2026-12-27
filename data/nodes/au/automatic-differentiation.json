@@ -1,0 +1,44 @@
+{
+  "id": "automatic-differentiation",
+  "name": "Automatic Differentiation",
+  "aliases": [
+    "自动微分",
+    "自动求导",
+    "算法微分",
+    "Algorithmic Differentiation",
+    "Autodiff"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "dl-framework-ecosystem"
+  ],
+  "domains": [
+    "deep-learning",
+    "scientific-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "chain-rule",
+      "context": "把程序拆成基本运算，再用链式法则把每一步的局部导数组合成整体导数。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "jacobian-matrix",
+      "context": "前向与反向模式分别计算雅可比向量积和向量雅可比积，无需写出整个矩阵。"
+    }
+  ],
+  "summary": "把程序拆成基本运算，沿链式法则算出导数值的计算技术。",
+  "description": "自动微分（AD）回答的问题是：给定一段计算函数值的程序，怎样顺带算出它的导数，而不必手推公式。它不限于神经网络，流体力学、大气科学和工程设计优化里都有应用。\n\n## 工作方式\n\n任何数值程序最终都由加、乘、指数、三角函数等基本运算组成，这些运算的导数是已知的。AD 在执行程序时记录或同步传播每一步的局部导数，再按链式法则合并。前向模式随计算顺序推进，一次得到所有输出对某个输入方向的导数，适合输入少、输出多的函数；反向模式先算出函数值，再从输出倒推回输入，适合输入极多、输出只有一个的函数。训练神经网络正属于后一种：参数以百万计，损失是一个标量。反向传播就是反向模式在这类函数上的应用。\n\n## 与两种近邻的区别\n\n数值微分用差商近似导数，步长太大有截断误差，太小又有舍入误差。符号微分输出的是导数表达式，容易遇到“表达式膨胀”，也难以处理循环和分支。AD 得到的是具体输入点上的导数值，没有截断误差，精度接近机器精度，并且支持控制流。\n\n反向模式的代价是内存：中间结果要保留到回传时使用，计算越深，占用越多。\n\n## 参考\n\n- [Baydin 等：Automatic Differentiation in Machine Learning: a Survey](https://arxiv.org/abs/1502.05767)\n- [PyTorch：Autograd mechanics](https://docs.pytorch.org/docs/2.16/notes/autograd.html)\n- [JAX：The autodiff cookbook](https://docs.jax.dev/en/latest/301/cookbook.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 38
+}

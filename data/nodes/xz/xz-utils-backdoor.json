@@ -1,0 +1,53 @@
+{
+  "id": "xz-utils-backdoor",
+  "name": "XZ Utils Backdoor",
+  "aliases": [
+    "XZ Utils 后门事件",
+    "xz 后门",
+    "liblzma 后门",
+    "CVE-2024-3094"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "linux-gnu-ecosystem",
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "software-supply-chain"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "supply-chain-attack",
+      "context": "攻击者取得上游维护权限后，在正式发布包中加入恶意代码。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "backdoor",
+      "context": "在 liblzma 中植入后门，使加载它的 sshd 在认证阶段执行攻击者的逻辑。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "obfuscation",
+      "context": "把主体代码藏进看似损坏的测试压缩文件，由混淆过的脚本在构建时取出。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dynamic-linking",
+      "context": "借助动态链接阶段的符号解析，把 sshd 使用的 RSA 函数改指向自己的代码。"
+    }
+  ],
+  "summary": "2024 年发现的开源压缩库投毒事件，恶意代码可影响 SSH 服务。",
+  "description": "2024 年 3 月 29 日，开发者 Andres Freund 在 oss-security 邮件列表公布了一个意外发现。他注意到 Debian 不稳定版（sid）上 SSH 登录异常耗费处理器，内存检查工具 Valgrind 也报出错误，追查下去，问题出在压缩库 liblzma，而且来自上游，并非某个发行版自己造成。受影响的是 XZ Utils 5.6.0 和 5.6.1，编号为 CVE-2024-3094。\n\n## 恶意代码怎样进入\n\n代码主体伪装成测试用的压缩文件，提交在 Git 仓库里；负责激活它的构建脚本却只出现在发布压缩包中，单看仓库发现不了完整链条。脚本检查环境，只在为 x86-64 Linux 构建 Debian 或 RPM 软件包时才注入。\n\nOpenSSH 本身并不使用 liblzma。一些发行版为了支持 systemd 通知，给 sshd 打了补丁，因而间接加载了它。后门由此得以劫持 RSA 验证过程中的一个函数，在用户完成认证之前运行。\n\n## 信任是如何取得的\n\n发布包由名为 Jia Tan 的账户制作并发布。公开记录显示，此人从 2021 年起提交正常补丁，2022 年又有几个来历不明的账户催促原维护者交出权限，之后他逐步获得了提交和发布权。其真实身份没有公开定论。\n\n## 影响与启示\n\n这两个版本当时尚未被多数稳定发行版采用，CISA 建议退回未受影响的版本，例如 5.4.6。\n\n此事常与 SolarWinds 相提并论，路径却不同：那次是厂商的构建环境被入侵，这次是攻击者以贡献者身份取得信任。它促使人们关注发布包与源码仓库是否一致，以及被广泛依赖、却只有一两个人维护的项目。\n\n## 参考\n\n- [Andres Freund：oss-security 披露邮件](https://www.openwall.com/lists/oss-security/2024/03/29/4)\n- [CISA：XZ Utils 供应链入侵警报](https://www.cisa.gov/news-events/alerts/2024/03/29/reported-supply-chain-compromise-affecting-xz-utils-data-compression-library-cve-2024-3094)\n- [Russ Cox：xz 攻击时间线](https://research.swtch.com/xz-timeline)",
+  "status": "historical",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 48
+}

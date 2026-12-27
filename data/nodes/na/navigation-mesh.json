@@ -1,0 +1,46 @@
+{
+  "id": "navigation-mesh",
+  "name": "Navigation Mesh",
+  "aliases": [
+    "导航网格",
+    "寻路网格",
+    "NavMesh"
+  ],
+  "abbreviation": "NavMesh",
+  "type": "concept",
+  "ecosystems": [
+    "game-runtime-ecosystem"
+  ],
+  "domains": [
+    "game-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "game-runtime-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "a-star",
+      "context": "把每个多边形当作图的节点、共享边当作连接，用 A* 找出从起点到终点经过的多边形序列。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "convex-set",
+      "context": "可行走表面被切成凸多边形，保证同一块内任意两点可以直线到达。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "polygon-mesh",
+      "context": "以相邻多边形组成的简化网格表示可行走表面，而不是直接使用场景的渲染模型。"
+    }
+  ],
+  "summary": "用相连的凸多边形描述角色可行走区域，供寻路使用的数据结构。",
+  "description": "游戏角色要绕过桌椅走到门口，不可能拿场景里几十万个三角形逐一试探。导航网格把“能站、能走的地方”单独抽出来，简化成一层铺在地面上的多边形，寻路只在这层数据上进行。\n\n## 为什么用凸多边形\n\n凸多边形内部任意两点之间没有遮挡，角色可以直线通过。于是整张地图变成一张图：多边形是节点，相邻的公共边是连接。寻路通常用 A* 找出途经的多边形序列，这条序列称为走廊；角色再沿走廊朝下一个可见拐角前进。与铺满方格的网格地图相比，大片空地只需少量多边形就能表示。\n\n## 如何生成\n\nUnity 和开源库 Recast 的做法相近：先把场景几何体素化，按角色的高度、半径、可爬坡度剔除站不住的位置，再把剩余区域划分并转换成多边形。体素越小越精确，烘焙越慢。体型不同的角色往往需要各自的网格。\n\n## 它不负责什么\n\n导航网格解决的是全局路线。人群互相避让、躲开移动的箱子属于局部避障，由转向算法处理；障碍物停稳后，才适合在网格上挖洞更新。跳跃、开门、爬梯这类不连续的动作要另外用链接标注。它也不同于机器人常用的占据栅格地图，后者由传感器数据不断估计而来。\n\n## 参考\n\n- [Unity AI Navigation：导航系统的内部原理](https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/manual/NavInnerWorkings.html)\n- [Recast Navigation 项目仓库](https://github.com/recastnavigation/recastnavigation)\n- [Godot 文档：3D 导航概览](https://docs.godotengine.org/en/stable/tutorials/navigation/navigation_introduction_3d.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 35
+}

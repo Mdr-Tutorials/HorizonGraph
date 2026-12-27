@@ -1,0 +1,43 @@
+{
+  "id": "cron",
+  "name": "cron",
+  "aliases": [
+    "cron 定时任务",
+    "crontab",
+    "cron 表达式",
+    "crond",
+    "计划任务守护进程"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "linux-gnu-ecosystem"
+  ],
+  "domains": [
+    "command-line-tools",
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cli-and-terminal-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "posix",
+      "context": "按 POSIX 对 crontab 工具与五段时间字段的规定提供定时执行，常见实现另有扩展语法。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "shell",
+      "context": "到点后把命令行交给 shell 解释执行，默认是 /bin/sh。"
+    }
+  ],
+  "summary": "类 Unix 系统中按时间表自动执行命令的后台服务。",
+  "description": "cron 是一个常驻后台的守护进程，每分钟检查一次时间表，把到点的命令拿出来执行。日志清理、数据库备份、证书续期这类周期性工作，常常就写成 cron 任务。\n\n## crontab 与表达式\n\n时间表保存在 crontab 文件里，每个用户可以有自己的一份，用 `crontab -e` 编辑、`crontab -l` 查看。每行前五段依次是分钟、小时、日、月、星期，后面跟命令：\n\n- `30 4 * * *`：每天 4:30。\n- `*/10 * * * *`：每 10 分钟，斜杠步长属于常见扩展。\n- `0 9 * * 1-5`：周一到周五 9:00。\n\n## 容易踩的坑\n\n日和星期两段都写了具体值时，满足任意一个就会执行，而不是同时满足：`30 4 1,15 * 5` 表示每月 1 日、15 日以及每个周五。命令中的 `%` 会被当成换行，需要用反斜杠转义。任务的环境变量很少，`PATH` 与登录时不同，手动能跑、定时却失败多半源于此，命令宜写绝对路径。\n\ncron 通常不判断上一次任务是否结束，也不负责失败重试；关机期间错过的任务，传统实现不会补跑。夏令时切换时的行为因实现而异，应以本机手册为准。在使用 systemd 的 Linux 上，也可改用它的 timer 单元定时启动任务。许多调度框架借用了“cron 表达式”这个名字，但可能多出秒、年字段，不能直接互抄。\n\n## 参考\n\n- [crontab(5)：Linux 手册页](https://man7.org/linux/man-pages/man5/crontab.5.html)\n- [cron(8)：Linux 手册页](https://man7.org/linux/man-pages/man8/cron.8.html)\n- [POSIX.1-2024：crontab](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/crontab.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "application_tool",
+  "popular": 56
+}

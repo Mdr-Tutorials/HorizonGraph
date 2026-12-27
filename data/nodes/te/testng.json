@@ -1,0 +1,42 @@
+{
+  "id": "testng",
+  "name": "TestNG",
+  "aliases": [
+    "TestNG 测试框架"
+  ],
+  "type": "framework",
+  "ecosystems": [
+    "jvm-ecosystem"
+  ],
+  "domains": [
+    "software-testing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "client-and-game-framework"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "unit-testing"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "java"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "test-fixture",
+      "context": "用 @BeforeMethod、@BeforeClass、@BeforeSuite 等注解在不同范围内准备与清理测试环境。"
+    }
+  ],
+  "summary": "以注解、分组、依赖与并行执行为特色的 Java 测试框架。",
+  "description": "TestNG 由 Cédric Beust 创建，起因是对当时 JUnit 的若干不足感到不满。它借鉴了 JUnit 和 NUnit，但目标不限于单元测试，也想覆盖功能、集成和端到端测试，所以在“如何组织一大批测试”上提供了较多控制手段。\n\n## 主要机制\n\n测试方法用 `@Test` 标注，可以归入一个或多个分组，运行时再选择要执行哪些组。`@DataProvider` 为同一方法提供多组参数，实现数据驱动测试。`dependsOnMethods` 与 `dependsOnGroups` 声明先后关系，硬依赖失败时，后续方法会标记为跳过，而不是跟着报一串失败。`testng.xml` 描述测试套件，并能指定按方法、类或 `<test>` 标签并行以及线程数量。\n\n## 取舍\n\n方法间依赖适合步骤较长的系统级测试，用在单元测试里则会让用例失去独立性，难以单独运行和排查。并行执行同样要求测试代码自身线程安全，框架不会替你隔离共享状态。\n\n它与 JUnit 的注解名称相似，但包名和生命周期语义不同，例如两者都有 `@Test`，导入错误时测试可能不会被识别。项目采用 Apache 2.0 许可证，按仓库说明，8.x 运行需要 Java 21 及以上，7.x 需要 Java 11 及以上。\n\n## 参考\n\n- [TestNG 文档](https://testng.org/)\n- [TestNG 源码仓库](https://github.com/testng-team/testng)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://testng.org/",
+  "abstraction_level": "framework_library",
+  "popular": 37
+}

@@ -1,0 +1,37 @@
+{
+  "id": "type-checking",
+  "name": "Type Checking",
+  "aliases": [
+    "类型检查",
+    "类型检验",
+    "类型检查器",
+    "Type Checker"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "compilers",
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "type-system"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "subtyping",
+      "context": "在支持子类型的语言中，据此判断某个类型的值能否放到期望另一类型的位置。"
+    }
+  ],
+  "summary": "检查程序中的操作是否符合语言类型规则的过程。",
+  "description": "拿字符串做除法，或给只收一个参数的函数传两个，这类错误可以按规则机械地查出来。类型检查就是做这件事：确定每个表达式属于什么类型，再核对它能否用在当前位置。\n\n检查可以发生在两个时间。静态检查在运行之前进行，Java、Rust 的编译器和 Python 的 mypy 都属于此类，好处是不必执行到出错的那一行就能发现问题。动态检查在运行时进行，Python 解释器执行到 `1 + \"a\"` 时抛出 TypeError 就是例子。很多语言两者兼有，例如 Java 在编译期检查大部分类型，而对象向下转型仍要在运行时确认。\n\n静态检查器通常带着一张“变量名到类型”的环境表，自下而上推出每个表达式的类型：两个整数相加得到整数，条件表达式的两支类型要能统一。类型推断解决的是另一半问题，即没有写标注时怎样算出类型；二者常交织进行。\n\n通过检查不等于程序正确，它不会知道你把加号误写成了减号。检查也必须偏保守，有些实际不会出错的程序会被拒绝。另外，静态与动态说的是检查时机，强与弱则没有统一定义：有人指能否挡住不安全的操作，有人指是否容忍隐式转换，讨论时最好直接说明具体行为。\n\n## 参考\n\n- [康奈尔大学 CS 3110 教材：Type Checking](https://cs3110.github.io/textbook/chapters/interp/typecheck.html)\n- [mypy 文档](https://mypy.readthedocs.io/en/stable/)\n- [Luca Cardelli：Type Systems](http://lucacardelli.name/Papers/TypeSystems.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "runtime_vm",
+  "popular": 46
+}

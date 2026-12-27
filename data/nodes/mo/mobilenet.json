@@ -1,0 +1,49 @@
+{
+  "id": "mobilenet",
+  "name": "MobileNet",
+  "aliases": [
+    "MobileNet 轻量卷积网络",
+    "MobileNets",
+    "MobileNetV2",
+    "MobileNetV3"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "embedded-ecosystem"
+  ],
+  "domains": [
+    "computer-vision",
+    "deep-learning",
+    "edge-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "cnn",
+      "context": "是为移动与嵌入式设备压低计算量的卷积网络系列。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "depthwise-separable-convolution",
+      "context": "第一代用它替代标准卷积，后续各代的倒残差模块也以深度卷积为核心。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "neural-architecture-search",
+      "context": "V3 与 V4 借助面向硬件的架构搜索确定网络结构。"
+    }
+  ],
+  "summary": "面向手机和嵌入式设备、以低计算量为目标的卷积网络系列。",
+  "description": "MobileNet 是 Google 研究者提出的一系列小型视觉网络，首篇论文发表于 2017 年。它要解决的是：手机和嵌入式设备算力、内存都有限，跑不动为服务器设计的大网络。\n\n第一代的核心是深度可分离卷积。普通卷积同时完成空间滤波和通道混合，它拆成两步：先对每个通道单独做 3×3 卷积，再用 1×1 卷积混合通道。使用 3×3 卷积核时，计算量降到原来的八分之一到九分之一，精度只略有下降。另有宽度和分辨率两个乘数，供开发者按设备预算缩小模型。\n\n## 各代变化\n\n- V2（2018 年）：倒残差结构，先升维、再做深度卷积、最后压回窄通道，并去掉窄层上的非线性。\n- V3（2019 年）：结合面向手机 CPU 的架构搜索与 NetAdapt 算法，分 Large 和 Small 两种。\n- V4（2024 年）：提出通用倒瓶颈模块，另有面向移动加速器的注意力模块，目标扩展到 CPU、GPU、DSP 和专用加速器。\n\nV3 与 V4 都按真实硬件上的延迟来调优，这提醒使用者：乘加次数少不等于在每台设备上都快，选型时应在目标设备上实测。\n\n## 参考\n\n- [MobileNets（第一代）](https://arxiv.org/abs/1704.04861)\n- [Searching for MobileNetV3](https://arxiv.org/abs/1905.02244)\n- [MobileNetV4](https://arxiv.org/abs/2404.10518)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 42
+}

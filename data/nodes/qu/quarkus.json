@@ -1,0 +1,45 @@
+{
+  "id": "quarkus",
+  "name": "Quarkus",
+  "aliases": [
+    "Quarkus 云原生 Java 框架"
+  ],
+  "type": "framework",
+  "ecosystems": [
+    "jvm-ecosystem",
+    "cloud_native"
+  ],
+  "domains": [
+    "web-services",
+    "cloud-infrastructure"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "web-backend-framework"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "java"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "netty",
+      "context": "响应式引擎由 Eclipse Vert.x 和 Netty 提供，负责非阻塞网络 I/O。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "spring-boot",
+      "context": "两者都用于开发 Java 微服务，Quarkus 更强调把启动工作提前到构建期。"
+    }
+  ],
+  "summary": "面向容器环境的 Java 框架，把大量初始化工作移到构建期。",
+  "description": "传统 Java 框架启动时要扫描类路径、解析配置、建立依赖关系，既耗时间也占内存。在容器频繁扩缩的环境里，这些开销会反复出现。Quarkus 的核心思路是把这类工作尽量放到构建阶段完成，运行时只保留真正需要的类和结果。\n\n## 主要做法\n\n- 构建期处理：扩展在构建时分析代码，生成字节码，尽量用普通调用代替反射；依赖注入容器 ArC 也在此时算好注入关系。\n- 两种产物：既可在普通 JVM 上运行，也可借助 GraalVM 或 Mandrel 编译成本地可执行文件。\n- 两种编程模型：底层由 Vert.x 和 Netty 处理非阻塞 I/O，业务代码可以是响应式的，也可以是传统阻塞式的，后者由框架切换到工作线程。\n\n## 本地编译并非免费\n\n本地可执行文件启动快、占用内存小，但构建成本更高，反射和动态类加载需要显式配置，峰值吞吐与 JVM 模式也各有取舍，应按服务的实际负载测试后选择。所用的第三方库若没有对应扩展，也要额外验证兼容性。\n\nQuarkus 以 Apache 2.0 许可证开源。\n\n## 参考\n\n- [Quarkus：Container First](https://quarkus.io/container-first/)\n- [Quarkus 响应式架构](https://quarkus.io/guides/quarkus-reactive-architecture)\n- [Quarkus：构建本地可执行文件](https://quarkus.io/guides/building-native-image)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://quarkus.io/",
+  "abstraction_level": "framework_library",
+  "popular": 34
+}

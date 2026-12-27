@@ -1,0 +1,40 @@
+{
+  "id": "pairs-trading",
+  "name": "Pairs Trading",
+  "aliases": [
+    "配对交易",
+    "成对交易"
+  ],
+  "type": "concept",
+  "domains": [
+    "quantitative-finance"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "quantitative-method"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "statistical-arbitrage"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "hypothesis-testing",
+      "context": "用协整检验判断两只证券的价格组合是否平稳，再决定能否配对。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "linear-regression",
+      "context": "恩格尔–格兰杰两步法先对两列价格做回归，得到对冲比例和价差序列。"
+    }
+  ],
+  "summary": "挑出走势相近的两只证券，在价差异常扩大时做多一只、做空另一只。",
+  "description": "配对交易关注两只证券之间的相对价格，而不判断大盘涨跌。先找出历史上走势接近的一对，价差明显偏离常态时，买入相对便宜的一只并卖空相对昂贵的一只，等价差收敛后平仓。\n\n## 怎样选对\n\nGatev、Goetzmann 和 Rouwenhorst 的经典研究采用距离法：把价格标准化，挑选历史距离最小的组合，再在随后六个月内按规则交易。他们用 1962 至 1997 年的美股日线检验，发现排名靠前的组合有超额收益，同时指出其中一部分可能来自市场微观结构效应。\n\n另一条思路是协整。两列价格各自可能像随机游走一样漂移，但若某个线性组合是平稳的，就称它们协整，价差因而有回到均值的统计依据。常用的恩格尔–格兰杰检验先做回归，再检验残差；原假设是“不存在协整”，拒绝它才算支持配对。\n\n## 不能当成无风险套利\n\n相关性高不等于协整：两只股票可以每天同涨同跌，价差却越拉越大。历史关系也可能因并购、业务变化而断裂，此时价差不收敛，两条腿都会亏损。从大量候选里反复筛选还容易挑中偶然吻合的组合。卖空限制与交易成本同样会吃掉账面收益。以上内容不构成投资建议。\n\n## 参考\n\n- [NBER w7032：Pairs Trading](https://www.nber.org/papers/w7032)\n- [statsmodels：coint 协整检验](https://www.statsmodels.org/stable/generated/statsmodels.tsa.stattools.coint.html)\n- [诺贝尔奖官网：2003 年经济学奖新闻稿（协整）](https://www.nobelprize.org/prizes/economic-sciences/2003/press-release/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 28
+}

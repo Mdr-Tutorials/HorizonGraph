@@ -1,0 +1,56 @@
+{
+  "id": "dall-e",
+  "name": "DALL·E",
+  "aliases": [
+    "DALL·E 文生图模型",
+    "DALL-E",
+    "DALL·E 2",
+    "DALL·E 3"
+  ],
+  "type": "model_family",
+  "ecosystems": [
+    "llm-agent-ecosystem"
+  ],
+  "domains": [
+    "computer-vision",
+    "deep-learning",
+    "digital-content-creation"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "model-family"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "openai"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "text-to-image-generation"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "clip-model",
+      "context": "DALL·E 2 先由先验模型根据文字生成 CLIP 图像嵌入，再由解码器把嵌入还原为图像。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "classifier-free-guidance",
+      "context": "DALL·E 2 训练时随机丢弃 CLIP 嵌入与文字条件，采样时借无分类器引导提高样本质量。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "stable-diffusion"
+    }
+  ],
+  "summary": "OpenAI 的文生图模型系列，前后共三代。",
+  "description": "DALL·E 是 OpenAI 的文生图模型系列：输入一句描述，得到相应的图像。三代共用一个名字，技术路线却并不相同，讨论时最好写明代次。\n\n第一代见于 2021 年的论文。它先用离散变分自编码器把 256×256 的图像压成 32×32 个图像词元，再让 120 亿参数的自回归 Transformer 把文字词元和图像词元当作同一个序列来预测。训练数据为 2.5 亿个图文对。\n\n第二代在 2022 年的论文中称为 unCLIP，改为两个阶段：先验模型从文字得到 CLIP 图像嵌入，扩散解码器再据此作画，并逐级放大到 1024×1024。因为中间有一个图像嵌入，它还能对已有图像生成语义相近的变体。\n\n第三代的重点是更忠实地遵循提示词细节，并接入 ChatGPT，由后者把简短想法扩写成详细提示。[OpenAI 的介绍页](https://openai.com/index/dall-e-3/) 还说明，它被设计为拒绝模仿在世艺术家风格的请求。\n\n## 使用状态\n\n根据 OpenAI 的弃用页面（2026 年 12 月 27 日查阅），API 模型 dall-e-2 与 dall-e-3 的停用日期均为 2026 年 5 月 12 日，替代方案一栏指向图像生成指南；介绍页也已把第三代称作 2023 年的系统，并引导读者了解较新的 ChatGPT 图像功能。阅读旧教程时要留意其中的模型名是否仍然可用。\n\n## 参考\n\n- [Zero-Shot Text-to-Image Generation（第一代）](https://arxiv.org/abs/2102.12092)\n- [Hierarchical Text-Conditional Image Generation with CLIP Latents（第二代）](https://arxiv.org/abs/2204.06125)\n- [OpenAI API：Deprecations](https://developers.openai.com/api/docs/deprecations)",
+  "status": "historical",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://openai.com/index/dall-e-3/",
+  "abstraction_level": "runtime_vm",
+  "popular": 78
+}

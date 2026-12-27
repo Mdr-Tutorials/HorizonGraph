@@ -1,0 +1,41 @@
+{
+  "id": "generalized-advantage-estimation",
+  "name": "Generalized Advantage Estimation",
+  "abbreviation": "GAE",
+  "aliases": [
+    "广义优势估计",
+    "泛化优势估计",
+    "GAE"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "reinforcement-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "reinforcement-learning-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "temporal-difference-learning",
+      "context": "把各步的时序差分残差按指数衰减相加，得到优势的估计值。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "value-function-reinforcement-learning",
+      "context": "需要一个近似的状态价值函数充当基线，其准确程度决定估计偏差的大小。"
+    }
+  ],
+  "summary": "以一个参数在偏差与方差之间折中的优势函数估计方法。",
+  "description": "策略梯度需要知道“这个动作比平常好多少”，即优势。用整局的实际回报来算，结果准确但忽高忽低；只看一步奖励再加上价值函数的预测，结果平稳，可预测不准就会带偏方向。广义优势估计在两者之间提供了一个连续可调的旋钮。\n\n## 做法\n\n先算每一步的时序差分残差：当步奖励，加上折扣后的下一状态价值，再减去当前状态价值。然后把当前及之后各步的残差累加，越远的一步乘以越小的权重，每远一步多乘一次 γλ。\n\n- λ = 0 时只用一步残差，方差小，但完全依赖价值函数是否准确。\n- λ = 1 时等于折扣回报减去基线，不受价值函数误差影响，方差却大。\n- 取中间值则兼顾两者，原论文的实验中 0.92 至 0.99 之间效果较好。\n\nγ 与 λ 都影响偏差和方差，含义却不同：γ 决定看重多远的奖励，λ 只决定对价值函数信任多少。\n\n## 出处与使用\n\n方法由约翰·舒尔曼（John Schulman）等人 2015 年提出，原文将它与信赖域优化配合，训练模拟的双足和四足机器人行走。PPO 的常见实现也用它计算优势。实现时从轨迹末尾倒推即可一次算完，但要分清回合真正结束和因步数上限被截断：后者仍应计入末状态的价值。\n\n缩写 GAE 也指谷歌的应用托管服务 App Engine，两者无关。\n\n## 参考\n\n- [Schulman 等：High-Dimensional Continuous Control Using Generalized Advantage Estimation](https://arxiv.org/abs/1506.02438)\n- [Schulman 等：Proximal Policy Optimization Algorithms](https://arxiv.org/abs/1707.06347)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 24
+}

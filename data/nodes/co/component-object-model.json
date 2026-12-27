@@ -1,0 +1,54 @@
+{
+  "id": "component-object-model",
+  "name": "Component Object Model",
+  "abbreviation": "COM",
+  "aliases": [
+    "组件对象模型",
+    "微软 COM",
+    "COM 组件",
+    "Microsoft COM"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "windows-ecosystem",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "systems-programming",
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "api-specification"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "microsoft"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "reference-counting",
+      "context": "每个对象都要提供 AddRef 与 Release，计数归零时由对象自行释放。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "interface-definition-language",
+      "context": "接口可用 IDL 描述，再由 MIDL 编译器生成头文件和跨进程调用所需的代码。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "corba",
+      "context": "两者都让不同语言写成的对象跨进程协作；COM 主要用于 Windows，CORBA 由 OMG 标准化并强调跨厂商。"
+    }
+  ],
+  "summary": "微软的二进制组件标准，规定对象怎样暴露接口并被调用。",
+  "description": "用 C++ 写好的类，很难直接交给另一种语言甚至另一款编译器使用，因为对象在内存里的布局没有统一约定。COM 的办法是只约定最底层的东西：对象通过接口提供功能，接口在内存里就是一张函数指针表。凡是能通过指针调用函数的语言，都可以使用或实现它。因此微软称它为二进制标准，而不是一门语言或一个类库。\n\n## 三个基本约定\n\n- 接口与类用 128 位的 GUID 标识，避免重名。\n- 所有接口都继承自 IUnknown。调用者用 QueryInterface 询问“你支持另一个接口吗”，拿到指针后才能使用。\n- AddRef 与 Release 维护引用计数，决定对象何时销毁。忘记释放会泄漏，多释放一次则可能访问已销毁的对象。\n\n组件可以装在 DLL 里与调用者同进程运行，也可以在另一个进程甚至另一台机器上，后两种情况由系统代为传递调用。\n\n## 现在还需要了解吗\n\nOLE、ActiveX 都建立在它上面，DirectX 的大部分接口也是 COM 接口，所以写 Windows 原生程序仍会遇到。学习时容易卡在线程模型和注册方式上，它们属于 COM 的运行规则，不是接口概念本身。\n\n这里的 COM 与表示串口的 “COM 端口” 只是缩写相同，和 WebAssembly 组件模型也是两套规范。\n\n## 参考\n\n- [Microsoft Learn：The Component Object Model](https://learn.microsoft.com/en-us/windows/win32/com/the-component-object-model)\n- [Microsoft Learn：COM Technical Overview](https://learn.microsoft.com/en-us/windows/win32/com/com-technical-overview)\n- [Microsoft Learn：Programming DirectX with COM](https://learn.microsoft.com/en-us/windows/win32/prog-dx-with-com)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://learn.microsoft.com/en-us/windows/win32/com/component-object-model--com--portal",
+  "abstraction_level": "runtime_vm",
+  "popular": 38
+}

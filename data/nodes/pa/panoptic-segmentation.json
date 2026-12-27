@@ -1,0 +1,38 @@
+{
+  "id": "panoptic-segmentation",
+  "name": "Panoptic Segmentation",
+  "aliases": [
+    "全景分割"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "computer-vision",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "computer-vision-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "image-segmentation"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "intersection-over-union",
+      "context": "计算 PQ 时，预测段与真值段的交并比严格大于 0.5 才算匹配。"
+    }
+  ],
+  "summary": "为每个像素同时给出类别与实例编号的统一分割任务。",
+  "description": "语义分割知道哪些像素是“人”，却分不清站在一起的三个人；实例分割能分开三个人，却不管天空和路面。Kirillov 等人在 2018 年提出全景分割任务，要求一次输出兼顾两者：每个像素都有一个类别，可数物体的像素还要带上实例编号。\n\n这里把类别分成两种。车、人等可数对象称为 thing，需要区分个体；草地、道路等无定形区域称为 stuff，只需类别。输出中各分段不得重叠，这一点与实例分割不同，后者允许多个带置信度的掩码彼此覆盖。\n\n## 评价指标 PQ\n\n全景质量（Panoptic Quality）先按类别匹配预测段与真值段，交并比大于 0.5 即配对；由于分段互不重叠，每个真值至多有一个匹配。然后计算：匹配对的交并比之和 ÷（匹配数 + ½ 误报数 + ½ 漏报数）。它可以拆成分割质量 SQ 与识别质量 RQ 的乘积，前者看配对后贴合得多好，后者看找得准不准、全不全。每段权重相同，与面积无关，因此漏掉小物体也会明显扣分。\n\n早期做法是分别运行两个网络再合并结果，Panoptic FPN 等方法改为共享骨干。中文“全景”在此表示完整覆盖场景，与拼接宽幅照片的全景图没有关系。\n\n## 参考\n\n- [Panoptic Segmentation](https://arxiv.org/abs/1801.00868)\n- [Panoptic Feature Pyramid Networks](https://arxiv.org/abs/1901.02446)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 18
+}

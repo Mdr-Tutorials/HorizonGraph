@@ -1,0 +1,47 @@
+{
+  "id": "pennylane",
+  "name": "PennyLane",
+  "aliases": [
+    "PennyLane 量子机器学习框架",
+    "PennyLane 可微量子编程框架"
+  ],
+  "type": "framework",
+  "ecosystems": [
+    "python-ecosystem",
+    "dl-framework-ecosystem"
+  ],
+  "domains": [
+    "quantum-computing",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "engineering-and-scientific-framework"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "quantum-machine-learning",
+      "context": "提供可微分的量子电路接口，使参数化电路能与机器学习框架一起训练。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "automatic-differentiation",
+      "context": "把自动微分推广到变分量子电路，使量子节点能参与梯度计算。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "pytorch",
+      "context": "可把量子节点转换为 torch.nn 层，放进 PyTorch 模型训练。"
+    }
+  ],
+  "summary": "Xanadu 开发的开源 Python 框架，主打可求梯度的量子编程。",
+  "description": "PennyLane 由加拿大量子计算公司 Xanadu 开发，以 Apache 2.0 许可证开源。它的特点体现在 2018 年论文的题目里：对量子与经典混合计算做自动微分。变分量子算法带有可调参数，需要像训练神经网络那样反复求梯度并更新，手工推导既繁琐又容易出错，PennyLane 把这一步自动化。\n\n## 量子节点\n\n使用者把一段量子电路包装成 QNode，它接收参数、返回测量结果的期望值等数值，用起来像普通函数。对外，它可以接到 NumPy、PyTorch 或 JAX 的自动微分体系中，经典网络与量子电路便能放在一起训练；对内，梯度既可在模拟器里通过反向传播得到，也可以用适合真实硬件的方法，靠多次运行电路来估计。\n\n底层设备以插件形式接入，同一段程序可以换用不同的模拟器或硬件厂商，Amazon Braket 与 IBM Quantum 都有对应插件。\n\n## 适用范围\n\n它常用于变分本征求解、量子化学和量子机器学习研究。能对电路求导，并不说明量子模型就比经典模型更好；电路较深或比特较多时，梯度还可能小到难以训练。论文所列的 TensorFlow 接口已不在当前文档的支持名单里，照旧教程操作前应核对版本。\n\n## 参考\n\n- [PennyLane：Automatic differentiation of hybrid quantum-classical computations](https://arxiv.org/abs/1811.04968)\n- [PennyLane 文档：Gradients and training](https://docs.pennylane.ai/en/stable/introduction/interfaces.html)\n- [Xanadu：PennyLane](https://www.xanadu.ai/products/pennylane)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://pennylane.ai/",
+  "abstraction_level": "framework_library",
+  "popular": 22
+}

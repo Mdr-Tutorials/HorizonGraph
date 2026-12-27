@@ -1,0 +1,44 @@
+{
+  "id": "full-disk-encryption",
+  "name": "Full Disk Encryption",
+  "aliases": [
+    "全盘加密",
+    "磁盘加密",
+    "整盘加密",
+    "Whole Disk Encryption"
+  ],
+  "abbreviation": "FDE",
+  "type": "concept",
+  "ecosystems": [
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "cryptography",
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "aes",
+      "context": "主流实现以 AES 加密磁盘扇区，例如 BitLocker 采用 XTS 或 CBC 模式。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "trusted-platform-module",
+      "context": "可由 TPM 保管密钥，并在确认启动环境未被改动后释放。"
+    }
+  ],
+  "summary": "加密整块磁盘或卷，防止设备丢失后数据被读出。",
+  "description": "笔记本电脑被偷后，登录密码挡不住对方：把硬盘拆下接到另一台机器，文件便一览无余。全盘加密让写入磁盘的内容始终是密文，读取时才自动解密，用户和应用几乎感觉不到，没有密钥的人拿到硬盘也读不出内容。\n\n磁盘数据用一把随机的卷密钥加密，卷密钥再由口令、恢复密钥或安全芯片保护。这样更换口令时，不必重新加密整块磁盘。\n\n## 主要实现\n\n- BitLocker：用于 Windows，使用 AES，配合 TPM 可在启动时检查系统是否被改动，还能加设 PIN。\n- FileVault：macOS 自带的卷加密功能。\n- LUKS：Linux 磁盘加密的通行格式，基于内核的 dm-crypt，在分区头部保存加密参数，支持设置多个口令。\n\n严格说，它们大多以卷为单位加密，启动所需的少量数据可能仍是明文。\n\n## 防得住什么，防不住什么\n\nNIST 指出，设备未启动且要求启动前认证时，信息才受到全盘加密的保护。系统一旦解锁，对运行中的程序而言文件就是明文，木马、勒索软件和远程入侵都不受影响；从磁盘复制到网盘、U 盘的文件也不再受它保护。\n\n最现实的风险其实是把自己锁在门外。开启前应确认恢复密钥已存放在别处，并照常备份。\n\n## 参考\n\n- [NIST SP 800-111：终端设备存储加密指南](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-111.pdf)\n- [Microsoft Learn：BitLocker](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/)\n- [cryptsetup 与 LUKS 项目](https://gitlab.com/cryptsetup/cryptsetup)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "kernel_os",
+  "popular": 52
+}

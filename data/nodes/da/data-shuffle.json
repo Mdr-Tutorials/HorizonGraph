@@ -1,0 +1,42 @@
+{
+  "id": "data-shuffle",
+  "name": "Data Shuffle",
+  "aliases": [
+    "数据混洗",
+    "Shuffle",
+    "数据洗牌",
+    "Shuffle 阶段"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "big-data-ecosystem"
+  ],
+  "domains": [
+    "data-engineering",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-engineering-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "hash-function",
+      "context": "默认做法是对键取哈希值再对分区数取模，使相同的键必定落到同一分区。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "data-skew",
+      "context": "先明白相同的键会被送往同一分区，才能理解热点键为何压垮单个任务。"
+    }
+  ],
+  "summary": "分布式计算中按键跨节点重新分配数据的过程。",
+  "description": "要统计每个用户的订单总额，同一用户的记录却分散在一百台机器上。每台机器只能算出局部结果，必须先把同一用户的数据集中到一处。这种按键在节点之间重新分发数据的操作就是数据混洗，分组聚合、大表连接、全局排序和去重都可能触发它。\n\n## 过程\n\n上游任务根据键决定每条记录的去向，常见规则是哈希取模，全局排序则按键的范围划分。数据先按目标分区写到本地，下游任务再到各上游节点拉取自己那一份，随后合并或排序。上游有 M 个任务、下游有 R 个分区时，最多要传 M×R 份小块。\n\n## 为什么它常是瓶颈\n\n混洗同时占用磁盘、网络、内存和序列化时间，而且下游通常要等上游写完。Spark 文档直接称之为复杂而昂贵的操作。常用的减负办法有：\n\n- 传输前先在本地做部分聚合，例如 MapReduce 的 Combiner；\n- 小表连接大表时，把小表广播到各节点，避免搬动大表；\n- 尽早过滤行和列；\n- 让数据事先按常用连接键分好区。\n\n中文里“洗牌”容易引起误会。它不会随机打乱顺序，目的恰好是让相关数据按规则聚到一起；随机排列一个数组用的是 Fisher-Yates 算法，训练神经网络时打乱样本也是另一件事。\n\n## 参考\n\n- [Apache Spark：RDD 编程指南（Shuffle operations）](https://spark.apache.org/docs/latest/rdd-programming-guide.html)\n- [Google：MapReduce 论文（OSDI 2004，分区函数与 Combiner）](https://static.googleusercontent.com/media/research.google.com/en//archive/mapreduce-osdi04.pdf)\n- [AWS：优化 Spark 的 shuffle](https://docs.aws.amazon.com/prescriptive-guidance/latest/tuning-aws-glue-for-apache-spark/optimize-shuffles.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 40
+}

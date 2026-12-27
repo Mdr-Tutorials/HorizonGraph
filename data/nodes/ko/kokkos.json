@@ -1,0 +1,57 @@
+{
+  "id": "kokkos",
+  "name": "Kokkos",
+  "aliases": [
+    "Kokkos 性能可移植编程库",
+    "Kokkos Core",
+    "Kokkos C++ Performance Portability Programming Ecosystem"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "native-cpp-ecosystem",
+    "gpu-computing"
+  ],
+  "domains": [
+    "high-performance-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "systems-and-networking-library"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "cpp-20",
+      "context": "当前版本要求编译器支持 C++20 或更新标准。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cuda",
+      "context": "在 NVIDIA GPU 上以 CUDA 作为执行后端，把同一份并行代码编译为 GPU 内核。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "openmp",
+      "context": "在多核 CPU 上可选 OpenMP 作为执行后端，承担循环的线程级并行。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sycl",
+      "context": "提供 SYCL 后端，用来覆盖以 SYCL 编程的加速器。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "linux-foundation",
+      "context": "项目自述为 Linux 基金会项目，由基金会承接开放治理。"
+    }
+  ],
+  "summary": "让同一份 C++ 并行代码跑在不同 CPU 与 GPU 上的编程库。",
+  "description": "超级计算机的节点差异很大：有的只有多核 CPU，有的配 NVIDIA、AMD 或 Intel 的加速器，各家又有自己的编程接口。科学计算程序往往要用几十年，为每种硬件重写一遍并不现实。Kokkos 在 C++ 里提供一层抽象，程序员写一次并行算法，编译时再选择后端，目前支持 CUDA、HIP、SYCL、HPX、OpenMP 和 C++ 线程。\n\n## 两组核心抽象\n\n执行空间描述“代码在哪里跑”，例如一组 CPU 核或一块 GPU；内存空间描述“数据放在哪里”，例如主存或显存。并行操作以 `parallel_for`、`parallel_reduce`、`parallel_scan` 的形式派发到某个执行空间。数据放在名为 `View` 的多维数组里，它的内存布局可以随后端改变：CPU 适合让一个线程连续访问一行，GPU 则常需要相反的排列。布局与算法分离，是它兼顾可移植与性能的关键。\n\n## 使用时要注意\n\n派发是异步的，`parallel_for` 可能在工作完成前就返回，测时间前要先调用 `fence()`。主存与显存之间的数据搬运也需要程序员明确安排。\n\nKokkos 处理的是单个节点内部的并行，跨节点通信仍要配合 MPI 之类的工具。可移植也不等于自动最优，针对具体机器的调优依然存在，只是范围缩小了。\n\n## 参考\n\n- [Kokkos 官方仓库：README](https://github.com/kokkos/kokkos)\n- [Kokkos 编程指南：Introduction](https://kokkos.org/kokkos-core-wiki/ProgrammingGuide/Introduction.html)\n- [Kokkos 编程指南：Machine Model](https://kokkos.org/kokkos-core-wiki/ProgrammingGuide/Machine-Model.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://kokkos.org/",
+  "abstraction_level": "framework_library",
+  "popular": 14
+}

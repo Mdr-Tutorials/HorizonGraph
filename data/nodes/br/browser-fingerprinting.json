@@ -1,0 +1,53 @@
+{
+  "id": "browser-fingerprinting",
+  "name": "Browser Fingerprinting",
+  "aliases": [
+    "浏览器指纹",
+    "浏览器指纹识别",
+    "Browser Fingerprint"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "browser-engine-ecosystem",
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "privacy-and-compliance",
+    "web-development",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "privacy-compliance-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "canvas-2d",
+      "context": "让浏览器绘制同一段文字或图形再读回像素，不同软硬件组合的结果会有细微差别。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "webgl",
+      "context": "可读取显卡厂商与渲染器名称，也可比较三维场景的渲染结果。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "shannon-entropy",
+      "context": "用熵的比特数衡量一组特征能把用户区分到多细。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "third-party-cookie",
+      "context": "两者都能跨站识别用户，指纹不需要在用户设备上存放标识。"
+    }
+  ],
+  "summary": "综合浏览器和设备的可观察特征来识别或重新识别用户的技术。",
+  "description": "清空 Cookie、换上无痕窗口，网站还是可能认出你。原因在于浏览器会透露许多细节：版本、语言、时区、屏幕尺寸、已装字体、显卡型号。单看哪一项都很普通，组合起来却可能相当少见，这个组合就是“指纹”。\n\n## 被动与主动\n\n- 被动方式只看请求本身，例如 User-Agent 等请求头和 IP 地址，用户端看不出痕迹。\n- 主动方式在页面中运行脚本，读取窗口大小、枚举字体，或让 Canvas、WebGL 画图后比较结果。这类行为原则上可以被检测到。\n\n## 能认得多准\n\n电子前哨基金会 2010 年的研究收集了测试网站访客的浏览器，估计指纹分布至少含 18.1 比特的熵，也就是随机抽一个浏览器，预计至多每 28.7 万个其他浏览器中有一个与它相同。样本来自主动参加测试的人，浏览器环境也早已变化，这个数字不宜直接套用到今天。指纹还会随升级而改变，追踪者需要推断新旧指纹是否属于同一人。\n\n## 用途与防护\n\n它也被用于安全目的，例如辅助验证用户身份。争议在于过程不透明，用户又难以清除。\n\n防护大致有两条路：让大家看起来一样，如 Tor 浏览器；或让结果不断变化，如 Brave。随意安装小众扩展、单独伪造 User-Agent 可能适得其反，因为罕见的组合更容易被认出。W3C 的指南也承认，单靠技术手段完全消除指纹识别并不现实。\n\n## 参考\n\n- [W3C：Mitigating Browser Fingerprinting in Web Specifications](https://www.w3.org/TR/fingerprinting-guidance/)\n- [EFF：How Unique Is Your Web Browser?（PDF）](https://coveryourtracks.eff.org/static/browser-uniqueness.pdf)\n- [Laperdrix 等：Browser Fingerprinting: A survey](https://arxiv.org/abs/1905.01051)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 38
+}

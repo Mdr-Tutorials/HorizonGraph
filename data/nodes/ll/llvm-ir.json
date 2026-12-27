@@ -1,0 +1,48 @@
+{
+  "id": "llvm-ir",
+  "name": "LLVM IR",
+  "display_primary": "LLVM IR",
+  "display_secondary": "LLVM 中间表示",
+  "aliases": [
+    "LLVM 中间表示",
+    "LLVM Intermediate Representation",
+    "LLVM 位码",
+    "LLVM Bitcode",
+    "LLVM 汇编语言"
+  ],
+  "type": "format",
+  "ecosystems": [
+    "llvm-ecosystem"
+  ],
+  "domains": [
+    "compilers"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "format"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "llvm"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "ir"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ssa",
+      "context": "虚拟寄存器只赋值一次，分支汇合处用 phi 指令选择来源值。"
+    }
+  ],
+  "summary": "LLVM 各阶段共用的带类型、静态单赋值形式的中间表示。",
+  "description": "LLVM IR 是 LLVM 编译框架里各部分共同使用的程序表示。不同语言的前端把源码翻译成它，优化器在它上面改写，后端再把它变成各种处理器的机器码。这样，新增一种语言或一种芯片时，不必为每对组合单独写编译器。\n\n## 形态\n\n它像一种低层语言：有函数、基本块和带类型的指令，寄存器数量不限。每个虚拟寄存器只被赋值一次，即采用静态单赋值形式，便于追踪一个值从哪里来。同一份 IR 有三种等价形态：\n\n- 编译器内存中的数据结构；\n- 磁盘上的位码，适合快速装载；\n- 人可以阅读的文本，常见扩展名为 `.ll`。\n\n## 不要当成稳定的发行格式\n\n- 文本形式没有向后兼容的承诺，不同版本的语法可能变化。位码的保证强一些，当前 LLVM 仍支持读取 3.0 以来的位码。\n- 它也不等于可移植字节码。前端生成 IR 时，往往已经写入目标平台的数据布局和类型大小，换一个平台未必能直接使用。\n- LLVM 是整个项目，LLVM IR 是其中的表示；MLIR 则是另一套可以定义多层表示的基础设施，常把结果继续降低到 LLVM IR。\n\n## 参考\n\n- [LLVM Language Reference Manual](https://llvm.org/docs/LangRef.html)\n- [LLVM Developer Policy：IR Backwards Compatibility](https://llvm.org/docs/DeveloperPolicy.html)\n- [LLVM Bitcode File Format](https://llvm.org/docs/BitCodeFormat.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "official_site": "https://llvm.org/docs/LangRef.html",
+  "abstraction_level": "runtime_vm",
+  "popular": 48
+}

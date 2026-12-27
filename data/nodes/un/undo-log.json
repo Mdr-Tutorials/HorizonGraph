@@ -1,0 +1,36 @@
+{
+  "id": "undo-log",
+  "name": "Undo Log",
+  "aliases": [
+    "回滚日志",
+    "撤销日志",
+    "Undo 日志",
+    "InnoDB Undo Log"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "domains": [
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "redo-log",
+      "context": "InnoDB 中普通表的回滚日志本身也受重做日志保护，崩溃后先恢复它，再据此撤销未提交事务。"
+    }
+  ],
+  "summary": "保存数据修改前信息、用于回滚事务和提供旧版本的日志。",
+  "description": "事务执行到一半可能因为报错、死锁或用户主动放弃而需要撤销，数据库得知道每一行原来是什么样子。回滚日志保存的就是撤销所需的信息：在 InnoDB 里，每条记录说明怎样撤回某个事务对一条聚簇索引记录所做的最近一次修改。\n\n## 两种用途\n\n第一是回滚。执行 ROLLBACK 时按记录还原；崩溃重启后，数据库先重放重做日志，再用回滚日志撤掉没有提交的事务。\n\n第二是一致性读。InnoDB 给每行附加一个回滚指针，指向对应的回滚记录。别的事务若需要看到较早的版本，就顺着指针把旧内容重建出来，读操作因此不必等待写操作释放锁。Oracle 也用类似的 undo 数据提供读一致性，并在此基础上支持闪回查询。\n\n## 为什么长事务有害\n\n插入产生的回滚记录在提交后即可丢弃；更新和删除产生的记录却要保留到没有任何快照还需要它们为止，之后由后台的 purge 操作清理。被删除的行也要等到这时才会真正移除。一个长时间不结束的事务，哪怕只做查询，也会阻止清理，使回滚表空间不断膨胀。\n\n它和重做日志方向相反：重做日志让已提交的修改不丢，回滚日志让未提交的修改不留。两者需要配合，不能互相代替。\n\n## 参考\n\n- [MySQL 8.4 参考手册：Undo Logs](https://dev.mysql.com/doc/refman/8.4/en/innodb-undo-logs.html)\n- [MySQL 8.4 参考手册：InnoDB 多版本机制](https://dev.mysql.com/doc/refman/8.4/en/innodb-multi-versioning.html)\n- [Oracle Database 19c 管理指南：Managing Undo](https://docs.oracle.com/en/database/oracle/oracle-database/19/admin/managing-undo.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "runtime_vm",
+  "popular": 27
+}

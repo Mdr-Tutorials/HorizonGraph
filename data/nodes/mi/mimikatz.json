@@ -1,0 +1,42 @@
+{
+  "id": "mimikatz",
+  "name": "Mimikatz",
+  "display_primary": "Mimikatz",
+  "display_secondary": "Windows 凭据提取工具",
+  "aliases": [
+    "Mimikatz 凭据提取工具"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "cybersecurity-ecosystem",
+    "windows-ecosystem"
+  ],
+  "domains": [
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "security-and-network-tool"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "windows",
+      "context": "面向 Windows 的认证组件与凭据存储设计，在该系统上编译运行。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "pass-the-hash",
+      "context": "支持直接用已取得的口令哈希发起认证，演示不知道明文也能冒用身份。"
+    }
+  ],
+  "summary": "研究 Windows 凭据安全的开源工具，也常被攻击者滥用。",
+  "description": "Mimikatz 是法国安全研究者 Benjamin Delpy 编写的开源工具，最初是他学习 C 语言、试验 Windows 安全机制的作品。它让人们看到一个现实问题：Windows 为了让用户免于反复输入密码，会在内存中保留登录凭据，而拿到足够高权限的程序有可能把这些凭据读出来。\n\n## 原理\n\nWindows 的本地安全机构（LSA）由 LSASS 进程承载，负责验证登录并保管会话凭据，其中可能包含口令哈希、Kerberos 票据，某些旧配置下甚至有明文口令。Mimikatz 理解这些数据在内存中的组织方式，因而能够解析它们。攻击者得手后，可以用哈希或票据冒充用户登录其他机器，所以它常出现在入侵的横向移动阶段。渗透测试人员则用它证明同样的风险。\n\n## 防护思路\n\n- 启用 Credential Guard，借助虚拟化把凭据放进与操作系统隔离的环境。\n- 打开 LSA 保护，阻止未受保护的进程读取该进程内存或注入代码。\n- 限制管理员权限，避免高权限账号登录普通终端。\n- 监控对 LSASS 的异常访问。\n\n运行它通常需要先取得本机高权限，因此它不是突破边界的漏洞利用程序，而是放大已有入侵后果的工具。杀毒软件会拦截常见版本，但改写后的变种仍可能绕过特征匹配。\n\n## 参考\n\n- [GitHub：gentilkiwi/mimikatz](https://github.com/gentilkiwi/mimikatz)\n- [Microsoft Learn：Credential Guard 概述](https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/)\n- [Microsoft Learn：配置 LSA 附加保护](https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/configuring-additional-lsa-protection)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://github.com/gentilkiwi/mimikatz",
+  "abstraction_level": "application_tool",
+  "popular": 26
+}

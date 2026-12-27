@@ -1,0 +1,42 @@
+{
+  "id": "benders-decomposition",
+  "name": "Benders Decomposition",
+  "aliases": [
+    "Benders 分解",
+    "本德斯分解",
+    "Benders 分解算法",
+    "L-Shaped Method"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "enterprise_industry"
+  ],
+  "domains": [
+    "operations-research",
+    "mathematical-optimization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "optimization-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "linear-programming",
+      "context": "子问题是线性规划，它的对偶解提供了返回主问题的割系数。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cutting-plane-method",
+      "context": "不断向主问题加入最优性割与可行性割，逐步逼近子问题的成本函数。"
+    }
+  ],
+  "summary": "固定少数关键变量，把大型优化问题拆成主问题与子问题交替求解。",
+  "description": "有些大模型只被少数变量“缠”在一起。以建厂为例，一旦确定在哪些地点建厂，剩下的运输安排就变得容易，甚至能拆成互不相干的几块。Benders 分解利用这种结构：主问题只管关键变量，其余变量留给子问题。J. F. Benders 于 1962 年发表了这一方法，最初针对混合变量的规划问题。\n\n## 两边怎样对话\n\n1. 主问题给出一组关键变量的取值，并对子问题的成本作乐观估计。\n2. 固定这组取值，求解子问题。\n3. 若子问题无解，生成可行性割，告诉主问题这类取值不可行；若有解，用对偶解生成最优性割，修正过低的成本估计。\n4. 带着新割重新求解主问题。\n\n以最小化为例，主问题给出下界，已找到的完整方案给出上界，两者足够接近就停止。割只在需要时加入，不必一开始就列出全部约束。\n\n在两阶段随机规划中，第一阶段决策固定后，每个情景成为独立的子问题，可以并行求解，这种用法又称 L 形方法。\n\n## 适用条件\n\n经典形式要求子问题是线性规划，因为割来自对偶理论；其他情况需要推广版本。关键变量若选得不好，主问题会很弱，可能要反复很多轮，未必比直接交给求解器更快。列生成同样按需扩充模型，不过它添加的是变量，Benders 分解添加的是约束。\n\n## 参考\n\n- [Murphy：Benders, Nested Benders and Stochastic Programming: An Intuitive Introduction](https://arxiv.org/abs/1312.3158)\n- [IBM CPLEX 文档：Benders algorithm](https://www.ibm.com/docs/en/icos/22.1.1?topic=optimization-benders-algorithm)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 10
+}

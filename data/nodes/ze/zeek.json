@@ -1,0 +1,43 @@
+{
+  "id": "zeek",
+  "name": "Zeek",
+  "aliases": [
+    "Zeek 网络安全监控工具",
+    "Bro",
+    "Bro 网络监控系统"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "cybersecurity-ecosystem",
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "security-and-network-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "nids",
+      "context": "旁路分析网络流量并用脚本识别可疑行为，不以特征匹配为主要手段。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "libpcap",
+      "context": "在构建与采集网络数据包时使用 libpcap 库。"
+    }
+  ],
+  "summary": "被动分析网络流量并生成结构化日志的开源监控工具。",
+  "description": "Zeek 是一款被动的网络流量分析工具。它监听流量副本，把海量数据包整理成便于查询的日志：谁连了谁，访问了哪个网址，查询了什么域名，出示了哪张证书。保存全部原始数据包代价很高，只留告警又缺少上下文，Zeek 取的是中间位置，记录体积小而细节足够调查使用。\n\n## 两层结构\n\n事件引擎负责解析协议，把数据包归纳为中立的事件，例如“出现一次 HTTP 请求”，不作好坏判断。脚本解释器再执行用 Zeek 自有语言编写的脚本，决定如何记录、是否告警。脚本能跨连接保存状态，因此可以表达“短时间内多次登录失败”这类需要前后关联的逻辑。默认日志本身也由脚本生成，使用者可以改写。流量很大时，可以用集群把流量分给多个节点处理。\n\n## 改名\n\n它由 Vern Paxson 于 1995 年在劳伦斯伯克利国家实验室写成，原名 Bro，取自奥威尔作品中的“老大哥”，提醒人们监控伴随着侵犯隐私的可能。由于这个词后来带上了不好的联想，项目在 2018 年改名 Zeek，2019 年的 3.0 版是首个使用新名的版本。旧文献里的 Bro 就是它。\n\n## 边界\n\nZeek 不能直接阻断流量，只能通过脚本通知其他设备。它不擅长逐字节的特征匹配，官方建议有这类需求时使用 Snort 或 Suricata；需要逐帧查看细节则应使用 Wireshark。\n\n## 参考\n\n- [Zeek Docs：What Is Zeek?](https://docs.zeek.org/en/master/about/what.html)\n- [Zeek Docs：Architecture](https://docs.zeek.org/en/master/about/architecture.html)\n- [Zeek Docs：History](https://docs.zeek.org/en/master/about/history.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://zeek.org/",
+  "abstraction_level": "application_tool",
+  "popular": 28
+}

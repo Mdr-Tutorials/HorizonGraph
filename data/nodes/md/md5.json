@@ -1,0 +1,48 @@
+{
+  "id": "md5",
+  "name": "MD5",
+  "aliases": [
+    "MD5 消息摘要算法",
+    "消息摘要算法第五版",
+    "MD5 Message-Digest Algorithm",
+    "Message Digest 5"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "cryptography-pki-ecosystem"
+  ],
+  "domains": [
+    "cryptography",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "supply-chain-specification"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "cryptographic-hash-function",
+      "context": "按该类函数设计，但抗碰撞性已被攻破，不再满足安全要求。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "ronald-rivest",
+      "context": "由他设计，并由他撰写 RFC 1321 公布算法说明。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "sha-2",
+      "context": "在签名、证书和新协议设计中，应以 SHA-256 等算法取代 MD5。"
+    }
+  ],
+  "summary": "输出 128 位摘要的哈希算法，抗碰撞性已破，不可用于签名等安全用途。",
+  "description": "MD5 把任意长度的数据压缩成 128 位的摘要，通常写成 32 个十六进制字符。它由罗纳德·李维斯特设计，1992 年以 RFC 1321 发布，曾长期用于签名、证书和文件校验。\n\n## 安全性已经被破坏\n\n合格的密码学哈希应当让人找不到两份摘要相同的不同内容，也就是抗碰撞。MD5 已经做不到：\n\n- 2004 年，王小云等人公布了实际的 MD5 碰撞。\n- 几年之内，在普通个人电脑上找到一对碰撞只需几十秒甚至更短。\n- 2009 年发表的研究利用选择前缀碰撞，伪造出一张看似由正规机构签发的中间证书，证明攻击可以落到真实系统上。\n\nRFC 6151 因此明确：凡是需要抗碰撞的场合，如数字签名，不得再使用 MD5。\n\n## 还剩什么用途\n\n目前仍没有实用的方法能从摘要反推原文，已知最好的原像攻击也只比穷举略快。所以它可以用来发现传输或存储中的偶然损坏，也有人用作非安全的去重键。但若担心有人蓄意替换文件，核对 MD5 就没有意义，应改用 SHA-256 或数字签名。\n\n## 两个误解\n\n- “MD5 加密”是错误说法。它没有密钥，也不能解密；所谓在线解密，是在查事先算好的对照表。\n- 不要用它保存密码。问题不只在碰撞，更在于它太快，攻击者可以高速试猜。应使用 Argon2id、bcrypt 等专用算法。\n\n## 参考\n\n- [RFC 1321：The MD5 Message-Digest Algorithm](https://datatracker.ietf.org/doc/html/rfc1321)\n- [RFC 6151：MD5 与 HMAC-MD5 的安全考虑](https://datatracker.ietf.org/doc/html/rfc6151)\n- [Stevens 等：MD5 选择前缀碰撞与伪造 CA 证书](https://eprint.iacr.org/2009/111)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.rfc-editor.org/info/rfc1321",
+  "abstraction_level": "runtime_vm",
+  "popular": 58
+}

@@ -1,0 +1,56 @@
+{
+  "id": "kube-apiserver",
+  "name": "kube-apiserver",
+  "aliases": [
+    "Kubernetes API 服务器",
+    "Kubernetes API Server",
+    "K8s API Server"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "kubernetes-ecosystem",
+    "cloud_native"
+  ],
+  "domains": [
+    "containerization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "kubernetes-control-plane"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "rest",
+      "context": "以 REST 操作对外提供集群对象的读写接口。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "etcd",
+      "context": "通过校验的集群对象写入 etcd 持久保存。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "rbac",
+      "context": "可启用 RBAC 授权模块，判断请求者能否对某类资源执行某个操作。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "tls",
+      "context": "默认在受 TLS 保护的端口上接受客户端和集群组件的连接。"
+    }
+  ],
+  "summary": "Kubernetes 控制平面的 API 入口，校验并保存集群对象。",
+  "description": "无论是用户敲 kubectl、调度器给 Pod 选节点，还是 kubelet 上报状态，最终都要经过 kube-apiserver。它是 Kubernetes 控制平面的前端，也是各组件交换信息的中心：组件之间大多不直接互相调用，而是读写同一套 API 对象。\n\n一个写请求会依次通过几道关卡。先是认证，确认来者是谁；再是授权，判断能不能做这件事；然后是准入控制，可以补默认值、改写或拒绝对象；最后校验格式并写入存储。读请求不经过准入控制。认证失败返回 401，授权失败返回 403，排查权限问题时可以据此判断卡在哪一步。\n\n它本身不启动容器，也不决定 Pod 放在哪里。提交 Deployment 得到“已创建”的回应，只表示期望状态已被记录，后续工作由控制器、调度器和 kubelet 异步完成，所以命令成功不等于应用已经可用。\n\nkube-apiserver 可以横向扩展，部署多个实例并在前面放负载均衡器。由于它掌握整个集群的入口，生产环境应限制网络访问范围，并谨慎分配高权限凭据。\n\n## 参考\n\n- [Kubernetes：kube-apiserver 参考](https://kubernetes.io/docs/reference/command-line-tools-reference/kube-apiserver/)\n- [Kubernetes：控制对 Kubernetes API 的访问](https://kubernetes.io/docs/concepts/security/controlling-access/)\n- [Kubernetes：集群架构](https://kubernetes.io/docs/concepts/architecture/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://kubernetes.io/docs/reference/command-line-tools-reference/kube-apiserver/",
+  "abstraction_level": "framework_library",
+  "popular": 28
+}

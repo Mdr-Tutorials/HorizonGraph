@@ -1,0 +1,43 @@
+{
+  "id": "log4shell",
+  "name": "Log4Shell",
+  "aliases": [
+    "Log4Shell 漏洞",
+    "CVE-2021-44228",
+    "Log4j 远程代码执行漏洞",
+    "Log4j2 漏洞",
+    "Log4j 漏洞"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cybersecurity-ecosystem",
+    "jvm-ecosystem"
+  ],
+  "domains": [
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "remote-code-execution",
+      "context": "攻击者只要能影响日志内容，就可能让受影响的 Java 应用加载并执行其代码。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ldap",
+      "context": "漏洞触发时，日志库会经 JNDI 向攻击者控制的 LDAP 等端点发起查询，并处理返回内容。"
+    }
+  ],
+  "summary": "Java 日志库 Log4j 2 的远程代码执行漏洞，即 CVE-2021-44228。",
+  "description": "Log4Shell 是 Apache Log4j 2 中的一个远程代码执行漏洞，编号 CVE-2021-44228。2021 年 12 月 9 日漏洞细节已在网上流传，次日官方公布编号并发布修复版本。它的 CVSS 基础分为满分 10.0：利用难度低，不需要权限，也不需要用户交互。\n\n## 成因\n\nLog4j 2 支持在日志文本里做“查找替换”，其中一种查找会通过 Java 的 JNDI 接口访问外部目录服务。受影响版本在处理日志消息和参数时也会执行这种替换，又没有限制可访问的端点。应用常把用户名、请求头等外部输入写进日志，于是一段看似普通的文本就能让服务器向攻击者的 LDAP 等服务发起查询，并加载其代码。\n\n## 经过与修复\n\n阿里云安全团队的一名工程师于 2021 年 11 月 24 日向 Apache 软件基金会报告。首个修复版本是 2.15.0，但随后发现它在某些非默认配置下不完整，另编号 CVE-2021-45046。此后又有几个相关漏洞陆续被修补，其中 CVE-2021-44832 仍影响 2.17.0，所以 Java 8 及以上用户应至少升级到 2.17.1。\n\n## 影响为何持久\n\nLog4j 常作为间接依赖藏在其他组件或商业软件中，使用者未必知道自己装了它。美国网络安全审查委员会 2022 年把它称为“地方病式”的漏洞，预计有漏洞的实例还会存在多年。\n\n受影响的是 log4j-core；只使用 log4j-api 的应用不受此漏洞影响。Log4j 1 没有查找功能，但已停止维护，并有其他漏洞。\n\n## 参考\n\n- [Apache Logging Services：安全公告](https://logging.apache.org/security.html)\n- [美国网络安全审查委员会：2021 年 12 月 Log4j 事件审查报告](https://www.cisa.gov/sites/default/files/publications/CSRB-Report-on-Log4-July-11-2022_508.pdf)\n- [CISA AA21-356A：缓解 Log4Shell 及相关漏洞](https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-356a)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 42
+}

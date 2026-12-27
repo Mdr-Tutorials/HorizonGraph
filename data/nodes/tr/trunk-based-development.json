@@ -1,0 +1,39 @@
+{
+  "id": "trunk-based-development",
+  "name": "Trunk-Based Development",
+  "abbreviation": "TBD",
+  "aliases": [
+    "主干开发",
+    "基于主干的开发",
+    "主干开发模式"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "devops_tooling",
+    "cicd-ecosystem"
+  ],
+  "domains": [
+    "devops",
+    "software-process"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "version-control-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "feature-toggle",
+      "context": "未完成的功能以开关关闭后照常合入主干，不必另留长期分支。"
+    }
+  ],
+  "summary": "开发者把小批改动频繁合入唯一主干，不保留长期开发分支的协作方式。",
+  "description": "主干开发是一种分支策略：所有人围绕同一条主干（trunk，在 Git 里通常叫 main）工作，把任务切成小块，至少每天合入一次。它针对的是长期分支的通病，即各自开发几周后再汇合，冲突多、测试重，还常常需要冻结代码。\n\n## 怎样做到\n\n它并不禁止分支。小团队可以直接提交到主干；人数多一些时，用短分支承载评审和自动检查（按 DORA 的描述，通常只存在几个小时），通过后立即合入。需要发布时，可以从主干切出发布分支做收尾，也可以直接从主干发布。\n\n频繁合入要求主干始终可用，因此离不开几项配套：提交前后运行的快速自动化测试，构建一旦变红就优先修复或回退，以及用功能开关把未完成的功能藏起来。评审也要及时，请求排队好几天，短分支就会变成长分支。\n\n## 依据与争议\n\nDORA 根据 2016、2017 年的调查数据指出，活跃分支不超过三条、每天至少合并一次、没有代码冻结期的团队，软件交付表现更好。这是调查中的相关性，不能理解为改了分支策略绩效就会提升。\n\n测试薄弱的团队贸然采用，只会让主干经常处于不可用状态。需要同时长期维护多个已发布版本的产品，也可能仍要保留版本分支。它是持续集成的必要做法，但不是全部：持续集成还要求每次合入都有自动构建和测试把关。\n\n## 参考\n\n- [DORA：Trunk-based development](https://dora.dev/capabilities/trunk-based-development/)\n- [Trunk Based Development 站点：Introduction](https://trunkbaseddevelopment.com/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "official_site": "https://trunkbaseddevelopment.com/",
+  "abstraction_level": "application_tool",
+  "popular": 30
+}

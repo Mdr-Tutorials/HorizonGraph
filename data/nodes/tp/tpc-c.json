@@ -1,0 +1,46 @@
+{
+  "id": "tpc-c",
+  "name": "TPC-C",
+  "aliases": [
+    "TPC-C 事务基准",
+    "TPC Benchmark C",
+    "TPCC"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "domains": [
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "specification"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "benchmark",
+      "context": "以书面规范规定负载、数据规模、运行规则和报告要求，供不同系统按同一标准测试。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "throughput",
+      "context": "主要指标 tpmC 统计每分钟完成的新订单事务数。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "acid",
+      "context": "规范要求被测系统满足事务的四项性质，并规定相应的验证测试。"
+    }
+  ],
+  "summary": "TPC 制定的联机事务处理基准，以每分钟新订单数衡量吞吐。",
+  "description": "TPC-C 是事务处理性能委员会（TPC）制定的联机事务处理（OLTP）基准，1992 年 7 月获批。厂商各用各的程序测速，结果无法比较；TPC-C 的办法是只规定负载和规则，不限定硬件与数据库，谁都可以按规范实现并提交完整的披露报告。\n\n## 模拟的业务\n\n规范描述一家批发供应商：若干仓库，每个仓库服务十个销售区，每个区有三千名顾客。终端操作员执行五种事务：新订单、付款、查询订单状态、发货和检查库存。系统越强，需要配置的仓库和终端也越多，不能只在一小份数据上反复刷高分。\n\n付款事务至少占 43%，后三种各至少占 4%，新订单不设下限，因为它的完成速度就是结果。指标 tpmC 表示在同时运行其他事务、且满足响应时间要求的前提下，每分钟完成多少笔新订单。正式结果还要同时给出每 tpmC 的价格和系统可购买的日期。\n\n## 看到数字时要问什么\n\n许多开源工具实现的是“类 TPC-C”负载，可能省略思考时间或审计步骤，得到的数字不能与 TPC 公布的正式结果直接比较。规范本身也提醒，TPC-C 结果只能与同一修订版的 TPC-C 结果相比，不宜外推到其他负载。\n\n它衡量交易处理；考察复杂分析查询要用 TPC-H 或 TPC-DS。\n\n## 参考\n\n- [TPC：TPC-C 主页](https://www.tpc.org/tpcc/)\n- [TPC：Overview of the TPC-C Benchmark](https://www.tpc.org/tpcc/detail5.asp)\n- [TPC-C 标准规范 5.11（PDF）](https://www.tpc.org/tpc_documents_current_versions/pdf/tpc-c_v5.11.0.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.tpc.org/tpcc/",
+  "abstraction_level": "application_tool",
+  "popular": 38
+}

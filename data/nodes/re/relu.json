@@ -1,0 +1,44 @@
+{
+  "id": "relu",
+  "name": "ReLU",
+  "display_primary": "ReLU",
+  "display_secondary": "修正线性单元",
+  "abbreviation": "ReLU",
+  "aliases": [
+    "修正线性单元",
+    "线性整流函数",
+    "整流线性单元",
+    "Rectified Linear Unit"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "dl-framework-ecosystem"
+  ],
+  "domains": [
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "activation-function"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "sigmoid-function",
+      "context": "两者都可作隐藏层激活；ReLU 在正半轴斜率恒为 1，不会像 Sigmoid 那样在两端饱和。"
+    }
+  ],
+  "summary": "负数归零、正数原样输出的神经网络激活函数。",
+  "description": "ReLU 的定义只有一行：f(x) = max(0, x)。输入为正时原样通过，为负时输出 0。把它放在线性层之后，网络就能用许多段直线拼出复杂的非线性关系。\n\n## 为什么常用\n\nSigmoid 和 Tanh 在输入绝对值较大时趋于平坦，导数接近 0，多层相乘后梯度容易衰减。ReLU 在正区间的导数恒为 1，不会因饱和而压缩梯度；计算也只需一次比较，不用算指数。Nair 与 Hinton 在 2010 年把它用于受限玻尔兹曼机，Glorot 等人在 2011 年说明，使用整流单元的深层网络不做无监督预训练也能取得很好的监督学习效果，并会自然产生大量为 0 的稀疏激活。\n\n## 局限与变体\n\n负区间的导数为 0。如果一次过大的更新让某个神经元对所有样本都落在负区间，它就再也收不到梯度，这种现象称为“神经元死亡”，学习率过高时更容易出现。相应的改法是给负区间留一点斜率：\n\n- Leaky ReLU 使用很小的固定斜率，PyTorch 的默认值是 0.01。\n- PReLU 把这个斜率当作参数，与权重一起学习。\n\n这些变体并非在所有任务上都稳定优于 ReLU。另外，ReLU 在 0 点不可导，实现时约定取一个次梯度即可。它也不能消除一切梯度问题，权重初始化和网络结构同样重要。\n\n## 参考\n\n- [Glorot 等：Deep Sparse Rectifier Neural Networks](https://proceedings.mlr.press/v15/glorot11a.html)\n- [CS231n：常用激活函数与 ReLU 的优缺点](https://cs231n.github.io/neural-networks-1/)\n- [PyTorch：LeakyReLU](https://docs.pytorch.org/docs/2.9/generated/torch.nn.LeakyReLU.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 50
+}

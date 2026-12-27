@@ -1,0 +1,39 @@
+{
+  "id": "live-migration",
+  "name": "Live Migration",
+  "aliases": [
+    "虚拟机热迁移",
+    "热迁移",
+    "虚拟机在线迁移",
+    "实时迁移",
+    "动态迁移"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "virtualization-ecosystem",
+    "cloud_native"
+  ],
+  "domains": [
+    "virtualization",
+    "cloud-infrastructure"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "virtualization-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "page-table",
+      "context": "预拷贝阶段借页表写保护记录哪些内存页被改写，再重传这些脏页。"
+    }
+  ],
+  "summary": "把运行中的虚拟机移到另一台物理机，停顿极短。",
+  "description": "服务器要停机维护，上面的虚拟机却不能中断服务，热迁移就是为此准备的。它把一台正在运行的虚拟机连同内存、处理器状态一起搬到另一台主机，网络连接得以保持，使用者通常感觉不到变化。除了维护，它还用于均衡负载和腾空主机。\n\n难点在于内存一直在变。常见的预拷贝做法分几步：虚拟机继续运行，先把全部内存传到目标主机；随后反复传送这段时间内被改写的页；等剩余的脏页足够少，才短暂停机，传完最后一批页和处理器状态，在目标主机上恢复运行。2005 年 Clark 等人基于 Xen 的论文采用这一方案，测得的停机时间最低为 60 毫秒。\n\n如果内存改写速度超过网络传输速度，预拷贝就难以收敛。可以限制虚拟机的 CPU 速度，也可以改用后拷贝，即先在目标主机恢复运行，缺哪一页再取哪一页；代价是缺页会拖慢运行，中途断网可能迫使虚拟机重启。\n\n它的前提是两台主机的处理器特性和网络配置兼容。磁盘通常放在共享存储上，否则要连同磁盘一起迁移，耗时更长。热迁移是有计划的操作，源主机突然宕机时无法使用，那属于高可用要处理的情况。它也不是数据库在线迁移，后者搬的是数据和表结构。\n\n## 参考\n\n- [Clark 等：Live Migration of Virtual Machines（NSDI 2005 论文全文）](https://www.usenix.org/legacy/event/nsdi05/tech/full_papers/clark/clark.pdf)\n- [OpenStack Nova：Configure live migrations](https://docs.openstack.org/nova/latest/admin/configuring-migrations.html)\n- [Microsoft Learn：Hyper-V Live Migration Overview](https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/manage/live-migration-overview)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "kernel_os",
+  "popular": 34
+}

@@ -1,0 +1,46 @@
+{
+  "id": "template-metaprogramming",
+  "name": "Template Metaprogramming",
+  "abbreviation": "TMP",
+  "aliases": [
+    "模板元编程",
+    "C++ 模板元编程",
+    "TMP"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "programming-paradigm"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "metaprogramming",
+      "context": "借 C++ 模板的实例化过程，在编译期完成计算并生成类型与代码。"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "cpp",
+      "context": "依赖 C++ 的模板实例化与特化规则。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "recursion",
+      "context": "早期技法没有可变变量，循环要靠模板递归实例化来表达。"
+    }
+  ],
+  "summary": "利用 C++ 模板实例化，在编译期计算数值并生成类型的技法。",
+  "description": "C++ 模板本是为泛型容器和算法设计的。编译器在实例化模板时要做匹配、选择和递归展开，这个过程本身就足以充当一台解释器，于是可以写出“在编译时运行”的程序。埃尔温·翁鲁（Erwin Unruh）最早在标准委员会展示了这一点：他的程序让编译器在报错信息里列出质数。\n\n## 基本手法\n\n经典例子是阶乘：`Factorial<N>` 的值定义为 `N` 乘以 `Factorial<N-1>` 的值，再用特化给出 `N` 为 1 时的结果。递归代替循环，特化代替条件判断。在不限制递归深度的前提下，C++ 模板是图灵完备的；实际的编译器会设上限，标准建议至少支持 1024 层。\n\n## 用途\n\n除了提前算出常量，它还用于按类型选择实现、展开定长循环、检查模板参数是否满足要求。数值库和绑定库常借此免去运行时开销。\n\n## 代价与替代\n\n这类代码难写难懂，拖慢编译，报错冗长。《C++ Core Guidelines》建议只在确有必要时使用：求编译期数值改用 `constexpr` 函数，约束模板参数则用 C++20 的 concepts。它也不同于宏，模板受类型系统约束，宏只替换记号。\n\n## 参考\n\n- [cppreference：Template Metaprogramming](https://en.cppreference.com/w/cpp/language/template_metaprogramming.html)\n- [Todd Veldhuizen：Template Metaprograms](https://www.cs.rpi.edu/~musser/design/blitz/meta-art.html)\n- [C++ Core Guidelines：T.meta](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#ss-meta)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 36
+}

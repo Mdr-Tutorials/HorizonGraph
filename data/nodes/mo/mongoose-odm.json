@@ -1,0 +1,47 @@
+{
+  "id": "mongoose-odm",
+  "name": "Mongoose",
+  "aliases": [
+    "Mongoose 对象文档映射库",
+    "Mongoose ODM"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "node-js-ecosystem",
+    "database-ecosystem"
+  ],
+  "domains": [
+    "web-development",
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-data-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "schema-validation",
+      "context": "按模式中的类型与校验器，在保存文档之前检查字段。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "mongodb-database",
+      "context": "模式和模型最终都映射到 MongoDB 的集合与文档，离开该数据库无法使用。"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "nodejs",
+      "context": "官方说明以 Node.js 为主要运行环境，对 Deno 的支持仍标为 alpha。"
+    }
+  ],
+  "summary": "在 Node.js 中为 MongoDB 文档定义模式、校验和模型的对象建模库。",
+  "description": "MongoDB 允许同一集合里的文档结构各不相同，灵活的代价是应用代码难以确定某个字段是否存在、类型对不对。Mongoose 在应用这一侧补上约束：先用代码写出模式，再由它完成类型转换、校验和读写。\n\n## 模式、模型与文档\n\n一切从 Schema 开始，它对应一个集合，规定文档的字段、类型和默认值，也可以附带实例方法、索引与中间件。`mongoose.model()` 把模式编译成模型，查询和创建都通过模型进行，返回的文档对象带有变更跟踪等能力。`populate()` 能把字段里保存的引用替换成其他集合中的文档。\n\n## 几个容易踩的点\n\n- 校验默认挂在保存前的钩子上，并且最先执行，之后的保存前钩子再改动字段就不会被校验。\n- `unique` 选项用来建立唯一索引，不是校验器。\n- 启动时会为模式里声明的索引逐个调用创建命令，文档建议在生产环境关闭这一行为。\n- 只读查询可以加 `lean()`，直接返回普通对象，省去构造完整文档的开销。\n\n## 边界\n\n模式只约束经过 Mongoose 的写入，其他程序直接写库时不受它限制。即使经过 Mongoose，`updateOne()` 这类更新操作默认也不运行校验器，需要设置 `runValidators` 才会检查。它面向文档数据库，所以称为对象文档映射，与面向关系表的 ORM 有别；也与同名的嵌入式 Web 服务器库无关。\n\n## 参考\n\n- [Mongoose 文档：Schemas](https://github.com/Automattic/mongoose/blob/master/docs/guide.md)\n- [Mongoose 文档：Validation](https://github.com/Automattic/mongoose/blob/master/docs/validation.md)\n- [Mongoose 文档：Lean](https://github.com/Automattic/mongoose/blob/master/docs/tutorials/lean.md)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://mongoosejs.com/",
+  "abstraction_level": "framework_library",
+  "popular": 35
+}

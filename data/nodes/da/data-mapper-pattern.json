@@ -1,0 +1,31 @@
+{
+  "id": "data-mapper-pattern",
+  "name": "Data Mapper Pattern",
+  "aliases": [
+    "数据映射器模式",
+    "数据映射器",
+    "Data Mapper"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "domains": [
+    "software-design",
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "software-architecture"
+    }
+  ],
+  "summary": "用独立映射层搬运数据，使领域对象与数据库互不知情。",
+  "description": "对象有继承、有集合、有相互引用，关系表只有行、列和外键，两边的形状经常对不上。假如业务对象自己知道表结构，改表就要改对象，改对象又要改表。数据映射器在中间加一层，专门负责把数据搬来搬去。\n\n结果是领域对象里没有 SQL，也不知道数据库的存在；数据库自然也不认识对象。连映射器本身，领域层都不必知道。这样业务规则可以脱离数据库单独测试，对象模型和表结构也能各自演化。\n\n## 与 Active Record 模式对比\n\n- Active Record：一个对象对应一行，自己带着 save、find 等方法。写起来快，适合对象与表一一对应的应用。\n- 数据映射器：对象不负责保存自己，由外部的映射组件加载和写回。前期工作较多，业务逻辑复杂、两边结构差别大时更划算。\n\n两者都收录于 Martin Fowler 的《企业应用架构模式》。这里的 Active Record 指模式，Ruby on Rails 的 Active Record 库因采用它而得名。\n\n## 实际怎么用\n\n很少有人从零手写映射器，多半直接使用对象关系映射框架。PHP 的 Doctrine ORM 在文档中写明以该模式为核心，目标是把业务逻辑和持久化完全分开。即便如此，隔离也不会是绝对的：延迟加载何时触发查询、一次取出多少关联对象，仍会影响性能，开发者还是要看实际发出的 SQL。\n\n## 参考\n\n- [Martin Fowler：Data Mapper](https://martinfowler.com/eaaCatalog/dataMapper.html)\n- [Martin Fowler：Active Record](https://martinfowler.com/eaaCatalog/activeRecord.html)\n- [Doctrine ORM：Getting Started](https://www.doctrine-project.org/projects/doctrine-orm/en/current/tutorials/getting-started.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 25
+}

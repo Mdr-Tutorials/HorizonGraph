@@ -1,0 +1,53 @@
+{
+  "id": "compcert",
+  "name": "CompCert",
+  "aliases": [
+    "CompCert 可验证 C 编译器",
+    "CompCert C",
+    "CompCert 编译器"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "native-cpp-ecosystem",
+    "embedded-ecosystem"
+  ],
+  "domains": [
+    "formal-methods",
+    "compilers"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-and-build-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "compiler",
+      "context": "把 C 源程序经多种中间语言翻译为 ARM、PowerPC、RISC-V 与 x86 汇编代码。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "c",
+      "context": "接受 ISO C 语言的大部分内容，少数构造不支持或受限制。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "coq",
+      "context": "编译算法及其语义保持证明在 Rocq（原名 Coq）中编写并由机器检查。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "formal-verification",
+      "context": "对编译过程本身作数学证明，而不是只靠测试来发现错误编译。"
+    }
+  ],
+  "summary": "主要编译阶段附有机器检查证明的 C 语言编译器。",
+  "description": "编译器自己也会出错。源程序明明正确，生成的机器代码却可能不对，这叫错误编译。对飞行控制之类的软件，这会让源码层面的检查失去意义。CompCert 的做法是证明编译器：在 Rocq（原名 Coq）中写出编译算法，并证明生成的代码行为符合源程序的语义。\n\n## “已验证”覆盖到哪里\n\n证明的是语义保持性，范围从 CompCert C 的抽象语法树开始，到汇编代码的抽象语法树为止，包括各项优化和代码生成。手册估计约 90% 的编译算法得到证明，主要有下面几部分不在其中：\n\n- 调用外部预处理器展开宏和头文件；\n- 对源程序做类型检查和预先简化、得到 CompCert C 的过程（其中的语法分析器已有证明）；\n- 调用外部汇编器和链接器，生成目标文件与可执行文件的过程。\n\n保证也有前提。源程序若含未定义行为，定理并不承诺结果符合作者的意图；执行时间和内存占用也不属于被保证的行为。\n\n## 使用上的取舍\n\n它支持 C 的大部分内容，变长数组等构造除外。官方给出的数据是，在 64 位 ARM 上，生成代码的性能约为 GCC 一级优化的 90%。公开版本限于评估、研究、教学和个人用途，商业使用需向 AbsInt 购买许可，因此它不是自由软件。\n\n## 参考\n\n- [CompCert 用户手册：引言](https://compcert.org/man/manual001.html)\n- [CompCert C：编译器结构与限制](https://compcert.org/compcert-C.html)\n- [GitHub：AbsInt/CompCert](https://github.com/AbsInt/CompCert)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://compcert.org/",
+  "abstraction_level": "application_tool",
+  "popular": 18
+}

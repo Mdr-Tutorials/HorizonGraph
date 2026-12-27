@@ -1,0 +1,38 @@
+{
+  "id": "c10k-problem",
+  "name": "C10K Problem",
+  "aliases": [
+    "C10K 问题",
+    "C10K",
+    "万级并发连接问题",
+    "C10K 难题"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "tcp-ip-ecosystem",
+    "linux-gnu-ecosystem"
+  ],
+  "domains": [
+    "systems-programming",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "networking-concept"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "reactor-pattern",
+      "context": "先看清万级连接下一连接一线程的开销，才能理解事件分发模式的动机。"
+    }
+  ],
+  "summary": "单台服务器如何同时服务一万个客户端连接的问题。",
+  "description": "C10K 中的 C 一般理解为客户端或并发连接，10K 指一万。Dan Kegel 在同名网页中提出：硬件早已不是瓶颈，Web 服务器该能同时处理一万个客户端了。他举例说，1999 年繁忙的 FTP 站点 cdrom.com 就曾通过千兆以太网同时服务一万个客户端。\n\n## 难点在哪里\n\n当时常见的写法是每个连接占用一个进程或线程。连接很多但大多空闲时，线程栈占用的内存和调度开销仍会累积；改用 `select` 或 `poll` 时，每次调用又要把整批描述符重新检查一遍，绝大多数检查都没有结果。\n\n## 网页归纳的几条路线\n\n- 每个线程服务多个连接，配合非阻塞 I/O 与就绪通知，包括水平触发和状态变化通知，代表接口有 kqueue 与 epoll。\n- 每个线程服务多个连接，使用异步 I/O 与完成通知。\n- 继续一连接一线程，但依靠更高效的线程实现。\n- 把服务代码放进内核，或者把 TCP 协议栈移到用户态。\n\n## 今天怎么理解\n\n一万个连接对现代系统已不算难，这个词更多用来说明一类设计问题：资源消耗应当随活跃工作量增长，而不是随连接总数增长。它说的是同时保持的连接数，不是每秒请求数；一万个空闲长连接与每秒一万次请求，压力来源完全不同。\n\n## 参考\n\n- [Dan Kegel：The C10K problem](http://www.kegel.com/c10k.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

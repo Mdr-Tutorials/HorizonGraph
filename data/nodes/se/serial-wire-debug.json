@@ -1,0 +1,39 @@
+{
+  "id": "serial-wire-debug",
+  "name": "Serial Wire Debug",
+  "abbreviation": "SWD",
+  "aliases": [
+    "串行线调试接口",
+    "SWD",
+    "SWD 调试接口",
+    "SWD 接口"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "arm-ecosystem",
+    "embedded-ecosystem"
+  ],
+  "domains": [
+    "embedded-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "hardware-specification"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "arm-holdings",
+      "context": "接口协议由 Arm 在调试接口架构规范 ADI 中定义。"
+    }
+  ],
+  "summary": "Arm 定义的两线调试接口，用于下载程序和在线调试。",
+  "description": "串行线调试（SWD）是 Arm 在调试接口架构（ADI）规范中定义的一种接口。小封装单片机引脚紧张，传统 JTAG 至少要占四根信号线，SWD 只用两根：双向数据线 SWDIO 和时钟线 SWCLK，就能完成程序下载、断点、读写内存与寄存器。\n\n## 一次操作的过程\n\n调试器始终是发起方。它先发出请求包，芯片一侧的调试端口随即回应 OK、WAIT 或 FAULT；得到 OK 后才进入数据阶段，传送 32 位数据。由于数据线是双向的，方向改变时要留出一小段转换时间。请求包与数据都带奇偶校验位，数据按最低位在前的顺序传送。\n\n调试器借助这些读写操作访问调试端口和其后的访问端口，再到达处理器与存储器，所以 SWD 本身并不关心断点怎么设置。\n\n## 与 JTAG 的取舍\n\n不少芯片把两种协议做在同一组引脚上，上电后由调试器选择。SWD 省引脚，但只面向调试，不能做检测焊接质量的边界扫描；也不像 JTAG 那样天然把多个器件串成一条链。第二版协议加入了多点连接能力，不过需要芯片和探针都支持。\n\nSWD 是 Arm 体系的接口，其他架构的芯片不一定提供。\n\n## 参考\n\n- [Arm：Debug Interface Architecture Specification ADIv5.0 to ADIv5.2](https://support.arm.com/documentation/ihi0031/latest/)\n- [OpenOCD：Debug Adapter Configuration](https://openocd.org/doc/html/Debug-Adapter-Configuration.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://support.arm.com/documentation/ihi0031/latest/",
+  "abstraction_level": "hardware",
+  "popular": 30
+}

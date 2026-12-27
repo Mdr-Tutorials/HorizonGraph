@@ -1,0 +1,32 @@
+{
+  "id": "editorconfig",
+  "name": "EditorConfig",
+  "aliases": [
+    "EditorConfig 编辑器配置规范",
+    ".editorconfig",
+    "EditorConfig Specification"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "editor-ide-ecosystem"
+  ],
+  "domains": [
+    "developer-environments",
+    "language-tooling"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "tooling-agent-specification"
+    }
+  ],
+  "summary": "用 .editorconfig 文件在不同编辑器间统一缩进、换行等基本格式的规范。",
+  "description": "同一个项目里，有人用制表符缩进，有人用空格，提交记录很快就会混入大量无意义的空白改动。EditorConfig 让团队把这类约定写进名为 `.editorconfig` 的文本文件，随代码一起保存，各人的编辑器读取后自动采用相同设置。\n\n## 查找与覆盖规则\n\n文件格式类似 INI，方括号中的通配模式指定对哪些文件生效，下面写键值对。打开一个文件时，程序从所在目录逐级向上查找；遇到 `root = true` 就停止。同一属性出现多次时，离文件更近的配置优先，同一份文件里则以后出现的匹配规则为准。\n\n常见属性有 `indent_style`、`indent_size`、`end_of_line`、`charset`、`trim_trailing_whitespace` 和 `insert_final_newline`。把某项设为 `unset`，可取消之前继承的值。注释必须独占一行，写在值后面的 `#` 会被当作值的一部分。\n\n## 它管不到的部分\n\n规范把解析器称为“核心”，把应用设置的部分称为“插件”。有的编辑器内置支持，有的需要另装扩展，对各属性的支持也不完全相同。它只描述基础编辑习惯，不会重排整段代码；括号位置、换行策略等要交给格式化工具，潜在错误则由代码检查工具发现。\n\n## 参考\n\n- [EditorConfig Specification](https://spec.editorconfig.org/)\n- [Microsoft Learn：在 Visual Studio 中使用 EditorConfig](https://learn.microsoft.com/en-us/visualstudio/ide/create-portable-custom-editor-options)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://spec.editorconfig.org/",
+  "abstraction_level": "application_tool",
+  "popular": 40
+}

@@ -1,0 +1,43 @@
+{
+  "id": "transpiler",
+  "name": "Transpiler",
+  "aliases": [
+    "转译器",
+    "源到源编译器",
+    "源码转换编译器",
+    "Source-to-Source Compiler",
+    "Transcompiler"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes",
+    "web_frontend"
+  ],
+  "domains": [
+    "compilers",
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-mechanism"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "compiler"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "parser",
+      "context": "与其他编译器一样先做语法分析，得到语法树后再改写并输出源代码。"
+    }
+  ],
+  "summary": "把一种源代码翻译成抽象层次相近的另一种源代码的编译器。",
+  "description": "转译器也是编译器，只是输出仍为源代码。它读入一种语言的程序，输出另一种语言、或同一语言较旧版本的程序，再交给后者已有的编译器或运行环境处理。\n\n## 为什么需要它\n\n为新语言从头写机器码后端很费力。把成熟语言当作目标，就能直接利用它的工具链和运行平台。早年许多语言选择输出 C，因为 C 编译器几乎随处可得；浏览器长期只能执行 JavaScript，于是又出现了大批以 JavaScript 为目标的语言。\n\n## 工作过程\n\n前端与普通编译器相同：词法分析、语法分析，得到语法树。区别在后半段，它改写语法树，再打印成目标语言的文本。源语言与目标语言相差越小，改写越少。TypeScript 编译器在输出 JavaScript 时，主要工作就是去掉类型标注，并按设定的目标版本改写较新的语法。Babel 则把较新的 ECMAScript 代码转换成旧环境也能运行的写法。\n\n## 边界\n\n- \"转译器\"没有严格定义，与\"编译器\"是包含关系而不是对立关系，区别只在目标语言的层次。\n- 语法可以改写，运行时缺少的函数或对象却不能靠改写语法得到，往往要另外引入补丁代码。\n- 生成的代码与原文行号不一致，调试时通常借助源码映射还原位置。\n\n## 参考\n\n- [Crafting Interpreters：A Map of the Territory（Transpilers 一节）](https://craftinginterpreters.com/a-map-of-the-territory.html)\n- [Babel 文档：What is Babel?](https://babeljs.io/docs/)\n- [TypeScript：target 编译选项](https://www.typescriptlang.org/tsconfig/target.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "application_tool",
+  "popular": 50
+}

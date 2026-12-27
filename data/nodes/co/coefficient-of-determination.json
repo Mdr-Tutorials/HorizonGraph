@@ -1,0 +1,45 @@
+{
+  "id": "coefficient-of-determination",
+  "name": "Coefficient of Determination",
+  "abbreviation": "R²",
+  "aliases": [
+    "决定系数",
+    "判定系数",
+    "拟合优度 R²",
+    "R²",
+    "R-squared",
+    "R2 Score"
+  ],
+  "type": "metric",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "statistics",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ml-evaluation-metric"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "statistical-variance",
+      "context": "以目标变量围绕均值的总变异作分母，衡量残差所占比例。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "mean-squared-error",
+      "context": "两者都由残差平方和算出；均方误差的单位是目标变量单位的平方，决定系数没有单位，表示相对均值基线的改进。"
+    }
+  ],
+  "summary": "与“总是猜平均值”相比，回归模型把误差减少了多少。",
+  "description": "预测房价的均方误差是 40000，这算好还是坏？单看数字无从判断。决定系数给出一个参照：一律猜平均值会错多少，模型又错多少。\n\n`R² = 1 − 残差平方和 / 总平方和`\n\n残差平方和来自模型预测，总平方和来自真实值与其均值之差。完全命中得 1，水平等同于猜均值得 0。\n\n## 它可以是负数\n\n名字里有“平方”，不代表结果不会小于 0。带截距的最小二乘回归，在用于拟合的那份数据上算出来介于 0 和 1 之间；换到测试集，或评价其他方法得到的模型，误差可能比猜均值还大，R² 就成了负数，而且没有下限。看到负值先别怀疑程序，它说明模型不如一个常数。\n\n只有一个自变量的线性回归中，训练集上的 R² 恰好等于皮尔逊相关系数的平方。\n\n## 不能说明什么\n\n- 数值低不等于模型错。噪声本来就大时，正确的模型也只能得到很低的 R²。\n- 数值高不等于模型对。用直线去拟合弯曲的数据，也可能得到 0.85。\n- “解释了 85% 的方差”不是因果结论，把自变量和因变量对调，单变量回归的 R² 不变。\n- 自变量的取值范围一变，R² 就会变，因此跨数据集比较意义有限。\n\n它与 R 语言无关，只是都用了字母 R。\n\n## 参考\n\n- [scikit-learn 文档：r2_score](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.r2_score.html)\n- [弗吉尼亚大学图书馆：Is R-squared Useless?](https://library.virginia.edu/data/articles/is-r-squared-useless)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 40
+}

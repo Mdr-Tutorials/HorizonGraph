@@ -1,0 +1,46 @@
+{
+  "id": "lightning-network",
+  "name": "Lightning Network",
+  "aliases": [
+    "闪电网络",
+    "比特币闪电网络"
+  ],
+  "abbreviation": "LN",
+  "type": "protocol",
+  "ecosystems": [
+    "web3-blockchain-ecosystem"
+  ],
+  "domains": [
+    "blockchain-and-web3"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "blockchain-protocol"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "blockchain-layer-2",
+      "context": "把高频付款移到链下结算，仅在开关通道或争议时使用底层链。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "bitcoin",
+      "context": "通道的开立、关闭与违约处罚都要靠比特币链上交易强制执行。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "gossip-protocol",
+      "context": "节点以流言方式转发通道与节点公告，供付款方规划路径。"
+    }
+  ],
+  "summary": "用双方支付通道组成的比特币二层网络，多数付款不必逐笔上链。",
+  "description": "比特币每笔转账都要全网记录并等待区块确认，买杯咖啡也这样做既慢又不划算。闪电网络让两个人先在链上共同锁定一笔资金，之后只在彼此之间更新“各占多少”的账目，最后才把结果写回链上。\n\n## 通道为什么可信\n\n双方每次付款都会签署一笔新的分配交易，但暂不广播，同时让旧版本作废。如果有人把已作废的旧状态发到链上，对方可以用惩罚交易取走资金。区块链在这里像法院：平时不出面，但随时可以执行最新的约定。\n\n## 没有直接通道也能付款\n\n通道可以首尾相接。收款人生成一个秘密，付款人承诺“在期限内出示秘密就付钱”，中间节点依次转发同样的条件，越靠后期限越短。秘密揭示后款项逐段结清，否则整笔取消，中间人因此无法扣留资金。这种结构叫哈希时间锁合约（HTLC）。转发信息采用洋葱路由封装，中继节点通常只知道前后相邻的节点。\n\n## 局限\n\n资金要预先锁进通道，每条通道能付多少受容量和方向限制，大额付款可能找不到合适路径。节点还需保持在线，或委托他人监视作弊。各实现遵循名为 BOLT 的公开规范，因而可以互通。闪电网络没有自己的区块链，也没有另发代币；它与“闪电贷”只是中文译名相近。\n\n## 参考\n\n- [BOLT #0：闪电网络规范导言](https://github.com/lightning/bolts/blob/master/00-introduction.md)\n- [BOLT #4：洋葱路由协议](https://github.com/lightning/bolts/blob/master/04-onion-routing.md)\n- [Lightning Labs Builder's Guide：概览](https://docs.lightning.engineering/the-lightning-network/overview)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://lightning.network/",
+  "abstraction_level": "application_tool",
+  "popular": 44
+}

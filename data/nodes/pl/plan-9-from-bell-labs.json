@@ -1,0 +1,46 @@
+{
+  "id": "plan-9-from-bell-labs",
+  "name": "Plan 9 from Bell Labs",
+  "aliases": [
+    "九号计划操作系统",
+    "Plan 9",
+    "贝尔实验室九号计划"
+  ],
+  "type": "architecture",
+  "ecosystems": [
+    "operating_systems"
+  ],
+  "domains": [
+    "operating-systems",
+    "computer-history"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "operating-system-platform"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "bell-labs"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "plan9-file-protocol",
+      "context": "本地与远程资源统一经由 9P 协议访问，设备和服务都表现为文件树。"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "unix",
+      "context": "由 Unix 的原班研究团队重新设计，保留并推广了用文件系统命名和访问资源的思路。"
+    }
+  ],
+  "summary": "贝尔实验室设计的分布式操作系统，把各种资源都做成文件。",
+  "description": "1980 年代，人们从共用一台大机器转向各自使用 Unix 工作站，却发现机器之间难以协作，管理也变得零散。贝尔实验室的 Rob Pike、Ken Thompson 等人认为 Unix 的问题积累太深，不如重做一个。Plan 9 从 1980 年代后期开始研制，目标是用许多小而便宜的机器组成一套统一的分时系统：桌上是终端，计算和存储放在共享的服务器上。\n\n## 三条原则\n\n1. 资源都像文件一样命名和访问，包括进程、图形窗口和网络连接。\n2. 访问这些资源使用同一个协议 9P，不论资源在本机还是远处。\n3. 每个进程可以把来自不同服务的文件树拼成自己的私有名字空间。\n\n第三条最有特色。Unix 里全机共用一棵目录树；在 Plan 9 中，同一个路径名对不同进程可以指向不同东西。例如 `/bin/date` 总是适合当前机器架构的那个版本，换一台终端登录也能还原自己的工作环境。\n\n## 结果与影响\n\n它提供过 POSIX 兼容环境，但只处于次要位置，已有的 Unix 软件不能直接受益，因此主要在研究圈内使用。源码和历史资料现由 Plan 9 基金会维护。\n\n要注意 Plan 9 是完整的操作系统，9P 只是其中的文件协议。后者也可以脱离 Plan 9，在其他系统中单独使用。\n\n## 参考\n\n- [Pike 等：Plan 9 from Bell Labs](https://9p.io/sys/doc/9.html)\n- [Plan 9 基金会：历史版本下载](https://p9f.org/dl/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://plan9foundation.org/",
+  "abstraction_level": "kernel_os",
+  "popular": 34
+}

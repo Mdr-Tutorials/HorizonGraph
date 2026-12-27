@@ -1,0 +1,38 @@
+{
+  "id": "equivalence-partitioning",
+  "name": "Equivalence Partitioning",
+  "aliases": [
+    "等价类划分",
+    "等价类划分法",
+    "等价划分",
+    "等价类测试",
+    "Equivalence Class Partitioning"
+  ],
+  "abbreviation": "EP",
+  "type": "concept",
+  "ecosystems": [
+    "devops_tooling"
+  ],
+  "domains": [
+    "software-testing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "software-testing-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "black-box-testing",
+      "context": "按规格把数据分组并选取代表值，属于不看内部实现的用例设计技术。"
+    }
+  ],
+  "summary": "把数据划成预期处理方式相同的若干类，每类取代表值测试的技术。",
+  "description": "输入取值往往多到无法穷举。等价类划分假设：如果程序对某一组数据的处理方式相同，那么其中一个值能发现的缺陷，其他值也能发现，于是每组测一个代表就够了。它用较少的用例换取有依据的覆盖，是黑盒测试中最先学习的方法之一。\n\n## 如何划分\n\n各类之间不能重叠，也不能为空。以“密码长度为 8 至 20 个字符”为例，至少可以分出三类：少于 8、8 至 20、多于 20。第一、三类是无效等价类，第二类是有效等价类。划分对象不限于输入，输出、配置项、内部值和时间相关的取值都可以分类。覆盖率是至少被一个用例执行过的类数，除以识别出的总类数，无效类也计算在内。\n\n有多个参数时，最低要求是让每个参数的每一类至少出现一次，这称为“每项选择”覆盖，它并不检查各类之间的组合。测试无效值时，通常一次只放入一个，否则先触发的错误可能掩盖后面的检查。\n\n## 局限\n\n“处理方式相同”只是根据规格作出的推断。如果实现对某个特殊值另有分支，例如把长度恰好为 16 的密码单独处理，划分就漏掉了一类。此外，同一类里的端点更容易出错，所以常与边界值分析一起使用：前者决定分几类，后者决定在类的边缘取哪些值。\n\n## 参考\n\n- [ISTQB CTFL 大纲 v4.0.1（PDF）](https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf)\n- [南卡罗来纳大学 CSCE 747：等价类测试讲义](https://cse.sc.edu/~matthews/Courses/747/Lectures/747Lec03-EquivClassTesting.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 43
+}

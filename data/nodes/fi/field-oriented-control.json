@@ -1,0 +1,56 @@
+{
+  "id": "field-oriented-control",
+  "name": "Field-Oriented Control",
+  "abbreviation": "FOC",
+  "aliases": [
+    "磁场定向控制",
+    "矢量控制",
+    "FOC",
+    "磁场导向控制",
+    "Vector Control",
+    "Field Orientated Control"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "embedded-ecosystem",
+    "industrial-automation-ecosystem"
+  ],
+  "domains": [
+    "control-theory",
+    "power-energy-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "robotics-method"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "feedback-control",
+      "context": "依据实测电流与转子磁链位置闭环调节交流电机。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "pid-control",
+      "context": "两个电流环通常各用一个 PI 调节器，外层还可再套一个转速环。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "pwm",
+      "context": "把算出的电压矢量经空间矢量脉宽调制变成逆变器的开关信号。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "inverter",
+      "context": "由三相逆变器把控制电压施加到定子绕组。"
+    }
+  ],
+  "summary": "把交流电机电流分解为励磁与转矩两个分量分别控制的方法。",
+  "description": "直流电机很好控制：磁场和转矩分别由两路电流决定，想要多大的力，调其中一路就行。交流电机的三相电流却一直在正弦变化，磁场和转矩搅在一起。磁场定向控制（FOC）的思路是换个角度观察：站到随转子磁场一起旋转的坐标系里看，原本来回摆动的电流就成了两个近似不变的数值。\n\n## 一个控制周期\n\n1. 测量两相电流；星形接法下，第三相可以推算出来。\n2. 经 **Clarke 变换**把三相化为两相，再经 **Park 变换**转到旋转坐标系，得到 d 轴（励磁）和 q 轴（转矩）电流。\n3. 两个 PI 调节器分别让它们跟随目标值。\n4. 反变换回静止坐标系，由空间矢量脉宽调制驱动三相逆变器。\n\n永磁同步电机的磁场由磁铁提供，基本控制方式下 d 轴目标电流设为零；感应电机要靠电流建立磁场，d 轴目标便不能为零。\n\n## 关键与难点\n\n整套方法都依赖转子磁链的角度。角度有误差，两个分量就会重新混在一起。同步电机可以用位置传感器直接测量；感应电机存在转差，需要用电机模型估算。省去传感器、改用观测器估计角度的做法称为无感 FOC。\n\n中文资料中的“矢量控制”大多就指 FOC。它需要实时完成坐标变换，因此随着数字信号处理器等芯片普及才得到广泛应用。\n\n## 参考\n\n- [德州仪器 BPRA073：Field Orientated Control of 3-Phase AC-Motors](https://www.ti.com/lit/an/bpra073/bpra073.pdf)\n- [MathWorks：What Is Field-Oriented Control?](https://www.mathworks.com/discovery/field-oriented-control.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 18
+}

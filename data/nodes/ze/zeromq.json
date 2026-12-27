@@ -1,0 +1,51 @@
+{
+  "id": "zeromq",
+  "name": "ZeroMQ",
+  "abbreviation": "ZMQ",
+  "aliases": [
+    "ZeroMQ 消息库",
+    "ØMQ",
+    "0MQ",
+    "ZMQ",
+    "libzmq"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "native-cpp-ecosystem",
+    "networking_security"
+  ],
+  "domains": [
+    "distributed-systems",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "systems-and-networking-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "publish-subscribe-pattern",
+      "context": "内置 PUB 与 SUB 两类套接字，发布者把消息分发给所有订阅了相应主题的连接。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "cpp",
+      "context": "核心库 libzmq 主要以 C++98 写成，对外提供 C 接口供多种语言绑定。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "tcp",
+      "context": "跨机器通信时可选用 TCP 传输，同一套接口还支持进程内、进程间与多播传输。"
+    }
+  ],
+  "summary": "无需消息代理的嵌入式消息库，把套接字扩展为多种通信模式。",
+  "description": "ZeroMQ 名字里有“MQ”，却不是 RabbitMQ 那样要单独部署的消息服务器，而是链接进程序里的库。项目官网解释，“Zero”首先指“零代理”。\n\n## 比普通套接字多了什么\n\nTCP 套接字传的是字节流，应用得自己划分消息边界、处理断线重连。ZeroMQ 的套接字以完整消息为单位收发，由后台线程异步处理，对端重启后会自动重连，因此各组件可以按任意顺序启动。同一套接口可以跑在进程内、进程间、TCP 或多播之上。\n\n## 内置模式\n\n- 请求—应答：远程调用与任务分派；\n- 发布—订阅：一对多分发数据；\n- 流水线：任务扇出，再汇总结果；\n- 独占对：连接恰好两个套接字，常用于线程之间。\n\n套接字类型必须按规定配对，例如 PUB 对 SUB，不能随意混接。\n\n## 边界\n\n没有代理，也就没有代理提供的那些保障。消息只在通信双方的内存里排队，进程退出就可能丢失；队列长度达到“高水位”后，套接字会阻塞发送方或直接丢弃消息，具体取决于模式，例如发布端遇到跟不上的订阅者会丢消息。若需要持久化、消费确认和集中管理，应选择消息队列产品，或在应用层自行补上。\n\nlibzmq 仓库目前标注的许可证是 MPL-2.0，较早的资料可能仍写 LGPLv3，使用前以仓库为准。\n\n## 参考\n\n- [ZeroMQ Guide：Basics](https://zguide.zeromq.org/docs/chapter1/)\n- [ZeroMQ：Socket API](https://zeromq.org/socket-api/)\n- [GitHub：zeromq/libzmq](https://github.com/zeromq/libzmq)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://zeromq.org/",
+  "abstraction_level": "framework_library",
+  "popular": 42
+}

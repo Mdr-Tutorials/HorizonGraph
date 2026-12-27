@@ -1,0 +1,54 @@
+{
+  "id": "logical-volume-manager",
+  "name": "Logical Volume Manager",
+  "abbreviation": "LVM",
+  "aliases": [
+    "逻辑卷管理器",
+    "逻辑卷管理",
+    "LVM2",
+    "Linux LVM"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "linux-gnu-ecosystem",
+    "operating_systems"
+  ],
+  "domains": [
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "tool"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "linux-kernel",
+      "context": "逻辑卷到物理卷的块映射由内核中的 Device Mapper 完成，用户态命令负责管理配置。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "block-device",
+      "context": "以磁盘、分区等块设备作为物理卷，再向上提供虚拟块设备。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "copy-on-write",
+      "context": "lvcreate 可为原始卷建立写时复制快照，只为发生变化的数据块另占空间。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "raid",
+      "context": "lvmraid 把一个逻辑卷分布到多个物理卷上，用于提升性能或容忍设备故障。"
+    }
+  ],
+  "summary": "把物理存储汇成卷组，再切分为可调整虚拟块设备的 Linux 工具集。",
+  "description": "磁盘分区一旦划好，容量就被固定在某块盘的某段位置上，日后想扩容往往要挪动数据。逻辑卷管理器（LVM）在磁盘和文件系统之间加了一层映射，让系统看到的“盘”不再等同于某块物理设备。Linux 上现用的实现是 LVM2，它是一套用户态工具，需要内核里的 Device Mapper 以及配套的 libdevmapper 库才能工作。\n\n## 三层对象\n\n- 物理卷（PV）：交给 LVM 管理的磁盘或分区。\n- 卷组（VG）：一个或多个物理卷组成的容量池。\n- 逻辑卷（LV）：从卷组里划出的虚拟块设备，可以在上面建文件系统，也可以直接交给应用使用。\n\n逻辑卷中的每块数据落在哪个物理卷上，由 Device Mapper 按映射规则决定。除了线性和条带布局，它还支持 RAID、缓存、快照和精简配置等类型。\n\n## 精简配置的代价\n\n普通逻辑卷在创建时就分配好空间；精简卷则在写入时才从精简池取块，因此标称容量可以远大于实际物理容量。代价是管理员必须盯住精简池的余量，在耗尽之前扩充它；按需分配还可能造成碎片，使性能低于预先分配的卷。\n\nLVM 只管块设备，不理解文件。扩大逻辑卷之后，上面的文件系统通常还要另行扩展。快照与原始卷共用未改动的数据块，不能代替存放在别处的备份。\n\n## 参考\n\n- [lvm(8)：Linux 手册页](https://man7.org/linux/man-pages/man8/lvm.8.html)\n- [lvmthin(7)：LVM 精简配置](https://man7.org/linux/man-pages/man7/lvmthin.7.html)\n- [LVM2 项目资源页](https://sourceware.org/lvm2/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://sourceware.org/lvm2/",
+  "abstraction_level": "application_tool",
+  "popular": 30
+}

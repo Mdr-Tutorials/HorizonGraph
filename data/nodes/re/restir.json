@@ -1,0 +1,47 @@
+{
+  "id": "restir",
+  "name": "ReSTIR",
+  "aliases": [
+    "时空蓄水池重采样",
+    "时空储层重采样",
+    "Reservoir-based Spatiotemporal Importance Resampling"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "graphics_gaming",
+    "gpu-computing"
+  ],
+  "domains": [
+    "graphics",
+    "real-time-rendering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "real-time-rendering-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "reservoir-sampling",
+      "context": "每个像素用固定大小的蓄水池，从大量候选样本中流式保留少数几个。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "importance-sampling",
+      "context": "按候选光源对像素的估计贡献重新加权抽取，使射线集中到更有用的方向。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ray-tracing",
+      "context": "选出样本后，用少量阴影射线判断光源是否可见。"
+    }
+  ],
+  "summary": "在相邻像素和前后帧之间复用光照样本的实时光线追踪采样算法。",
+  "description": "夜晚的城市有成千上万盏灯，实时光线追踪却只允许每个像素发射几条射线。随便挑几盏灯，画面会布满噪点；逐盏计算又来不及。ReSTIR 的思路是让像素互相借用成果：邻居刚找到的重要光源，对我很可能也重要。\n\n## 如何复用\n\n每个像素维护一个小“蓄水池”，它只保存选中的样本和累计权重，不存下所有候选。处理过程大致是：\n\n1. 粗略抽取一批候选光源，按估计贡献选出代表。\n2. 与上一帧对应位置的蓄水池合并。\n3. 再与周围像素的蓄水池合并。\n4. 对最终样本求值并着色。\n\n合并只需很少的数据，却相当于看过数量大得多的候选。2020 年的论文由达特茅斯学院与 NVIDIA 的研究者发表，展示了含 340 万个动态发光三角形的场景，每像素最多追踪 8 条射线，一帧用时不到 50 毫秒。\n\n## 偏差与后续工作\n\n邻居看得见的光源，自己未必看得见。原论文给出了无偏估计，也给出了噪声更低、但会损失部分能量的有偏版本。最初的方法针对直接光照，2021 年的 ReSTIR GI 把它扩展到间接光照路径。\n\n物体快速移动或突然露出时，可复用的历史很少，噪点会增多，因此通常仍要接降噪器。它的名字与 Web 接口风格 REST 没有关系。\n\n## 参考\n\n- [NVIDIA 研究论文页：ReSTIR（SIGGRAPH 2020）](https://research.nvidia.com/publication/2020-07_spatiotemporal-reservoir-resampling-real-time-ray-tracing-dynamic-direct)\n- [达特茅斯学院：论文与补充材料](https://cs.dartmouth.edu/~wjarosz/publications/bitterli20spatiotemporal.html)\n- [NVIDIA 研究论文页：ReSTIR GI](https://research.nvidia.com/publication/2021-06_restir-gi-path-resampling-real-time-path-tracing)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 16
+}

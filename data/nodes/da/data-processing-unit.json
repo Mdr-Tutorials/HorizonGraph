@@ -1,0 +1,48 @@
+{
+  "id": "data-processing-unit",
+  "name": "Data Processing Unit",
+  "abbreviation": "DPU",
+  "aliases": [
+    "数据处理器",
+    "DPU",
+    "数据处理单元"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot",
+    "cloud_native"
+  ],
+  "domains": [
+    "computer-architecture",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "computer-architecture"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "smartnic",
+      "context": "由可编程网卡发展而来，在卸载流水线之外加入能运行操作系统的处理核与自有内存。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "soc-architecture",
+      "context": "把通用处理核、高速网络接口和专用加速引擎集成在一颗片上系统中。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "rdma",
+      "context": "以硬件加速 RDMA 传输，让网络数据搬运少占用主机 CPU。"
+    }
+  ],
+  "summary": "面向数据中心，承接网络、存储与安全任务的可编程处理器。",
+  "description": "云服务器的 CPU 不只运行客户的程序，还要处理虚拟交换、存储访问、加解密等基础设施工作。DPU 的思路是把这部分工作交给另一颗处理器，让主 CPU 专注于应用。\n\n## 组成\n\n按 NVIDIA 的说法，DPU 是一颗片上系统，包含三部分：可编程的多核 CPU（通常基于 Arm）、能按线速解析和转发数据的网络接口，以及用于加密、存储、RDMA 等任务的加速引擎。数据通路主要由加速引擎处理，内嵌 CPU 负责控制和例外情况。产品多以插在服务器里的网卡形式出现，NVIDIA BlueField 是常被引用的例子。\n\n## 与 SmartNIC 的区别\n\n两者有交集，但不是同义词。SmartNIC 的重点是在网卡上提供可编程的卸载能力，它仍是主机的一个部件；DPU 则在此之上带有自己的 CPU、内存和存储，能独立运行操作系统，更像网络中的一个小型节点，因此可以把基础设施软件与租户的系统隔离开。有综述把 DPU 看作一类高级 SmartNIC，也有论文混用这两个名称，界线并不严格。\n\n## 名称上的混乱\n\n各厂商叫法不一，Intel 的同类产品称为 IPU（基础设施处理器）。反过来，“DPU”也被用来称呼深度学习处理器或内存内计算器件，阅读资料时要看上下文。此外，DPU 不会让应用自动变快：内嵌核心一般弱于主机 CPU，只有适合卸载、并经软件适配的任务才能受益。\n\n## 参考\n\n- [NVIDIA Blog：What Is a DPU?](https://blogs.nvidia.com/blog/whats-a-dpu-data-processing-unit/)\n- [综述：Heterogeneous Computing Using SmartNICs and Emerging Data Processing Units](https://arxiv.org/html/2504.03653v2)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 38
+}

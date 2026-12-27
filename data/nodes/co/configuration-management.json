@@ -1,0 +1,41 @@
+{
+  "id": "configuration-management",
+  "name": "Configuration Management",
+  "aliases": [
+    "配置管理",
+    "服务器配置管理",
+    "基础设施配置管理"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "iac-ecosystem",
+    "devops_tooling"
+  ],
+  "domains": [
+    "devops",
+    "software-process"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "idempotency",
+      "context": "重复执行同一份配置应得到相同结果，才能放心地定期核对和修正。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "version-control",
+      "context": "把配置描述存入版本库，使每次改动都有记录、可评审、可回退。"
+    }
+  ],
+  "summary": "记录、统一并持续维持系统配置，使其与预期状态一致的做法。",
+  "description": "一台服务器运行两三年后，装过哪些软件、改过哪些参数，常常谁也说不清。Martin Fowler 把这种独一无二、难以复制的机器叫作“雪花服务器”。配置管理要解决的正是这个问题：把应有的状态写下来，再让实际状态与之相符。\n\n## 在运维中的做法\n\n以 Ansible、Puppet、Chef 为例，管理者用文本描述软件包、配置文件、用户和服务，工具负责对比并执行。成熟的做法包含三点：\n\n- 描述目标状态，而不是逐条列出命令；\n- 重复运行不产生额外影响；\n- 定期核对，把临时的手工改动恢复原状，减少配置漂移。\n\n实际操作中很难声明系统里的每一个细节，未写入描述的部分仍可能逐渐产生差异。\n\n## 更早的学科来源\n\n这个词早于云计算。在系统工程和软件工程中，配置管理指识别配置项、控制变更并报告状态，使产品与需求、设计文档始终对应。IEEE 828 曾专门为它规定最低要求，该标准现已转为非活动状态。软件领域的这一分支称为软件配置管理，英文缩写 SCM，版本控制是其中的一部分。NIST 则从安全角度强调控制初始化、变更与监控的过程，以维护系统的完整性。\n\n## 与基础设施即代码的关系\n\n两者有重叠。粗略地说，Terraform 一类工具侧重创建网络、主机等资源，配置管理工具侧重主机创建之后内部的状态。若采用不可变基础设施，即改动时直接用新镜像替换旧机器，持续修正配置的需求就会减少。\n\n## 参考\n\n- [NIST CSRC 术语表：configuration management](https://csrc.nist.gov/glossary/term/configuration_management)\n- [Martin Fowler 网站：Configuration Synchronization](https://martinfowler.com/bliki/ConfigurationSynchronization.html)\n- [IEEE 828-2012：Configuration Management in Systems and Software Engineering](https://standards.ieee.org/ieee/828/5367/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "popular": 42
+}

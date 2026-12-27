@@ -1,0 +1,67 @@
+{
+  "id": "intel-onemkl",
+  "name": "Intel oneAPI Math Kernel Library",
+  "aliases": [
+    "Intel oneMKL 数学核心库",
+    "英特尔数学核心库",
+    "oneMKL",
+    "Intel MKL",
+    "Intel Math Kernel Library",
+    "MKL"
+  ],
+  "abbreviation": "oneMKL",
+  "type": "library",
+  "ecosystems": [
+    "x86-ecosystem",
+    "ai_data_science"
+  ],
+  "domains": [
+    "high-performance-computing",
+    "scientific-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-data-library"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "intel",
+      "context": "由 Intel 开发，并针对自家 CPU 与 GPU 做专门优化。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "blas",
+      "context": "稠密线性代数部分提供与 BLAS 三个层级兼容的调用接口。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "lapack",
+      "context": "方程组求解、特征值等例程沿用 LAPACK 的接口约定。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "openblas",
+      "context": "两者都可作为 NumPy 等软件的线性代数后端，OpenBLAS 以开源和多架构支持见长。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "numpy",
+      "context": "构建 NumPy 时可选择 MKL 作为 BLAS 与 LAPACK 后端。"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "intel-oneapi",
+      "context": "作为数学库组件随工具套件提供，也可单独安装。"
+    }
+  ],
+  "summary": "Intel 针对自家 CPU 与 GPU 优化的数学计算例程库。",
+  "description": "科学计算程序的时间大多花在矩阵乘法、解方程、傅里叶变换这类基础运算上。oneMKL 把它们做成高度优化的现成函数，程序只要链接这个库，不必自己钻研向量指令和缓存分块。它的前身是 Intel Math Kernel Library，业内至今习惯叫 MKL；并入 oneAPI 工具体系后改为现名。\n\n## 提供什么\n\n- 稠密线性代数：与 BLAS、LAPACK 接口兼容。\n- 稀疏矩阵运算与求解。\n- 快速傅里叶变换、随机数生成、向量数学函数、样条拟合和统计。\n\n传统上用 C 和 Fortran 接口在 CPU 上调用，改名后增加了 SYCL 接口，可以把部分计算交给 Intel GPU。\n\n## 使用中的体会\n\n许多人其实是间接用到它：NumPy、SciPy 可以链接 oneMKL 构建，MATLAB 也用它做矩阵运算。库内部会自动开多线程，如果外层程序也在并行，线程数可能过多，反而变慢，需要设置线程上限。\n\n## 名称辨析\n\noneMKL 是 Intel 的产品；开源项目 oneMath 曾名“oneMKL Interfaces”，它定义统一接口并把调用转发给不同厂商的库，不能与前者画等号。此外，oneMKL 不做深度学习层面的算子，那是 oneDNN 的职责。\n\n## 参考\n\n- [Intel：oneAPI Math Kernel Library 产品页](https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html)\n- [Intel oneAPI 编程指南：oneMKL 与 oneMath 的关系](https://www.intel.com/content/www/us/en/docs/oneapi/programming-guide/2025-1/intel-oneapi-math-kernel-library-onemkl.html)\n- [GitHub：uxlfoundation/oneMath](https://github.com/uxlfoundation/oneMath)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html",
+  "abstraction_level": "framework_library",
+  "popular": 42
+}

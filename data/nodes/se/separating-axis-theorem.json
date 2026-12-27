@@ -1,0 +1,32 @@
+{
+  "id": "separating-axis-theorem",
+  "name": "Separating Axis Theorem",
+  "aliases": [
+    "分离轴定理",
+    "分离轴测试",
+    "Separating Axis Test"
+  ],
+  "abbreviation": "SAT",
+  "type": "concept",
+  "ecosystems": [
+    "game-runtime-ecosystem"
+  ],
+  "domains": [
+    "game-development",
+    "mathematics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "game-runtime-concept"
+    }
+  ],
+  "summary": "两个凸体不相交时，必有一条轴使其投影互不重叠；常用于碰撞检测。",
+  "description": "分离轴定理（Separating Axis Theorem，缩写 SAT）来自凸几何，说的是：两个不相交的凸体之间总能放进一条直线（三维中是平面）把它们隔开；换到与之垂直的方向上看，两者的投影不会重叠。这个方向叫分离轴。它与同样缩写为 SAT 的布尔可满足性问题毫无关系。\n\n## 怎样变成算法\n\n方向有无穷多个，好在对多边形和多面体只需检查有限几条。二维中，候选轴是两个多边形各条边的法线：把所有顶点投影到轴上，得到两个区间，只要有一条轴上的区间不重叠，就能立即断定没有相撞；全部重叠才算相交。三维多面体除了面法线，还要考虑双方棱方向的叉积，两个任意朝向的长方体因此最多检查 15 条轴。\n\n全部重叠时，重叠量最小的那条轴还能给出把物体推开的方向与距离，便于后续的碰撞响应。\n\n## 适用范围\n\n定理只对凸体成立，凹形要先分解成凸块。圆没有边法线，需要额外补充从圆心指向最近顶点的轴。面和棱较多的三维模型候选轴增长很快，这时 GJK 算法往往更合适；盒子和简单多边形则因为可以提前退出而效率很高。实际引擎还会先用包围盒粗筛，再对剩下的少数物体做这种精确测试。\n\n## 参考\n\n- [堪萨斯州立大学 CIS 580 教材：Separating Axis Theorem](https://textbooks.cs.ksu.edu/cis580/04-collisions/04-separating-axis-theorem/)\n- [dyn4j：SAT (Separating Axis Theorem)](https://dyn4j.org/2010/01/sat/)\n- [Gottschalk 等：OBBTree 论文（康奈尔大学课程存档）](https://www.cs.cornell.edu/courses/cs667/2005sp/readings/gottschalk96.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 24
+}

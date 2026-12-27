@@ -1,0 +1,37 @@
+{
+  "id": "chi-squared-test",
+  "name": "Chi-Squared Test",
+  "aliases": [
+    "卡方检验",
+    "χ² 检验",
+    "皮尔逊卡方检验",
+    "Chi-Square Test",
+    "Pearson's Chi-Squared Test"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "statistics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "statistical-method"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "hypothesis-testing",
+      "context": "以卡方分布为参照，检验频数是否符合假设的分布或独立关系。"
+    }
+  ],
+  "summary": "比较实际频数与理论频数，检验分布吻合或变量独立。",
+  "description": "三个班次共产生 309 个晶圆缺陷，分属四种类型。缺陷类型与班次有没有关系？这里没有平均值可比，只有一张计数表，卡方检验正是为这类频数数据准备的。\n\n思路是先算“如果假设成立，每格应该有多少”，再看实际差了多少：\n\n`χ² = Σ (实际频数 − 期望频数)² / 期望频数`\n\n差距越大，统计量越大，再与相应自由度的卡方分布比较。上例的统计量为 19.18，自由度 6，超过 5% 水平的临界值 12.59，因此认为各班次的缺陷构成不同。\n\n## 两种常见用途\n\n- **拟合优度检验**：一组计数是否符合指定的分布，例如骰子是否公平。\n- **独立性检验**：列联表中两个分类变量是否有关。某格的期望频数是“行合计 × 列合计 ÷ 总数”，自由度为（行数 − 1）×（列数 − 1）。\n\n## 容易用错的地方\n\n- 必须代入原始计数，不能用百分比或平均值，否则统计量失去意义。\n- 参照分布只是近似，常用的经验要求是每格期望频数不低于 5。太少时可合并类别，或改用费希尔精确检验。\n- 连续数据须先分组，而分组方式会影响结果。\n- 显著不等于关联很强。样本足够大时，微小差别也会显著，关联强度要另看 Cramér’s V 等指标。\n\n## 参考\n\n- [NIST/SEMATECH 手册：Chi-Square Goodness-of-Fit Test](https://www.itl.nist.gov/div898/handbook/eda/section3/eda35f.htm)\n- [NIST/SEMATECH 手册：How can we compare the results of classifying according to several categories?](https://www.itl.nist.gov/div898/handbook/prc/section4/prc45.htm)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 42
+}

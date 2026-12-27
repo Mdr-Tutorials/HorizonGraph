@@ -1,0 +1,54 @@
+{
+  "id": "virtual-private-cloud",
+  "name": "Virtual Private Cloud",
+  "abbreviation": "VPC",
+  "aliases": [
+    "虚拟私有云",
+    "专有网络",
+    "私有网络",
+    "VPC"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "public-cloud-ecosystem",
+    "cloud_native"
+  ],
+  "domains": [
+    "cloud-infrastructure",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "networking-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cidr",
+      "context": "创建时用 CIDR 地址块划定整个网络及其子网的范围。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "routing-table",
+      "context": "路由表决定子网流量发往网络内部、网关还是其他连接。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "security-group",
+      "context": "用安全组限定实例允许接收和发出的流量。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "site-to-site-vpn",
+      "context": "可以通过站点到站点 VPN 把企业机房接入云上网络。"
+    }
+  ],
+  "summary": "公有云中由用户自行规划、与他人逻辑隔离的虚拟网络。",
+  "description": "虚拟私有云（VPC）是在公有云里划出的一块逻辑隔离网络。许多客户共用同一批物理设备，VPC 让每个客户仍能像管理自家机房那样规划地址、子网和出入口，不同客户即使使用相同的私网地址段也互不干扰。阿里云称为“专有网络”，腾讯云称为“私有网络”。\n\n## 组成部分\n\n先选一段私有地址，例如 10.0.0.0/16，再划成若干子网放置资源。路由表决定数据包去向，互联网网关或 NAT 网关提供公网出入口，安全组控制单个实例的访问。常见布局是把负载均衡放在能连公网的子网，把数据库放在没有公网入口的子网。\n\n## 规划时容易后悔的事\n\n地址段最好从一开始就避开企业机房和其他 VPC，否则日后打通网络会遇到重叠，往往只能重新编址或做地址转换。各厂商的范围也不一致：AWS 和腾讯云的 VPC 属于单个地域，子网绑定到可用区；Google Cloud 的 VPC 是全球资源，子网则属于地域。\n\n## 名称与边界\n\nVPC 里的“私有”指网络隔离，不表示拥有专用硬件，它也不同于为单一机构建设的私有云。隔离本身不会加密应用数据，安全组开放过宽时，内部资源照样可能暴露。它与 VPN 的分工是：VPC 是云上的网络，VPN 是把别处接进来的一种加密连接。\n\n## 参考\n\n- [AWS：What is Amazon VPC?](https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html)\n- [阿里云：什么是专有网络 VPC](https://help.aliyun.com/zh/vpc/what-is-vpc)\n- [Google Cloud：Virtual Private Cloud (VPC) overview](https://docs.cloud.google.com/vpc/docs/overview)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "framework_library",
+  "popular": 54
+}

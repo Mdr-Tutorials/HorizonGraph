@@ -1,0 +1,33 @@
+{
+  "id": "ip-spoofing",
+  "name": "IP Spoofing",
+  "aliases": [
+    "IP 欺骗",
+    "IP 地址欺骗",
+    "源地址伪造",
+    "IP Address Spoofing"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "tcp-ip-ecosystem",
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    }
+  ],
+  "summary": "发送源地址被伪造的 IP 数据包，以隐藏来源或冒充他人。",
+  "description": "IP 数据包的首部里有一个源地址字段，由发送方自己填写，路由器转发时主要看目的地址，协议本身不核实源地址是否属实。IP 欺骗就是利用这一点，把源地址写成别的主机，甚至写成根本不存在的地址。\n\n## 能做到什么\n\n伪造地址后，对方的回包会送往被冒用的地址，攻击者通常看不到。因此它最适合不需要回应的场合：拒绝服务攻击可借此掩盖来源；反射攻击则把源地址写成受害者，让大量服务器替自己把应答打过去。\n\n用它冒充他人建立 TCP 连接要难得多。三次握手要求确认对方的初始序列号，而看不到回包的人只能猜。早期一些系统的序列号容易预测，曾招致此类攻击；RFC 6528 要求以更难猜测的方式生成初始序列号，用意正在于此。\n\n## 在哪里拦截\n\n最有效的位置是靠近发送者的网络边缘。RFC 2827（BCP 38）建议接入网络做入口过滤：如果某客户只分到一段地址，来自该客户、源地址却不在这段之内的包就应丢弃。受害者一侧很难分辨真假，所以这项措施要靠各家网络共同落实。\n\n## 与近似说法的区别\n\n使用代理或 VPN 不属于 IP 欺骗，那是由另一台真实主机代为通信，回包有正常去处。ARP 欺骗发生在局域网内，伪造的是 IP 与 MAC 地址的对应关系。对应用开发者来说，这也提醒人们，仅凭来源 IP 判断身份并不牢靠。\n\n## 参考\n\n- [RFC 2827：网络入口过滤](https://www.rfc-editor.org/rfc/rfc2827.html)\n- [RFC 6528：防御序列号攻击](https://www.rfc-editor.org/rfc/rfc6528.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 45
+}

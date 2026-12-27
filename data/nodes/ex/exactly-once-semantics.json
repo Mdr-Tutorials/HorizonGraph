@@ -1,0 +1,50 @@
+{
+  "id": "exactly-once-semantics",
+  "name": "Exactly-Once Semantics",
+  "abbreviation": "EOS",
+  "aliases": [
+    "精确一次语义",
+    "恰好一次语义",
+    "精确一次处理",
+    "Exactly-Once Processing",
+    "Exactly-Once Delivery"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "big-data-ecosystem",
+    "cloud_native"
+  ],
+  "domains": [
+    "distributed-systems",
+    "data-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-systems"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "idempotency",
+      "context": "给消息编号并丢弃重复写入，使重试不会让结果多算一次。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "transactions",
+      "context": "把输出结果与消费进度放进同一个事务，两者要么都生效要么都不生效。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "checkpointing",
+      "context": "流处理引擎定期保存状态和读取位置，故障后从快照处重放。"
+    }
+  ],
+  "summary": "即使发生故障和重试，每条消息对结果也恰好影响一次。",
+  "description": "消息系统在网络抖动时会遇到一个两难：发出去没收到回执，是对方没收到，还是回执丢了？不重发可能丢消息，这叫“至多一次”；重发可能产生重复，这叫“至少一次”。精确一次语义要求既不丢也不重，对扣款、计数一类场景尤其重要。\n\n需要先澄清它的含义。它一般并不是说消息在网络上只传输一次，或处理代码只运行一次。故障恢复时，消息很可能会被重新读取和计算；系统保证的是，这些重复不会反映到最终状态和输出里。所以把它理解为“效果上的一次”更贴切。\n\n常见做法是几种手段配合。Kafka 从 0.11 版起给生产者编号，让代理识别并去掉重试造成的重复写入；又提供事务，把写出的结果和消费进度一起提交，消费端选择只读已提交的消息。Flink 则定期做检查点，出错后把状态和读取位置一并退回上一个快照，再重放数据。\n\n保证的边界在系统边缘。Kafka 的这项能力主要覆盖“从 Kafka 读、再写回 Kafka”的流程；一旦要写外部数据库、发短信或调用第三方接口，就需要对方也支持事务或幂等写入。Flink 官方博客同样说明，要做到端到端的保证，外部系统必须能配合检查点提交或回滚写入。因此，看到产品宣称支持精确一次时，应当追问范围到哪里为止。\n\n## 参考\n\n- [Confluent 文档：Kafka 消息投递语义](https://docs.confluent.io/kafka/design/delivery-semantics.html)\n- [Apache Flink 博客：结合 Kafka 的端到端精确一次处理](https://flink.apache.org/2018/02/28/an-overview-of-end-to-end-exactly-once-processing-in-apache-flink-with-apache-kafka-too/)\n- [Apache Kafka 文档：设计（消息投递语义一节）](https://kafka.apache.org/42/design/design/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 30
+}

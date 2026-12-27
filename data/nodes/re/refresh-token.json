@@ -1,0 +1,35 @@
+{
+  "id": "refresh-token",
+  "name": "Refresh Token",
+  "aliases": [
+    "刷新令牌",
+    "更新令牌"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "iam-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "web-services"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "oauth",
+      "context": "由 OAuth 2.0 授权框架定义，用来在不打扰用户的情况下换取新的访问令牌。"
+    }
+  ],
+  "summary": "向授权服务器换取新访问令牌的凭据，不发给资源服务器。",
+  "description": "访问令牌有效期短比较安全，被偷了也用不久；可如果每次过期都让用户重新登录，体验又很差。刷新令牌用来兼顾两头：访问令牌到期后，客户端拿着刷新令牌悄悄换一个新的。\n\n## 两种令牌的去向不同\n\n访问令牌随每次请求交给资源服务器，也就是真正提供数据的接口。刷新令牌只交给授权服务器，从不发给资源服务器。它对客户端通常是一串不透明的字符，是否签发也由授权服务器决定，并非每次授权都有。换来的新令牌权限可以相同或更小，不能扩大。\n\n## 为什么要格外保护\n\n拿到刷新令牌的人可以不断换出访问令牌，所以它的价值高于后者。规范要求它在传输和存储时都要保密，并与签发时的客户端绑定。\n\n对无法保管密钥的公开客户端，例如单页应用和手机应用，RFC 9700 要求二选一：把令牌绑定到发送者持有的密钥，或采用轮换。轮换是指每次刷新都发一个新的刷新令牌，旧的随即作废；如果旧令牌再次出现，说明攻击者和合法客户端中有一方拿着失效凭据，服务器无法分辨是谁，便撤销当前有效的刷新令牌，让用户重新授权。\n\n## 常见误区\n\n刷新令牌不是身份证明，也不该当作访问令牌去调用业务接口。长期不用的刷新令牌应当过期，用户改密码或退出登录时，服务器也可以主动撤销它。\n\n## 参考\n\n- [RFC 6749：1.5 Refresh Token](https://www.rfc-editor.org/rfc/rfc6749.html#section-1.5)\n- [RFC 9700：4.14 Refresh Token Protection](https://www.rfc-editor.org/rfc/rfc9700.html#section-4.14)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "application_tool",
+  "popular": 45
+}

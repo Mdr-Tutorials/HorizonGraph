@@ -1,0 +1,48 @@
+{
+  "id": "openqasm",
+  "name": "OpenQASM",
+  "aliases": [
+    "开放量子汇编语言",
+    "Open Quantum Assembly Language",
+    "OpenQASM 3",
+    "OpenQASM 2"
+  ],
+  "type": "language",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "quantum-computing",
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "query-and-markup-dsl"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "quantum-circuit",
+      "context": "用文本按顺序写出量子比特声明、门、测量和重置，直接表达量子电路模型。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cnot-gate",
+      "context": "OpenQASM 2 以 CNOT 加任意单比特门作为描述通用电路的基本操作。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "qiskit",
+      "context": "Qiskit 可在 OpenQASM 程序与自身的 QuantumCircuit 对象之间互相转换。"
+    }
+  ],
+  "summary": "以文本描述量子电路的开放语言，常作为量子软件之间的交换格式。",
+  "description": "不同团队各有一套量子编程工具，要把电路从一个工具交给另一个，或者提交给硬件，就需要一种大家都能读的写法。OpenQASM 承担的就是这个角色：声明若干量子比特，再逐行写出对它们施加的门、测量和重置。\n\n下面这段程序制备一对纠缠比特并测量：\n\n```\nOPENQASM 3;\ninclude \"stdgates.inc\";\nqubit[2] q;\nbit[2] c;\nh q[0];\ncx q[0], q[1];\nc = measure q;\n```\n\n## 2 与 3 的差别\n\n2017 年公开的 OpenQASM 2 面向浅电路实验，写出来基本是一条直线，包含门、测量、重置和有限的反馈。\n\nOpenQASM 3 把重点放在“比特还保持相干时必须完成的经典计算”上，因此增加了循环与分支、经典变量和外部函数调用，还能描述门的时长、延迟以及脉冲级校准。两版语法不完全相同，例如 2 用 qreg 声明量子寄存器，3 推荐写成 qubit[n]，文件开头的版本号也不同。许多工具只支持 3 的一部分，提交前要查目标平台的说明。\n\n## 它不是什么\n\n名字里有“汇编”，却不对应某一种芯片的指令集，仍需编译器把门分解、映射到具体设备。它也不适合直接写大型算法，这类工作通常交给 Python 框架或 Q# 等更高层的语言。项目在 GitHub 上公开维护，由技术指导委员会决定演进方向。\n\n## 参考\n\n- [OpenQASM Live Specification](https://openqasm.com/)\n- [Cross 等：OpenQASM 3: A broader and deeper quantum assembly language](https://arxiv.org/abs/2104.14722)\n- [Cross 等：Open Quantum Assembly Language](https://arxiv.org/abs/1707.03429)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://openqasm.com/",
+  "abstraction_level": "framework_library",
+  "popular": 34
+}

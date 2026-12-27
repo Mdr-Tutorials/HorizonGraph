@@ -1,0 +1,50 @@
+{
+  "id": "flatpak",
+  "name": "Flatpak",
+  "aliases": [
+    "Flatpak 应用分发系统",
+    "Flatpak 应用包"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "linux-gnu-ecosystem"
+  ],
+  "domains": [
+    "desktop-application-development",
+    "software-supply-chain"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-and-build-tool"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "linux"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sandboxing",
+      "context": "每个应用在隔离环境中运行，访问文件、网络和设备需要显式授权。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "namespace",
+      "context": "借助 bubblewrap 使用内核命名空间，为应用建立独立的资源视图。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "d-bus",
+      "context": "沙箱内的应用通过 D-Bus 与宿主服务交互，默认只能有限访问会话总线。"
+    }
+  ],
+  "summary": "面向各 Linux 发行版构建、分发并在沙箱中运行桌面应用的系统。",
+  "description": "Linux 各发行版的软件包格式和依赖版本互不相同，同一款桌面应用往往要重复打包。Flatpak 试图让开发者只构建一次，就能分发到大多数发行版，并让应用在沙箱里运行。\n\n## 运行时与沙箱\n\n应用不直接依赖系统里的库，而是声明一个“运行时”，由它提供基础组件；运行时没有的库可以随应用打包。多个版本的运行时能够并存，系统升级也就不易弄坏应用。\n\n默认情况下，应用只能访问自己的沙箱。读取用户文件、使用网络或设备要显式授权；打开文件、打印等操作可以经由“门户”（portal）完成，由用户当场选择，而不必事先开放整个目录。底层借助 bubblewrap、内核命名空间和 seccomp 等机制实现隔离，文件则用 OSTree 做版本管理和去重。\n\n## Flathub 不是 Flatpak\n\n[Flathub](https://flathub.org/en/about) 是最主要的应用仓库，部分发行版已预置支持；Flatpak 是格式与工具。任何人都能自建仓库，二者不能画等号。\n\n沙箱的效果取决于授权。如果某个应用申请了整个主目录的读写权限，隔离就会大打折扣，安装前应查看权限列表。Flatpak 主要面向桌面应用，并不取代负责内核和系统组件的发行版包管理器；首次安装需要下载运行时，也会额外占用空间。\n\n## 参考\n\n- [Flatpak 文档：Introduction](https://docs.flatpak.org/en/latest/introduction.html)\n- [Flatpak 文档：Basic concepts](https://docs.flatpak.org/en/latest/basic-concepts.html)\n- [Flatpak 文档：Under the Hood](https://docs.flatpak.org/en/latest/under-the-hood.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.flatpak.org/",
+  "abstraction_level": "application_tool",
+  "popular": 34
+}

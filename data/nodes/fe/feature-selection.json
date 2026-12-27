@@ -1,0 +1,52 @@
+{
+  "id": "feature-selection",
+  "name": "Feature Selection",
+  "aliases": [
+    "特征选择",
+    "变量选择",
+    "特征筛选",
+    "Variable Selection"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "machine-learning",
+    "statistics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "machine-learning-method"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "feature-engineering",
+      "context": "是特征工程中决定“留下哪些列”的一步。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "lasso-regression",
+      "context": "嵌入式选择可以拟合 Lasso，只保留系数不为零的特征。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cross-validation",
+      "context": "带交叉验证的递归特征消除用各折得分来决定保留多少个特征。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "chi-squared-test",
+      "context": "过滤式方法可用卡方统计量给非负特征与类别标签的关联打分。"
+    }
+  ],
+  "summary": "从已有特征中挑出对预测有用的子集，其余舍弃。",
+  "description": "数据表里的列并不是越多越好。无关或重复的特征会增加采集与计算成本，也可能让模型学到噪声。Guyon 与 Elisseeff 的综述把变量选择的目的概括为三点：提高预测效果，让模型更快更省，以及帮助人理解产生数据的过程。\n\n## 三类方法\n\n过滤式：不依赖具体模型，先给每个特征打分再筛选，例如剔除方差过低的列，或按 F 检验、互信息、卡方统计量排序。速度快，但逐个打分看不到特征之间的配合。\n\n包裹式：把模型当黑箱，反复用不同的特征子集训练并比较效果，如前向选择与后向消除。它更贴近最终目标，计算量也大得多。\n\n嵌入式：在训练过程中顺带完成选择，例如 L1 惩罚把一部分系数压到零，树模型则给出特征重要性。\n\n## 常见误区\n\n单独看没有用的特征，与别的特征搭配后可能很有用；高度相关的两列中留下哪一列，也可能只是偶然。被选中的特征不等于原因，剔除的特征也不等于与目标无关。\n\n选择过程本身也在使用标签，因此必须放进交叉验证的每一折之内进行。先用全部数据选特征、再做交叉验证，会把验证集的信息泄漏进来，得到偏高的成绩。\n\n与降维相比，特征选择保留原来的列名与单位，便于解释；降维得到的新变量往往混合了所有原始特征。\n\n## 参考\n\n- [Guyon 与 Elisseeff：An Introduction to Variable and Feature Selection（JMLR）](https://jmlr.org/papers/v3/guyon03a.html)\n- [scikit-learn 用户指南：Feature selection](https://scikit-learn.org/stable/modules/feature_selection.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

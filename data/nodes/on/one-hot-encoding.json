@@ -1,0 +1,37 @@
+{
+  "id": "one-hot-encoding",
+  "name": "One-Hot Encoding",
+  "aliases": [
+    "独热编码",
+    "One-Hot 编码",
+    "一位有效编码",
+    "哑变量编码",
+    "Dummy Encoding"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "machine-learning-method"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "feature-engineering",
+      "context": "是把类别型字段转换为模型可用数值的基本步骤。"
+    }
+  ],
+  "summary": "每个类别对应一位，仅所属位置为 1、其余为 0 的数值编码。",
+  "description": "模型只会算数，不认识“红”“蓝”“绿”。若直接编号为 1、2、3，模型会误以为绿大于红，或蓝恰好居于两者中间，而颜色之间并无这种关系。独热编码给每个类别一个单独的位置：红是 [1,0,0]，蓝是 [0,1,0]，绿是 [0,0,1]。各类别地位平等，线性模型也能为每个类别学到自己的权重。\n\n## 实际使用\n\n先从训练集收集所有取值，建立词表，再把每个取值映射到一列。测试时若出现没见过的取值，要预先约定处理方式：报错、全部置 0，或统一归入“其他”一类。稀少的类别也可以合并进“其他”。向量中绝大多数是 0，因此通常用稀疏格式，只记录 1 所在的位置。\n\n## 要不要去掉一列\n\n所有列相加恒等于 1，与截距项完全共线，会使无正则化的线性回归没有唯一解，统计学的哑变量做法因此常省去一列作基准。但若模型带正则化，去掉哪一列会影响结果，scikit-learn 的文档就提醒，这样做破坏了原表示的对称性。\n\n## 不适合的情形\n\n邮政编码、单词这类取值成千上万的字段，独热后维度过高，又无法体现“猫”比“汽车”更接近“狗”，通常改用嵌入或哈希。“小、中、大”这样本来有顺序的类别，用保留次序的编码更合适。一个样本可以同时属于多类时，对应的是多热编码。\n\n数字电路中的独热编码指状态机每个状态占用一个触发器，形式相同，但目的与取舍不同。\n\n## 参考\n\n- [Google 机器学习速成课程：Vocabulary and one-hot encoding](https://developers.google.com/machine-learning/crash-course/categorical-data/one-hot-encoding)\n- [scikit-learn：OneHotEncoder](https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.OneHotEncoder.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 38
+}

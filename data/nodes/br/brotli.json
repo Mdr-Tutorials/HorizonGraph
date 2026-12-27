@@ -1,0 +1,57 @@
+{
+  "id": "brotli",
+  "name": "Brotli",
+  "aliases": [
+    "Brotli 压缩格式",
+    "Brotli 压缩算法",
+    "br 编码"
+  ],
+  "type": "format",
+  "ecosystems": [
+    "w3c-standards-ecosystem",
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "web-services",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "serialization-format"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "google"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "http-content-encoding",
+      "context": "以 br 为名登记在 HTTP 内容编码注册表中。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "lz77",
+      "context": "用回溯引用表示窗口内重复出现的数据，并可引用内置静态词典。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "huffman",
+      "context": "对字面量、长度和距离等符号进行前缀编码。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "gzip",
+      "context": "两者都可用作 HTTP 响应的内容编码，Brotli 通常压得更小。"
+    }
+  ],
+  "summary": "RFC 7932 定义的无损压缩格式，常用于压缩网页文本资源。",
+  "description": "Brotli 是源自 Google 的无损压缩格式，2016 年 7 月以 RFC 7932 发布，该文档属于信息类 RFC，并非互联网标准轨道文件。它最常见的用途是压缩 HTML、CSS 和 JavaScript，以减少传输量。\n\n## 如何压缩\n\n它把 LZ77 的重复串引用与 Huffman 编码结合起来，并利用二阶上下文建模，根据前面的字节选择更合适的编码表。滑动窗口最大约 16 MB。格式中还内置了一部静态词典，收录常见的词和片段，所以很小的网页文件也能从中受益。\n\nRFC 称其压缩率明显优于 gzip 程序。实际效果取决于内容和压缩级别：高级别更慢，适合构建时预先压缩静态文件；动态响应通常选较低级别，以免增加延迟。\n\n## 在 HTTP 中使用\n\n客户端在 `Accept-Encoding` 中列出 `br`，服务器压缩后以 `Content-Encoding: br` 标明。图片、视频等已经压缩过的内容一般不必再压一遍。\n\n它只规定压缩数据的格式，不是打包多个文件的归档格式，也不支持随机访问。后来的 RFC 9841 增加了共享词典和大窗口等扩展，普通的 `br` 解码器不能假定已支持它们。\n\n## 参考\n\n- [RFC 7932：Brotli 压缩数据格式](https://www.rfc-editor.org/rfc/rfc7932.html)\n- [google/brotli 仓库](https://github.com/google/brotli)\n- [RFC 9841：共享词典扩展](https://www.rfc-editor.org/rfc/rfc9841.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.rfc-editor.org/rfc/rfc7932.html",
+  "abstraction_level": "framework_library",
+  "popular": 36
+}

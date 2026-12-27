@@ -1,0 +1,50 @@
+{
+  "id": "openvino",
+  "name": "OpenVINO",
+  "aliases": [
+    "OpenVINO 推理工具套件",
+    "OpenVINO 工具包",
+    "OpenVINO Toolkit"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "x86-ecosystem",
+    "native-cpp-ecosystem",
+    "dl-framework-ecosystem"
+  ],
+  "domains": [
+    "mlops",
+    "edge-computing",
+    "high-performance-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-serving-and-app-tool"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "intel",
+      "context": "英特尔开发并开源，文档以发挥英特尔硬件性能为目标。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "quantization",
+      "context": "通过配套的 NNCF 提供训练后与训练期的模型压缩。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "tensorrt",
+      "context": "两者都由芯片厂商提供，用来在自家硬件上优化并执行训练好的模型。"
+    }
+  ],
+  "summary": "英特尔主导的开源工具套件，用于转换、优化和部署模型推理。",
+  "description": "训练框架产出的模型未必适合直接上线。OpenVINO 接在训练之后，把模型转换、压缩，再交给运行时在目标设备上执行，覆盖从边缘设备到服务器的部署场景。\n\n它能接收 PyTorch、TensorFlow、ONNX、PaddlePaddle 等来源的模型。官方推荐先显式转换为 OpenVINO IR，即一组 `.xml` 与 `.bin` 文件。直接加载原格式虽然省事，但转换仍会在后台发生，性能和可用的优化选项都会打折扣。运行时的自动设备选择（AUTO）模式会检测可用设备并挑选合适的一个，默认先用 CPU 开始推理，等模型在选定设备上就绪再切换过去，以缩短启动等待。\n\n常见误解是它只能在英特尔 CPU 上使用。按项目说明，受支持的设备包括 x86 与 ARM CPU、英特尔集成及独立显卡，以及英特尔 NPU；NVIDIA 显卡不在这份列表里。需要对外提供网络服务时，可搭配同一套件中的 OpenVINO Model Server；生成式模型则有专门的 OpenVINO GenAI 组件。\n\n## 参考\n\n- [openvinotoolkit/openvino：支持的框架与设备](https://github.com/openvinotoolkit/openvino)\n- [OpenVINO 文档：Conventional Model Preparation](https://docs.openvino.ai/2026/openvino-workflow/model-preparation.html)\n- [OpenVINO 文档：Automatic Device Selection](https://docs.openvino.ai/2026/openvino-workflow/running-inference/inference-devices-and-modes/auto-device-selection.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://docs.openvino.ai/",
+  "abstraction_level": "framework_library",
+  "popular": 44
+}

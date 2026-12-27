@@ -1,0 +1,44 @@
+{
+  "id": "rosettafold",
+  "name": "RoseTTAFold",
+  "aliases": [
+    "RoseTTAFold 蛋白质结构预测模型",
+    "RoseTTAFold2",
+    "RoseTTAFold All-Atom",
+    "RFAA"
+  ],
+  "type": "model_family",
+  "ecosystems": [
+    "open-source-ai-ecosystem",
+    "ai_data_science"
+  ],
+  "domains": [
+    "computational-biology",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "model-family"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "protein-structure-prediction",
+      "context": "由氨基酸序列及其同源信息预测三维坐标，也可直接为蛋白复合物建模。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "multiple-sequence-alignment",
+      "context": "以同源序列比对作为一维轨道的输入，从中提取共同进化信息。"
+    }
+  ],
+  "summary": "华盛顿大学 Baker 实验室的三轨神经网络蛋白质结构预测模型。",
+  "description": "RoseTTAFold 是华盛顿大学 David Baker 实验室开发的蛋白质结构预测模型，论文发表于 2021 年。当时 AlphaFold2 在 CASP14 评测中表现突出，团队借鉴公开的思路，探索出另一种网络结构，精度接近 AlphaFold2，并把代码公开给研究者使用。\n\n## 三轨网络\n\n模型同时处理三个层次的信息：一维的氨基酸序列、二维的残基间距离，以及三维的原子坐标。三条轨道之间反复交换信息，使序列上的线索可以修正空间结构，空间上的约束也能反过来影响对序列关系的判断。\n\n它还能只凭序列信息直接生成蛋白—蛋白复合物模型，不必先分别预测各个亚基再做对接。\n\n## 家族成员\n\n- 初代 RoseTTAFold：以单个蛋白质和蛋白复合物为主。\n- RoseTTAFold2NA：预测蛋白质与核酸的复合物。\n- RoseTTAFold All-Atom：把范围扩大到小分子、金属和共价修饰等。\n\n后来的蛋白质骨架生成模型 RFdiffusion 由 RoseTTAFold 微调而来，但任务是“设计”而不是“预测”，不应视为它的新版本。\n\n## 使用提示\n\n初代仓库的代码采用 MIT 许可证，训练好的权重和数据则依另一份许可，仅限非商业用途；不同成员的条款也不一样，使用前要分别核对。预测结果附带置信度估计，低置信度区域不应当作确定的结构。它与同一实验室此前使用的物理建模软件 Rosetta 名称相近，但两者是不同的程序。\n\n## 参考\n\n- [Accurate prediction of protein structures and interactions using a 3-track neural network](https://pmc.ncbi.nlm.nih.gov/articles/PMC7612213/)\n- [RoseTTAFold 源码仓库](https://github.com/RosettaCommons/RoseTTAFold)\n- [RoseTTAFold All-Atom 源码仓库](https://github.com/baker-laboratory/RoseTTAFold-All-Atom)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://github.com/RosettaCommons/RoseTTAFold",
+  "abstraction_level": "framework_library",
+  "popular": 36
+}

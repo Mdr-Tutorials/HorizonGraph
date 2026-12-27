@@ -1,0 +1,47 @@
+{
+  "id": "quantum-error-correction",
+  "name": "Quantum Error Correction",
+  "aliases": [
+    "量子纠错",
+    "量子误差校正",
+    "量子纠错码"
+  ],
+  "abbreviation": "QEC",
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "quantum-computing",
+    "information-theory"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "quantum-computing-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "quantum-measurement",
+      "context": "通过测量校验算符获得错误综合征，而不直接读出所编码的量子信息。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "quantum-entanglement",
+      "context": "逻辑态被编码到多个物理比特的纠缠态中，单个比特出错不会直接毁掉信息。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "linear-code",
+      "context": "CSS 构造从满足包含关系的经典线性码得到可分别处理比特翻转与相位翻转的量子码。"
+    }
+  ],
+  "summary": "把逻辑量子态编码到多个物理比特，借综合征测量发现并修正错误。",
+  "description": "量子比特会受环境噪声和操控误差影响，长计算中的错误不断累积。量子纠错把一个逻辑量子比特的信息分散到多个物理量子比特，使局部错误可以被识别和修正，是运行长线路的必要手段之一。\n\n经典做法“多抄几份再投票”在这里行不通：未知量子态不能被复制，直接读取又会破坏叠加。量子纠错改为测量若干校验算符，只得到“哪里可能出了错”的综合征，再由解码器推断修正方式。综合征测量还会把连续的小偏差归结为比特翻转、相位翻转等离散错误，因此只需应对有限几类情况。\n\n冗余本身也会引入新的出错机会。只有物理错误率低于某个阈值时，加大码距才会让逻辑错误率下降。谷歌团队的表面码实验用 101 个物理比特构成码距 7 的存储器，码距每增加 2，逻辑错误率约降为原来的 1/2.14，展示了低于阈值的工作状态。\n\n量子纠错不同于“误差缓解”：后者靠多次运行和后处理估计理想结果，并不实时保护量子态。纠错也不等于容错，容错还要求门操作、测量和校验过程自身出错时不会让错误失控扩散。\n\n## 参考\n\n- [Quantum Error Correction for Beginners](https://arxiv.org/abs/0905.2794)\n- [Quantum error correction below the surface code threshold](https://arxiv.org/abs/2408.13687)\n- [Gottesman：Stabilizer Codes and Quantum Error Correction](https://arxiv.org/abs/quant-ph/9705052)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 42
+}

@@ -1,0 +1,34 @@
+{
+  "id": "cache-stampede",
+  "name": "Cache Stampede",
+  "aliases": [
+    "缓存击穿",
+    "缓存踩踏",
+    "Cache Breakdown",
+    "Dog-Piling",
+    "Dogpile Effect"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem",
+    "cloud_native"
+  ],
+  "domains": [
+    "databases",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-systems"
+    }
+  ],
+  "summary": "热点键过期的瞬间，大量并发请求同时回源重建缓存的现象。",
+  "description": "某个商品页每秒被访问上千次，平时全由缓存应答。缓存到期的那一刻，所有正在到来的请求都发现没有数据，于是各自去查数据库、各自计算、各自回填。同一份结果被重复算了许多遍，数据库承受一个突发尖峰；它越慢，重建耗时越长，期间又有更多请求加入。\n\n一篇 2015 年的论文给过简单的估算：某个键每秒被访问 10 次，重新计算要 3 秒，那么失效后会有 30 个请求都去重算。可见严重程度取决于访问频率和重建时间两个因素，偏冷的键或者计算很快的键基本不必操心。\n\n## 三类做法\n\n- 只放一个请求去重建。用互斥锁，或把相同请求合并，其余的等待或暂时返回旧值。Facebook 给 Memcached 增加的租约机制属于这一类。锁必须带超时，免得持有者崩溃后一直没人重建。\n- 提前刷新。由后台任务在到期前更新，或者让每个请求以一定概率提前重算，越接近过期概率越大，这样不需要进程之间互相协调。\n- 让极热的键不设过期时间，数据变化时主动更新。\n\n## 名称与边界\n\n英文 cache stampede 又叫 dog-piling，也常与“惊群”（thundering herd）混称，后者泛指大量等待者同时被唤醒或同时发起请求。中文的“击穿”特指单个热点键；成片的键同时失效叫雪崩，查询不存在的数据叫穿透。\n\n## 参考\n\n- [Optimal Probabilistic Cache Stampede Prevention（Vattani 等，PVLDB 2015）](https://cseweb.ucsd.edu/~avattani/papers/cache_stampede.pdf)\n- [Redis：Cache Layer Architecture（含 cache stampede 一节）](https://redis.io/blog/cache-layer-architecture-guide/)\n- [Scaling Memcache at Facebook（NSDI 2013）](https://www.usenix.org/conference/nsdi13/technical-sessions/presentation/nishtala)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 27
+}

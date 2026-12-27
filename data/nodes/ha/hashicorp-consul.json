@@ -1,0 +1,61 @@
+{
+  "id": "hashicorp-consul",
+  "name": "Consul",
+  "aliases": [
+    "Consul 服务网络平台",
+    "HashiCorp Consul",
+    "Consul 注册中心"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "cloud_native",
+    "go-ecosystem"
+  ],
+  "domains": [
+    "distributed-systems",
+    "cloud-infrastructure"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "hashicorp"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "service-discovery",
+      "context": "服务注册到目录并附带健康检查，调用方用 DNS 或 HTTP 接口查询健康实例。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "service-mesh",
+      "context": "为服务间连接提供自动 TLS 加密和基于身份的访问授权。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "raft",
+      "context": "服务器节点用 Raft 复制目录与键值数据，由领导者处理写入。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "gossip-protocol",
+      "context": "借助 Serf 库的 Gossip 协议管理成员关系并向集群广播消息。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "nacos"
+    }
+  ],
+  "summary": "HashiCorp 开发的服务发现、健康检查与服务网格工具。",
+  "description": "Consul 解决的是动态环境里“服务在哪、能不能连、允不允许连”的问题。机器和容器随时增减，把 IP 写死在配置文件里很快就会过期；Consul 让服务自己登记，调用方按名字查询，只拿到通过健康检查的实例。\n\n集群里有两类角色。服务器节点保存服务目录和配置，通过 Raft 复制，通常部署 3 或 5 台；客户端代理运行在业务机器旁，登记本机服务并执行健康检查。节点之间用 Gossip 协议互相通报成员变化。查询既可以走 HTTP 接口，也可以走 DNS，后者让老程序不改代码就能接入。此外它还带有键值存储，可存放动态配置。\n\n除了服务发现，Consul 还能充当服务网格：在服务旁放置代理，为彼此的连接自动加密，并按服务身份决定谁能访问谁。它也支持把多个数据中心连成一个整体。\n\n容易误解的有两点。其一，Raft 只在服务器节点之间运行，Gossip 覆盖更多节点，两者分工不同，不是二选一。其二，它不再是通常意义上的开源软件：从 1.17.0 版起采用 Business Source License，允许生产使用，但对提供竞争性产品设有限制，选型时应阅读许可证原文。\n\n## 参考\n\n- [HashiCorp：What is Consul?](https://developer.hashicorp.com/consul/docs/intro)\n- [Consul 文档：Raft 共识](https://developer.hashicorp.com/consul/docs/concept/consensus)\n- [Consul 源码仓库 LICENSE 文件](https://raw.githubusercontent.com/hashicorp/consul/main/LICENSE)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://developer.hashicorp.com/consul",
+  "abstraction_level": "application_tool",
+  "popular": 36
+}

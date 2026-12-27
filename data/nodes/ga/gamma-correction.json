@@ -1,0 +1,33 @@
+{
+  "id": "gamma-correction",
+  "name": "Gamma Correction",
+  "aliases": [
+    "伽马校正",
+    "Gamma 校正",
+    "伽玛校正",
+    "Gamma Encoding"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "graphics_gaming",
+    "graphics-api-ecosystem"
+  ],
+  "domains": [
+    "graphics",
+    "real-time-rendering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "real-time-rendering-concept"
+    }
+  ],
+  "summary": "用非线性函数编码线性光强，使存储与显示后的亮度符合预期。",
+  "description": "把像素值从 255 减半到 128，屏幕亮度并不会减半，而会低于原来的四分之一。原因是显示器的输出大致按输入的幂次变化，指数称为 gamma，典型值约为 2.2。伽马校正就是在写入图像之前先施加相反的曲线，例如取 `1/2.2` 次幂，使最终光强与计算结果成比例。\n\n## 为什么沿用至今\n\n这条曲线最早来自 CRT 显像管的电气特性，今天的面板则是有意模拟。保留它另有好处：人眼对暗部差别更敏感，18% 的亮度看上去已有一半亮，用非线性方式分配 8 位编码，可以把更多级数留给暗部，减少色带。\n\nsRGB 的传递函数是常见的具体版本，在接近黑色处有一小段直线，其余部分用 2.4 次幂，整体近似 2.2，并非精确的 2.2 次幂。\n\n## 渲染中的正确顺序\n\n1. 读入颜色贴图时，先解码为线性值。\n2. 光照、混合、模糊全部在线性空间计算。\n3. 输出前编码一次。\n\n漏掉第 3 步，画面中间调发暗；做了两次，则灰蒙蒙、对比不足。法线、粗糙度等贴图存的是数据而非颜色，不应解码。GPU 的 sRGB 纹理与渲染目标格式可以自动完成首尾两步。\n\n它也不同于色调映射：伽马校正只换一种编码，解码后光强不变；色调映射会真正改变画面的亮度关系。\n\n## 参考\n\n- [GPU Gems 3 第 24 章：The Importance of Being Linear](https://developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/chapter-24-importance-being-linear)\n- [Charles Poynton：Gamma FAQ](https://cgvr.cs.uni-bremen.de/teaching/cg_literatur/gamma_faq/GammaFAQ.html)\n- [W3C：CSS Color Module Level 4（sRGB 传递函数）](https://www.w3.org/TR/css-color-4/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "framework_library",
+  "popular": 48
+}

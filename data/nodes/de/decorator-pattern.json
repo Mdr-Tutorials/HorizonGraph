@@ -1,0 +1,41 @@
+{
+  "id": "decorator-pattern",
+  "name": "Decorator Pattern",
+  "aliases": [
+    "装饰器模式",
+    "装饰者模式",
+    "装饰模式",
+    "Decorator"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "software-design"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "design-pattern-concept"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "inheritance-oop",
+      "context": "用运行时层层包装来增添职责，避免为每种功能组合都写一个子类。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "composition-over-inheritance",
+      "context": "装饰器持有同接口的对象并转发调用，以包装代替派生子类来增加行为。"
+    }
+  ],
+  "summary": "用接口相同的包装对象层层包裹原对象，在运行时增添行为。",
+  "description": "假设通知功能要支持邮件、短信和即时消息，且可以任意搭配。靠继承就得为每种组合写一个子类，数量很快失控。装饰器模式改用包装：装饰器与原对象实现同一接口，内部持有一个同接口的对象，把请求转交过去，并在转交前后加上自己的处理。\n\n由于接口不变，装饰器外面还能再套装饰器，调用方察觉不到差别。Java 的 `FilterInputStream` 就是这种结构：它包着另一个输入流作为数据来源，子类可以在途中转换数据或添加功能，缓冲、解压等能力由此逐层叠加。\n\n## 代价与边界\n\n包装的先后会影响结果，先压缩后加密与先加密后压缩并不等价；层数一多，要从中间拆掉某一层也不方便。它与代理模式结构相近，区别在意图：装饰器由使用者按需组合来增添职责，代理通常自行管理被代理对象并控制访问。\n\n## 不等于 @ 语法\n\nPython 的 `@decorator` 是语言特性：装饰器通常是接收一个函数、返回另一个函数的可调用对象，也可以用于类；`@` 只是“定义后重新赋值”的简写。TypeScript 与 JavaScript 的装饰器同样作用于类及其成员。设计模式中的装饰器则在运行时包装一个个对象。两者思路相通，但用了 `@` 不代表用了这个模式，实现这个模式也不需要该语法。\n\n## 参考\n\n- [Refactoring.Guru：Decorator](https://refactoring.guru/design-patterns/decorator)\n- [Java SE 21 API：FilterInputStream](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/FilterInputStream.html)\n- [Python 术语表：decorator](https://docs.python.org/3/glossary.html#term-decorator)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "framework_library",
+  "popular": 33
+}

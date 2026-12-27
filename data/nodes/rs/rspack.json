@@ -1,0 +1,56 @@
+{
+  "id": "rspack",
+  "name": "Rspack",
+  "aliases": [
+    "Rspack 打包器",
+    "Rspack 打包工具"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "node-js-ecosystem",
+    "rust-ecosystem",
+    "web_frontend"
+  ],
+  "domains": [
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-and-build-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "module-bundler",
+      "context": "从入口出发解析模块依赖，输出可在浏览器加载的打包结果。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "bytedance"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "swc",
+      "context": "代码转换与压缩建立在 SWC 之上，并随其升级调整自身版本。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "module-federation",
+      "context": "内置对模块联邦的支持，用于微前端等跨构建共享模块的场景。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "webpack",
+      "context": "沿用 webpack 的配置与接口设计，定位是可迁移的替代打包器。"
+    }
+  ],
+  "summary": "用 Rust 编写、沿用 webpack 配置与插件接口的 Web 打包器。",
+  "description": "大型前端项目用 webpack 构建时，启动和热更新可能慢到影响开发，但多年积累的配置、加载器和插件又让团队难以改用另一套工具。Rspack 针对的正是这种处境：换掉底层实现，尽量保留原来的使用方式。\n\n## 为什么更快\n\nRspack 用 Rust 编写，采用并行架构以利用多核处理器，并配合增量编译、按需编译和持久缓存减少重复工作。官方称速度可达 webpack 的十倍以上，这是项目自己的基准结果，实际收益取决于项目规模，以及还保留多少 JavaScript 编写的加载器。\n\n## 兼容到什么程度\n\n它的配置和接口以 webpack 5 为参照，大多数选项可以沿用，但不等于全部兼容。官方维护着插件兼容性列表，部分常用插件要换成内置的对应实现，例如抽取 CSS 的插件就有专门的 Rspack 版本。迁移之前应逐项核对。\n\n## 来历与周边\n\nRspack 出自字节跳动，抖音、TikTok 等业务都在使用，2024 年 8 月发布 1.0 版。围绕它还有一组上层工具：Rsbuild 面向应用开发，Rslib 面向类库，Rspress 面向文档站点。Rspack 本身是较底层的打包器，新项目若不想从头写配置，通常从 Rsbuild 开始更省事。\n\n## 参考\n\n- [Rspack 文档：Introduction](https://rspack.rs/guide/start/introduction)\n- [Rspack 博客：Announcing Rspack 1.0](https://rspack.rs/blog/announcing-1-0)\n- [Rspack 文档：Migrate from webpack](https://rspack.rs/guide/migration/webpack)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://rspack.rs/",
+  "abstraction_level": "application_tool",
+  "popular": 27
+}

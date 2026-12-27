@@ -1,0 +1,37 @@
+{
+  "id": "gray-code",
+  "name": "Gray Code",
+  "aliases": [
+    "格雷码",
+    "循环二进制码",
+    "反射二进制码",
+    "Reflected Binary Code"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "information-theory",
+    "digital-design"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "information-theory-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "hamming-distance",
+      "context": "要求任意两个相邻码字的汉明距离恰好为 1。"
+    }
+  ],
+  "summary": "相邻两个数的编码只差一位的二进制编码，用来避免多位同时翻转造成的误读。",
+  "description": "普通二进制从 3 数到 4，是 011 变成 100，三个位要一起变。硬件里各位的变化总有先后，恰好在中途读取，就可能读到 111 或 000 这样毫不相干的值。格雷码重新排列编码，让相邻两数只差一位，即使在切换瞬间读取，得到的也只会是旧值或新值。\n\n三位格雷码依次是：000、001、011、010、110、111、101、100。最后一个与第一个同样只差一位，首尾可以相接。\n\n## 怎样得到\n\n最常用的是反射构造：把 n 位的序列正着写一遍、倒着写一遍，前半段最前面加 0，后半段加 1，就得到 n+1 位的序列。\n\n编程时更简单：g = b XOR (b 右移一位)。反向转换则从最高位开始，逐位累计异或。\n\n名称来自贝尔实验室的 Frank Gray，他的相关专利于 1947 年申请、1953 年获准。不过这种编码并非由他首次使用：法国工程师博多 1878 年展示的电报机里已有格雷码。\n\n## 用在哪里\n\n- 异步 FIFO：读写指针要传到另一个时钟域，先转成格雷码，每次只有一位变化，同步后不会出现离谱的指针值。\n- 旋转编码器：圆盘位于两格交界处时，读数误差不超过一格。\n- 卡诺图：行列按格雷码排列，相邻格子只差一个变量，便于合并化简。\n\n## 局限\n\n格雷码不是带权的位置编码，不能直接相加或比较大小，运算前要先转回二进制。“只变一位”也只对逐一递增或递减成立，一次跳过几个数就不再保证。计数长度不是 2 的幂时，回绕处还需特别设计。\n\n## 参考\n\n- [Wolfram MathWorld：Gray Code](https://mathworld.wolfram.com/GrayCode.html)\n- [NIST 算法与数据结构词典：Gray code](https://xlinux.nist.gov/dads/HTML/graycode.html)\n- [ZipCPU：Crossing clock domains with an Asynchronous FIFO](https://zipcpu.com/blog/2018/07/06/afifo.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 34
+}

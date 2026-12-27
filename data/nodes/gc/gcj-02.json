@@ -1,0 +1,43 @@
+{
+  "id": "gcj-02",
+  "name": "GCJ-02",
+  "display_primary": "GCJ-02",
+  "display_secondary": "火星坐标系",
+  "aliases": [
+    "火星坐标系",
+    "火星坐标",
+    "国测局坐标系",
+    "GCJ02"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "geospatial-ecosystem"
+  ],
+  "domains": [
+    "geospatial-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "geospatial-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "geographic-coordinate-system",
+      "context": "同样以经纬度表示位置，但数值经过保密处理，不能与原始经纬度混用。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "wgs-84",
+      "context": "以 WGS 84 经纬度为基础叠加非线性偏移，得到加偏后的坐标。"
+    }
+  ],
+  "summary": "中国大陆互联网地图常用的加偏经纬度坐标，俗称火星坐标。",
+  "description": "GCJ-02 是中国大陆互联网地图普遍使用的经纬度坐标，由原国家测绘局制订，名称取自“国”“测”“局”的拼音首字母。它在 WGS 84 经纬度上加入非线性的偏移，使数值看起来仍是普通经纬度，画到未加偏的地图上却会错位，民间因此称为“火星坐标系”。\n\n## 开发中会怎样遇到它\n\n手机定位芯片给出的是 WGS 84 坐标，高德、腾讯等地图使用加偏坐标。如果把前者直接标到后者的底图上，点位会偏离道路或建筑。微信小程序文档写得很直接：map 组件使用火星坐标系，获取位置时要把类型指定为 gcj02。地图平台一般提供转换接口，例如高德可把 GPS、百度等坐标转成自家坐标。\n\n## 使用要点\n\n- 入库时把坐标系作为字段一起保存，不要只存两个数字。\n- 百度地图另有 BD-09 坐标，是在 GCJ-02 之上的再次偏移，不能把二者当成同一种。\n- 偏移量随位置变化，用一个固定的平移量整体校正，只在小范围内勉强可用。\n- 网上流传的反算代码是近似方法，并非官方发布，做测量或法定用途时不应依赖。\n\n## 边界\n\n它不是新的地球椭球或大地基准，也不是地图投影；做距离、面积等精密计算应使用未加偏的坐标。公开地图涉及的保密处理、精度等要求属于中国的测绘管理规定，具体义务应查现行法规和标准，不能只凭坐标格式判断是否合规。\n\n## 参考\n\n- [阿里云 DataV 文档：GCJ-02 坐标系与 GeoJSON](https://help.aliyun.com/zh/datav/datav-7-0/user-guide/map-data-format-1)\n- [微信开放文档：map 组件](https://developers.weixin.qq.com/miniprogram/dev/component/map.html)\n- [高德开放平台：坐标转换](https://lbs.amap.com/api/webservice/guide/api/convert)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 44
+}

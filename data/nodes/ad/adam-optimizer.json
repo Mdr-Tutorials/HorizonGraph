@@ -1,0 +1,45 @@
+{
+  "id": "adam-optimizer",
+  "name": "Adam",
+  "aliases": [
+    "Adam 优化器",
+    "自适应矩估计",
+    "Adaptive Moment Estimation"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "deep-learning",
+    "mathematical-optimization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "learning-rate",
+      "context": "以全局学习率为基准，再按每个参数的矩估计缩放实际步长。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "stochastic-gradient-descent"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "momentum-optimizer",
+      "context": "对梯度的一阶矩做指数滑动平均，起到与动量类似的平滑作用。"
+    }
+  ],
+  "summary": "依据梯度的一阶、二阶矩估计，为每个参数自动调整步长的优化算法。",
+  "description": "Adam 是训练神经网络时常用的优化算法，由 Kingma 和 Ba 在 2014 年底公开的论文中提出，名称来自 adaptive moment estimation（自适应矩估计）。普通随机梯度下降对所有参数使用同一个学习率，而各参数的梯度可能相差几个数量级；Adam 让每个参数拥有自己的有效步长。\n\n## 两本账\n\n它为每个参数维护两个滑动平均：一阶矩 m 记录梯度的平均方向，作用类似动量；二阶矩 v 记录梯度平方的平均大小。更新时用 m 除以 v 的平方根，于是梯度一向很大的参数步子变小，梯度稀少或微弱的参数步子相对变大。\n\n两者都从 0 开始累积，最初几步会偏小，所以算法加入偏差修正，把它们分别除以 `1 - β₁ᵗ` 和 `1 - β₂ᵗ`。论文给出的常用取值是 β₁ = 0.9、β₂ = 0.999、ε = 10⁻⁸，许多框架沿用为默认值。论文还说明了它与 AdaGrad、RMSProp 的联系，Adam 吸收了两者的长处。\n\n## 需要知道的限制\n\n- 学习率仍然要调，“自适应”只是调整参数之间的相对步长。\n- 每个参数多存两个数，大模型的优化器状态会占用可观的显存。\n- 收敛并无普遍保证：Reddi 等人构造了一个简单的凸问题，Adam 在其上不收敛，并由此提出 AMSGrad 变体。\n- 它与 L2 正则化配合时效果不如预期，这一问题由 AdamW 处理。\n\n在部分图像任务上，调好的带动量 SGD 泛化表现可能更好，因此 Adam 是稳妥的起点，而不是处处最优的答案。\n\n## 参考\n\n- [Adam: A Method for Stochastic Optimization](https://arxiv.org/abs/1412.6980)\n- [Reddi 等：On the Convergence of Adam and Beyond](https://arxiv.org/abs/1904.09237)\n- [PyTorch 文档：Adam](https://docs.pytorch.org/docs/2.9/generated/torch.optim.Adam.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 48
+}

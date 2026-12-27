@@ -1,0 +1,47 @@
+{
+  "id": "wrk",
+  "name": "wrk",
+  "aliases": [
+    "wrk HTTP 压测工具",
+    "wrk 压力测试工具",
+    "wg/wrk"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "native-cpp-ecosystem",
+    "devops_tooling"
+  ],
+  "domains": [
+    "software-testing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "testing-and-quality-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "load-testing",
+      "context": "在设定时长内用多线程保持大量 HTTP 连接，对目标服务持续施压。"
+    },
+    {
+      "relation_type": "embeds",
+      "target_id": "luajit",
+      "context": "内置 LuaJIT，用户脚本可生成请求、处理响应并定制报告。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "epoll",
+      "context": "在 Linux 上借助这类可扩展的事件通知机制，让少量线程管理大量连接。"
+    }
+  ],
+  "summary": "用少量线程产生大量 HTTP 请求的命令行压测工具。",
+  "description": "想快速知道一个 HTTP 服务大概能承受多少请求，用 wrk 一条命令即可得到结果。它把多线程与 epoll、kqueue 等事件通知机制结合，在一台多核机器上就能产生可观的负载。\n\n## 基本用法\n\n`wrk -t12 -c400 -d30s <网址>` 表示用 12 个线程保持 400 个连接，持续 30 秒。结束后输出每秒请求数、传输量和延迟统计，加上 `--latency` 会给出更详细的延迟分布。需要自定义请求方法、请求体或报告时，可以编写 LuaJIT 脚本，但复杂脚本会降低它能产生的负载。\n\n## 延迟数字的陷阱\n\n默认情况下，wrk 的每个连接收到响应后才发下一个请求。服务一旦卡顿，压测端也跟着少发，于是最慢的那段时间几乎没有样本，高分位延迟会显得过于乐观，这种现象叫协调遗漏。\n\nGil Tene 的 wrk2 分支针对这一点做了修改：用户须指定目标吞吐量，工具按计划以恒定速率发送，并从“本应发出的时刻”开始计算延迟。因此，摸索最大吞吐量可用 wrk，要在给定速率下考察尾延迟，更适合用 wrk2 或其他恒定速率工具。\n\n它只面向 HTTP 接口，不渲染页面，也不擅长表达多步骤业务流程。压测机自身的端口、CPU 和带宽同样会成为瓶颈，解读结果前应先排除。\n\n## 参考\n\n- [wg/wrk 项目说明](https://github.com/wg/wrk)\n- [giltene/wrk2 项目说明](https://github.com/giltene/wrk2)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/wg/wrk",
+  "abstraction_level": "application_tool",
+  "popular": 32
+}

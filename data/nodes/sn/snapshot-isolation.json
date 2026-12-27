@@ -1,0 +1,46 @@
+{
+  "id": "snapshot-isolation",
+  "name": "Snapshot Isolation",
+  "abbreviation": "SI",
+  "aliases": [
+    "快照隔离",
+    "快照隔离级别",
+    "Snapshot Isolation Level"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "domains": [
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "isolation-level",
+      "context": "它是标准四级之外的一种隔离级别，由 1995 年的论文给出定义。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "mvcc",
+      "context": "保留多个数据版本，事务才能一直读到开始时刻的快照。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "write-skew",
+      "context": "先理解快照隔离只检查并发事务的写集合是否重叠，才能看出写入不同行的冲突为何会漏过。"
+    }
+  ],
+  "summary": "每个事务读取开始时的一致快照，写冲突时只让先提交者成功。",
+  "description": "在快照隔离下，事务从头到尾看到的都是自己开始那一刻已经提交的数据，仿佛给数据库拍了一张照片。别人之后提交的修改它看不见，自己的修改自己能看见。读操作不必等待写操作，生成长报表时也不会挡住正常业务。\n\n写入靠“先提交者胜出”来协调：提交时如果发现在自己运行期间，另一个事务已经修改并提交了同一数据，本事务必须中止。这样可以避免后写的把先写的悄悄覆盖掉，即丢失更新。应用程序则要准备好在失败后重试。\n\n## 它不等于可串行化\n\n典型的漏洞叫写偏斜。假设规定两个账户余额之和不能为负，目前各有 50。两个事务同时读到总额 100，一个从甲账户取 90，另一个从乙账户取 90。它们改的是不同的行，没有写冲突，于是都能提交，最后总额变成负数。如果排队执行，后一个事务会发现余额不足。需要防范时，可以改用可串行化级别，或者显式锁住判断所依据的行。\n\n## 各家的名称\n\n这个概念由 Berenson 等人在 1995 年批评 SQL 标准隔离级别的论文中定义，标准的四个级别里没有它。SQL Server 提供名为 SNAPSHOT 的级别，需要先打开数据库选项；PostgreSQL 的可重复读级别实际上就是用快照隔离实现的。选型时应看文档描述的行为，而不是只看级别名称。\n\n## 参考\n\n- [A Critique of ANSI SQL Isolation Levels（Berenson 等，1995）](https://arxiv.org/abs/cs/0701157)\n- [Jepsen：Snapshot Isolation](https://jepsen.io/consistency/models/snapshot-isolation)\n- [Microsoft Learn：SET TRANSACTION ISOLATION LEVEL](https://learn.microsoft.com/en-us/sql/t-sql/statements/set-transaction-isolation-level-transact-sql)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 25
+}

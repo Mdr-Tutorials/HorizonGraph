@@ -1,0 +1,53 @@
+{
+  "id": "hanlp",
+  "name": "HanLP",
+  "aliases": [
+    "HanLP 中文处理工具包",
+    "Han Language Processing",
+    "汉语言处理包"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "open-source-ai-ecosystem",
+    "python-ecosystem",
+    "jvm-ecosystem"
+  ],
+  "domains": [
+    "natural-language-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-data-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "named-entity-recognition",
+      "context": "提供命名实体识别的单任务与多任务预训练模型。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "dependency-parsing",
+      "context": "提供依存句法分析模型，可与分词、词性标注联合输出。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "pytorch",
+      "context": "2.x 的本地 API 以 PyTorch 等深度学习框架运行模型；1.x 的 Java 版本不需要它。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "jieba",
+      "context": "二者都可用于中文分词；jieba 只做分词等少数任务且更轻便，HanLP 还覆盖句法与语义分析。"
+    }
+  ],
+  "summary": "面向中文及多语种的自然语言处理工具包，覆盖分词到句法语义分析。",
+  "description": "中文词与词之间没有空格，分析句子之前往往要先切词，再标注词性、识别人名地名、梳理句法关系。HanLP 把这一整串任务放进同一套接口，由 GitHub 用户 hankcs 发起并维护，源代码采用 Apache 2.0 许可证。\n\n## 两代版本差别很大\n\n1.x 是 Java 库，以词典、隐马尔可夫模型、感知机和条件随机场等方法为主，还带有简繁转换、拼音、关键词提取等实用功能。2.x 转向 Python 和神经网络，支持 130 种语言，可以用一个多任务模型同时完成分词、词性标注、实体识别、依存与成分句法、语义角色标注等工作。网上的旧教程多针对 1.x，代码不能直接用于 2.x。\n\n## 使用方式\n\nRESTful 接口体积很小，把文本发往服务器处理，适合少量调用；native 接口在本地加载模型，适合大批量或不能外传的数据。多任务模型速度快、省显存，单任务模型通常更准，项目的 EMNLP 2021 论文专门讨论了这一现象。\n\n## 使用限制\n\n代码许可与模型许可是分开的：中文预训练模型注明仅供研究与教学，多语种模型默认沿用 CC BY-NC-SA 4.0。商用之前需要逐个核对模型授权，不能只看仓库的开源许可证。\n\n## 参考\n\n- [GitHub：hankcs/HanLP](https://github.com/hankcs/HanLP)\n- [HanLP 1.x 说明](https://github.com/hankcs/HanLP/tree/1.x)\n- [论文：The Stem Cell Hypothesis（EMNLP 2021）](https://aclanthology.org/2021.emnlp-main.451/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://github.com/hankcs/HanLP",
+  "abstraction_level": "framework_library",
+  "popular": 26
+}

@@ -1,0 +1,36 @@
+{
+  "id": "cache-miss",
+  "name": "Cache Miss",
+  "aliases": [
+    "缓存未命中",
+    "缓存缺失",
+    "高速缓存缺失",
+    "3C 缺失模型"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "computer-architecture"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "computer-architecture"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "cache-prefetching",
+      "context": "先明白缺失为何发生、代价有多大，才能理解预取要消除的是哪一段等待。"
+    }
+  ],
+  "summary": "处理器要访问的数据不在缓存中，只能到更慢的下一级去取。",
+  "description": "处理器读写内存时先查缓存。数据在，叫命中；不在，就是缓存未命中，必须向下一级缓存或主存取回整个缓存行，期间相关指令只能等待。两段运算量相同的程序速度相差几倍，原因常常是未命中次数不同。\n\n衡量影响可用平均访问时间：`命中时间 + 未命中率 × 未命中代价`。假设命中需 4 个周期、未命中率 5%、代价 100 个周期，平均就是 9 个周期，比全部命中多出的 5 个周期全由那 5% 的未命中造成。\n\n## 三类缺失\n\n- 强制缺失（冷缺失）：第一次访问某个块，缓存里不可能有。增大缓存行或预取可以减少。\n- 容量缺失：程序同时要用的数据超过缓存总量，旧数据被迫换出。\n- 冲突缺失：总容量还够，但太多块映射到同一组，互相挤占。提高相联度可以缓解。\n\n因三个英文词都以 C 开头，这种分类叫 3C 模型。多核处理器中，另一核心写入同一缓存行也会使本地副本失效，通常单列为一致性缺失。\n\n## 应对与边界\n\n常见优化是让访问更连续：按内存布局的顺序遍历数组、把大矩阵分块处理、把一起使用的字段放在一起。\n\n未命中不是错误，程序结果不受影响，只是变慢。它也不同于缺页：缺页是数据不在物理内存，由操作系统处理，代价大得多。业务系统里 Redis 等应用缓存也说“未命中”，道理相近，但三类缺失的分析针对的是硬件缓存。\n\n## 参考\n\n- [普林斯顿大学 COS/ELE 375：Memory Caching](https://www.cs.princeton.edu/courses/archive/fall15/cos375/lectures/16-Cache.pdf)\n- [威斯康星大学 CS 552：Cache Performance](https://pages.cs.wisc.edu/~sinclair/courses/cs552/lectVideos/cs552-lec21a-cachePerf/cs552-21-cachePerf.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "hardware",
+  "popular": 52
+}

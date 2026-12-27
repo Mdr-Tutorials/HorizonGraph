@@ -1,0 +1,38 @@
+{
+  "id": "distributed-hash-table",
+  "name": "Distributed Hash Table",
+  "abbreviation": "DHT",
+  "aliases": [
+    "分布式哈希表",
+    "DHT",
+    "分布式散列表"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "networking_security",
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "distributed-systems",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-systems"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "consistent-hashing",
+      "context": "Chord 等设计用其变体把键分配给节点，节点进出时只需迁移少量键。"
+    }
+  ],
+  "summary": "把键值映射分散到大量节点、无需中心目录即可查找的结构。",
+  "description": "普通哈希表把键值对放在一台机器的内存里。分布式哈希表把同一张表拆开，交给成千上万个节点共同保管，而且没有哪个节点掌握全貌。难点在于：任意一个节点怎样找到某个键由谁负责？\n\n常见做法是让节点和键共用一个很大的编号空间，每个键归编号离它“最近”的节点管理。每个节点只记住少数其他节点的地址，查询时一步步转给更接近目标的节点。以 2001 年发表的 Chord 为例，编号排成一个环，节点保存的路由信息量和查找经过的跳数都大致随节点总数的对数增长，规模翻倍只多走一步左右。另一种广泛使用的设计 Kademlia 改用编号的异或值衡量距离。节点随时可能加入或离开，所以还要定期刷新路由信息，并把数据多存几份。\n\nBitTorrent 是最为人熟悉的应用。借助 DHT，客户端不依赖中心的 tracker 服务器也能找到持有同一资源的其他用户；表里存的是这些用户的联系方式，而不是文件本身。\n\n它的能力有边界。DHT 只擅长按精确的键查找，不能直接做模糊搜索或范围查询。开放网络中任何人都能加入，攻击者可以伪造大量节点来干扰路由。它也不同于数据中心里的分布式键值库：后者节点数量较少且彼此可信，往往每个节点都知道完整成员表，一步就能定位。\n\n## 参考\n\n- [Chord：可扩展的点对点查找服务（SIGCOMM 2001 论文 PDF）](https://pdos.csail.mit.edu/papers/chord:sigcomm01/chord_sigcomm.pdf)\n- [BitTorrent BEP 5：DHT Protocol](https://www.bittorrent.org/beps/bep_0005.html)\n- [IPFS 文档：Distributed Hash Tables](https://docs.ipfs.tech/concepts/dht/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 30
+}

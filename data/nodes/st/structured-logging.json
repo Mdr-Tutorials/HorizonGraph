@@ -1,0 +1,36 @@
+{
+  "id": "structured-logging",
+  "name": "Structured Logging",
+  "aliases": [
+    "结构化日志",
+    "结构化日志记录",
+    "Structured Logs"
+  ],
+  "type": "concept",
+  "domains": [
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "application-logging",
+      "context": "是应用日志的一种写法，要求每条记录由含义固定的字段组成。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "json",
+      "context": "JSON 是常见的输出编码，每条日志对应一个对象，便于程序解析。"
+    }
+  ],
+  "summary": "以固定字段和类型记录事件，使日志可被程序可靠解析查询的做法。",
+  "description": "“用户 42 下单失败，耗时 310 毫秒”人读起来很顺，机器要从中取出用户编号，却得写正则表达式，措辞一改就失效。结构化日志把这些信息分别放进 user_id、duration_ms 之类的字段，消息本身保持不变。\n\n## 好处在查询时体现\n\n有了字段，就能直接筛选某个用户的全部错误，按接口统计耗时，或用追踪编号把多个服务的日志串起来。Go 语言在 1.21 版把这种方式纳入标准库，新增 log/slog 包，同一条记录可以输出为 key=value 文本，也可以输出为 JSON。\n\n## 写成 JSON 还不够\n\nOpenTelemetry 的文档特别指出，日志采用 JSON 编码并不自动算结构化。关键是字段名、类型和含义保持稳定：如果这个服务写 userId，那个写 uid，有时是数字、有时是字符串，下游仍然无法可靠处理。团队因此需要约定公共字段。\n\n## 需要权衡的地方\n\n- 直接阅读不如纯文本顺眼，开发时常切换为便于人看的格式。\n- 每条都带字段名，体积会增大。\n- 把取值极多的字段拿去建索引，可能推高存储成本。\n- 字段容易收集，也容易误记密码、令牌和个人信息，应在写出之前过滤。\n\n它规定的是日志长什么样，不涉及如何收集和存储，那是日志管道的工作。\n\n## 参考\n\n- [OpenTelemetry：Logs](https://opentelemetry.io/docs/concepts/signals/logs/)\n- [Go 博客：Structured Logging with slog](https://go.dev/blog/slog)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "popular": 20
+}

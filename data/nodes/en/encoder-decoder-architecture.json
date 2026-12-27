@@ -1,0 +1,38 @@
+{
+  "id": "encoder-decoder-architecture",
+  "name": "Encoder–Decoder Architecture",
+  "aliases": [
+    "编码器-解码器架构",
+    "编码器解码器结构",
+    "编解码架构",
+    "Encoder-Decoder"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "llm-agent-ecosystem"
+  ],
+  "domains": [
+    "deep-learning",
+    "natural-language-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "attention-mechanism",
+      "context": "解码器可通过交叉注意力查看编码器的全部输出，不必只依赖一个定长向量。"
+    }
+  ],
+  "summary": "先把输入编码成中间表示，再由解码器生成输出的网络结构。",
+  "description": "翻译和语音转写的输入与输出长度不同，无法逐个位置对应；图像分割虽然要给每个像素一个类别，却要先看懂较大范围的内容才能判断。编码器-解码器架构把任务拆成两步：编码器读入数据，形成中间表示；解码器根据这份表示产生目标输出。两部分可以采用不同的网络，通常一起端到端训练。\n\n## 中间传递什么\n\n2014 年的循环网络版本由编码器把整句压缩成一个定长向量，再交给解码器。输入越长，这个向量越容易成为瓶颈。因此许多设计不只传递最后的压缩结果，常见的有两类：\n\n- **交叉注意力**：解码器每生成一步，都可以查看编码器在所有位置的输出。原版 Transformer 采用这种方式。\n- **跳跃连接**：U-Net 的收缩路径逐步降低分辨率以获取上下文，扩张路径恢复分辨率，并拼接同尺度的浅层特征来找回位置细节。\n\n## 几个容易混淆的说法\n\n它是结构，不是任务。序列到序列描述的是“一条序列变成另一条序列”，可以用这种结构实现，但图像分割同样在用它。\n\nTransformer 也不必然包含两部分：BERT 只用编码器，GPT 系列只用解码器。自编码器虽然也由编码器和解码器组成，目标却是重建输入本身，而这里的输出通常是另一种内容。\n\n## 参考\n\n- [Cho 等：RNN Encoder–Decoder](https://arxiv.org/abs/1406.1078)\n- [Vaswani 等：Attention Is All You Need](https://arxiv.org/abs/1706.03762)\n- [Ronneberger 等：U-Net](https://arxiv.org/abs/1505.04597)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 34
+}

@@ -1,0 +1,62 @@
+{
+  "id": "clang-tidy",
+  "name": "Clang-Tidy",
+  "aliases": [
+    "Clang-Tidy 代码检查工具",
+    "clang-tidy"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "llvm-ecosystem",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "language-tooling",
+    "software-quality"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "testing-and-quality-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "linter",
+      "context": "官方将其定位为基于 Clang 的 C++ 代码检查工具。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "cpp-core-guidelines",
+      "context": "以 cppcoreguidelines- 为前缀的一组检查项，对应准则中可自动检查的部分规则。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "clang",
+      "context": "借助 Clang 的 LibTooling 解析源码并取得语法树。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ast",
+      "context": "多数检查以 AST 匹配器在语法树上寻找特定代码模式。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "static-analysis-rule",
+      "context": "以带名称前缀的检查项组织规则，可用通配模式逐组启用或关闭。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "cppcheck",
+      "context": "两者都能检查 C++ 源码，Cppcheck 默认使用自带解析器并侧重减少误报。"
+    }
+  ],
+  "summary": "基于 Clang 的 C++ 代码检查工具，能诊断并自动修复常见问题。",
+  "description": "Clang-Tidy 是基于 Clang 的 C++ 检查工具，用来发现风格违规、接口误用，以及能靠静态分析推断出的错误。编译器警告面向所有代码，Clang-Tidy 则允许团队挑选规则，把自己的编码要求变成可以自动执行的检查。\n\n## 检查如何组织\n\n每项检查都有名称，前缀表明所属模块，如 bugprone、readability、android。通过 -checks 传入以逗号分隔的通配模式即可增减规则，带负号的模式表示排除。它也能运行 Clang 静态分析器的检查，名称以 clang-analyzer 开头。检查可以挂在预处理阶段，也可以用 AST 匹配器工作在语法树上，因此开发者能比较方便地编写项目专用规则。\n\n## 使用\n\n工具需要知道每个文件的编译参数，最省事的办法是提供编译数据库；也可以在命令行的 “--” 后面直接写出。部分诊断自带修复建议，加上 -fix 后会改写源码。确认无需处理的告警可用 NOLINT 注释压制，并在括号中注明检查名，以免连带屏蔽其他问题。\n\n它与 ClangFormat 各司其职：后者只调整排版，前者理解语法和类型，可能改动代码本身，自动修复后仍应编译并运行测试。\n\n## 参考\n\n- [Extra Clang Tools：Clang-Tidy](https://clang.llvm.org/extra/clang-tidy/)\n- [Extra Clang Tools：Getting Involved](https://clang.llvm.org/extra/clang-tidy/Contributing.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://clang.llvm.org/extra/clang-tidy/",
+  "abstraction_level": "application_tool",
+  "popular": 37
+}

@@ -1,0 +1,42 @@
+{
+  "id": "heatmap",
+  "name": "Heatmap",
+  "aliases": [
+    "热力图",
+    "热图",
+    "色块矩阵图",
+    "Heat Map"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "data-visualization",
+    "statistics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "visualization-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "visual-encoding",
+      "context": "用颜色这一视觉通道承载数值，行列位置只表示类别或区间。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cluster-analysis",
+      "context": "聚类热力图先对行和列做聚类，再按结果重排，使相近的行列靠在一起。"
+    }
+  ],
+  "summary": "用颜色深浅表示矩阵中每个数值大小的图。",
+  "description": "一张 50 行 50 列的相关系数表，逐格读数几乎看不出规律。把数字换成颜色，成片的深色区域立刻显现出来。热力图做的就是这件事：行和列对应两个维度，每个格子按数值着色。混淆矩阵、一周各时段的访问量、基因表达数据都常用这种画法。\n\n行列顺序对结果影响很大。聚类热力图会先计算行与行、列与列的相似度，把接近的排在一起，并在边上画出树状图。这类图在基因组学论文里很常见。需要提醒的是，层次聚类总会给出一棵树，数据里未必真有这种层级。\n\n## 颜色怎么选\n\n- 从低到高的数据，用明度单调变化的顺序色带。\n- 有明确中点的数据（例如相关系数的 0），用两端异色的发散色带，并把中点对准中性色。\n- 尽量选感知均匀的色带，也就是数值相差相同时，看上去的颜色差异也相近；同时照顾色觉障碍读者。\n\n极端值会把其余格子挤进同一种颜色，可以截断色阶范围或改用对数标度，并在图例中说明。人眼不擅长从颜色读出精确数值，需要准确比较时应附上数字，或改用条形图。\n\n## 同名的其他图\n\n地图上的“热力图”通常表示点的密度，网页分析里的“热力图”表示点击或视线集中的位置。它们先对散布的点做平滑或汇总，再着色，与这里的矩阵图来源不同。\n\n## 参考\n\n- [哥伦比亚大学公共卫生学院：Heat Maps and Quilt Plots](https://www.publichealth.columbia.edu/research/population-health-methods/heat-maps-and-quilt-plots)\n- [Matplotlib：Choosing Colormaps](https://matplotlib.org/stable/users/explain/colors/colormaps.html)\n- [seaborn.heatmap 接口文档](https://seaborn.pydata.org/generated/seaborn.heatmap.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 58
+}

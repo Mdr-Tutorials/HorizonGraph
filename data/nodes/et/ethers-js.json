@@ -1,0 +1,62 @@
+{
+  "id": "ethers-js",
+  "name": "ethers.js",
+  "aliases": [
+    "ethers.js 以太坊交互库",
+    "ethers"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "web3-blockchain-ecosystem",
+    "node-js-ecosystem"
+  ],
+  "domains": [
+    "blockchain-and-web3",
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "web-and-ui-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "bip-39",
+      "context": "可导入和导出助记词，并据此派生分层确定性钱包。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "ethereum",
+      "context": "读写操作最终都要通过以太坊或兼容链的节点完成。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "json-rpc",
+      "context": "Provider 通过该协议连接节点，查询区块、余额与合约状态，并广播已签名的交易。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "hardhat",
+      "context": "Hardhat 的官方插件把 ethers 对象注入网络连接，便于在脚本与测试中部署和调用合约。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "metamask",
+      "context": "用 BrowserProvider 包装钱包注入网页的对象，签名请求交由用户在钱包中确认。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "etherscan",
+      "context": "可把 Etherscan 作为后端数据源之一，用来查询链上信息。"
+    }
+  ],
+  "summary": "在网页或 Node.js 中读写以太坊的 TypeScript 库。",
+  "description": "网页想显示某个地址的余额，或让用户点按钮调用合约，都要按节点接口拼装请求、编码参数、处理签名。ethers.js 把这些细节封装成 JavaScript 对象，自身用 TypeScript 编写，采用 MIT 许可。\n\n## 核心抽象\n\n- Provider：只读连接，用来查询区块、日志和合约状态。\n- Signer：能代表某个账户签名，背后可以是内存中的私钥，也可以是 MetaMask 这样的浏览器钱包。\n- Contract：给出地址和 ABI，合约函数就变成可直接调用的方法。接 Provider 只能读，接 Signer 才能发交易。\n\n读写分离是它的显著设计，在 web3.js 中 Provider 两者兼管。\n\n## 版本\n\nv6 用原生 BigInt 取代了 v5 的 BigNumber 类，还改动了不少导入路径和类名。网上示例混杂着两个版本，报错时先核对版本号。\n\n## 同类选择\n\nweb3.js 出现较早，其[仓库](https://github.com/web3/web3.js) 已于 2025 年 3 月归档，不再维护。[viem](https://viem.sh/docs/introduction) 以无状态的模块化函数为主，强调类型推断和较小的打包体积，新项目常在它与 ethers.js 之间选择。\n\n无论用哪个库，都不要把私钥写进前端代码。库自带的公共接口密钥是共享且限速的，正式上线应换成自己的。\n\n## 参考\n\n- [ethers v6 文档：Getting Started](https://docs.ethers.org/v6/getting-started/)\n- [ethers v6 文档：Migrating from v5](https://docs.ethers.org/v6/migrating/)\n- [ethers.js 仓库](https://github.com/ethers-io/ethers.js)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://docs.ethers.org",
+  "abstraction_level": "framework_library",
+  "popular": 28
+}

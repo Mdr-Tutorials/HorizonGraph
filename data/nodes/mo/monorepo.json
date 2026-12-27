@@ -1,0 +1,35 @@
+{
+  "id": "monorepo",
+  "name": "Monorepo",
+  "aliases": [
+    "单体仓库",
+    "单一代码仓库",
+    "Monolithic Repository"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "devops_tooling"
+  ],
+  "domains": [
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "version-control-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "code-ownership",
+      "context": "大型单体仓库需要按目录划分负责人，例如 Google 用 OWNERS 文件规定谁能批准该子树的提交。"
+    }
+  ],
+  "summary": "把多个项目放进同一个代码仓库统一管理的组织方式。",
+  "description": "Monorepo 指把多个相互独立的项目放在同一个版本控制仓库里，例如前端、后端、共享组件库同处一仓。与之相对的是多仓（polyrepo），即每个项目各用一个仓库。\n\n## 为什么这样做\n\n共享代码不必先发布再逐个升级，改动公共库和所有调用方可以放在同一次提交里完成，也就不会出现“库已更新、应用还没跟上”的中间状态。依赖版本、代码规范和构建工具容易统一，跨项目搜索与重构也更直接。Google 在 2016 年发表的论文介绍过自己的做法：数万名开发者共用一个自研的单体仓库，把它作为共同的事实来源。\n\n## 代价\n\n仓库越大，全量构建和测试越慢，所以通常需要能分析项目依赖关系、只处理受影响部分并复用缓存的工具。权限也不能只靠仓库来隔离，要在目录层面划定负责人和审批规则。Google 的论文同时讨论了为此投入的专门系统，照搬其形式而缺少相应工具，往往只得到缺点。\n\n## 常见误解\n\n单体仓库不等于单体架构。前者说的是源码放在哪里，后者说的是程序怎样部署；一个 monorepo 完全可以装下几十个独立部署的微服务，一个单体应用也可能拆在多个仓库里。反过来，把几个互不相干的项目扔进同一仓库，或者一个仓库里只有一个不分模块的巨大应用，按 monorepo.tools 的定义也算不上 monorepo，因为缺少边界清楚、关系明确的多个项目。\n\n## 参考\n\n- [Potvin 与 Levenberg：Why Google Stores Billions of Lines of Code in a Single Repository](https://research.google/pubs/why-google-stores-billions-of-lines-of-code-in-a-single-repository/)\n- [Software Engineering at Google：版本控制与分支管理](https://abseil.io/resources/swe-book/html/ch16.html)\n- [monorepo.tools：Monorepo Explained](https://monorepo.tools/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "application_tool",
+  "popular": 35
+}

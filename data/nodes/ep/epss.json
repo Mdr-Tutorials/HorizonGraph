@@ -1,0 +1,47 @@
+{
+  "id": "epss",
+  "name": "Exploit Prediction Scoring System",
+  "aliases": [
+    "漏洞利用预测评分系统",
+    "EPSS",
+    "漏洞利用预测评分"
+  ],
+  "type": "metric",
+  "ecosystems": [
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "metric"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cve",
+      "context": "以 CVE 为评分单位，为每个已发布的编号每天给出概率。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cvss",
+      "context": "把 CVSS 的攻击途径、所需权限等单项指标当作模型特征，而不直接采用总分。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "machine-learning",
+      "context": "用历史上的利用活动作为训练目标，由模型学习各类信号的权重。"
+    }
+  ],
+  "summary": "估计某个 CVE 在未来 30 天内被实际利用的概率的评分。",
+  "description": "EPSS 为每个已公开的 CVE 给出一个 0 到 1 之间的数，表示未来 30 天内观测到利用活动的估计概率。它要解决的是排序问题：公开漏洞数量庞大，任何团队都修不过来，而真正被攻击者利用的只占一小部分。FIRST 下设的特别兴趣组负责该项目，分数由 Empirical Security 计算，每日更新并免费提供下载和接口。\n\n模型不是靠专家打分，而是从数据中学习。输入包括公开利用代码及其形式、安全网站的讨论、CVSS 单项指标、漏洞发布时间等；训练目标是数据伙伴的蜜罐、入侵防御设备等记录到的利用活动。因此新出现利用代码后，分数可能一夜之间明显变化，这是有意的设计。\n\n## 怎样正确理解\n\n- 概率与百分位不是一回事。多数漏洞得分接近零，所以 10% 的概率已经排在相当靠前的位置。\n- 观测到的是利用活动，不等于攻击成功。\n- 它不衡量后果，也不了解你的资产是否暴露、有无补偿措施，因此不是完整的风险分。\n\n与 CVSS 相比，CVSS 描述严重性，EPSS 描述被利用的可能性，两者应结合使用。如果某个漏洞已被 CISA 的 KEV 目录确认遭到利用，就应以这一事实为准，不必再等待预测分数升高。\n\n## 参考\n\n- [FIRST：Exploit Prediction Scoring System](https://www.first.org/epss/)\n- [FIRST：EPSS Frequently Asked Questions](https://www.first.org/epss/faq)\n- [FIRST：How EPSS Works](https://www.first.org/epss/how-it-works)",
+  "abbreviation": "EPSS",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.first.org/epss/",
+  "abstraction_level": "theoretical",
+  "popular": 32
+}

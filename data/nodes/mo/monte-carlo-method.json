@@ -1,0 +1,55 @@
+{
+  "id": "monte-carlo-method",
+  "name": "Monte Carlo Method",
+  "aliases": [
+    "蒙特卡洛方法",
+    "蒙特卡罗方法",
+    "蒙特卡洛模拟",
+    "蒙特卡洛积分",
+    "Monte Carlo Simulation",
+    "Monte Carlo Integration"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "statistics",
+    "scientific-computing",
+    "mathematics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "scientific-computing-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "probability-distribution",
+      "context": "从指定的概率分布中抽取随机样本，作为每次试验的输入。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "law-of-large-numbers",
+      "context": "大数定律保证独立样本的平均值随次数增加趋近待求期望，这是估计有效的依据。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "numerical-integration",
+      "context": "确定性求积按规则布点，在低维光滑函数上收敛更快；蒙特卡洛随机取点，收敛速率不随维数变化，更适合高维积分。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "pseudorandom-number-generator",
+      "context": "计算机模拟中的随机抽样通常由伪随机数序列驱动。"
+    }
+  ],
+  "summary": "通过大量随机抽样，用统计平均近似求解数值问题的方法。",
+  "description": "有些量很难直接算出，却容易模拟。蒙特卡洛方法把待求量写成某个随机试验的期望，反复抽样并取平均，用结果逼近真值。典型例子是求积分：在区域内随机取点，对函数值加权平均，就得到积分的估计。\n\n乌拉姆回忆，这一想法源于 1946 年养病时玩纸牌接龙，他发现与其推导成功概率，不如摆上许多局数一数。他与冯·诺伊曼讨论后，方法被用于洛斯阿拉莫斯的中子扩散计算，并与当时新出现的电子计算机结合。\n\n## 收敛特点\n\n估计误差的典型大小与样本数的平方根成反比，想把误差减半，大约需要四倍样本。这个速度不算快，但与积分维数无关，因此在高维或被积函数不连续时优于按网格布点的求积方法。重要性采样、分层采样等方差缩减技术可以在相同样本量下降低误差。\n\n## 使用时注意\n\n每次运行的答案都会不同，报告结果应附带误差估计，并固定随机种子以便复现。样本再多也只能减小随机误差，模型或输入分布设错带来的偏差不会消失。\n\n它与拉斯维加斯算法相对，后者同样使用随机性，但总给出正确答案。棋类程序里的蒙特卡洛树搜索借用了随机模拟的思想，属于另一种具体算法。\n\n## 参考\n\n- [Physically Based Rendering（第 4 版）：Monte Carlo Integration](https://pbr-book.org/4ed/Monte_Carlo_Integration)\n- [同书：Monte Carlo: Basics](https://pbr-book.org/4ed/Monte_Carlo_Integration/Monte_Carlo_Basics)\n- [Eckhardt：Stan Ulam, John von Neumann, and the Monte Carlo Method（Los Alamos Science，1987）](https://faculty.washington.edu/seattle/MC-2008/ulam-1.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 60
+}

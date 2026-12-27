@@ -1,0 +1,36 @@
+{
+  "id": "jinja",
+  "name": "Jinja",
+  "aliases": [
+    "Jinja 模板引擎",
+    "Jinja2"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "python-ecosystem"
+  ],
+  "domains": [
+    "web-services",
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "web-and-ui-library"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "python",
+      "context": "模板会编译成 Python 代码执行，运行环境必须是 Python。"
+    }
+  ],
+  "summary": "Python 的模板引擎，把数据填入带占位符的文本生成结果。",
+  "description": "把 HTML 拼在 Python 字符串里既难读又容易出错。Jinja 让开发者把页面写成模板，只在需要的位置放占位符和少量控制语句，再传入数据得到最终文本。\n\n## 语法与执行\n\n`{{ user.name }}` 输出表达式，`{% for %}`、`{% if %}` 控制流程，`|` 后面接过滤器来转换值。模板可以继承：基础模板留出若干区块，子模板只填写其中的内容；重复的片段可以写成宏。引擎把模板编译成 Python 代码并缓存，所以同一模板不必每次重新解析。\n\n它并不限于网页。Ansible 用它生成配置文件和计算变量，任何基于文本的输出都可以这样生成。\n\n## 安全要点\n\n- 单独使用 Jinja 时，HTML 自动转义默认不开启，需要在创建环境时配置；Flask 则默认为 `.html` 等模板打开。\n- 不要把用户输入当作模板源码渲染，否则可能造成服务端模板注入。用户输入应作为数据传入。\n- 确需运行不受信任的模板时，可用沙箱环境限制属性访问，但官方也提醒，沙箱本身并不能保证绝对安全，仍需限制 CPU 和内存。\n\nJinja2 是安装包和导入时使用的名字，现行文档统一称 Jinja，由 Pallets 项目组维护。\n\n## 参考\n\n- [Jinja 文档：Introduction](https://jinja.palletsprojects.com/en/stable/intro/)\n- [Jinja 文档：Sandbox](https://jinja.palletsprojects.com/en/stable/sandbox/)\n- [Flask 文档：Templates](https://flask.palletsprojects.com/en/stable/templating/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://jinja.palletsprojects.com/",
+  "abstraction_level": "framework_library",
+  "popular": 42
+}

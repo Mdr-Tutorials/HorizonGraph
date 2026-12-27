@@ -1,0 +1,45 @@
+{
+  "id": "pumping-lemma",
+  "name": "Pumping Lemma",
+  "aliases": [
+    "泵引理",
+    "抽吸引理",
+    "Pumping Lemmas"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "theoretical-computer-science"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "theoretical-computer-science-concept"
+    },
+    {
+      "relation_type": "governs",
+      "target_id": "regular-language",
+      "context": "给出正则语言必须满足的条件，违反它的语言一定不是正则语言。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "deterministic-finite-automaton",
+      "context": "正则版本的证明依据是：读入字符数不少于状态数时，自动机必有状态重复。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "context-free-grammar",
+      "context": "上下文无关版本从足够深的语法树中找出同一路径上重复的变量。"
+    }
+  ],
+  "summary": "正则与上下文无关语言中长串可重复某段的必要条件。",
+  "description": "泵引理用来证明某个语言“太复杂”，超出了有限自动机或上下文无关文法的能力。它有两个版本，说的都是：语言中足够长的字符串，必有一小段可以任意重复或删去，结果仍在该语言中。\n\n## 正则语言版本\n\n设 A 是正则语言，则存在长度 n，使 A 中任何长度不小于 n 的串都能写成 xyz，其中 y 非空，xy 的长度不超过 n，并且对任意 i≥0，把 y 重复 i 次后的串仍属于 A。原因很朴素：自动机状态有限，读得够长就必然回到走过的状态，中间那一圈可以绕任意多次。\n\n典型应用是 0 的 n 次方接 1 的 n 次方这一语言。重复的部分只能落在前面的 0 里，一重复，两边数量便不相等，矛盾。\n\n## 上下文无关语言版本\n\n这时把长串分成五段 uvxyz，v 与 y 不同时为空，vxy 的长度有上限，v 和 y 必须同步重复。依据是语法树足够深时，某条路径上会出现同一个变量两次。它可用来说明 a、b、c 三种字符各 n 个依次排列的语言不是上下文无关的。\n\n## 使用时的要点\n\n分段方式由引理给出，不能由证明者挑选，必须排除所有可能的分法；字符串则可以自己选。泵引理只是必要条件：满足它并不能说明语言就是正则或上下文无关的，要证明肯定结论，应当构造自动机、正则表达式或文法。\n\n## 参考\n\n- [Watrous：Proving languages to be nonregular（滑铁卢大学 CS 360 讲义）](https://cs.uwaterloo.ca/~watrous/ToC-notes/ToC-notes.05.pdf)\n- [Watrous：Proving languages to be non-context free（同课程讲义）](https://cs.uwaterloo.ca/~watrous/ToC-notes/ToC-notes.10.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 34
+}

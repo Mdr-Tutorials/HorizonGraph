@@ -1,0 +1,50 @@
+{
+  "id": "neural-processing-unit",
+  "name": "Neural Processing Unit",
+  "abbreviation": "NPU",
+  "aliases": [
+    "神经网络处理器",
+    "神经处理单元",
+    "NPU",
+    "神经网络处理单元",
+    "神经网络加速器"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot",
+    "ai_data_science"
+  ],
+  "domains": [
+    "computer-architecture",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "computer-architecture"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "domain-specific-architecture",
+      "context": "把硬件资源集中到神经网络这一类负载上，是领域专用架构的典型例子。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "matrix-multiplication",
+      "context": "神经网络的主要计算量可化为矩阵乘法，因此用大量乘加单元并行完成。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "quantization",
+      "context": "许多 NPU 以 INT8 等低位宽整数运算换取更高吞吐和更低功耗，模型部署前常需量化。"
+    }
+  ],
+  "summary": "专为神经网络运算设计、强调能效的一类处理器。",
+  "description": "NPU 是为神经网络准备的专用处理器。手机识别照片、电脑实时翻译字幕、摄像头检测行人，这些任务反复做同一类计算；交给 CPU 往往偏慢，交给 GPU 又可能太耗电，于是出现了专门的硬件。\n\n## 靠什么变快\n\n神经网络里最重的工作是矩阵乘法，即大量“相乘再累加”。NPU 通常把成千上万个乘加单元排成阵列，配上较大的片上存储减少访问内存，并使用 8 位整数等低精度格式。谷歌 2017 年公开的第一代 TPU 论文展示了这种思路：核心是一个含 65536 个 8 位乘加单元的矩阵部件，同时省去了 CPU 中乱序执行等通用机制。\n\n## 形态与名称\n\n它可以是手机或笔记本 SoC 中的一个模块，也可以是数据中心里的独立加速卡。NPU 是类别名，没有统一标准，各厂商叫法不同，如苹果的 Neural Engine、高通 Hexagon 中的 NPU、华为昇腾。端侧 NPU 多用于推理，数据中心产品也有支持训练的，不能一概认为 NPU 只能推理。\n\n## 使用时的限制\n\n- 厂商常用 TOPS 标称算力，但精度、内存带宽和利用率不同，数字相同不代表跑同一模型一样快。\n- 模型要经专用编译器或推理运行时转换；遇到不支持的算子，常要退回 CPU 或 GPU 执行，或改写模型。\n- 它不能代替 CPU 运行操作系统和一般程序。\n\n## 参考\n\n- [AWS：什么是 NPU](https://aws.amazon.com/what-is/npu/)\n- [Jouppi 等：In-Datacenter Performance Analysis of a Tensor Processing Unit](https://arxiv.org/abs/1704.04760)\n- [Microsoft Learn：Copilot+ PC 与 NPU 开发指南](https://learn.microsoft.com/en-us/windows/ai/npu-devices/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "hardware",
+  "popular": 68
+}

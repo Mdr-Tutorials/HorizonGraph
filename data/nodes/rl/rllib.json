@@ -1,0 +1,66 @@
+{
+  "id": "rllib",
+  "name": "RLlib",
+  "aliases": [
+    "RLlib 分布式强化学习库",
+    "Ray RLlib"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "open-source-ai-ecosystem",
+    "python-ecosystem"
+  ],
+  "domains": [
+    "reinforcement-learning",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-data-library"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "ray-framework",
+      "context": "作为 Ray 的强化学习库随其发布，采样与学习进程都是 Ray 的执行单元。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "ppo"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "multi-agent-reinforcement-learning",
+      "context": "原生支持多个智能体各自或共享策略的训练配置。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "imitation-learning",
+      "context": "内置行为克隆与 MARWIL 等从离线示范数据学习策略的算法。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "pytorch",
+      "context": "新版 API 只支持 PyTorch 这一种深度学习框架。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "farama-gymnasium",
+      "context": "单智能体训练以 Gymnasium 接口作为主要环境接口。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "stable-baselines3",
+      "context": "二者都提供现成的强化学习算法；Stable-Baselines3 偏重单机上手与可靠复现，RLlib 偏重分布式扩展。"
+    }
+  ],
+  "summary": "Ray 附带的强化学习库，擅长分布式采样与多智能体训练。",
+  "description": "强化学习训练常卡在两处：环境模拟太慢，或模型更新太慢。RLlib 把两者拆开，各自横向扩展，使同一份配置可以从笔记本电脑扩大到集群。\n\n## 工作方式\n\nEnvRunner 是采集数据的并行进程，增加数量就能加快与环境交互；Learner 负责计算损失并更新模型，可分布在多块 GPU 上。文档说明采样一侧具备容错能力，个别进程中断后训练仍可继续，因此可以放在可能被回收的廉价实例上。\n\n内置算法覆盖几类需求：同策略的 PPO，异策略的 DQN 与 SAC，面向高吞吐的 APPO 和 IMPALA，基于模型的 DreamerV3，以及只用已有数据的 BC、CQL 等。多智能体训练是它的一个长项，可以指定哪个智能体使用哪套策略。\n\n## 选型与版本\n\n对应论文发表于 ICML 2018，由加州大学伯克利分校的 Ray 研究者提出。此后接口变化较大：新版 API 从头重写，并去掉了 TensorFlow 支持，网上的旧教程未必能直接运行。\n\n如果只是单机学习或复现经典算法，代码更短、结构更直白的库上手更快；RLlib 的价值主要在大量并行环境、多智能体或需要接入 Ray 集群的场合。\n\n## 参考\n\n- [Ray 文档：RLlib](https://docs.ray.io/en/latest/rllib/index.html)\n- [Ray 文档：新版 API 迁移指南](https://docs.ray.io/en/latest/rllib/new-api-stack-migration-guide.html)\n- [Liang 等：RLlib 论文](https://arxiv.org/abs/1712.09381)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://docs.ray.io/en/latest/rllib/index.html",
+  "abstraction_level": "framework_library",
+  "popular": 32
+}

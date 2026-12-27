@@ -1,0 +1,40 @@
+{
+  "id": "offline-reinforcement-learning",
+  "name": "Offline Reinforcement Learning",
+  "aliases": [
+    "离线强化学习",
+    "批量强化学习",
+    "Offline RL",
+    "Batch Reinforcement Learning"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "reinforcement-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "reinforcement-learning-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "reinforcement-learning"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "q-learning",
+      "context": "保守 Q 学习（CQL）在贝尔曼误差之外加入正则项，压低对数据中少见动作的价值估计。"
+    }
+  ],
+  "summary": "只用事先收集的固定数据集、不再与环境交互的强化学习。",
+  "description": "医疗、驾驶、推荐等场景里，让尚未成熟的策略在线试错代价很高，却往往留有大量历史记录。离线强化学习要回答的问题是：给定一批状态、动作、奖励和后继状态，能否在完全不追加交互的条件下学出好策略。早期文献常称它为批量强化学习。\n\n## 核心困难是分布偏移\n\n数据由另一套行为策略产生，而学习的目的恰恰是做出不同于它的选择。价值函数遇到数据里没有出现过的动作时只能外推，取最大值的操作又偏爱被高估的那些动作。在线学习可以通过实际尝试来纠正这种误判，离线时却没有这个机会。因此许多算法会限制新策略偏离数据的程度，或像 CQL 那样有意学习偏保守的价值估计。\n\n## 两组易混概念\n\n异策略学习只表示“更新所用的数据可以来自别的策略”，训练途中通常仍在继续采集；离线学习进一步禁止任何新增采集，所以常规异策略算法直接搬过来可能失效。模仿学习也能使用固定数据，但它以复现示范为目标，一般不需要奖励；离线强化学习依靠奖励区分好坏，数据可以来自水平参差的策略。\n\n离线得到的策略在上线前仍需验证，因为仅凭同一批历史数据评估它，同样会受分布偏移影响。\n\n## 参考\n\n- [Levine 等：Offline Reinforcement Learning: Tutorial, Review, and Perspectives on Open Problems](https://arxiv.org/abs/2005.01643)\n- [Kumar 等：Conservative Q-Learning for Offline Reinforcement Learning](https://arxiv.org/abs/2006.04779)\n- [Fu 等：D4RL 离线强化学习数据集](https://arxiv.org/abs/2004.07219)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

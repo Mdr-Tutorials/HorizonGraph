@@ -1,0 +1,31 @@
+{
+  "id": "write-skew",
+  "name": "Write Skew",
+  "aliases": [
+    "写偏斜",
+    "写偏序",
+    "写倾斜",
+    "A5B"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "domains": [
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-concept"
+    }
+  ],
+  "summary": "两个并发事务读同一批数据却改写不同行，合起来破坏约束的异常。",
+  "description": "写偏斜是一种并发异常：两个事务各自读取同一组数据，据此判断“可以改”，然后分别写入不同的数据项。单看任何一个事务都没有错，两者都提交后，跨数据项的约束却被破坏了。\n\n1995 年的论文《A Critique of ANSI SQL Isolation Levels》把它编号为 A5B，并给出一个账户例子：x 和 y 都是 50，业务要求两者之和保持为正。事务一读到总和 100，从 y 取走 90；事务二同时读到总和 100，从 x 取走 90。提交后两个账户都是 -40。如果两个事务先后执行，后一个会看到余额不足。\n\n## 为什么快照隔离拦不住\n\n快照隔离让每个事务读取自己的一致快照，并且只检查并发事务的写集合是否重叠。写偏斜中两边写的是不同的行，检查自然通过。丢失更新则不同：两个事务改写的是同一行，后提交的一方会被快照隔离中止。\n\n## 应对方式\n\n- 使用真正可串行化的隔离级别。PostgreSQL 的 Repeatable Read 就是快照隔离，Serializable 在其上增加对读写依赖的监测，发现危险时让其中一个事务失败，应用需要重试。\n- 显式锁住判断所依据的行，让两个事务无法同时通过检查。如果冲突来自新插入的行，事先没有行可锁，这种办法就不够用。\n\n隔离级别的名称不能代替查文档：有的数据库把快照隔离也称作 SERIALIZABLE。\n\n## 参考\n\n- [A Critique of ANSI SQL Isolation Levels（arXiv 版）](https://arxiv.org/abs/cs/0701157)\n- [Cockroach Labs：What write skew looks like](https://www.cockroachlabs.com/blog/what-write-skew-looks-like/)\n- [PostgreSQL 文档：Transaction Isolation](https://www.postgresql.org/docs/current/transaction-iso.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 24
+}

@@ -1,0 +1,53 @@
+{
+  "id": "candidate-generation-recommender-systems",
+  "name": "Candidate Generation",
+  "aliases": [
+    "推荐召回",
+    "候选生成",
+    "召回阶段",
+    "召回层",
+    "Recommendation Retrieval"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "platform-commerce-ecosystem"
+  ],
+  "domains": [
+    "recommender-systems",
+    "information-retrieval"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "recommender-system-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "recommender-system"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "collaborative-filtering",
+      "context": "常以协同过滤学到的用户与物品向量作为一路召回来源。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "two-tower-model",
+      "context": "用双塔模型离线算好物品向量，请求到来时只需计算用户向量即可匹配候选。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "approximate-nearest-neighbor-search",
+      "context": "在向量召回中以近似最近邻检索代替逐一打分，把检索耗时压到在线服务可接受的范围。"
+    }
+  ],
+  "summary": "推荐流水线的第一步，从海量物品中快速筛出少量候选。",
+  "description": "推荐召回是推荐系统的第一道筛选。平台上可能有上百万甚至数十亿件物品，不可能对每件都跑一遍复杂模型，所以先用便宜的方法把范围缩小到几百或几千件，再交给后面的排序模型仔细打分。YouTube 2016 年公开的推荐系统论文就采用候选生成与排序两段式结构。\n\n## 怎么做\n\n最常见的是把用户和物品映射到同一个向量空间，取距离最近的一批。向量可以来自物品内容，也可以来自群体行为。实际系统往往同时跑多路召回，例如“看过又看”、关注的作者、热门内容、地域内容，各路结果合并去重后再排序。多路并行是为了互相补漏，因为单一来源总有盲区。\n\n## 取舍\n\n召回看重速度和覆盖面，允许混进一些不太合适的物品，后面的排序会把它们压下去；反过来，召回漏掉的好物品，排序模型再强也找不回来。相似度的选法也有影响：用点积时，向量较长的热门物品容易占便宜，余弦相似度则不受长度影响。\n\n## 别与“召回率”混淆\n\n机器学习里的召回率（Recall）是评估指标，指相关结果中被找出来的比例；这里的召回是流水线的一个阶段。两者有联系，因为召回阶段常用 Recall@K 评估，但一个是环节，一个是度量。\n\n## 参考\n\n- [Google 机器学习课程：Recommendation systems overview](https://developers.google.com/machine-learning/recommendation/overview/types)\n- [Google 机器学习课程：Candidate generation overview](https://developers.google.com/machine-learning/recommendation/overview/candidate-generation)\n- [Covington 等：Deep Neural Networks for YouTube Recommendations](https://research.google/pubs/deep-neural-networks-for-youtube-recommendations/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 46
+}

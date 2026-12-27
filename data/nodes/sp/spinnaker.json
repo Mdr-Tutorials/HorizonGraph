@@ -1,0 +1,46 @@
+{
+  "id": "spinnaker",
+  "name": "Spinnaker",
+  "aliases": [
+    "Spinnaker 持续交付平台"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "cicd-ecosystem",
+    "public-cloud-ecosystem"
+  ],
+  "domains": [
+    "devops",
+    "cloud-infrastructure"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "netflix",
+      "context": "最初在 Netflix 内部开发和使用，随后作为开源项目发布。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "blue-green-deployment",
+      "context": "把蓝绿切换作为内置部署策略，负责健康检查与新旧服务器组的启停。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "hashicorp-packer",
+      "context": "镜像烘焙服务 Rosco 封装了 Packer，用来产出各云平台的虚拟机镜像。"
+    }
+  ],
+  "summary": "源自 Netflix 的开源多云持续交付平台，以流水线管理发布。",
+  "description": "持续集成工具负责把代码变成可部署的产物，接下来怎样安全地送到多个云、多个区域，则是另一类问题。Spinnaker 专注后半段。它由 Netflix 开发并开源，后来由 Google 与 Netflix 共同交给 2019 年成立的持续交付基金会（CDF）。\n\n## 应用与流水线\n\nSpinnaker 用统一的模型看待不同云平台：应用由集群组成，集群由服务器组组成，服务器组可以是一批虚拟机，也可以是 Kubernetes 的 Pod。这里的“集群”只是逻辑分组，不等于 Kubernetes 集群。\n\n发布过程写成流水线，由部署、扩缩容、人工确认等阶段连接而成，可以由构建完成、镜像更新或定时任务触发。部署策略内置蓝绿切换，另有 Kayenta 服务对金丝雀版本做自动分析。\n\n## 代价\n\n它不是单个程序，而是一组微服务：Orca 负责编排，Clouddriver 与云平台打交道，Rosco 制作镜像，Gate 提供 API，此外还有权限、通知等服务。安装、升级和排障都需要专人投入，规模较小或只用一个 Kubernetes 集群的团队，往往选择更轻的方案。\n\n它也不替代持续集成：编译和单元测试一般仍放在 Jenkins 之类的系统中。\n\n## 参考\n\n- [Spinnaker 文档：核心概念](https://spinnaker.io/docs/concepts/)\n- [Spinnaker 文档：微服务架构](https://spinnaker.io/docs/reference/architecture/microservices-overview/)\n- [Google 开源博客：CDF 成立](https://opensource.googleblog.com/2019/03/introducing-continuous-delivery-foundation.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://spinnaker.io/",
+  "abstraction_level": "application_tool",
+  "popular": 20
+}

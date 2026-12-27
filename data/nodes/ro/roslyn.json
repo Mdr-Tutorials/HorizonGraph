@@ -1,0 +1,55 @@
+{
+  "id": "roslyn",
+  "name": "Roslyn",
+  "aliases": [
+    "Roslyn .NET 编译器平台",
+    ".NET 编译器平台",
+    ".NET Compiler Platform"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "dotnet-ecosystem"
+  ],
+  "domains": [
+    "language-tooling",
+    "compilers"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-and-build-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "csharp",
+      "context": "是 C# 编译器的开源实现。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "visual-basic",
+      "context": "同一平台也提供 Visual Basic 编译器。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "compiler"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "microsoft"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ast",
+      "context": "把源码表示为不可变的完整语法树，编译、分析和重构都以它为基础。"
+    }
+  ],
+  "summary": "C# 与 Visual Basic 的开源编译器及代码分析 API。",
+  "description": "Roslyn 是 .NET Compiler Platform 的通用名称，包含 C# 与 Visual Basic 的编译器，以及一套把编译过程开放出来的 API。过去编译器像黑箱，源码进去、程序集出来；编辑器想做补全或重构，只能自己再写一套代码理解逻辑。Roslyn 让工具直接使用编译器掌握的信息。\n\n## 两层 API\n\n- 编译器 API：对应解析、符号绑定、生成等阶段，提供语法树、符号与语义模型。\n- 工作区 API：把整个解决方案的项目与文档组织起来，供跨文件重构等功能使用。\n\n语法树保留源码中的全部内容，包括空白、注释和有错误的片段，可以原样还原出文本。树是不可变的，多个线程能够同时读取；“修改”其实是生成一棵新树，并复用没有变化的节点。\n\n## 能用来做什么\n\n分析器在编写代码时给出警告，代码修复提供改法，源生成器在编译期间读取现有代码并添加新文件。它们随编译器一同运行，等于在开发者机器上执行第三方代码，因此只应加载可信来源的扩展。\n\n## 边界\n\nRoslyn 的产物是中间语言程序集，通常在运行时再由 .NET 的即时编译器翻译成机器码。F# 有独立的编译器，不属于 Roslyn；MSBuild 也不是它的一部分，而是调用它的构建引擎。\n\n## 参考\n\n- [Microsoft Learn：The .NET Compiler Platform SDK](https://learn.microsoft.com/en-us/dotnet/csharp/roslyn-sdk/)\n- [Microsoft Learn：语法树模型](https://learn.microsoft.com/en-us/dotnet/csharp/roslyn-sdk/work-with-syntax)\n- [Roslyn Overview（源码仓库文档）](https://github.com/dotnet/roslyn/blob/main/docs/wiki/Roslyn-Overview.md)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/dotnet/roslyn",
+  "abstraction_level": "application_tool",
+  "popular": 25
+}

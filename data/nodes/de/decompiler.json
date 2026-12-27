@@ -1,0 +1,52 @@
+{
+  "id": "decompiler",
+  "name": "Decompiler",
+  "aliases": [
+    "反编译器",
+    "反编译",
+    "反编译工具",
+    "Decompilation"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "compilers"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-mechanism"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "disassembler",
+      "context": "处理原生二进制时，要先把机器码译成指令，才能在其上重建高层结构。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "control-flow-analysis",
+      "context": "从控制流图中识别条件与循环，把跳转还原成 if、while 等结构。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "data-flow-analysis",
+      "context": "追踪寄存器和栈位置上值的定义与使用，合并出变量并推断其类型。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ir",
+      "context": "先把指令提升到中间表示，再做化简与结构恢复，例如 IDA 反编译器内部的 microcode。"
+    }
+  ],
+  "summary": "把编译后的程序还原成近似高级语言代码的工具。",
+  "description": "反编译器接收编译后的程序，输出接近 C 或 Java 的高级语言代码。它服务于没有源码的场合：分析恶意软件、核对补丁改了什么、理解私有文件格式，或者审查第三方组件。\n\n## 从指令回到结构\n\n编译会把变量压进寄存器和栈，把循环拆成比较与跳转。反编译大致反向处理：先解码指令并建立控制流图，再恢复变量位置、推断数据类型，最后把跳转重新归纳成条件和循环，并清理冗余语句。每一步都带有推断成分，学术界也因此把它描述为一组“抽象恢复”机制，而不只是格式转换。\n\n## 与反汇编器的区别\n\n反汇编器把机器码译成汇编，基本是一条指令对应一行；反编译器再往上走一层，用更短、更易读的代码概括行为，代价是可能概括错。遇到可疑之处，分析者通常会回到汇编核对。\n\n## 能还原到什么程度\n\n注释、宏和多数局部变量名在编译时已经丢失，编译优化还会改写代码形状，所以结果是近似的伪代码，不是原始源文件，也不保证能重新编译。Java 等平台的字节码保留了较多类型和名称信息，还原效果通常好于原生机器码；经过混淆的程序则会明显变差。能否对某个软件做反编译，还取决于许可条款与当地法律。\n\n## 参考\n\n- [USENIX Security 2013：Phoenix 反编译器与控制流结构恢复](https://www.usenix.org/conference/usenixsecurity13/technical-sessions/presentation/schwartz)\n- [Hex-Rays 文档：反编译器概览](https://docs.hex-rays.com/core/decompiler/overview)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 40
+}

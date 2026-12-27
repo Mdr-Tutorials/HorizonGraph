@@ -1,0 +1,33 @@
+{
+  "id": "recovery-point-objective",
+  "name": "Recovery Point Objective",
+  "abbreviation": "RPO",
+  "aliases": [
+    "恢复点目标",
+    "RPO",
+    "数据恢复点目标"
+  ],
+  "type": "metric",
+  "ecosystems": [
+    "cloud_native",
+    "public-cloud-ecosystem"
+  ],
+  "domains": [
+    "cloud-infrastructure",
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "system-performance-metric"
+    }
+  ],
+  "summary": "灾难后数据须恢复到的时间点，反映可容忍的数据丢失。",
+  "description": "恢复点目标（RPO）回答的问题是：出事之后，最多能接受丢掉多久的数据？NIST 将它定义为中断发生后数据必须恢复到的时间点。工程上常把它换算成时长，例如 RPO 为 1 小时，意思是恢复出来的数据最多比中断时刻旧 1 小时。\n\nRPO 直接约束备份和复制的方式。每天备份一次，最坏情况下会丢掉将近一天的写入，达不到 1 小时的目标；想把 RPO 压到接近零，通常要持续复制数据，成本和复杂度随之上升。不过，持续复制也会把误删和损坏一并复制过去，所以仍需保留可以回到过去某一时刻的备份。\n\n这个数字由业务影响决定，不是技术团队想定多小就定多小：订单库和可以重新计算的报表库，合理的 RPO 往往差很远。它是目标，不是实测值，是否真能达到要靠恢复演练验证。\n\n它常与恢复时间目标（RTO）成对出现，但两者量的方向相反。RPO 从中断时刻往回看，管丢多少数据；RTO 从中断时刻往后看，管停多久服务。两个目标可以一严一松。\n\n## 参考\n\n- [NIST CSRC 术语表：Recovery Point Objective](https://csrc.nist.gov/glossary/term/recovery_point_objective)\n- [AWS 可靠性支柱：灾难恢复目标](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/disaster-recovery-dr-objectives.html)\n- [AWS 白皮书：云中的灾难恢复方案](https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 34
+}

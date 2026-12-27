@@ -1,0 +1,41 @@
+{
+  "id": "network-slicing",
+  "name": "Network Slicing",
+  "aliases": [
+    "网络切片",
+    "5G 网络切片",
+    "Network Slice"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "mobile-network-ecosystem"
+  ],
+  "domains": [
+    "telecommunications",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "network-architecture"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "5g",
+      "context": "作为 5G 系统架构的能力，由 3GPP TS 23.501 规定切片的标识与选择流程。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "5g-core",
+      "context": "每个切片实例都要包含 5G 核心网的控制面与用户面网络功能。"
+    }
+  ],
+  "summary": "在同一套移动网络上划分出多张能力各异的逻辑网络。",
+  "description": "看视频要的是大带宽，工业控制要的是低时延，抄表设备数量多而流量小。为每种需求各建一张物理网并不现实，网络切片的做法是在共用的基础设施上划出多个逻辑网络，每个切片具有特定的能力和特性。\n\n## 切片如何标识\n\n3GPP 用 S-NSSAI 标识一个切片，它由两部分组成：\n\n- 切片/服务类型（SST）：说明预期行为。标准值中，1 对应增强移动宽带，2 对应超可靠低时延通信，3 对应大规模物联网。\n- 切片区分符（SD）：可选，用来区分类型相同的多个切片，例如分给不同企业客户的切片。\n\n终端可以同时使用多个切片，允许列表中最多有八个 S-NSSAI。\n\n## 落到网络上\n\n一个切片实例要包含核心网的控制面和用户面网络功能，并在服务网络中配上相应的接入部分。为终端服务的接入和移动性管理功能（AMF）由该终端的各个切片共用，因此切片之间并非处处隔离，隔离到什么程度取决于部署方式。\n\n## 别和这些混淆\n\n服务质量（QoS）区分的是同一网络内不同数据流的待遇，切片则连同网络功能和资源一起划分。IETF 在 RFC 9543 中另外定义了用于传输网的“IETF 网络切片”，可以为 5G 切片提供承载，但不是同一个对象。\n\n## 参考\n\n- [3GPP TS 23.501（ETSI TS 123 501）：5G 系统架构](https://www.etsi.org/deliver/etsi_ts/123500_123599/123501/19.09.00_60/ts_123501v190900p.pdf)\n- [RFC 9543：A Framework for Network Slices in Networks Built from IETF Technologies](https://www.rfc-editor.org/rfc/rfc9543.txt)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 32
+}

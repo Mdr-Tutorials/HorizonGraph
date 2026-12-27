@@ -1,0 +1,44 @@
+{
+  "id": "syn-flood",
+  "name": "SYN Flood",
+  "aliases": [
+    "SYN 泛洪攻击",
+    "SYN 洪水攻击",
+    "SYN 洪泛",
+    "SYN Flooding",
+    "TCP SYN Flooding"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cybersecurity-ecosystem",
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "dos",
+      "context": "针对 TCP 连接建立阶段的拒绝服务攻击，耗尽的是半开连接名额而非带宽。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ip-spoofing",
+      "context": "攻击者常给 SYN 报文填上伪造的源地址，使服务器的应答得不到回应。"
+    }
+  ],
+  "summary": "发送大量不完成握手的 SYN 报文，占满服务器半开连接队列。",
+  "description": "TCP 建立连接要三步：客户端发 SYN，服务器回 SYN-ACK，客户端再回 ACK。许多实现在收到第一个 SYN 时就分配内存、记录这条“半开连接”，并限制每个端口能保留的数量。SYN 泛洪利用的正是这一点：不断发 SYN 却从不回最后的 ACK，把名额占满，正常用户的连接请求便被丢弃。\n\n## 特点\n\n攻击者常伪造源地址，而且要选不会响应的地址；如果那台主机真实存在，它会回一个 RST，反而释放了名额。也可以由僵尸网络中的大量主机直接发起，这时不需要伪造地址。\n\n按 RFC 4987 的描述，这种攻击针对的是某个监听端口，不影响已建立的连接，也不影响服务器主动向外的连接。它消耗的是主机端的连接状态，因此所需流量可以远小于靠堵塞带宽的攻击。该手法在 1996 年公开并很快出现实际案例。\n\n## 缓解办法\n\n- SYN Cookie：收到 SYN 时不保存状态，把必要信息编码进 SYN-ACK 的序列号，等合法 ACK 回来再重建。代价是部分 TCP 选项受限，所以一般在压力大时才启用；\n- SYN Cache：先只存极少的信息，握手完成后再分配完整结构；\n- 调整队列长度和超时：能缓解小规模攻击，攻击者加大速率即可抵消；\n- 入口过滤：由网络运营者拦截伪造源地址的报文；\n- 由前置代理或防火墙先完成握手，再与后端建立连接。\n\n## 参考\n\n- [RFC 4987：TCP SYN 泛洪攻击与常见缓解措施](https://www.rfc-editor.org/rfc/rfc4987.html)\n- [Linux 内核文档：IP Sysctl（tcp_syncookies）](https://docs.kernel.org/networking/ip-sysctl.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "kernel_os",
+  "popular": 28
+}

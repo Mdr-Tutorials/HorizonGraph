@@ -1,0 +1,60 @@
+{
+  "id": "ibm-storage-scale",
+  "name": "IBM Storage Scale",
+  "aliases": [
+    "IBM Storage Scale 并行文件系统",
+    "GPFS",
+    "General Parallel File System",
+    "IBM Spectrum Scale",
+    "通用并行文件系统"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "linux-gnu-ecosystem",
+    "enterprise_industry"
+  ],
+  "domains": [
+    "high-performance-computing",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-product"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "ibm",
+      "context": "由 GPFS 发展而来，现作为软件定义存储产品销售。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "distributed-file-system",
+      "context": "把文件条带化到大量磁盘，供集群中所有节点同时访问。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "posix",
+      "context": "通过分布式锁让多节点读写保持与单机一致的 POSIX 语义。"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "linux-kernel",
+      "context": "支持 Linux，此外也支持 AIX 和 Windows Server。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "lustre-file-system",
+      "context": "两者都为超算和 AI 集群提供高吞吐的共享文件系统。"
+    }
+  ],
+  "summary": "源自 GPFS 的商业并行文件系统，供集群节点共享数据。",
+  "description": "集群里的上百台机器要同时读写同一批文件，而且希望看起来就像访问本地目录。IBM Storage Scale 就是为此设计的并行文件系统，用于超级计算、数据分析和 AI 训练。\n\n## 名称\n\n它最初叫 GPFS（General Parallel File System），后来改称 IBM Spectrum Scale，再改为现在的名字。老文档和软件包名里仍保留 GPFS 字样，管理命令则多以 `mm` 开头，搜索资料时几个名字都要试。\n\n## 工作方式\n\n2002 年的论文介绍了它的基本设计：\n\n- 共享磁盘：所有节点都能访问全部磁盘，没有必经的中央数据服务器。\n- 条带化：大文件切成块，轮流分布到所有磁盘上，让多块磁盘同时出力。\n- 分布式锁：节点向令牌管理器申请令牌，拿到后就能在本地缓存数据。不同节点写同一文件的不同区段时，用字节范围锁避免冲突。\n\n元数据也分散处理，每个打开的文件由动态选出的一个节点协调更新，而不是交给固定的服务器。\n\n## 与 Lustre 的差别\n\n两者用途相近。Lustre 是开源项目，把元数据与文件内容交给不同角色的服务器；Storage Scale 是 IBM 的商业产品，自带分层存储等管理功能。\n\n## 边界\n\n它不是数据库，也不能代替备份。多个节点频繁改写同一小段数据时，令牌会在节点之间来回转移，性能明显下降，应用需要尽量让各节点写不同的区域。\n\n## 参考\n\n- [USENIX FAST 2002：GPFS 论文](https://www.usenix.org/conference/fast-02/gpfs-shared-disk-file-system-large-computing-clusters)\n- [IBM：Storage Scale 产品页](https://www.ibm.com/products/storage-scale)\n- [IBM 文档：Storage Scale FAQ](https://www.ibm.com/docs/en/storage-scale/6.0.1?topic=storage-scale-faq)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://www.ibm.com/products/storage-scale",
+  "abstraction_level": "kernel_os",
+  "popular": 20
+}

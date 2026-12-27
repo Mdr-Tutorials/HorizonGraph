@@ -1,0 +1,46 @@
+{
+  "id": "sequential-recommendation",
+  "name": "Sequential Recommendation",
+  "aliases": [
+    "序列推荐",
+    "顺序推荐",
+    "序列化推荐"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "recommender-systems",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "recommender-system-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "recommender-system",
+      "context": "它是推荐系统中把用户行为按时间排列、预测下一次交互的一类任务。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "self-attention",
+      "context": "SASRec 以自注意力从历史行为中挑出与下一步相关的物品。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "rnn",
+      "context": "早期的神经序列推荐以循环网络逐步读取行为，把历史压缩为隐藏状态。"
+    }
+  ],
+  "summary": "按时间顺序建模用户行为，预测接下来会与什么物品交互。",
+  "description": "刚买了相机的人，下一步更可能看存储卡，而不是再看一台相机。只统计“用户喜欢哪些物品”的方法会丢掉这种先后关系；序列推荐把行为排成时间序列，预测下一个物品。\n\n## 主要路线\n\n- 马尔可夫链：假设下一步只取决于最近一次或几次行为，参数少，数据极稀疏时表现不错。\n- 循环神经网络：理论上能记住更长的历史，在较稠密的数据上更有优势。\n- 自注意力：SASRec（2018）逐位置预测下一个物品，每一步只看过去，自动决定关注哪些历史行为。\n- 双向编码：BERT4Rec（2019）借用完形填空任务，遮住部分物品再由左右两侧上下文还原，以避免双向模型直接“看见”答案。\n\n## 使用中的注意点\n\n两类模型的差异不只在结构，也在训练目标和损失函数，比较时应把这些设置对齐。划分数据时要按时间切分或留出最后的行为，否则会把未来信息泄漏给训练过程。\n\n它与会话推荐有重叠：后者往往只掌握一次匿名访问内的短序列，前者通常可以使用跨越多次访问的用户历史。时间间隔、重复购买和兴趣突变都会削弱“只看顺序”的假设。\n\n## 参考\n\n- [Kang、McAuley：SASRec](https://arxiv.org/abs/1808.09781)\n- [Sun 等：BERT4Rec](https://arxiv.org/abs/1904.06690)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 32
+}

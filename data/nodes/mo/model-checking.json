@@ -1,0 +1,52 @@
+{
+  "id": "model-checking",
+  "name": "Model Checking",
+  "aliases": [
+    "模型检测",
+    "模型检验",
+    "模型检查"
+  ],
+  "type": "concept",
+  "domains": [
+    "formal-methods"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "formal-methods-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "formal-verification",
+      "context": "用自动搜索系统状态空间的方式，判断模型是否满足形式化规格。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "temporal-logic",
+      "context": "待检查的性质通常写成 LTL 或 CTL 公式，描述状态随时间应如何变化。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "automata",
+      "context": "把系统抽象为由状态和转移组成的有限模型，再对其进行穷举分析。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "theorem-prover",
+      "context": "两条常见的形式验证路线：模型检测自动搜索有限状态并给出反例，定理证明器靠推导证明，能处理更一般的命题但常需人工引导。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "binary-decision-diagram",
+      "context": "符号模型检测用它紧凑地表示状态集合与转移关系，避免逐个枚举状态。"
+    }
+  ],
+  "summary": "自动搜索系统的状态空间，判断其是否满足给定性质。",
+  "description": "模型检测回答这样一个问题：给定一个系统的模型和一条性质，系统的所有可能行为是否都满足它？并发程序和通信协议的错误常只在罕见的交错顺序下出现，测试很难碰到，而模型检测会系统地遍历这些情况。\n\n## 过程与结果\n\n先把系统写成状态及状态之间的转移，再把要求写成时序逻辑公式，例如“不会出现死锁”“每个请求最终都会得到响应”。工具随后自动搜索状态空间。若性质不成立，它通常会给出反例，也就是从初始状态走到出错处的一串步骤，这对定位问题很有帮助。\n\n这一方法在 20 世纪 80 年代由 Clarke 与 Emerson、Queille 与 Sifakis 分别独立提出。常见工具有用于多线程软件的 SPIN，以及检查 TLA+ 规约的 TLC。\n\n## 主要限制\n\n状态数会随并发进程和变量增多而急剧膨胀，称为状态空间爆炸。应对办法包括利用对称性、用符号方式一次表示大批状态，以及把程序抽象成更小的模型。\n\n检查通过只说明“模型”满足“写下来的性质”。模型遗漏了真实系统的细节，或性质写错、写漏，结论就不能直接套到实现上。另外，这里的“模型”指系统的数学描述，与机器学习模型的评测无关。\n\n## 参考\n\n- [MIT Press：Principles of Model Checking](https://mitpress.mit.edu/9780262026499/principles-of-model-checking/)\n- [CMU 15-414 讲义：Intro. Model Checking](https://www.cs.cmu.edu/~mfredrik/15414/lectures/19-modelchecking.pdf)\n- [Spin：Verifying Multi-threaded Software](https://spinroot.com/spin/whatispin.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

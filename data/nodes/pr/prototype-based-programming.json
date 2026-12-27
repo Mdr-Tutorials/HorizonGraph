@@ -1,0 +1,41 @@
+{
+  "id": "prototype-based-programming",
+  "name": "Prototype-Based Programming",
+  "aliases": [
+    "基于原型的编程",
+    "原型编程",
+    "原型继承",
+    "原型链",
+    "Prototypal Inheritance",
+    "Prototype Chain",
+    "Prototype-based Inheritance"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes",
+    "node-js-ecosystem"
+  ],
+  "domains": [
+    "programming-languages",
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "programming-paradigm"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "oop",
+      "context": "同属面向对象，但以现有对象充当原型来共享行为，不要求先声明类。"
+    }
+  ],
+  "summary": "不以类为前提、由对象直接委托给原型对象来复用行为的编程范式。",
+  "description": "在 Java 一类语言里，要先写类，再由类造出对象。基于原型的编程省掉了这个前提：对象可以直接存在，需要共享的行为放在另一个普通对象上，后者就是前者的“原型”。1987 年 OOPSLA 会议上介绍 Self 语言的论文把这一思路概括为用原型同时承担继承与实例化。\n\n查找规则是它的核心。访问一个属性时，先看对象自身，没有就去原型上找，再到原型的原型，直到找到或走到尽头，这条路径称为原型链。原型通常在运行时仍可修改，改动会立即影响所有委托给它的对象。\n\n## JavaScript 中的样子\n\nJavaScript 是最常见的例子，链的末端是 null。`obj` 的原型用 `Object.getPrototypeOf(obj)` 取得；函数的 `prototype` 属性则是另一回事，它指定用 `new` 创建出来的实例以谁为原型。ES2015 的 `class` 语法把多数原型细节包了起来，但没有引入新的继承模型。Lua 本身没有类的概念，可借元表让一个表把找不到的键转交给另一个表，从而写出原型。\n\n“原型继承”不是把父对象的内容复制一份，读取时才沿链查找；写入通常落在对象自身并遮蔽同名属性。链过长会拖慢查找，扩展内置对象的原型还可能与别的代码冲突，MDN 建议避免。\n\n## 参考\n\n- [MDN：Inheritance and the prototype chain](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Inheritance_and_the_prototype_chain)\n- [Ungar 与 Smith：Self: The Power of Simplicity](https://bibliography.selflanguage.org/self-power.html)\n- [Programming in Lua：Classes](https://www.lua.org/pil/16.1.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "runtime_vm",
+  "popular": 34
+}

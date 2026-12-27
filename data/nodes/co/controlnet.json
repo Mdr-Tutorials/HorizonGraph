@@ -1,0 +1,54 @@
+{
+  "id": "controlnet",
+  "name": "ControlNet",
+  "aliases": [
+    "ControlNet 条件控制网络",
+    "ControlNet 控制网络",
+    "条件控制网络"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "open-source-ai-ecosystem",
+    "ai_data_science"
+  ],
+  "domains": [
+    "computer-vision",
+    "deep-learning",
+    "digital-content-creation"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "diffusion-model",
+      "context": "以锁定参数的预训练文生图扩散模型为主干，在其上附加控制分支。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "u-net",
+      "context": "复制扩散模型 U-Net 的编码块作为可训练分支，输出加回跳跃连接。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "edge-detection",
+      "context": "可把 Canny 边缘图作为空间条件，约束生成画面的轮廓。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "pose-estimation",
+      "context": "可把估计出的人体关键点骨架作为条件，指定人物动作。"
+    }
+  ],
+  "summary": "为预训练文生图扩散模型附加边缘、姿态等空间控制的网络结构。",
+  "description": "用文字很难说清“左手举到这个高度、房子占画面右侧三分之一”。ControlNet 允许在提示词之外再给一张条件图，例如边缘线稿、深度图、人体骨架或分割图，让生成结果遵循指定的构图。它由 Lvmin Zhang、Anyi Rao 与 Maneesh Agrawala 于 2023 年提出。\n\n## 如何做到不破坏原模型\n\n大模型用海量图像训练而成，拿几万张条件图直接微调，容易遗忘原有能力。ControlNet 把网络块分成两份：\n\n- 锁定副本：参数冻结，保留原模型的生成质量；\n- 可训练副本：从原权重复制而来，学习如何理解条件图。\n\n两者用“零卷积”相连，即权重和偏置都初始化为零的 1×1 卷积。训练刚开始时它的输出为零，模型行为与原来完全一致，之后影响才逐渐增加，避免随机噪声冲坏已学到的特征。论文称，不足 5 万对的数据也能稳定训练。\n\n## 使用边界\n\n它不是独立的图像生成器，必须搭配与之匹配的底模。每种条件通常对应一个单独训练的模型，也可以叠加多种条件。条件只约束空间结构，画面的风格与内容仍主要由底模和提示词决定；条件图本身有误，例如骨架识别错位，错误也会带进结果。\n\n## 参考\n\n- [Zhang 等：Adding Conditional Control to Text-to-Image Diffusion Models](https://arxiv.org/abs/2302.05543)\n- [GitHub：lllyasviel/ControlNet](https://github.com/lllyasviel/ControlNet)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/lllyasviel/ControlNet",
+  "abstraction_level": "theoretical",
+  "popular": 48
+}

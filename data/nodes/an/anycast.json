@@ -1,0 +1,36 @@
+{
+  "id": "anycast",
+  "name": "Anycast",
+  "aliases": [
+    "任播",
+    "选播",
+    "泛播",
+    "IP Anycast"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "networking-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "bgp",
+      "context": "跨互联网部署时，各站点用 BGP 通告同一前缀，由选路结果决定用户去往哪里。"
+    }
+  ],
+  "summary": "多个地点共用同一 IP 地址、由路由系统送往其中一处的寻址方式。",
+  "description": "单播地址对应一台主机，组播把数据送给一组接收者，任播介于两者之间：许多节点使用同一个地址，但每个分组只送到其中一个。用户只需记住一个 IP，就能被引到路由意义上较近的服务点。\n\n## 怎样做到\n\n任播不需要特殊的报文格式。各站点从不同位置向路由系统通告同一段地址，路由器照常选出最优路径，分组自然落到某个站点。某站点出故障时撤回通告，流量便转向其余站点。每个站点吸引到的用户范围叫作“集水区”（catchment）。\n\nDNS 是典型用户。查询大多一问一答，换个站点回答也无妨，因此多数根服务器早已采用任播；内容分发和攻击流量的分散吸收也常用到它。\n\n## 需要留心的地方\n\n- “最近”是按路由策略算的，不代表地理距离最短，也不保证时延最低。\n- 路由变化时，后续分组可能到达另一站点。TCP 这类有状态的会话会因此中断，所以长连接服务要先评估路由是否稳定。\n- 各站点必须内容一致，否则用户会看到不同的结果，排查时还得先弄清自己连到了哪一处。\n- 只撤服务而不撤路由，流量会继续涌向已经失效的站点，因此路由通告应与服务健康状态联动。\n\n它也不是精细的负载均衡：流量按网络拓扑划分，各站点的压力可能相差很大。\n\n## 参考\n\n- [RFC 4786：任播服务的运营](https://www.rfc-editor.org/info/rfc4786)\n- [RFC 7094：IP 任播的体系结构考量](https://www.rfc-editor.org/info/rfc7094)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 30
+}

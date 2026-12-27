@@ -1,0 +1,53 @@
+{
+  "id": "query-execution-plan",
+  "name": "Query Execution Plan",
+  "aliases": [
+    "执行计划",
+    "查询执行计划",
+    "查询计划",
+    "Query Plan",
+    "Execution Plan",
+    "EXPLAIN Plan"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "domains": [
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "database-indexes",
+      "context": "计划会为每张表指定访问路径，例如走某个索引还是全表扫描。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "hash-join",
+      "context": "需要连接两张表时，哈希连接是计划可以选用的物理算子之一。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "query-optimization",
+      "context": "查询优化就是在多个等价的候选计划中挑选，先要知道一份计划包含什么。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "volcano-iterator-model",
+      "context": "该模型描述算子树怎样运行，需先看懂由算子组成的执行计划。"
+    }
+  ],
+  "summary": "数据库为执行一条 SQL 选定的具体操作步骤与顺序。",
+  "description": "SQL 只说明要什么结果，不说明怎么取。同一条语句可以先读 A 表再匹配 B 表，也可以反过来；可以走索引，也可以整表扫描。查询执行计划就是数据库最后定下来的那套做法：以什么顺序访问哪些表、每张表用什么方式读取、用哪种算法连接、在哪一步过滤、排序和聚合。\n\n计划由优化器生成。它拿到查询语句、表和索引的定义以及统计信息，估算不同方案的代价后选出一个。目标是在合理时间内找到足够好的方案，而不是穷举出最优解。\n\n## 怎么看\n\n多数数据库提供 EXPLAIN 或类似命令。在 MySQL 中，EXPLAIN 按读取顺序列出每张表的访问方式、可能用到和实际选用的索引、预计扫描的行数；EXPLAIN ANALYZE 会真正执行语句，并把估计值与实际行数、耗时放在一起。两者相差悬殊时，往往说明统计信息过时或数据分布不均匀，优化器是在错误的前提下做的选择。\n\n## 常见误解\n\n代价是内部估算值，不是毫秒数，不能跨数据库比较。计划也不会固定不变，数据量、统计信息、索引或版本变化都可能让同一条 SQL 换一种走法。看到全表扫描也不必马上加索引：表很小，或者要返回大部分行时，扫描可能更划算。\n\n## 参考\n\n- [Microsoft Learn：执行计划概述](https://learn.microsoft.com/en-us/sql/relational-databases/performance/execution-plans)\n- [MySQL 8.4 参考手册：理解查询执行计划](https://dev.mysql.com/doc/refman/8.4/en/execution-plan-information.html)\n- [MySQL 8.4 参考手册：EXPLAIN 语句](https://dev.mysql.com/doc/refman/8.4/en/explain.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "runtime_vm",
+  "popular": 36
+}

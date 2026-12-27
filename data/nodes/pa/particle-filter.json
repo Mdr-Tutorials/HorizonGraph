@@ -1,0 +1,44 @@
+{
+  "id": "particle-filter",
+  "name": "Particle Filter",
+  "aliases": [
+    "粒子滤波",
+    "粒子滤波器",
+    "序贯蒙特卡洛",
+    "Sequential Monte Carlo",
+    "SMC"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "robotics-ecosystem"
+  ],
+  "domains": [
+    "statistics",
+    "robotics",
+    "control-theory"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "robotics-method"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "monte-carlo-method",
+      "context": "用一批随机样本近似随时间更新的后验分布。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "importance-sampling",
+      "context": "从容易抽样的提议分布生成粒子，再按与观测的吻合程度赋予权重。"
+    }
+  ],
+  "summary": "用一群带权重的随机样本，递推估计看不见的状态。",
+  "description": "机器人在走廊里醒来，只看见一扇门，而走廊有五扇一样的门。此时它的位置是“五处都有可能”，一个均值加一个协方差无法表达。粒子滤波的办法是撒出许多假想位置，每个叫一个粒子，让整群粒子的疏密代表可能性。\n\n## 一轮更新\n\n1. **预测**：按运动模型移动每个粒子，并加入随机扰动。\n2. **加权**：观测到来后，与观测越吻合的粒子权重越大。\n3. **重采样**：按权重抽取新的一批，多留可信的，淘汰几乎不可能的。\n\n不做重采样，几步之后权重就会集中到极少数粒子上，称为权重退化。但每重采样一次，粒子的多样性又会减少。常见的折中是仅当有效样本量低于阈值时才重采样。\n\n## 与卡尔曼滤波的取舍\n\n线性、高斯噪声的模型可以由卡尔曼滤波精确求解，不必动用粒子。扩展卡尔曼滤波靠局部线性化处理非线性，粒子滤波则不需要线性化，也能表示多峰分布，代价是计算量大。状态维数升高后，有限的粒子难以覆盖整个空间，效果会明显变差。\n\n这类方法自 1993 年提出后，用于目标跟踪、机器人定位、计算机视觉与计量经济。“序贯蒙特卡洛”常被当作同义词，严格说它的范围更广，滤波只是其中一种用途。\n\n## 参考\n\n- [Doucet、Johansen：A Tutorial on Particle Filtering and Smoothing（PDF）](https://www.stats.ox.ac.uk/~doucet/doucet_johansen_tutorialPF2011.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 28
+}

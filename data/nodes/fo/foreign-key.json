@@ -1,0 +1,42 @@
+{
+  "id": "foreign-key",
+  "name": "Foreign Key",
+  "abbreviation": "FK",
+  "aliases": [
+    "外键",
+    "外键约束",
+    "外部键",
+    "Foreign Key Constraint",
+    "参照完整性约束"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "domains": [
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "relational-model"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "primary-key",
+      "context": "外键列的取值须与被引用表的主键或唯一键相匹配。"
+    }
+  ],
+  "summary": "引用另一张表主键或唯一键的列，用来保证被引用的行确实存在。",
+  "description": "订单表里存着商品编号，怎样防止出现指向不存在商品的订单？外键约束把这条规则交给数据库：引用列的值必须能在被引用表中找到，这种性质叫参照完整性。\n\n## 被引用的行变动时\n\n删除仍被订单引用的商品，结果取决于声明时选定的动作：拒绝删除（RESTRICT 或 NO ACTION）、连同引用行一起删除（CASCADE），或把引用列设为空值或默认值。若引用行是整体的一部分，如订单明细之于订单，级联较合适；两边相互独立时，拒绝更稳妥。更新被引用的键也有同样的选项。\n\n## 容易忽视的几点\n\n- 外键列可以为空，空值默认不参与检查；不允许缺失时，要另加 NOT NULL。\n- 外键可以由多列组成，也可以引用本表，用来表示树形结构。\n- PostgreSQL 不会为引用列自动建索引，删除被引用行时可能要扫描整张引用表；MySQL 则会在缺少合适索引时自动创建。\n- SQLite 默认不启用外键检查，需要逐个连接打开。\n\n每次写入都要做检查，也会带来加锁，因此有些高并发或分库分表的系统不建外键，改由应用保证一致。这样做并不会让约束消失，只是把责任转移了出去。逻辑上的引用关系与是否声明约束，应当分开看待。\n\n## 参考\n\n- [PostgreSQL 文档：约束中的外键一节](https://www.postgresql.org/docs/current/ddl-constraints.html)\n- [MySQL 8.4 手册：外键约束](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html)\n- [SQLite：外键支持](https://www.sqlite.org/foreignkeys.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "framework_library",
+  "popular": 44
+}

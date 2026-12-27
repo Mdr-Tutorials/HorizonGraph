@@ -1,0 +1,46 @@
+{
+  "id": "data-mart",
+  "name": "Data Mart",
+  "aliases": [
+    "数据集市",
+    "数据市集",
+    "部门级数据仓库"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "big-data-ecosystem",
+    "database-ecosystem"
+  ],
+  "domains": [
+    "data-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-engineering-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "data-warehouse",
+      "context": "承担与数据仓库相同的分析职能，但有意把范围限定在一个部门或一条业务线。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "star-schema",
+      "context": "围绕单一业务过程组织时，常以一张事实表配若干维度表供报表查询。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "etl",
+      "context": "从数据仓库或业务系统抽取所需子集，过滤汇总后装入集市。"
+    }
+  ],
+  "summary": "面向单个部门或主题的小范围分析型数据存储。",
+  "description": "企业数据仓库覆盖全公司，表多、口径复杂。市场部若只想看投放效果，不必每次都在几千张表里寻找。数据集市就是为这样一个部门、业务线或主题单独准备的分析数据集合：角色与数据仓库相同，范围则刻意收窄。\n\n## 按数据来源分三种\n\n- 从属型：数据取自已建成的中央仓库，口径容易保持一致，前提是先有仓库。\n- 独立型：不经过仓库，直接从业务系统或外部来源抽取，起步快，但要自己处理全部清洗与集成。\n- 混合型：两种来源兼用。\n\n集市既可以是一套独立的物理库，也可以只是仓库中的一组视图，因此“集市”说的是范围，不是某种特定的存储技术。\n\n## 主要风险\n\n范围小使它建得快，也容易各自为政。若销售集市和财务集市分别定义“收入”，两边的报表就对不上。Oracle 的数据仓库指南专门提醒，跨集市保持数据和计算口径一致需要严格的纪律。维度建模方法用多个集市共享的一致性维度来缓解这个问题。\n\n它与数据湖也不同：湖里保存大量原始数据，用途可以以后再定；集市里的数据已经按明确的问题整理完毕。\n\n## 参考\n\n- [Oracle Database 19c 数据仓库指南：基本概念](https://docs.oracle.com/en/database/oracle/oracle-database/19/dwhsg/introduction-data-warehouse-concepts.html)\n- [Oracle8i 数据仓库指南：Data Marts（三种类型）](https://docs.oracle.com/cd/A83908_02/NT816EE/DOC/server.816/a76994/marts.htm)\n- [Kimball Group：企业数据仓库总线架构与一致性维度](https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/kimball-data-warehouse-bus-architecture/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 42
+}

@@ -1,0 +1,47 @@
+{
+  "id": "kani-rust-verifier",
+  "name": "Kani Rust Verifier",
+  "aliases": [
+    "Kani Rust 验证器",
+    "Kani",
+    "Kani 模型检测器"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "rust-ecosystem"
+  ],
+  "domains": [
+    "formal-methods",
+    "software-testing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "formal-verification-tool"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "cbmc",
+      "context": "把 Rust 的中间表示翻译给 CBMC，由后者完成实际的验证。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "rust",
+      "context": "从 Rust 编译器的中间表示 MIR 读取程序，验证入口也用 Rust 编写。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "bounded-model-checking",
+      "context": "把循环展开到一定次数后，将程序执行编码成可求解的公式。"
+    }
+  ],
+  "summary": "用模型检测证明 Rust 代码满足断言、不会触发若干类未定义行为的开源工具。",
+  "description": "Rust 编译器能排除安全代码里的许多内存错误，但 unsafe 块中的指针操作、运行时 panic 和业务逻辑是否正确，不在它的检查范围内。Kani 补的正是这一段：它对代码做模型检测，给出“性质成立”或者一个具体反例。\n\n## 用起来像写测试\n\n开发者写一个带 #[kani::proof] 标记的函数，称为证明入口。它和单元测试的差别在于输入：kani::any() 表示“该类型的任意值”，所以一次验证覆盖所有可能取值，而不是挑几个样例。除了自己写的 assert，Kani 还会自动检查 panic、算术溢出和多种未定义行为。\n\n在内部，Kani 把 Rust 的中间表示 MIR 转给验证引擎 CBMC，后者按位精确地编码程序，再交给求解器判断。\n\n## 结论的边界\n\n遇到循环时需要展开。默认情况下 Kani 会尝试自动展开，但不一定停得下来；用 #[kani::unwind(n)] 设定的次数若不够，验证会以“展开断言失败”告终，而不是悄悄漏掉后面的迭代。要处理无界的情形，可以改用函数契约和循环契约。\n\n目前 Kani 不支持验证并发代码，状态空间过大时也可能耗尽时间或内存。它与模糊测试互补：后者随机抽样，能跑很大的程序，但没发现问题不等于没有问题。\n\n## 参考\n\n- [Kani 文档：Getting started](https://model-checking.github.io/kani/)\n- [Kani 文档：Comparison with other tools](https://model-checking.github.io/kani/tool-comparison.html)\n- [Kani: A Model Checker for Rust（论文）](https://arxiv.org/abs/2607.01504)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://model-checking.github.io/kani/",
+  "abstraction_level": "application_tool",
+  "popular": 24
+}

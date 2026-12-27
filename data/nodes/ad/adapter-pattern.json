@@ -1,0 +1,36 @@
+{
+  "id": "adapter-pattern",
+  "name": "Adapter Pattern",
+  "aliases": [
+    "适配器模式",
+    "Adapter",
+    "Object Adapter",
+    "Class Adapter"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "software-design"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "design-pattern-concept"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "bridge-pattern",
+      "context": "两者都靠对象间委托；桥接在设计之初拆开两个变化方向，适配器在事后弥合不兼容的接口。"
+    }
+  ],
+  "summary": "把已有类的接口转换成调用方期望的接口，使两者能够协作。",
+  "description": "新代码按自己的接口写好了，手头可用的旧类或第三方库功能合适，方法名、参数或数据格式却对不上，又不便改源码。适配器模式在中间加一个转换对象：对外实现调用方认识的目标接口，对内持有被适配者，把请求翻译后转交。它是《设计模式》一书收录的结构型模式。\n\n## 两种写法\n\n对象适配器用组合，把被适配者存为字段，主流面向对象语言都能写。类适配器用继承，同时继承目标接口与被适配类，在重写的方法里做转换，需要多重继承才能完整实现，因此多见于 C++。\n\nJava 标准库的 `InputStreamReader` 常被拿来说明这一思路：它包着一个字节流，却以字符流 `Reader` 的面貌出现，读取时按字符集解码。\n\n## 与相近模式怎么分\n\n看接口有没有变。适配器换成另一套接口；代理保持接口不变，管的是访问；装饰器保持或扩充接口，增加的是行为；外观则为一整组对象另立一个简化入口，而适配器多半只包一个对象。\n\n适配器适合收拾已经存在的不匹配。若两边代码都归自己维护，直接统一接口往往更省事；转换涉及语义差异（例如单位、错误约定、同步与异步）时，光对齐方法签名并不够。\n\n## 参考\n\n- [Refactoring.Guru：Adapter](https://refactoring.guru/design-patterns/adapter)\n- [Java SE 21 API：InputStreamReader](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/InputStreamReader.html)\n- [Design Patterns: Elements of Reusable Object-Oriented Software（InformIT 出版页）](https://www.informit.com/store/design-patterns-elements-of-reusable-object-oriented-9780201633610)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "framework_library",
+  "popular": 32
+}

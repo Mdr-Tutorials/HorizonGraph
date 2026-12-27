@@ -1,0 +1,42 @@
+{
+  "id": "rootkit",
+  "name": "Rootkit",
+  "aliases": [
+    "Rootkit 隐匿工具包",
+    "隐匿工具包",
+    "根套件"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cybersecurity-ecosystem",
+    "operating_systems"
+  ],
+  "domains": [
+    "security",
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "malware",
+      "context": "以隐藏自身及同伙的存在为主要能力，常与其他恶意程序配合使用。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "system-call",
+      "context": "拦截或改写系统向程序返回信息的接口，把特定文件、进程和连接从结果中滤掉。"
+    }
+  ],
+  "summary": "篡改系统以隐藏自身、恶意程序和入侵痕迹的一组工具。",
+  "description": "Rootkit 要解决的是攻击者的“留下来不被发现”问题。它通常在入侵者已经取得高权限之后安装，名称中的 root 指类 Unix 系统的最高权限账号，kit 指一套工具。它本身不负责攻破系统。\n\n## 隐藏的方法\n\n管理员查看进程、文件和网络连接时，依赖操作系统如实回答。Rootkit 就在这条路径上动手脚，拦截或改写提供系统信息的接口，把不想让人看到的条目删去。按所处位置大致分为：\n\n- 用户态：劫持库函数或替换系统命令，影响范围有限；\n- 内核态：以驱动或内核模块形式运行，可以影响所有程序看到的结果；\n- 更底层：藏在引导扇区（称为 bootkit）、虚拟机监控程序或固件中，在操作系统之前就取得控制，有的重装系统也未必能清除。\n\n## 检测与处置\n\n在被感染的系统上用它自带的工具检查，得到的可能是伪造的答案。更可靠的思路是换一个可信视角：从干净介质启动后离线检查磁盘，或对比不同来源的结果是否一致。安全启动和驱动签名能提高植入门槛。确认内核或固件受到影响后，通常应重建系统，而不是逐个删除文件。\n\n## 术语上的差别\n\nNIST SP 800-83 把 Rootkit 归为“攻击者工具”，严格说不算恶意软件，因为它自己没有感染能力；多数资料和安全产品则按恶意软件对待。手机的“root”只是用户主动获取最高权限，与 Rootkit 不是一回事。\n\n## 参考\n\n- [MITRE ATT&CK：Rootkit（T1014）](https://attack.mitre.org/techniques/T1014/)\n- [NIST CSRC 术语表：rootkit](https://csrc.nist.gov/glossary/term/rootkit)\n- [NIST SP 800-83 Rev. 1](https://csrc.nist.gov/pubs/sp/800/83/r1/final)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "kernel_os",
+  "popular": 30
+}

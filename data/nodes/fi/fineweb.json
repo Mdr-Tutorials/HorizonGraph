@@ -1,0 +1,50 @@
+{
+  "id": "fineweb",
+  "name": "FineWeb",
+  "aliases": [
+    "FineWeb 预训练语料",
+    "FineWeb Dataset"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "open-source-ai-ecosystem"
+  ],
+  "domains": [
+    "natural-language-processing",
+    "data-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "dataset"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "huggingface"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "common-crawl",
+      "context": "全部原始文本取自 2013 年以来的 Common Crawl 抓取批次。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "fasttext",
+      "context": "用 fastText 语种识别模型打分，去除英语得分低于 0.65 的网页。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "minhash",
+      "context": "在每个抓取批次内部以 MinHash 估计文档相似度并删除近似重复。"
+    }
+  ],
+  "summary": "Hugging Face 从 Common Crawl 清洗得到的公开英文预训练语料。",
+  "description": "Llama 3、Mixtral 等模型公开了权重，却没有公开训练数据，外界很难知道高质量语料是怎样炼成的。Hugging Face 在 2024 年发布 FineWeb，同时公开处理代码、消融实验中训练的小模型和每个取舍的依据。\n\n## 处理流程\n\n先按网址剔除恶意和成人站点，用 Trafilatura 从 HTML 抽取正文，再用 fastText 保留英文；之后以多组启发式规则去掉重复行、列表页等低质内容，做近似去重，最后遮蔽邮箱与公网 IP 地址。整套流程由团队的 datatrove 库执行。\n\n一个反直觉的结论是：对全部批次统一去重，效果反而不如只在每个批次内部去重，所以最终版本允许同一网页跨批次出现。\n\n## 规模与衍生\n\n论文版本取自 96 个批次，约 15 万亿词元；数据集此后继续追加批次，引用时应注明版本号。FineWeb-Edu 是从中筛出的教育类文本，约 1.3 万亿词元，论文中用它训练的模型在 MMLU、ARC 等偏知识的测试上表现更好。\n\n## 使用前\n\n数据以 ODC-By 1.0 发布，同时受 Common Crawl 使用条款约束。该许可针对数据库整体，并不替代网页作者的版权；维护者也曾应权利人要求移除部分域名。FineWeb 只收英文，中文训练需另选语料。\n\n## 参考\n\n- [论文：The FineWeb Datasets](https://arxiv.org/abs/2406.17557)\n- [Hugging Face：HuggingFaceFW/fineweb](https://huggingface.co/datasets/HuggingFaceFW/fineweb)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://huggingface.co/datasets/HuggingFaceFW/fineweb",
+  "abstraction_level": "application_tool",
+  "popular": 26
+}

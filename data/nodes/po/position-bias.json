@@ -1,0 +1,45 @@
+{
+  "id": "position-bias",
+  "name": "Position Bias",
+  "aliases": [
+    "位置偏差",
+    "位置偏置"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "recommender-systems",
+    "information-retrieval"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "recommender-system-concept"
+    },
+    {
+      "relation_type": "can_bias",
+      "target_id": "click-through-rate",
+      "context": "靠前位置更容易被看到，同一内容换个位置点击率就会变化，直接比较会混入展示位置的影响。"
+    },
+    {
+      "relation_type": "can_bias",
+      "target_id": "learning-to-rank",
+      "context": "以点击作标签时，模型会把原排序带来的曝光优势误学成相关性，从而固化旧顺序。"
+    },
+    {
+      "relation_type": "can_bias",
+      "target_id": "implicit-feedback",
+      "context": "未点击可能只是因为排得太靠后而没有被看到，点击日志因此不能直接代表偏好。"
+    }
+  ],
+  "summary": "排得越靠前越容易被点击，使点击数据偏离真实相关性。",
+  "description": "同一篇文章放在第一位和第十位，得到的点击可能相差很多，而文章本身并没有变。用户倾向于从上往下看，后面的结果常常根本没进入视线，这种由展示位置造成的系统性差异称为位置偏差。\n\n## 如何描述\n\n常见的假设是把点击拆成两步：用户先看到这个位置，再判断内容是否值得点。检视概率随位置变化，相关性则属于内容本身。另一种是级联模型，假设用户逐条往下看，遇到合适的就停。微软研究院 2008 年的对比实验发现，级联模型对靠前位置的解释最好。\n\n## 如何修正\n\n- 随机化：交换部分结果的位置，直接估计各位置的检视概率，代价是短期体验受损。\n- 逆倾向加权：给靠后位置上的点击更大权重。约阿希姆斯（Joachims）等人证明，在倾向估计正确时可由有偏点击得到无偏的排序学习目标。\n- 位置特征：训练时输入位置、预测时固定取值，工程上简单，但依赖位置与内容的作用可以分开。\n\n忽视它会形成循环：排前的得到点击，点击又让它继续排前。大语言模型担任评审时偏爱某一候选顺序的现象也叫位置偏差，但成因与此处的用户行为无关。\n\n## 参考\n\n- [Joachims 等：Unbiased Learning-to-Rank with Biased Feedback](https://arxiv.org/abs/1608.04468)\n- [微软研究院：点击位置偏差模型的实验比较](https://www.microsoft.com/en-us/research/publication/an-experimental-comparison-of-click-position-bias-models/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 34
+}

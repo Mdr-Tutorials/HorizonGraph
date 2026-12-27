@@ -1,0 +1,54 @@
+{
+  "id": "mteb",
+  "name": "MTEB",
+  "aliases": [
+    "MTEB 文本嵌入基准",
+    "大规模文本嵌入基准",
+    "Massive Text Embedding Benchmark"
+  ],
+  "abbreviation": "MTEB",
+  "type": "product",
+  "ecosystems": [
+    "open-source-ai-ecosystem",
+    "python-ecosystem"
+  ],
+  "domains": [
+    "natural-language-processing",
+    "information-retrieval"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "dataset"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "sentence-transformers",
+      "context": "评测工具包把该库列为依赖，默认通过它加载嵌入模型。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cosine-similarity",
+      "context": "重排、句对分类和双语句对挖掘等任务以向量夹角余弦衡量两段文本的接近程度。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ndcg-metric",
+      "context": "检索任务以 nDCG@10 作为主要指标。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "spearman-rank-correlation",
+      "context": "语义文本相似度任务以余弦相似度与人工评分的斯皮尔曼相关作为主要指标。"
+    }
+  ],
+  "summary": "用多类任务统一评测文本嵌入模型的基准与开源工具包。",
+  "description": "一个向量模型擅长判断两句话是否同义，不代表它适合搜索文档。过去的嵌入评测多半只看语义相似度，MTEB 则把同一个模型放到多种用途下逐一测试。论文于 2022 年发表，作者来自 Hugging Face 与 Cohere。\n\n## 任务范围\n\n初版共 58 个数据集、112 种语言，归为八类：分类、聚类、检索、重排、句对分类、双语句对挖掘、语义相似度和摘要评价。每一类有各自的主要指标，例如检索看 nDCG@10，聚类看 V-measure。论文的一个主要发现是，没有哪种方法在所有任务上都领先。\n\n## 中文与后续扩展\n\nC-MTEB 是面向中文的对应基准，由 C-Pack 论文提出，含 6 类任务、35 个数据集，与 BGE 系列模型同期发布。MTEB 本身也从论文中的固定清单发展为持续更新的 Python 工具包，任务已扩展到多模态，所以引用成绩时应写明版本和任务子集。\n\n## 怎样用它选模型\n\n先找与自己场景对应的任务和语言，再看单项结果，不要只看总平均分。公开数据集可能已被用于训练，最终仍要用自己的查询和文档验证；向量维度、最大输入长度和推理成本也不体现在总分里。\n\n## 参考\n\n- [论文：MTEB](https://arxiv.org/abs/2210.07316)\n- [GitHub：embeddings-benchmark/mteb](https://github.com/embeddings-benchmark/mteb)\n- [论文：C-Pack（C-MTEB）](https://arxiv.org/abs/2309.07597)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/embeddings-benchmark/mteb",
+  "abstraction_level": "application_tool",
+  "popular": 28
+}

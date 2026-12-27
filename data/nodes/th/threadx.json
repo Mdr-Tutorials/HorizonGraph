@@ -1,0 +1,49 @@
+{
+  "id": "threadx",
+  "name": "Eclipse ThreadX",
+  "aliases": [
+    "ThreadX 实时操作系统",
+    "ThreadX",
+    "Azure RTOS",
+    "Azure RTOS ThreadX"
+  ],
+  "type": "architecture",
+  "ecosystems": [
+    "embedded-ecosystem",
+    "operating_systems"
+  ],
+  "domains": [
+    "embedded-systems",
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "operating-system-platform"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "real-time-operating-system",
+      "context": "提供按优先级抢占的线程调度、同步对象、定时器与中断管理。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "eclipse-foundation",
+      "context": "微软捐出 Azure RTOS 代码后，项目由 Eclipse 基金会以中立方式治理。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "misra-c",
+      "context": "内核源码按 MISRA C:2004 与 MISRA C:2012 的强制和必要规则编写。"
+    }
+  ],
+  "summary": "Eclipse 基金会托管的小型抢占式实时操作系统。",
+  "description": "ThreadX 是为微控制器等小型设备设计的实时操作系统。它曾随微软以 Azure RTOS 的名字发布；后来微软把这套技术捐给 Eclipse 基金会，由于 Azure RTOS 是微软品牌、不能随之转让，项目改称 Eclipse ThreadX，并采用 MIT 许可证。搜到“Azure RTOS”的旧资料时，说的就是它的前身。\n\n## 内核特点\n\n官方称其结构为 picokernel：各项服务不层层叠加，链接时只带入程序用到的部分，最小约需 2 KB 指令空间和 1 KB 内存。调度以优先级抢占为主，最多可配置 1024 级。\n\n它较有特色的是抢占阈值。线程除了自身优先级，还可以设一个阈值，只有高于阈值的线程才能打断它。这样能减少一组相近任务之间的来回切换，又不必完全关闭抢占。\n\n## 不止一个内核\n\n整套项目还包括 TCP/IP 协议栈 NetX Duo、文件系统 FileX、图形库 GUIX、USB 协议栈 USBX 和闪存磨损均衡组件 LevelX，可按需取用。\n\n## 认证要分清\n\n核心组件曾按 IEC 61508 SIL 4 等要求通过认证，但开源代码本身不会让产品自动合规。安全文档包需要通过 ThreadX Alliance 另行取得授权，最终设备仍要自己完成认证。\n\n## 参考\n\n- [Eclipse ThreadX：Overview of ThreadX](https://github.com/eclipse-threadx/rtos-docs/blob/main/rtos-docs/threadx/overview-threadx.md)\n- [Eclipse ThreadX：Announcement FAQ](https://threadx.io/announcement-faq/)\n- [Azure RTOS Is Now Eclipse ThreadX](https://threadx.io/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://threadx.io/",
+  "abstraction_level": "kernel_os",
+  "popular": 28
+}

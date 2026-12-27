@@ -1,0 +1,44 @@
+{
+  "id": "intersymbol-interference",
+  "name": "Intersymbol Interference",
+  "aliases": [
+    "码间串扰",
+    "符号间干扰",
+    "码间干扰",
+    "ISI",
+    "Inter-Symbol Interference"
+  ],
+  "abbreviation": "ISI",
+  "type": "concept",
+  "ecosystems": [
+    "networking_security"
+  ],
+  "domains": [
+    "telecommunications",
+    "signal-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "telecommunications-concept"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "ofdm",
+      "context": "OFDM 把高速数据拆到许多慢速子载波并加循环前缀，动机正是避开码间串扰。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "channel-equalization",
+      "context": "均衡要消除的正是码间串扰，先理解符号为何相互重叠才能理解均衡器的目标。"
+    }
+  ],
+  "summary": "前后符号的波形在时间上相互重叠，从而干扰判决的现象。",
+  "description": "数字通信把数据变成一个接一个的符号发出去。理想情况下，接收端在每个采样时刻只看到当前符号；如果前面符号的“尾巴”还没消失，就会叠加到当前符号上，这就是码间串扰。它来自信号自身，所以单纯加大发射功率并不能解决问题。\n\n## 两个常见来源\n\n- **带宽受限**：实际信道不可能无限宽，矩形脉冲通过后会在时间上展宽，溢出到相邻时隙。\n- **多径传播**：信号经不同路径先后到达，前一个符号的延迟副本与后一个符号相撞。符号发得越快，问题越明显。\n\n## 观察与应对\n\n把接收波形按符号周期反复叠画，可以得到眼图：串扰和噪声小，“眼睛”张得开；串扰严重，眼睛就会闭合，留给噪声和定时误差的余量随之减少。\n\n无线系统常见的处理思路有三类。单载波系统在接收端做均衡；直接序列扩频让信息符号速率远低于占用带宽，使串扰相对很小；OFDM 则把信道拆成多个互不干扰的窄带子载波。在发送端设计脉冲形状，使其在其他符号的采样点恰好为零，也是基带传输的基本手段。\n\n码间串扰与“串音”不同：后者是一条线路的信号耦合到另一条线路，前者发生在同一路信号的先后符号之间。\n\n## 参考\n\n- [Loyka，渥太华大学 ELG3175 第 12 讲：带限信道与码间串扰](https://www.site.uottawa.ca/~sloyka/elg3175/Lec_12_ELG3175.pdf)\n- [Tse 与 Viswanath：Fundamentals of Wireless Communication 第 3 章](https://web.stanford.edu/~dntse/Chapters_PDF/Fundamentals_Wireless_Communication_chapter3.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 16
+}

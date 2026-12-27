@@ -1,0 +1,39 @@
+{
+  "id": "sql-window-function",
+  "name": "SQL Window Function",
+  "aliases": [
+    "SQL 窗口函数",
+    "窗口函数",
+    "开窗函数",
+    "分析函数",
+    "SQL Window Functions"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem",
+    "big-data-ecosystem"
+  ],
+  "domains": [
+    "databases",
+    "data-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "sql",
+      "context": "窗口函数借助 SQL 的 OVER 子句声明分区、排序与框架。"
+    }
+  ],
+  "summary": "在不合并行的前提下，对每行相关的一组行做计算的 SQL 函数。",
+  "description": "想在员工名单里给每个人标上“部门平均工资”，用 GROUP BY 会把一个部门压成一行，个人信息就没了。窗口函数解决的正是这类问题：它同样对一组行求和、求平均或排名，但每一行都保留，计算结果作为新的一列附在后面。\n\n标志是 OVER 子句，里面可以写三样东西：PARTITION BY 把行分成若干组，ORDER BY 规定组内顺序，框架（ROWS 或 RANGE）进一步限定只取当前行附近的哪些行。例如 SUM(金额) OVER (PARTITION BY 用户 ORDER BY 日期) 可以算出每个用户截至当天的累计消费。常用的还有编号和排名用的 ROW_NUMBER、RANK，以及取前后行的 LAG、LEAD，后两者适合计算环比。\n\n## 使用时的限制\n\n窗口计算发生在 WHERE、GROUP BY、HAVING 之后，因此不能在 WHERE 里直接写“排名小于等于 3”，要先在子查询中算出排名，再到外层过滤。另一个容易出错的地方是默认框架：写了 ORDER BY 而没写框架时，范围是从分区开头到当前行，排序值相同的行会一起算进来。想得到整组合计，就不要写 ORDER BY，或者把框架写明。\n\n## 同名概念\n\n信号处理里的窗函数（如汉宁窗）是给信号片段加权的数学函数，流计算中的窗口是把无界数据流按时间切段，它们都与这里的 SQL 语法无关。\n\n## 参考\n\n- [MySQL 8.4 参考手册：窗口函数概念与语法](https://dev.mysql.com/doc/refman/8.4/en/window-functions-usage.html)\n- [SQLite：Window Functions](https://www.sqlite.org/windowfunctions.html)\n- [Microsoft Learn：OVER 子句](https://learn.microsoft.com/en-us/sql/t-sql/queries/select-over-clause-transact-sql)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 33
+}

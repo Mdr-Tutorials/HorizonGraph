@@ -1,0 +1,35 @@
+{
+  "id": "gpio",
+  "name": "General-Purpose Input/Output",
+  "aliases": [
+    "通用输入输出接口",
+    "通用输入输出"
+  ],
+  "abbreviation": "GPIO",
+  "type": "concept",
+  "ecosystems": [
+    "embedded-ecosystem"
+  ],
+  "domains": [
+    "embedded-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "embedded-systems-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "interrupt",
+      "context": "输入引脚可在电平翻转或保持某一电平时触发中断，省去反复轮询。"
+    }
+  ],
+  "summary": "芯片上用途未定、可由软件设为输入或输出的数字引脚。",
+  "description": "芯片的有些引脚生来就有固定用途，例如供电或时钟；GPIO 则把用途留给程序决定。设为输出时，软件写 1 或 0，引脚就给出高电平或低电平，可以点亮 LED，或给继电器模块发出开关信号；设为输入时，软件读到的是外部电平，可以判断按键有没有按下。点灯实验因此成了嵌入式学习的第一课。\n\n## 常见配置\n\n- 上拉与下拉：引脚悬空时电平不确定，用内部电阻把它固定到高或低。\n- 推挽与开漏：推挽两种电平都主动驱动；开漏只驱动低电平，高电平靠上拉电阻得到，适合多个器件共用一根线。\n- 中断：可选上升沿、下降沿或某一电平触发，有的芯片还能借此从低功耗状态唤醒。\n- 有效电平：有些电路低电平才表示“有效”，Linux 的 GPIO 接口允许标注这一点，驱动只需关心逻辑值。\n\n## 使用时要留意\n\n单个引脚能提供的电流有限，电机、继电器线圈之类的负载要另加驱动电路；不同芯片能承受的电压也不同，应以数据手册为准。机械按键会抖动，按一次可能产生多个跳变，要在硬件或软件中消抖。\n\n引脚往往可以复用，同一根脚既能当 GPIO，也能切换给 UART、I2C 等外设。GPIO 本身只提供电平，不规定通信格式；用软件翻转电平来模拟串行协议的做法叫 bit-banging。\n\n## 参考\n\n- [Linux 内核文档：GPIO Introduction](https://docs.kernel.org/driver-api/gpio/intro.html)\n- [Zephyr 文档：General-Purpose Input/Output (GPIO)](https://docs.zephyrproject.org/latest/hardware/peripherals/gpio.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 52
+}

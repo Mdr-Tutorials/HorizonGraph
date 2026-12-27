@@ -1,0 +1,49 @@
+{
+  "id": "generalization-machine-learning",
+  "name": "Generalization",
+  "aliases": [
+    "泛化",
+    "泛化能力",
+    "泛化误差",
+    "Generalization Error",
+    "Generalisation"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "machine-learning",
+    "deep-learning",
+    "statistics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "machine-learning-method"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "train-test-split",
+      "context": "把一部分数据留作测试，用模型在其上的误差估计对未知数据的表现。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "overfitting",
+      "context": "只有先区分训练表现与未知数据上的表现，才能定义什么是过拟合。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "bias-variance-tradeoff",
+      "context": "偏差与方差是对未知数据上期望误差的拆分，须先有泛化误差的概念。"
+    }
+  ],
+  "summary": "模型在没见过的新数据上仍能保持良好表现的能力。",
+  "description": "学生把习题答案全部背下，练习能得满分，换一道新题却不会做。机器学习也有同样的问题：训练集上的成绩只能说明模型记住或拟合了已有样本，真正有用的是它面对新数据时的表现，这种能力叫泛化。\n\n## 如何衡量\n\n模型在未知数据上的期望误差无法直接得到，通常用一份没有参与训练和调参的测试集来估计。“泛化误差”一词在文献中有两种用法：有的指测试误差本身，有的指测试误差与训练误差之差，后者也叫泛化差距。阅读时要先看定义。\n\n测试集只有保持“未见过”才有意义。如果反复根据测试成绩修改模型，它就变成了训练过程的一部分，估计会偏乐观。\n\n## 影响因素与前提\n\n常规理论假设训练数据与未来数据独立地来自同一分布。模型容量、数据量、正则化和训练方式都会影响结果。若上线后用户群体、设备或季节发生变化，这一前提就被打破，测试成绩再好也可能失灵，这属于分布偏移问题。\n\n大型神经网络为何能泛化，至今没有完整解释。Zhang 等人的实验表明，同样的卷积网络可以把随机打乱的标签也拟合下来，可见仅凭模型容量或常用的正则化手段，不足以说明它在真实数据上的良好表现。\n\n面向对象编程中的“泛化”指从子类抽取共同父类，编程语言的“泛型”指类型参数化，都与这里的含义无关。\n\n## 参考\n\n- [Stanford CS229 讲义：Generalization](https://cs229.stanford.edu/main_notes.pdf)\n- [Google 机器学习速成课程：Overfitting 与泛化条件](https://developers.google.com/machine-learning/crash-course/overfitting/overfitting)\n- [Zhang 等：Understanding deep learning requires rethinking generalization](https://arxiv.org/abs/1611.03530)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 34
+}

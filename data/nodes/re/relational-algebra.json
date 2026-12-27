@@ -1,0 +1,44 @@
+{
+  "id": "relational-algebra",
+  "name": "Relational Algebra",
+  "aliases": [
+    "关系代数",
+    "关系代数运算"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "domains": [
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "relational-model",
+      "context": "它是关系模型中操作数据的那一部分，运算对象和结果都是关系。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "query-optimization",
+      "context": "优化器靠代数等价规则改写查询，例如把选择提前到连接之前。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "sql-join",
+      "context": "连接可以定义为笛卡尔积加选择，理解这一点就能推出 SQL 连接的结果。"
+    }
+  ],
+  "summary": "以关系为运算对象、结果仍是关系的一组查询运算。",
+  "description": "关系代数把“查数据”变成算式。就像整数相加仍得到整数，对关系做运算得到的还是关系，于是可以把多个运算一层层套起来，表达复杂的查询。\n\n教材通常列出六种基本运算：选择（按条件留下若干行）、投影（只保留某些列）、并、差、笛卡尔积（两边的行两两组合）和改名。其他运算可以由它们推出，最常用的是连接：先做笛卡尔积，再选出满足条件的组合。比如查“物理系教师开的课”，可以先连接教师表与授课表，再筛选院系；也可以先筛出物理系教师，再做连接。\n\n这两种写法结果相同，工作量却可能相差很大，这正是关系代数的实际用途。数据库收到 SQL 后，会把它转换成类似的内部表达式，按等价规则改写出多个候选，再估算代价、挑选执行方案。\n\n## 与 SQL 的差别\n\n关系代数是过程式的，写的是一步步怎么算；SQL 偏声明式，写的是想要什么。理论上的关系是集合，没有重复行；SQL 的查询结果默认保留重复行，要去重得写 DISTINCT。分组聚合、排序也不在六种基本运算之内，教材会把聚合作为扩展运算另外引入。\n\nCodd 在 1970 年提出关系模型的论文中，已经讨论了投影、连接等作用于关系的运算。\n\n## 参考\n\n- [Database System Concepts 第 7 版第 2 章课件：关系代数](https://www.db-book.com/slides-dir/PDF-dir/ch2.pdf)\n- [Database System Concepts 第 7 版第 16 章课件：查询优化](https://www.db-book.com/slides-dir/PDF-dir/ch16.pdf)\n- [Codd：A Relational Model of Data for Large Shared Data Banks（1970）](https://www.engineering.upenn.edu/~zives/03f/cis550/codd.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 26
+}

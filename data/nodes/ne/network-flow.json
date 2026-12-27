@@ -1,0 +1,53 @@
+{
+  "id": "network-flow",
+  "name": "Network Flow",
+  "aliases": [
+    "网络流",
+    "最大流问题",
+    "流网络",
+    "Maximum Flow Problem",
+    "Flow Network"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "data-structures-and-algorithms",
+    "operations-research"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "algorithm"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "linear-programming",
+      "context": "容量上限与流量守恒都是线性约束，最大化流量即为一类特殊的线性规划。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "directed-graph",
+      "context": "以带容量的有向图建模，流量沿边的方向从源点送往汇点。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "ford-fulkerson",
+      "context": "先理解可行流、残量网络与增广路，才能读懂该方法的迭代过程。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "max-flow-min-cut",
+      "context": "定理比较的正是流网络中流的值与割的容量。"
+    }
+  ],
+  "summary": "在带容量的有向图上研究从源点到汇点能输送多少流量的模型。",
+  "description": "把一张有向图想成一套水管：每条边有容量上限，水从源点 s 流入，从汇点 t 流出。网络流研究的就是如何在这样的图上安排流量，其中最基本的是最大流问题——单位时间最多能从 s 送多少到 t。\n\n一组合法的流要满足两条规则：\n\n- 每条边上的流量不为负，也不超过容量；\n- 除 s 和 t 之外，每个顶点流入的总量等于流出的总量，中途不能囤积也不能凭空产生。\n\n## 求解思路\n\n从零流量开始，不断寻找还能加送流量的路径。为了允许“反悔”，算法会构造残量网络：正向边表示还剩多少容量，反向边表示已送出的流量中有多少可以退回。只要残量网络里还有 s 到 t 的路径，就能继续增大流量；没有了，当前流就是最大流，同时得到一个容量相等的最小割。Ford–Fulkerson、Edmonds–Karp、Dinic 等算法的差别主要在于怎样挑选增广路。\n\n若所有容量都是整数，则存在每条边流量都是整数的最大流。正因如此，它能用来解决看似与流动无关的离散问题，例如边不相交路径和二分图匹配。\n\n## 扩展与区分\n\n给每条边再加上单位运费，就得到最小费用流；要求每条边至少通过一定量，就是带下界的流。\n\n早期应用之一是 20 世纪 50 年代 Harris 与 Ross 对铁路运输网的研究。这里的“网络”指图，不是计算机网络；后者的流量监控和 TCP 流量控制是另一回事。\n\n## 参考\n\n- [Jeff Erickson：Algorithms 第 10 章 Maximum Flows & Minimum Cuts（PDF）](https://jeffe.cs.illinois.edu/teaching/algorithms/book/10-maxflow.pdf)\n- [Jeff Erickson：Algorithms 第 11 章 Applications of Flows and Cuts（PDF）](https://jeffe.cs.illinois.edu/teaching/algorithms/book/11-maxflowapps.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 33
+}

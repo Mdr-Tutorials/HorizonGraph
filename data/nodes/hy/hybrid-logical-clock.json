@@ -1,0 +1,41 @@
+{
+  "id": "hybrid-logical-clock",
+  "name": "Hybrid Logical Clock",
+  "abbreviation": "HLC",
+  "aliases": [
+    "混合逻辑时钟",
+    "混合时钟",
+    "Hybrid Logical Clocks"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "domains": [
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-systems"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "lamport-timestamp",
+      "context": "论文在逻辑时钟的因果保证之上加入物理时间，使时间戳始终接近真实时刻。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "happens-before",
+      "context": "时间戳的赋值规则保证，先行发生的事件得到更小的值。"
+    }
+  ],
+  "summary": "结合物理时间与逻辑计数、可反映因果顺序的时间戳。",
+  "description": "分布式数据库需要给事件盖时间戳。用机器时钟，读起来直观，但各台机器有偏差，后发生的事可能反而时间更早。用 Lamport 逻辑时钟，因果顺序有保证，数字却与真实时间无关，没法查询“昨天下午三点的数据”。混合逻辑时钟想兼得两者之长，由 Kulkarni、Demirbas 等人在 2014 年的论文中提出。\n\n## 结构与规则\n\n时间戳分两部分：l 是目前所知的最大物理时间，c 是计数器。\n- 本地发生事件时，若机器时钟已超过 l，就把 l 更新为当前时间，c 归零；否则 l 不变，c 加一。\n- 收到消息时，取本地 l、消息中的 l 与机器时钟三者的最大值，再相应调整 c。\n\n比较时先看 l，再看 c。这样，若事件 A 先行发生于 B，A 的时间戳必定更小；同时，在各机器时钟误差有界的前提下，l 与物理时间的差距也有界。论文说明它可以放进 64 位的 NTP 时间戳格式。\n\n## 用途\n\nCockroachDB 和 YugabyteDB 用它标记数据版本、选取读取快照。\n\n## 边界\n\n- 反过来不成立：时间戳较小不代表存在因果关系，要识别并发仍需向量时钟。\n- 它不校准时钟，仍依赖 NTP 等同步手段；误差过大会削弱系统的保证。\n- 与返回误差区间的 TrueTime 不同，它只给一个值，系统需另行设定最大时钟偏差来处理不确定性。\n\n## 参考\n\n- [Kulkarni 等：Logical Physical Clocks 论文（技术报告 2014-04）](https://cse.buffalo.edu/tech-reports/2014-04.pdf)\n- [CockroachDB 文档：Transaction Layer](https://docs.cockroachlabs.com/docs/stable/architecture/transaction-layer)\n- [YugabyteDB 文档：Fundamentals of Distributed Transactions](https://docs.yugabyte.com/stable/architecture/transactions/transactions-overview/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 14
+}

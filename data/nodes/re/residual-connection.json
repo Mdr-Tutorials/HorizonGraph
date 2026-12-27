@@ -1,0 +1,33 @@
+{
+  "id": "residual-connection",
+  "name": "Residual Connection",
+  "aliases": [
+    "残差连接",
+    "跳跃连接",
+    "捷径连接",
+    "Skip Connection",
+    "Shortcut Connection"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "deep-learning",
+    "computer-vision"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    }
+  ],
+  "summary": "把一段网络的输入直接加到其输出上的结构。",
+  "description": "残差连接把若干层的计算写成 y = x + F(x)：输入 x 走一条捷径，绕过这几层后与它们的输出相加。中间的层因此只需学习“在 x 的基础上改动多少”，即残差 F(x)。\n\n## 它针对什么问题\n\n何恺明等人在 2015 年观察到一种退化现象：普通网络加深到一定程度后，连训练误差都会上升。这不是过拟合，因为过拟合时训练误差应当更低。理论上，更深的网络只要让多出来的层做恒等映射，就不该比浅网络差，但优化器很难让一串非线性层逼近恒等。加上捷径后，把 F(x) 推向 0 就等于恒等，问题变得容易得多。\n\n论文还专门指出，实验中的普通网络用了批归一化，前向与反向信号都没有消失，所以退化不宜简单等同于梯度消失。后续分析则说明，捷径保持恒等时，信号能在任意两个残差块之间直接传递，这有助于训练非常深的网络。\n\n## 使用要点\n\n- 相加要求两边形状一致；维度不同时，可用一个线性投影或补零来对齐。\n- 恒等捷径不增加参数，计算量也几乎不变。\n- 它不限于卷积网络，Transformer 的每个子层外都包着一条残差连接。\n- U-Net 的跳跃连接是把编码端特征拼接到解码端，目的在于找回空间细节，与这里的逐元素相加不同。\n\n## 参考\n\n- [He 等：Deep Residual Learning for Image Recognition](https://arxiv.org/abs/1512.03385)\n- [He 等：Identity Mappings in Deep Residual Networks](https://arxiv.org/abs/1603.05027)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 35
+}

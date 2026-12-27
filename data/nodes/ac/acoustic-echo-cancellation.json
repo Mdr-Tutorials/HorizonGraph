@@ -1,0 +1,42 @@
+{
+  "id": "acoustic-echo-cancellation",
+  "name": "Acoustic Echo Cancellation",
+  "abbreviation": "AEC",
+  "aliases": [
+    "声学回声消除",
+    "回声消除",
+    "AEC"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "audio-and-speech-processing",
+    "signal-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "audio-speech-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "speech-enhancement",
+      "context": "广义语音增强中针对扬声器回声的一支，特点是有远端参考信号可用。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "digital-filter",
+      "context": "以系数可在线更新的自适应滤波器估计回声，再从麦克风信号中减去。"
+    }
+  ],
+  "summary": "从麦克风信号中去掉扬声器播放声的处理技术。",
+  "description": "免提通话时，对方的声音从扬声器放出，经房间传播又被本机麦克风录进去；若原样送回，对方就会听到自己的回声。声学回声消除在发送之前去掉这部分声音。它改善的是远端听感，所以自己听到回声，问题往往出在对方设备上。\n\n关键条件是设备知道自己正在播放什么。算法把播放信号作为参考，用自适应滤波器模拟“扬声器—房间—麦克风”这条路径，得到回声估计后从录音中相减。滤波器需要覆盖足够长的混响，也要跟上人走动、设备移动带来的路径变化。扬声器失真等非线性成分无法靠线性滤波消净，常再接一级残余回声抑制，近年也有用神经网络完成这一步的做法。\n\n## 难点与区分\n\n双方同时说话称为双讲，此时既要压住回声又不能伤到近端语音，是评测中的重点场景。声学回声来自空气中的声音传播；电话网络里的线路回声则由传输线路产生，对应的是 ITU-T G.168 所规定的网络回声消除器。两者的回声路径不同，处理设备也不能直接互换。\n\n## 参考\n\n- [Speex 手册：Acoustic Echo Canceller](https://www.speex.org/docs/manual/speex-manual/node4.html)\n- [ITU-T G.168：Digital network echo cancellers](https://www.itu.int/rec/T-REC-G.168)\n- [ICASSP 2021 Acoustic Echo Cancellation Challenge](https://arxiv.org/abs/2009.04972)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 32
+}

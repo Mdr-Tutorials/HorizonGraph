@@ -1,0 +1,50 @@
+{
+  "id": "power-over-ethernet",
+  "name": "Power over Ethernet",
+  "abbreviation": "PoE",
+  "aliases": [
+    "以太网供电",
+    "PoE",
+    "PoE 供电",
+    "IEEE 802.3af",
+    "IEEE 802.3at",
+    "IEEE 802.3bt"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "hardware_iot",
+    "networking_security"
+  ],
+  "domains": [
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "hardware-specification"
+    },
+    {
+      "relation_type": "extends",
+      "target_id": "ethernet",
+      "context": "在以太网双绞线布线上增加标准化的供电能力。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "twisted-pair",
+      "context": "借用网线中的铜线对输送直流电，802.3bt 可同时使用全部四对。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "ieee",
+      "context": "由 IEEE 802.3 工作组以 af、at、bt 等修订案逐步制定。"
+    }
+  ],
+  "summary": "用一根网线同时传输数据和电力的 IEEE 802.3 供电规范。",
+  "description": "无线接入点、摄像头这类设备常装在天花板或室外，那里有网线却未必有插座。以太网供电让同一根双绞线既传数据又送电，省去单独布设电源，设备位置也更灵活。\n\n## 供电前先“问一问”\n\n规范把供电端称为 PSE（多为交换机），受电端称为 PD。PSE 先探测线路，只有识别到有效的 PD 特征才加电，所以普通网卡插上去不会被误供电。随后双方通过分级协商功率，还可以再用 LLDP 细调。\n\n## 三代标准\n\n| 修订案 | 类型 | PSE 最大输出 | PD 最大可用 |\n|---|---|---|---|\n| 802.3af | Type 1 | 15.4 W | 13 W |\n| 802.3at | Type 2 | 30 W | 25.5 W |\n| 802.3bt | Type 3 / Type 4 | 60 W / 90 W | 51 W / 71.3 W |\n\n输出与可用功率之差主要是网线上的损耗。前两代只用两对线，802.3bt 允许四对线一起供电，5 级及以上则必须用四对。\n\n## 选型时留意\n\n各代设备可以互通，但高功率设备接到旧交换机上得不到全部功率，可能降级运行。交换机还有整机供电预算，端口支持 PoE 不等于所有端口能同时满载。采购时应同时核对端口类型、单口功率与整机预算。\n\n## 参考\n\n- [IEEE SA：IEEE 802.3bt-2018](https://standards.ieee.org/ieee/802.3bt/6749/)\n- [Ethernet Alliance：802.3bt 概览白皮书（PDF）](https://ethernetalliance.org/wp-content/uploads/2019/12/WP_EA_Overview8023bt_V2p1_FINAL.pdf)\n- [Cisco：What Is Power over Ethernet](https://www.cisco.com/site/us/en/learn/topics/networking/what-is-power-over-ethernet.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 50
+}

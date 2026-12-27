@@ -1,0 +1,36 @@
+{
+  "id": "pseudonymization",
+  "name": "Pseudonymization",
+  "aliases": [
+    "假名化",
+    "化名化",
+    "Pseudonymisation"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "privacy-and-compliance",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "privacy-compliance-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "hmac",
+      "context": "可用带密钥的单向函数把标识符变成稳定假名，没有密钥就难以逐个试算。"
+    }
+  ],
+  "summary": "用假名替换直接标识，须借助另行保管的信息才能对应到个人。",
+  "description": "研究人员要跟踪同一位患者三年的就诊记录，却不需要知道他叫什么。把姓名换成编号“P-0417”，编号与姓名的对照表由医院另行保管，研究就能继续进行。这种处理就是假名化。\n\nGDPR 第 4 条给出的定义有两个要件：不使用额外信息便无法将数据归属于特定的人；这些额外信息分开保存，并有技术和组织措施防止重新对应。只替换了姓名，却把对照表放在同一个数据库里，不算做到。\n\n## 怎样生成假名\n\n- 查找表：随机分配编号，保存映射关系；\n- 密码学方法：用带密钥的单向函数或加密算法计算，同一输入得到同一假名，方便跨表关联。\n\n直接对手机号做普通哈希并不可靠，因为号码空间有限，可以全部算一遍再比对。出生日期、邮编等间接标识也要一并考虑，否则仍可能拼出身份。\n\n## 仍属个人数据吗\n\n对掌握额外信息的控制者来说，仍是个人数据，存储期限、个人权利等义务照旧。这是它与匿名化的根本差别，后者要求合理手段下无法再识别到人。\n\n数据交给第三方后的情况更细致。欧盟法院 2025 年 9 月在 EDPS 诉 SRB 案（适用的是约束欧盟机构的第 2018/1725 号条例）中指出，假名化数据不能在任何情况下、对任何人都一律视为个人数据，要看接收方是否确有能力识别；但控制者告知接收方信息的义务，应从控制者自身的角度判断。因此“换了编号就不受管”和“永远对所有人都是个人数据”都不准确。\n\n## 参考\n\n- [EDPB：Guidelines 01/2025 on Pseudonymisation（征求意见版）](https://www.edpb.europa.eu/system/files/2025-01/edpb_guidelines_202501_pseudonymisation_en.pdf)\n- [欧盟法院新闻稿 107/25：EDPS v SRB（PDF）](https://curia.europa.eu/site/upload/docs/application/pdf/2025-09/cp250107en.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 26
+}

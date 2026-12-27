@@ -1,0 +1,30 @@
+{
+  "id": "pooling-layer",
+  "name": "Pooling Layer",
+  "aliases": [
+    "池化层",
+    "汇聚层"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "deep-learning",
+    "computer-vision"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    }
+  ],
+  "summary": "用局部窗口的最大值或平均值缩小特征图的网络层。",
+  "description": "识别一只猫时，耳朵偏左一两个像素通常无关紧要。池化层用一个小窗口扫过特征图，把窗口内的多个数概括成一个，从而降低分辨率，并让结果对微小位移不那么敏感。\n\n## 常见形式\n\n- **最大池化**保留窗口内最强的响应，相当于询问“这个特征是否在附近出现过”。\n- **平均池化**取均值，反映特征覆盖的程度。\n- **全局池化**把整张特征图压成每个通道一个数，常放在分类层之前，可以减少全连接参数，也便于接受不同尺寸的输入。\n\n典型设置是 2×2 窗口、步幅 2：宽和高各减半，通道数不变，激活数量减少 75%。池化按通道独立进行，自身没有需要学习的参数。\n\n## 不变性的限度\n\n局部池化只能吸收落在同一窗口内的小位移，跨过窗口边界时输出就会改变，不能说它让网络对平移完全不变。隔点采样还可能产生混叠，下采样前先做平滑可以减轻这一问题。\n\n## 是否必需\n\n降低分辨率也可以用步幅大于 1 的卷积完成，它能学习如何汇总窗口。许多较新的网络在中间层采用这种做法，只在末端保留全局平均池化。分割等需要精确定位的任务会因池化损失位置细节，往往要用跳跃连接等方式补回。\n\n## 参考\n\n- [Dive into Deep Learning：Pooling](https://d2l.ai/chapter_convolutional-neural-networks/pooling.html)\n- [Stanford CS231n：Convolutional Neural Networks](https://cs231n.github.io/convolutional-networks/)\n- [Lin 等：Network In Network](https://arxiv.org/abs/1312.4400)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 30
+}

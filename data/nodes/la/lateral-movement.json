@@ -1,0 +1,36 @@
+{
+  "id": "lateral-movement",
+  "name": "Lateral Movement",
+  "aliases": [
+    "横向移动",
+    "横向渗透",
+    "内网横向移动"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cybersecurity-ecosystem",
+    "zero-trust-ecosystem"
+  ],
+  "domains": [
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "smb",
+      "context": "攻击者可用窃得的账号访问 Windows 管理共享，把文件复制到另一台主机并远程执行。"
+    }
+  ],
+  "summary": "攻击者进入内网后，从一台主机逐步扩展到其他系统的行为。",
+  "description": "攻击者最先拿到的往往只是一台普通办公电脑或一台边缘服务器，真正想要的数据库、域控制器在别处。横向移动指的就是中间这段路：以已控制的机器为跳板，进入并控制网络里的其他系统。MITRE ATT&CK 把它列为一项独立战术，编号 TA0008。\n\n## 两条主要路径\n\n一条是利用远程服务的漏洞，例如借未打补丁的文件共享服务直接在邻近主机上执行代码。另一条是使用合法凭据：从内存或磁盘取得口令、哈希、票据，再通过远程桌面、SSH、SMB 等正常管理通道登录。后者借用系统自带工具，留下的记录与管理员日常操作相似，因此更难分辨。\n\n## 容易混淆的概念\n\n提权是在同一系统上取得更高权限，横向移动是到达另一台系统，两者常交替出现。它也不同于最初的入侵：ATT&CK 将“初始访问”单列，横向移动以已有立足点为前提。\n\n## 如何限制\n\n只守边界不够，因为流量已在内网。常用做法是网络分段、及时修补内部服务、避免多台机器共用同一个本地管理员口令、限制高权限账号的登录范围，并关注异常信号，例如一台工作站突然连接大量同类主机，或某账号在陌生机器上登录。\n\n## 参考\n\n- [MITRE ATT&CK：Lateral Movement（TA0008）](https://attack.mitre.org/tactics/TA0008/)\n- [MITRE ATT&CK：SMB/Windows Admin Shares（T1021.002）](https://attack.mitre.org/techniques/T1021/002/)\n- [MITRE ATT&CK：Exploitation of Remote Services（T1210）](https://attack.mitre.org/techniques/T1210/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 26
+}

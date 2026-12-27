@@ -1,0 +1,48 @@
+{
+  "id": "pose-estimation",
+  "name": "Pose Estimation",
+  "aliases": [
+    "姿态估计",
+    "人体姿态估计",
+    "人体关键点检测",
+    "Human Pose Estimation"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "robotics-ecosystem"
+  ],
+  "domains": [
+    "computer-vision",
+    "robotics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "computer-vision-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "object-detection",
+      "context": "自顶向下的方法先检测每个人，再对各个人框分别估计关键点。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cnn",
+      "context": "用卷积网络为每个关节预测热力图，再取响应最高的位置。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "six-degrees-of-freedom",
+      "context": "物体与相机的位姿以三维旋转加三维平移共六个自由度表示。"
+    }
+  ],
+  "summary": "从图像推断人体关节位置，或物体、相机空间位姿的任务。",
+  "description": "健身应用要判断深蹲是否到位，靠的不是认出“有个人”，而是知道膝、髋、踝各在何处。人体姿态估计从图像中找出这些关键点，连成骨架，供动作识别、动画制作和人机交互使用。\n\n## 人体姿态的两类流程\n\n- 自顶向下：先检测出每个人，再逐个估计关节。两人贴得很近时，检测一旦漏人就无法补救，耗时也随人数增加。\n- 自底向上：先找出画面中所有关节，再判断哪些属于同一人。OpenPose 用“部位亲和场”表示肢体的位置和方向来完成配对，运行速度受人数影响较小。\n\n网络常为每种关节输出一张热力图，亮度最高处就是预测位置。HRNet 全程保留高分辨率特征，正是为了让热力图在空间上更准确。结果可以停留在二维像素坐标，也可以进一步推断三维关节位置。\n\n## 同名的另一类问题\n\n在机器人和增强现实中，“位姿估计”往往指刚体的 6D 位姿：物体相对相机的三维旋转和三维平移，用于抓取或叠加虚拟内容。BOP 基准评测的就是这一任务。它的输出是一个刚体变换，而人体姿态的输出是一组可活动的关节，数据、模型和评价指标都不能互相套用。\n\n## 参考\n\n- [Cao 等：OpenPose](https://arxiv.org/abs/1812.08008)\n- [Sun 等：HRNet 人体姿态估计](https://arxiv.org/abs/1902.09212)\n- [BOP：6D 物体位姿任务定义](https://bop.felk.cvut.cz/tasks/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 44
+}

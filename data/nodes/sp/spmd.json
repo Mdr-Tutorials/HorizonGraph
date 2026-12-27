@@ -1,0 +1,41 @@
+{
+  "id": "spmd",
+  "name": "Single Program, Multiple Data",
+  "aliases": [
+    "单程序多数据",
+    "单程序多数据流",
+    "SPMD"
+  ],
+  "abbreviation": "SPMD",
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "high-performance-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "concurrency-theory"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "parallel-computing",
+      "context": "规定所有任务运行同一份程序，仅处理的数据不同。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "mpi",
+      "context": "先明白多个进程运行同一程序、按编号分工，才能看懂多数 MPI 程序的写法。"
+    }
+  ],
+  "summary": "多个任务运行同一份程序、各自处理不同数据的并行模型。",
+  "description": "在一千个节点上运行程序，不可能写一千份代码。SPMD 的做法是只写一份，启动许多个副本，让每个副本按自己的编号决定处理哪一部分数据。\n\n## 一个例子\n\n要对一百万个数求和，启动 4 个任务。每个任务先查到自己的编号 0 到 3，各取四分之一的数据求出部分和，最后由编号 0 汇总。代码中会有类似 `if (rank == 0)` 的判断，所以同一份程序的不同副本可以走不同的分支，进度也不必一致。\n\n使用 MPI 的科学计算程序大多是这种写法，劳伦斯利弗莫尔国家实验室的教程称它可能是多节点集群上最常用的并行编程模型。\n\n## 与 SIMD 的区别\n\n两者名称只差一个词，层次却不同：\n\n- SIMD 是指令级的：一条指令同时作用于多个数据，各通道步调一致。\n- SPMD 是程序级的：每个任务有自己的指令流，只在需要通信或同步时才互相等待。\n\n因此两者可以叠加，每个 SPMD 任务内部仍能使用 SIMD 指令。按弗林分类法，SPMD 程序通常运行在 MIMD 机器上。与之对照的 MPMD 则让不同任务运行不同的程序，适合按功能拆分的问题。\n\n## 来历\n\n1988 年，Frederica Darema 等人发表论文，描述了用于 EPEX/FORTRAN 的 SPMD 计算模型。SPMD 是一种组织程序的方法，并不限定必须用消息传递，共享内存程序同样可以采用。\n\n## 参考\n\n- [LLNL：并行计算入门教程](https://hpc.llnl.gov/documentation/tutorials/introduction-parallel-computing-tutorial)\n- [MPI 4.1 标准：目标平台](https://www.mpi-forum.org/docs/mpi-4.1/mpi41-report/node20.htm)\n- [EPEX/FORTRAN 的 SPMD 计算模型（论文条目）](https://portal.mardi4nfdi.de/wiki/Publication:921932)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 18
+}

@@ -1,0 +1,41 @@
+{
+  "id": "rxjs",
+  "name": "RxJS",
+  "aliases": [
+    "RxJS 响应式扩展",
+    "Reactive Extensions for JavaScript"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "node-js-ecosystem",
+    "web_frontend"
+  ],
+  "domains": [
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "systems-and-networking-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "reactive-programming",
+      "context": "以可观察序列和操作符描述异步数据随时间的变化与组合。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "observer-pattern",
+      "context": "订阅者向 Observable 注册回调，由数据源主动推送值、错误与完成通知。"
+    }
+  ],
+  "summary": "用可观察序列组合异步事件的 JavaScript 响应式编程库。",
+  "description": "搜索框要在用户停止输入片刻后才发请求，新请求发出时还要丢弃旧结果。用回调和定时器来写，状态变量会散落各处。RxJS 把点击、输入、网络响应都看作随时间到来的一串值，再像处理数组那样加以筛选、转换和合并。\n\n## 核心概念\n\n- Observable 表示一串未来的值，订阅之后才开始执行。\n- Observer 是接收值、错误和完成通知的一组回调。\n- Operator 如 `map`、`filter`、`debounceTime`，接收一个序列并返回新的序列。\n- Subscription 代表一次执行，用于取消。\n- Subject 可以把同一个值同时发给多个订阅者。\n\n官方文档把自己比作“处理事件的 Lodash”。\n\n## 与 Promise 的差别\n\n两者都由数据源推送结果，但 Promise 只产生一个值，Observable 可以产生多个。Promise 一创建就在执行，Observable 默认是惰性的，每次订阅都会独立运行一遍，所以同一个网络请求被订阅两次就可能发送两次。Observable 也不一定是异步的，它可以在订阅时同步给出值。\n\n## 使用代价\n\n操作符数量多，学习成本不低。长期存在的订阅要记得取消，否则可能造成内存泄漏或重复响应。如果只是请求一次数据，`async/await` 往往更直接；事件需要限流、合并或取消时，RxJS 的优势才明显。\n\n## 参考\n\n- [RxJS 文档：Introduction](https://github.com/ReactiveX/rxjs/blob/master/apps/rxjs.dev/content/guide/overview.md)\n- [RxJS 文档：Observable](https://github.com/ReactiveX/rxjs/blob/master/apps/rxjs.dev/content/guide/observable.md)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://rxjs.dev/",
+  "abstraction_level": "framework_library",
+  "popular": 32
+}

@@ -1,0 +1,58 @@
+{
+  "id": "socket-io",
+  "name": "Socket.IO",
+  "aliases": [
+    "Socket.IO 实时通信库",
+    "socket.io",
+    "socket.io-client"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "node-js-ecosystem",
+    "web_frontend"
+  ],
+  "domains": [
+    "web-development",
+    "web-services"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "web-and-ui-library"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "websocket",
+      "context": "条件允许时以 WebSocket 作为底层传输，并在消息上附加自己的协议信息。"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "nodejs",
+      "context": "官方服务端实现以 Node.js 为主要运行环境。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "heartbeat-mechanism",
+      "context": "服务器定期发送探测包，对方未按时应答就判定连接已断开。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "exponential-backoff",
+      "context": "客户端断线后按逐渐拉长的间隔重连，避免同时涌向服务器。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "long-polling",
+      "context": "默认先以 HTTP 长轮询建立会话，条件允许时再升级到 WebSocket。"
+    }
+  ],
+  "summary": "在客户端与服务器间双向收发事件的实时通信库。",
+  "description": "聊天、协同编辑、比分推送都需要服务器主动把消息送到浏览器。直接使用 WebSocket 固然可行，但断线重连、分组广播、网络环境不支持时怎么办，都得自己处理。Socket.IO 把这些封装成了事件接口：一端 `emit(\"hello\", data)`，另一端 `on(\"hello\", …)` 接收。\n\n它分为两层。底层 Engine.IO 负责建立连接，可用的传输方式有 HTTP 长轮询、WebSocket 和 WebTransport。默认先用长轮询连通，再尝试升级，因为有些代理会拦截 WebSocket，先试它可能白等。上层提供自动重连、断线期间的消息缓冲、确认回执、房间广播，以及用命名空间复用同一条连接。\n\n## 它不是 WebSocket 实现\n\nSocket.IO 会给每个数据包附加元信息，所以普通 WebSocket 客户端连不上 Socket.IO 服务器，反过来也一样。两端必须都使用 Socket.IO 的实现，服务端除 JavaScript 外还有 Python、Java、Go 等版本。\n\n## 送达保证\n\n消息顺序有保证，但默认只承诺“最多一次”：连接中断时正在发送的事件可能丢失，服务器默认也不会为离线客户端补发。可选的“连接状态恢复”功能能补上短暂断线期间漏掉的事件，但不保证每次成功。不能丢的消息需要自己加编号、落库，并在重连后补取。\n\n官方也不建议把它放进手机应用的后台服务，长连接会消耗电量，应改用系统推送。\n\n## 参考\n\n- [Socket.IO 文档：简介](https://socket.io/docs/v4/)\n- [Socket.IO 文档：工作原理](https://socket.io/docs/v4/how-it-works/)\n- [Socket.IO 文档：送达保证](https://socket.io/docs/v4/delivery-guarantees)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://socket.io/",
+  "abstraction_level": "framework_library",
+  "popular": 33
+}

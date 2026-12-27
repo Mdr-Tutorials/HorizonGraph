@@ -1,0 +1,50 @@
+{
+  "id": "gb-18030",
+  "name": "GB 18030",
+  "aliases": [
+    "GB 18030 中文编码字符集",
+    "GB18030",
+    "GB 18030-2022",
+    "国标 18030",
+    "GBK",
+    "GB 2312",
+    "GB2312"
+  ],
+  "type": "format",
+  "ecosystems": [
+    "operating_systems",
+    "languages_runtimes"
+  ],
+  "domains": [
+    "text-rendering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "serialization-format"
+    },
+    {
+      "relation_type": "extends",
+      "target_id": "ascii",
+      "context": "单字节部分沿用 ASCII 的 128 个编码，在此之上增加双字节和四字节区。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "unicode",
+      "context": "除自身的字节编码外，还给出每个字符与 Unicode 码位的对应关系，四字节区可覆盖其余码位。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "utf-8",
+      "context": "同样能表示全部 Unicode 字符，但向后兼容的对象是 GB 2312 和 GBK。"
+    }
+  ],
+  "summary": "中国强制性国家标准规定的中文编码字符集，兼容 GBK。",
+  "description": "在 Unicode 普及之前，中文软件已经积累了大量按国标编码保存的文件。GB 18030 的任务是两头兼顾：旧文件不用转换就能继续读，同时又能表示 Unicode 收录的全部字符。\n\n## 三代编码\n\n- GB 2312：1980 年制定，收录 6763 个汉字，每个汉字占两字节。人名、地名里的生僻字和繁体字常常打不出来。\n- GBK：1995 年公布的扩展规范，汉字增加到两万多个，编码与 GB 2312 保持一致。Windows 的代码页 936 是它最常见的实现。\n- GB 18030：2000 年首次发布，加入四字节编码，从而有足够空间容纳 Unicode 的全部码位，此后在 2005 年和 2022 年修订。\n\n一个字符占一、二或四个字节，单字节部分与 ASCII 相同。现行的 GB 18030-2022 自 2023 年 8 月 1 日起实施，收录汉字 87887 个，并按产品类型划分三个实现级别，其中用于政务和公共服务的产品要求最高。\n\n## 使用时留意\n\n2022 版改动了少数字符与 Unicode 的对应关系，还取消了几处重复映射，新旧转换表混用时个别字会不一致。支持编码也不等于能显示：字体里没有字形，屏幕上仍会是方框。\n\n把 GBK 文件当作 UTF-8 打开会得到乱码，反之亦然。网页和跨平台的新项目一般直接采用 UTF-8；处理旧文档，或产品需要满足国家标准时，才会用到这套编码。\n\n## 参考\n\n- [Unicode 技术委员会文件 L2/22-274：GB 18030-2022 的破坏性变更](https://www.unicode.org/L2/L2022/22274-disruptive-changes.pdf)\n- [人民网：中文编码字符集新国标发布](https://finance.people.com.cn/n1/2022/0728/c1004-32488520.html)\n- [IANA 字符集注册：GB18030（含 GB 2312、GBK 沿革）](https://www.iana.org/assignments/charset-reg/GB18030)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 34
+}

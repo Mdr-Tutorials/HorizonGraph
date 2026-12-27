@@ -1,0 +1,32 @@
+{
+  "id": "data-skew",
+  "name": "Data Skew",
+  "aliases": [
+    "数据倾斜",
+    "热点键倾斜",
+    "分区倾斜",
+    "Partition Skew"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "big-data-ecosystem"
+  ],
+  "domains": [
+    "data-engineering",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-engineering-concept"
+    }
+  ],
+  "summary": "数据在各分区间分布严重不均，使少数任务拖慢整个作业。",
+  "description": "一个作业分成一百个任务，九十九个两分钟就结束了，最后一个跑了一小时。并行作业要等最慢的任务，所以多加机器也没有用。造成这种现象的常见原因就是数据倾斜：某些分区分到的数据远多于其他分区。\n\n## 怎样产生\n\n按键分区时，相同的键必须去同一个分区。假设十亿行数据分到一百个分区，其中一个键独占一成，那么它所在的分区至少有一亿行，其余分区平均只有约九百万行。头部商家、明星账号、默认值以及大量空值，都是典型的热点来源。哈希函数再均匀，也拆不开同一个键。\n\n后果不只是慢：单个任务可能内存溢出，或写满所在节点的磁盘。\n\n## 处理办法\n\n- 先看执行界面里各任务的数据量和耗时，找出热点键；空值若对结果无用，就提前过滤。\n- 加盐：给热点键附加随机后缀，先分散聚合，再去掉后缀合并一次。用于连接时，另一侧要复制出对应的多份。\n- 小表广播，避免按键搬动大表。\n- 把热点键单独拿出来处理，最后合并结果。\n- Spark 的自适应查询执行可以在运行时拆分排序合并连接中的倾斜分区。4.3 版文档的默认判据是：分区大于中位数的五倍，且超过 256 MB。\n\n任务变慢也可能是因为机器故障或资源争抢，这类“掉队者”并非数据倾斜，应先核对数据量。统计学中分布的“偏度”同样译自 skewness，含义不同。\n\n## 参考\n\n- [Apache Spark：性能调优（Optimizing Skew Join）](https://spark.apache.org/docs/latest/sql-performance-tuning.html)\n- [AWS Open Data Analytics：Spark Data Skew](https://aws.github.io/aws-emr-best-practices/docs/bestpractices/Applications/Spark/data_skew)\n- [微软 Azure Synapse：分布列与数据倾斜](https://learn.microsoft.com/en-us/azure/synapse-analytics/sql-data-warehouse/sql-data-warehouse-tables-distribute)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 38
+}

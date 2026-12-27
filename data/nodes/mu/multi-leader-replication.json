@@ -1,0 +1,45 @@
+{
+  "id": "multi-leader-replication",
+  "name": "Multi-Leader Replication",
+  "aliases": [
+    "多主复制",
+    "多主节点复制",
+    "双主复制",
+    "Multi-Master Replication",
+    "Multi-Primary Replication",
+    "Active-Active Replication"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem",
+    "cloud_native"
+  ],
+  "domains": [
+    "distributed-systems",
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-systems"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "replication",
+      "context": "在一般的数据复制之上，允许多个副本各自接受写入，再相互传播变更。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "crdt",
+      "context": "Redis Active-Active 等实现以无冲突复制数据类型保存数据，使各主节点上的并发修改能自动合并。"
+    }
+  ],
+  "summary": "允许多个副本同时接受写入，再相互同步并处理写冲突的复制方式。",
+  "description": "多主复制让不止一个节点可以接受写入，每个节点再把自己的变更传给其他节点。它常见于多地域部署和离线协作：用户写入最近的节点，不必每次都跨地域访问唯一的主库，某个节点失联时，其他节点也能继续受理写入。\n\n## 代价：写冲突\n\n单主复制中，所有写入在一处排队，先后分明。多主时，两个节点可能几乎同时修改同一条数据，各自都已成功，互相同步时才发现矛盾。处理思路大致有两类。\n\n- 提交前检测。MySQL 组复制的多主模式先在本地乐观执行，提交时把写集按全局顺序广播给全组并按行比对；两个并发事务改了同一行，排在前面的提交，后面的回滚，即“先提交者胜”。应用要准备好处理回滚并重试。\n- 提交后化解。CouchDB 把互相冲突的版本都保留下来，用确定性规则选出一个“赢家”供普通读取，其余版本留待应用查询并合并。Redis 的 Active-Active 数据库则采用 CRDT，由数据类型本身规定并发修改怎样合并。\n\n还有一种简单规则是“最后写入者胜”，按时间戳只留一份。它能让各副本收敛，但另一份已经向用户报告成功的写入会悄悄消失。\n\n## 适用判断\n\n多主并不能让总写入能力随节点数成倍增长，因为每个节点最终都要应用全部变更。如果能按用户或地域划分归属，让同一条数据总在固定节点修改，就能避开大部分冲突；余额、库存这类不容许合并出错的数据尤其要谨慎。\n\n## 参考\n\n- [MySQL 8.4 参考手册：Group Replication](https://dev.mysql.com/doc/refman/8.4/en/group-replication-summary.html)\n- [CouchDB：Replication and conflict model](https://docs.couchdb.org/en/stable/replication/conflicts.html)\n- [Redis：Active-Active geo-distributed Redis](https://redis.io/docs/latest/operate/rs/databases/active-active/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 38
+}

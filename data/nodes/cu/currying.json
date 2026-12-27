@@ -1,0 +1,39 @@
+{
+  "id": "currying",
+  "name": "Currying",
+  "aliases": [
+    "柯里化",
+    "Curry 化"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "programming-language-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "higher-order-function",
+      "context": "柯里化后的函数每收到一个参数就返回一个新函数，前提是函数可以作为返回值。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "closures",
+      "context": "中间返回的函数要记住此前已收到的参数。"
+    }
+  ],
+  "summary": "把多参数函数改写成一串各收一个参数的函数。",
+  "description": "一个接收两个参数的加法函数，可以改写成这样：先收第一个数，返回一个新函数，新函数再收第二个数并给出结果。这种变换叫柯里化，类型从 `(a, b) -> c` 变为 `a -> (b -> c)`。两种形式表达能力相同，也能互相转换，反方向称为反柯里化。名称取自逻辑学家哈斯凯尔·柯里（Haskell Curry）。\n\n## 在语言中的样子\n\nHaskell 的函数全都视为柯里化的，`div 11 2` 实际是先算 `div 11`，得到一个等待除数的函数，再把 2 交给它。OCaml 的多参数函数也是如此。Scala 用多个参数列表提供类似写法。JavaScript 等语言则通常靠嵌套函数或工具库手动实现。\n\n## 与偏函数应用的区别\n\n两者常被混为一谈。柯里化改变的是函数的形状，本身没有代入任何实参；部分应用（也叫偏函数应用）是固定一部分实参，得到参数更少的函数。柯里化的函数天然便于部分应用，但后者不依赖它，Python 的 `functools.partial` 就可以对普通函数固定前几个参数。\n\n它的实际价值在于组合：先固定配置类参数，再把剩下的单参数函数交给 `map` 之类的高阶函数。\n\n## 参考\n\n- [HaskellWiki：Currying](https://wiki.haskell.org/Currying)\n- [HaskellWiki：Partial application](https://wiki.haskell.org/Partial_application)\n- [OCaml：Values and Functions](https://ocaml.org/docs/values-and-functions)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 44
+}

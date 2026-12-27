@@ -1,0 +1,42 @@
+{
+  "id": "stylegan",
+  "name": "StyleGAN",
+  "aliases": [
+    "StyleGAN 图像生成网络",
+    "风格生成对抗网络",
+    "StyleGAN2",
+    "StyleGAN3"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "computer-vision",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "generative-adversarial-network",
+      "context": "沿用生成器与判别器的对抗训练，重新设计的是生成器结构。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "nvidia",
+      "context": "三代论文与官方代码均由 NVIDIA 研究团队发布。"
+    }
+  ],
+  "summary": "用逐层注入的“风格”控制图像不同尺度特征的生成对抗网络。",
+  "description": "StyleGAN 是 NVIDIA 研究者在 2018 年底公开的图像生成网络，以高分辨率的逼真人脸闻名。普通生成器把随机向量从入口送进去，姿态、脸型、发色等因素缠在一起，很难单独调整。它以 Progressive GAN 为基线，改动的是生成器，判别器和损失函数保持不变。\n\n## 生成器怎样工作\n\n随机向量先经过一个映射网络，变成中间向量 w；w 再转换成一组“风格”，在合成网络的每一层通过自适应实例归一化调整特征。靠前的低分辨率层影响姿态、脸型等整体属性，中间层影响较小的五官特征，靠后的高分辨率层主要影响配色和细微结构。另外逐层加入随机噪声，负责雀斑、发丝这类无关紧要的变化。这种逐层调节的做法借鉴了风格迁移研究，但风格由 w 算出，不取自某张示例图。\n\n## 后续版本\n\nStyleGAN2（2019 年）发现归一化方式会产生水滴状斑点，于是改为对卷积权重做解调，并重新设计了渐进增长的训练方式。StyleGAN3（2021 年）处理细节“粘”在固定像素坐标上的问题，使生成内容随平移和旋转一致移动，更适合视频和动画。\n\n它通常针对单一类别训练，例如只生成人脸，原始版本不接受文字描述，这一点不同于文生图模型。名称中的“风格”指各层的控制参数，也不是绘画流派。\n\n## 参考\n\n- [A Style-Based Generator Architecture for GANs](https://arxiv.org/abs/1812.04948)\n- [Analyzing and Improving the Image Quality of StyleGAN](https://arxiv.org/abs/1912.04958)\n- [Alias-Free Generative Adversarial Networks（StyleGAN3）](https://arxiv.org/abs/2106.12423)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 48
+}

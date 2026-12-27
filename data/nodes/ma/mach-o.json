@@ -1,0 +1,42 @@
+{
+  "id": "mach-o",
+  "name": "Mach-O",
+  "aliases": [
+    "Mach-O 可执行文件格式",
+    "Mach object file format",
+    "Mach 目标文件格式"
+  ],
+  "type": "format",
+  "ecosystems": [
+    "macos-darwin-ecosystem",
+    "ios-ecosystem"
+  ],
+  "domains": [
+    "systems-programming",
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "serialization-format"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dynamic-linking",
+      "context": "以 LC_LOAD_DYLIB 等加载命令记录所需动态库，由 dyld 在装载时解析。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "code-signing",
+      "context": "LC_CODE_SIGNATURE 加载命令指出代码签名数据在文件中的位置。"
+    }
+  ],
+  "summary": "macOS、iOS 等 Apple 系统的原生可执行文件格式。",
+  "description": "编译器产出的机器码需要一种容器，说明哪些内容是代码、哪些是数据、要装入内存哪里、依赖哪些动态库。在 Apple 的系统上，这个容器就是 Mach-O，可执行文件、目标文件、动态库（.dylib）和可加载插件（bundle）都用它。\n\n## 文件结构\n\n1. 头部：以魔数开头（64 位为 `0xfeedfacf`），记录 CPU 类型、文件类型和加载命令的数量。\n2. 加载命令：紧跟头部，逐条描述段的映射方式、所需动态库、代码签名位置等。\n3. 数据：按段（segment）组织，段内再分节（section）。段名习惯用大写，如 `__TEXT`；节名用小写，如 `__text`。\n\n`__TEXT` 段存放代码和常量，只读，因此可以在多个进程之间共享；`__DATA` 段可写，内核按写时复制处理。\n\n## 通用二进制\n\n一个文件可以装入多种架构的代码。外层是以 `0xcafebabe` 为魔数的“胖”头部，列出各架构对应的 Mach-O 切片，系统运行时选择合适的一份。这个外壳与 Mach-O 本身是两层结构。\n\n## 边界\n\nMach-O 与 Linux 上的 ELF、Windows 上的 PE 职责相近，但结构不同，不能直接换用。即使 CPU 架构相同，macOS 程序也不能直接在 Linux 上运行，除了格式，系统调用和系统库也不一样。名称中的 Mach 指 Mach 内核，与马赫数无关。\n\n## 参考\n\n- [Apple：Overview of the Mach-O Executable Format](https://developer.apple.com/library/archive/documentation/Performance/Conceptual/CodeFootprint/Articles/MachOOverview.html)\n- [XNU 源码：mach-o/fat.h（通用二进制头部）](https://github.com/apple-oss-distributions/xnu/blob/main/EXTERNAL_HEADERS/mach-o/fat.h)\n- [XNU 源码：mach-o/loader.h](https://github.com/apple-oss-distributions/xnu/blob/main/EXTERNAL_HEADERS/mach-o/loader.h)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "runtime_vm",
+  "popular": 28
+}

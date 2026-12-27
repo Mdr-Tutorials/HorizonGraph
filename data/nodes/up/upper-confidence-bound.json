@@ -1,0 +1,43 @@
+{
+  "id": "upper-confidence-bound",
+  "name": "Upper Confidence Bound",
+  "aliases": [
+    "置信上界算法",
+    "上置信界算法",
+    "置信上界",
+    "UCB1"
+  ],
+  "abbreviation": "UCB",
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "reinforcement-learning",
+    "recommender-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "reinforcement-learning-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "multi-armed-bandit",
+      "context": "在多臂老虎机设定下为每个臂维护平均奖励和尝试次数，并以累积遗憾衡量优劣。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "concentration-inequality",
+      "context": "UCB1 的探索项来自切尔诺夫—霍夫丁界，用来估计样本均值可能偏离真实均值多远。"
+    }
+  ],
+  "summary": "按“估计收益加不确定性上界”选择动作的探索与利用算法。",
+  "description": "面对几个收益未知的选项，只选目前平均表现最好的，可能错过真正更好的；盲目随机尝试又浪费机会。置信上界（UCB）方法遵循“面对不确定性保持乐观”的原则：给每个选项算一个合理范围内的最高估值，然后选估值最高的那个。\n\n## 两项之和\n\nAuer 等人 2002 年分析的 UCB1 是最常见的版本。得分由两部分组成：已观察到的平均奖励，以及 `sqrt(2 ln n / n_j)`，其中 n 是总次数，n_j 是该选项被选过的次数。一个选项试得越少，第二项越大；长期没被选中时，它也会随总次数缓慢上升。这样一来，被选中的要么确实好，要么还不够了解，两种情况都值得一试。\n\n论文证明，奖励落在 0 到 1 之间时，UCB1 的期望累积遗憾在任意有限步数内都只按对数增长，不必预先知道奖励分布。\n\n## 延伸用法\n\nLinUCB 把上界推广到带用户与内容特征的情形，用于新闻推荐。UCT 则在搜索树的每个节点上套用同样的选择思想，是蒙特卡洛树搜索的常用规则。\n\n标准 UCB 假定奖励分布不随时间改变，环境漂移时需要改造；状态空间很大或使用函数近似时，不确定性也难以这样直接计算。另外，UCB 也是加州大学伯克利分校的常见简称，两者只是缩写相同。\n\n## 参考\n\n- [Auer, Cesa-Bianchi & Fischer：Finite-time Analysis of the Multiarmed Bandit Problem（2002）](https://homes.di.unimi.it/~cesabian/Pubblicazioni/ml-02.pdf)\n- [Kocsis & Szepesvári：Bandit Based Monte-Carlo Planning（UCT）](https://mlanthology.org/ecmlpkdd/2006/kocsis2006ecml-bandit/)\n- [Li 等：A Contextual-Bandit Approach to Personalized News Article Recommendation（LinUCB）](https://arxiv.org/abs/1003.0146)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 37
+}

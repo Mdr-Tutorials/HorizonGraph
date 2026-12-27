@@ -1,0 +1,45 @@
+{
+  "id": "batch-size",
+  "name": "Batch Size",
+  "aliases": [
+    "批大小",
+    "批量大小",
+    "批次大小",
+    "小批量大小",
+    "Mini-batch Size",
+    "Minibatch Size"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "dl-framework-ecosystem"
+  ],
+  "domains": [
+    "deep-learning",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "batch-normalization",
+      "context": "批内均值与方差由同一批样本算出，需先理解批大小怎样影响估计的可靠程度。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "training-epoch",
+      "context": "先知道每次更新用多少样本，才能换算一个轮次包含多少次迭代。"
+    }
+  ],
+  "summary": "训练中每次更新参数所用的样本数量，是一个超参数。",
+  "description": "批大小规定模型看过多少个样本之后更新一次参数。1000 个样本、批大小 100，遍历一遍数据就更新 10 次。\n\n## 两个极端与折中\n\n每次用全部数据，梯度准确但单步昂贵；每次只用一个样本，单步便宜但方向噪声大。实践中通常取两者之间的小批量：随机抽取若干样本，平均它们的梯度后更新一次，同时发挥硬件的并行能力。\n\n## 选多大\n\n没有通用答案。批越大，梯度估计的噪声越小，并行效率越高，占用的显存也越多。Keskar 等人 2016 年观察到，大批量训练得到的模型泛化可能变差；Goyal 等人 2017 年则表明，在 ImageNet 上按比例放大学习率并配合预热，批大小增至 8192 时没有观察到精度损失。批大小因此不宜脱离学习率单独比较。\n\n## 梯度累积\n\n显存放不下目标批量时，可连续计算几个小批次，把梯度累加起来再更新一次（若损失按小批次取平均，还要除以累积步数），等效批大小等于单次批量乘以累积步数，多卡训练还要乘以进程数。批归一化是例外：它仍按每个小批次分别统计均值和方差。\n\n这里说的是训练超参数。推理服务把多个请求合并执行的批处理和连续批处理，目标是吞吐量与延迟，不涉及参数更新。\n\n## 参考\n\n- [Google 机器学习速成课程：Hyperparameters](https://developers.google.com/machine-learning/crash-course/linear-regression/hyperparameters?hl=en)\n- [Goyal 等：Accurate, Large Minibatch SGD](https://arxiv.org/abs/1706.02677)\n- [Keskar 等：On Large-Batch Training for Deep Learning](https://arxiv.org/abs/1609.04836)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 42
+}

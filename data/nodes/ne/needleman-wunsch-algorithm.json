@@ -1,0 +1,42 @@
+{
+  "id": "needleman-wunsch-algorithm",
+  "name": "Needleman–Wunsch Algorithm",
+  "aliases": [
+    "Needleman–Wunsch 全局比对算法",
+    "Needleman-Wunsch 算法",
+    "尼德曼-翁施算法",
+    "NW 算法"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "bioinformatics",
+    "data-structures-and-algorithms"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "algorithm"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "sequence-alignment",
+      "context": "把问题限定为两条序列从头到尾的全局比对。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dynamic-programming",
+      "context": "以两条序列的前缀为子问题填表，每格由左、上、左上三格推出。"
+    }
+  ],
+  "summary": "用动态规划求两条序列从头到尾最优全局比对的算法。",
+  "description": "给定两条序列和一套打分规则，例如匹配加分、错配和缺口扣分，Needleman–Wunsch 算法找出总分最高的全局比对，也就是两条序列的每个字符都要参与。它由 Needleman 和 Wunsch 于 1970 年提出，最初用来比较蛋白质序列。\n\n## 怎样计算\n\n令 F(i, j) 为第一条序列前 i 个字符与第二条序列前 j 个字符的最优得分。最后一列只有三种可能：\n\n- 两个字符相对：F(i−1, j−1) 加上这对字符的得分；\n- 第一条的字符对缺口：F(i−1, j) 减去缺口罚分；\n- 第二条的字符对缺口：F(i, j−1) 减去缺口罚分。\n\n三者取最大即得 F(i, j)。第一行和第一列填入连续缺口的罚分。填完整张表后，从右下角沿来路回溯到左上角，就得到具体的比对。长度为 m 和 n 时，时间与空间都和 mn 成正比，所以直接用于基因组级别的长序列并不现实。\n\n## 几点补充\n\n若缺口采用“开启罚分高、延伸罚分低”的仿射形式，需要多维护几张表，时间量级不变。\n\n它与编辑距离本质相同：把匹配设为 0 分、其他操作设为 −1 分，最高得分就是编辑距离的相反数。\n\n教科书上的平方时间版本是后来整理的形式，1970 年原文给出的算法与它有所不同，引用时应留意。若只想找两条序列中相似的片段，应改用局部比对。\n\n## 参考\n\n- [斯坦福 CS262 讲义：Sequence Alignment](https://web.stanford.edu/class/cs262/presentations/lecture2.pdf)\n- [EMBOSS needle 文档](https://emboss.sourceforge.net/apps/release/6.6/emboss/apps/needle.html)\n- [马里兰大学讲义：Sequence Alignment（含原文差异说明）](https://www.cbcb.umd.edu/confcour/Fall2012/lecture05_alignment.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 40
+}

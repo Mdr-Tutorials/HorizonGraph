@@ -1,0 +1,40 @@
+{
+  "id": "null-safety",
+  "name": "Null Safety",
+  "aliases": [
+    "空安全",
+    "空值安全",
+    "Void Safety"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "type-system"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "type-checking",
+      "context": "编译器依据类型是否可空，拒绝未经检查的成员访问。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "control-flow-analysis",
+      "context": "空值判断之后的分支中，变量会被当作非空处理。"
+    }
+  ],
+  "summary": "用类型区分“可能为空”与“不会为空”，在编译期拦住空引用。",
+  "description": "在许多语言里，任何引用都可能是空值，而类型上看不出来，错误只能等到运行时以空指针异常的形式出现。空安全把“能不能为空”写进类型，让编译器提前发现漏掉的检查。\n\n常见设计是默认不可空。Kotlin 和 Dart 中，`String` 保证有值，`String?` 才允许为空；想访问后者的成员，要么先判断，要么使用安全调用 `?.` 之类的运算符。判断过后，编译器会沿控制流记住结果，在该分支里不再要求重复检查。TypeScript 打开 strictNullChecks 选项后，也会把 null 与 undefined 当成独立的类型处理。\n\n各语言给出的保证强弱不同。Dart 从 3.0 起强制使用健全的空安全：标为不可空的表达式在运行时不会得到 null，编译器还能据此生成更小、更快的程序。C# 的可空引用类型则主要靠静态分析发出警告，两种写法在运行时没有区别。\n\n空安全不等于再也没有空指针异常。Kotlin 列出的例外包括手动使用 `!!` 断言、初始化期间的数据不一致，以及来自 Java 代码的值。它也不是要消灭空值：空值仍是表达“缺失”的合理方式，只是必须明说。\n\n## 参考\n\n- [Kotlin 文档：Null safety](https://kotlinlang.org/docs/null-safety.html)\n- [Dart 文档：Sound null safety](https://dart.dev/null-safety)\n- [Microsoft Learn：C# 可空引用类型](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/nullable-reference-types)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 42
+}

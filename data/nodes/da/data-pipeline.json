@@ -1,0 +1,44 @@
+{
+  "id": "data-pipeline",
+  "name": "Data Pipeline",
+  "aliases": [
+    "数据管道",
+    "数据流水线"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "big-data-ecosystem"
+  ],
+  "domains": [
+    "data-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-engineering-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "data-cleaning",
+      "context": "在加工环节过滤坏记录、统一格式，使下游拿到可用的数据。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "message-queue",
+      "context": "流式管道常以消息系统承接事件，让产生数据的一端与处理数据的一端各自伸缩。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "data-lineage",
+      "context": "记录每一步读了什么、写了什么，便于出错时定位源头和受影响的下游。"
+    }
+  ],
+  "summary": "把数据从来源自动送到目的地，并按需加工的一串处理步骤。",
+  "description": "网站日志散落在几十台服务器上，分析师却要在早上九点看到昨天的汇总。中间的收集、传输、清洗、计算和写入，若每天靠人手工执行，既慢又容易漏。数据管道把这些步骤串成自动运行的流程：上一步的输出就是下一步的输入。\n\n## 组成\n\n常见的划分是接入、转换、存储三段。周边还需要调度（何时运行、谁先谁后）、监控、失败重试和补数。设计时尤其要考虑重跑：同一天的任务执行两次，不应让结果翻倍，这种性质叫幂等。\n\n按触发方式，批式管道定时处理一段时间内积累的数据；流式管道在事件到达后不久就处理，延迟更低，运维也更复杂。\n\n## 与 ETL、ELT 的差别\n\nETL 规定了固定顺序：抽取、转换、再加载；ELT 把转换放到加载之后，由目标仓库来计算。两者都是数据管道的具体形态，反过来却不成立。一条管道可以只做原样复制而不转换，可以持续处理事件流，终点也可以是搜索索引、机器学习特征库或另一个业务系统，而不一定是数据仓库。\n\n另外，持续集成领域的 CI/CD 流水线也叫 pipeline，它传递的是代码构建产物，与这里讨论的数据流动无关。\n\n## 参考\n\n- [IBM：What Is a Data Pipeline?（含与 ETL 管道的比较）](https://www.ibm.com/think/topics/data-pipeline)\n- [微软 Azure 架构中心：ETL 与 ELT](https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/etl)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "application_tool",
+  "popular": 58
+}

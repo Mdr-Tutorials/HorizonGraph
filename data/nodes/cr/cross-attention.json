@@ -1,0 +1,37 @@
+{
+  "id": "cross-attention",
+  "name": "Cross-Attention",
+  "aliases": [
+    "交叉注意力",
+    "编码器-解码器注意力",
+    "Encoder-Decoder Attention"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "llm-agent-ecosystem"
+  ],
+  "domains": [
+    "deep-learning",
+    "natural-language-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "attention-mechanism",
+      "context": "限定查询来自一个序列，而键和值来自另一个序列。"
+    }
+  ],
+  "summary": "查询来自一个序列、键和值来自另一序列的注意力。",
+  "description": "翻译一句话时，正在生成的译文需要不断回看原文。交叉注意力处理的就是这类“一个序列向另一个序列取信息”的情形：查询来自当前序列，键和值来自被参考的序列。\n\n计算步骤与普通的缩放点积注意力相同。查询和每个键算出相似度，经 softmax 得到权重，再对值加权求和。输出长度跟随查询一侧，两条序列因此不必等长，也可以来自不同模态。在最初的 Transformer 中，解码器每层都有这样一个子层，查询取自解码器前一层，键和值取自编码器输出，使每个译文位置都能关注整句原文。\n\n潜在扩散模型把同一机制用于图像生成：去噪网络的中间特征充当查询，文本等条件的编码充当键和值，提示词由此影响画面。\n\n它与自注意力的差别只在信息来源，自注意力的三者都出自同一序列。只有解码器的语言模型通常没有交叉注意力，提示词和回答被拼成一条序列，靠带掩码的自注意力处理。\n\n## 参考\n\n- [Attention Is All You Need](https://arxiv.org/abs/1706.03762)\n- [High-Resolution Image Synthesis with Latent Diffusion Models](https://arxiv.org/abs/2112.10752)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 30
+}

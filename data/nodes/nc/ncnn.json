@@ -1,0 +1,48 @@
+{
+  "id": "ncnn",
+  "name": "ncnn",
+  "aliases": [
+    "ncnn 移动端推理框架",
+    "腾讯 ncnn"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "native-cpp-ecosystem",
+    "android-ecosystem",
+    "embedded-ecosystem"
+  ],
+  "domains": [
+    "mlops",
+    "edge-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-serving-and-app-tool"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "tencent",
+      "context": "代码由腾讯在 GitHub 组织下开源，并用于 QQ、微信等自家应用。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "vulkan",
+      "context": "在支持的平台上以 Vulkan 作为 GPU 后端加速推理。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "quantization",
+      "context": "支持 int8 量化推理与 fp16 存储和运算，以压缩模型并减少端侧开销。"
+    }
+  ],
+  "summary": "腾讯开源的神经网络推理框架，面向手机、嵌入式与桌面端。",
+  "description": "ncnn 只负责推理：模型在别处训练好，转换成它的格式，再部署到手机、电脑、浏览器或开发板上运行。端侧应用在意安装包大小、内存占用和对各类处理器的适配，而训练框架通常过于庞大，这正是它要填补的空缺。\n\n框架以纯 C++ 编写，没有第三方运行时依赖，也不要求 BLAS 库，另有 C 接口与 Python 绑定。CPU 侧针对 ARM NEON 等指令和多核调度做了优化，GPU 侧走 Vulkan。项目推荐的转换路径是用配套工具 pnnx 把 PyTorch、ONNX 或 Caffe 模型转成两个文件：`.param` 记录网络结构，`.bin` 保存权重。\n\n使用时常见的障碍是算子覆盖：模型里若有框架尚不支持的算子，需要改写网络或自行实现自定义层，所以转换成功后仍应比对两边的输出。官方说明中，它的传统强项是移动端卷积网络，如今的用途已不限于此；音频、生成与语言类负载主要由社区项目和示例体现，并且以算子受支持为前提。\n\n## 参考\n\n- [Tencent/ncnn：项目说明与特性](https://github.com/Tencent/ncnn)\n- [ncnn 发布页](https://github.com/Tencent/ncnn/releases)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/Tencent/ncnn",
+  "abstraction_level": "framework_library",
+  "popular": 36
+}

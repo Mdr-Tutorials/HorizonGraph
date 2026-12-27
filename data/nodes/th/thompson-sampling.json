@@ -1,0 +1,54 @@
+{
+  "id": "thompson-sampling",
+  "name": "Thompson Sampling",
+  "aliases": [
+    "汤普森采样",
+    "汤普森抽样",
+    "后验采样",
+    "Posterior Sampling",
+    "Probability Matching"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "reinforcement-learning",
+    "statistics",
+    "recommender-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "reinforcement-learning-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "multi-armed-bandit",
+      "context": "以多臂老虎机描述每轮选一个动作、只看到该动作反馈的在线决策问题。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "bayesian-inference",
+      "context": "每次得到反馈后更新奖励参数的后验分布，再从后验中抽样决定下一步。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "beta-distribution",
+      "context": "奖励为成功或失败时，用它作为各臂成功率的共轭先验，更新只需累加两类次数。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "upper-confidence-bound",
+      "context": "两者都用于平衡探索与利用；汤普森采样依靠后验抽样的随机性，UCB 依靠确定性的乐观上界。"
+    }
+  ],
+  "summary": "按各选项为最优的后验概率随机选择的探索与利用算法。",
+  "description": "推荐位上有几篇文章，点击率都不确定，应该先展示哪一篇？汤普森采样的回答是：按“它是最佳选项的可能性”来分配机会。这一想法可追溯到 William R. Thompson 1933 年发表在 Biometrika 上的论文。\n\n## 一轮怎么走\n\n以点击或不点击为例，给每篇文章的点击率设一个贝塔分布。每轮从各个分布中随机抽一个数，展示抽样值最大的那篇，再根据结果把对应的成功或失败次数加一。数据少的选项分布较宽，有机会抽到很高的值，于是得到尝试；随着证据积累，分布收窄，明显较差的选项便很少出现。整个过程不必显式计算“最优概率”，抽一次样就等价于按该概率选择。\n\n## 与其他方法的比较\n\nUCB 对每个选项计算乐观上界，在统计量不变时选择是确定的；汤普森采样自带随机性，反馈成批、延迟到达时不会一直押注同一选项。Chapelle 与 Li 在 2011 年的实验中观察到，延迟较长时它比 UCB 更稳健，并把它用于展示广告和新闻推荐数据。\n\n它不同于传统 A/B 测试：目标是在试验过程中减少损失，而不是以固定比例分流来估计效果，收集到的样本因而不均衡。效果也取决于先验与奖励模型是否合理；后验难以精确计算时，需要用近似抽样代替。\n\n## 参考\n\n- [Russo 等：A Tutorial on Thompson Sampling](https://arxiv.org/abs/1707.02038)\n- [Chapelle & Li：An Empirical Evaluation of Thompson Sampling（NIPS 2011）](https://proceedings.neurips.cc/paper_files/paper/2011/file/e53a0a2978c28872a4505bdb51db06dc-Paper.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 39
+}

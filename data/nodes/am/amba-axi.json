@@ -1,0 +1,45 @@
+{
+  "id": "amba-axi",
+  "name": "AMBA AXI",
+  "aliases": [
+    "AXI 总线协议",
+    "AXI",
+    "Advanced eXtensible Interface",
+    "高级可扩展接口",
+    "AXI4"
+  ],
+  "abbreviation": "AXI",
+  "type": "specification",
+  "ecosystems": [
+    "arm-ecosystem"
+  ],
+  "domains": [
+    "digital-design",
+    "computer-architecture"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "hardware-specification"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "arm-holdings",
+      "context": "AXI 是 Arm 发布的 AMBA 规范家族中的一员，于 AMBA 3 一代引入。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "clock-signal",
+      "context": "VALID 与 READY 的握手在时钟上升沿完成，属于同步协议。"
+    }
+  ],
+  "summary": "Arm AMBA 家族中连接芯片内部模块的高性能接口协议。",
+  "description": "一颗片上系统里有处理器核、内存控制器、加速器和各种外设，它们往往来自不同团队甚至不同公司。AXI 规定了这些模块之间的信号和时序，使 IP 核可以拿来就接。它随 2003 年的 AMBA 3 推出，2010 年发布 AXI4，AMBA 5 一代又扩展出 AXI5。\n\n## 五个通道\n\n- 写操作：写地址 AW、写数据 W、写响应 B。\n- 读操作：读地址 AR、读数据 R，读响应随数据一起返回。\n\n每个通道单向传输，都用 VALID 和 READY 握手：发送方表示数据有效，接收方表示可以接收，两者在时钟上升沿同时为高才算传完一次。读写通道相互独立，因此可以同时进行。主设备不必等前一笔事务结束就能发出下一笔，不同 ID 的事务还允许乱序完成；突发传输只需给出首地址。\n\n## 边界与家族成员\n\nAXI 常被叫作“总线”，但规范描述的是一对接口之间的点对点连接。多个主从设备互联要靠另外的互连模块，仲裁和路由由它完成。Arm 近年的文档把 master/slave 改称 manager/subordinate。\n\n同属 AMBA 的 APB 结构简单，用于访问外设寄存器；AHB 采用流水化的地址与数据阶段，常见于微控制器；CHI 面向多核之间的一致性互联。AXI4-Stream 则去掉地址，只做单向数据流传输。\n\n## 参考\n\n- [Arm：Learn the architecture – An introduction to AMBA AXI（PDF）](https://documentation-service.arm.com/static/6560cd802c8b3557fee70a89)\n- [Arm：AMBA specifications](https://www.arm.com/architecture/system-architectures/amba/amba-specifications)\n- [Arm：AMBA 5 协议概览](https://www.arm.com/architecture/system-architectures/amba/amba-5)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.arm.com/architecture/system-architectures/amba/amba-specifications",
+  "abstraction_level": "hardware",
+  "popular": 40
+}

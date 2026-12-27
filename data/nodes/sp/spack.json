@@ -1,0 +1,46 @@
+{
+  "id": "spack",
+  "name": "Spack",
+  "aliases": [
+    "Spack 包管理器",
+    "超算软件包管理器 Spack"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "linux-gnu-ecosystem",
+    "devops_tooling"
+  ],
+  "domains": [
+    "high-performance-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-and-build-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "package-manager",
+      "context": "按包描述文件解析依赖，下载源码或缓存并完成安装。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "python",
+      "context": "包的构建步骤用 Python 编写，运行工具本身也需要 Python 环境。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "linux-foundation",
+      "context": "项目隶属高性能软件基金会 HPSF，后者是该基金会旗下的组织。"
+    }
+  ],
+  "summary": "面向超级计算机的包管理器，可让多种构建配置并存。",
+  "description": "超算用户经常遇到这种需求：甲要用 GCC 编译的 HDF5，乙要用另一个 MPI 库链接的同一版本，而且谁都没有管理员权限。普通系统包管理器通常只保留一份安装，很难同时满足。Spack 正是为此设计的，它给每一种配置单独一个安装目录，新装的不会覆盖旧的。\n\n## 用一行 spec 描述配置\n\n`spack install hdf5@1.14 %gcc@15 ^mpich` 的意思是：安装 1.14 版 HDF5，用 GCC 15 编译，并以 MPICH 作为依赖。常用符号有：\n\n- `@` 指定版本，`%` 指定编译器等直接依赖。\n- `+` 或 `~` 打开、关闭可选功能。\n- `^` 约束间接依赖。\n\n没写明的部分由 Spack 自行补全，这一步叫具体化（concretization），得到的是一张完整的依赖图。安装时它用 RPATH 把依赖路径写进程序，因此运行时不必再调整 `LD_LIBRARY_PATH`。\n\n## 特点与代价\n\n它以源码构建为主，能针对处理器微架构优化，代价是首次安装耗时较长；构建缓存可以直接提供二进制包来缩短时间。包的构建步骤是 Python 脚本，社区可以共同维护。\n\nSpack 适合需要精细控制编译选项的科学软件。如果只想尽快装好一套 Python 数据分析环境，用 pip 或 Conda 往往更省事。\n\n## 参考\n\n- [Spack：关于](https://spack.io/about/)\n- [Spack 文档：特性概览](https://spack.readthedocs.io/en/latest/features.html)\n- [HPSF 项目列表](https://hpsf.io/projects/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://spack.io/",
+  "abstraction_level": "application_tool",
+  "popular": 20
+}

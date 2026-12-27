@@ -1,0 +1,48 @@
+{
+  "id": "alpha-beta-pruning",
+  "name": "Alpha–Beta Pruning",
+  "aliases": [
+    "Alpha–Beta 剪枝",
+    "αβ 剪枝",
+    "阿尔法-贝塔剪枝",
+    "Alpha-Beta Search",
+    "Alpha-Beta Pruning"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "data-structures-and-algorithms",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "algorithm"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dfs",
+      "context": "以深度优先方式遍历博弈树，边回溯边更新上下界。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "heuristic-algorithm",
+      "context": "在深度截止处依靠启发式评估函数给未结束的局面估分。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "monte-carlo-tree-search",
+      "context": "两者都用于博弈树搜索：Alpha–Beta 剪枝依靠评估函数与剪枝，蒙特卡洛树搜索依靠随机模拟的统计结果。"
+    }
+  ],
+  "summary": "在极小化极大博弈搜索中跳过不影响结果的分支的剪枝方法。",
+  "description": "Alpha–Beta 剪枝用于两人轮流行动、一方所得即另一方所失的博弈，例如国际象棋。它让程序少看许多局面，却得到与完整搜索相同的结果。\n\n## 先看极小化极大搜索\n\n把所有可能的走法画成一棵树。轮到自己时选得分最高的子局面，轮到对手时假设对手会选对自己最不利的，也就是得分最低的。从叶子往上逐层取最大或最小值，就得到当前局面的价值。多数游戏的树太大，搜索到一定深度就要停下，用评估函数给局面估分。\n\n## 剪掉什么\n\n搜索时维护两个界：alpha 是己方已能保证的最低得分，beta 是对手已能保证的最高得分。假如对手已有办法把得分压到 6，而正在考察的分支里己方能拿到 8，对手就不会允许局面走到这里，其余走法不必再看。\n\n## 效果取决于走法顺序\n\n设每步有 w 种走法、搜索 d 层，完整搜索要看约 w 的 d 次方个叶子。若总能先考察最好的走法，叶子数可降到约 w 的 d/2 次方，同样时间内能搜得深近一倍；顺序最差时则毫无节省。因此实际程序很重视走法排序。\n\n## 边界\n\n剪枝不会改变搜索结论，但评估函数不准时，结论本身仍可能出错。它也不直接适用于带随机因素的博弈，围棋这类分支极多、局面难以估分的游戏则更多采用蒙特卡洛树搜索。\n\n## 参考\n\n- [康奈尔 CS312：Minimax search and alpha-beta pruning](https://www.cs.cornell.edu/courses/cs312/2002sp/lectures/rec21.htm)\n- [Plaat：Research Re: search & Re-search](https://arxiv.org/abs/2403.13705)\n- [伯克利 CS188 教材：Minimax](https://inst.eecs.berkeley.edu/~cs188/textbook/games/minimax.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 44
+}

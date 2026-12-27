@@ -1,0 +1,51 @@
+{
+  "id": "iperf3",
+  "name": "iperf3",
+  "aliases": [
+    "iperf3 网络带宽测试工具",
+    "iperf 3"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "networking_security",
+    "linux-gnu-ecosystem"
+  ],
+  "domains": [
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "security-and-network-tool"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "throughput",
+      "context": "以单位时间内实际送达的数据量作为每次测试的主要结果。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "packet-loss",
+      "context": "UDP 测试会统计丢失的数据报，用来判断链路在给定速率下是否吃得消。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sctp",
+      "context": "除 TCP 与 UDP 外，也可以用 SCTP 产生测试流量。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "speedtest",
+      "context": "iperf3 需要自己控制两端主机，适合测内网或指定路径，而不是测到公共测速节点的速度。"
+    }
+  ],
+  "summary": "在两台主机之间主动打流，测量 IP 网络可达带宽的命令行工具。",
+  "description": "网速慢，问题究竟出在线路、网卡还是应用？iperf3 用一种直接的办法缩小范围：在两台机器上各运行一个程序，让它们全力互传测试数据，再报告吞吐量、丢包等结果。由于发送的是专门生成的数据，磁盘读写和业务逻辑基本不参与其中。\n\n使用时，一端以 `iperf3 -s` 充当服务器，默认监听 5201 端口；另一端用 `iperf3 -c 地址` 发起测试。默认由客户端向服务器发送，加 `-R` 则反过来测，`-P` 可以并行多条流，`-J` 输出 JSON 供脚本处理。\n\n## 容易误读的地方\n\n- UDP 测试的默认目标速率只有 1 Mbit/s，不用 `-b` 调高就得出“带宽很低”的结论是错的。\n- 单条 TCP 流没有跑满，未必是线路不行，也可能受窗口或 CPU 限制。3.16 版起，每条并行流使用单独的线程。\n- 测试会占用真实带宽，在生产网络上运行要避开业务高峰。\n\n## 与旧版 iperf 的关系\n\n最初的 iperf 由 NLANR/DAST 开发。iperf3 则由美国能源科学网络（ESnet）与劳伦斯伯克利国家实验室主导，从头重写，目标是代码更小、更简单，并提供可供其他程序调用的库。它与原来的 iperf 不兼容，两端必须使用同一系列。\n\n## 参考\n\n- [GitHub：esnet/iperf](https://github.com/esnet/iperf)\n- [Debian 手册页：iperf3(1)](https://manpages.debian.org/testing/iperf3/iperf3.1.en.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://software.es.net/iperf/",
+  "abstraction_level": "application_tool",
+  "popular": 32
+}

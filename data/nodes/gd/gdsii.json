@@ -1,0 +1,32 @@
+{
+  "id": "gdsii",
+  "name": "GDSII",
+  "aliases": [
+    "GDSII 版图格式",
+    "GDS II",
+    "GDSII Stream",
+    "GDS 文件"
+  ],
+  "type": "format",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "digital-design",
+    "semiconductor-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "serialization-format"
+    }
+  ],
+  "summary": "以分层几何图形记录集成电路版图的二进制文件格式。",
+  "description": "芯片设计的最后产物不是代码，而是一叠图形：每一层金属、多晶硅和通孔该在哪里、是什么形状。GDSII 就是保存并交接这叠图形的文件格式，长期充当设计方与制造方之间事实上的通用语言。它由 Calma 公司在 1978 年推出，接替更早的 GDS 格式。\n\n## 文件里有什么\n\n文件由一串二进制记录依次排成。基本单位叫“结构”，里面放多边形、路径、文字，也可以引用其他结构或其阵列。同一个存储单元重复上百万次时，只需存一份图形，再记录引用位置。每个图形带有层号，至于某个层号对应哪道工艺，要由晶圆厂的说明决定，文件本身并不解释。\n\n## 局限与 OASIS\n\n这个格式为磁带时代的顺序读取而设计，整数宽度只有 16 或 32 位，相同图形的表达也不紧凑，先进工艺的文件因此十分庞大。SEMI 在 2001 年组建工作组制定后继格式 OASIS，即 SEMI P39，目标包括把文件缩小至少一个数量级、支持 64 位整数。两种格式目前都有人使用。\n\nGDSII 只描述几何形状，不含电路的逻辑功能。版图是否符合规则、是否与电路图一致，要靠单独的物理验证来确认。\n\n## 参考\n\n- [K. Holwerda：GDSII format](https://boolean.klaasholwerda.nl/interface/bnf/gdsformat.html)\n- [Semiconductor Digest：Is it time to switch to OASIS.MASK?](https://sst.semiconductor-digest.com/?p=64479)\n- [SEMI P39：OASIS 规范说明](https://store-us.semi.org/products/p03900-semi-p39-specification-for-oasis%C2%AE-open-artwork-system-interchange-standard)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 30
+}

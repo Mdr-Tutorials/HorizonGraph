@@ -1,0 +1,37 @@
+{
+  "id": "stencil-buffer",
+  "name": "Stencil Buffer",
+  "aliases": [
+    "模板缓冲",
+    "模板缓冲区",
+    "模板附件",
+    "Stencil Attachment"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "graphics-api-ecosystem"
+  ],
+  "domains": [
+    "graphics",
+    "real-time-rendering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "real-time-rendering-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "framebuffer",
+      "context": "作为帧缓冲的一个附件，与颜色、深度数据按像素或采样点对齐。"
+    }
+  ],
+  "summary": "为每个像素保存小整数标记、用来限定后续绘制范围的缓冲。",
+  "description": "模板缓冲像一张可编程的遮罩：先画一遍，把某些像素标上数字；再画一遍，只允许标记符合条件的像素通过。它解决的是“这块区域能不能画”，而不是“谁离相机更近”。\n\n## 一次模板测试\n\n硬件取出缓冲中的旧值与参考值，按掩码截取有关的位，再执行相等、大于、总是通过等比较。随后根据三种结局分别更新：模板失败、模板通过但深度失败、两项都通过。可选动作包括保持、置零、替换、递增、递减和按位取反。Vulkan 与 Direct3D 11 都为正面和背面图元各准备一套状态，因此一次绘制就能对两种朝向做不同计数。\n\n## 常见用途\n\n后视镜或传送门先写出镜面轮廓，再把另一视角的场景限制在里面；路面标线这类共面贴花可借它避免深度冲突造成的闪烁；描边则先写入物体本体，再以不同大小重画并排除已标记区域。\n\n模板数据经常和深度打包在同一资源里，例如 32 位浮点深度配 8 位模板的格式，但两者含义独立，可以分别开关。若深度测试被关闭，模板逻辑会把深度结果视为通过。\n\n## 参考\n\n- [Vulkan 规范：片元操作中的模板测试](https://docs.vulkan.org/spec/latest/chapters/fragops.html)\n- [Microsoft Learn：配置深度与模板功能](https://learn.microsoft.com/en-us/windows/win32/direct3d11/d3d10-graphics-programming-guide-depth-stencil)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 20
+}

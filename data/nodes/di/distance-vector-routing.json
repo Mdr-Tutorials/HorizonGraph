@@ -1,0 +1,47 @@
+{
+  "id": "distance-vector-routing",
+  "name": "Distance-Vector Routing",
+  "aliases": [
+    "距离向量路由",
+    "距离矢量路由协议",
+    "距离矢量路由",
+    "距离向量算法",
+    "Distance-Vector Routing Protocol"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "networking-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "dynamic-routing",
+      "context": "路由器之间只交换到各目的地的距离，不交换完整拓扑。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "bellman-ford",
+      "context": "每台路由器用“到邻居的代价加上邻居报告的距离”更新最短距离，是该算法的分布式形式。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "link-state-routing",
+      "context": "距离向量路由只告诉邻居计算结果，链路状态路由把本地链路状态告诉全网。"
+    }
+  ],
+  "summary": "路由器只与邻居交换距离表来计算最短路径的动态路由方法。",
+  "description": "一个人想知道去某地要走多远，只需问每个邻居“从你那里过去多远”，再加上自己到邻居的距离，取最小的一个。距离向量路由就是这样工作的：每台路由器维护一张表，记录到各目的网络的距离和下一跳，并把表里的距离发给直接相连的邻居。\n\n## 更新过程\n\n收到邻居的表后，路由器比较经由该邻居的总距离，若更短就改用它。所有路由器反复交换，路由表会逐步稳定下来。更新可以定期发送，也可以在变化时立即触发。RIP 的周期是 30 秒，用跳数作距离。\n\n## 坏消息传得慢\n\n路由器只知道距离，不知道路径，因此可能互相误导。某个网络断开后，A 以为 B 还能到，B 其实是经 A 才能到，两者的距离就交替增加，这叫“计数到无穷”。常见缓解办法有：\n\n- 把无穷大定为一个小数，RIP 取 16。\n- 水平分割：不把某条路由再告诉教给自己这条路由的邻居。\n- 毒性逆转：告诉它，但把距离标为无穷大。\n- 触发更新：一有变化就通知，不等周期到点。\n\n水平分割和毒性逆转能消除两台路由器之间的环路，三台以上仍可能出现。\n\n## 与近邻的区别\n\n链路状态路由让每台路由器掌握全网拓扑再独立计算，收敛通常更快，占用的存储也更多。BGP 的通告携带完整的自治系统路径，常被归为路径向量，不应与只报告距离的 RIP 混为一谈。\n\n## 参考\n\n- [RFC 2453：RIP Version 2（距离向量算法一章）](https://datatracker.ietf.org/doc/html/rfc2453)\n- [Computer Networks: A Systems Approach：Routing](https://github.com/SystemsApproach/book/blob/master/internetworking/routing.rst)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "kernel_os",
+  "popular": 34
+}

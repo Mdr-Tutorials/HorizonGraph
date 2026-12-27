@@ -1,0 +1,56 @@
+{
+  "id": "google-cloud-run",
+  "name": "Google Cloud Run",
+  "aliases": [
+    "Cloud Run 无服务器容器平台",
+    "Cloud Run",
+    "谷歌 Cloud Run"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "public-cloud-ecosystem",
+    "container-ecosystem",
+    "edge-serverless-ecosystem"
+  ],
+  "domains": [
+    "cloud-infrastructure",
+    "containerization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cloud-and-infra-service"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "gcp"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "google"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "serverless"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "container-image",
+      "context": "每个服务修订版都以容器镜像为部署单位，源码部署时由平台先行构建。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "knative",
+      "context": "两者的 Service 接口相容：Cloud Run 由谷歌全托管，Knative 需自行安装在 Kubernetes 集群上。"
+    }
+  ],
+  "summary": "谷歌云的全托管平台，直接运行容器并可缩容到零。",
+  "description": "函数服务通常规定语言和代码形式，自管集群又要操心节点。Cloud Run 介于两者之间：交给它一个容器镜像，它负责提供 HTTPS 地址、按流量增减实例，不需要创建集群。没有镜像也可以从源码部署，由平台代为构建。\n\n## 容器要遵守的约定\n\n对外服务的容器须在 0.0.0.0 上监听环境变量 PORT 指定的端口，TLS 由平台终止。容器文件系统写在内存里，实例结束后内容丢失，写得过多还会耗尽内存，持久数据应放到外部存储。实例关闭前会收到 SIGTERM，可用来收尾。\n\n除了响应请求的服务，它还能运行执行完即退出的作业，以及处理队列消息的常驻工作池。\n\n## 伸缩与冷启动\n\n默认情况下，没有请求时服务会缩到零个实例，下一次请求要等新实例启动。设置最小实例数可以减少这种等待，但空闲实例会产生费用。新版本以“修订版”形式发布，可以先导入一小部分流量再逐步切换。\n\n## 与 Knative 的关系\n\n官方文档说明，其 Admin API v1 的 Service 资源与 Knative Serving API 兼容，v2 则采用谷歌云自己的接口风格，并推荐一般用途使用 v2。兼容指接口层面，不应据此推断底层就是一套 Knative 集群。\n\n## 参考\n\n- [Google Cloud：What is Cloud Run](https://docs.cloud.google.com/run/docs/overview/what-is-cloud-run)\n- [Google Cloud：Container runtime contract](https://docs.cloud.google.com/run/docs/container-contract)\n- [Google Cloud：About Cloud Run Admin API versions](https://docs.cloud.google.com/run/docs/reference/about-api-versions)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://cloud.google.com/run",
+  "abstraction_level": "application_tool",
+  "popular": 42
+}

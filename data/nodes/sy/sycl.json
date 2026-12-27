@@ -1,0 +1,51 @@
+{
+  "id": "sycl",
+  "name": "SYCL",
+  "aliases": [
+    "SYCL 异构编程规范",
+    "SYCL 2020"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "gpu-computing",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "high-performance-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "api-specification"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "heterogeneous-computing",
+      "context": "让同一个程序同时调度 CPU、GPU 和 FPGA 等不同设备。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "cpp",
+      "context": "以标准 C++ 为宿主语言，核心接口建立在模板和 lambda 之上。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "khronos-group",
+      "context": "规范由该联盟的 SYCL 工作组制定和修订。"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "opencl",
+      "context": "最初建立在 OpenCL 之上，执行模型和许多术语沿用自它，后来允许改用其他后端。"
+    }
+  ],
+  "summary": "用标准 C++ 编写跨厂商异构并行程序的开放规范。",
+  "description": "给 GPU 写程序时，常见的麻烦是设备代码与主程序分属两种语言或两套文件，而且绑定某一家硬件。SYCL 由 Khronos 制定，让开发者用标准 C++ 在同一个源文件里写完两部分，这种方式称为“单源”。\n\n## 编程方式\n\n程序先选择设备并创建队列，再把一个 lambda 函数作为内核提交上去，由运行时安排到设备上并行执行。数据有两种管理方法：\n\n- 缓冲区与访问器：声明每个内核要读写什么，运行时据此推导任务先后，自动搬运数据。\n- 统一共享内存（USM）：直接使用指针，更接近传统 C++，但依赖关系要自己管理。\n\n## 与 OpenCL 的关系\n\nSYCL 起初建立在 OpenCL 之上，执行模型和不少术语由此而来。现在的规范不再要求底层必须是 OpenCL，实现者可以选择别的后端，例如 CUDA。\n\n## 可移植的限度\n\n规范保证的是同一份代码能在不同设备上表达和运行，并不保证在每种设备上都自动达到最佳性能，针对特定架构调优仍然常见。设备代码也不能使用全部 C++ 特性。一旦调用某个后端的专有接口，程序就失去了跨后端的可移植性。\n\nSYCL 本身不是编译器。Intel 的 DPC++ 是实现之一，也是首个通过 SYCL 2020 一致性认证的编译器；选用时应查看具体实现支持哪些硬件。\n\n## 参考\n\n- [Khronos：SYCL 概览](https://www.khronos.org/sycl/)\n- [SYCL 2020 规范](https://registry.khronos.org/SYCL/specs/sycl-2020/html/sycl-2020.html)\n- [Intel：首个通过 SYCL 2020 一致性认证的编译器](https://www.intel.com/content/www/us/en/developer/articles/technical/cpp-compiler-first-khronos-sycl-2020-conformance.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://www.khronos.org/sycl/",
+  "abstraction_level": "framework_library",
+  "popular": 22
+}

@@ -1,0 +1,53 @@
+{
+  "id": "eigen-library",
+  "name": "Eigen",
+  "aliases": [
+    "Eigen C++ 线性代数库",
+    "Eigen 矩阵库",
+    "Eigen3"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "native-cpp-ecosystem",
+    "robotics-ecosystem"
+  ],
+  "domains": [
+    "scientific-computing",
+    "robotics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-data-library"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "cpp",
+      "context": "以模板头文件形式提供，除 C++ 标准库外没有其他依赖。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "template-metaprogramming",
+      "context": "借助表达式模板在编译期合并运算，省去不必要的临时矩阵。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "simd-vectorization",
+      "context": "针对 SSE、AVX、NEON 等指令集做显式向量化，不支持时退回标量代码。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "lapack",
+      "context": "可把兼容 F77 接口的 LAPACK 库设为稠密矩阵分解的后端。"
+    }
+  ],
+  "summary": "只需头文件的 C++ 模板库，提供矩阵、向量与线性求解。",
+  "description": "C++ 标准库长期没有好用的矩阵类型，自己写循环又容易既慢又错。Eigen 用模板补上了这一块：矩阵、向量、线性方程求解、矩阵分解和几何变换都写成接近数学公式的代码，在机器人、视觉和仿真项目中十分常见。\n\n## 为什么写得短却不慢\n\n写下“a + b + c”时，Eigen 并不立刻计算，而是生成一个表示整个式子的类型，等到赋值时再一次性展开成循环，这种做法叫表达式模板。它省掉中间矩阵，也便于生成 SIMD 指令。尺寸在编译期已知的小矩阵不做动态内存分配，适合频繁的位姿计算；大矩阵则注重缓存利用。需要时，还能把外部的 BLAS、LAPACK 设为后端。\n\n## 使用中的坑\n\n延迟求值也带来陷阱。用 auto 接收表达式，得到的可能是尚未计算的式子，而它引用的临时对象或许已经失效。等号两边出现同一矩阵的转置等情形，会发生别名问题，需要先显式求值。\n\n## 许可与名称\n\n自 3.1.1 版起采用 MPL 2.0，更早的版本为 LGPL 3 或更新版本。3.4 系列兼容 C++03，5.0 起要求 C++14。\n\n它的名字容易让人想到“特征值”“特征向量”（eigenvalue、eigenvector），但它是一个完整的线性代数库，求特征值只是其中一项功能。\n\n## 参考\n\n- [Eigen 项目主页](https://libeigen.gitlab.io/)\n- [Eigen 文档：惰性求值与别名](https://libeigen.gitlab.io/eigen/docs-nightly/TopicLazyEvaluation.html)\n- [Eigen 文档：使用 BLAS/LAPACK 后端](https://libeigen.gitlab.io/eigen/docs-nightly/TopicUsingBlasLapack.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://libeigen.gitlab.io/",
+  "abstraction_level": "framework_library",
+  "popular": 30
+}

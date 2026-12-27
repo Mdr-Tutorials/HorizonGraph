@@ -1,0 +1,31 @@
+{
+  "id": "move-semantics",
+  "name": "Move Semantics",
+  "aliases": [
+    "移动语义",
+    "转移语义"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "native-cpp-ecosystem",
+    "rust-ecosystem"
+  ],
+  "domains": [
+    "systems-programming",
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "programming-language-concept"
+    }
+  ],
+  "summary": "把资源从一个对象转交给另一个对象，而不复制其内容。",
+  "description": "复制一个装有百万元素的动态数组，要重新申请内存并逐个拷贝。如果原对象马上就不再使用，这些工作就是浪费。移动语义允许新对象直接接管旧对象手里的缓冲区，通常只需改写几个指针和长度字段。它还能表达“只能转交、不能复制”的资源，例如文件句柄和互斥锁的持有权。\n\nC++11 通过右值引用（写作 `T&&`）支持这一做法。类型可以定义移动构造函数和移动赋值运算符，遇到临时对象时由重载决议自动选用。std::move 本身并不移动任何东西，它只是把表达式转换成右值，让移动版本有机会被选中；如果类型没有移动操作，仍会退回复制。标准库对象被移走后处于“有效但未指定”的状态，可以重新赋值或销毁，不能假设里面还有什么。\n\nRust 的处理不同：对没有实现 Copy 的类型，赋值和传参默认就是移动，原变量随后被编译器判为不可用，继续访问会编译失败。因此 Rust 不存在 C++ 那种还能被访问的“移动后对象”。\n\n要注意，移动并不总比复制快。对整数或只含少量直接存储数据的结构体，两者开销基本相同；省下的是对堆内存等外部资源的复制。它与操作系统层面的零拷贝也不是同一概念。\n\n## 参考\n\n- [WG21 提案 N1377：A Proposal to Add Move Semantics Support to the C++ Language](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2002/n1377.htm)\n- [cppreference：std::move](https://en.cppreference.com/w/cpp/utility/move)\n- [The Rust Programming Language：What is Ownership?](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "runtime_vm",
+  "popular": 34
+}

@@ -1,0 +1,34 @@
+{
+  "id": "shift-register",
+  "name": "Shift Register",
+  "aliases": [
+    "移位寄存器",
+    "移位暂存器"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "embedded-ecosystem"
+  ],
+  "domains": [
+    "digital-design"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "digital-design-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "flip-flop",
+      "context": "由多个触发器首尾相接并共用时钟构成，每个触发器保存一位。"
+    }
+  ],
+  "summary": "由触发器串接而成、每个时钟把数据移动一位的时序电路。",
+  "description": "移位寄存器是一串首尾相连的触发器，共用同一个时钟。每来一个时钟沿，每一级都接收前一级原来的值，整串数据随之移动一位。它结构简单，却能解决一个常见问题：引脚或连线有限时，如何逐位搬运多位数据。\n\n## 串行与并行\n\n按数据进出方式可分为四类：串入串出、串入并出、并入串出和并入并出。串入并出用少数几根线换来许多输出，常用的 74HC595 芯片就是 8 位串入并出移位寄存器，单片机用它扩展输出口、驱动 LED。它在移位部分之后另设一级存储寄存器，数据全部移到位再一起更新，输出不会在移动过程中乱跳；芯片还留有串行输出，可以级联出更长的寄存器。并入串出则相反，适合把一组并行状态逐位读回。\n\n## 更多用途\n\n把某几级输出异或后送回输入端，就得到线性反馈移位寄存器。抽头选得合适时，n 级寄存器可以走遍 2ⁿ−1 个非零状态再重复，常用来产生伪随机序列；全零是例外，一旦进入便不再变化。芯片测试中的扫描链，也是把触发器临时连成移位寄存器。\n\n## 注意区分\n\n它一个周期只移动一位（或固定几位），若要在一个周期内移动任意位数，需要用多路选择器搭成的桶形移位器。编程语言里的移位运算是对数值的操作，也不等同于这种保存状态的电路。\n\n## 参考\n\n- [Texas Instruments：SNx4HC595 数据手册](https://www.ti.com/lit/ds/symlink/sn74hc595.pdf)\n- [马萨诸塞大学 CMPSCI 201 讲义：Shift Registers](https://people.cs.umass.edu/~verts/cmpsci201/spr_2004/Lecture_25_2004-04-09_Shift_Registers.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "hardware",
+  "popular": 26
+}

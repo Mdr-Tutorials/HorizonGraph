@@ -1,0 +1,36 @@
+{
+  "id": "sparse-table",
+  "name": "Sparse Table",
+  "aliases": [
+    "稀疏表",
+    "ST 表",
+    "ST表",
+    "ST 算法"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "data-structures-and-algorithms"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-structure"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dynamic-programming",
+      "context": "长度为 2 的幂的区间答案由两个减半区间的结果递推得到。"
+    }
+  ],
+  "summary": "预存所有 2 的幂长度区间的答案，用于静态区间最值查询。",
+  "description": "给定一个不再变化的数组，要反复询问任意区间的最小值。每次扫描太慢，存下所有区间的答案又需要平方级空间。稀疏表只存长度为 1、2、4、8 等 2 的幂的区间，于是每个起点只有对数个条目。\n\n## 预处理与查询\n\n用 st[i][j] 表示从 j 开始、长度为 2 的 i 次方的区间答案。它由左右两个长度减半的区间合并而来，因此可以逐层递推，总时间和空间都是 O(n log n)。\n\n查询区间最小值时，取不超过区间长度的最大 2 的幂，让一段从左端起、另一段到右端止，两段合起来恰好覆盖整个区间。中间可能有重叠，但同一个元素参与两次比较并不改变最小值，所以一次查询是 O(1)。\n\n## 哪些运算可以用\n\n允许重叠的前提是运算幂等，即 x 与自身运算仍得 x。最大值、最小值、最大公约数、按位与、按位或都满足，求和则不行，重叠部分会被算两遍；对求和仍可把区间拆成互不重叠的若干段，只是查询变为 O(log n)，此时前缀和更简单。\n\n它的主要限制是不支持高效修改，改动一个元素会牵连大量条目。数组会更新时应选线段树或树状数组。借助欧拉序，树上最近公共祖先可以转化为区间最小值问题，稀疏表因此也是求解它的常用工具。\n\n名称里的“稀疏”指只保留部分区间，与大多数元素为零的稀疏矩阵没有关系。\n\n## 参考\n\n- [cp-algorithms：Sparse Table](https://cp-algorithms.com/data_structures/sparse-table.html)\n- [OI Wiki：ST 表](https://oi-wiki.org/ds/sparse-table/)\n- [Bender 等：Lowest Common Ancestors in Trees and Directed Acyclic Graphs](https://www3.cs.stonybrook.edu/~bender/pub/JALG05-daglca.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 26
+}

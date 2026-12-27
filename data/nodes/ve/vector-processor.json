@@ -1,0 +1,42 @@
+{
+  "id": "vector-processor",
+  "name": "Vector Processor",
+  "aliases": [
+    "向量处理器",
+    "向量机",
+    "矢量处理器",
+    "Vector Machine"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "computer-architecture",
+    "high-performance-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "computer-architecture"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "simd-architecture",
+      "context": "同样是一条指令处理一组数据，但以向量寄存器和可设定的向量长度为特征。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "instruction-pipeline",
+      "context": "向量元素依次流过流水化的功能单元，稳定后每拍可产出一个结果。"
+    }
+  ],
+  "summary": "以一条指令处理一整组数据、向量长度可变的处理器。",
+  "description": "科学计算里常见的循环是对两个长数组逐元素相加。标量处理器要为每个元素重复取指、译码和判断循环；向量处理器则用一条指令说明“把这两组数相加”，由硬件依次完成，省去大量控制开销。\n\n## Cray-1 的做法\n\n1970 年代的 Cray-1 是代表性的向量机。它有 8 个向量寄存器，每个存 64 个 64 位元素，另有一个向量长度寄存器说明这次处理多少个。数据流过流水化的功能单元，每拍送出一个结果；一个单元的输出还能立即送入下一个单元，不必等整个向量算完，这叫链接（chaining）。数组超过 64 个元素时，程序按段处理。\n\n## 与定长 SIMD 扩展的区别\n\n常见的 SIMD 扩展把宽度写在指令里，换用更宽的寄存器往往要新增指令、重新编译。向量式设计让程序在运行时询问“这次能处理多少个”，再据此推进循环，同一份代码可在寄存器长度不同的机器上运行。RISC-V 的向量扩展沿用了这种思路，由 `vsetvli` 等指令设定每轮的元素个数，尾部不足一段时也不需要另写标量循环。\n\n## 适用范围\n\n向量处理要求数据量大、操作一致、元素之间没有依赖。向量很短时，启动开销会抵消收益；程序中不能向量化的部分仍按标量速度执行，并限制整体加速。它与 GPU 也有相似之处，但 GPU 主要靠成批调度大量线程来组织数据并行，编程模型不同。\n\n## 参考\n\n- [Russell（1978）：The CRAY-1 Computer System（计算机历史博物馆重印）](https://tcm.computerhistory.org/ComputerTimeline/Chap44_cray1_CS2.pdf)\n- [RISC-V 规范：\"V\" Standard Extension for Vector Operations](https://docs.riscv.org/reference/isa/v20260120/unpriv/v-st-ext.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 24
+}

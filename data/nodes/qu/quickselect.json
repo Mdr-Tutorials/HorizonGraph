@@ -1,0 +1,40 @@
+{
+  "id": "quickselect",
+  "name": "Quickselect",
+  "aliases": [
+    "快速选择",
+    "快速选择算法",
+    "Hoare 选择算法",
+    "Hoare's Selection Algorithm"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "data-structures-and-algorithms"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "algorithm"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "tony-hoare"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "randomized-algorithm",
+      "context": "随机选取枢轴，使任意输入下的期望运行时间为线性。"
+    }
+  ],
+  "summary": "借用快速排序的划分步骤，在期望线性时间内找出第 k 小的元素。",
+  "description": "想知道中位数或第 k 小的元素，不必把整个数组排好序。快速选择由 C. A. R. Hoare 提出，1961 年以“Algorithm 65: FIND”发表，做法与快速排序同源：选一个枢轴，把较小的元素移到左边、较大的移到右边，枢轴便落在它的最终名次上。\n\n此后只看名次。若枢轴正好是第 k 个，直接返回；若 k 更小就只处理左侧，否则只处理右侧。快速排序要递归两边，快速选择每次丢掉一边，随机选枢轴时期望时间因此从 O(n log n) 降为 O(n)。算法原地进行，结束后第 k 小的元素已在自己的位置上，它左边的都不大于它，右边的都不小于它，但两侧内部仍然无序。\n\n## 最坏情况\n\n如果每次选到的都是极端值，规模只减少一个元素，总时间会退化为 O(n²)。随机选枢轴能让任何固定输入都难以稳定触发这种情况；“中位数的中位数”方法能保证最坏线性时间，但常数较大。C++ 标准库的 nth_element 只承诺平均线性，典型实现采用 Introselect，即以快速选择为主、划分持续不佳时换用其他策略。\n\n若数据是持续到来的流，或不允许改动原数组，用大小为 k 的堆往往更合适。\n\n## 参考\n\n- [NIST 算法与数据结构词典：Find](https://xlinux.nist.gov/dads/HTML/find.html)\n- [Bowdoin CS231 讲义：Selection](https://tildesites.bowdoin.edu/~ltoma/teaching/cs231/2017fall/Lectures/selection.pdf)\n- [cppreference：std::nth_element](https://en.cppreference.com/w/cpp/algorithm/nth_element)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 40
+}

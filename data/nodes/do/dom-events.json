@@ -1,0 +1,45 @@
+{
+  "id": "dom-events",
+  "name": "DOM Events",
+  "aliases": [
+    "DOM 事件模型",
+    "DOM 事件",
+    "DOM Event Model",
+    "事件冒泡",
+    "事件捕获",
+    "事件委托"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "web_frontend",
+    "browser-engine-ecosystem"
+  ],
+  "domains": [
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "web-frontend-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "dom",
+      "context": "事件对象、监听器接口与派发算法都由 DOM 标准定义，传播路径也取决于节点树。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "observer-pattern",
+      "context": "页面代码先在目标上登记监听器，事件派发时再逐个回调，双方不必直接引用彼此。"
+    }
+  ],
+  "summary": "浏览器在节点树上派发点击、输入等事件并通知监听器的机制。",
+  "description": "用户点击按钮时，浏览器要回答两个问题：该通知谁，按什么顺序通知。DOM 事件模型给出了答案。脚本用 `addEventListener` 在节点上登记监听器，事件发生后浏览器沿节点树派发一个事件对象。\n\n## 三个阶段\n\n- 捕获：从最外层祖先向内走，调用登记时设了 `capture: true` 的监听器。\n- 目标：到达真正发生事件的元素。\n- 冒泡：再从内向外返回，调用其余监听器。\n\n监听器默认登记在冒泡一侧。`event.target` 是事件发生处，`event.currentTarget` 是当前正在处理它的节点。按 MDN 的说法，早年 Netscape 只有捕获、IE 只有冒泡，W3C 标准化时把两者都收了进来。\n\n## 事件委托\n\n列表有上千行时，不必给每行都加监听器，只在父元素上登记一个，靠冒泡接收事件，再从 `target` 判断点的是哪一行。之后动态插入的行也自动生效。\n\n## 容易混淆的地方\n\n`stopPropagation()` 阻止事件继续传播，`preventDefault()` 取消浏览器的默认行为（如跳转、提交表单），两者互不包含。也不是所有事件都冒泡，`focus` 就不冒泡，需要委托时改用会冒泡的 `focusin`。\n\n## 参考\n\n- [WHATWG：DOM Standard](https://dom.spec.whatwg.org/#events)\n- [MDN：Event bubbling](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Event_bubbling)\n- [MDN：Element focus event](https://developer.mozilla.org/en-US/docs/Web/API/Element/focus_event)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "official_site": "https://dom.spec.whatwg.org/#events",
+  "abstraction_level": "runtime_vm",
+  "popular": 42
+}

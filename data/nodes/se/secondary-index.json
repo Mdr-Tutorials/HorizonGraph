@@ -1,0 +1,41 @@
+{
+  "id": "secondary-index",
+  "name": "Secondary Index",
+  "aliases": [
+    "二级索引",
+    "辅助索引",
+    "非聚簇索引",
+    "非聚集索引",
+    "Non-Clustered Index"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "domains": [
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "database-indexes"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "covering-index",
+      "context": "先明白二级索引为何要回表，才能理解覆盖索引省去的是哪一步。"
+    }
+  ],
+  "summary": "聚簇索引之外、按其他列建立的索引，命中后常需再取整行数据。",
+  "description": "在 InnoDB 这类引擎里，表数据按主键组织，按其他列查找时就需要另外的索引，例如给用户表的邮箱列建索引。这类聚簇索引以外的索引称为二级索引，一张表可以有多个。\n\n## InnoDB 中的回表\n\nInnoDB 的聚簇索引在叶子节点存放整行数据。二级索引的条目只有两部分：被索引的列，以及该行的主键值。用邮箱查用户时，先在二级索引里找到主键，再拿主键到聚簇索引里取整行，第二步在中文资料里叫“回表”。\n\n由此有几个推论：\n\n- 主键越长，每个二级索引都越大，所以主键宜短。\n- 通过二级索引做大范围扫描时，回表会变成大量随机读取，优化器可能宁愿全表扫描。MySQL 的多范围读取优化会先收集并排序主键，再按序读取。\n- 查询需要的列都已在索引里，就不必回表，这样的索引对该查询而言是覆盖索引。\n\n## 与聚簇索引的关系\n\n聚簇索引决定行数据放在哪里，因此一张表只能有一个；二级索引是额外的查找路径。每增加一个，插入、删除和修改索引列时都要多维护一份结构，并非越多越好。\n\n## 各系统含义不同\n\n上面描述的是 InnoDB。PostgreSQL 的表数据单独存放在堆中，见[官方文档](https://www.postgresql.org/docs/current/indexes-index-only-scans.html)，按其定义所有索引都是二级索引。DynamoDB 的二级索引保存一份投影出来的属性，并可使用不同的分区键。阅读资料时要先确认说的是哪种系统。\n\n## 参考\n\n- [MySQL 8.4 手册：Clustered and Secondary Indexes](https://dev.mysql.com/doc/refman/8.4/en/innodb-index-types.html)\n- [MySQL 8.4 手册：Multi-Range Read Optimization](https://dev.mysql.com/doc/refman/8.4/en/mrr-optimization.html)\n- [Amazon DynamoDB 文档：二级索引](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/SecondaryIndexes.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "framework_library",
+  "popular": 36
+}

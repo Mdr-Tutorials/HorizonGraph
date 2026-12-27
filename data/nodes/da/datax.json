@@ -1,0 +1,50 @@
+{
+  "id": "datax",
+  "name": "DataX",
+  "aliases": [
+    "DataX 离线数据同步工具",
+    "阿里巴巴 DataX"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "big-data-ecosystem",
+    "jvm-ecosystem"
+  ],
+  "domains": [
+    "data-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-and-content-tool"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "alibaba"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "etl",
+      "context": "以读、写插件完成抽取和加载，并在传输途中做字段补全、过滤等转换。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "mysql",
+      "context": "内置 MySQL 的读取和写入插件，可按分表切分任务。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "maxcompute",
+      "context": "提供 MaxCompute（旧名 ODPS）的读写插件，常用于业务库入仓。"
+    }
+  ],
+  "summary": "阿里巴巴开源的异构数据源离线同步工具。",
+  "description": "有 N 种数据源要互相同步，逐对开发就得写接近 N 乘 N 条链路。DataX 把网状关系改成星形：每种数据源只需实现一个读取插件 Reader 和一个写入插件 Writer，中间由框架承接，新接入的源便能与已有各源互通。\n\n## 一次作业怎么跑\n\n用户用 JSON 描述作业，命令行启动后是单个进程。Job 按源端特点切成许多 Task，例如一百张分表对应一百个 Task；调度模块再按并发数把它们编入 TaskGroup，每组默认并发 5 个。每个 Task 内部固定是 Reader、Channel、Writer 三段线程，Channel 负责缓冲与流量控制。限速可以按通道数、记录数或字节数设置，避免把在线库拖垮。类型转换失败的“脏数据”会被识别并统计。\n\n## 能力范围\n\n官方把它定位为离线同步工具：开源版以单机多线程运行，适合定时做全量或按条件增量抽取，不是实时变更捕获工具。一次命令对应一次作业，定时执行一般交给 crontab 或外部调度系统。单机的内存和网卡限制了吞吐。\n\n## 开源版与商业版\n\n本条目讲的是采用 Apache 2.0 许可证的 GitHub 项目。阿里云 DataWorks 的数据集成是同一团队在云上的商业化产品，实时同步等功能属于后者，不能据此推断开源版也具备。\n\n## 参考\n\n- [DataX 3.0 介绍](https://github.com/alibaba/DataX/blob/master/introduction.md)\n- [DataX 源码仓库](https://github.com/alibaba/DataX)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/alibaba/DataX",
+  "abstraction_level": "application_tool",
+  "popular": 28
+}

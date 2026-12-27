@@ -1,0 +1,48 @@
+{
+  "id": "catboost",
+  "name": "CatBoost",
+  "aliases": [
+    "CatBoost 梯度提升库",
+    "Categorical Boosting"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "ai_data_science",
+    "python-ecosystem"
+  ],
+  "domains": [
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-data-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "gradient-boosting"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "decision-tree",
+      "context": "默认以每层使用同一分裂条件的对称决策树作为弱学习器。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "xgboost"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "lightgbm"
+    }
+  ],
+  "summary": "擅长处理类别特征的开源梯度提升决策树库。",
+  "description": "表格数据里常有城市、商品编号、职业这样的类别列。多数模型只接受数字，使用者得先自行编码；编码方式不当，还会把标签信息泄漏进特征。CatBoost 由 Yandex 的研究人员开发，把类别特征的处理放进了训练过程，使用者只要指明哪些列是类别即可。\n\n## 两项针对泄漏的设计\n\n- 有序的类别统计：把某个类别换算成“该类别下目标的平均情况”是有效做法，但若统计时包含样本自己的标签，训练效果会虚高。CatBoost 先随机打乱样本，每一行只用排在它前面的样本来计算。取值很少的类别，则默认使用独热编码。\n- 有序提升：普通梯度提升用同一批数据既训练模型又计算残差，会带来论文所称的“预测偏移”。有序提升借助样本排列，让每个样本的残差来自没见过它的模型。\n\n## 对称树\n\nCatBoost 默认生长对称树，即同一层的所有节点使用同一个分裂条件。这种结构比较规整，官方文档称其预测速度可比非对称树快约 10 倍，也可以按需切换成其他生长策略。\n\n## 如何看待它与同类库\n\nXGBoost、LightGBM 与它解决的是同一类问题，论文中的领先成绩来自特定数据集和当时的版本，实际选择仍应在自己的数据上比较。类别列较多时，它往往省去不少预处理；官方也明确提醒，不要提前自己做独热编码，那会影响训练速度和效果。\n\n## 参考\n\n- [Yandex Research：CatBoost 论文](https://research.yandex.com/publications/catboost-unbiased-boosting-with-categorical-features)\n- [CatBoost 文档：类别特征](https://catboost.ai/docs/en/features/categorical-features)\n- [CatBoost 文档：参数调优](https://catboost.ai/docs/en/concepts/parameter-tuning)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://catboost.ai/",
+  "abstraction_level": "framework_library",
+  "popular": 36
+}

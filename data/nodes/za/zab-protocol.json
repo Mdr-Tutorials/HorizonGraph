@@ -1,0 +1,46 @@
+{
+  "id": "zab-protocol",
+  "name": "ZooKeeper Atomic Broadcast",
+  "abbreviation": "Zab",
+  "aliases": [
+    "ZooKeeper 原子广播协议",
+    "Zab 协议"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cloud_native",
+    "big-data-ecosystem"
+  ],
+  "domains": [
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-systems"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "quorum-consensus",
+      "context": "提案须得到多数服务器落盘确认才能提交，任意两个多数派必有交集。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "leader-election",
+      "context": "崩溃恢复从选主开始，要求新领导者见过跟随者中最大的事务编号。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "tcp",
+      "context": "服务器之间依靠 TCP 连接的先进先出特性，保证提案和确认按发送次序到达。"
+    }
+  ],
+  "summary": "ZooKeeper 用来让各副本按同一顺序应用状态变更的原子广播协议。",
+  "description": "Zab 是为 ZooKeeper 设计的崩溃恢复原子广播协议，负责让集群中每台服务器以相同顺序应用相同的状态变更。论文作者为雅虎研究院的 Junqueira、Reed 与 Serafini。\n\nZooKeeper 采用主备结构：主节点执行客户端请求，把结果算成增量变更再广播。增量之间有先后依赖，少了前一个，后一个就没有意义。因此 Zab 除了要求各副本顺序一致，还要求同一主节点发出的变更按前缀生效，新主节点必须先接手前任已提交的内容，才能开始广播。\n\n## 事务编号 zxid\n\n每个提案带一个 64 位编号，高 32 位是纪元，低 32 位是计数器。每换一任领导者，纪元加一，旧领导者遗留的提案因此容易辨认。\n\n## 两个阶段\n\n- 领导者激活：选出见过最大 zxid 的服务器，让跟随者与它同步，补齐缺失的提案，并丢弃领导者从未见过的多余提案；多数派确认后才算就任。\n- 消息广播：领导者按序发出提案，跟随者写入磁盘后确认，得到多数确认即提交。它像省去了中止分支的两阶段提交，不需要等所有节点。\n\n## 边界与误解\n\n超时只影响系统能否继续推进，不影响正确性，时钟异常时服务可能停住，但不会违背保证。它也不处理节点作恶。\n\nZab 常被说成“就是 Multi-Paxos”，ZooKeeper 文档明确否认：它认为 Multi-Paxos 需要另行保证只有一个协调者，Zab 不作此假设，而是靠领导者激活来应对换届和误以为自己仍在任的旧领导者。此外，Zab 对提案之间的顺序有要求，依赖严格的先进先出通道。\n\n## 参考\n\n- [Apache ZooKeeper 3.9.3：ZooKeeper Internals](https://zookeeper.apache.org/doc/r3.9.3/zookeeperInternals.html)\n- [Zab: High-performance broadcast for primary-backup systems（PDF）](https://marcoserafini.github.io/assets/pdf/zab.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 28
+}

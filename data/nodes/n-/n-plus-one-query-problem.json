@@ -1,0 +1,37 @@
+{
+  "id": "n-plus-one-query-problem",
+  "name": "N+1 Query Problem",
+  "aliases": [
+    "N+1 查询问题",
+    "N+1 查询",
+    "N+1 问题",
+    "N+1 Selects Problem",
+    "N+1 SELECT"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "domains": [
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "anti-pattern",
+      "context": "数据访问中的一种具体反模式：先查列表，再为每一行各发一次查询。"
+    }
+  ],
+  "summary": "先查出 N 条记录、再为每条各查一次关联数据的低效访问模式。",
+  "description": "代码先取出 10 本书，再在循环里打印每本书作者的名字。看似平常，数据库却收到 11 条语句：1 条查书，10 条分别查作者。列表有多长，附加查询就有多少条，因此称为 N+1。\n\n单条语句都很快，慢查询日志里往往看不到异常，耗时主要来自一次次网络往返。开发环境只有几条数据，问题也容易潜伏到上线以后。\n\n## 为什么常见于 ORM\n\n许多对象关系映射工具默认采用惰性加载：访问 `book.author` 时才发出查询。属性访问和数据库往返写法相同，代码里看不出代价。但它不是 ORM 独有的毛病，手写循环查询、GraphQL 逐字段解析，都可能产生同样的模式。\n\n## 常见解法\n\n- 连接加载：用 JOIN 一次取回主记录与关联数据。对多个一对多关联同时连接，会让结果行数膨胀。\n- 批量加载：先取书，再用 `WHERE id IN (…)` 一次取回所有作者，总共两条语句。Rails 的 includes、SQLAlchemy 的 selectinload 可以这样做。\n- 严格模式：在意外触发惰性加载时直接报错，如 Rails 的 strict_loading，便于在测试中发现问题。\n\n判断方法是统计一次请求发出多少条 SQL，看它是否随列表长度增长。也不必把关联一律预先加载，取回用不到的数据同样是浪费。\n\n## 参考\n\n- [Rails 指南：Active Record 的 N+1 查询与预加载](https://guides.rubyonrails.org/active_record_querying.html)\n- [SQLAlchemy 2.0 文档：关系加载技术](https://docs.sqlalchemy.org/en/20/orm/queryguide/relationships.html)\n- [Hibernate 参考指南：改进性能](https://docs.redhat.com/en/documentation/red_hat_jboss_web_server/2.1/html/hibernate_core_reference_guide/chap-improving_performance)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 36
+}

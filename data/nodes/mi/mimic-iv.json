@@ -1,0 +1,48 @@
+{
+  "id": "mimic-iv",
+  "name": "MIMIC-IV",
+  "aliases": [
+    "MIMIC-IV 重症监护数据集",
+    "MIMIC 数据集",
+    "重症医学信息数据库 MIMIC-IV",
+    "Medical Information Mart for Intensive Care IV"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "medical-informatics-ecosystem",
+    "ai_data_science"
+  ],
+  "domains": [
+    "medical-informatics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "dataset"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "mit-university",
+      "context": "由麻省理工学院与贝斯以色列女执事医疗中心合作整理发布。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "clinical-data-de-identification",
+      "context": "按 HIPAA 规定去除患者标识，替换编号并整体平移日期后才开放。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ehr",
+      "context": "以医院电子健康记录与重症监护信息系统为数据来源，从中提取化验、用药、诊断和生命体征。"
+    }
+  ],
+  "summary": "来自波士顿一家医院、经去标识化的急诊与重症患者电子病历数据集。",
+  "description": "真实病历涉及隐私，研究者通常拿不到，临床机器学习的结果也就难以互相验证。MIMIC-IV 提供了一份可以申请使用的公共数据。它收录美国波士顿贝斯以色列女执事医疗中心急诊科和重症监护室患者的记录，年份范围为 2008 至 2022 年，由该院与麻省理工学院合作整理，在 PhysioNet 平台发布。\n\n## 内容怎样组织\n\n- hosp 模块取自全院电子病历：人口学信息、住院与转科、化验、微生物培养、处方与给药、诊断编码等。\n- icu 模块取自重症监护信息系统：生命体征、输液、出入量、操作等高频记录。\n\n临床文本、急诊和胸片另有单独发布的数据集，可用患者编号关联。\n\n## 时间是被改过的\n\n每位患者的日期都整体平移到未来的某个年份。同一患者内部的时间间隔是真实的，不同患者之间则不能比较先后；真实年份只给出三年一段的大致范围。忽略这一点会得出错误的流行病学结论。\n\n## 获取与局限\n\n数据不是随便下载的：需要成为 PhysioNet 认证用户，完成涉及人类数据的研究培训，并签署使用协议，不得尝试识别患者或转交他人。发布方有意没有清洗异常值，以保留临床原貌。它只来自一家医院，在上面训练出的模型换到别处未必有效，也不能直接用于诊疗。旧论文常用的 MIMIC-III 与它的结构和病例范围不同，结果不宜直接对比。\n\n## 参考\n\n- [PhysioNet：MIMIC-IV v3.1](https://physionet.org/content/mimiciv/3.1/)\n- [Johnson 等：MIMIC-IV, a freely accessible electronic health record dataset](https://pmc.ncbi.nlm.nih.gov/articles/PMC9810617/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://physionet.org/content/mimiciv/",
+  "abstraction_level": "application_tool",
+  "popular": 28
+}

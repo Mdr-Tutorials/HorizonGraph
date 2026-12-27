@@ -1,0 +1,45 @@
+{
+  "id": "pyspark",
+  "name": "PySpark",
+  "aliases": [
+    "PySpark 接口",
+    "Spark Python API"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "big-data-ecosystem",
+    "python-ecosystem"
+  ],
+  "domains": [
+    "data-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-data-library"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "apache-spark",
+      "context": "是 Spark 随项目发布的 Python API。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "python"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "arrow",
+      "context": "Pandas UDF、与 pandas 的互转，以及 4.2 起默认的普通 Python UDF，都用 Arrow 批次在 JVM 和 Python 进程间传输数据。"
+    }
+  ],
+  "summary": "Apache Spark 的 Python 接口，用 Python 编写分布式作业。",
+  "description": "Spark 的执行引擎运行在 JVM 里，而许多数据工作者习惯写 Python，PySpark 就是两者之间的那层接口。理解它的关键，是弄清一段 Python 代码究竟在哪个进程里执行。\n\n## 两侧进程\n\n驱动端有一个 Python 进程和一个 JVM，前者通过 Py4J 调用后者。写下 df.filter(...) 时，Python 只是在描述计划，过滤由 JVM 中的 Spark 引擎完成。执行器端默认也没有 Python 参与，只有用到 Python 原生函数或数据时，才会按需启动 Python 工作进程。\n\n所以内置的 DataFrame 函数与 Scala 写法共用同一套引擎，而 Python UDF 要让数据在 JVM 和 Python 之间来回序列化。从 Spark 4.2 起，普通 Python UDF 默认也用 Arrow 成批传输（此前默认用 pickle 序列化），但函数仍逐行执行；Pandas UDF 则让函数一次收到一批 pandas 对象，可以做向量化计算。\n\nSpark Connect 是另一条路径：客户端把操作转成未解析的逻辑计划，经 gRPC 发给服务器，结果以 Arrow 批次返回。此时客户端碰不到驱动端 JVM，依赖内部 Py4J 对象的旧代码无法照搬。\n\n## 常见误用\n\ntoPandas() 会把全部记录收集到驱动端，开启 Arrow 也一样，只适合小结果集。另外，PySpark 的 DataFrame 与 pandas 的同名对象不是一回事：前者惰性求值并分布在集群上，后者完整地放在单机内存里。\n\n## 参考\n\n- [PySpark 官方文档](https://spark.apache.org/docs/latest/api/python/index.html)\n- [Debugging PySpark：驱动端与执行器端的进程](https://spark.apache.org/docs/latest/api/python/development/debugging.html)\n- [Apache Arrow in PySpark](https://spark.apache.org/docs/latest/api/python/tutorial/sql/arrow_pandas.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "official_site": "https://spark.apache.org/docs/latest/api/python/index.html",
+  "abstraction_level": "framework_library",
+  "popular": 48
+}

@@ -1,0 +1,40 @@
+{
+  "id": "adaptive-bitrate-streaming",
+  "name": "Adaptive Bitrate Streaming",
+  "aliases": [
+    "自适应码率流",
+    "自适应比特率流",
+    "自适应流媒体",
+    "ABR"
+  ],
+  "abbreviation": "ABR",
+  "type": "concept",
+  "ecosystems": [
+    "web_frontend",
+    "networking_security"
+  ],
+  "domains": [
+    "multimedia-codecs",
+    "networking",
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "multimedia-codec-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "video-codec",
+      "context": "同一内容要用视频编码器预先压成多档码率与分辨率，播放端才有可切换的版本。"
+    }
+  ],
+  "summary": "把视频切片并编成多档码率，由播放器随网络状况逐段切换。",
+  "description": "自适应码率流是一种视频传输方法：同一节目预先编码成高低不同的若干档，每档再切成几秒长的片段，播放器边下载边决定下一段取哪一档。它针对的是网速波动。若全程只给一种码率，定高了会卡顿，定低了又浪费好网络。\n\n## 如何选档\n\n服务器先提供一份清单，HLS 用播放列表，MPEG-DASH 用 MPD 文件，列出各档的带宽、分辨率和片段地址。随后由客户端的选档算法做主，常见依据有两类：\n\n- 按吞吐量：用最近几段的下载速度估计可用带宽。\n- 按缓冲区：缓冲多就升档，快见底就降档。斯坦福与 Netflix 2014 年的实验表明，稳定播放阶段只看缓冲区也可行，但起播阶段仍需粗略估计带宽。\n\n算法要同时顾及画质高、少卡顿两个互相牵制的目标，频繁跳档也会影响观感，没有对所有场景都最优的策略。\n\n## 边界\n\n它描述的是机制，不是某个协议。HLS 与 MPEG-DASH 是两种具体规范，都能基于普通 HTTP 服务器工作，不需要专门的流媒体服务端。它也不同于编码器里的“可变码率”：后者是在一路码流内部按画面复杂度分配比特，前者是在多路码流之间切换。英文缩写 ABR 在音频领域还可指“平均码率”，阅读资料时要看上下文。\n\n## 参考\n\n- [RFC 8216：HTTP Live Streaming](https://datatracker.ietf.org/doc/html/rfc8216)\n- [MDN：Setting up adaptive streaming media sources](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Audio_and_video_delivery/Setting_up_adaptive_streaming_media_sources)\n- [SIGCOMM 2014：A Buffer-Based Approach to Rate Adaptation（PDF）](https://yuba.stanford.edu/~nickm/papers/sigcomm2014-video.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 38
+}

@@ -1,0 +1,42 @@
+{
+  "id": "avx-512",
+  "name": "AVX-512",
+  "aliases": [
+    "AVX-512 指令集扩展",
+    "高级向量扩展 512",
+    "Advanced Vector Extensions 512",
+    "AVX512"
+  ],
+  "type": "architecture",
+  "ecosystems": [
+    "x86-ecosystem"
+  ],
+  "domains": [
+    "computer-architecture",
+    "high-performance-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "hardware-architecture-platform"
+    },
+    {
+      "relation_type": "extends",
+      "target_id": "x86-64",
+      "context": "在原有 SSE、AVX 寄存器之上扩展出 32 个 512 位 ZMM 寄存器和 8 个掩码寄存器。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "simd-architecture",
+      "context": "单条指令可并行处理 16 个单精度或 8 个双精度浮点数，并能用掩码逐元素控制写回。"
+    }
+  ],
+  "summary": "x86 的 512 位 SIMD 指令集扩展，带有掩码寄存器。",
+  "description": "AVX-512 是 Intel 为 x86 设计的一组 512 位向量指令。一个 512 位寄存器能装下 16 个单精度浮点数、8 个双精度浮点数或 16 个 32 位整数，是 AVX/AVX2 的两倍、SSE 的四倍，主要面向科学计算、人工智能、密码学和视频处理等数据并行程度高的代码。\n\n## 从 AVX 到 AVX-512\n\nAVX 随 Sandy Bridge 架构把浮点向量加宽到 256 位；AVX2 随 Haswell 架构到来，同期加入融合乘加（FMA）。AVX-512 改变的不只是宽度：向量寄存器增至 32 个（ZMM0–ZMM31），新增 8 个掩码寄存器，让每个元素可以单独决定是否参与运算，还支持嵌入式广播和逐条指令指定舍入方式。旧的 YMM 寄存器映射到前 16 个 ZMM 的低位，已有 AVX 程序仍可运行。\n\n## 碎片化与 AVX10\n\n“支持 AVX-512”不是一个是非题。它由基础部分和许多可选子集组成，每个子集各有 CPUID 标志；按 Intel 的说法，到 Granite Rapids 一代，这类标志预计超过 20 个，软件必须逐项检测。AVX10 用递增的版本号代替零散标志，并计划让性能核与能效核使用同一套向量指令集；AVX-512 自此冻结，后续新增的向量指令只归入 AVX10。\n\n还要注意，向量变宽一倍不等于程序快一倍，内存带宽和无法向量化的部分往往先成为瓶颈。\n\n## 参考\n\n- [Intel：Intel AVX-512 Instructions](https://www.intel.com/content/www/us/en/developer/articles/technical/intel-avx-512-instructions.html)\n- [Intel：The Converged Vector ISA – AVX10 技术白皮书](https://cdrdv2-public.intel.com/849709/356368-003-intel-avx10-technical-paper.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 38
+}

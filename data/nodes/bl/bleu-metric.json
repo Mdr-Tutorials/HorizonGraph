@@ -1,0 +1,54 @@
+{
+  "id": "bleu-metric",
+  "name": "BLEU",
+  "display_primary": "BLEU",
+  "display_secondary": "双语评估替补",
+  "abbreviation": "BLEU",
+  "aliases": [
+    "双语评估替补",
+    "BLEU 分数",
+    "Bilingual Evaluation Understudy"
+  ],
+  "type": "metric",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "natural-language-processing",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "metric"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "ibm-research"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "n-gram",
+      "context": "分别统计译文与参考译文在一元到四元词组上的截断匹配精确率，再取几何平均。"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "word-error-rate",
+      "context": "原论文说明其贴近度度量仿照语音识别界的词错误率设计，并改为支持多个参考译文和合理的词序差异。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "rouge-metric",
+      "context": "同为基于重合片段的自动评测，ROUGE 偏重召回并面向摘要，BLEU 偏重精确率并面向翻译。"
+    }
+  ],
+  "summary": "用 n 元词组重合度与长度惩罚给机器译文自动打分的指标。",
+  "description": "人工评价译文准确但又慢又贵，而且无法重复使用。IBM 的 Papineni 等四人在 2002 年 ACL 会议上提出 BLEU，用程序比较译文与专业人工译文的接近程度，让开发者能频繁检验系统改动。名称里的 understudy 意为替补演员：它在人工评审不便时顶上，并不宣称取代人。\n\n计算分两步。先统计译文中的一元到四元词组有多少出现在参考译文里，同一词组的计数以参考译文中的最多出现次数为上限，防止靠重复常用词刷分；四个精确率取几何平均。再乘以简短惩罚，避免只输出几个有把握的词就得高分。两部分都在整个测试语料上汇总，而不是逐句算完再平均。\n\n分数在 0 到 1 之间，论文和工具常乘以 100 报告。它不是“正确率”：原论文里一位人类译者对照四份参考译文也只得到 0.3468，参考译文份数不同时分数不能直接比较。分词和规范化方式同样会改变结果，Post 在 2018 年测得常用设置之间可差 1.8 分，因此提出统一口径的 SacreBLEU。它只看字面重合，同义改写会被低估，也不判断事实是否译对。\n\n## 参考\n\n- [Papineni 等：BLEU 原论文（ACL 2002）](https://aclanthology.org/P02-1040/)\n- [Post：A Call for Clarity in Reporting BLEU Scores](https://aclanthology.org/W18-6319/)\n- [Jurafsky 与 Martin：Machine Translation（第 13 章）](https://web.stanford.edu/~jurafsky/slp3/13.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://aclanthology.org/P02-1040/",
+  "abstraction_level": "theoretical",
+  "popular": 30
+}

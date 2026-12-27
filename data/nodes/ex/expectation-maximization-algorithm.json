@@ -1,0 +1,47 @@
+{
+  "id": "expectation-maximization-algorithm",
+  "name": "Expectation–Maximization Algorithm",
+  "aliases": [
+    "EM 算法",
+    "期望最大化算法",
+    "期望极大算法",
+    "Expectation-Maximization"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "machine-learning",
+    "statistics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "statistical-method"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "maximum-likelihood-estimation",
+      "context": "目标是含隐变量模型的极大似然参数，每轮迭代都不降低观测数据的似然。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "bayes-theorem",
+      "context": "E 步按当前参数计算隐变量的后验分布。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "jensens-inequality",
+      "context": "借助对数的凹性为对数似然构造下界，由此说明每轮迭代似然不下降。"
+    }
+  ],
+  "summary": "在存在隐变量或缺失数据时，迭代求极大似然估计的算法。",
+  "description": "假设一批身高数据混合了两个群体，但没有记录每个人属于哪一组。知道分组，就能轻松算出各组的均值；知道各组均值，也能推断每个人更像哪一组。可两者都未知，直接最大化似然很困难。EM 算法让这两步交替进行，从一组初始参数开始逐步改进。\n\n## 两个步骤\n\n- E 步：固定参数，根据观测数据计算隐变量的后验分布，相当于给每个人一个“属于各组的概率”。\n- M 步：把这些概率当作权重，重新估计参数。\n\n从优化角度看，EM 为对数似然构造一个下界：E 步让下界在当前参数处贴紧，M 步再把它抬高，所以似然不会下降。它不需要设定学习率，也常比直接求梯度更易实现。Dempster、Laird 与 Rubin 在 1977 年的论文中给出了一般形式并使用了这个名称，文中也讨论了此前已有的特殊情形。\n\n## 局限\n\n似然不下降不等于找到全局最优，结果依赖初始值，实践中常用 k-means 初始化或多次重启。收敛也可能很慢。\n\n高斯混合模型和隐马尔可夫模型的参数学习是典型应用。它与 k-means 都在“分配”和“更新”之间交替，差别在于 EM 的分配是概率，而非非此即彼。\n\n## 参考\n\n- [Dempster、Laird 与 Rubin：Maximum Likelihood from Incomplete Data via the EM Algorithm（1977，课程存档）](https://cs.brown.edu/courses/csci1820/spring-2022/resources/Dempster_Laird_Rubin_1977.pdf)\n- [Yee Whye Teh：The Expectation Maximisation (EM) algorithm 讲义](https://www.stats.ox.ac.uk/~teh/teaching/probmodels/lecture3em.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 28
+}

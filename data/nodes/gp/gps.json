@@ -1,0 +1,49 @@
+{
+  "id": "gps",
+  "name": "Global Positioning System",
+  "abbreviation": "GPS",
+  "aliases": [
+    "全球定位系统",
+    "GPS",
+    "美国全球定位系统",
+    "NAVSTAR GPS"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "geospatial-ecosystem",
+    "hardware_iot"
+  ],
+  "domains": [
+    "geospatial-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "geospatial-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "wgs-84",
+      "context": "卫星星历与解算出的接收机位置都以 WGS 84 参考框架表达。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "clock-synchronization",
+      "context": "卫星携带原子钟并由地面控制段校正，接收机据信号收发时差推算距离。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "orbital-mechanics",
+      "context": "接收机按广播的轨道参数推算每颗卫星的坐标，然后才能解算自身位置。"
+    }
+  ],
+  "summary": "美国拥有并运行的卫星导航系统，提供定位、导航与授时。",
+  "description": "全球定位系统（GPS）是美国政府拥有的卫星导航系统，由美国太空军开发、维护和运行，民用信号在全球范围内免费开放。日常口语常把一切卫星定位都叫 GPS，严格说 GPS 只是其中一套，总称应为全球卫星导航系统（GNSS），北斗、GLONASS、伽利略是与它并列的系统。\n\n## 如何得到位置\n\n系统由空间段、控制段和用户段组成。空间段的标称星座为 24 颗工作卫星，持续广播自身位置和时间；控制段的地面站跟踪卫星、调整轨道和星钟；用户段就是各种接收机。\n\n接收机用信号的接收时刻减去发射时刻，乘以光速得到到卫星的距离。三个距离原则上可以确定空间中的一点，但普通接收机的时钟不够准，钟差也成了未知数，所以一共要解四个未知量，至少需要四颗卫星。时间误差会直接变成距离误差，光一微秒约走 300 米，这就是导航系统如此看重原子钟的原因，也使它成为电网、通信和金融系统常用的授时来源。\n\n## 精度与边界\n\n美国联邦航空管理局给出的基本服务精度约为 7 米（95% 的时间）。高楼反射、电离层延迟和遮挡都会让结果变差，厘米级测量要借助差分等增强技术。\n\n接收机只收不发，单靠 GPS 不会把位置泄露给卫星；位置共享是应用通过网络完成的。它输出的是坐标和时间，路线规划来自地图软件。\n\n## 参考\n\n- [GPS.gov：GPS](https://www.gps.gov/gps)\n- [美国联邦航空管理局：GPS How It Works](https://www.faa.gov/about/office_org/headquarters_offices/ato/service_units/techops/navservices/gnss/gps/howitworks)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "official_site": "https://www.gps.gov/",
+  "abstraction_level": "theoretical",
+  "popular": 95
+}

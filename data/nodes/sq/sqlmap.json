@@ -1,0 +1,43 @@
+{
+  "id": "sqlmap",
+  "name": "sqlmap",
+  "display_primary": "sqlmap",
+  "display_secondary": "自动化 SQL 注入测试工具",
+  "aliases": [
+    "sqlmap 自动化 SQL 注入工具",
+    "SQL 注入自动化工具"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "cybersecurity-ecosystem",
+    "python-ecosystem"
+  ],
+  "domains": [
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "security-and-network-tool"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "python",
+      "context": "以 Python 编写，运行需要 Python 2.7 或 3.x 解释器。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sql-injection",
+      "context": "自动构造并比较多种注入请求，确认参数是否会改变后端 SQL 的语义。"
+    }
+  ],
+  "summary": "开源命令行工具，自动检测并验证 Web 应用的 SQL 注入漏洞。",
+  "description": "sqlmap 是用 Python 编写的开源渗透测试工具，专门处理一类问题：Web 应用是否把用户输入直接拼进了 SQL 语句。手工验证需要针对不同数据库反复试探，sqlmap 把这一过程自动化，并能进一步评估漏洞的实际影响。\n\n## 怎样判断存在注入\n\n它向参数提交经过构造的内容，再观察响应差异。官方文档归纳的技术包括：布尔盲注，看页面在条件真假时是否不同；时间盲注，看响应是否按要求延迟；报错注入，从数据库错误信息中取回数据；联合查询，把结果并入页面输出；堆叠查询，在原语句后追加新语句；以及把子查询嵌入原语句的内联查询。确认后还会识别数据库的类型和版本，因为各家 SQL 方言不同。\n\n## 使用边界\n\n只能用于自己拥有或取得明确授权的系统。它发出的是真实攻击请求，可能产生大量流量、写入日志，甚至改动数据，生产环境中应谨慎限定范围。没有检出也不代表安全，登录状态、自定义编码或防护设备都可能让测试漏掉问题。\n\n对开发者来说，真正的修复不是屏蔽 sqlmap 的特征，而是使用参数化查询，并让数据库账号只拥有必要权限。\n\n## 参考\n\n- [sqlmap 官网](https://sqlmap.org/)\n- [sqlmap Wiki：Techniques](https://github.com/sqlmapproject/sqlmap/wiki/Techniques)\n- [Kali Linux Tools：sqlmap](https://www.kali.org/tools/sqlmap/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://sqlmap.org/",
+  "abstraction_level": "application_tool",
+  "popular": 32
+}

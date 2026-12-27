@@ -1,0 +1,36 @@
+{
+  "id": "qr-decomposition",
+  "name": "QR Decomposition",
+  "aliases": [
+    "QR 分解",
+    "正交三角分解",
+    "QR Factorization"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "mathematics",
+    "scientific-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "mathematical-foundations"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "inner-product",
+      "context": "Q 的各列在内积意义下两两正交且长度为 1，Gram–Schmidt 过程用内积逐列消去投影。"
+    }
+  ],
+  "summary": "把矩阵写成正交矩阵与上三角矩阵的乘积。",
+  "description": "一组向量如果彼此几乎平行，用它们当坐标轴计算很容易放大误差。QR 分解把矩阵 A 的列换成一组互相垂直的单位向量，记在 Q 中；原来的列如何由这些向量组合出来，记在上三角矩阵 R 中，于是 A=QR。\n\n对 m 行 n 列（m 不小于 n）的矩阵，完整形式的 Q 是 m×m，精简形式只保留前 n 列，R 相应为 n×n。A 列满秩并规定 R 的对角元为正时，精简分解是唯一的，否则某列与对应行可以同时变号。\n\n计算方法有三类。Gram–Schmidt 最直观，但在浮点运算中得到的列可能明显不再正交，改进版本有所好转；Householder 反射是处理一般稠密矩阵的首选；Givens 旋转每次只消去一个元素，适合本来就有许多零的矩阵。LAPACK 不直接生成 Q，而是保存反射向量，需要时再作用到其他矩阵上。\n\n正交变换不改变向量长度，所以最小二乘问题可以化为解上三角方程组，避免了计算 A^T·A 时条件数被平方。名称中的 Q、R 只是矩阵记号，与二维码 QR Code 无关；求特征值的“QR 算法”则是反复使用这种分解的迭代方法，两者不是一回事。\n\n## 参考\n\n- [Nick Higham：What Is a QR Factorization?](https://nhigham.com/2020/11/10/what-is-a-qr-factorization/)\n- [LAPACK Users’ Guide：QR Factorization](https://netlib.org/lapack/lug/node40.html)\n- [NumPy：numpy.linalg.qr](https://numpy.org/doc/stable/reference/generated/numpy.linalg.qr.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 35
+}

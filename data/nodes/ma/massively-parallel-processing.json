@@ -1,0 +1,45 @@
+{
+  "id": "massively-parallel-processing",
+  "name": "Massively Parallel Processing",
+  "abbreviation": "MPP",
+  "aliases": [
+    "大规模并行处理",
+    "MPP",
+    "MPP 架构",
+    "大规模并行处理架构"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "big-data-ecosystem",
+    "database-ecosystem"
+  ],
+  "domains": [
+    "databases",
+    "data-engineering",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-architecture"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "shared-nothing-architecture",
+      "context": "典型实现让每个节点使用自己的处理器、内存和磁盘，只通过网络协作。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "data-shuffle",
+      "context": "连接或分组所需的行不在同一节点时，要先在节点间重新分布数据再计算。"
+    }
+  ],
+  "summary": "把一条查询拆给许多节点同时执行的分析型数据库架构。",
+  "description": "大规模并行处理（MPP）是分析型数据库和数据仓库常用的架构：把数据分布到许多节点，一条查询到来时，各节点同时处理自己手里的那部分，最后汇总结果。它要解决的是单机扫描和聚合大量数据太慢的问题。\n\n## 一条查询的执行过程\n\n客户端连接协调节点（不同产品称为 leader、coordinator 或 control 节点）。它解析 SQL、生成并行计划并下发；计算节点扫描本地数据，做过滤和局部聚合；需要连接或分组的行如果分散在不同节点，就先通过网络重新分布；最后由协调节点合并输出。\n\n因此，数据怎样分布非常关键。按经常连接的列做哈希分布，可以让相关的行落在同一节点，减少网络传输；分布不均则会让整条查询等待最慢的节点。\n\n## 几点辨析\n\n- MPP 与无共享架构经常被当作同义词，但侧重点不同：前者强调一条查询并行执行，后者描述资源如何划分。如今一些产品把数据放在共享的云存储上，计算仍以 MPP 方式进行，Azure Synapse 的专用 SQL 池就是一例。\n- 它优化的是大查询的完成时间，不等于能承受大量并发的小查询。\n- 增加节点并不保证线性加速，数据倾斜、网络交换和协调开销都会抵消收益。\n\n在超级计算领域，MPP 也指由大量处理器节点组成的并行计算机，与这里的数据库语境不同。\n\n## 参考\n\n- [Broadcom TechDocs：About the Greenplum Architecture](https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/7/greenplum-database/admin_guide-intro-arch_overview.html)\n- [Microsoft Learn：Dedicated SQL pool architecture](https://learn.microsoft.com/en-us/azure/synapse-analytics/sql-data-warehouse/massively-parallel-processing-mpp-architecture)\n- [AWS 文档：Amazon Redshift Performance](https://docs.aws.amazon.com/redshift/latest/dg/c_challenges_achieving_high_performance_queries.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 40
+}

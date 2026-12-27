@@ -1,0 +1,37 @@
+{
+  "id": "tri-color-marking",
+  "name": "Tri-color Marking",
+  "aliases": [
+    "三色标记法",
+    "三色标记",
+    "三色抽象",
+    "Tricolor Marking"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes",
+    "go-ecosystem"
+  ],
+  "domains": [
+    "programming-languages",
+    "systems-programming"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-mechanism"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "garbage-collection"
+    }
+  ],
+  "summary": "用白、灰、黑三种状态记录标记进度，使垃圾回收可与程序交替或并发进行。",
+  "description": "标记可达对象时，如果中途让应用程序继续运行，对象之间的引用就会一边被扫描一边被修改。三色标记给每个对象一个进度状态，使人能够说清楚此刻扫描到了哪里，以及什么样的修改会造成漏标。\n\n## 三种颜色\n\n白色表示尚未发现，灰色表示已发现但其引用还没扫描完，黑色表示自身和直接引用都已处理。开始时全部为白，根集合先变灰；回收器不断取出灰色对象，把它指向的白色对象变灰，再将它变黑。没有灰色对象时，剩下的白色对象就是垃圾。\n\n## 不变式与写屏障\n\n危险在于：应用把一个白色对象的引用存进黑色对象，又删掉了通往它的其他路径，回收器便再也看不到它，活对象会被误回收。强不变式禁止黑色对象直接指向白色对象；弱不变式允许这种指向，但要求该白色对象仍能从某个灰色对象沿白色路径到达。\n\n写屏障是编译器在指针写入处插入的一小段代码，负责维持不变式。Dijkstra 式插入屏障把新写入的目标变灰，Yuasa 式删除屏障把被覆盖的旧目标变灰。Go 的混合写屏障提案把两者结合，以避免在标记结束时暂停程序重新扫描所有协程栈。\n\n这里的写屏障与约束内存访问次序的 CPU 内存屏障不是一回事。并发标记也有代价：回收期间新死亡的对象可能要等下一轮才被清除，屏障还会增加写指针的成本。\n\n## 参考\n\n- [Memory Management Glossary：tri-color marking](https://www.memorymanagement.org/glossary/t.html)\n- [Go 提案 17503：Eliminate STW stack re-scanning](https://go.googlesource.com/proposal/+/master/design/17503-eliminate-rescan.md)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "runtime_vm",
+  "popular": 38
+}

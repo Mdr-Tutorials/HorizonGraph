@@ -1,0 +1,43 @@
+{
+  "id": "tcc-transaction",
+  "name": "Try-Confirm-Cancel",
+  "abbreviation": "TCC",
+  "aliases": [
+    "TCC 补偿事务",
+    "TCC 事务",
+    "TCC 模式",
+    "Try-Confirm/Cancel"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cloud_native",
+    "jvm-ecosystem"
+  ],
+  "domains": [
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-systems"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "distributed-transaction",
+      "context": "把两阶段的准备、提交与回滚都交给业务代码实现，是应用层的分布式事务方案。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "idempotency",
+      "context": "确认与取消可能因超时被重复调用，参与方必须保证多次执行与一次执行效果相同。"
+    }
+  ],
+  "summary": "把业务拆成预留、确认、取消三个操作的应用层分布式事务模式。",
+  "description": "Try-Confirm-Cancel 把一次跨服务的业务操作拆成三个由开发者自己编写的接口。Try 检查并预留资源，例如把 100 元从可用余额转为冻结；所有参与方都预留成功后，协调者调用 Confirm，真正扣掉冻结款；只要有一方失败，就调用 Cancel 释放预留。\n\n它的骨架与两阶段提交相同，区别在于预留发生在业务层。Try 会直接提交本地事务，不必让数据库锁一直等到全局事务结束，也不要求底层存储支持分布式事务。代价是侵入性强，每个参与服务都要设计“中间状态”。\n\n## 三个经典异常\n\n网络会丢包、延迟和重发，实现时必须处理：\n\n- 幂等：协调者没收到响应就会重试，Confirm 与 Cancel 可能执行多次，结果不能叠加。\n- 空回滚：Try 因故障从未执行，Cancel 却先到了，此时应识别“没有可释放的东西”并正常返回。\n- 悬挂：Cancel 已经执行完，迟到的 Try 才到达并成功预留，这笔资源再也没人释放，所以要拒绝它。\n\n常见办法是为每个分支事务记一行状态。Seata 从 1.5.1 版起用一张事务控制表统一解决这三个问题：空回滚时先插入一条记录，迟到的 Try 再插入就会主键冲突而失败。\n\n## 适用范围\n\n余额、库存、座位等可以“先占住”的资源适合；发短信这类无法预留的动作不适合。“TCC”也是 Tiny C 编译器和一种类内聚度量的缩写，彼此无关。\n\n## 参考\n\n- [Apache Seata：TCC 模式](https://seata.apache.org/zh-cn/docs/user/mode/tcc/)\n- [Apache Seata 博客：TCC 模式的幂等、悬挂和空回滚问题](https://seata.apache.org/zh-cn/blog/seata-tcc-fence/)\n- [Enterprise Integration Patterns：Tentative Operation](https://www.enterpriseintegrationpatterns.com/patterns/conversation/TryConfirmCancel.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 38
+}

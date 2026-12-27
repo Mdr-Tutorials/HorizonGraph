@@ -1,0 +1,55 @@
+{
+  "id": "jfrog-artifactory",
+  "name": "JFrog Artifactory",
+  "display_primary": "Artifactory",
+  "display_secondary": "JFrog 制品仓库",
+  "aliases": [
+    "Artifactory 制品仓库",
+    "Artifactory",
+    "JFrog 制品库"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "devops_tooling",
+    "cicd-ecosystem"
+  ],
+  "domains": [
+    "software-supply-chain",
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cloud-and-infra-service"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "container-registry",
+      "context": "可建立 Docker 与 OCI 类型的仓库，向容器客户端提供镜像推送和拉取。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "maven",
+      "context": "Artifactory 支持 Maven 仓库格式，Maven 构建时从 Artifactory 解析依赖，并把构件发布到其中。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "npm",
+      "context": "可代理公共 npm 源，也可存放企业内部的 npm 包。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "sonatype-nexus-repository",
+      "context": "两者都是企业自建的多格式制品仓库，常被放在一起选型。"
+    }
+  ],
+  "summary": "JFrog 公司的通用制品仓库，集中存储、代理与分发各类软件包。",
+  "description": "公司里的构建每天要从 Maven、npm、PyPI 等公共源下载依赖，又要存放自己编出来的安装包和镜像。如果每台机器都直接访问外网，外部服务一出故障，构建就跟着失败，也说不清某个版本用过哪些包。Artifactory 把这些制品集中到一处管理。\n\n## 四类仓库\n\n本地仓库存放组织自己产出的制品。远程仓库是外部源的缓存代理，取过的包会留在本地。虚拟仓库把多个本地和远程仓库合并到一个地址下，开发者只需配置这一个入口。联邦仓库则在不同站点之间互相同步。\n\n每个仓库在创建时要选定一种包类型，之后不能更改，系统据此建立索引和元数据。支持的类型包括 Maven、npm、PyPI、NuGet、Docker、Helm、Cargo、Debian 等，另有不限格式的 Generic 仓库。它还能收集构建信息，把产物与产生它的那次构建对应起来。\n\n## 产品与公司\n\n开发者 JFrog 成立于 2008 年，公司就是围绕这款工具建立的，如今还提供安全扫描、分发等配套产品。Artifactory 以商业产品为主，有云端和自行部署两种方式，另有功能较少的开源版 Artifactory OSS。\n\n它保存的是构建产物，不是源代码，因而与 Git 仓库互为补充。集中代理也不会让依赖自动变得安全：恶意包同样会被缓存下来，仍需要访问控制、漏洞扫描和准入策略。\n\n## 参考\n\n- [JFrog Docs：Get Started with Repositories](https://docs.jfrog.com/artifactory/docs/repository-management-overview)\n- [JFrog Docs：Supported Package Types](https://docs.jfrog.com/artifactory/docs/supported-package-types)\n- [About JFrog](https://jfrog.com/about/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://jfrog.com/artifactory/",
+  "abstraction_level": "application_tool",
+  "popular": 40
+}

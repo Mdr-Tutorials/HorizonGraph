@@ -1,0 +1,83 @@
+{
+  "id": "gdb",
+  "name": "GDB",
+  "aliases": [
+    "GNU 调试器",
+    "GNU Debugger",
+    "GNU Project Debugger"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "linux-gnu-ecosystem",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "developer-environments",
+    "language-tooling",
+    "systems-programming"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ide-and-editor"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "debugger",
+      "context": "提供断点、单步、查看与修改变量、检查调用栈等源码级调试能力。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "debug-adapter-protocol",
+      "context": "编译时带有 Python 支持的 GDB 可用 dap 解释器模式启动，供编辑器和 IDE 直接连接。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "richard-stallman"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "gnu-project",
+      "context": "是 GNU 计划的调试器，以自由软件形式由社区共同维护。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "lldb",
+      "context": "两者都是原生程序的源码级调试器，LLDB 官方还专门提供了从 GDB 命令到自身命令的对照表。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "valgrind",
+      "context": "Valgrind 内置 gdbserver，可让 GDB 连接正在 Valgrind 下运行的程序进行调试。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dwarf-debug-format",
+      "context": "读取可执行文件中的 DWARF 信息，把地址对应到源码行并解析变量位置。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "j-link",
+      "context": "J-Link 探针配套的 J-Link GDB Server 以 GDB 远程协议接受连接，再把命令转给探针。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "openocd",
+      "context": "OpenOCD 实现 gdbserver 远程协议，GDB 连接后即可对芯片断点、单步和下载程序。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "pwntools",
+      "context": "pwntools 的 pwnlib.gdb 模块可启动或附加目标进程，并把调试脚本交给 GDB 执行。"
+    }
+  ],
+  "summary": "GNU 计划的命令行调试器，常用于 C、C++ 等原生程序。",
+  "description": "GDB 让人看到另一个程序运行时内部发生了什么，或者它崩溃那一刻正在做什么。段错误、死循环、变量被意外改写这类问题，靠打印日志往往要反复重编译，用调试器则可以停在现场直接查看。\n\n## 四类操作\n\n官方文档把功能归为四类：带着指定参数和环境启动程序；在满足条件时停下来；停下后检查调用栈、变量、内存和寄存器；修改程序状态再继续，以便试验修复是否有效。常用命令如 `break`、`run`、`next`、`step`、`backtrace`、`print` 大致对应这些动作。\n\n被调试的程序可以在本机，也可以在另一台机器或模拟器上。远程调试时，目标机上运行体积较小的 gdbserver，通过串口或 TCP 与主机上的 GDB 通信，嵌入式开发常这样做。部分目标环境还支持反向执行，把程序“倒回”到出错之前。\n\n## 使用前提\n\n想按源码行号和变量名调试，编译时要保留调试信息，GCC 与 Clang 都用 `-g` 选项；缺少它时通常只能看汇编和地址。GDB 支持 C、C++、Rust、Go、Fortran 等语言，但支持程度不一，例如手册注明 D 和 Modula-2 只是部分支持。它负责观察和控制进程，不会自动指出错误原因。Richard Stallman 是 GDB 的最初作者。\n\n## 参考\n\n- [GDB 官网](https://sourceware.org/gdb/)\n- [Debugging with GDB：Contributors](https://sourceware.org/gdb/current/onlinedocs/gdb.html/Contributors.html)\n- [Debugging with GDB：Interpreters](https://sourceware.org/gdb/current/onlinedocs/gdb.html/Interpreters.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "official_site": "https://sourceware.org/gdb/",
+  "abstraction_level": "application_tool",
+  "popular": 56
+}

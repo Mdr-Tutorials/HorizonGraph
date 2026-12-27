@@ -1,0 +1,33 @@
+{
+  "id": "materialized-view",
+  "name": "Materialized View",
+  "abbreviation": "MV",
+  "aliases": [
+    "物化视图",
+    "实体化视图",
+    "具体化视图"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem",
+    "big-data-ecosystem"
+  ],
+  "domains": [
+    "databases",
+    "data-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-concept"
+    }
+  ],
+  "summary": "把查询结果实际存储下来的视图，用存储和刷新成本换取读取速度。",
+  "description": "一张报表每次打开都要对上亿行明细分组求和，而昨天之前的数据早已不变，重复计算就成了浪费。物化视图把查询结果像表一样存下来，之后直接读取结果。普通视图只保存定义，每次现算；物化视图两者都保存，因此能重新生成数据，也能在上面建索引。\n\n## 新旧程度\n\n代价是结果可能落后于基表，各系统的刷新方式差别很大：\n\n- 手动全量：PostgreSQL 执行 REFRESH MATERIALIZED VIEW 时重新计算；加上 CONCURRENTLY 可以不阻塞读取，但要求视图上有合适的唯一索引。\n- 增量刷新：Oracle 的快速刷新只处理基表自上次以来的变化，但要求查询写法和辅助日志满足一定条件。\n- 写入时计算：ClickHouse 的增量物化视图更像插入触发器，只处理新写入的数据块，再把结果写进目标表。\n\n所以看到这个词时，要先问清具体产品的更新语义。\n\n## 查询改写\n\n有些优化器会自动利用它。Oracle 能识别出针对明细表的查询可以由已有的物化视图回答，并透明地改写，应用无须改动 SQL。\n\n## 与缓存的区别\n\n应用层缓存由程序决定存什么、何时失效；物化视图由数据库依据定义维护，可以用 SQL 继续查询。基表更新频繁而读取很少时，维护成本可能超过节省的时间。\n\n## 参考\n\n- [PostgreSQL 文档：REFRESH MATERIALIZED VIEW](https://www.postgresql.org/docs/current/sql-refreshmaterializedview.html)\n- [Oracle 数据仓库指南：物化视图基础](https://docs.oracle.com/en/database/oracle/oracle-database/19/dwhsg/basic-materialized-views.html)\n- [ClickHouse 文档：增量物化视图](https://clickhouse.com/docs/materialized-view/incremental-materialized-view)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 34
+}

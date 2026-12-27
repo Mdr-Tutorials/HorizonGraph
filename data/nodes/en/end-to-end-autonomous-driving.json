@@ -1,0 +1,48 @@
+{
+  "id": "end-to-end-autonomous-driving",
+  "name": "End-to-End Autonomous Driving",
+  "aliases": [
+    "端到端自动驾驶",
+    "端到端智能驾驶",
+    "End-to-End Driving",
+    "E2E 自动驾驶"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "robotics-ecosystem"
+  ],
+  "domains": [
+    "autonomous-driving",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "autonomous-driving-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "autonomous-driving",
+      "context": "以学习式模型贯通感知到规划，是自动驾驶系统的一类技术路线。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "imitation-learning",
+      "context": "以人类或专家的驾驶示范为监督，学习从观测到行驶动作的映射。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "reinforcement-learning",
+      "context": "通过与环境交互得到的奖励学习驾驶策略，多在仿真中进行。"
+    }
+  ],
+  "summary": "用可联合训练的模型把传感器输入映射为行驶轨迹或控制量的方案。",
+  "description": "端到端自动驾驶以原始传感器数据为输入，直接产生车辆的行驶轨迹或油门、制动、转向等控制量，并让中间环节围绕最终的驾驶目标共同优化。\n\n## 与模块化方案的差别\n\n传统的模块化系统把检测、预测、规划等任务分开开发。这样便于解释和排错，但各模块的优化目标并不一致：检测追求平均精度，规划追求安全和舒适，上游指标提高不一定让车开得更好。端到端方案让感知和规划联合优化，代价是内部决策更难解释，安全性也更难保证。\n\n两者并非非此即彼。UniAD 把跟踪、建图、预测、规划等任务放进同一个网络，并用统一的查询接口衔接，保留了可以查看的中间结果。所以“端到端”不等于“没有任何中间表示的黑箱”。\n\n## 训练与评测\n\n这个思路可以追溯到 1988 年的 ALVINN，它用小型神经网络根据摄像头和激光测距仪输入生成转向。目前的方法大体分为模仿学习和强化学习。模仿学习会遇到协变量偏移，即模型驶入示范数据没有覆盖的状态；也可能出现因果混淆，即依赖虚假的相关性。\n\n开环评测只比较模型输出与录制的专家行为，闭环评测则让模型的动作真正影响后续场景，两类成绩不能互换。此外，端到端描述的是技术架构，与自动化等级无关，采用它的系统仍可能需要驾驶员全程监督。\n\n## 参考\n\n- [End-to-end Autonomous Driving: Challenges and Frontiers](https://arxiv.org/abs/2306.16927)\n- [Planning-oriented Autonomous Driving（UniAD）](https://arxiv.org/abs/2212.10156)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 52
+}

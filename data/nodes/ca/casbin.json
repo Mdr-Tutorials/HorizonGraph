@@ -1,0 +1,56 @@
+{
+  "id": "casbin",
+  "name": "Casbin",
+  "aliases": [
+    "Casbin 访问控制库",
+    "Apache Casbin"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "go-ecosystem",
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "general-utility-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "rbac",
+      "context": "内置用户与角色、角色与角色的继承关系，并提供专门的 RBAC 接口。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "abac",
+      "context": "匹配器可直接读取请求主体和资源的属性来判断是否放行。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "acl",
+      "context": "最简单的模型就是逐条列出谁能对什么对象做什么操作。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "apache-software-foundation",
+      "context": "2026 年 2 月进入 Apache 孵化器，目前仍是孵化项目，尚未成为顶级项目。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "open-policy-agent",
+      "context": "同为开源授权方案：Casbin 以库的形式嵌入应用、规则存成数据，OPA 则是使用 Rego 的通用策略引擎。"
+    }
+  ],
+  "summary": "把访问控制模型写在配置中、支持多种语言的开源授权库。",
+  "description": "Casbin 是嵌入应用进程的授权库，负责回答“某个主体能不能对某个资源做某个操作”。很多项目起初把权限判断写成散落各处的条件语句，需求从简单名单变成角色、再变成属性条件时，就要改动大量代码。Casbin 把判断逻辑抽到模型文件，把具体规则放到策略数据里。\n\n模型文件采用 PERM 结构，由四部分组成：请求定义规定传入哪些参数，策略定义规定规则有哪些字段，匹配器描述请求怎样与规则对应，效果则决定多条规则同时命中时如何得出结论，例如“至少一条允许且没有拒绝”。改动模型文件，就能在 ACL、RBAC、ABAC 等方式之间切换或组合。策略可以存文件，也可以通过适配器放进数据库，运行时由 Enforcer 做判断。\n\n## 它不做什么\n\nCasbin 不负责登录认证，不保存或校验密码，也不管理用户名单；它只维护用户与角色的对应关系。除 Go 版本外，还有 Java、Node.js、Python、PHP、.NET、Rust 等实现，但官方功能表显示各语言的支持程度并不完全一致，选用前应核对。项目现处于 Apache 孵化阶段，这一状态说明治理仍在过渡，不直接代表代码成熟与否。\n\n## 参考\n\n- [Apache Casbin：Overview](https://casbin.apache.org/docs/overview/)\n- [Apache Casbin：How It Works](https://casbin.apache.org/docs/how-it-works/)\n- [Apache Incubator：Casbin 孵化状态](https://incubator.apache.org/projects/casbin.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://casbin.apache.org/",
+  "abstraction_level": "framework_library",
+  "popular": 36
+}

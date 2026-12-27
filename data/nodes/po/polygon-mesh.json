@@ -1,0 +1,56 @@
+{
+  "id": "polygon-mesh",
+  "name": "Polygon Mesh",
+  "aliases": [
+    "多边形网格",
+    "多边形网格模型",
+    "Polygonal Mesh"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "graphics_gaming"
+  ],
+  "domains": [
+    "graphics",
+    "digital-content-creation"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "digital-content-concept"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "polygon-modeling",
+      "context": "先认识顶点、边、面与拓扑，才能理解挤出、倒角、布线等建模操作改变了什么。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "mesh-optimization",
+      "context": "减面、顶点缓存重排等优化都直接作用于网格的顶点与索引数据。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "uv-mapping",
+      "context": "展开 UV 要沿网格的边切开接缝，并给各面的角点指定二维坐标。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "back-face-culling",
+      "context": "面的正反由网格中顶点的排列顺序决定，绕序不一致的模型会被错误剔除。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "signed-distance-function",
+      "context": "符号距离函数用标量场的零值面隐式表示形状，不像多边形网格那样显式列出顶点与面片。"
+    }
+  ],
+  "summary": "用顶点、边和面及其连接关系表示三维物体表面的数据结构。",
+  "description": "三维软件里的角色、房屋和道具，多数是一张由小平面拼成的“壳”。多边形网格就是这张壳的数据表示：顶点给出空间位置，边连接两个顶点，面由三条或更多的边围成。面可以是三角形、四边形，也可以是边数更多的 n 边形。\n\n## 几何与拓扑\n\n网格包含两类信息。几何是顶点坐标；拓扑是谁与谁相连。只移动顶点，物体变形而拓扑不变；切一刀或焊接两个点，拓扑就变了。\n\n最省事的存法是“顶点数组加面的索引表”，适合传给 GPU，但要查询“某条边两侧是哪两个面”就得额外搜索。几何处理常改用半边结构，CGAL 的 Surface_mesh 即是一例：每条边拆成方向相反的两条半边，沿着它们可以直接走访相邻的点和面。\n\n## 三角形与四边形\n\n三角形的三个顶点必然共面，计算简单，GPU 光栅化处理的也是三角形。四边形更容易随动画和细分曲面平顺变形，所以制作阶段常保留四边形，交付前再三角化。\n\n## 不要混同\n\n网格只描述表面，本身不保证封闭，也不说明内部是什么。有限元等仿真使用的计算网格划分的是求解区域，常含体单元，并对单元质量有要求。至于用挤出、切分等操作把网格做出来的过程，则称为多边形建模。\n\n## 参考\n\n- [Blender 手册：Mesh Structure](https://docs.blender.org/manual/en/latest/modeling/meshes/structure.html)\n- [CGAL：Surface Mesh 用户手册](https://doc.cgal.org/latest/Surface_mesh/index.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 46
+}

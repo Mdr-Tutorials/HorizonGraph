@@ -1,0 +1,58 @@
+{
+  "id": "azure-cosmos-db",
+  "name": "Azure Cosmos DB",
+  "aliases": [
+    "Cosmos DB 多模型数据库",
+    "Cosmos DB",
+    "CosmosDB",
+    "微软 Cosmos DB"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "database-ecosystem",
+    "public-cloud-ecosystem"
+  ],
+  "domains": [
+    "databases",
+    "cloud-infrastructure"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-product"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "azure",
+      "context": "作为 Azure 的托管数据库服务提供，账户、区域与计费都依附于该云平台。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "microsoft"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "document-database",
+      "context": "其 NoSQL 接口以 JSON 文档为数据项，可用类 SQL 语法查询并自动建立索引。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "diskann",
+      "context": "内置向量检索提供基于 DiskANN 的索引类型，把嵌入向量与业务数据存放在一起查询。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "dynamodb",
+      "context": "两者都是云厂商全托管、按分区键水平扩展的 NoSQL 服务，选型常取决于所在云平台。"
+    }
+  ],
+  "summary": "微软 Azure 上全托管的分布式 NoSQL 与向量数据库。",
+  "description": "Azure Cosmos DB 是微软在 Azure 上提供的全托管分布式数据库。它要解决的是应用跨地区运行时的数据访问问题：开发者为账户选择若干区域，数据由服务自动复制，用户就近读取，也可以开启多区域写入。\n\n## 多种接口\n\n除原生的 NoSQL（JSON 文档）接口外，它还提供兼容 MongoDB、Apache Cassandra、Apache Gremlin 和 Table 的接口，分别对应文档、宽列、图和键值等用法。每种接口有自己的数据模型和协议，“多模型”并不表示同一份数据可以随意用任一种接口读写。\n\n## 分区、计费与一致性\n\n数据项按分区键归入逻辑分区，键选得不均匀会造成热点，因此分区键是建模时最重要的决定之一。读写和查询的开销统一折算成请求单元（RU），吞吐量按每秒 RU 配置，也可以选择自动缩放或无服务器模式。\n\n一致性从强到弱分为五级：强一致、有界过期、会话、一致前缀和最终一致。越强的级别越容易编程，但跨区域写入延迟更高；微软文档用 PACELC 定理解释这一取舍。\n\n## 同名区分\n\n它与区块链领域的 Cosmos 跨链网络没有关系，只是名称相近。\n\n## 参考\n\n- [Microsoft Learn：Azure Cosmos DB 概览](https://learn.microsoft.com/en-us/azure/cosmos-db/overview)\n- [Microsoft Learn：Consistency level choices](https://learn.microsoft.com/en-us/azure/cosmos-db/consistency-levels)\n- [Microsoft Learn：Partitioning and horizontal scaling](https://learn.microsoft.com/en-us/azure/cosmos-db/partitioning)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://learn.microsoft.com/en-us/azure/cosmos-db/",
+  "abstraction_level": "application_tool",
+  "popular": 45
+}

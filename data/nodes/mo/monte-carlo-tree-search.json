@@ -1,0 +1,46 @@
+{
+  "id": "monte-carlo-tree-search",
+  "name": "Monte Carlo Tree Search",
+  "abbreviation": "MCTS",
+  "aliases": [
+    "蒙特卡洛树搜索",
+    "蒙特卡罗树搜索"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "reinforcement-learning",
+    "data-structures-and-algorithms"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "algorithm"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "monte-carlo-method",
+      "context": "用大量随机对局结果的平均值估计某个局面或动作的好坏，不必预先写好评估函数。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "multi-armed-bandit",
+      "context": "UCT 把每个节点上的动作选择看作一次多臂老虎机决策，用置信上界平衡已知好动作与少试过的动作。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "upper-confidence-bound",
+      "context": "UCT 变体在选择阶段把每个节点的子节点当作赌臂，用置信上界决定继续展开哪一支。"
+    }
+  ],
+  "summary": "用随机模拟评估走法，并逐步扩展有希望分支的树搜索算法。",
+  "description": "蒙特卡洛树搜索用于在庞大的决策树里挑出下一步。围棋这类游戏分支太多，不可能把后续走法全部算完，也很难手写一个可靠的局面评分公式。MCTS 换了个思路：从当前局面反复模拟，用结果统计来判断哪条路更值得深入。\n\n## 每轮四步\n\n选择：从根节点出发，按某种规则沿已有的树往下走。扩展：走到边界时加入一个新节点。模拟：从新节点开始随机走到终局。回传：把结果沿路径写回各节点的统计量。如此循环，直到时间或次数用完，再选统计上最好的动作。因此它可以随时停下并给出当前答案。\n\n## 如何分配尝试\n\n只走目前最好的分支会错过更好的选择，平均分配又太浪费。最常见的 UCT 规则给每个动作的平均得分加上一个“试得越少加得越多”的奖励，于是搜索树会不均匀地向有希望的方向生长。算法的早期形式来自 2006 年 Coulom 以及 Kocsis 与 Szepesvári 的工作。\n\n## 边界\n\n它需要能够模拟环境的规则或模型。在奖励稀疏或算力不足时，基本版本往往表现不佳。AlphaGo 用神经网络指导选择与评估，是它的重要改造；AlphaGo Zero 更是取消了随机模拟到终局这一步。另外，这里的“回传”只是更新统计量，和神经网络的反向传播不是一回事。\n\n## 参考\n\n- [Świechowski 等：Monte Carlo Tree Search: A Review of Recent Modifications and Applications](https://arxiv.org/abs/2103.04931)\n- [Sutton 与 Barto：Reinforcement Learning: An Introduction（第 2 版，全文可下载） 第 8、16 章](http://incompleteideas.net/book/the-book-2nd.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 50
+}

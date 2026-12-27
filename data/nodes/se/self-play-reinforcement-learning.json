@@ -1,0 +1,45 @@
+{
+  "id": "self-play-reinforcement-learning",
+  "name": "Self-Play",
+  "aliases": [
+    "自我博弈",
+    "自博弈",
+    "自我对弈",
+    "Self-Play Reinforcement Learning"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "reinforcement-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "reinforcement-learning-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "reinforcement-learning"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "multi-agent-reinforcement-learning",
+      "context": "用多智能体学习框架描述对局各方，只是对手取自当前或历史版本的自身策略。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "game-theory",
+      "context": "借可传递性、均衡等概念判断对手该如何挑选，以及策略强弱能否排成一条线。"
+    }
+  ],
+  "summary": "让智能体与自身当前或历史版本对局，从中生成训练数据的方法。",
+  "description": "训练竞技类智能体需要对手，而水平合适的对手并不好找：太强学不到东西，太弱又没有挑战。自我博弈让智能体与自己的副本或过去的版本交手，对手会随自身一起变强，训练数据也可以源源不断地产生。\n\n## 代表性例子\n\nAlphaGo 在训练中已经使用自我对弈。AlphaZero 走得更远：除规则外不提供棋类知识，从随机走子开始，用搜索指导下的自我对局训练网络，在国际象棋、将棋和围棋上都超过了当时的顶尖程序。更早的双陆棋程序 TD-Gammon 也以自我对局学习价值函数。OpenAI Five 则把这一思路用于信息不完全、时间跨度很长的 Dota 2。\n\n## 为什么不能只和最新的自己下\n\n如果策略强弱可以传递，不断战胜上一版就意味着进步。但在“石头剪刀布”式的循环克制关系里，只针对最新版本训练可能原地打转，学会新招又忘了怎样应付旧招。因此常见做法是保留历史版本组成对手池，按一定规则抽取；虚拟自我博弈等方法则面向历史策略的混合来学习。\n\n这种方法适合规则清楚、能大量模拟的对抗环境。它产出的是在该环境内部有效的策略；若要与人类协作，或对手风格与训练时差别很大，自我对局中的高胜率未必能够照搬。\n\n## 参考\n\n- [Silver 等：Mastering Chess and Shogi by Self-Play（AlphaZero）](https://arxiv.org/abs/1712.01815)\n- [Zhang 等：A Survey on Self-play Methods in Reinforcement Learning](https://arxiv.org/abs/2408.01072)\n- [Berner 等：Dota 2 with Large Scale Deep Reinforcement Learning](https://arxiv.org/abs/1912.06680)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 44
+}

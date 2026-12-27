@@ -1,0 +1,36 @@
+{
+  "id": "git-rebase",
+  "name": "Git Rebase",
+  "aliases": [
+    "Git 变基",
+    "变基",
+    "衍合"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "git-ecosystem"
+  ],
+  "domains": [
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "version-control-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "git",
+      "context": "是 Git 提供的历史整理与分支整合操作，对应 git rebase 命令。"
+    }
+  ],
+  "summary": "把一串提交逐个重放到新的基点上，从而得到线性历史的操作。",
+  "description": "变基用来改变一段提交的起点。你从主分支拉出功能分支，开发期间主分支又前进了几步；执行变基后，Git 会把你的提交逐个重新应用到主分支最新的位置，看起来就像一开始就从那里动工。\n\n## 过程\n\n`git rebase main` 先找出当前分支有、而 `main` 没有的提交，再以 `main` 的末端为起点依次重放它们的改动，最后让当前分支指向新的末端。重放得到的是新提交：内容改动相似，但父提交不同，标识也随之改变。中途遇到冲突就暂停，解决后用 `--continue` 继续，也可以用 `--abort` 回到原状。加上 `-i` 则进入交互模式，可以合并、改写、删除或重排提交。\n\n变基与合并得到的最终文件内容通常相同，差别只在历史的形状：变基留下一条直线，合并则保留分叉和一个合并提交。\n\n## 最重要的限制\n\n不要对已经推送、并且别人可能基于它工作的提交做变基。原提交被一组新提交取代后，同事仍持有旧的那一组，下次同步就会出现重复提交和混乱。整理自己尚未公开的本地提交则没有这个问题。\n\n处理冲突时还有个容易搞反的地方：变基期间 `ours` 指目标基点一侧，`theirs` 才是你自己的改动，与平时合并时的感觉相反。\n\n## 参考\n\n- [Pro Git：Rebasing](https://git-scm.com/book/en/v2/Git-Branching-Rebasing)\n- [Git 文档：git-rebase](https://git-scm.com/docs/git-rebase)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "official_site": "https://git-scm.com/docs/git-rebase",
+  "abstraction_level": "application_tool",
+  "popular": 35
+}

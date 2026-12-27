@@ -1,0 +1,54 @@
+{
+  "id": "chromium-embedded-framework",
+  "name": "Chromium Embedded Framework",
+  "abbreviation": "CEF",
+  "aliases": [
+    "Chromium 嵌入式框架",
+    "CEF",
+    "CEF3"
+  ],
+  "type": "framework",
+  "ecosystems": [
+    "browser-engine-ecosystem",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "desktop-application-development",
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "client-and-game-framework"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "webview",
+      "context": "为原生程序提供可嵌入的浏览器控件，在应用窗口内显示网页内容。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "chromium",
+      "context": "CEF 的发布分支跟随 Chromium 分支，底层浏览器能力来自 Chromium。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "electron",
+      "context": "都能用网页技术构建桌面界面；CEF 嵌入既有原生程序，Electron 提供整套 Node.js 应用运行时。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "webview2",
+      "context": "都把 Chromium 系浏览器嵌入原生程序；WebView2 可共用系统运行时，CEF 由应用自行携带。"
+    }
+  ],
+  "summary": "把 Chromium 浏览器嵌入其他应用程序的开源框架。",
+  "description": "Chromium Embedded Framework（CEF）让桌面程序在自己的窗口里装进一个 Chromium 浏览器。Chromium 项目本身主要服务于浏览器产品，内部代码庞杂；CEF 在外面包上较稳定的 C 和 C++ 接口，让宿主程序不必直接面对 Chromium 与 Blink 的实现细节。\n\n## 典型用途\n\n- 给已有的原生软件加入网页视图。\n- 做一个轻量外壳，界面主要用网页技术编写。\n- 离屏渲染：把网页画到内存，再交给游戏或自绘引擎显示。\n\nCEF3 沿用 Chromium 的多进程结构。浏览器进程负责窗口、界面与网络，通常就是宿主程序本身；Blink 渲染和 JavaScript 在单独的渲染进程中执行，两边靠异步消息通信。所以原生代码不能像调用普通函数那样直接取得页面里的对象，需要通过消息或 JavaScript 绑定传递。\n\n## 与近邻的差别\n\nElectron 自带 Node.js 和应用框架，适合从头用 JavaScript 写桌面应用；CEF 更像一个部件，由宿主程序掌控流程。WebView2 只使用微软 Edge 的运行时，可由系统共享更新；使用 CEF 的程序则通常随身携带对应版本。\n\n后果是安全维护落在应用方：Chromium 的漏洞很可能影响使用相同版本的 CEF，分发 CEF 的软件应及时跟进更新。\n\n## 参考\n\n- [CEF 仓库与项目说明](https://github.com/chromiumembedded/cef)\n- [CEF 文档：General Usage](https://chromiumembedded.github.io/cef/general_usage)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/chromiumembedded/cef",
+  "abstraction_level": "framework_library",
+  "popular": 30
+}

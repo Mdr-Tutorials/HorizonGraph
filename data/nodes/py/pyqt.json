@@ -1,0 +1,49 @@
+{
+  "id": "pyqt",
+  "name": "PyQt",
+  "aliases": [
+    "PyQt 图形界面库",
+    "PyQt6",
+    "PyQt5"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "python-ecosystem"
+  ],
+  "domains": [
+    "desktop-application-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "web-and-ui-library"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "qt",
+      "context": "它只是绑定层，界面与底层功能都由 Qt 的 C++ 库完成。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "python"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "gpl-3-0",
+      "context": "开源版本以 GPLv3 发布，另售商业许可证。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "tkinter"
+    }
+  ],
+  "summary": "Riverbank 公司开发的 Qt 框架 Python 绑定，用于编写跨平台桌面程序。",
+  "description": "Qt 是用 C++ 写成的大型应用框架，控件齐全，但 C++ 的编译周期较长。PyQt 把 Qt 的一千多个类包装成 Python 模块，让开发者用脚本语言调用同一套窗口、表格、网络和数据库功能。它由 Riverbank Computing 公司维护，PyQt6 对应 Qt 6，PyQt5 对应 Qt 5，更早的 PyQt4 已停止更新。\n\nQt 的信号与槽机制被完整保留：按钮发出 `clicked` 信号，用 `connect` 连到任意 Python 函数即可。界面既可以手写代码，也可以在 Qt Designer 里拖出来，再由 `pyuic6` 转成 Python 代码。\n\n## 与 PySide 的区别\n\nPySide 是 Qt 官方的另一套绑定，项目名为 Qt for Python。两者包装同一个框架，接口高度相似，移植时主要改动信号等少数名称。真正影响选择的往往是许可：PyQt 采用 GPLv3 与商业许可双授权，不提供 LGPL；PySide 则可以选 LGPL。用 PyQt 写的闭源软件若要对外分发，需要购买商业许可，只在内部使用则另当别论。\n\n## 使用提示\n\n- 耗时计算不要放在界面线程里，否则窗口会失去响应，可用 `QThread` 或线程池处理。\n- 图形对象由 C++ 与 Python 共同管理，局部变量被回收后窗口可能一闪而过，应保留引用。\n- 打包后的体积明显大于 Tkinter 程序。只做一两个输入框的小工具，标准库里的 Tkinter 已经够用。\n\n## 参考\n\n- [Riverbank Computing：What is PyQt?](https://www.riverbankcomputing.com/software/pyqt/)\n- [PyQt6 Reference Guide](https://www.riverbankcomputing.com/static/Docs/PyQt6/)\n- [Qt Wiki：Qt for Python（PySide）](https://wiki.qt.io/Qt_for_Python)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.riverbankcomputing.com/software/pyqt/",
+  "abstraction_level": "framework_library",
+  "popular": 40
+}

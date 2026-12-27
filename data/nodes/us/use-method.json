@@ -1,0 +1,39 @@
+{
+  "id": "use-method",
+  "name": "USE Method",
+  "aliases": [
+    "USE 方法",
+    "USE 方法论",
+    "利用率、饱和度与错误方法",
+    "Utilization, Saturation and Errors"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "devops_tooling",
+    "operating_systems"
+  ],
+  "domains": [
+    "devops",
+    "systems-programming"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-concept"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "brendan-gregg",
+      "context": "Gregg 提出并命名了按利用率、饱和度、错误逐项检查资源的方法。"
+    }
+  ],
+  "summary": "逐个资源检查利用率、饱和度和错误，用来快速定位性能瓶颈。",
+  "description": "服务器变慢时，很多人会先打开熟悉的监控面板，再从已有指标里猜原因，没被监控到的地方就容易漏掉。USE 方法由性能工程师 Brendan Gregg 提出，做法是先提问、再找指标：对每一种资源，都检查利用率（Utilization）、饱和度（Saturation）和错误（Errors）。\n\n## 三个量怎么理解\n\n- 利用率：一段时间内资源忙于处理工作的平均时间占比，例如某块磁盘忙了 90% 的时间。\n- 饱和度：资源来不及处理、只能排队的额外工作量，例如 CPU 运行队列的平均长度。\n- 错误：错误事件的次数，例如网卡上的冲突计数。\n\n使用时先列出资源清单：CPU、内存、网络接口、存储设备、控制器和互连总线，再逐项填出对应指标。锁、线程池等软件资源有时也能套用。\n\n## 容易误判之处\n\n平均利用率不高，不代表没有饱和。Gregg 举过一个例子：监控按五分钟取平均，CPU 从未超过 80%，实际却有持续数秒的 100% 峰值。\n\n该方法适合排查初期寻找系统级瓶颈。缓存这类负载越高越能发挥作用的部件并不适用，缓存命中率应留到后面再查。它也不能代替对慢请求本身的分析。\n\n## 参考\n\n- [Brendan Gregg：The USE Method](https://www.brendangregg.com/usemethod.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.brendangregg.com/usemethod.html",
+  "abstraction_level": "theoretical",
+  "popular": 34
+}

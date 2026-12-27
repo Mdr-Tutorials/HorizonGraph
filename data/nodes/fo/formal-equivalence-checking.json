@@ -1,0 +1,48 @@
+{
+  "id": "formal-equivalence-checking",
+  "name": "Formal Equivalence Checking",
+  "aliases": [
+    "形式等价性检查",
+    "等价性检查",
+    "逻辑等价性检查",
+    "Logic Equivalence Checking",
+    "LEC"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "digital-design",
+    "formal-methods"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "digital-design-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "formal-verification",
+      "context": "专门证明同一设计的两个版本行为一致，而不验证任意规格。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sat-solver",
+      "context": "把“两个版本输出不同”写成可满足性问题，若求解器判定无解，即证明二者等价。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "binary-decision-diagram",
+      "context": "给定变量顺序后表示唯一，比较两张图即可判断两个逻辑函数是否相同。"
+    }
+  ],
+  "summary": "用数学方法证明两个版本的电路在所有输入下行为相同。",
+  "description": "形式等价性检查用数学证明的方式回答一个问题：同一电路的两个版本，行为是否完全相同。芯片从 RTL 走到最终网表，要经过综合、功耗优化、插入测试电路和工程变更，每一步都会改动结构；靠仿真重新跑一遍既慢，又只能覆盖被测到的输入。\n\n## 证明的过程\n\n工具读入已确认正确的参考设计和待检查的修改版，先把两边的寄存器、输出端口等关键点对应起来。每个关键点背后都有一团决定其取值的组合逻辑，称为逻辑锥。接着逐对比较逻辑锥：假设存在某组输入让两边结果不同，再请求解器去找。找不到就证明等价；找到了，就得到一个具体反例，可以据此查看波形定位差异。整个过程不需要编写测试激励。\n\n## 组合与时序两类\n\n常见的逻辑等价性检查依赖寄存器一一对应。如果改动移动了寄存器的位置，例如重定时，这种对应关系就不成立，需要改用跨多个时钟周期比较的时序等价性检查，难度也更高。\n\n## 它不能证明什么\n\n等价不等于正确。参考设计若本身有错，修改版忠实地保留了同样的错误，检查照样通过。因此它负责守住“改动没有引入新问题”，最初的 RTL 是否符合需求仍要靠仿真、断言和其他形式验证来确认。\n\n## 参考\n\n- [Synopsys：What is Equivalence Checking?](https://www.synopsys.com/glossary/what-is-equivalence-checking.html)\n- [YosysHQ EQY 文档](https://yosyshq.readthedocs.io/projects/eqy/en/latest/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 12
+}

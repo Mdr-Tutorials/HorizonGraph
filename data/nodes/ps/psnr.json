@@ -1,0 +1,43 @@
+{
+  "id": "psnr",
+  "name": "Peak Signal-to-Noise Ratio",
+  "abbreviation": "PSNR",
+  "aliases": [
+    "峰值信噪比",
+    "PSNR",
+    "峰值讯噪比"
+  ],
+  "type": "metric",
+  "ecosystems": [
+    "graphics_gaming"
+  ],
+  "domains": [
+    "multimedia-codecs",
+    "signal-processing",
+    "computer-vision"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "engineering-physical-metric"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "mean-squared-error",
+      "context": "先求两幅图像逐像素的均方误差，再与峰值平方相比并取对数。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "ssim",
+      "context": "两者都是需要原图的全参考指标；PSNR 只看像素误差大小，SSIM 比较局部结构。"
+    }
+  ],
+  "summary": "用峰值与均方误差之比衡量图像或视频失真的指标，单位为分贝。",
+  "description": "把图片压缩成 JPEG、把视频转码，或用网络放大一张小图之后，怎样量化“变差了多少”？PSNR 是最常用的简单答案：拿处理后的图像与原图逐像素比较，误差越小，数值越高。\n\n## 计算\n\n先求均方误差 MSE，再代入 `PSNR = 10 × log10(峰值² / MSE)`，单位是分贝。峰值是像素可能取到的最大值，8 位图像为 255。两幅图完全相同时 MSE 为 0，结果是无穷大。由于取了对数，MSE 减半约对应提高 3 dB。\n\n名称里虽有“信噪比”，分子却不是信号的实际功率，而是固定的峰值。所以同样的误差出现在亮图和暗图上，PSNR 相同，普通信噪比则不同。\n\n## 使用时的注意点\n\n- 必须有对齐的原图，平移一个像素就会让数值大跌，尽管肉眼几乎看不出区别。\n- 比较时要保持条件一致：峰值取 1 还是 255，在 RGB 还是亮度通道上计算，视频是先平均 MSE 还是先平均各帧的 PSNR，结果都会不同，论文和报告应写明。\n- 它把每个像素的误差同等看待，与人眼感受未必一致。误差集中在平滑区域时很显眼，藏在纹理里则不易察觉，但两者可以得到同样的分数。\n\n因此它适合在同一内容、同类失真下比较参数，比如画编码器的码率—质量曲线，不宜单独用来断定哪张图“更好看”。评估时常与 SSIM 等指标一并给出。\n\n## 参考\n\n- [MathWorks：psnr（定义与算法）](https://www.mathworks.com/help/images/ref/psnr.html)\n- [MathWorks：Image Quality Metrics](https://www.mathworks.com/help/images/image-quality-metrics.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 22
+}

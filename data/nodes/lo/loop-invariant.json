@@ -1,0 +1,32 @@
+{
+  "id": "loop-invariant",
+  "name": "Loop Invariant",
+  "aliases": [
+    "循环不变式",
+    "循环不变量"
+  ],
+  "type": "concept",
+  "domains": [
+    "formal-methods",
+    "data-structures-and-algorithms"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "formal-methods-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "mathematical-induction",
+      "context": "先证进入循环时成立，再证每轮执行后仍成立，论证结构就是对迭代次数做归纳。"
+    }
+  ],
+  "summary": "每轮循环前后都成立的条件，用来论证循环的正确性。",
+  "description": "循环不变式是在循环每次迭代开始和结束时都成立的一个条件。循环可能执行任意多轮，无法逐轮检查；不变式把“无论转多少圈都不变的事实”写出来，于是只需分析一轮，就能对整个循环下结论。\n\n## 怎样用它证明\n\n1. 建立：第一次进入循环体之前，条件成立。\n2. 保持：假设某轮开始时条件和循环判断都为真，执行完循环体后条件仍为真。\n3. 得出结果：循环退出时，不变式加上“循环判断为假”，足以推出想要的结论。\n\n以在升序数组中二分查找为例，若已知目标存在，不变式可以写成“目标始终位于下标 l 到 r 之间”。每轮缩小区间都不能把目标丢掉；区间只剩一个元素时，答案就确定了。边界写成 m 还是 m+1，也能据此判断对错。\n\n## 容易出错的地方\n\n不变式不要求在循环体执行途中每一刻都成立，只要一轮结束前恢复即可。条件选得太弱，例如只写“i 不小于 0”，虽然一直为真，却推不出有用结论。\n\n以上三步只说明部分正确性，即“如果结束，结果就对”。要证明循环一定会结束，还需另找一个每轮严格减小且不能无限减小的量，称为循环变式。Dafny 等验证工具要求程序员写出不变式，再自动检查建立与保持两步。\n\n## 参考\n\n- [Cornell CS 2112：Loop invariants](https://www.cs.cornell.edu/courses/cs2112/2019fa/lectures/loopinv/)\n- [Dafny 教程：Loop Invariants 与 Termination](https://dafny.org/latest/OnlineTutorial/guide)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

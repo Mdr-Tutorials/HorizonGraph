@@ -1,0 +1,61 @@
+{
+  "id": "esm-protein-model",
+  "name": "ESM (Evolutionary Scale Modeling)",
+  "aliases": [
+    "ESM 蛋白质语言模型",
+    "Evolutionary Scale Modeling",
+    "ESM-2",
+    "ESMFold",
+    "ESM3",
+    "ESMC"
+  ],
+  "type": "model_family",
+  "ecosystems": [
+    "open-source-ai-ecosystem",
+    "ai_data_science"
+  ],
+  "domains": [
+    "computational-biology",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "model-family"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "meta",
+      "context": "ESM-1b、ESM-2、ESMFold 等早期成员由 Meta 的 FAIR 蛋白质团队研发，后续版本由 EvolutionaryScale 与 Biohub 接手。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "protein-structure-prediction",
+      "context": "ESMFold 在 ESM-2 的表示之上接结构模块，由单条序列直接预测三维结构。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "transformer",
+      "context": "以 Transformer 编码氨基酸序列，把每个残基转成带有上下文信息的向量。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "masked-language-modeling",
+      "context": "ESM-2 等成员遮住序列中的部分氨基酸并预测原字符，由此从未标注序列中学习。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "protein-data-bank",
+      "context": "ESMFold 的结构预测部分使用 PDB 中的实验结构训练。"
+    }
+  ],
+  "summary": "在大量蛋白质序列上预训练的语言模型族，用于预测结构与功能。",
+  "description": "ESM 把蛋白质看作由氨基酸字母写成的“句子”，用训练语言模型的办法学习其中的规律。进化保留下来的序列带有结构与功能的约束，模型学会预测被遮住的氨基酸时，也间接学到了这些约束。\n\n## 主要成员\n\n- ESM-1b、ESM-2：输入一条序列，输出每个残基的向量表示，可供下游任务使用。ESM-2 有多种规模，最大的达 150 亿参数。\n- ESM-1v：评估氨基酸替换可能带来的影响。\n- ESMFold：以 ESM-2 为基础预测三维结构。它不需要检索同源序列做比对，因此省去了耗时的一步，适合大批量预测。\n- ESM3、ESMC、ESMFold2：后续几代，分别侧重多模态生成、序列表示和结构预测。\n\n## 由谁开发\n\n早期成员出自 Meta 的 FAIR 蛋白质团队，首篇论文的预印本发布于 2019 年。团队核心成员后来创立 EvolutionaryScale，该公司 2025 年宣布并入 Biohub。原来的代码仓库已归档，新版本在 Biohub 的仓库中维护。各版本许可条款不同，商用前应逐一核对。\n\n## 使用时的边界\n\n模型给出的是统计预测，不能代替实验。单序列方法对缺少近缘序列的蛋白质有时方便，但准确度未必胜过使用比对的方法。另外，这里的 ESM 与 JavaScript 的 ES 模块只是缩写相同。\n\n## 参考\n\n- [ESM 早期代码仓库（已归档）](https://github.com/Biohub/esm-archive)\n- [Biohub/esm：ESMC、ESMFold2 与 ESM3](https://github.com/Biohub/esm)\n- [Hugging Face 文档：ESM](https://huggingface.co/docs/transformers/model_doc/esm)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/Biohub/esm",
+  "abstraction_level": "framework_library",
+  "popular": 43
+}

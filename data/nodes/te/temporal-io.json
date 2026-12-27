@@ -1,0 +1,42 @@
+{
+  "id": "temporal-io",
+  "name": "Temporal",
+  "aliases": [
+    "Temporal 工作流引擎",
+    "Temporal.io",
+    "Temporal 持久化执行平台"
+  ],
+  "type": "framework",
+  "ecosystems": [
+    "cloud_native",
+    "devops_tooling"
+  ],
+  "domains": [
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-and-cloud-framework"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "durable-execution",
+      "context": "把每一步写入事件历史，进程崩溃后重放历史，从中断处继续执行工作流代码。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "go",
+      "context": "服务端以 Go 语言编写，应用则可使用多种语言的 SDK。"
+    }
+  ],
+  "summary": "用普通代码编写长流程，并在故障后自动续跑的开源平台。",
+  "description": "一个退款流程可能要调用支付、通知用户、等待人工审核，前后持续几天。中途服务器重启怎么办？传统做法是自己用数据库记录进度，再配合队列和定时任务。Temporal 让开发者把流程直接写成函数，由平台保证它在故障后接着往下走。\n\n## 组成\n\n- 工作流：用代码描述的步骤和分支，必须是确定性的。\n- 活动：真正与外界打交道的操作，如发请求、写数据库，失败可自动重试，官方建议写成幂等的。\n- Worker：由使用者自己运行，执行上述代码。\n- Temporal 服务：保存事件历史并分派任务，由服务端程序和数据库组成；也有官方托管的云版本。\n\n工作流恢复时会从头重跑代码，但已完成的活动不再执行，而是取回历史中的结果。如果代码改动使重跑得到的命令与历史对不上，就会报非确定性错误，所以升级正在运行的流程需要使用版本机制。\n\n## 渊源与辨析\n\n官方仓库说明，它起源于 Uber 开源项目 Cadence 的一个分支，开发公司由 Cadence 的创建者创办。名字与形式化方法中的时序逻辑、强化学习中的时序差分都没有关系。\n\n## 何时不必用\n\n它要求额外维护服务端与数据库，并接受确定性约束。只有一两步的后台任务，用普通队列加重试通常就够；以数据表为中心的定时批处理，则更接近 Airflow 一类工具的场景。\n\n## 参考\n\n- [Temporal 文档：What is Temporal?](https://docs.temporal.io/temporal)\n- [GitHub：temporalio/temporal](https://github.com/temporalio/temporal)\n- [Temporal 文档：Workflow Definition](https://docs.temporal.io/workflow-definition)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://temporal.io/",
+  "abstraction_level": "framework_library",
+  "popular": 30
+}

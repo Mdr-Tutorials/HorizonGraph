@@ -1,0 +1,42 @@
+{
+  "id": "data-cleaning",
+  "name": "Data Cleaning",
+  "aliases": [
+    "数据清洗",
+    "数据清理",
+    "Data Cleansing",
+    "Data Scrubbing"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "big-data-ecosystem"
+  ],
+  "domains": [
+    "data-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-engineering-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "data-quality",
+      "context": "以准确、完整、一致等数据质量维度判断哪些记录需要处理。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "entity-resolution",
+      "context": "合并多个来源时，要识别写法不同但指向同一对象的重复记录。"
+    }
+  ],
+  "summary": "发现并处理数据中的错误、缺失、重复与不一致。",
+  "description": "真实数据很少拿来就能用：年龄一栏出现 -1，同一个客户登记了两遍，有的日期写成“月/日”，有的写成“日/月”。数据清洗就是找出这些问题并加以处理，避免“垃圾进，垃圾出”。\n\nRahm 与 Do 在 2000 年的综述中把问题分成两组。单一来源的问题包括拼写错误、缺失值、取值越界和重复录入；多个来源合并时，还会遇到字段名称不同、单位不同，以及同一实体的写法不同。他们给出的步骤是先分析数据、发现问题，再定义转换规则，在样本上验证后才正式执行，最好还能把修正结果写回源头，免得下次重洗。\n\n清洗不是把“难看”的数据删掉。异常值可能是录入错误，也可能是真实的大额交易；缺失值可以删除、填补或单独标记，每种选择都会影响后面的统计结果。比较稳妥的做法是保留原始数据，把规则写成可以重复执行的脚本，并记录改动了多少行。\n\n它也不同于一般的数据转换。清洗针对错误和不一致，转换则改变结构或格式，例如行列互换、按月汇总。实际的 ETL 流程往往把两者放在一起做。与其反复清洗，更根本的办法是在录入环节设好约束。\n\n## 参考\n\n- [Rahm 与 Do：Data Cleaning: Problems and Current Approaches（论文 PDF 副本）](https://egonzal5.github.io/files/data_cleaning.pdf)\n- [IEEE Data Engineering Bulletin 23(4)：数据清洗专刊目录](http://sites.computer.org/debull/A00dec/issue1.htm)\n- [IBM：什么是数据清洗](https://www.ibm.com/think/topics/data-cleaning)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 58
+}

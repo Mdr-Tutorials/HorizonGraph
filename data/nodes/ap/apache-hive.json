@@ -1,0 +1,88 @@
+{
+  "id": "apache-hive",
+  "name": "Apache Hive",
+  "aliases": [
+    "Hive 数据仓库工具",
+    "Hive",
+    "Hive 数据仓库"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "big-data-ecosystem",
+    "database-ecosystem"
+  ],
+  "domains": [
+    "data-engineering",
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-and-content-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "data-warehouse",
+      "context": "以表、分区和元数据目录在分布式存储上提供数据仓库能力。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "meta",
+      "context": "由当时的 Facebook 数据基础设施团队最初开发。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "hadoop",
+      "context": "项目构建于 Hadoop 之上，沿用其文件系统接口与集群运行环境。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "antlr",
+      "context": "解析模块在构建时用 ANTLR 3 由文法文件生成 HiveQL 分析代码，并链接其运行时库。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sql",
+      "context": "查询语言 HiveQL 采用类 SQL 语法。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "apache-software-foundation",
+      "context": "现为 Apache 软件基金会的顶级项目，由其社区发布版本。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "apache-orc",
+      "context": "可将表声明为 ORC 存储，借列式布局与统计索引减少扫描量。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "spark-sql",
+      "context": "Spark SQL 可以读取既有 Hive 安装中的表数据。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "trino",
+      "context": "Trino 的 Hive 连接器通过 Hive Metastore 获取表元数据，再直接读取数据文件，不使用 Hive 的执行引擎。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "apache-calcite",
+      "context": "Hive 采用 Calcite 作为基于代价的查询优化器。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "presto",
+      "context": "Presto 设计时即作为以 MapReduce 作业查询 HDFS 的 Hive 类工具的替代，侧重交互式延迟。"
+    }
+  ],
+  "summary": "用类 SQL 语言查询和管理分布式存储数据的数据仓库系统。",
+  "description": "Hadoop 早期要分析数据，得亲手编写 MapReduce 程序，会 SQL 的分析师用不上。Facebook 的数据团队为此开发了 Hive，并在 2009 年的论文中介绍了它：用户写类似 SQL 的 HiveQL，系统将其编译成分布式任务执行。\n\nHive 的表对应分布式存储中的目录，分区对应子目录。按日期分区后，只查某一天就不必扫描全部文件。表结构、文件位置和分区信息保存在 Hive Metastore 中，查询时由编译器读取并生成执行计划。Metastore 后来成了独立的公共设施，Spark、Impala、Trino 等引擎也能借它找到数据，因此即使不用 Hive 执行查询，也可以单独使用它的元数据服务。\n\n关于它有些说法已经过时。早期 HiveQL 不支持更新和删除行，如今 ORC 格式的表已有完整 ACID 支持。执行层也变了：MapReduce 引擎早在 2.0 版就已弃用，Hive 4.0 又移除了 Hive on Spark，如今主要使用 Tez。\n\nHive 面向大批量分析，不是在线业务数据库，不适合频繁的单行读写。语法像 SQL，也不代表它有传统关系数据库那样的响应速度。\n\n## 参考\n\n- [Meta Research：Hive 论文页（VLDB 2009）](https://research.facebook.com/publications/hive-a-warehousing-solution-over-a-map-reduce-framework/)\n- [Apache Hive：架构设计](https://hive.apache.org/development/designdocs/design/)\n- [Apache Hive：4.0 主要变更](https://hive.apache.org/docs/latest/overview-of-major-changes/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "official_site": "https://hive.apache.org/",
+  "abstraction_level": "application_tool",
+  "popular": 44
+}

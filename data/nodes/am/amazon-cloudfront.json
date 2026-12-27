@@ -1,0 +1,59 @@
+{
+  "id": "amazon-cloudfront",
+  "name": "Amazon CloudFront",
+  "aliases": [
+    "CloudFront 内容分发服务",
+    "CloudFront",
+    "亚马逊 CloudFront",
+    "Lambda@Edge",
+    "CloudFront Functions"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "public-cloud-ecosystem",
+    "edge-serverless-ecosystem"
+  ],
+  "domains": [
+    "cloud-infrastructure",
+    "networking",
+    "edge-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cloud-and-infra-service"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "aws"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "cdn"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "s3",
+      "context": "可把 S3 存储桶设为源站，并用源访问控制让桶只接受来自指定分发的请求。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "aws-lambda",
+      "context": "Lambda@Edge 是 Lambda 的扩展，函数由 CloudFront 的查看器或源站事件触发。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "amazon-route-53",
+      "context": "Route 53 的别名记录可直接指向 CloudFront 分发，在根域名上也能使用。"
+    }
+  ],
+  "summary": "AWS 的内容分发网络，经边缘节点缓存并转发静态与动态内容。",
+  "description": "用户离源站越远，请求在公网上绕行越久。CloudFront 让请求先到 AWS 的边缘站点：DNS 把用户引向通常延迟最低的站点，站点有缓存就直接返回，没有则回源取回，同时把内容留给后来的请求。源站可以是 S3 存储桶，也可以是普通 HTTP 服务器，这些配置合在一起称为一个“分发”（distribution）。\n\n## 两级缓存\n\n边缘站点与源站之间还有区域边缘缓存，容量更大，用来保留热度下降、已被边缘站点淘汰的对象，减少回源次数。并非所有流量都经过这一层：动态请求以及 PUT、POST 等方法会从边缘站点直接去源站。因此给接口套上 CloudFront 后，能缩短的主要是网络路径，不等于响应被缓存。\n\n## 在边缘运行代码\n\n有两种方式，能力不同：\n\n- CloudFront Functions 用 JavaScript 编写，执行时间在亚毫秒级，不能读取请求体，适合改写 URL、调整请求头、规范缓存键或校验令牌。\n- Lambda@Edge 支持 Node.js 和 Python，除查看器事件外还能挂在源站请求与响应上，可以访问外部网络和请求体，单次执行上限 30 秒。\n\n能用前者完成的轻量改写，一般没有必要动用后者。两者都是 CloudFront 的定制手段，不是独立的内容分发产品。\n\n## 参考\n\n- [AWS：How CloudFront delivers content](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html)\n- [AWS：Differences between CloudFront Functions and Lambda@Edge](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/edge-functions-choosing.html)\n- [AWS：Restrict access to an Amazon S3 origin](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://aws.amazon.com/cloudfront/",
+  "abstraction_level": "application_tool",
+  "popular": 45
+}

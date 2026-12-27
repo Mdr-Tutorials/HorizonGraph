@@ -1,0 +1,45 @@
+{
+  "id": "earliest-deadline-first",
+  "name": "Earliest Deadline First Scheduling",
+  "abbreviation": "EDF",
+  "aliases": [
+    "最早截止时间优先调度",
+    "最早截止期优先",
+    "EDF",
+    "EDF 调度",
+    "Earliest Deadline First",
+    "Deadline-Driven Scheduling"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "operating_systems"
+  ],
+  "domains": [
+    "embedded-systems",
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "os-mechanism"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "real-time-scheduling",
+      "context": "以绝对截止时间的先后决定运行顺序的一种实时调度策略。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "rate-monotonic-scheduling",
+      "context": "EDF 随截止时间动态改变优先级，单调速率调度则按周期一次定好优先级。"
+    }
+  ],
+  "summary": "总是先运行截止时间最近任务的动态优先级实时调度策略。",
+  "description": "最早截止时间优先（EDF）的规则只有一句话：在所有就绪任务里，先运行截止时间最近的那个。它就像同时有两份作业，一份明天交、一份后天交，先写明天那份总不会更糟。任务的优先级随每次到来的截止时间变化，所以属于动态优先级调度。\n\n## 能排满到什么程度\n\n刘炯朗（C. L. Liu）与 Layland 在 1973 年的论文中分析了这种“由截止时间驱动”的算法。假设只有一个处理器，任务周期性到来、相互独立、可以抢占，且截止时间等于周期，那么只要总利用率（各任务执行时间除以周期之和）不超过 1，EDF 就能让全部任务按时完成。固定优先级的单调速率调度做不到这样的普遍保证。\n\n## 前提失效时\n\n- 过载后不再有保证，需要准入控制提前拒绝超额任务；\n- 多处理器上的全局 EDF 不是最优的，总利用率略高于 1 就可能构造出错过期限的例子。\n\nLinux 的 SCHED_DEADLINE 正是在 EDF 之外加上预算限制，任务用完本周期的份额就被暂停，以免拖累别人。\n\n## 不要与 EEVDF 混淆\n\nLinux 普通任务使用的 EEVDF 也比较“截止时间”，但那是按公平份额和时间片算出的虚拟值，用来分配处理器，并不承诺真实时刻之前完成。\n\n## 参考\n\n- [Linux 内核文档：Deadline Task Scheduling](https://docs.kernel.org/scheduler/sched-deadline.html)\n- [Liu 与 Layland：Scheduling Algorithms for Multiprogramming（1973，PDF）](https://www.cs.ru.nl/~hooman/DES/liu-layland.pdf)\n- [Linux 内核文档：EEVDF Scheduler](https://docs.kernel.org/scheduler/sched-eevdf.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "kernel_os",
+  "popular": 26
+}

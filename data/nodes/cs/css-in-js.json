@@ -1,0 +1,46 @@
+{
+  "id": "css-in-js",
+  "name": "CSS-in-JS",
+  "aliases": [
+    "CSS-in-JS 样式方案",
+    "JS 中写 CSS",
+    "CSS in JS"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "web_frontend",
+    "modern-web-frameworks-ecosystem"
+  ],
+  "domains": [
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "web-frontend-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "javascript",
+      "context": "样式规则写在 JavaScript 代码里，可以直接使用变量、函数和模块。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "css-custom-properties",
+      "context": "Linaria 等编译期方案借助它，让随组件属性变化的值在运行时更新。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "css-modules",
+      "context": "两者都处理组件样式的作用域：CSS Modules 把样式留在独立的 CSS 文件里，CSS-in-JS 把样式写进 JavaScript。"
+    }
+  ],
+  "summary": "在 JavaScript 代码中编写组件样式、再生成 CSS 的一类做法。",
+  "description": "传统样式表的类名全局有效，项目变大后容易重名，也很难判断某段样式还有没有人用。2014 年 11 月，Facebook 工程师 Christopher Chedeau 在一次演讲中列举了这些问题，并提出用 JavaScript 来写样式。此后出现的一批库被统称为 CSS-in-JS。它是一类做法，不是标准。\n\n## 三种实现路线\n\nReact 文档归纳了三种常见方式：\n\n- 编译期提取：构建时把样式抽成静态 CSS 文件，代表有 Linaria、vanilla-extract。\n- 行内样式：直接写到元素的 `style` 属性上。\n- 运行时注入：页面运行中生成 `<style>` 标签，styled-components 的传统用法属于此类。\n\n## 好处与代价\n\n样式与组件写在一起，类名自动生成，删除组件时样式也随之消失，还能按属性计算取值。代价主要落在运行时注入上：React 文档不推荐这种方式，因为它会让浏览器更频繁地重新计算样式，注入时机不当还会明显变慢。文档建议静态样式放进 CSS 文件，动态部分用行内样式。\n\n## 适用范围\n\n采用服务端渲染时，要先收集用到的样式再随 HTML 一起输出，否则页面会闪现无样式内容；配合服务端组件时，还要确认所选的库是否支持。若只想避免类名冲突，CSS Modules 已经够用，不必引入运行时。讨论优劣时先说清是哪条路线，因为它们的性能特征差别很大。\n\n## 参考\n\n- [React 文档：useInsertionEffect](https://react.dev/reference/react/useInsertionEffect)\n- [Christopher Chedeau：React: CSS in JS](https://speakerdeck.com/vjeux/react-css-in-js)\n- [Next.js 文档：How to use CSS-in-JS libraries](https://nextjs.org/docs/app/guides/css-in-js)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 30
+}

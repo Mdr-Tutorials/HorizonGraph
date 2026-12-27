@@ -1,0 +1,43 @@
+{
+  "id": "phased-array",
+  "name": "Phased Array",
+  "aliases": [
+    "相控阵天线",
+    "相控阵",
+    "相控天线阵",
+    "Phased Array Antenna"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "mobile-network-ecosystem",
+    "hardware_iot"
+  ],
+  "domains": [
+    "rf-engineering",
+    "telecommunications"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "analog-electronics-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "antenna",
+      "context": "由多个天线单元组成阵列，靠控制各单元的时延或相位而非机械转动来改变指向。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "beamforming",
+      "context": "通过控制各阵元的相位和幅度合成波束，并以电子方式改变指向。"
+    }
+  ],
+  "summary": "靠调节各天线单元的相位来电子转向的天线阵列。",
+  "description": "相控阵天线把许多小天线单元排成一行或一面，由电路分别控制每个单元信号的时延或相位，使整个阵列朝指定方向收发。抛物面天线要改变指向，通常得转动天线本体；相控阵本体不动，改一组相位值就能换方向。\n\n## 波束怎样偏转\n\n设想一个平面波斜着到达阵列，它先碰到一端的单元，再依次碰到其余单元。给每一路补上相应的时延，各路信号就能同相相加，来自这个方向的响应随之增强，其他方向因相位错开而减弱。发射时原理相同，方向相反。这种让阵列具有方向性的处理就是波束成形，相控阵是实现它的硬件形态。\n\n工程上常用移相代替真正的时延，因为更容易实现。代价是同一组相移只对一个频率准确，信号带宽较大时，不同频率的波束会指向略有差别的方向，称为波束斜视。\n\n## 设计上的限制\n\n- 单元间距常取半个波长。间距加大后，扫描时可能在其他方向冒出与主瓣同样强的栅瓣，好比采样率不足造成的混叠。\n- 波束偏离阵面法线越远，主瓣越宽，方向分辨能力随之下降。\n- 单元越多，波束越窄、增益越高，但移相、放大和校准电路也越多。\n\n不要把它与所有天线阵列画等号：各单元馈电相位固定不变的阵列，方向图也是固定的，不具备电子扫描能力。\n\n## 参考\n\n- [Analog Devices：相控阵天线方向图（一）线阵波束特性与阵因子](https://www.analog.com/en/resources/analog-dialogue/articles/phased-array-antenna-patterns-part1.html)\n- [Analog Devices：相控阵天线方向图（二）栅瓣与波束斜视](https://www.analog.com/en/resources/analog-dialogue/articles/phased-array-antenna-patterns-part2.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 40
+}

@@ -1,0 +1,57 @@
+{
+  "id": "lerobot",
+  "name": "LeRobot",
+  "aliases": [
+    "LeRobot 机器人学习框架",
+    "Hugging Face LeRobot"
+  ],
+  "type": "framework",
+  "ecosystems": [
+    "open-source-ai-ecosystem",
+    "robotics-ecosystem",
+    "python-ecosystem"
+  ],
+  "domains": [
+    "robotics",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "engineering-and-scientific-framework"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "huggingface"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "vision-language-action-model",
+      "context": "内置多种 VLA 策略，可在机器人数据集上训练、微调并部署。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "imitation-learning",
+      "context": "提供 ACT、Diffusion 等以机器人示范数据训练的模仿学习策略。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "pytorch",
+      "context": "策略网络与训练流程均以 PyTorch 编写。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "parquet",
+      "context": "LeRobotDataset 以 Parquet 存放状态、动作和时间戳等低维高频数据。"
+    }
+  ],
+  "summary": "Hugging Face 的开源机器人学习框架，贯通采集、训练与部署。",
+  "description": "机器人学习的数据和代码长期各自为政：每个实验室用自己的硬件接口和文件格式，别人的数据很难直接拿来训练。LeRobot 是 Hugging Face 发起的开源项目，用一套 Python 接口把遥操作采集、数据集、策略训练和真机运行连起来。\n\n## 三个组成部分\n\n硬件层为机械臂、移动底盘和相机提供统一接口，低成本的 SO-101 机械臂是文档里的入门示例，也可以用插件接入其他设备。数据层采用 LeRobotDataset 格式，关节状态与动作存成 Parquet，相机画面压缩成 MP4，另有元数据记录帧率和回合边界，并能从 Hugging Face Hub 流式读取。策略层以 PyTorch 实现模仿学习、强化学习和视觉语言动作模型等方法。\n\n没有机器人的人也可以下载公开数据集训练，再放到 LIBERO、Meta-World 等仿真基准中评测。\n\n## 使用时的边界\n\n它提供的是训练与部署流程，不负责工业级的运动控制和安全认证。别人发布的策略通常与特定机械臂、相机位置和任务绑定，换一套设备往往要重新采集示范并微调。\n\n名称相近的 Robot Framework 是关键字驱动的软件测试自动化框架，与机器人学习无关；ROS 2 则偏重机器人软件之间的通信与工具，和 LeRobot 解决的问题不同。项目以 Apache 2.0 许可发布。\n\n## 参考\n\n- [LeRobot 官方文档](https://huggingface.co/docs/lerobot/index)\n- [LeRobotDataset v3.0 格式说明](https://huggingface.co/docs/lerobot/lerobot-dataset-v3)\n- [LeRobot 源码仓库](https://github.com/huggingface/lerobot)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://huggingface.co/docs/lerobot/index",
+  "abstraction_level": "framework_library",
+  "popular": 36
+}

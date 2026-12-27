@@ -1,0 +1,43 @@
+{
+  "id": "io-completion-ports",
+  "name": "I/O Completion Ports",
+  "abbreviation": "IOCP",
+  "aliases": [
+    "I/O 完成端口",
+    "完成端口",
+    "IOCP",
+    "I/O Completion Port"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "windows-ecosystem"
+  ],
+  "domains": [
+    "operating-systems",
+    "systems-programming"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "api-specification"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "win32-api"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "threadpool",
+      "context": "设计上与预先创建的线程池配合，由系统控制同时运行的线程数量。"
+    }
+  ],
+  "summary": "Windows 上汇集异步 I/O 完成通知并调度工作线程的接口。",
+  "description": "一台服务器同时维持成千上万个连接时，给每个连接配一个线程会把大量时间花在切换上。I/O 完成端口（IOCP）是 Windows 给出的办法：用少量线程处理大量并发的异步 I/O，由内核决定何时唤醒哪个线程。\n\n## 工作流程\n\n程序用 `CreateIoCompletionPort` 创建端口，并把文件、套接字或命名管道的句柄关联上去，然后照常发起异步读写。操作完成时，内核把一个完成包放进端口的队列。工作线程调用 `GetQueuedCompletionStatus` 取包，取到就处理，处理完再回来取。程序也能用 `PostQueuedCompletionStatus` 自己投递消息，借此通知工作线程。\n\n## 并发值\n\n创建端口时可以指定并发值，即允许同时运行的线程上限，文档建议以 CPU 数为起点。等待的线程按后进先出唤醒，刚干完活的线程往往直接接下一单，省去切换。若某个线程因其他原因阻塞，系统会放行另一个线程补上。\n\n## 与 epoll 的区别\n\nepoll 报告的是“现在可以读了”，读这个动作由程序自己做；IOCP 报告的是“已经读完，数据在你给的缓冲区里”。因此使用 IOCP 时，缓冲区在操作完成前必须一直有效。前者称为就绪通知，后者称为完成通知，跨平台网络库往往要专门弥合这一差异。\n\n对新写的 Windows 程序，微软建议先考虑线程池 I/O 接口，它内部同样使用完成端口，但省去线程管理。\n\n## 参考\n\n- [Microsoft Learn：I/O Completion Ports](https://learn.microsoft.com/en-us/windows/win32/fileio/i-o-completion-ports)\n- [Linux man-pages：epoll](https://man7.org/linux/man-pages/man7/epoll.7.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://learn.microsoft.com/en-us/windows/win32/fileio/i-o-completion-ports",
+  "abstraction_level": "kernel_os",
+  "popular": 30
+}

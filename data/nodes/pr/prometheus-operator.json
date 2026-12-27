@@ -1,0 +1,45 @@
+{
+  "id": "prometheus-operator",
+  "name": "Prometheus Operator",
+  "aliases": [
+    "Prometheus Operator 监控部署控制器"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "kubernetes-ecosystem"
+  ],
+  "domains": [
+    "devops",
+    "containerization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "kubernetes-operator",
+      "context": "用控制器持续把监控组件的实际状态调整到自定义资源所声明的状态。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "custom-resource-definition",
+      "context": "以 Prometheus、Alertmanager、ServiceMonitor 等自定义资源作为配置入口。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "kubernetes-statefulset",
+      "context": "为每个 Prometheus 或 Alertmanager 资源创建相应的 StatefulSet。"
+    }
+  ],
+  "summary": "用自定义资源在 Kubernetes 中部署并配置 Prometheus 的控制器。",
+  "description": "在 Kubernetes 里手工维护 Prometheus 有两处麻烦：实例的存储、副本和升级要自己照料；服务不断增减，抓取配置也得跟着改写。Prometheus Operator 把这两件事都变成 Kubernetes 资源，由控制器代为完成。这里的 Operator 指 Kubernetes 的一种扩展模式，中文一般保留原名，不译作“运算符”。\n\n## 两类资源\n\n一类描述“运行什么”。声明一个 Prometheus 资源，控制器就按分片数创建 StatefulSet；Alertmanager、ThanosRuler 和只负责转发数据的 PrometheusAgent 也属于此类。\n\n另一类描述“监控什么”。ServiceMonitor 用标签选中一组服务，PodMonitor 直接选中 Pod，Probe 用于探测入口和静态目标，PrometheusRule 则存放告警与记录规则。应用团队可以把 ServiceMonitor 随自己的服务一起发布，不必去改中央的配置文件。\n\n## 排查时先看选择器\n\n新建了 ServiceMonitor 却没有数据，常见原因是标签没对上：Prometheus 资源里的选择器决定采纳哪些 ServiceMonitor，ServiceMonitor 又要能选中目标服务。\n\n它也常与 kube-prometheus 混淆。前者只是控制器和资源定义；后者在此之上给出一整套集群监控的示例配置。\n\n## 参考\n\n- [Prometheus Operator：介绍](https://prometheus-operator.dev/docs/getting-started/introduction/)\n- [Prometheus Operator：设计](https://prometheus-operator.dev/docs/getting-started/design/)\n- [GitHub：prometheus-operator](https://github.com/prometheus-operator/prometheus-operator)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://prometheus-operator.dev/",
+  "abstraction_level": "application_tool",
+  "popular": 15
+}

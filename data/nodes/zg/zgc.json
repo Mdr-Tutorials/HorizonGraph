@@ -1,0 +1,48 @@
+{
+  "id": "zgc",
+  "name": "Z Garbage Collector",
+  "abbreviation": "ZGC",
+  "aliases": [
+    "ZGC",
+    "ZGC 垃圾回收器",
+    "ZGC 收集器",
+    "Generational ZGC",
+    "分代 ZGC"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "jvm-ecosystem"
+  ],
+  "domains": [
+    "programming-languages",
+    "low-latency-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-mechanism"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "hotspot-jvm"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "generational-hypothesis",
+      "context": "分代模式更频繁地回收年轻对象，以降低处理器和内存开销。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "stop-the-world",
+      "context": "只在很短的同步环节暂停应用，标记与对象搬移都并发完成。"
+    }
+  ],
+  "summary": "HotSpot 中几乎全程并发、以亚毫秒级停顿为目标的低延迟垃圾回收器。",
+  "description": "堆越大，传统回收器搬移对象时的停顿往往越长，延迟敏感的服务很难接受。ZGC 把标记、搬移和更新引用这些耗时工作都放到应用运行期间完成，目标是停顿不超过一毫秒，且不随堆的大小增长，适用范围从数百 MB 到数 TB。\n\n## 着色指针与屏障\n\n边运行边搬对象，难点是应用可能拿到旧地址。ZGC 在 64 位对象指针里留出若干元数据位，记录地址是否已经更新等状态，称为着色指针。应用从堆中读取引用时，会经过一小段读屏障代码：发现地址过期就先修正，再交给程序使用。分代模式又加入写屏障，用来记录老对象指向年轻对象的引用，并承担一部分标记工作。\n\n## 分代模式随版本的变化\n\n- JDK 11：以实验特性引入，不分代。\n- JDK 15：成为正式的产品特性。\n- JDK 21：加入分代模式，需要额外的 -XX:+ZGenerational 开启。\n- JDK 23：使用 ZGC 时默认分代，不分代模式被弃用。\n- JDK 24：移除不分代模式，-XX:+UseZGC 只对应分代 ZGC。\n\n“ZGC 默认分代”不等于“JDK 默认使用 ZGC”，默认回收器仍是 G1。低停顿也不是免费的：屏障和并发线程会占用处理器，堆中还要留出余量；如果分配速度超过回收速度，应用线程仍会因分配停滞而等待。\n\n## 参考\n\n- [JEP 439：Generational ZGC](https://openjdk.org/jeps/439)\n- [JEP 474：ZGC: Generational Mode by Default](https://openjdk.org/jeps/474)\n- [JEP 490：ZGC: Remove the Non-Generational Mode](https://openjdk.org/jeps/490)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "runtime_vm",
+  "popular": 36
+}

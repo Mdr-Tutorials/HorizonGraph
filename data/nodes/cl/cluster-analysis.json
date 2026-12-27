@@ -1,0 +1,41 @@
+{
+  "id": "cluster-analysis",
+  "name": "Clustering",
+  "aliases": [
+    "聚类",
+    "聚类分析",
+    "Cluster Analysis"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "machine-learning",
+    "statistics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "machine-learning-method"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "unsupervised-learning",
+      "context": "在没有类别标签的条件下，按相似程度划分样本。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "expectation-maximization-algorithm",
+      "context": "基于混合模型的聚类用它估计各成分参数，并给出样本属于各簇的概率。"
+    }
+  ],
+  "summary": "在没有标签的情况下，把相似的样本自动归为一组。",
+  "description": "商家有几十万名顾客的消费记录，却没有人告诉它顾客分为哪几类。聚类就是让算法根据数据自身的相似程度分组：同组尽量相近，不同组尽量有别。它与分类的区别在于，分类事先知道有哪些类别并有标注样本，聚类则没有。这里的“簇”也与服务器集群无关，只是英文都叫 cluster。\n\n## 几种思路\n\n- 基于中心：k-means 预先指定组数，把样本归到最近的中心，适合形状接近球形的簇。\n- 基于密度：DBSCAN 把密集区域视为簇，稀疏区域隔开，可以找到任意形状的簇，并把孤立点标为噪声。\n- 层次聚类：逐步合并或拆分，得到一棵树，可在不同粒度上切开。\n- 基于概率：高斯混合模型给出样本属于各簇的概率，允许软划分。\n\n## 结果该怎么看\n\n聚类没有唯一的标准答案。相似度如何定义、特征是否缩放、组数取多少，都会改变结果；换一种算法，同一批数据也可能分出不同的组。轮廓系数等指标可以辅助比较，但它们本身有偏好，例如轮廓系数通常给凸形簇更高的分数。\n\n算法只输出编号，“高价值客户”之类的名称是人事后解释出来的。即使数据中没有真实的分组，多数算法照样会给出结果，因此要检验分组是否稳定，并结合业务知识判断是否有意义。常见用途包括市场细分、搜索结果归类、图像分割和发现离群数据。\n\n## 参考\n\n- [scikit-learn：Clustering](https://scikit-learn.org/stable/modules/clustering.html)\n- [Google 机器学习课程：What is clustering?](https://developers.google.com/machine-learning/clustering/overview)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 45
+}

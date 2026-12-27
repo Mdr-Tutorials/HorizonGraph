@@ -1,0 +1,48 @@
+{
+  "id": "swiftlint",
+  "name": "SwiftLint",
+  "aliases": [
+    "SwiftLint 代码检查工具",
+    "Swift 代码规范检查工具"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "ios-ecosystem",
+    "macos-darwin-ecosystem",
+    "devops_tooling"
+  ],
+  "domains": [
+    "software-quality",
+    "mobile-app-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "testing-and-quality-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "linter",
+      "context": "针对 Swift 源文件执行一组可开关的风格与惯例规则，并给出警告或错误。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "swift",
+      "context": "检查对象是能够通过编译的 Swift 源码，规则主要建立在 SwiftSyntax 之上。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "xcode",
+      "context": "可作为构建工具插件或构建阶段脚本运行，在 Xcode 中直接显示违规位置。"
+    }
+  ],
+  "summary": "检查 Swift 代码风格与惯例的开源命令行工具。",
+  "description": "多人写同一个 iOS 项目时，缩进、命名、强制类型转换之类的小分歧会占去大量评审时间。SwiftLint 把这些约定写成规则，由工具在构建或提交时自动检查，评审者就能专心看逻辑。\n\n## 规则从哪里来\n\n它的规则反映 Swift 社区普遍接受的写法。大部分规则基于 SwiftSyntax 分析语法结构，另一些需要类型信息的规则则借助 Clang 与 SourceKit。规则分三种情况：默认启用的；需要在配置里主动打开的（opt-in）；以及只在 `swiftlint analyze` 命令下运行的分析规则。\n\n项目根目录的 `.swiftlint.yml` 决定启用哪些规则、检查哪些路径。确有理由破例时，可以在代码里写 `// swiftlint:disable` 注释，对某条规则临时放行，也可以只针对上一行、当前行或下一行。\n\n## 接入方式\n\n常见做法是装成 Xcode 的构建工具插件，违规处会像编译警告一样显示；命令行、持续集成和 pre-commit 钩子也都可以调用。`--fix` 选项能自动修正一部分问题，但会直接改写文件，运行前应先提交或备份。\n\n## 注意\n\nSwiftLint 假定输入是有效、能够编译的代码，对语法有误的文件，结果可能令人困惑。它管的是风格和一部分易错写法，查不出业务逻辑是否正确。项目最初由 Realm 公司建立并贡献，现在由志愿者利用业余时间维护，以 MIT 许可证发布。\n\n## 参考\n\n- [GitHub：realm/SwiftLint 仓库与说明](https://github.com/realm/SwiftLint)\n- [SwiftLint：Rule Directory](https://realm.github.io/SwiftLint/rule-directory.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://github.com/realm/SwiftLint",
+  "abstraction_level": "application_tool",
+  "popular": 22
+}

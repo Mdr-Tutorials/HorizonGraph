@@ -1,0 +1,46 @@
+{
+  "id": "react-fiber",
+  "name": "React Fiber",
+  "aliases": [
+    "React Fiber 协调器",
+    "Fiber 架构",
+    "React 纤维架构",
+    "Fiber Reconciler"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "modern-web-frameworks-ecosystem"
+  ],
+  "domains": [
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "web-frontend-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "react",
+      "context": "React 16 起使用的协调引擎，离开 React 的组件模型没有独立意义。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "virtual-dom",
+      "context": "对组件树的新旧描述进行比较，并把这一过程拆成可分段执行的工作。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "linked-list",
+      "context": "fiber 之间以 child、sibling 等引用相连，同一父节点的子 fiber 构成单向链表。"
+    }
+  ],
+  "summary": "React 16 起采用的协调引擎，把渲染拆成可中断的小单元。",
+  "description": "React 更新界面时，要先算出组件树哪里发生了变化，这一步称为协调。早期实现依靠函数递归，一旦开始就会占着调用栈直到算完；树很大时，动画和输入可能因此卡顿。Fiber 是对这套核心算法的重写，随 2017 年 9 月发布的 React 16 上线，主要目标是让渲染可以分段进行。\n\n## 核心想法\n\n一个 fiber 是一个工作单元，对应一个组件实例，可以理解为存放在内存里的“虚拟栈帧”。React 自己保管这些栈帧，而不完全依赖引擎的调用栈，于是可以暂停工作稍后继续、为不同更新安排优先级、复用已完成的结果，或放弃不再需要的计算。\n\n每个 fiber 用 `child`、`sibling`、`return` 引用串成树。一个组件实例最多对应两个 fiber：屏幕上当前的版本和正在构建的版本，后者完成后才写入界面。\n\n## 注意\n\nFiber 提供了可中断的能力，但不等于所有更新都会并发执行；React 16.0 发布时就没有启用异步特性。错误边界和 Fragment 等功能也得益于这次重写。它属于内部实现，写组件时一般不需要直接操作，字段名也可能随版本变化。\n\n它与 Go 语言的 Web 框架 Fiber 以及操作系统中的纤程只是同名。\n\n## 参考\n\n- [React Fiber 架构说明（Andrew Clark）](https://github.com/acdlite/react-fiber-architecture)\n- [React v16.0 发布说明](https://legacy.reactjs.org/blog/2017/09/26/react-v16.0.html)\n- [React：Virtual DOM 与内部机制](https://legacy.reactjs.org/docs/faq-internals.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 32
+}

@@ -1,0 +1,45 @@
+{
+  "id": "olap-cube",
+  "name": "OLAP Cube",
+  "aliases": [
+    "数据立方体",
+    "OLAP 立方体",
+    "多维数据集",
+    "Data Cube",
+    "Multidimensional Cube",
+    "Hypercube"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem",
+    "big-data-ecosystem"
+  ],
+  "domains": [
+    "data-engineering",
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-engineering-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "fact-table",
+      "context": "立方体的度量通常来自事实表中的数值列，再按各维度组合求和、计数或取最值。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dimension-table",
+      "context": "时间、地区、产品等坐标轴取自维度表，维度内的层级决定能怎样上卷和下钻。"
+    }
+  ],
+  "summary": "以多个维度为坐标、以度量为单元格值的多维汇总结构。",
+  "description": "想象一个三条边分别是“月份”“地区”“产品”的方块：任选一组坐标，对应的格子里就是那个月、那个地区、那种产品的销售额。这就是数据立方体；维度超过三个时画不出来，道理不变。1995 年 Jim Gray 等人的报告把它定义为 GROUP BY 的多维推广，并用特殊值 ALL 表示“这一维全部汇总”。\n\n## 常见操作\n\n- 上卷（roll-up）：沿层级汇总，例如从城市合并到省份。\n- 下钻（drill-down）：反向展开，从年份看到季度、月份。\n- 切片（slice）：固定一个维度的取值，例如只看一月。\n- 切块（dice）：在多个维度上各取一段范围，得到较小的子立方体。\n\n## 为什么查得快，代价在哪\n\n立方体可以把部分汇总结果提前算好，查询时直接取用，不必重新扫描明细。n 个维度在不考虑层级时就有 2 的 n 次方种分组组合，全部预计算往往不现实，因此系统会挑选一部分聚合来保存；源数据更新后，这些聚合也要跟着刷新。\n\n立方体也可以只是逻辑上的比喻。Oracle 文档就提醒，数据实际存放在普通表中；SQL 的 CUBE、ROLLUP 子句无需专门的多维数据库也能算出各级小计。\n\n## 参考\n\n- [Gray 等：Data Cube: A Relational Aggregation Operator](https://www.microsoft.com/en-us/research/publication/data-cube-a-relational-aggregation-operator-generalizing-group-by-cross-tab-and-sub-totals/)\n- [Microsoft Learn：OLAP Cubes for Advanced Analytics](https://learn.microsoft.com/en-us/system-center/scsm/olap-cubes-overview)\n- [Oracle：SQL for Aggregation in Data Warehouses](https://docs.oracle.com/en/database/oracle/oracle-database/19/dwhsg/sql-aggregation-data-warehouses.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 44
+}

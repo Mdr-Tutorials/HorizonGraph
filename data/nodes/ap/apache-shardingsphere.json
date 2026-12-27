@@ -1,0 +1,58 @@
+{
+  "id": "apache-shardingsphere",
+  "name": "Apache ShardingSphere",
+  "aliases": [
+    "ShardingSphere 分库分表中间件",
+    "ShardingSphere",
+    "ShardingSphere-JDBC",
+    "ShardingSphere-Proxy"
+  ],
+  "type": "framework",
+  "ecosystems": [
+    "jvm-ecosystem",
+    "database-ecosystem"
+  ],
+  "domains": [
+    "databases",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-access-framework"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "sharding",
+      "context": "按配置的分片键和算法，把逻辑表的 SQL 路由到多个库的实际表并归并结果。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "jdbc",
+      "context": "ShardingSphere-JDBC 在 JDBC 层提供服务，应用以 JDBC 方式调用。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "java"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "apache-software-foundation",
+      "context": "作为 Apache 软件基金会的项目开发和发布。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "vitess",
+      "context": "两者都在 MySQL 之上做分片；ShardingSphere 另有嵌入应用的形态，并支持 PostgreSQL 等数据库。"
+    }
+  ],
+  "summary": "在现有数据库之上提供分库分表、读写分离与加密等能力的中间层。",
+  "description": "单个数据库装不下或扛不住时，常见办法是把一张大表拆到多个库、多张表里。拆完以后，应用要自己判断数据在哪张表，分页、排序、聚合也会变得麻烦。ShardingSphere 接管这部分工作，目标是让一组分片数据库用起来像一个库。它不重新实现存储，数据仍由 MySQL、PostgreSQL 等数据库保存。\n\n## 两种接入方式\n\n- ShardingSphere-JDBC：轻量的 Java 框架，嵌在应用进程里，在 JDBC 层工作。\n- ShardingSphere-Proxy：独立部署的数据库代理，封装数据库二进制协议，使用 MySQL 或 PostgreSQL 协议的客户端都能连接，不限语言。\n\n## 逻辑表与实际表\n\nSQL 里写逻辑表名，例如 t_order；真正存数据的是 t_order_0 到 t_order_9。内核按分片键选出目标表，改写并执行 SQL，再归并结果。两张表若用相同规则分片并按分片键关联，可以声明为绑定表，避免关联时出现各分片之间的笛卡儿积。\n\n除分片外，它还提供读写分离、分布式事务、数据加密、数据脱敏、影子库和数据迁移。\n\n## 使用边界\n\n路由到单个节点的常见 SQL 兼容较好；跨多个节点的语句分为稳定支持、实验性支持和不支持三类，上线前要对照文档。分片键选得不合适，查询会落到所有分片，加了中间层也无法弥补。\n\n## 参考\n\n- [ShardingSphere 文档：Overview](https://shardingsphere.apache.org/document/current/en/overview/)\n- [ShardingSphere 文档：分片核心概念](https://shardingsphere.apache.org/document/current/en/features/sharding/concept/)\n- [ShardingSphere 文档：分片限制](https://shardingsphere.apache.org/document/current/en/features/sharding/limitation/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://shardingsphere.apache.org/",
+  "abstraction_level": "framework_library",
+  "popular": 38
+}

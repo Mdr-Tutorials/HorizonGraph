@@ -1,0 +1,45 @@
+{
+  "id": "schnorr-signature",
+  "name": "Schnorr Signature",
+  "aliases": [
+    "Schnorr 签名",
+    "施诺尔签名",
+    "Schnorr Signature Scheme"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cryptography-pki-ecosystem",
+    "web3-blockchain-ecosystem"
+  ],
+  "domains": [
+    "cryptography"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cryptography-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "digital-signature"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "discrete-logarithm-problem",
+      "context": "不可伪造性在随机预言机模型下归约到所选群上离散对数的困难性。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cryptographic-hash-function",
+      "context": "用哈希值充当挑战，把原本需要交互的身份识别协议变成签名。"
+    }
+  ],
+  "summary": "由 Schnorr 身份识别协议转化而来、基于离散对数的数字签名方案。",
+  "description": "Schnorr 签名以发明者 C. Schnorr 命名。它的前身是一个三步身份识别协议：证明者先送出承诺，验证者给出随机挑战，证明者再用私钥算出应答。把验证者的随机挑战换成“承诺与消息的哈希值”，协议就不再需要来回通信，应答连同承诺便成了对消息的签名。\n\n## 验证方式\n\n以椭圆曲线写法为例，签名者选一次性随机数 k，令 R = k·G，算出 e = H(R‖P‖m)，再给出 s = k + e·x，其中 x 是私钥，P 是公钥。验证者检查 s·G 是否等于 R + e·P。等式对密钥是线性的，因此多个参与者可以合作产生一个对“公钥之和”有效的签名，这也是多重签名与门限签名常选它的原因。\n\n## 需要注意的地方\n\n随机数 k 不能重复，也不能有偏差：同一私钥用相同的 k 签两条不同消息，两个等式一减就能解出私钥。实现时常由私钥和消息派生 k，也可再混入额外随机数。\n\nBIP 340 为 secp256k1 曲线规定了 64 字节的编码；Ed25519 所属的 EdDSA 也是 Schnorr 体系的变体，但两者的哈希、编码和曲线都不同，签名不能互相验证。\n\n## 参考\n\n- [BIP 340：Schnorr Signatures for secp256k1](https://bips.dev/340/)\n- [RFC 8032：EdDSA](https://www.rfc-editor.org/rfc/rfc8032.html)\n- [Boneh 与 Shoup：A Graduate Course in Applied Cryptography（第 19 章）](https://toc.cryptobook.us/book.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 30
+}

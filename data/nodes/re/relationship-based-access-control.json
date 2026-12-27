@@ -1,0 +1,40 @@
+{
+  "id": "relationship-based-access-control",
+  "name": "Relationship-Based Access Control",
+  "aliases": [
+    "基于关系的访问控制",
+    "关系型访问控制"
+  ],
+  "abbreviation": "ReBAC",
+  "type": "concept",
+  "ecosystems": [
+    "iam-ecosystem"
+  ],
+  "domains": [
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "access-control",
+      "context": "以关系作为授权依据，是访问控制的一种具体模型。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "directed-graph",
+      "context": "把“谁是什么的什么”存成有向边，判定权限即查找主体到资源的可达路径。"
+    }
+  ],
+  "summary": "依据主体与资源之间的关系链来判定权限的访问控制模型。",
+  "description": "在线文档的权限很难用“管理员”“编辑”这样的全局角色说清：小林能看某份文件，可能因为她是作者，也可能因为她所在的小组有权访问上层文件夹。基于关系的访问控制（ReBAC）直接把这些关系记下来，授权时检查主体与资源之间是否连得起来。\n\n## 如何判定\n\n基本单位是一条关系，例如“小组 A 是文件夹 X 的查看者”“文件 Y 的上级是文件夹 X”。模型再规定推导规则，例如“上级文件夹的查看者也是文件的查看者”。收到请求后，系统沿关系逐步查找，走得通便允许。新成员加入小组时只需增加一条关系，不必逐个修改文件的权限。\n\n## 来历\n\nPhilip Fong 在 2011 年的论文中指出，这个名称由 Gates 提出，用来概括社交网络系统中“仅好友的好友可见”一类规则；论文同时尝试把它推广到电子病历等场景。Google 于 2019 年公开了内部授权系统 Zanzibar 的设计，用统一的关系数据服务于日历、云端硬盘等多个产品。开源项目 OpenFGA 和 SpiceDB 都参考了这一设计。\n\n## 取舍\n\n它适合资源有层级、有分享、有群组嵌套的系统。只有少数固定岗位时，RBAC 更简单；条件主要是时间、地点、密级时，ABAC 更自然。三者也能混用，角色可以表示成一种关系，OpenFGA 还允许给关系附加条件。\n\n代价在于关系数据必须及时、准确：撤销分享后若仍读到旧数据，就会错误放行。嵌套过深也会拖慢查询，还让“他为什么有权限”变得不好解释。\n\n## 参考\n\n- [Fong：基于关系的访问控制，保护模型与策略语言（CODASPY 2011）](https://cspages.ucalgary.ca/~pwlfong/Pub/codaspy2011.pdf)\n- [Zanzibar：Google 的全球一致授权系统（USENIX ATC 2019）](https://www.usenix.org/conference/atc19/presentation/pang)\n- [OpenFGA 文档：授权概念](https://openfga.dev/docs/authorization-concepts)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 30
+}

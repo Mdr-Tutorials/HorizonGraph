@@ -1,0 +1,44 @@
+{
+  "id": "data-alignment",
+  "name": "Data Structure Alignment",
+  "aliases": [
+    "内存对齐",
+    "数据对齐",
+    "字节对齐",
+    "结构体对齐",
+    "Memory Alignment"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "native-cpp-ecosystem",
+    "hardware_iot"
+  ],
+  "domains": [
+    "systems-programming",
+    "computer-architecture"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-mechanism"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "abi",
+      "context": "基本类型的对齐值和结构体填充规则由平台 ABI 约定，不同编译器据此得到一致的布局。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cache-line",
+      "context": "并发或性能敏感的数据可按缓存行大小对齐，使对象从行边界开始存放。"
+    }
+  ],
+  "summary": "让数据的起始地址是其对齐值的整数倍，便于硬件高效访问。",
+  "description": "内存对齐是对数据起始地址的要求。一个 4 字节整数如果从能被 4 整除的地址开始，就称为自然对齐。处理器按一定宽度读写内存，地址不合要求时，后果因架构而异：有的能透明完成但更慢，有的触发异常，还有的会悄悄访问到别的位置。\n\n编译器通常会自动满足对齐要求，办法是在结构体成员之间和末尾插入填充字节。以常见平台上依次包含 char、int、short、char 的结构体为例，成员总共 8 字节，实际却占 12 字节：第一个 char 之后补 3 字节，让 int 落在 4 的倍数上；末尾再补 1 字节，使数组中的下一个元素仍然对齐。把成员改成按 int、short、char、char 排列，就不需要这些填充。\n\nC11 与 C++11 起可以用 alignof 查询、用 alignas 指定对齐值（C11 中的关键字写作 _Alignof 和 _Alignas）。`packed` 一类的编译器扩展能取消填充，适合描述固定的外部格式，代价是访问成员时可能要用更多指令。\n\n填充意味着 sizeof 不等于成员大小之和，填充字节的内容也不应依赖。所以，把结构体整块写进文件或网络报文，换个平台就可能读错。\n\n## 参考\n\n- [Linux 内核文档：Unaligned Memory Accesses](https://docs.kernel.org/core-api/unaligned-memory-access.html)\n- [Microsoft Learn：Alignment（C++）](https://learn.microsoft.com/en-us/cpp/cpp/alignment-cpp-declarations?view=msvc-170)\n- [cppreference：Objects and alignment](https://en.cppreference.com/w/c/language/object)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "hardware",
+  "popular": 36
+}

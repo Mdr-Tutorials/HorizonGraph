@@ -1,0 +1,45 @@
+{
+  "id": "tree-shaking",
+  "name": "Tree Shaking",
+  "aliases": [
+    "摇树优化",
+    "摇树"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "node-js-ecosystem",
+    "web_frontend"
+  ],
+  "domains": [
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "web-frontend-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "dead-code-elimination",
+      "context": "把范围限定在模块导出层面，剔除打包时没有被任何地方引用的导出。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "es-modules",
+      "context": "导入和导出语句写在顶层且名称固定，不运行程序就能判断哪些导出被用到。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "static-analysis",
+      "context": "构建时推断导出是否被引用、语句是否有副作用，再决定能否删除。"
+    }
+  ],
+  "summary": "打包时剔除未被引用的模块导出，减小产物体积的优化。",
+  "description": "从一个工具库里只导入一个函数，却把整个库发给用户，显然浪费。摇树优化让打包器只保留真正用到的部分。这个名字的比喻是：摇一摇依赖树，枯叶就会掉下来。webpack 文档称，名称和概念由打包器 Rollup 推广开来。\n\n## 为什么依赖 ES 模块\n\n`import` 和 `export` 是静态语法，导入了什么在运行前就能确定。CommonJS 的 `require()` 是普通函数调用，参数可以是运行时才算出的字符串，分析起来困难得多。不过说 CommonJS 完全不能摇树也不准确，webpack 能处理其中一部分写法规整的模块。\n\n## 真正的难点是副作用\n\n一个导出没人用，不代表它所在的文件可以删，因为文件加载时可能修改了全局对象，或者引入了样式。打包器拿不准就会保守保留。库作者可以在 `package.json` 里用 `sideEffects` 字段声明哪些文件无副作用，也可以给函数调用加 `/*#__PURE__*/` 标注。\n\n声明写错的后果很隐蔽：样式文件若没列入有副作用的清单，可能只在生产构建里消失，开发时一切正常。\n\n## 与邻近概念的区别\n\n代码分割是把代码拆开、按需加载，总量不变；摇树是把不用的代码去掉。编译器的死代码消除则在函数和语句层面工作，两者常前后配合。\n\n## 参考\n\n- [webpack：Tree Shaking](https://webpack.js.org/guides/tree-shaking/)\n- [Rollup：Introduction](https://rollupjs.org/introduction/)\n- [MDN：Tree shaking](https://developer.mozilla.org/en-US/docs/Glossary/Tree_shaking)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 32
+}

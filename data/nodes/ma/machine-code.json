@@ -1,0 +1,48 @@
+{
+  "id": "machine-code",
+  "name": "Machine Code",
+  "aliases": [
+    "机器码",
+    "机器语言",
+    "机器指令",
+    "Machine Language",
+    "原生代码"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "computer-architecture",
+    "compilers"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "computer-architecture"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "instruction-set-architecture",
+      "context": "每条指令的位段含义与长度都由指令集规定，换一种指令集，同一串字节就不再有原来的意思。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "assembler",
+      "context": "汇编器的产物就是机器码，先了解指令如何编码，才能明白它在翻译什么。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "disassembler",
+      "context": "先明白指令如何编码成字节，才能理解反汇编的结果和误差来源。"
+    }
+  ],
+  "summary": "处理器能够直接译码执行的二进制指令编码。",
+  "description": "机器码是程序最终交给处理器的形式：内存里一串连续的字节，每一段对应一条指令。C、Rust 等语言写成的源代码要经过编译、汇编和链接变成机器码，硬件才能运行。\n\n## 一条指令里有什么\n\n指令的二进制位分成若干字段，操作码说明做什么，其余字段指出用哪些寄存器、立即数或内存地址。以 AArch64 的 `add x1, x2, x3` 为例，它编码为 32 位的 `0x8B030041`，其中几段位分别写着 1、2、3 号寄存器。\n\n编码风格因指令集而异。AArch64 的指令固定为 32 位，译码比较规整；x86-64 的指令长短不一，译码更复杂，但常用指令可以很短。\n\n## 与相邻概念的区别\n\n- 汇编语言是机器码的文字写法，用 `add` 之类的助记符代替数字。两者关系紧密却不是严格一一对应，汇编器还提供伪指令和标号。\n- 字节码面向虚拟机，不能直接由通用处理器执行。\n- 可执行文件不等于机器码：ELF、PE 等格式里还装着数据、符号和加载信息。\n\n同一份机器码只能在兼容的指令集上运行，因此 x86 程序拿到 ARM 电脑上需要重新编译或做二进制翻译。操作系统接口不同也会妨碍运行，所以同为 x86-64，Windows 程序也不能直接在 Linux 上执行。\n\n## 参考\n\n- [普林斯顿大学 COS 217：Machine Language](https://www.cs.princeton.edu/courses/archive/spring25/cos217/lectures/23_MachineLanguage.pdf)\n- [卡内基梅隆大学 18-213：Machine-Level Programming I](https://www.cs.cmu.edu/afs/cs/academic/class/18213-s26/www/lectures/04-machine-basics.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "hardware",
+  "popular": 62
+}

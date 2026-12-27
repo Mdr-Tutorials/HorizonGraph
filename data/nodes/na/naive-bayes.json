@@ -1,0 +1,56 @@
+{
+  "id": "naive-bayes",
+  "name": "Naive Bayes",
+  "aliases": [
+    "朴素贝叶斯",
+    "朴素贝叶斯分类器",
+    "Naive Bayes Classifier"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "machine-learning",
+    "statistics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "machine-learning-method"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "supervised-learning",
+      "context": "从带类别标签的样本中估计概率并用于分类。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "bayes-theorem",
+      "context": "由类别先验与特征似然计算各类别的后验，并取最大者作为预测。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "maximum-likelihood-estimation",
+      "context": "训练时常以样本频率估计先验与条件概率，再加平滑避免零概率。"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "bayesian-network",
+      "context": "相当于只有类别节点指向各特征节点的贝叶斯网络，特征在给定类别后相互独立。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "bag-of-words",
+      "context": "用于文本分类时，多项式朴素贝叶斯忽略词的位置，只看各词频次。"
+    }
+  ],
+  "summary": "假设特征在给定类别下相互独立的贝叶斯分类方法。",
+  "description": "朴素贝叶斯用贝叶斯定理反推类别：先估计每个类别有多常见，再估计该类别下出现当前特征的可能性，两者相乘，取得分最高的类别。若要如实估计所有特征组合的联合概率，所需的参数和数据量会大得不可行，于是它作了一个简化——给定类别后各特征相互独立。“朴素”说的就是这个假设。\n\n## 怎样训练\n\n训练基本就是计数。以垃圾邮件识别为例，统计两类邮件各占多少，以及每个词在两类邮件中出现的频率。若某个词从未在某一类出现，连乘结果会变成零，所以常用加一（拉普拉斯）平滑。按特征类型不同，有面向连续值的高斯型、面向计数的多项式型和面向二值特征的伯努利型。\n\n## 什么时候合适\n\n它训练快、需要的数据少，也能分批更新，常被当作文本分类的基线。现实中的特征很少真正独立，但分类只要求正确类别得分最高，概率本身不准也可能判对。反过来，这意味着它给出的概率往往过于极端，不宜直接当作置信度。\n\n使用朴素贝叶斯不等于在做贝叶斯推断：参数通常只取一个点估计，并没有维护参数的后验分布。\n\n## 参考\n\n- [Jurafsky 与 Martin：Speech and Language Processing，附录 B（Naive Bayes）](https://web.stanford.edu/~jurafsky/slp3/B.pdf)\n- [scikit-learn：Naive Bayes](https://scikit-learn.org/stable/modules/naive_bayes.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 42
+}

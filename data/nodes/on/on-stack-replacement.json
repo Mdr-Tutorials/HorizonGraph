@@ -1,0 +1,42 @@
+{
+  "id": "on-stack-replacement",
+  "name": "On-Stack Replacement",
+  "abbreviation": "OSR",
+  "aliases": [
+    "栈上替换",
+    "OSR",
+    "当前栈替换"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "jvm-ecosystem",
+    "browser-engine-ecosystem"
+  ],
+  "domains": [
+    "compilers"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-mechanism"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "jit",
+      "context": "请求即时编译器生成一个入口位于循环内部的特殊版本。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "call-stack",
+      "context": "把正在执行的栈帧就地转换为另一种代码版本所需的布局。"
+    }
+  ],
+  "summary": "在函数仍在执行时，把它的栈帧切换到更优化的代码版本。",
+  "description": "即时编译的虚拟机通常先解释执行，等函数变热再编译，下次调用时改用编译后的版本。但如果一个函数只被调用一次，却在内部循环上亿次，就等不到“下次调用”。栈上替换解决的正是这种情形：循环尚未结束，执行就已转到更快的代码上。\n\n## 切换过程\n\n以 HotSpot 为例，解释器发现某个方法一直在循环，就请求编译器生成一个特殊版本，其入口设在循环回跳的位置。编译完成后，虚拟机把解释器栈帧里的局部变量等状态，按新代码的要求搬过去，再从循环中间继续执行。\n\n难点在于两种代码对状态的安排并不相同：解释器按固定槽位存放变量，优化后的代码可能把它们放进寄存器，甚至已经消去。V8 的 Sparkplug 编译器特意保持与解释器兼容的栈帧，从而让这种切换变得很简单。\n\n## 与去优化的关系\n\n去优化方向相反：当优化时的假设不再成立，执行要从优化代码退回解释器。HotSpot 术语表把栈上替换称作去优化的大致逆过程。V8 的文章用法更宽，把去优化时替换正在执行的函数也归入 OSR，阅读时要看语境。\n\n## 对性能测试的影响\n\n把待测代码直接写在 main 函数的长循环里，测到的可能是栈上替换产生的版本，与平时反复调用时的编译结果不一定相同。\n\n## 参考\n\n- [HotSpot 术语表](https://openjdk.org/groups/hotspot/docs/HotSpotGlossary.html)\n- [V8：Sparkplug](https://v8.dev/blog/sparkplug)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "runtime_vm",
+  "popular": 14
+}

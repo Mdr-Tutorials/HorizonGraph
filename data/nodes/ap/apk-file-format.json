@@ -1,0 +1,44 @@
+{
+  "id": "apk-file-format",
+  "name": "Android Package",
+  "abbreviation": "APK",
+  "aliases": [
+    "APK 安装包",
+    "安卓安装包",
+    "APK",
+    "Android 安装包",
+    "Android Application Package",
+    "APK 文件"
+  ],
+  "type": "format",
+  "ecosystems": [
+    "android-ecosystem"
+  ],
+  "domains": [
+    "mobile-app-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "serialization-format"
+    },
+    {
+      "relation_type": "extends",
+      "target_id": "zip",
+      "context": "容器本身是 ZIP 归档，在此之上规定了必需的清单文件、目录约定和签名块。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "digital-signature",
+      "context": "安装和升级前系统会验证签名，确认内容未被改动且来自同一开发者。"
+    }
+  ],
+  "summary": "Android 应用的安装包格式，包含代码、资源、清单与签名。",
+  "description": "APK 是 Android 设备真正能够安装的文件，后缀为 .apk。它本质上是一个 ZIP 归档，改名后可以用解压工具打开，只是内部布局有规定。\n\n## 包里有什么\n\n- `AndroidManifest.xml`：唯一必需的文件，声明包名、组件和权限，已编译为二进制形式。\n- `classes.dex`：编译后的字节码，由 Android 运行时执行；代码较多时会有多个。\n- `resources.arsc` 与 `res/`：资源索引表和布局、图片等资源文件。\n- `lib/`：按处理器架构分目录存放的原生库，如 arm64-v8a。\n- `assets/`：应用自行读取的原始文件。\n\n## 签名的作用\n\n没有签名的 APK 无法安装。证书通常由开发者自己生成，它证明的不是“应用安全”，而是“升级包与原来的包出自同一把密钥”。最早的 v1 方案保护不到 ZIP 元数据；Android 7.0 起的 v2 及之后的方案校验整个文件。\n\n## 与相近名称的区别\n\n- AAB（Android App Bundle）是上传给商店的发布格式，不能直接安装，由商店服务器据此生成 APK。\n- 从商店下载的应用可能由多个“拆分 APK”组成，只提取其中的基础包，装到别的手机上往往不能运行。\n- Alpine Linux 的软件包也用 .apk 后缀，管理命令同样叫 apk，但与 Android 毫无关系。\n\n## 参考\n\n- [Android Developers：Application fundamentals](https://developer.android.com/guide/components/fundamentals)\n- [Android Developers：Reduce your app size（APK 结构）](https://developer.android.com/topic/performance/reduce-apk-size)\n- [AOSP：App signing](https://source.android.com/docs/security/features/apksigning)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 66
+}

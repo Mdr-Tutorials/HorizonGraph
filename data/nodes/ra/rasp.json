@@ -1,0 +1,35 @@
+{
+  "id": "rasp",
+  "name": "Runtime Application Self-Protection",
+  "aliases": [
+    "运行时应用自保护",
+    "运行时应用自我保护"
+  ],
+  "abbreviation": "RASP",
+  "type": "concept",
+  "ecosystems": [
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "web-application-firewall",
+      "context": "RASP 在应用内部观察真实执行，WAF 在应用之外检查流量，两者常被放在一起比较或叠加部署。"
+    }
+  ],
+  "summary": "把防护逻辑植入应用内部，在运行中识别并阻断漏洞利用。",
+  "description": "部署在应用外面的防火墙只能看到请求长什么样，看不到这段输入后来有没有真的进入 SQL 语句或系统命令。运行时应用自保护（RASP）把检测点搬进应用自身，通过运行时插桩，在危险操作即将发生的那一刻作判断。\n\n## 工作方式\n\nRASP 通常以代理、语言运行时插件或库的形式随应用启动，在数据库查询、文件访问、命令执行、反序列化等关键调用处设置钩子。钩子触发时，它既知道即将执行的内容，也能结合当前请求的上下文，据此判断是否属于攻击。\n\n处置可以是拦下这次调用、终止会话、结束应用，或者只发出告警。NIST SP 800-53 第 5 版的 SI-7(17) 指出，这类方案可以运行在监视模式或保护模式：前者只记录，后者才真正拦截。先观察一段时间再开启阻断，有助于发现误伤。\n\n## 代价与局限\n\n- 它与应用处在同一进程，兼容性问题或额外延迟会直接影响业务。\n- 支持范围取决于语言和运行时，换一种技术栈往往要换一套代理。\n- 它只能看到被插桩的位置，未覆盖的调用和业务逻辑缺陷仍会漏过。\n\n## 与邻近技术的分工\n\n交互式应用安全测试（IAST）同样依靠插桩，但目的是在测试阶段找出漏洞并报告给开发者；RASP 面向生产环境，目的是当场阻止利用。它可以为修复争取时间，漏洞本身仍需在代码里改掉。\n\n## 参考\n\n- [NIST SP 800-53 第 5 版：SI-7(17) 运行时应用自保护](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "runtime_vm",
+  "popular": 28
+}

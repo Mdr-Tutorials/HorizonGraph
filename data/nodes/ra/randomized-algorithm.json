@@ -1,0 +1,39 @@
+{
+  "id": "randomized-algorithm",
+  "name": "Randomized Algorithm",
+  "aliases": [
+    "随机化算法",
+    "随机算法",
+    "拉斯维加斯算法",
+    "蒙特卡洛算法",
+    "Las Vegas Algorithm",
+    "Monte Carlo Algorithm"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "data-structures-and-algorithms",
+    "theoretical-computer-science"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "algorithm"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "probability-theory",
+      "context": "用期望、尾概率等工具分析运行时间的分布和给出错误答案的可能性。"
+    }
+  ],
+  "summary": "运行中借助随机选择来决定步骤的算法，分两大类。",
+  "description": "随机化算法在执行时会“抛硬币”：用随机数或伪随机数决定下一步怎么走。于是同一份输入跑两次，过程可能不同。随机性来自算法自己，而不是对输入数据分布的假设，这是它与“平均情况分析”的区别。\n\n## 两种类型\n\n- 拉斯维加斯算法：答案一定正确，运行时间是随机的。例如随机选主元的快速排序，结果总是有序，只是偶尔会慢一些。\n- 蒙特卡洛算法：运行时间有保证，答案可能出错，但错误概率有上界。例如 Karger 的最小割算法，单次运行不一定找到最小割，多次重复取最好的一次，失败概率就会迅速下降。\n\n给拉斯维加斯算法设一个时间上限，超时就随便给个答案，它便成了蒙特卡洛算法。反方向一般做不到，除非有办法快速检验答案是否正确。\n\n## 为什么要引入随机\n\n固定规则容易被特定输入击中：总选第一个元素作主元的快速排序，遇到已经有序的数组就会退化。随机选择让任何固定的输入都不会总是最坏情况。随机化算法往往也更简单，跳表靠抛硬币决定节点层数，就省去了平衡树的旋转操作。\n\n代价是测试和复现变难，通常需要固定随机种子；若攻击者能预测随机数，这层保护也会失效。\n\n## 名称辨析\n\n这里的“蒙特卡洛算法”指有出错概率的算法类别。用大量随机抽样估计积分、概率或期望的“蒙特卡洛方法”，是数值计算中的技术，见单独词条。模拟退火等也用随机数，但通常不给出错误概率的界。\n\n## 参考\n\n- [UT Austin CS 388R 讲义：Introduction to randomized algorithms; min-cut（PDF）](https://cs.utexas.edu/~ecprice/courses/randomized/fa19/notes/lec1.pdf)\n- [NIST 算法与数据结构词典：Las Vegas algorithm](https://xlinux.nist.gov/dads/HTML/lasVegas.html)\n- [NIST 算法与数据结构词典：Monte Carlo algorithm](https://xlinux.nist.gov/dads/HTML/monteCarlo.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 40
+}

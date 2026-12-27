@@ -1,0 +1,42 @@
+{
+  "id": "state-space-representation",
+  "name": "State-Space Representation",
+  "aliases": [
+    "状态空间表示",
+    "状态空间模型（控制）",
+    "状态空间法",
+    "State-Space Model"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "robotics-ecosystem",
+    "industrial-automation-ecosystem"
+  ],
+  "domains": [
+    "control-theory"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "robotics-method"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ordinary-differential-equation",
+      "context": "连续时间形式用一组一阶常微分方程描述状态怎样变化。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "transfer-function",
+      "context": "两者都能描述线性时不变系统：状态空间表示保留内部状态，传递函数只给出输入输出关系。"
+    }
+  ],
+  "summary": "用一组状态变量及其一阶方程描述动态系统的建模方法。",
+  "description": "状态空间表示把系统的“记忆”集中到一组变量里。所谓状态，就是预测未来所需的全部过去信息：对一辆直线行驶的小车，知道此刻的位置和速度，再加上今后的推力，就能推算后续运动，不必追问它之前怎样走到这里。\n\n## 标准形式\n\n线性系统常写成两个式子：\n\n- 状态方程 dx/dt = Ax + Bu，说明状态怎样随自身和输入变化；\n- 输出方程 y = Cx + Du，说明能测到什么。\n\n离散时间系统把导数换成“下一时刻的状态”。非线性系统则写成一般函数 f(x, u) 与 h(x, u)，常在平衡点附近线性化后再分析。\n\n## 能带来什么\n\n高阶微分方程被拆成一阶方程组，适合用矩阵运算和计算机仿真处理，多个输入输出也不必另立一套写法。矩阵 A 的特征值反映稳定性；由矩阵还能检查系统是否可控、是否可观，也就是输入能否驱动所有状态、由输出能否推出所有状态。卡尔曼滤波和线性二次型调节器都以这种模型为起点。\n\n## 两点说明\n\n同一个系统的状态选法不唯一，换一组坐标，矩阵会变，输入输出行为不变。深度学习中的状态空间模型（如 S4、Mamba）借用了相同的方程形式，但矩阵由训练得到，用途是处理长序列，并不是在控制某个物理对象。\n\n## 参考\n\n- [Åström 与 Murray：系统建模](https://fbswiki.org/wiki/index.php/System_Modeling)\n- [Åström 与 Murray：线性系统](https://fbswiki.org/wiki/index.php/Linear_Systems)\n- [Gu 等：S4 结构化状态空间序列模型](https://arxiv.org/abs/2111.00396)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 30
+}

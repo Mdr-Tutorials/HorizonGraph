@@ -1,0 +1,57 @@
+{
+  "id": "clang-format",
+  "name": "ClangFormat",
+  "aliases": [
+    "ClangFormat 代码格式化工具",
+    "clang-format"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "llvm-ecosystem",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "language-tooling",
+    "software-quality"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "testing-and-quality-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "code-formatter",
+      "context": "读取源文件并按选定风格重写缩进、换行与空格。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "clang",
+      "context": "底层的 LibFormat 库以 Clang 为基础实现自动排版。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "yaml",
+      "context": "项目风格写在 YAML 格式的 .clang-format 文件里。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "vim",
+      "context": "官方文档提供 Vim 集成方式，可在编辑器内格式化选中的代码。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "clang-tidy",
+      "context": "Clang-Tidy 应用自动修复时，可按指定的 ClangFormat 格式风格整理被改动的代码。"
+    }
+  ],
+  "summary": "LLVM 项目的代码格式化工具，按配置统一 C/C++ 等语言的排版。",
+  "description": "ClangFormat 是建立在 LibFormat 库之上的一组格式化工具，最常用的是命令行程序 clang-format。团队把排版约定写进配置文件，由工具统一处理缩进、换行和空格，代码评审就不必反复讨论这些细节。除 C 和 C++ 外，它还能处理 Java、JavaScript、JSON、Objective-C、Protobuf 与 C#。\n\n## 配置\n\n风格保存在项目的 .clang-format 文件中，格式是 YAML。通常先用 BasedOnStyle 选定 LLVM、Google、Chromium、Mozilla 等预设，再覆盖少数选项；同一个文件还能为不同语言分别设置。工具会从源文件所在目录逐级向上寻找配置，默认在找不到时退回 LLVM 风格。\n\n不加参数时，结果写到标准输出；加上 -i 才会原地修改文件。手工对齐的表格或矩阵可以放在 “clang-format off” 与 “clang-format on” 两条注释之间，避免被重新排版。\n\n## 边界\n\n它关心的是代码怎样摆放，不判断命名是否合适或逻辑有无缺陷，后者属于 Clang-Tidy 等检查工具。不同版本支持的选项并不相同，旧版本遇到新选项会报错，所以团队最好固定所用版本。\n\n## 参考\n\n- [Clang：ClangFormat](https://clang.llvm.org/docs/ClangFormat.html)\n- [Clang：Clang-Format Style Options](https://clang.llvm.org/docs/ClangFormatStyleOptions.html)\n- [Clang：LibFormat](https://clang.llvm.org/docs/LibFormat.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://clang.llvm.org/docs/ClangFormat.html",
+  "abstraction_level": "application_tool",
+  "popular": 42
+}

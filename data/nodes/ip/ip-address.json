@@ -1,0 +1,46 @@
+{
+  "id": "ip-address",
+  "name": "IP Address",
+  "aliases": [
+    "IP 地址",
+    "网际协议地址",
+    "互联网协议地址",
+    "Internet Protocol Address"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "networking-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "ip",
+      "context": "地址的长度和含义由 IP 协议规定，写在每个分组的首部。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "icann",
+      "context": "全球 IP 地址空间在最顶层由 ICANN 协调分配给各地区互联网注册机构。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "ip-spoofing",
+      "context": "先明白源地址与目的地址各自的用途，才能理解伪造源地址为何会让回包去往别处。"
+    }
+  ],
+  "summary": "分配给网络接口的数字标识，路由器据此把分组送往目的地。",
+  "description": "设备要在 IP 网络上收发数据，就需要一个地址。发送方把源地址和目的地址写进分组首部，沿途路由器查看目的地址，决定下一步往哪里送。\n\n## 两种长度\n\nIPv4 地址有 32 位，写成四个十进制数，如 192.0.2.1；IPv6 地址有 128 位，写成冒号分隔的十六进制，如 2001:db8::1。两个版本的地址不能直接互通。\n\n地址分成前后两部分：前面的网络前缀说明它在哪个网络，后面的部分区分该网络里的接口。192.0.2.1/24 中的 24 表示前 24 位是前缀。路由器通常只记前缀，不必为每台设备单独保存一条路由。\n\n## 地址属于谁\n\n地址分配给网络接口，不是分配给“电脑”。一台笔记本的有线和无线网卡各有地址，一个接口也可以有多个地址。地址可以手工设置，也可以由 DHCP 等方式自动获得，因此换个网络通常就会变。\n\n公共地址由 IANA 分给各地区注册机构，再逐级分配；私有地址可以在不同内网重复使用。\n\n## 常见误解\n\n- IP 地址不是个人身份。很多用户可能通过地址转换共用一个公网地址，同一个人的地址也会变化；它对应的地理位置只是估计。\n- IP 地址与 MAC 地址分工不同：前者用于跨网络选路，后者用于同一段链路内的投递。\n- 域名便于人记忆，连接之前仍要查出 IP 地址。\n\n## 参考\n\n- [RFC 791：Internet Protocol](https://datatracker.ietf.org/doc/html/rfc791)\n- [RFC 4291：IPv6 Addressing Architecture](https://datatracker.ietf.org/doc/html/rfc4291)\n- [IANA：Number Resources](https://www.iana.org/numbers)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 5,
+  "abstraction_level": "kernel_os",
+  "popular": 93
+}

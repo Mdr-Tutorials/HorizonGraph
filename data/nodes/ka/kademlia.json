@@ -1,0 +1,42 @@
+{
+  "id": "kademlia",
+  "name": "Kademlia",
+  "aliases": [
+    "Kademlia 分布式哈希表协议",
+    "Kademlia 协议",
+    "Kademlia 算法",
+    "Kad"
+  ],
+  "type": "protocol",
+  "ecosystems": [
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "distributed-systems",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-protocol"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "distributed-hash-table",
+      "context": "把键值对存放在标识符与键最接近的若干节点上，并给出查找这些节点的过程。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "udp",
+      "context": "论文中的路由表项记录对方的 IP 地址、UDP 端口和节点标识符。"
+    }
+  ],
+  "summary": "以异或距离组织节点的点对点分布式哈希表协议。",
+  "description": "在没有中心服务器的网络里，怎样找到保存某份数据的机器？Kademlia 给每个节点和每个键都分配一个 160 位标识符，约定键值对存放在标识符离键最近的几个节点上。于是“找数据”变成了“找离某个编号最近的节点”。论文由 Petar Maymounkov 和 David Mazières 在 2002 年发表。\n\n## 异或距离\n\n两个标识符的距离是按位异或后得到的整数。它与机器的地理位置和网络延迟无关，只反映编号的相似程度：共同前缀越长，距离越近。这个距离是对称的，A 看 B 与 B 看 A 一样远，因此节点收到别人的查询时，顺便就能学到对自己有用的联系人。\n\n## k 桶与查找\n\n节点按距离范围维护一组列表，称为 k 桶，每桶最多保存 k 个联系人，论文以 20 为例。桶满时优先保留仍然在线的老联系人，因为统计显示在线越久的节点越可能继续在线，这也让攻击者难以靠大量新节点冲掉路由表。查找时，发起者并行询问若干个已知的较近节点，对方返回更近的联系人，如此迭代，直到已知最近的 k 个节点都已询问并答复。\n\n## 边界\n\n实际系统会调整参数。BitTorrent 的 DHT 每桶存 8 个节点，libp2p 规范推荐 k 取 20，并对键先做 SHA-256。协议只负责定位，不保证返回的数据可信；大量伪造身份的女巫攻击仍需另外防范。\n\n## 参考\n\n- [Maymounkov 与 Mazières：Kademlia 论文](https://cs.nyu.edu/~anirudh/CSCI-GA.2620-001/papers/kademlia.pdf)\n- [BEP 5：DHT Protocol](https://www.bittorrent.org/beps/bep_0005.html)\n- [libp2p：Kademlia DHT 规范](https://github.com/libp2p/specs/blob/master/kad-dht/README.md)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 24
+}

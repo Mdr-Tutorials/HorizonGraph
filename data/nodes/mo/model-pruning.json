@@ -1,0 +1,42 @@
+{
+  "id": "model-pruning",
+  "name": "Model Pruning",
+  "aliases": [
+    "模型剪枝",
+    "神经网络剪枝",
+    "网络剪枝",
+    "Neural Network Pruning"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "deep-learning",
+    "high-performance-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "sparse-matrix",
+      "context": "非结构化剪枝留下以零为主的权重矩阵，要靠稀疏存储与算子兑现收益。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "quantization",
+      "context": "两者都压缩模型：剪枝减少参数个数，量化减少每个参数的位数，也可叠加使用。"
+    }
+  ],
+  "summary": "删去神经网络中次要参数以缩小模型的压缩方法。",
+  "description": "训练好的神经网络通常带有冗余，去掉一部分连接后精度未必明显下降。模型剪枝按某种重要性标准找出次要参数并移除，以减少存储和计算。\n\n最常见的标准是权重绝对值，数值越小越先删。Han 等人 2015 年的流程分三步：先训练以判断哪些连接重要，再剪掉不重要的连接，最后重新训练剩余权重；他们在 AlexNet 上把参数减少到约九分之一，没有损失准确率。\n\n删什么决定了能否真正变快。非结构化剪枝逐个去掉权重，压缩率高，得到的却是零散的稀疏矩阵，普通硬件和算子库难以利用。结构化剪枝整块移除神经元、滤波器或通道，剩下的仍是规则的稠密网络，更容易获得实际加速。因此参数减少九成并不意味着速度提高十倍。\n\n一项覆盖 81 篇论文的综述指出，各研究使用的数据集、网络和指标很不统一，论文之间的数字往往不能直接比较。这里所说的剪枝针对神经网络，与决策树剪枝、博弈搜索中的 α-β 剪枝只是名称相近。\n\n## 参考\n\n- [Learning both Weights and Connections for Efficient Neural Networks](https://arxiv.org/abs/1506.02626)\n- [What is the State of Neural Network Pruning?](https://arxiv.org/abs/2003.03033)\n- [PyTorch：Pruning Tutorial](https://docs.pytorch.org/tutorials/intermediate/pruning_tutorial.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 26
+}

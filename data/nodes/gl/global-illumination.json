@@ -1,0 +1,43 @@
+{
+  "id": "global-illumination",
+  "name": "Global Illumination",
+  "aliases": [
+    "全局光照",
+    "全局照明",
+    "GI"
+  ],
+  "type": "concept",
+  "abbreviation": "GI",
+  "ecosystems": [
+    "graphics_gaming",
+    "unreal-engine-ecosystem"
+  ],
+  "domains": [
+    "graphics",
+    "real-time-rendering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "real-time-rendering-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "path-tracing",
+      "context": "离线渲染常用路径追踪累积随机光路，以统一方式得到多次反弹的间接光。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "texture-baking",
+      "context": "对静态场景预先计算间接光并写入光照贴图，运行时只需采样。"
+    }
+  ],
+  "summary": "同时计算光源直射与多次反弹间接光的光照模拟。",
+  "description": "阳光只从窗口照进房间，天花板没有被直射，却并不是黑的，因为光在地板和墙壁之间弹了好几次。只算“光源到表面”这一步的直接光照，会让这些地方一片漆黑。全局光照把物体之间的相互照明也算进来，红地毯给白墙染上的红晕就是典型结果。\n\n## 难在哪里\n\n表面甲照亮表面乙，乙又反过来照亮甲，每一点的亮度都依赖其他所有点。这种相互依赖由渲染方程表达，除极简单的场景外没有解析解，只能做数值近似。\n\n## 常见做法\n\n- **离线求解**：路径追踪跟踪大量随机光路，适应面广，样本不足时有噪点；辐射度方法求解漫反射表面之间的能量交换。\n- **预计算**：把静态场景的间接光烘焙进光照贴图或探针，运行时只需查表，但灯光和物体一动就不再准确。\n- **实时动态**：借助屏幕空间信息、距离场或硬件光线追踪，每帧更新少量样本并跨帧复用。Unreal Engine 的 Lumen 属于这一类。\n\n## 概念范围\n\n“全局光照”描述的是要模拟的现象，不是某个算法，更不是某款引擎的功能。环境光遮蔽只估计周围有多挡光，算是便宜的近似。日常用语常把它等同于间接光照；严格说来，完整结果还包括直接光。开启光线追踪也不自动等于有全局光照，游戏可能只用它计算反射或阴影。\n\n## 参考\n\n- [Unreal Engine：Global Illumination](https://dev.epicgames.com/documentation/en-us/unreal-engine/global-illumination-in-unreal-engine)\n- [PBRT 第 4 版：The Light Transport Equation](https://pbr-book.org/4ed/Light_Transport_I_Surface_Reflection/The_Light_Transport_Equation)\n- [GPU Gems 2 第 14 章：Dynamic Ambient Occlusion and Indirect Lighting](https://developer.nvidia.com/gpugems/gpugems2/part-ii-shading-lighting-and-shadows/chapter-14-dynamic-ambient-occlusion-and)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 57
+}

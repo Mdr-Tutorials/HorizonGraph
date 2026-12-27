@@ -1,0 +1,56 @@
+{
+  "id": "libuv",
+  "name": "libuv",
+  "aliases": [
+    "libuv 异步 I/O 库",
+    "uv"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "node-js-ecosystem",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "systems-programming"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "systems-and-networking-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "event-loop",
+      "context": "提供完整的事件循环，按固定阶段处理定时器、I/O 和关闭回调。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "epoll",
+      "context": "在 Linux 上用 epoll 轮询非阻塞套接字。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "kqueue",
+      "context": "在 macOS 与其他 BSD 系统上用 kqueue 等待事件。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "threadpool",
+      "context": "文件操作和 getaddrinfo 等请求交给内部线程池执行，避免堵住循环线程。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "io-completion-ports",
+      "context": "在 Windows 上以完成端口作为事件循环的底层机制。"
+    }
+  ],
+  "summary": "为 Node.js 编写的跨平台异步 I/O 与事件循环库。",
+  "description": "Node.js 用一个线程就能照看大量连接，背后负责与操作系统打交道的正是 libuv。它是 C 语言编写的跨平台库，把各系统不同的事件通知机制包装成统一接口：Linux 用 epoll，macOS 和 BSD 用 kqueue，Windows 用 IOCP，SunOS 用 event ports。\n\n## 两个基本概念\n\n- 句柄（handle）：存续较久的对象，如 TCP 服务器、定时器。\n- 请求（request）：通常是一次性的操作，如一次写入。\n\n事件循环绑定在一个线程上，每轮依次处理到期定时器、等待 I/O、执行回调和关闭动作。除特别说明外，循环及句柄相关接口不是线程安全的；要用多个循环，就让它们各自运行在不同线程里。\n\n## 不是所有操作都走轮询\n\n网络 I/O 在循环线程中以非阻塞方式完成；文件系统操作以及 `getaddrinfo`、`getnameinfo` 则交给线程池。线程池默认 4 个线程，可以在启动时用环境变量 `UV_THREADPOOL_SIZE` 调整。文件任务密集时，线程不够用会使其他排队请求变慢，这往往被误认为事件循环本身卡顿。\n\n## 使用范围与边界\n\n除 Node.js 外，Julia 语言和 Python 的 uvloop 也使用它。libuv 还提供子进程、信号、终端和线程同步等封装，但不实现 HTTP、TLS 等协议。它也不会让 CPU 密集型回调自动并行，长时间计算仍会占住循环。\n\n## 参考\n\n- [libuv 文档：Design overview](https://docs.libuv.org/en/v1.x/design.html)\n- [libuv 文档：Thread pool work scheduling](https://docs.libuv.org/en/v1.x/threadpool.html)\n- [GitHub：libuv/libuv](https://github.com/libuv/libuv)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "official_site": "https://docs.libuv.org/en/v1.x/",
+  "abstraction_level": "framework_library",
+  "popular": 36
+}

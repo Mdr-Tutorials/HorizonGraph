@@ -1,0 +1,41 @@
+{
+  "id": "experiment-tracking",
+  "name": "Experiment Tracking",
+  "aliases": [
+    "实验跟踪",
+    "实验追踪",
+    "ML Experiment Tracking"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "mlops",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "mlops-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "mlops",
+      "context": "为后续的模型选择、登记与审计留下可追溯的训练记录。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "model-registry",
+      "context": "先有运行记录，登记的模型版本才能追溯到产生它的代码、数据与参数。"
+    }
+  ],
+  "summary": "系统记录每次模型训练的参数、代码、指标和产物。",
+  "description": "“上周那个效果最好的模型，用的是哪个学习率、哪份数据？”靠文件名和记忆往往答不上来。训练模型是反复试验的过程，实验跟踪把每次运行的来龙去脉自动保存下来，使结果可以比较、复查和重现。\n\n## 记录什么\n\n- 输入：超参数、代码版本、数据版本、随机种子与运行环境。\n- 过程：损失和准确率曲线、GPU 与内存占用。\n- 输出：模型权重、预测样例、图表等产物。\n\n工具通常以“运行”（run）为基本单位，一次训练脚本的执行就是一次运行；为同一任务所做的多次运行再归到一组，MLflow 称之为“实验”，Weights & Biases 称之为“项目”。开发者在代码里加几行日志调用，或启用自动记录，然后在界面上筛选和对比。\n\n## 与相近概念的分工\n\n- 版本控制管理代码的变化，实验跟踪把代码版本与具体结果对应起来。\n- 模型登记库只收录准备交付的模型，实验跟踪则保留包括失败在内的全部尝试。\n- 它与 A/B 实验无关：后者在线上分流用户，比较方案的实际效果。\n\n## 常见疏漏\n\n只记指标、不记数据版本，仍然无法重现结果。即使记录齐全，硬件和并行计算的不确定性也可能带来细小差异。上传日志时还应避免带入密钥和敏感样本。\n\n## 参考\n\n- [MLflow：ML Experiment Tracking](https://mlflow.org/docs/latest/ml/tracking/)\n- [Weights & Biases：Experiments overview](https://docs.coreweave.com/products/wandb/track)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 35
+}

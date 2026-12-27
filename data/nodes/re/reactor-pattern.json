@@ -1,0 +1,49 @@
+{
+  "id": "reactor-pattern",
+  "name": "Reactor Pattern",
+  "aliases": [
+    "Reactor 模式",
+    "反应器模式",
+    "反应堆模式",
+    "Dispatcher",
+    "Notifier"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "tcp-ip-ecosystem",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "systems-programming",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "concurrency-theory"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "io-multiplexing",
+      "context": "模式中的同步事件分离器由 select、epoll 一类接口充当，用来等待多个句柄就绪。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "event-loop",
+      "context": "分发器反复执行“等待事件、调用处理器”的循环来驱动整个程序。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "callback-function",
+      "context": "事件处理器先向分发器登记，句柄就绪时由分发器同步回调。"
+    }
+  ],
+  "summary": "等待多个 I/O 句柄就绪，再分发给对应处理器的模式。",
+  "description": "为每个连接分配一个线程最直观，但连接一多，上下文切换、同步和数据搬动的开销就会显现。Reactor 模式换了一种组织方式：由一处统一等待所有连接上的事件，哪个就绪就调用哪个的处理代码。Douglas C. Schmidt 在 1995 年出版的模式文集里描述了它，并给出 Dispatcher、Notifier 两个别名。\n\n## 角色与流程\n\n- 句柄：操作系统管理的资源，例如套接字。\n- 同步事件分离器：阻塞等待一组句柄，例如 `select`。\n- 分发器：登记、移除处理器，并运行事件循环。\n- 事件处理器：实现具体业务，例如接受连接或读取请求。\n\n程序先登记处理器，再进入循环；分离器报告某句柄“可读”后，分发器同步回调对应的处理器，由处理器自己完成读写。\n\n## 与 Proactor 的区别\n\nReactor 通知的是“现在可以读了”，数据仍要由应用去读；Proactor 通知的是“已经读完了”，操作由系统或库在后台执行。两者可以叠加：Asio 对外提供 Proactor 接口，在 Linux 等平台上则用基于 epoll 的 Reactor 实现。\n\n使用时要注意，处理器运行在分发循环里，一次耗时计算或阻塞调用会耽误其他连接，这类工作通常要交给线程池。这里说的是设计模式，不是 Java 响应式编程库 Project Reactor。\n\n## 参考\n\n- [Schmidt：Reactor — Demultiplexing and Dispatching Handles for Synchronous Events（PDF）](https://www.dre.vanderbilt.edu/~schmidt/PDF/Reactor.pdf)\n- [Schmidt 等：Proactor（PDF）](https://www.dre.vanderbilt.edu/~schmidt/PDF/proactor.pdf)\n- [Asio：The Proactor Design Pattern](https://think-async.com/Asio/asio-1.30.2/doc/asio/overview/core/async.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 33
+}

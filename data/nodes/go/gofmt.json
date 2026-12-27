@@ -1,0 +1,47 @@
+{
+  "id": "gofmt",
+  "name": "gofmt",
+  "aliases": [
+    "gofmt Go 代码格式化工具",
+    "Go 官方代码格式化工具",
+    "go fmt"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "go-ecosystem"
+  ],
+  "domains": [
+    "language-tooling",
+    "software-quality"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "testing-and-quality-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "code-formatter",
+      "context": "读入 Go 源码并输出统一排版后的结果。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "coding-conventions",
+      "context": "把缩进、对齐和括号位置等 Go 排版约定固化为工具输出。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "go",
+      "context": "作为 cmd/gofmt 随 Go 源码库发布，只处理 Go 程序。"
+    }
+  ],
+  "summary": "Go 自带的代码格式化工具，用统一排版消除风格争论。",
+  "description": "gofmt 是 Go 自带的源码格式化工具。它不让团队先商量一套排版规则，而是由工具给出统一样式：缩进用制表符，对齐用空格。于是不同项目的 Go 代码看起来基本一致，版本差异也只留下真正的改动。\n\n## 用法\n\n默认把结果打印到标准输出；-w 写回文件，-l 列出排版不符的文件，-d 显示差异，后两者适合放进提交前检查。命令 go fmt 接收的是软件包，便于一次整理整个包。\n\n它还能做机械改写。-r 接收“模式 -> 替换”形式的规则，两边都必须是合法的 Go 表达式，单个小写字母充当通配符；-s 则尝试简化代码，比如把 s[a:len(s)] 改为 s[a:]。由于排版统一，批量改写不会在差异中混入无关的空白变化。官方文档提醒，-s 的结果可能与较早的 Go 版本不兼容。\n\n## 边界\n\ngofmt 几乎没有风格选项，这是有意为之，不适合想自定义排版的人。它不检查逻辑错误，那是 go vet 一类工具的工作；也不会补上缺失的导入，goimports 在相同排版的基础上增加了这项能力。\n\n## 参考\n\n- [Go Packages：gofmt command](https://pkg.go.dev/cmd/gofmt)\n- [The Go Blog：go fmt your code](https://go.dev/blog/gofmt)\n- [Go Packages：goimports command](https://pkg.go.dev/golang.org/x/tools/cmd/goimports)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://pkg.go.dev/cmd/gofmt",
+  "abstraction_level": "application_tool",
+  "popular": 42
+}

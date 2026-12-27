@@ -1,0 +1,33 @@
+{
+  "id": "root-locus",
+  "name": "Root Locus",
+  "aliases": [
+    "根轨迹",
+    "根轨迹法",
+    "根轨迹图",
+    "Root Locus Plot"
+  ],
+  "type": "concept",
+  "domains": [
+    "control-theory"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "robotics-method"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "transfer-function",
+      "context": "由开环传递函数的极点和零点确定轨迹的起点与走向。"
+    }
+  ],
+  "summary": "画出闭环极点随增益变化的路径，用来选择控制器增益的图示方法。",
+  "description": "调节控制器增益时，太小反应迟钝，太大又会来回振荡。逐个试数值全凭运气，根轨迹则把所有可能一次画出来：让增益 K 从零逐渐增大，记录闭环极点在复平面上走过的路线。\n\n## 一个例子\n\n设开环传递函数为 `1/(s(s+3))`，加上比例控制后，闭环极点满足 `s² + 3s + K = 0`。\n\n- K 接近 0 时，两个极点分别在 0 和 −3，也就是开环极点处。\n- K 增大，两个极点相向移动，在 K = 2.25 时于 −1.5 相遇。\n- K 继续增大，它们离开实轴，一上一下分开，系统开始振荡，而且越来越明显。\n\n选定期望的位置，就能反算出对应的 K。\n\n## 怎样读图\n\n极点越靠左，响应衰减越快；离实轴越远，振荡越快；一旦越过虚轴进入右半平面，系统就不稳定。图上常用叉号标开环极点，圆圈标开环零点。从图中也能看出加入零点或极点会把轨迹往哪边推，这是设计补偿器的常用依据。\n\n手工画图有一套规则，现在一般交给软件，MATLAB 的 `rlocus` 命令就是做这件事的。\n\n## 适用范围\n\n经典根轨迹针对线性时不变的单输入单输出系统，一次只考察一个可变参数，通常是增益。含有明显非线性时，它只能说明工作点附近的情况。若手头只有实测的频率响应而没有传递函数，用伯德图或奈奎斯特图更方便。\n\n## 参考\n\n- [Swarthmore 学院 Cheever：Why make a root locus plot?](https://lpsa.swarthmore.edu/Root_Locus/RootLocusWhy.html)\n- [MathWorks：rlocus 函数文档](https://www.mathworks.com/help/control/ref/dynamicsystem.rlocus.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 12
+}

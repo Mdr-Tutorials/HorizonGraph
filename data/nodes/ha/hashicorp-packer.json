@@ -1,0 +1,46 @@
+{
+  "id": "hashicorp-packer",
+  "name": "HashiCorp Packer",
+  "aliases": [
+    "Packer 镜像构建工具",
+    "Packer"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "iac-ecosystem",
+    "virtualization-ecosystem"
+  ],
+  "domains": [
+    "devops",
+    "virtualization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "hashicorp"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "hcl",
+      "context": "构建模板可用 HCL 编写，描述来源镜像、安装步骤和后处理。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "vagrant",
+      "context": "Packer 产出的镜像可以转换成 Vagrant box，供本地开发环境使用。"
+    }
+  ],
+  "summary": "由一份配置为多个平台自动构建相同机器镜像的命令行工具。",
+  "description": "开一台新服务器，若每次都从空白系统装起，既费时又难保证结果一致。更稳妥的做法是先做好装有软件的机器镜像，之后直接用它启动。Packer 就是制作这种镜像的工具：一份模板可以同时为多个平台产出镜像，例如 EC2 的 AMI、VMware 的磁盘文件和 VirtualBox 的导出包。\n\n## 构建过程\n\n模板用 HCL 或 JSON 编写，主要由三类组件构成：\n\n- 构建器：在目标平台上启动一台临时机器，并把最终状态保存成镜像。\n- 配置器：机器运行期间安装软件、改写配置，可以是 shell 脚本，也可以调用 Chef、Puppet。\n- 后处理器：对产物做压缩、上传等加工。\n\n一次构建的产出叫“制品”，在云上往往是一组镜像编号，而不是一个文件。各平台的构建可以并行进行。\n\n## 与相邻工具的边界\n\nPacker 不取代配置管理工具，反而常在构建阶段调用它们。它也不管镜像做好之后怎样创建服务器，那通常交给 Terraform 一类工具。镜像里的软件会随时间变旧，需要定期重建，而不是做一次用到底。\n\n项目仓库标明的许可证是 BUSL 1.1，商用前应阅读条款。这里的 Packer 与给可执行文件加壳的 packer 只是同名。\n\n## 参考\n\n- [HashiCorp 文档：Introduction to Packer](https://developer.hashicorp.com/packer/docs/intro)\n- [HashiCorp 文档：Packer 术语](https://developer.hashicorp.com/packer/docs/terminology)\n- [GitHub：hashicorp/packer](https://github.com/hashicorp/packer)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://developer.hashicorp.com/packer",
+  "abstraction_level": "application_tool",
+  "popular": 22
+}

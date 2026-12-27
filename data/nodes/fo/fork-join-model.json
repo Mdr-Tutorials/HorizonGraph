@@ -1,0 +1,42 @@
+{
+  "id": "fork-join-model",
+  "name": "Fork-Join Model",
+  "aliases": [
+    "分叉-汇合模型",
+    "Fork-Join 模型",
+    "Fork/Join",
+    "派生-合并模型"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "jvm-ecosystem",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "systems-programming",
+    "high-performance-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "concurrency-theory"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "parallel-computing"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "work-stealing",
+      "context": "Java 的 ForkJoinPool 等实现用工作窃取在线程间平衡派生出的子任务。"
+    }
+  ],
+  "summary": "把工作派生为并行分支、再等待全部完成后汇合的模型。",
+  "description": "Fork-Join 模型用两个动作组织并行程序：在 fork 点把一段工作拆成可以同时执行的几支，在 join 点等待它们完成，再继续后面的代码。并行部分有清楚的起点和终点，程序员因此能按接近串行的方式推理：join 之后，各分支的结果都已就绪。\n\n## 两种常见形态\n\nOpenMP 采用线程组形态。程序从一个初始线程开始，遇到并行区域时形成一组线程，区域结束处同步，之后只剩主线程继续执行。\n\nJava 的 Fork/Join 框架采用递归任务形态。任务大到一定程度就拆成更小的子任务，足够小时直接计算，最后逐层合并结果，适合分治算法。它的线程池使用工作窃取，让空闲线程取走其他线程尚未处理的任务。\n\n## 使用边界\n\n子任务应当相对独立。若分支之间频繁等待，或者任务切得太碎，创建、调度与同步的开销会抵消并行收益。某一支明显更慢时，join 点要等到它结束，因此负载是否均衡直接影响总耗时。\n\n名称里的 fork 指控制流分叉，不是 Unix 的 `fork()` 系统调用：后者复制出一个新进程，而这里派生的通常是同一进程中的线程或轻量任务。它也不等于 MapReduce，后者面向集群上的键值数据处理，而 Fork-Join 多见于共享内存环境。\n\n## 参考\n\n- [OpenMP 5.2：Execution Model](https://www.openmp.org/spec-html/5.2/openmpse3.html)\n- [Java Tutorials：Fork/Join](https://docs.oracle.com/javase/tutorial/essential/concurrency/forkjoin.html)\n- [LLNL：OpenMP Programming Model](https://hpc-tutorials.llnl.gov/openmp/programming_model/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 30
+}

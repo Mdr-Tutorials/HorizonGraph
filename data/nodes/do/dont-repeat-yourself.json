@@ -1,0 +1,36 @@
+{
+  "id": "dont-repeat-yourself",
+  "name": "Don't Repeat Yourself",
+  "abbreviation": "DRY",
+  "aliases": [
+    "不要重复自己",
+    "DRY 原则",
+    "DRY Principle"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "devops_tooling"
+  ],
+  "domains": [
+    "software-design"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "software-architecture"
+    },
+    {
+      "relation_type": "governs",
+      "target_id": "code-clone",
+      "context": "它要求先判断相似片段是否表达同一项知识，是，才应当合并为一处。"
+    }
+  ],
+  "summary": "系统中每项知识只应有一处明确、权威的表述。",
+  "description": "DRY 由 Andrew Hunt 与 David Thomas 在《程序员修炼之道》中提出，原意是：每一项知识在系统里都应有单一、明确、权威的表述。同一条规则若写在两处，改了一处忘了另一处，系统就会自相矛盾。\n\n## 重复的是知识，不只是文字\n\n两位作者在 20 周年版里坦言，第一版没有讲清楚，许多人以为 DRY 就是“别复制粘贴代码”，而那只是其中很小的一部分。他们给的检验方法是：某个方面需要变化时，是否得在好几个地方、用好几种不同格式去改？数据库表结构与代码里的数据类、注释与它描述的费用规则，都可能是换了样子的重复。\n\n反过来，长得一样的代码未必违反 DRY。书中的例子是校验年龄和校验订购数量，两个函数恰好都要求“正整数”，但背后是两条独立的业务规则，将来可能各自变化。把它们合并，反而把无关的事绑在一起。\n\n## 怎样落实\n\n常见办法包括提取函数或模块，把常量和规则集中到一处配置，或从单一的模式定义生成接口代码与文档。为了性能保留缓存或冗余字段也可以，但要限定范围，并明确哪一份才是源头。\n\n是否抽象需要权衡：过早合并得到的公共函数，会随着不同需求加上越来越多的参数和分支。共享代码跨越服务或团队时还会带来耦合，此时允许少量重复有时更便宜。\n\n## 参考\n\n- [《程序员修炼之道》20 周年版节选：The Evils of Duplication](https://media.pragprog.com/titles/tpp20/dry.pdf)\n- [Artima 访谈：Orthogonality and the DRY Principle](https://www.artima.com/articles/orthogonality-and-the-dry-principle)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 40
+}

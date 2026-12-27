@@ -1,0 +1,42 @@
+{
+  "id": "shap",
+  "name": "SHAP",
+  "aliases": [
+    "SHAP 特征归因",
+    "SHAP 值",
+    "SHapley Additive exPlanations"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "machine-learning",
+    "ai-safety"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "machine-learning-method"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "explainable-ai",
+      "context": "属于事后特征归因：针对单次预测给出各特征的贡献数值。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "game-theory",
+      "context": "借用合作博弈中的 Shapley 值，把模型输出当作收益分给各个特征。"
+    }
+  ],
+  "summary": "用博弈论的 Shapley 值，把单次预测拆成各特征贡献的解释方法。",
+  "description": "模型给某位申请人打了低分，究竟是哪些特征把分数拉下来的？SHAP 对单次预测作答：给每个特征分配一个有正负号的数值，表示它把输出从基准值（模型的平均输出）推高或拉低了多少，所有特征的数值加起来正好等于这次输出与基准值之差。\n\n分配规则来自合作博弈论的 Shapley 值。把特征当作玩家、把模型输出当作总收益，考察一个特征加入各种特征组合时带来的变化，再做加权平均。Lundberg 与 Lee 在 2017 年的论文中证明，在可加的归因形式下，同时满足局部准确性、缺失性和一致性的分配方案只有这一种，并把 LIME、DeepLIFT 等已有方法放进同一框架。\n\n## 计算\n\n精确计算需要遍历特征子集，一般情况下是 NP 难的，因此实际使用各种专门算法：Kernel SHAP 不挑模型，以采样和加权回归近似；Tree SHAP 针对决策树集成给出快速的精确解。作者维护的 Python 库也叫 shap，提供这些算法和配套图表。\n\n## 不能说明什么\n\nSHAP 解释的是模型，不是现实世界。某特征贡献大，只表示模型依赖它，不代表改变它就会改变结果，因果结论需要另外的方法。特征彼此相关时，“缺失”特征如何填补也会影响数值，常用的独立性近似可能给出不合实际的组合。\n\n## 参考\n\n- [Lundberg 与 Lee：A Unified Approach to Interpreting Model Predictions](https://arxiv.org/abs/1705.07874)\n- [Tree SHAP 论文：Consistent Individualized Feature Attribution for Tree Ensembles](https://arxiv.org/abs/1802.03888)\n- [shap 文档：用 Shapley 值解释模型入门](https://shap.readthedocs.io/en/latest/example_notebooks/overviews/An%20introduction%20to%20explainable%20AI%20with%20Shapley%20values.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://shap.readthedocs.io/en/latest/",
+  "abstraction_level": "theoretical",
+  "popular": 38
+}

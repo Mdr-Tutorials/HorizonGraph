@@ -1,0 +1,41 @@
+{
+  "id": "link-state-routing",
+  "name": "Link-State Routing",
+  "aliases": [
+    "链路状态路由",
+    "链路状态路由协议",
+    "链路状态算法",
+    "Link-State Routing Protocol"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "networking-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "dynamic-routing",
+      "context": "路由器向区域内泛洪本地链路信息，各自拼出拓扑后独立选路。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dijkstra",
+      "context": "以自己为根，在链路状态数据库上计算到各目的地的最短路径树。"
+    }
+  ],
+  "summary": "每台路由器掌握全网链路状态并独立算出最短路径的路由方法。",
+  "description": "如果每台路由器手里都有同一张地图，各自查路就行，不必打听邻居的结论。链路状态路由就是先把地图拼出来：每台路由器只描述自己连着谁、代价多大，再把这份描述送到所有路由器。\n\n## 三个步骤\n\n1. 发现邻居：定期发送问候报文，确认链路是否可用。\n2. 可靠泛洪：把本地链路状态打包成通告，转发给所有其他路由器。通告带有序号，收到旧的或重复的就丢弃，避免无休止地传播。\n3. 计算路径：所有路由器得到一致的链路状态数据库后，以自己为根运行 Dijkstra 算法，得到最短路径树和转发表。\n\n第一个链路状态协议为 ARPANET 开发，OSPF 和 IS-IS 是沿用这一思路的常见协议。\n\n## 与距离向量的对比\n\n距离向量只向邻居报告“我到各处多远”；链路状态向全网报告“我和谁相连”。后者对拓扑变化反应较快，也没有计数到无穷的问题。代价是每台路由器都要保存全部拓扑，网络越大，数据库、泛洪和计算的负担越重，所以 OSPF 用划分区域的办法限制范围。\n\n## 边界\n\n- 数据库尚未同步的短暂时间里，各路由器的“地图”不一致，仍可能出现临时环路。\n- 它要求参与者共享内部拓扑，适合单一管理者的网络。互联网上各运营者之间更看重商业策略，也不愿公开内部结构，使用的是 BGP。\n\n## 参考\n\n- [RFC 2328：OSPF Version 2](https://datatracker.ietf.org/doc/html/rfc2328)\n- [Computer Networks: A Systems Approach：Routing](https://github.com/SystemsApproach/book/blob/master/internetworking/routing.rst)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "kernel_os",
+  "popular": 33
+}

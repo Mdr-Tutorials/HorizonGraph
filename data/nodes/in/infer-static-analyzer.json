@@ -1,0 +1,52 @@
+{
+  "id": "infer-static-analyzer",
+  "name": "Infer",
+  "aliases": [
+    "Infer 静态分析器",
+    "Facebook Infer",
+    "fbinfer"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "devops_tooling",
+    "android-ecosystem",
+    "ios-ecosystem"
+  ],
+  "domains": [
+    "formal-methods",
+    "software-quality"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "testing-and-quality-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "static-analysis"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "meta"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "ocaml",
+      "context": "工具本身用 OCaml 编写，从源码构建需要 OCaml 工具链。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "separation-logic",
+      "context": "以分离逻辑描述每个过程触及的内存，并用双向溯因推断其前置与后置条件。"
+    }
+  ],
+  "summary": "Meta 开源的静态分析器，不运行程序即可查找空指针、数据竞争等缺陷。",
+  "description": "Infer 读取源码而不执行它，寻找空指针解引用、数据竞争等问题，支持 Java、C、C++ 和 Objective-C，官方文档还列出了 Erlang。它用 OCaml 编写，以 MIT 许可证开源。\n\n## 怎样跨函数分析\n\n很多缺陷要跨越几个函数才看得出来：一个函数返回空值，另一个文件里的函数直接拿来用。若每次都从头分析整个程序，在大型代码库上慢得难以接受。\n\nInfer 的做法是为每个过程单独推断一份摘要，说明“需要什么前提、会产生什么结果”，调用处只看摘要。其理论基础是分离逻辑，它允许只描述一段代码实际接触的那部分内存；配套的双向溯因则自动猜出缺失的前提。\n\n这种可组合的设计带来一个实际好处：代码改动后，未受影响的过程可以沿用旧结果，工作量大致取决于改动大小，因而适合放进代码评审。Meta 就在持续集成中用它检查 Facebook、Instagram、WhatsApp 等项目的变更。\n\n## 如何看待结果\n\nInfer 是缺陷查找工具，不是正确性证明。报告需要人来确认，没有报告也不能推出程序没有错误。它能查什么取决于启用了哪些检查器，并且要能接入项目的编译过程。\n\n名字容易与编译器的类型推断、机器学习中的模型推理混淆，三者并无关系。\n\n## 参考\n\n- [Infer 仓库](https://github.com/meta/infer)\n- [Infer 文档：About Infer](https://fbinfer.com/docs/about-Infer)\n- [Infer 文档：Separation logic and bi-abduction](https://fbinfer.com/docs/separation-logic-and-bi-abduction)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://fbinfer.com/",
+  "abstraction_level": "application_tool",
+  "popular": 33
+}

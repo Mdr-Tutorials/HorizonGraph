@@ -27,6 +27,16 @@
       "relation_type": "uses",
       "target_id": "microservices",
       "context": "在微服务长事务中以本地事务加补偿动作替代全局分布式锁。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "transactional-outbox",
+      "context": "参与者更新本地数据后要可靠地通知下一步，常借发件箱把状态变更与消息绑定在同一事务中。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "tcc-transaction",
+      "context": "两者都不长期占用数据库锁；TCC 先预留再确认，Saga 则直接提交本地事务，失败后再补偿。"
     }
   ],
   "summary": "将分布式长事务拆分为一系列本地事务及其补偿操作的最终一致性事务模式。",

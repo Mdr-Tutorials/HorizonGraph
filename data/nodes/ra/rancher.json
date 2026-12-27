@@ -1,0 +1,52 @@
+{
+  "id": "rancher",
+  "name": "Rancher",
+  "aliases": [
+    "Rancher 多集群管理平台",
+    "Rancher Manager",
+    "SUSE Rancher"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "kubernetes-ecosystem"
+  ],
+  "domains": [
+    "containerization",
+    "cloud-infrastructure"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cloud-and-infra-service"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "suse",
+      "context": "原由 Rancher Labs 研发，SUSE 完成收购后成为其产品。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "kubernetes",
+      "context": "管理端建立在 Kubernetes API 之上，被管理的对象也是 Kubernetes 集群。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "k3s",
+      "context": "新建下游集群时，可选用 K3s 或 RKE2 作为 Kubernetes 发行版。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "rbac",
+      "context": "在用户、用户组、项目与集群几个层级上统一分配访问权限。"
+    }
+  ],
+  "summary": "集中创建、导入和管理多个 Kubernetes 集群的开源平台。",
+  "description": "Rancher 是一套 Kubernetes 多集群管理平台，本条所指的产品又称 Rancher Manager。企业的集群往往散落在自建机房和几家公有云上，各有各的登录方式与控制台；Rancher 在它们之上加了一层统一的入口。\n\n## 工作方式\n\n管理端称为 Rancher Server，官方建议把它部署在一个专用的 Kubernetes 集群中，不与业务负载混用。被管理的集群叫“下游集群”，来源有三种：由 Rancher 用 RKE2 或 K3s 新建，借助 EKS、GKE、AKS 等托管服务创建，或把已有集群直接导入。用户经 Rancher 的认证代理访问这些集群，因此可以沿用 Active Directory、GitHub 等外部身份。\n\nRancher 还引入了“项目”，即把若干命名空间编为一组来授权。这是 Rancher 自己的概念，原生 Kubernetes 并没有。应用分发则可以使用 Helm 图表目录，或内置的持续交付组件 Fleet。\n\n## 名称辨析\n\nK3s 是轻量级 Kubernetes 发行版，自身就是集群；Rancher 管理集群。Rancher Desktop 是在个人电脑上运行容器和 K3s 的桌面应用，与 Rancher 名称相近，但用途不同。三者可以搭配，却不能互相替代。该产品最初由 Rancher Labs 开发，这家公司后来被 SUSE 收购。\n\n## 参考\n\n- [Rancher Manager：Overview](https://ranchermanager.docs.rancher.com/getting-started/overview)\n- [Rancher Server and Components](https://ranchermanager.docs.rancher.com/reference-guides/rancher-manager-architecture/rancher-server-and-components)\n- [SUSE 完成收购 Rancher Labs](https://www.suse.com/news/suse-completes-rancher-acquisition/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.rancher.com/",
+  "abstraction_level": "application_tool",
+  "popular": 42
+}

@@ -1,0 +1,52 @@
+{
+  "id": "scip-solver",
+  "name": "SCIP",
+  "aliases": [
+    "SCIP 约束整数规划求解器",
+    "Solving Constraint Integer Programs"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "ai_data_science",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "mathematical-optimization",
+    "operations-research"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-and-content-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "mixed-integer-programming",
+      "context": "求解混合整数线性及非线性规划问题。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "constraint-programming",
+      "context": "把约束传播纳入整数规划的搜索过程，称为约束整数规划。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "branch-and-cut",
+      "context": "把问题递归拆成子问题，并用分离器加入割平面。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "column-generation",
+      "context": "通过定价器插件动态加入变量，从而实现分支切割定价。"
+    }
+  ],
+  "summary": "开源的约束整数规划求解器，也是开发分支切割定价算法的框架。",
+  "description": "SCIP 全称 Solving Constraint Integer Programs，是求解混合整数规划和混合整数非线性规划的软件，同时也是研究人员编写自定义算法的框架。它由柏林祖斯研究所（ZIB）等机构的团队开发，与 Sourcegraph 用于代码索引的 SCIP 协议只是同名。\n\n## 约束整数规划\n\n整数规划擅长用线性松弛和割平面给出界限，约束规划擅长通过传播排除不可能的取值。SCIP 把两者放进同一棵搜索树：除普通线性约束外，也能处理更一般的约束，只要整数变量固定后，剩下的部分是线性规划。\n\n## 可扩展性\n\nSCIP 以 C 库形式实现，分支规则、割平面分离器、传播器、定价器、原始启发式和 Benders 分解都可以用插件替换。因此同一套核心既能直接读取 MPS、LP 等模型文件，也能搭建分支切割定价算法。求解线性松弛需要外部 LP 求解器，默认使用同一套件中的 SoPlex。\n\n## 选用时注意\n\n如果模型只是纯线性规划，直接使用专门的 LP 求解器更合适。授权方面，8.0.2 及更早版本采用 ZIB 学术许可，之后的版本改用 Apache 2.0，查阅旧资料时应核对具体版本。\n\n## 参考\n\n- [SCIP：项目主页](https://www.scipopt.org/)\n- [SCIP：What types of optimization problems does SCIP solve?](https://www.scipopt.org/doc/html/WHATPROBLEMS.php)\n- [GitHub：scipopt/scip](https://github.com/scipopt/scip)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.scipopt.org/",
+  "abstraction_level": "application_tool",
+  "popular": 30
+}

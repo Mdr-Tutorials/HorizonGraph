@@ -1,0 +1,53 @@
+{
+  "id": "chainlink",
+  "name": "Chainlink",
+  "display_primary": "Chainlink",
+  "display_secondary": "去中心化预言机网络",
+  "aliases": [
+    "Chainlink 预言机网络",
+    "Chainlink 网络"
+  ],
+  "type": "protocol",
+  "ecosystems": [
+    "web3-blockchain-ecosystem"
+  ],
+  "domains": [
+    "blockchain-and-web3"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "blockchain-protocol"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "smart-contract",
+      "context": "消费方合约通过接口读取数据，链上聚合合约负责校验并保存最新报告。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "p2p",
+      "context": "链下报告协议让节点经对等网络交换观测值，再合成一份报告。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "digital-signature",
+      "context": "每份报告需由规定数量的节点签名，链上合约验证后才接受。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "ethereum",
+      "context": "首先在以太坊主网发布，为其合约提供链外数据。"
+    }
+  ],
+  "summary": "向智能合约提供链外数据与服务的去中心化预言机网络。",
+  "description": "Chainlink 是连接区块链与外部世界的网络，最常见的用途是给智能合约提供资产价格。项目白皮书由 Steve Ellis、Ari Juels 和 Sergey Nazarov 于 2017 年发表，网络在 2019 年 5 月 30 日登陆以太坊主网。\n\n## 预言机解决什么\n\n智能合约由所有节点重复执行，结果必须一致，所以不能自己访问网站。借贷合约若要知道抵押物价格，就得有人把数据写到链上，这类服务称为区块链预言机。难点随之而来：合约执行得再严格，输入错了，结果照样错；如果只靠一家提供数据，它就成了单点故障。\n\n## Chainlink 的做法\n\n一组独立运营的节点分别从数据源取值，在链下的对等网络中交换带签名的观测，汇成一份报告，再由一个节点提交上链。聚合合约检查签名是否达到规定数量，并采用中位数，少数异常值因此难以左右结果。价格偏离超过阈值或到了规定时间，才触发更新，以节省手续费。\n\n## 使用者要留意的\n\n多节点降低了单方出错的影响，却不能证明现实数据绝对真实；若节点依赖同样的上游来源，错误仍会一起出现。合约还应检查数据的更新时间，避免使用过期价格。\n\n这里的“预言机”与数据库公司 Oracle 无关，也不是软件测试中用来判断结果对错的测试预言，更不同于计算理论里的谕示机。\n\n## 参考\n\n- [ChainLink: A Decentralized Oracle Network（2017 白皮书）](https://research.chain.link/whitepaper-v1.pdf)\n- [Chainlink 文档：Offchain Reporting](https://docs.chain.link/architecture-overview/off-chain-reporting)\n- [Chainlink 主网发布公告（2019-05-30）](https://chain.link/blog/chainlink-connected-consensus-on-ethereum)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "first_released": "2019-05-30",
+  "importance": 2,
+  "official_site": "https://chain.link/",
+  "abstraction_level": "framework_library",
+  "popular": 40
+}

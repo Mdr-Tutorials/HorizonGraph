@@ -1,0 +1,51 @@
+{
+  "id": "mininet",
+  "name": "Mininet",
+  "aliases": [
+    "Mininet 网络仿真器",
+    "Mininet 网络模拟平台"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "networking_security",
+    "linux-gnu-ecosystem"
+  ],
+  "domains": [
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "security-and-network-tool"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "network-namespace",
+      "context": "每台虚拟主机都是放进独立网络命名空间的一组进程，各有自己的接口和路由表。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "openflow",
+      "context": "虚拟交换机可由 OpenFlow 控制器编程，用来试验自定义的转发逻辑。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "open-vswitch",
+      "context": "常以 Open vSwitch 充当拓扑中的软件交换机。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "ns-3",
+      "context": "两者都用于网络实验：Mininet 实时运行真实程序，ns-3 在仿真时间里推演模型。"
+    }
+  ],
+  "summary": "在一台 Linux 机器上搭建虚拟主机、交换机和链路的网络仿真工具。",
+  "description": "想验证一个网络方案，却没有几十台设备，怎么办？Mininet 可以在一台笔记本上拉起整套拓扑：主机、交换机、链路和控制器都由软件创建，几秒钟就能启动，用完即删。它常见于软件定义网络（SDN）的教学和研究。\n\n它没有为每个节点启动一台虚拟机，而是利用 Linux 内核自带的轻量隔离。一台“主机”就是放进独立网络命名空间的一组进程，节点之间用虚拟以太网连接，链路速率由内核的流量控制来限定。因此在里面可以直接运行真实的 Linux 程序，例如启动网页服务器，再从另一台主机访问。拓扑既能用命令行指定，也能用 Python 脚本描述。\n\n## 结果能信到什么程度\n\n- 所有节点分享同一台机器的 CPU 和内存。拓扑过大或速率过高时，瓶颈会是电脑本身，而不是被测的网络。官方建议做带宽受限的实验时采用较低的链路速率。\n- 所有主机共用一个 Linux 内核，不能直接运行依赖 Windows 或 BSD 内核的软件。\n- 它按真实时间运行，没有严格的虚拟时钟，难以模拟比本机更快的网络。\n\n如果关心的是可重复的协议性能推演，离散事件仿真器往往更合适；如果要检验真实代码能否跑通，Mininet 更直接。\n\n## 参考\n\n- [Mininet Wiki：Introduction to Mininet](https://github.com/mininet/mininet/wiki/Introduction-to-Mininet)\n- [GitHub：mininet/mininet](https://github.com/mininet/mininet)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://mininet.org/",
+  "abstraction_level": "application_tool",
+  "popular": 16
+}

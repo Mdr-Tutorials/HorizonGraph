@@ -1,0 +1,48 @@
+{
+  "id": "uncertainty-quantification",
+  "name": "Uncertainty Quantification",
+  "abbreviation": "UQ",
+  "aliases": [
+    "不确定性量化",
+    "预测不确定性估计",
+    "不确定性估计"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "machine-learning",
+    "statistics",
+    "ai-safety"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "statistical-method"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "bayesian-inference",
+      "context": "以参数或函数的后验分布刻画因数据不足产生的认知不确定性。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "gaussian-process",
+      "context": "用高斯过程的预测方差表示远离训练数据处的不确定程度。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "probability-distribution",
+      "context": "以预测分布代替单点输出，由此得到区间、熵等不确定性度量。"
+    }
+  ],
+  "summary": "估计并表达模型预测有多不确定，而不只给出一个答案。",
+  "description": "两张影像都被判为良性，一张模型很有把握，另一张近乎猜测。只输出类别，使用者就无从知道哪一例该请医生复核。不确定性量化要为预测附上可信程度，形式可以是概率、区间、一组候选答案，或“拒绝回答”的信号。\n\n## 两种来源\n\n- **偶然不确定性**来自数据本身的随机性，如测量噪声或标签含糊，多收集同类数据也消不掉。\n- **认知不确定性**来自知识不足，如训练样本太少或模型选得不对，原则上可以随数据和信息增加而降低。\n\n这一划分有助于决定下一步是补数据还是接受现状，但界限取决于建模方式：加入一个新特征，原先的“噪声”就可能变得可解释。\n\n## 常见做法\n\n贝叶斯方法与高斯过程用后验分布刻画认知不确定性，集成方法则看多个模型的分歧。\n\n校准检查概率是否说话算数：在报出 80% 置信度的样本里，应有约八成正确。研究发现，现代神经网络常常校准不佳，温度缩放是一种简单的事后修正。\n\n保形预测把任意模型的输出换成预测集合或区间，在数据可交换等条件下，保证以设定的概率包含真值，且不要求知道数据分布。这个保证是总体平均意义上的，不代表对每个个体或子群都成立。\n\nsoftmax 分数高不等于可靠，数据分布发生偏移时，上述估计都可能失准，需要重新检验。\n\n## 参考\n\n- [Hüllermeier 与 Waegeman：Aleatoric and Epistemic Uncertainty in Machine Learning](https://arxiv.org/abs/1910.09457)\n- [Guo 等：On Calibration of Modern Neural Networks](https://arxiv.org/abs/1706.04599)\n- [Angelopoulos 与 Bates：A Gentle Introduction to Conformal Prediction](https://arxiv.org/abs/2107.07511)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 28
+}

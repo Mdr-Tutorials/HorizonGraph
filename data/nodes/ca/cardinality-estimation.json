@@ -1,0 +1,35 @@
+{
+  "id": "cardinality-estimation",
+  "name": "Cardinality Estimation",
+  "aliases": [
+    "基数估计",
+    "行数估计",
+    "基数估算"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "domains": [
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "query-optimization",
+      "context": "优化器比较候选计划的代价时，以各步骤的预估行数作为主要输入。"
+    }
+  ],
+  "summary": "查询优化器在执行前预测每一步会产生多少行，用来比较计划代价。",
+  "description": "同一条 SQL 可以先连 A 表，也可以先连 B 表；可以走索引，也可以全表扫描。优化器在执行之前并不知道真实行数，只能先估。基数估计就是预测每个过滤、连接、分组步骤输出多少行，代价模型再据此挑选计划。\n\n## 从统计信息到行数\n\n数据库会抽样收集统计信息：表的行数、不同值个数、最常见值及频率、值分布的直方图。以 PostgreSQL 为例，范围条件查直方图得到选择率，等值条件先查常见值列表，再用“选择率 × 表行数”得出估计。\n\n有多个条件时，常用的简化是假设各列互相独立，把选择率相乘。\n\n## 为什么会错\n\n现实数据经常不独立。“城市”和“邮编”高度相关，相乘会把行数估得过低。误差随连接层数累积，优化器可能误以为中间结果很小而选用嵌套循环，结果查询慢得多。VLDB 会刊上一项用真实电影数据集做的实验发现，被测系统的估计普遍出现大误差，而且它对性能的影响超过代价模型。\n\n常见的补救是更新统计信息、为相关列建立扩展统计，或在运行时根据实际行数调整。排查慢查询时，应当比较执行计划中的估计行数和实际行数。\n\n## 与去重计数区分\n\nHyperLogLog 也常被称为“基数估计”，它估算的是一个集合里有多少个不同元素，通常要扫描数据流。这里说的是优化器对结果行数的预测，两者中的“基数”含义不同。\n\n## 参考\n\n- [PostgreSQL 文档：Row Estimation Examples](https://www.postgresql.org/docs/current/row-estimation-examples.html)\n- [How Good Are Query Optimizers, Really?（VLDB）](https://www.vldb.org/pvldb/vol9/p204-leis.pdf)\n- [Microsoft Learn：Cardinality Estimation](https://learn.microsoft.com/en-us/sql/relational-databases/performance/cardinality-estimation-sql-server?view=sql-server-ver17)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 24
+}

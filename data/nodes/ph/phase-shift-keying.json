@@ -1,0 +1,49 @@
+{
+  "id": "phase-shift-keying",
+  "name": "Phase-Shift Keying",
+  "aliases": [
+    "相移键控",
+    "移相键控",
+    "相位键控",
+    "PSK"
+  ],
+  "abbreviation": "PSK",
+  "type": "concept",
+  "ecosystems": [
+    "networking_security",
+    "mobile-network-ecosystem"
+  ],
+  "domains": [
+    "telecommunications",
+    "signal-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "telecommunications-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "signal-modulation",
+      "context": "用载波相位的有限个取值来承载数字信息。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "gray-code",
+      "context": "给相邻相位分配只差一位的比特组合，使最常见的误判只错一个比特。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "quadrature-amplitude-modulation",
+      "context": "PSK 只改变相位，QAM 同时改变幅度和相位；高阶时 QAM 的星座点更容易拉开距离。"
+    }
+  ],
+  "summary": "通过切换载波相位来表示数字比特的调制方式。",
+  "description": "要把 0 和 1 装进无线电波，可以改变载波的幅度、频率或相位。相移键控（PSK）选的是相位：发送端在几个约定的相位之间切换，接收端判断收到的是哪一个，再还原成比特。\n\n## 从 BPSK 到更高阶\n\n- **BPSK** 用相差 180° 的两个相位，每个符号携带 1 比特。\n- **QPSK** 用四个相位，每个符号携带 2 比特。它可以看成同相、正交两路 BPSK 的叠加，因此在相同带宽下速率加倍；采用格雷映射时，按每比特能量比较，误码率与 BPSK 相同。\n- **8PSK** 用八个相位，每个符号 3 比特，但相邻点只差 45°，更容易被噪声推过判决边界。\n\n继续增加相位会让星座点越来越挤，所以更高速率的系统多改用同时改变幅度的 QAM。\n\n## 接收端怎样确定相位\n\n普通 PSK 需要相干接收，也就是接收端要恢复出与载波同频同相的参考。差分 PSK（DPSK）把信息放在前后符号的相位变化里，可以不依赖绝对参考，接收机更简单，代价是抗噪声性能稍差。\n\n经典蓝牙的增强速率使用 π/4 DQPSK 和 8DPSK，5G NR 的调制方式中也包括 π/2-BPSK、BPSK 与 QPSK。\n\nWi-Fi 设置里的“WPA2-PSK”是预共享密钥（Pre-Shared Key），与本条无关。\n\n## 参考\n\n- [Loyka，渥太华大学 ELG4179 第 8 讲：载波调制](https://www.site.uottawa.ca/~sloyka/elg4179/Lec_8_ELG4179.pdf)\n- [ETSI TS 138 211 V18.6.0：NR 物理信道与调制（5.1 调制映射）](https://www.etsi.org/deliver/etsi_ts/138200_138299/138211/18.06.00_60/ts_138211v180600p.pdf)\n- [Bluetooth SIG：Bluetooth Technology Overview](https://www.bluetooth.com/learn-about-bluetooth/tech-overview/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 20
+}

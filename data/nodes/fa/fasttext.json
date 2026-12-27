@@ -1,0 +1,51 @@
+{
+  "id": "fasttext",
+  "name": "fastText",
+  "aliases": [
+    "fastText 词向量与文本分类库",
+    "FastText"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "open-source-ai-ecosystem",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "natural-language-processing",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-data-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "text-classification",
+      "context": "监督模式对词与 n-gram 向量取平均后接线性分类器，直接输出文本类别。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "meta"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "n-gram",
+      "context": "用字符 n-gram 向量之和表示单词，分类时另以词 n-gram 保留局部词序。"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "word2vec",
+      "context": "其词向量论文说明方法以 skip-gram 模型为基础，把每个词改为字符 n-gram 的集合。"
+    }
+  ],
+  "summary": "Meta 开源的轻量库，用普通 CPU 快速训练词向量和文本分类器。",
+  "description": "并非所有文本任务都需要大模型。给海量短文本打标签、判断一句话是哪种语言，常常只要求够准、够快、能在普通机器上运行，fastText 就是为这类需求设计的。它由当时的 Facebook AI 研究团队开源，用 C++ 编写，提供命令行工具和 Python 接口，采用 MIT 许可证。\n\n## 子词向量\n\n早期词向量给每个词分配一个独立向量，没见过的词便无从表示。fastText 把单词拆成若干字符 n-gram，再把这些片段的向量相加。拼写相近的词因此共享信息，训练语料里没有的词也能拼出向量，对词形变化丰富的语言尤其有用。\n\n## 文本分类\n\n分类模型把词向量取平均，再送入线性分类器；类别很多时用层次 softmax 降低计算量。论文报告，在多核 CPU 上十分钟内可训练超过十亿词，准确率在不少任务上接近当时的深度模型。它不理解长距离语义，也不像 BERT 那样随上下文改变词义表示。\n\n## 维护状态\n\nGitHub 仓库已于 2024 年 3 月 19 日归档，仅可读取，不再接收修复。官方仍提供 157 种语言的词向量，以及能识别 176 种语言的语种识别模型；新项目采用前应考虑停止维护的影响。\n\n## 参考\n\n- [GitHub：facebookresearch/fastText](https://github.com/facebookresearch/fastText)\n- [论文：Enriching Word Vectors with Subword Information](https://arxiv.org/abs/1607.04606)\n- [论文：Bag of Tricks for Efficient Text Classification](https://arxiv.org/abs/1607.01759)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://fasttext.cc/",
+  "abstraction_level": "framework_library",
+  "popular": 34
+}

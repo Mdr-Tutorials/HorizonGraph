@@ -1,0 +1,41 @@
+{
+  "id": "garch-model",
+  "name": "GARCH",
+  "aliases": [
+    "GARCH 模型",
+    "广义自回归条件异方差模型",
+    "Generalized Autoregressive Conditional Heteroskedasticity",
+    "GARCH(1,1)"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "fintech-ecosystem"
+  ],
+  "domains": [
+    "statistics",
+    "quantitative-finance"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "statistical-method"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "stochastic-process"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "maximum-likelihood-estimation",
+      "context": "方差方程的系数一般通过最大化条件似然函数估计。"
+    }
+  ],
+  "summary": "让条件方差随过去冲击和过去方差变化的时间序列波动模型。",
+  "description": "GARCH 是描述波动大小如何随时间变化的统计模型，全称是广义自回归条件异方差模型。金融收益率常见“大波动后面跟着大波动，平静后面跟着平静”的聚集现象，而普通回归假定误差方差恒定，既刻画不了这种现象，也会低估或高估当下的风险。\n\nEngle 在 1982 年提出 ARCH，让今天的条件方差由过去若干期的残差平方加权决定，权重由数据估计。Bollerslev 在 1986 年把过去的条件方差也放进方程，得到 GARCH，用更少的参数就能表达缓慢衰减的影响。最常用的 GARCH(1,1) 写作：今日方差 = ω + α × 昨日残差平方 + β × 昨日方差。α 反映对新冲击的反应，β 反映波动的惯性；α 与 β 之和小于 1 时，方差会向长期水平回归，和越接近 1，回归越慢。\n\n## 使用边界\n\n模型预测的是波动幅度，不预测涨跌方向。标准形式只看冲击的平方，对上涨和下跌一视同仁，而股票指数下跌后的波动往往更大，EGARCH、GJR 等变体正是为这种不对称设计的。此外，条件方差是由模型推算的，市场并不会直接报出它，选用不同的规格会得到不同的数值。\n\n## 参考\n\n- [Bollerslev (1986)：Generalized autoregressive conditional heteroskedasticity](https://ideas.repec.org/a/eee/econom/v31y1986i3p307-327.html)\n- [Engle：GARCH 101（ARCH/GARCH 应用导论）](https://www.stern.nyu.edu/rengle/GARCH101.PDF)\n- [arch 文档：Introduction to ARCH Models](https://arch.readthedocs.io/en/latest/univariate/introduction.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 22
+}

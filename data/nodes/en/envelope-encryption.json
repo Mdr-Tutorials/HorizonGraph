@@ -1,0 +1,42 @@
+{
+  "id": "envelope-encryption",
+  "name": "Envelope Encryption",
+  "aliases": [
+    "信封加密",
+    "数字信封"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "public-cloud-ecosystem",
+    "cryptography-pki-ecosystem"
+  ],
+  "domains": [
+    "cryptography",
+    "security",
+    "cloud-infrastructure"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cryptography-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "encryption",
+      "context": "把加密拆成“加密数据”和“加密密钥”两层的做法。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "symmetric-encryption",
+      "context": "大块数据由对称的数据密钥在本地加密，兼顾速度。"
+    }
+  ],
+  "summary": "用数据密钥加密数据，再用另一把主密钥加密该数据密钥的做法。",
+  "description": "把几 TB 数据送进密钥管理服务加密并不现实，把主密钥发给每台机器又太危险。信封加密把两件事分开：每份数据用一把临时生成的数据密钥（DEK）在本地加密，再用集中保管的密钥加密密钥（KEK）把 DEK 包起来，密文和包好的 DEK 放在一起存储。\n\n## 读写流程\n\n写入时，先取得一把新的 DEK：可以本地生成再请密钥服务包装，也可以像 AWS KMS 的 GenerateDataKey 那样由服务生成。用它加密数据后，立刻丢弃明文 DEK。读取时，把包装过的 DEK 交给密钥服务解开，再在本地解密数据。KEK 自始至终不离开密钥服务，每次解包都可以鉴权和记录。\n\n## 好处\n\n- 传给密钥服务的只有一把短密钥。Google Cloud KMS 的加解密接口单次输入上限是 64 KiB，本来就不是为大文件设计的。\n- 一把 KEK 能保护大量 DEK，权限和审计集中在少数密钥上。\n- 更换 KEK 时只需重新包装 DEK，不必重新加密全部数据。\n\n## 注意\n\nGoogle 的建议是每次写入都生成新的 DEK，不同用户的数据不共用 DEK，也绝不存储明文 DEK。换掉 KEK 并不能补救已经泄露的 DEK，那时仍要重新加密数据。外层密钥可以是对称的，也可以是公钥；这种分层与具体云厂商无关，本地系统同样能采用。\n\n## 参考\n\n- [Google Cloud KMS：Envelope encryption](https://docs.cloud.google.com/kms/docs/envelope-encryption)\n- [AWS KMS：cryptography essentials（Envelope encryption）](https://docs.aws.amazon.com/kms/latest/developerguide/kms-cryptography.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 38
+}

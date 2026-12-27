@@ -1,0 +1,54 @@
+{
+  "id": "apple-push-notification-service",
+  "name": "Apple Push Notification service",
+  "abbreviation": "APNs",
+  "aliases": [
+    "苹果推送通知服务",
+    "苹果推送服务",
+    "APNs",
+    "Apple 推送通知服务"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "ios-ecosystem"
+  ],
+  "domains": [
+    "mobile-app-development",
+    "web-services"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cloud-and-infra-service"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "apple",
+      "context": "由 Apple 运营，应用开发者只需自建发送端服务器。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "http-2",
+      "context": "开发者服务器以 HTTP/2 的 POST 请求提交通知，可在一条连接上并发多个流。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "tls",
+      "context": "发送端与 APNs 之间必须使用 TLS 1.2 或更高版本的加密连接。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "jwt",
+      "context": "基于令牌的鉴权使用 JWT，由开发者的私钥签名，需定期更新。"
+    }
+  ],
+  "summary": "Apple 的远程推送通道，把开发者服务器的通知送达苹果设备。",
+  "description": "手机不可能让每个应用都在后台保持联网，那样会很快耗尽电量。Apple 的做法是由系统统一维护与推送服务的连接，应用即使没有运行，也能收到来自服务器的消息。APNs 就是中间这一环：开发者服务器把通知交给它，它再转送到设备。\n\n## 一条通知的路径\n\n1. 应用启动时向 APNs 注册，取得设备令牌（device token）。令牌对应“这台设备上的这个应用”，可能变化，不应长期缓存。\n2. 应用把令牌交给自己的服务器。\n3. 服务器建立 HTTP/2 加 TLS 连接，发送带有令牌和 JSON 内容的 POST 请求，身份用 JWT 令牌或证书证明。\n4. APNs 找到设备并投递，由系统展示横幅、声音或角标。\n\n普通通知的内容上限为 4 KB，VoIP 通知为 5 KB。开发与生产环境使用不同的服务器地址，令牌混用是初学者常遇到的故障。\n\n## 不保证送达\n\n官方明确说明这是“尽力而为”的服务：通知可能乱序、被合并或限流。设备离线时，每个应用通常只保留一条，最长 30 天。所以它适合提醒用户“有新内容”，不适合当作可靠的消息队列；聊天类应用应在打开后再向服务器补拉消息。官方还要求不要在内容中放明文敏感信息。\n\n不需要服务器参与的提醒，例如闹钟，属于本地通知，由应用在设备上安排，不经过 APNs。\n\n## 参考\n\n- [Apple：Setting up a remote notification server](https://developer.apple.com/documentation/usernotifications/setting-up-a-remote-notification-server)\n- [Apple：Sending notification requests to APNs](https://developer.apple.com/documentation/usernotifications/sending-notification-requests-to-apns)\n- [Apple：Generating a remote notification](https://developer.apple.com/documentation/usernotifications/generating-a-remote-notification)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://developer.apple.com/documentation/usernotifications",
+  "abstraction_level": "application_tool",
+  "popular": 36
+}

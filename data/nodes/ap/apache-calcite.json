@@ -1,0 +1,54 @@
+{
+  "id": "apache-calcite",
+  "name": "Apache Calcite",
+  "aliases": [
+    "Calcite SQL 框架",
+    "Calcite",
+    "Calcite 查询优化框架"
+  ],
+  "type": "framework",
+  "ecosystems": [
+    "big-data-ecosystem",
+    "database-ecosystem",
+    "jvm-ecosystem"
+  ],
+  "domains": [
+    "databases",
+    "data-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-and-cloud-framework"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "query-optimization",
+      "context": "反复应用规则改写查询表达式，并用代价模型选出开销更低的等价计划。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "jdbc",
+      "context": "自带 JDBC 驱动，应用可用标准接口查询它所连接的各种数据源。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "apache-software-foundation",
+      "context": "作为 Apache 项目开发和发布。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "relational-algebra",
+      "context": "把 SQL 转成关系表达式树，规则的匹配与改写都在这种表示上进行。"
+    }
+  ],
+  "summary": "可嵌入的 SQL 解析、校验与查询优化框架，本身不存数据。",
+  "description": "Apache Calcite 是一个用 Java 编写的查询处理框架，提供 SQL 解析、校验、优化以及面向多种数据源的适配器。许多数据系统都需要 SQL 支持和查询优化器，而从头编写这两部分代价很高；Calcite 把它们做成可复用的组件。\n\n官方文档说它包含典型数据库管理系统的许多部件，却有意不做三件事：不存储数据、不提供自己的数据处理算法、不保存元数据仓库。所以它不是可以直接建库建表使用的数据库。\n\n## 查询如何被优化\n\nSQL 先被转换成由扫描、过滤、连接、聚合等算子组成的关系表达式树。规划器反复应用规则，把树改写成语义相同的其他形式，再由代价模型比较优劣。使用者可以加入自己的规则和算子，例如把连接和分组下推到源数据库执行。\n\n适配器负责告诉 Calcite 某个数据源里有哪些“表”。内存对象、CSV 文件和 JDBC 数据库都可以这样接入，一条 SQL 因而能跨越不同来源。\n\n## 在其他系统中的位置\n\nHive 用它做基于代价的优化，Flink 用它解析和优化普通与流式 SQL，Druid、MaxCompute 等也有使用。使用者往往每天写 SQL 都在间接用到它，却不会直接看到 Calcite。优化效果取决于宿主系统提供的统计信息和规则，用了同一框架不代表计划质量相同。\n\n## 参考\n\n- [Calcite 文档：Background](https://calcite.apache.org/docs/)\n- [Calcite 文档：Powered by Calcite](https://calcite.apache.org/docs/powered_by.html)\n- [论文：Apache Calcite（arXiv:1802.10233）](https://arxiv.org/pdf/1802.10233)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://calcite.apache.org/",
+  "abstraction_level": "framework_library",
+  "popular": 28
+}

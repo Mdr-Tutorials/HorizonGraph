@@ -1,0 +1,44 @@
+{
+  "id": "vmaf",
+  "name": "Video Multi-Method Assessment Fusion",
+  "aliases": [
+    "视频多方法评估融合",
+    "VMAF",
+    "Video Multimethod Assessment Fusion"
+  ],
+  "abbreviation": "VMAF",
+  "type": "metric",
+  "ecosystems": [
+    "graphics_gaming",
+    "web_frontend"
+  ],
+  "domains": [
+    "multimedia-codecs",
+    "signal-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "engineering-physical-metric"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "netflix",
+      "context": "由 Netflix 开源并维护，参考实现是 libvmaf。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "svm",
+      "context": "用支持向量机回归器一类的非线性模型，把多项基础特征融合成单一分数。"
+    }
+  ],
+  "summary": "融合多项画质特征、预测观众主观评分的全参考视频质量指标。",
+  "description": "编码器省下一半码率后，观众到底看不看得出差别？逐帧请人打分最可靠，但成本太高。VMAF 用一个分数近似这种主观评价，供转码参数选择、编码器对比和画质监控使用。它是全参考指标，计算时必须同时有原始视频和失真视频。\n\n它的做法分两步。先从两路画面中提取若干基础特征，再交给用主观评分训练出来的回归模型融合成总分。2016 年公开的那套核心特征有三项：视觉信息保真度（VIF）、衡量细节丢失的 ADM，以及相邻帧亮度差异构成的运动特征。逐帧得分默认取算术平均，得到整段视频的分数。\n\n## 读分数时要看模型\n\n分数隐含观看条件。沿用多年的 v0 默认模型假定 1080p 电视、观看距离为屏高的三倍；手机和 4K 电视另有模型。因此 480p 视频按原始分辨率算出的高分，不能和 1080p 的分数直接比较，应先放大到同一分辨率。Netflix 在 2026 年 6 月发布了 v1 系列模型，其中 4K 三倍屏高模型的量程是 0 到 110，不同代、不同模型的数字也不宜混用。\n\n锐化、提高对比度等增强处理可能抬高得分。为避免这类收益干扰编码器比较，项目提供了不计增强增益的 NEG 模式。\n\n## 参考\n\n- [VMAF 文档：常见问题（分辨率换算与平均方式）](https://github.com/Netflix/vmaf/blob/master/resource/doc/faq.md)\n- [VMAF 文档：基础特征](https://github.com/Netflix/vmaf/blob/master/resource/doc/features.md)\n- [VMAF 文档：v1 模型](https://github.com/Netflix/vmaf/blob/master/resource/doc/models_v1.md)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/Netflix/vmaf",
+  "abstraction_level": "theoretical",
+  "popular": 24
+}

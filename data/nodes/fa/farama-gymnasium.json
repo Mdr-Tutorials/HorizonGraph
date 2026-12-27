@@ -1,0 +1,54 @@
+{
+  "id": "farama-gymnasium",
+  "name": "Gymnasium",
+  "display_primary": "Gymnasium",
+  "display_secondary": "Gymnasium · 原 OpenAI Gym",
+  "aliases": [
+    "Gymnasium 强化学习环境库",
+    "OpenAI Gym",
+    "Farama Gymnasium",
+    "Gym"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "python-ecosystem",
+    "open-source-ai-ecosystem"
+  ],
+  "domains": [
+    "reinforcement-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-data-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "markov-decision-process",
+      "context": "把智能体与环境的交互落实为 reset 与 step 接口，每步返回观测、奖励和结束标志。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "python"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "numpy",
+      "context": "核心包把 NumPy 列为必需依赖，观测与动作通常以数组形式传递。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "mujoco",
+      "context": "Gymnasium 提供一组以 MuJoCo 为后端的连续控制环境，可作为附加依赖安装。"
+    }
+  ],
+  "summary": "为强化学习环境提供统一接口和参考环境的 Python 库。",
+  "description": "Gymnasium 是强化学习的环境接口库。训练智能体时，算法要不断与环境交互：给出动作，拿回观测和奖励。如果每个环境各有一套写法，换个任务就得改代码，算法之间也难以公平比较。Gymnasium 规定了统一的调用方式，并附带一批参考环境。\n\n## 用起来是什么样\n\n`gymnasium.make` 创建环境，`reset` 开始新的一局，`step(action)` 前进一步。自带环境包括平衡杆等经典控制任务、网格类小游戏、Box2D 和 MuJoCo 物理仿真，还可接入 Atari 与大量第三方环境。\n\n## 与 OpenAI Gym 的关系\n\n它的前身是 OpenAI 发布的 Gym。原项目停止积极维护后，由后来组成 Farama 基金会的团队接手；2022 年 10 月基金会宣布成立时，以分支形式推出 Gymnasium，此后只在这里更新。已经用上 Gym 0.26 接口的代码，基本只需把导入语句改为 `import gymnasium as gym`；更早的代码还要按下文调整。\n\n## 读旧教程时要小心\n\nGym 0.21 等旧版本的代码中 `step` 返回四个值，用一个 `done` 表示结束；现在返回五个值，把 `terminated`（任务真正结束）和 `truncated`（因时间上限等外部原因截断）分开，这会影响价值估计是否继续向后看。`reset` 也改为同时返回观测和附加信息。另外，它只提供环境，不包含训练算法；BrowserGym 是采用这套接口的网页智能体环境，属于另一个项目。\n\n## 参考\n\n- [Gymnasium 官方代码仓库](https://github.com/Farama-Foundation/Gymnasium)\n- [Farama 基金会成立公告](https://farama.org/Announcing-The-Farama-Foundation)\n- [Towers 等：Gymnasium: A Standard Interface for Reinforcement Learning Environments](https://arxiv.org/abs/2407.17032)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://gymnasium.farama.org/",
+  "abstraction_level": "framework_library",
+  "popular": 44
+}

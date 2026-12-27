@@ -1,0 +1,30 @@
+{
+  "id": "cache-penetration",
+  "name": "Cache Penetration",
+  "aliases": [
+    "缓存穿透"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem",
+    "cloud_native"
+  ],
+  "domains": [
+    "databases",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-systems"
+    }
+  ],
+  "summary": "反复查询不存在的数据，请求每次都绕过缓存直达数据库的问题。",
+  "description": "缓存通常只在查到数据之后才写入。如果请求的编号在数据库里根本不存在，查完什么也没有，自然也不会留下缓存，下一次同样的请求又会走到数据库。偶尔一次没有影响，但若有人用大量随机编号发起请求，或者程序出错反复查询已删除的记录，缓存就形同虚设，压力全部压在数据库上。这就是缓存穿透。\n\n## 常见对策\n\n- 先校验参数。编号为负数、格式不对的请求直接拒绝，不必查缓存。\n- 缓存空结果。查不到时也存一个表示“没有”的标记，并设较短的过期时间。做法简单，但会占用额外内存；如果这条数据随后被创建，在标记过期或被删除之前，用户仍会看到“不存在”。\n- 用布隆过滤器预先判断。把所有存在的键登记进去，过滤器说没有，就一定没有，可以立即返回；说有则可能误判，仍需继续查询。它节省内存，但新增数据时要同步登记，标准的布隆过滤器也不支持删除。\n- 对访问数据库的请求限流，避免异常流量把库压垮。\n\n## 名称说明\n\n这个说法在中文技术资料中很常见，Redis 官方博客也以 cache penetration 指称同一情形。它容易与“击穿”弄混：击穿的数据是存在的，只是热点键恰好过期，重建一次缓存就能恢复；穿透的数据不存在，重建多少次也没有用。\n\n## 参考\n\n- [Redis：How to tame the thundering herd problem（布隆过滤器与 cache penetration）](https://redis.io/blog/how-to-tame-the-thundering-herd-problem/)\n- [阿里云：Detailed explanation of Redis caching problems](https://www.alibabacloud.com/en/knowledge/developer1/detailed-explanation-caching-problems)\n- [华为云 DCS 使用规范：防止缓存穿透](https://support.huaweicloud.com/bestpractice-dcs/dcs-bp-191113001.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 25
+}

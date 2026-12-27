@@ -1,0 +1,46 @@
+{
+  "id": "maximum-entropy-principle",
+  "name": "Principle of Maximum Entropy",
+  "aliases": [
+    "最大熵原理",
+    "最大熵原则",
+    "MaxEnt"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "information-theory",
+    "statistics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "information-theory-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "shannon-entropy",
+      "context": "以香农熵作为目标函数，在满足约束的分布中挑出熵最大的一个。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "lagrange-multiplier",
+      "context": "把“熵最大”与期望约束写成约束优化，用拉格朗日乘子求出解的参数形式。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "maximum-likelihood-estimation",
+      "context": "两种选分布的准则：一个从约束与熵出发，一个在给定参数族中从数据似然出发；若以样本特征期望为约束，二者选出同一个指数族模型。"
+    }
+  ],
+  "summary": "在满足已知约束的概率分布中，选择熵最大的那一个。",
+  "description": "只知道一个随机量的部分信息（例如平均值）时，符合条件的概率分布往往有无穷多个。最大熵原理给出一条选择规则：保留所有已知约束，在剩下的分布里取香农熵最大的一个。直观地说，就是把知道的都写进模型，对不知道的不额外假设。\n\nE. T. Jaynes 在 1957 年的论文里把它当作统计推断的准则，称所得分布是给定信息下偏向最少的估计，并据此重新解释统计力学的计算规则。如果唯一的约束是“概率之和为 1”，有限个取值上的答案就是均匀分布；再增加约束，最大熵只会降低或保持不变。\n\n## 最大熵模型\n\n自然语言处理中的最大熵模型是这条原理的条件概率版本：要求模型的特征期望与训练样本一致，再最大化条件熵。用拉格朗日乘子求解后，模型呈指数形式；Berger 等人 1996 年的论文说明，它同时也是该参数族中让训练样本似然最大的模型。\n\n## 边界\n\n原理只负责在约束之内做选择，约束本身是否正确、特征是否选对，它无法判断。最大熵强化学习虽然也用到熵，做法却是在累积回报之外加上策略熵，用来鼓励探索，与“由部分信息推断分布”是两个问题。\n\n## 参考\n\n- [Jaynes：Information Theory and Statistical Mechanics（1957，论文扫描件）](https://bayes.wustl.edu/etj/articles/theory.1.pdf)\n- [Berger 等：A Maximum Entropy Approach to Natural Language Processing](https://aclanthology.org/J96-1002/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 30
+}

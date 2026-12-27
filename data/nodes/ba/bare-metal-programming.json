@@ -1,0 +1,47 @@
+{
+  "id": "bare-metal-programming",
+  "name": "Bare-Metal Programming",
+  "aliases": [
+    "裸机编程",
+    "裸机开发",
+    "无操作系统编程",
+    "Bare Metal Programming"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "embedded-ecosystem"
+  ],
+  "domains": [
+    "embedded-systems",
+    "systems-programming"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "embedded-systems-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "interrupt-handling",
+      "context": "没有操作系统转发事件，程序自己填写向量表并编写中断服务例程。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cross-compiler",
+      "context": "目标芯片通常跑不动编译器，代码要在电脑上编译成目标架构的机器码再烧录。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "real-time-operating-system",
+      "context": "功能简单时用主循环加中断即可，任务增多、时限交错时才值得引入实时操作系统。"
+    }
+  ],
+  "summary": "不依赖操作系统，让程序直接控制处理器与外设的开发方式。",
+  "description": "平时写的程序背后有操作系统：打开文件、分配内存、创建线程都有人代办。裸机编程把这一层拿掉，除了芯片自带的引导程序，没有别的软件替你做准备，时钟、内存、外设都由程序自己配置。许多单片机只有几十 KB 存储，放不下完整的系统，任务也只是读传感器、控电机，这种方式反而最直接。\n\n## 程序长什么样\n\n上电后先执行启动代码：设置栈指针，把已初始化的变量搬到 RAM，清零其余变量，再跳入 main。main 一般初始化硬件后进入无限循环，这叫“前后台”结构：循环处理日常工作，紧急事件交给中断。访问外设的办法是读写固定地址上的寄存器。标准库也会缩水，例如 Rust 要声明 `no_std`，只能用不依赖操作系统的 core 部分。\n\n## 取舍\n\n好处是开销小、行为容易推算、启动快。困难在于功能一多，循环里某个环节耗时过长就会拖慢其他工作，这时常改用实时操作系统来调度。裸机也不等于只能写汇编，C、C++、Rust 都很常见。\n\n斯坦福的 CS107E 就让学生在单板机上做裸机编程，以此理解计算机系统。另外，云厂商所说的“裸金属服务器”是把整台物理机租给用户，机器上照样装操作系统，与这里的概念不同。\n\n## 参考\n\n- [The Embedded Rust Book：no_std 与裸机环境](https://docs.rust-embedded.org/book/intro/no-std.html)\n- [斯坦福 CS107E：课程介绍](https://cs107e.github.io/about/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 42
+}

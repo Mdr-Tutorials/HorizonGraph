@@ -1,0 +1,38 @@
+{
+  "id": "wgs-84",
+  "name": "WGS 84",
+  "display_primary": "WGS 84",
+  "aliases": [
+    "WGS 84 世界大地坐标系",
+    "1984 世界大地坐标系",
+    "WGS84",
+    "World Geodetic System 1984",
+    "EPSG:4326"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "geospatial-ecosystem"
+  ],
+  "domains": [
+    "geospatial-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "geospatial-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "geodetic-datum",
+      "context": "给出全球统一的椭球参数与地心参考框架，是一种具体的大地基准。"
+    }
+  ],
+  "summary": "全球通用的地球坐标基准，GPS 与多数经纬度数据的默认参考。",
+  "description": "说“北纬 39.9 度、东经 116.4 度”时，其实还缺一个前提：这两个数相对于哪个地球模型。WGS 84（1984 世界大地坐标系）就是最常用的答案。它由美国国防部定义，美国国家地理空间情报局维护，GPS 以它为参考，GeoJSON 规范也规定坐标按它解释。\n\n## 里面有什么\n\n一个以地球质心为原点、随地球自转的三维坐标框架，加上一个近似地球形状的椭球：长半轴 6378137 米，扁率的倒数 298.257223563。经度、纬度和椭球高都相对这个椭球计算。需要注意，椭球高不是海拔，两者之差取决于当地的大地水准面。\n\n## 它其实有多个版本\n\n地壳在运动，跟踪站的坐标也在更新，所以 WGS 84 先后有多次实现，以 GPS 周编号，如 G1762、G2139、G2296，并与国际地球参考框架（ITRF）对齐。代号 EPSG:4326 指的是这些实现的集合，而不是其中某一个。网页地图不受影响，但做厘米级测量时必须写明具体实现和历元。\n\n## 常见问题\n\n- 轴序：EPSG:4326 的正式定义是先纬度后经度，而 GeoJSON 和许多软件先写经度，读数据时要核对。\n- 它与 Web 墨卡托不是一回事：前者以度表示位置，后者是把它投影成平面后的坐标。\n- 中国大陆互联网地图多用加偏的 GCJ-02，数值形似但不可直接叠加。\n\n## 参考\n\n- [EPSG.io：WGS 84（EPSG:4326）](https://epsg.io/4326)\n- [Esri 支持：WGS 1984 is Not What You Think!](https://support.esri.com/en-us/knowledge-base/wgs-1984-is-not-what-you-think-000036058)\n- [ESA Navipedia：Reference Frames in GNSS](https://gssc.esa.int/navipedia/index.php/Reference_Frames_in_GNSS)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 42
+}

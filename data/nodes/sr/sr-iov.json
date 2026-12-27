@@ -1,0 +1,48 @@
+{
+  "id": "sr-iov",
+  "name": "Single Root I/O Virtualization",
+  "abbreviation": "SR-IOV",
+  "aliases": [
+    "单根 I/O 虚拟化",
+    "SR-IOV",
+    "单根输入输出虚拟化"
+  ],
+  "type": "specification",
+  "ecosystems": [
+    "hardware_iot",
+    "virtualization-ecosystem"
+  ],
+  "domains": [
+    "virtualization",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "hardware-specification"
+    },
+    {
+      "relation_type": "extends",
+      "target_id": "pcie",
+      "context": "以 PCI Express 扩展能力的形式，让一个物理设备呈现多个虚拟功能。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "iommu",
+      "context": "每个功能有独立的请求者标识，IOMMU 据此区分流量并做内存与中断转换。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "virtio",
+      "context": "两者都为虚拟机提供 I/O：SR-IOV 直接分配硬件功能，VIRTIO 由宿主侧实现半虚拟化设备。"
+    }
+  ],
+  "summary": "让一块 PCIe 设备呈现为多个可独立分配设备的硬件规范。",
+  "description": "SR-IOV 是 PCI-SIG 制定的 PCI Express 扩展规范，让一块网卡之类的物理设备在总线上表现为多个设备，从而可以分别交给不同的虚拟机。\n\n## 要解决的问题\n\n虚拟机共享网卡时，数据包通常要经过宿主机的软件交换层，消耗 CPU 并增加延迟。把整块网卡直通给一台虚拟机可以绕开这层，但别的虚拟机就用不上它了。SR-IOV 把“共享”搬进硬件，兼顾两者。\n\n## 物理功能与虚拟功能\n\n- 物理功能（PF）是设备的主功能，由宿主机驱动，负责开启和配置 SR-IOV。\n- 虚拟功能（VF）是从中派生的轻量功能，有自己的总线标识、配置空间和寄存器，客体装上 VF 驱动即可使用。\n\n这项能力默认关闭，未开启时设备就是普通的 PCIe 设备。开启后，VF 与客体之间的数据可以不经过宿主机的软件交换层，性能接近非虚拟化环境。\n\n## 代价\n\nVF 共用同一块设备的端口和内存等资源，并不会凭空增加带宽，数量也受硬件限制。流量绕过软件交换层，原本在那里实施的过滤和统计需要由网卡或其他位置承担。客体与具体硬件绑定，也会让在线迁移更复杂。\n\n## 参考\n\n- [Linux 内核文档：PCI Express I/O Virtualization Howto](https://docs.kernel.org/PCI/pci-iov-howto.html)\n- [Microsoft Learn：SR-IOV 概述](https://learn.microsoft.com/en-us/windows-hardware/drivers/network/overview-of-single-root-i-o-virtualization--sr-iov-)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 28
+}

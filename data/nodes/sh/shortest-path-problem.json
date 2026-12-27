@@ -1,0 +1,57 @@
+{
+  "id": "shortest-path-problem",
+  "name": "Shortest Path Problem",
+  "aliases": [
+    "最短路径问题",
+    "最短路问题",
+    "最短路",
+    "Shortest Paths",
+    "单源最短路径"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "data-structures-and-algorithms"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "algorithm"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "optimization-problem",
+      "context": "在起点到终点的所有路径中，求总权重最小的一条。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "dijkstra",
+      "context": "先明确单源问题与松弛操作，再看它如何按距离由近及远确定顶点。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "bellman-ford",
+      "context": "负权边与负环使问题变难，正是该算法要应对的情形。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "floyd-warshall",
+      "context": "该算法求解的是全源版本，即每一对顶点之间的最短距离。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "johnson-algorithm",
+      "context": "稀疏图的全源最短路是其目标，需先了解单源与全源两类设定。"
+    }
+  ],
+  "summary": "在带权图中求两点之间总权重最小的路径，有多种设定。",
+  "description": "给定一张图，每条边带一个权重，要找从起点到终点、边权之和最小的路径。权重不一定是公里数，也可以是时间、费用或延迟，所以地图导航、网络路由、套汇检测都能化成这个问题。\n\n它描述的是“要求什么”，不是某一种算法。具体用哪种解法，取决于问题的设定。\n\n## 按设定选方法\n\n- 边权都相等：广度优先搜索就够了。\n- 单源、边权非负：Dijkstra 算法。\n- 单源、有负权边：Bellman–Ford 算法，还能检测负环。\n- 有向无环图：按拓扑序处理各顶点，线性时间完成，允许负权。\n- 所有点对：Floyd–Warshall 写法简单，适合稠密的小图；Johnson 算法适合稀疏图。\n- 只关心一个目标点，且能估计剩余距离：A* 搜索。\n\n单源算法大多共用一个动作，叫松弛：如果经过 u 再走边 u→v 比已知的到 v 的走法更短，就更新 v 的距离。不同算法的差别在于以什么次序松弛各条边。\n\n## 什么时候没有答案\n\n终点不可达时自然没有最短路径。另一种情况是负环：若从起点到终点的途中能碰到一个总权重为负的环，多绕一圈总能更短，“最短”便失去意义。若改为要求路径不能重复经过顶点，答案又存在了，但在含负环的一般图中求它是 NP 难的。\n\n也别把它与最小生成树混淆：后者让连通所有顶点的总边权最小，树上两点间的路径未必是最短路。\n\n## 参考\n\n- [Sedgewick 与 Wayne《算法（第 4 版）》：4.4 Shortest Paths](https://algs4.cs.princeton.edu/44sp/)\n- [Jeff Erickson：Algorithms 第 8 章 Shortest Paths（PDF）](https://jeffe.cs.illinois.edu/teaching/algorithms/book/08-sssp.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 5,
+  "abstraction_level": "theoretical",
+  "popular": 55
+}

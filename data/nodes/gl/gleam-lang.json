@@ -1,0 +1,50 @@
+{
+  "id": "gleam-lang",
+  "name": "Gleam",
+  "aliases": [
+    "Gleam 语言",
+    "Gleam 编程语言",
+    "gleam-lang"
+  ],
+  "type": "language",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "general-purpose-language"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "static-typing"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "immutability",
+      "context": "所有数据结构不可变，更新时通过结构共享避免整体复制。"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "beam-vm",
+      "context": "默认编译到 Erlang 虚拟机，借助其轻量进程运行并发服务。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "javascript",
+      "context": "另有 JavaScript 编译目标，可在浏览器等环境运行。"
+    }
+  ],
+  "summary": "运行在 Erlang 虚拟机上的静态类型函数式语言，也能编译为 JavaScript。",
+  "description": "Erlang 虚拟机以大量轻量进程和容错机制见长，但其上的传统语言是动态类型的。Gleam 把静态类型检查带到这个平台，同时有意把语言做小：官方的说法是一个下午就能学会，并尽量让一件事只有一种写法。\n\n## 语言取舍\n\n数据全部不可变，没有空值，也不用异常处理错误，失败通过 Result 类型返回。它仍允许读写文件之类的副作用，所以不是纯函数式语言。类型类、Lisp 风格的宏、运算符重载和面向对象都不在计划中；以类型类为例，官方认为它会让代码更难懂，还会拖慢编译。一个常让人意外的细节是除以零得到 0，因为语言不愿隐式抛出异常；需要区分时，可改用标准库中返回 Result 的函数。\n\n## 两个编译目标\n\n编译到 Erlang 一侧时，可以使用 Erlang 和 Elixir 的软件包；编译到 JavaScript 时，可在浏览器和其他 JavaScript 运行时中执行。由于两边的并发机制并不相容，带类型的消息传递放在库里实现，没有写进语言核心。\n\n1.0 版发布于 2024 年 3 月 4 日，编译器用 Rust 编写，构建、格式化和包管理工具随编译器一起提供。Erlang 的热代码升级仍可使用，但新旧版本之间的类型一致性无法由编译器检查。\n\n## 参考\n\n- [Gleam：Frequently asked questions](https://gleam.run/frequently-asked-questions/)\n- [Gleam：Gleam version 1](https://gleam.run/news/gleam-version-1/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://gleam.run/",
+  "abstraction_level": "application_tool",
+  "popular": 24
+}

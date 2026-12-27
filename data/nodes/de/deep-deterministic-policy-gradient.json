@@ -1,0 +1,55 @@
+{
+  "id": "deep-deterministic-policy-gradient",
+  "name": "Deep Deterministic Policy Gradient",
+  "abbreviation": "DDPG",
+  "aliases": [
+    "深度确定性策略梯度",
+    "DDPG"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "reinforcement-learning",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "reinforcement-learning-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "actor-critic",
+      "context": "演员网络输出确定的动作，评论家网络评估其价值，是演员-评论家框架的异策略变体。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "google-deepmind"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "deep-q-network",
+      "context": "原论文称其把深度 Q 学习的成功思路改造到连续动作空间，并沿用回放缓冲与目标网络。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "experience-replay",
+      "context": "从回放缓冲中随机抽取旧转移样本，同时更新评论家与演员。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "soft-actor-critic",
+      "context": "两者都是面向连续动作的异策略演员—评论家算法；SAC 学习随机策略并加入熵奖励，DDPG 学习确定性策略。"
+    }
+  ],
+  "summary": "面向连续动作的异策略深度强化学习算法，策略直接输出动作值。",
+  "description": "深度 Q 网络要在所有动作里挑价值最高的一个，动作只有几种时很容易；换成机械臂每个关节的力矩，动作是连续的，就没法逐个比较。DDPG 的办法是另外训练一个网络，直接给出它认为最好的动作。\n\n## 机制\n\n评论家学习动作价值，演员则沿着让评论家打分升高的方向调整输出。动作是连续的，价值对动作可求导，梯度便能从评论家传回演员。训练中沿用两项来自深度 Q 网络的做法：从经验回放中随机抽样；用变化缓慢的目标网络计算学习目标，这里每步只按很小的比例向主网络靠拢。\n\n由于策略是确定的，不会自己尝试别的动作，采样时要人为加噪声。原论文在 20 多个模拟物理任务上使用了同一套算法、网络结构和超参数。\n\n## 局限与改进\n\n它对超参数敏感，常见的失败方式是评论家高估价值，演员随即利用这些误差，策略随之崩坏。TD3 针对此提出三项修改：学习两个评论家并取较小值；让演员更新得比评论家慢；给目标动作加少量噪声以平滑估值。\n\nDDPG 只适用于连续动作。名称里虽有“策略梯度”，但它可以使用旧策略留下的数据，与 PPO 等同策略方法不同。\n\n## 参考\n\n- [Lillicrap 等：Continuous control with deep reinforcement learning](https://arxiv.org/abs/1509.02971)\n- [Fujimoto 等：TD3 论文](https://arxiv.org/abs/1802.09477)\n- [OpenAI Spinning Up：DDPG](https://spinningup.openai.com/en/latest/algorithms/ddpg.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 30
+}

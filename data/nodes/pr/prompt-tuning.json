@@ -1,0 +1,45 @@
+{
+  "id": "prompt-tuning",
+  "name": "Prompt Tuning",
+  "aliases": [
+    "提示微调",
+    "软提示微调",
+    "Soft Prompt Tuning"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "llm-agent-ecosystem"
+  ],
+  "domains": [
+    "deep-learning",
+    "natural-language-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "prefix-tuning",
+      "context": "原论文把它描述为前缀微调的进一步简化：不再改动各层激活，只在输入层保留可训练向量。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "backpropagation",
+      "context": "冻结模型全部权重，仅把误差回传到输入端的软提示向量上更新。"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "parameter-efficient-fine-tuning"
+    }
+  ],
+  "summary": "冻结模型权重，只训练输入端少量连续向量的适配方法。",
+  "description": "提示微调要解决的是“一个大模型，许多个任务”的适配成本：每个任务都完整微调一遍，就要保存和部署一份完整权重；手写提示又不稳定，难以吸收大量标注样本。它的做法是让提示本身变成可训练参数。\n\n## 做法\n\n在输入文本的词向量之前拼接若干个连续向量，称为软提示。训练时整个预训练模型保持冻结，梯度只更新这几个向量。软提示不必对应词表里的任何真实词，因此人通常读不懂。初始化会影响结果，常见做法是取词表中词语或类别标签的向量作为起点。推理时，同一个冻结模型换上不同的软提示，就能服务不同任务。\n\nLester 等人在 T5 上的实验显示，模型较小时它落后于完整微调，参数量超过数十亿后差距才基本消失。因此不宜把这一结论直接套到小模型上。\n\n## 易混概念\n\n- 提示工程修改的是人能读懂的文字，不涉及训练。\n- 前缀微调在编码器或解码器的每一层都加入可训练前缀，提示微调只动输入层。\n- P-Tuning 也学习连续提示，但按人工设计的模板把它与离散提示穿插拼接，既可用于冻结的模型，也可与模型权重一起训练。\n\n## 参考\n\n- [Lester 等：The Power of Scale for Parameter-Efficient Prompt Tuning](https://aclanthology.org/2021.emnlp-main.243/)\n- [Liu 等：GPT Understands, Too（P-Tuning）](https://arxiv.org/abs/2103.10385)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 32
+}

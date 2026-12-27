@@ -1,0 +1,37 @@
+{
+  "id": "policy-as-code",
+  "name": "Policy as Code",
+  "aliases": [
+    "策略即代码",
+    "政策即代码",
+    "PaC"
+  ],
+  "type": "concept",
+  "domains": [
+    "devops",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "version-control",
+      "context": "策略以文本文件保存在版本库中，修改有历史、可比对、可评审。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "continuous-integration",
+      "context": "在流水线中自动测试策略，并用策略检查待上线的配置。"
+    }
+  ],
+  "summary": "把安全、合规与运维规则写成可评审、测试并自动执行的代码。",
+  "description": "“存储桶不得公开”“生产环境只能用经过扫描的镜像”，这类规定如果只写在文档里，就要靠人记得去查；如果靠在控制台点选设置，又很难说清是谁在何时改的。策略即代码把规则写成机器可以执行的文本，让软件工程的老办法也能用在规则上。\n\n## 带来的变化\n\n规则进入版本库后，每次修改都能对比和评审；可以准备合格与不合格的样例，像测试程序一样测试策略；发布时由系统自动检查，不必等人工抽查。\n\n## 决策与执行分开\n\n典型实现会把“判断”从业务程序里抽出来：程序把请求或配置交给策略引擎，引擎返回结论，再由程序放行或拦截。开放策略代理（OPA）用声明式语言 Rego 编写策略，可用于微服务、Kubernetes 和 CI/CD；HashiCorp 的 Sentinel 则嵌入其自家产品，并把执行力度分为建议、可越权的软性强制和不可越权的硬性强制三级。\n\n## 与基础设施即代码的区别\n\n基础设施即代码描述“要建什么”，策略即代码规定“什么允许建”，两者常配合使用：先生成变更计划，再用策略检查。\n\n写成代码不等于规则正确。条件写漏会放过违规，写得过严又会挡住正常发布。较稳妥的做法是先以警告方式试运行，确认影响后再强制执行，并留出有记录的例外流程。\n\n## 参考\n\n- [HashiCorp Sentinel：Policy as Code](https://developer.hashicorp.com/sentinel/docs/concepts/policy-as-code)\n- [Open Policy Agent 文档](https://www.openpolicyagent.org/docs)\n- [HashiCorp Sentinel：执行级别](https://developer.hashicorp.com/sentinel/docs/concepts/enforcement-levels)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "popular": 22
+}

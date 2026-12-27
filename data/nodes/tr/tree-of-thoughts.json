@@ -1,0 +1,47 @@
+{
+  "id": "tree-of-thoughts",
+  "name": "Tree of Thoughts",
+  "aliases": [
+    "思维树",
+    "思维之树",
+    "Tree-of-Thought"
+  ],
+  "abbreviation": "ToT",
+  "type": "concept",
+  "ecosystems": [
+    "llm-agent-ecosystem"
+  ],
+  "domains": [
+    "natural-language-processing",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-ml-concept"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "cot",
+      "context": "论文把它表述为对思维链的推广：由单条推理链扩展为可分支、可回退的树。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "bfs",
+      "context": "在层数较浅的任务中逐层扩展，每层只保留评分最高的若干状态。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dfs",
+      "context": "在填字游戏这类较深的任务中优先探索最有希望的分支，判定无望时回溯。"
+    }
+  ],
+  "summary": "让大模型同时展开多条推理路径并自行评估、回退的推理框架。",
+  "description": "语言模型从左到右逐个生成词元，开头选错思路，后面很难回头。思维树把解题改写成搜索：以一段有意义的文字作为一个“想法”节点，从同一状态生成几个候选，再决定继续哪一个。\n\n## 四个设计选择\n\n1. 想法的粒度：可以是一行算式、几个单词，也可以是一段写作提纲。\n2. 候选的生成：独立抽样多次，或让模型一次列出几种不同方案。\n3. 状态的评估：由模型给单个状态打分，或在若干状态之间投票。\n4. 搜索的方式：广度优先保留若干最佳状态，深度优先则允许剪枝和回溯。\n\n## 效果与代价\n\nYao 等人 2023 年的论文在“24 点”任务上报告成功率为 74%，同一模型用思维链只有 4%。这一数字只针对特定题目和当时的 GPT-4。每个节点都要多次调用模型来生成和评分，花费明显高于单次作答；评估本身也由模型完成，判断失误时会剪掉正确分支。简单问题没有必要使用。\n\n## 名称说明\n\n同一个月，Jieyi Long 也独立发表了名为 Tree-of-Thought 的框架，用外部控制器和记忆模块管理回溯，以数独做实验。引用时应区分两篇论文；通常所说的 ToT 指前者。\n\n## 参考\n\n- [论文：Tree of Thoughts（Yao 等）](https://arxiv.org/abs/2305.10601)\n- [论文：Large Language Model Guided Tree-of-Thought（Long）](https://arxiv.org/abs/2305.08291)\n- [GitHub：princeton-nlp/tree-of-thought-llm](https://github.com/princeton-nlp/tree-of-thought-llm)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

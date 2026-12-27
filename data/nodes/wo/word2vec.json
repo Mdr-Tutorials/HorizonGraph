@@ -1,0 +1,59 @@
+{
+  "id": "word2vec",
+  "name": "Word2vec",
+  "display_primary": "Word2vec",
+  "display_secondary": "词向量模型",
+  "aliases": [
+    "Word2vec 词向量模型",
+    "Skip-gram",
+    "CBOW",
+    "Continuous Bag-of-Words"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "natural-language-processing",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "natural-language-processing-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "embeddings",
+      "context": "为词表中的每个词学习一个固定向量，是静态词嵌入的一种训练方法。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "google"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "huffman",
+      "context": "层次 softmax 用哈夫曼树组织词表，让高频词走更短的路径以加快训练。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "logistic-regression",
+      "context": "负采样把任务改成二分类，用逻辑回归式目标区分真实上下文词与随机抽取的词。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "negative-sampling",
+      "context": "以区分真实词对与噪声词的二分类目标训练词向量，省去对整个词表做归一化。"
+    }
+  ],
+  "summary": "从词的上下文共现中快速学习词向量的一组浅层模型。",
+  "description": "经常出现在相似语境里的词，意思往往相近。Word2vec 把这个想法变成训练目标：让一个词的向量能够预测它周围的词，训练结束后丢掉预测任务，只留下向量。Google 的 Mikolov 等人在 2013 年的两篇论文中提出这些模型并公开代码，在当时能用十亿词级语料训练，成本远低于此前的神经语言模型。\n\n## 两种结构\n\n- CBOW 用窗口内的上下文词预测中间的词，训练较快。\n- Skip-gram 用中间的词预测周围的词，原论文中它在语义类比题上成绩更好。\n\n若每一步都对整个词表做 softmax，计算量太大。论文给出两种替代：层次 softmax 把词表组织成二叉树；负采样只要求模型分辨真实的上下文词和随机抽来的几个词。对高频词做下采样也能提速，并改善低频词的表示。\n\n## 能力与局限\n\n训练出的向量可以算相似度，“国王减男人加女人接近王后”是常被引用的例子，但后续研究表明，这类向量算术只对部分关系可靠。向量还会吸收语料中的性别等偏见。\n\n每个词只有一个向量，“苹果”指水果还是公司无法区分；没见过的词也没有向量。前一个问题由 BERT 等按上下文产生表示的模型处理，后一个由 fastText 用子词信息缓解。\n\n## 参考\n\n- [Mikolov 等：Efficient Estimation of Word Representations in Vector Space](https://arxiv.org/abs/1301.3781)\n- [Mikolov 等：Distributed Representations of Words and Phrases and their Compositionality](https://arxiv.org/abs/1310.4546)\n- [Jurafsky 与 Martin：Embeddings（第 5 章）](https://web.stanford.edu/~jurafsky/slp3/5.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://code.google.com/archive/p/word2vec/",
+  "abstraction_level": "theoretical",
+  "popular": 40
+}

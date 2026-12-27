@@ -1,0 +1,42 @@
+{
+  "id": "key-derivation-function",
+  "name": "Key Derivation Function",
+  "abbreviation": "KDF",
+  "aliases": [
+    "密钥派生函数",
+    "密钥导出函数",
+    "KDF"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cryptography-pki-ecosystem"
+  ],
+  "domains": [
+    "cryptography",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cryptography-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "hmac",
+      "context": "HKDF 以 HMAC 完成提取与扩展；NIST SP 800-108 也把它列为可选的伪随机函数之一。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cryptographic-salt",
+      "context": "提取式与口令式派生可加入盐值，使相同输入得到不同密钥。"
+    }
+  ],
+  "summary": "从共享秘密、主密钥或口令算出一把或多把可用密钥的函数。",
+  "description": "手里的秘密往往不能直接当密钥用：密钥协商得到的数值分布不均匀，口令太短也太好猜，而一次会话又需要加密、认证等好几把互不相关的密钥。密钥派生函数负责把原始秘密加工成长度合适、用途分明的密钥。\n\n## 两类输入，两类设计\n\n**高熵输入**，例如密钥协商结果或随机主密钥。这类函数追求快速。NIST SP 800-56C 描述了“先提取、后扩展”的流程，先把共享秘密浓缩为一把密钥派生密钥，再扩展出所需长度；SP 800-108 则规定如何用伪随机函数从已有密钥继续派生。HKDF 属于这一类。\n\n**低熵输入**，主要是人能记住的口令。这类函数故意算得慢，并加入盐值，让攻击者每猜一次都付出代价。PBKDF2 靠增加迭代次数，scrypt 和 Argon2 还要求占用较多内存。\n\n## 用途标识\n\n派生时通常会混入上下文信息，例如“客户端写入密钥”，使同一秘密派生出的各把密钥彼此独立，一把泄露不会牵连其他。\n\n## 最容易犯的错\n\n拿 HKDF 处理口令是典型误用：它太快，挡不住离线猜测。反过来，对随机密钥使用慢速函数只会浪费算力。派生也不会凭空增加熵，弱口令经过加工仍是弱口令，只是猜起来更贵。\n\n## 参考\n\n- [NIST SP 800-108 Rev. 1：使用伪随机函数的密钥派生](https://csrc.nist.gov/pubs/sp/800/108/r1/upd1/final)\n- [NIST SP 800-56C Rev. 2：密钥建立方案中的密钥派生方法](https://csrc.nist.gov/pubs/sp/800/56/c/r2/final)\n- [OWASP：Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 40
+}

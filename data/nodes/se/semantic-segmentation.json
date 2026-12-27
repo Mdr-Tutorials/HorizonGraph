@@ -1,0 +1,61 @@
+{
+  "id": "semantic-segmentation",
+  "name": "Semantic Segmentation",
+  "aliases": [
+    "语义分割",
+    "图像语义分割",
+    "像素级分类"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "computer-vision",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "computer-vision-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "image-segmentation",
+      "context": "在图像分割中限定为给每个像素分配语义类别。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "encoder-decoder-architecture",
+      "context": "先压缩图像取得语义，再逐步恢复到像素分辨率输出类别图。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "intersection-over-union",
+      "context": "逐类计算预测区域与真值区域的交并比，再取平均作为主要指标。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dilated-convolution",
+      "context": "DeepLab 等分割模型用它在保持特征图分辨率的同时扩大感受野。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "panoptic-segmentation",
+      "context": "全景分割沿用其逐像素类别标注，先懂它才能理解背景类的处理。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "fully-convolutional-network",
+      "context": "先明确逐像素分类的任务目标，再理解为何要去掉全连接层并做上采样。"
+    }
+  ],
+  "summary": "为图像每个像素分配语义类别，但不区分同类的不同个体。",
+  "description": "自动驾驶系统想知道哪里能开，矩形框并不好用：道路、天空、植被没有规整的外形。语义分割给每个像素贴上一个类别，输出与原图对应的“类别地图”，道路一片、行人一片。\n\n## 从分类网络到稠密预测\n\n图像分类只需一个答案，逐层缩小特征图没有问题；分割却要恢复每个像素的位置。Long 等人的全卷积网络（FCN）把分类网络末端改成卷积层，因此能接受任意尺寸的输入，再用上采样放大结果，并以跳跃结构把深层的语义与浅层的细节合在一起。DeepLab 另辟一路，用空洞卷积在不增加参数的情况下扩大感受野。\n\n## 如何评价\n\n只看像素准确率会误导：若画面九成是天空，全部猜“天空”也有九成正确。因此通常对每个类别分别计算交并比，再求平均，即 mIoU。\n\n## 与邻近任务的区别\n\n两辆紧挨的同色汽车，在语义分割里会连成同一片“汽车”，无法计数；实例分割则给每辆车各一张掩码。反过来，实例分割一般不处理道路、草地这类不可数区域。全景分割把两种要求合并，让每个像素同时具有类别和个体编号。\n\n## 参考\n\n- [Long 等：Fully Convolutional Networks for Semantic Segmentation](https://arxiv.org/abs/1411.4038)\n- [Chen 等：DeepLab](https://arxiv.org/abs/1606.00915)\n- [Kirillov 等：Panoptic Segmentation](https://arxiv.org/abs/1801.00868)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 40
+}

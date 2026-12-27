@@ -1,0 +1,46 @@
+{
+  "id": "gaussian-process",
+  "name": "Gaussian Process",
+  "aliases": [
+    "高斯过程",
+    "高斯过程回归",
+    "Gaussian Process Regression"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "machine-learning",
+    "statistics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "statistical-method"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "stochastic-process",
+      "context": "任意有限维分布都是联合高斯分布的随机过程。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "kernel-method",
+      "context": "以核函数充当协方差函数，规定不同输入处函数值的相关程度。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cholesky-decomposition",
+      "context": "标准回归算法用它分解加噪协方差矩阵，以稳定地求解后验和边际似然。"
+    }
+  ],
+  "summary": "把未知函数本身当作随机对象，预测时同时给出不确定程度的概率模型。",
+  "description": "普通回归先选定函数形式，再求参数。高斯过程换了思路：直接在“所有可能的函数”上放一个先验分布，看到数据后把不符合的函数权重降低，剩下的就是后验。严格定义是：一组随机变量，其中任取有限个，都服从联合高斯分布。\n\n它由均值函数和协方差函数（核函数）完全确定。均值函数为简便常设为零，核函数则规定两个输入有多相似、函数值就有多相关，从而表达平滑、周期、长期趋势等先验看法。\n\n## 回归时发生什么\n\n观测带高斯噪声时，后验有解析式。对每个新输入，模型输出一个均值和一个方差：靠近已有数据的地方方差小，远离数据的地方方差大。核函数的超参数通常通过最大化边际似然来确定。这种自带误差范围的特性，适合样本少、每次实验成本高的问题。\n\n## 限制\n\n- 标准算法要对 n×n 的协方差矩阵做 Cholesky 分解，时间随样本数的三次方增长，大数据集需要稀疏或近似方法。\n- 预测好坏很大程度上取决于核函数；输入维数很高时，效率也会下降。\n- 分类任务的似然不是高斯分布，后验没有解析解，要用近似推断。\n- 给出的方差以模型假设正确为前提，核函数选错时，区间照样可能不可信。\n\n它也不同于高斯混合模型，后者是有限个高斯分布的加权和，用于聚类和密度估计。\n\n## 参考\n\n- [Rasmussen 与 Williams：Gaussian Processes for Machine Learning（书籍主页）](https://gaussianprocess.org/gpml/)\n- [同书第 2 章：Regression（PDF）](https://gaussianprocess.org/gpml/chapters/RW2.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 32
+}

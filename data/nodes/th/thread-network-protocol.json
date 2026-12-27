@@ -1,0 +1,49 @@
+{
+  "id": "thread-network-protocol",
+  "name": "Thread",
+  "aliases": [
+    "Thread 组网协议",
+    "Thread 协议",
+    "Thread 网络",
+    "Thread 智能家居协议"
+  ],
+  "type": "protocol",
+  "ecosystems": [
+    "embedded-ecosystem",
+    "hardware_iot"
+  ],
+  "domains": [
+    "embedded-systems",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "network-protocol"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "ieee-802-15-4",
+      "context": "无线收发建立在 IEEE 802.15.4 的物理层和 MAC 层之上。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "ipv6",
+      "context": "每个节点都有 IPv6 地址，网内路由与对外通信都以 IPv6 为网络层。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "zigbee",
+      "context": "两者都用 802.15.4 组网：Thread 以 IPv6 为网络层，Zigbee 使用自己的网络层与应用层。"
+    }
+  ],
+  "summary": "基于 IPv6 的低功耗无线网状组网协议，常用于智能家居。",
+  "description": "Thread 是面向低功耗物联网设备的无线组网协议，由 Thread Group 制定。它与操作系统里的“线程”只是英文同名。门锁、传感器、灯泡若都连 Wi-Fi，电池设备耗电太快；Thread 让它们在 IEEE 802.15.4 无线电上组成网状网络，同时每个节点都有 IPv6 地址。\n\n## 节点怎样分工\n\n- 路由器（新版 OpenThread 文档改称 Mesh Extender）始终开着收发机，替别人转发数据包；\n- 终端设备只与一个父路由器通信，其中休眠终端平时关闭无线电，定时醒来取消息；\n- 领导者由路由器中动态选出，负责管理全网的路由器分配；\n- 边界路由器把 Thread 网络接到 Wi-Fi 等其他网络，可以同时有多台。\n\n一个网络分区最多有 32 台路由器，每台最多带 511 个终端。领导者失效后会重新选举，某台路由器断电时数据也能绕行，所以不存在必须一直在线的单一中枢。入网设备要经过认证，通信全部加密。\n\n## 它不管应用含义\n\nThread 只负责把 IP 数据包安全送到，并不规定“开灯”该用什么消息表达，这一层可由 Matter 等协议提供。因此“支持 Thread”不等于“支持 Matter”。家中还需要至少一台边界路由器，手机才能经家庭网络访问这些设备。\n\n## 参考\n\n- [OpenThread：What is Thread?](https://openthread.io/guides/thread-primer)\n- [OpenThread：Node Roles and Types](https://openthread.io/guides/thread-primer/node-roles-and-types)\n- [OpenThread：IPv6 Addressing](https://openthread.io/guides/thread-primer/ipv6-addressing)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.threadgroup.org/",
+  "abstraction_level": "hardware",
+  "popular": 36
+}

@@ -1,0 +1,37 @@
+{
+  "id": "clickjacking",
+  "name": "Clickjacking",
+  "aliases": [
+    "点击劫持",
+    "界面伪装攻击",
+    "UI Redressing",
+    "UI Redress Attack"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "iframe",
+      "context": "把目标网站嵌入透明的内嵌框架，叠放在诱饵按钮的位置上。"
+    }
+  ],
+  "summary": "用透明页面覆盖诱饵，骗用户点到另一网站的按钮。",
+  "description": "用户以为自己点的是“领取奖品”，实际按下的却是另一个网站上的“确认转账”。点击劫持利用的正是眼睛所见与实际点击对象不一致。\n\n攻击页面用内嵌框架载入受害者已登录的目标网站，将框架设为完全透明，再把诱饵元素摆到敏感按钮的正下方。点击落在上层的目标页面，操作以用户本人的登录状态执行。\n\n## 与 CSRF 有何不同\n\n两者都借用了用户的登录状态，路径却不同。跨站请求伪造由攻击页面直接构造请求；点击劫持中，请求由目标网站自己的页面在一次真实点击后发出，因此会带上合法的防伪令牌，只靠 CSRF 令牌挡不住。同源策略禁止外部脚本读取框架内容，但并不阻止把页面嵌进框架。\n\n## 防御\n\n- 响应头 Content-Security-Policy 的 frame-ancestors 指令，声明哪些站点可以嵌入本页。该指令写在 meta 标签里无效。\n- 较早的 X-Frame-Options 作用相近，可兼顾旧浏览器；两者同时存在时，支持前者的浏览器以前者为准。\n- 会话 Cookie 设置 SameSite，使跨站框架中的页面处于未登录状态，可作辅助。\n\n有些页面本来就要供他人嵌入，例如支付或评论组件，无法一律禁止，可以列出允许的来源，并对关键操作增加确认步骤。\n\n## 参考\n\n- [MDN：Clickjacking](https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/Clickjacking)\n- [OWASP：点击劫持防御速查表](https://cheatsheetseries.owasp.org/cheatsheets/Clickjacking_Defense_Cheat_Sheet.html)\n- [W3C：CSP Level 3 的 frame-ancestors](https://www.w3.org/TR/CSP3/#directive-frame-ancestors)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

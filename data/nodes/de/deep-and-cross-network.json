@@ -1,0 +1,53 @@
+{
+  "id": "deep-and-cross-network",
+  "name": "Deep & Cross Network",
+  "aliases": [
+    "深度交叉网络",
+    "Deep and Cross Network",
+    "DCN-V2",
+    "DCN V2"
+  ],
+  "abbreviation": "DCN",
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "recommender-systems",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "recommender-system-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "feature-interaction",
+      "context": "交叉网络逐层生成阶数有上限的特征交叉，省去人工挑选组合特征。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "multilayer-perceptron",
+      "context": "与交叉网络并行的深度部分是多层全连接网络，用来学习隐式的非线性关系。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "residual-connection",
+      "context": "每个交叉层都加回本层输入，只拟合相邻两层之间的残差。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "deepfm",
+      "context": "两者都把显式特征交叉与深度网络结合，DeepFM 用因子分解机承担交叉部分。"
+    }
+  ],
+  "summary": "用交叉网络显式构造特征组合，并与深度网络并行的模型。",
+  "description": "“年轻用户”和“游戏广告”分开看信息有限，合在一起却很能说明点击意愿。传统做法靠人工设计这类交叉特征；普通深度网络能自己学，但过程隐含，学习某些组合时效率不高。Deep & Cross Network 于 2017 年提出，专门加入一个负责交叉的网络。\n\n类别特征先变成嵌入向量，与数值特征拼成输入 x0，然后同时送入两支网络。交叉网络每一层都让 x0 与当前层的输出相互作用，再加回当前层输入，所以层数越深，能表达的交叉阶数越高：l 层最高到 l+1 阶。另一支是普通深度网络。两边的输出最后拼接起来，用于预测点击等目标。\n\n原版交叉层的参数只是向量，十分节省，表达能力也因此受限。2020 年的 DCN-V2 把权重向量换成矩阵，并用低秩分解与混合专家结构控制成本；它既可以让两支网络并行，也可以先交叉再进入深度网络。\n\n缩写 DCN 在网络工程中通常指数据中心网络（Data Center Network），在视觉领域还可能指可变形卷积网络，查资料时要看上下文。\n\n## 参考\n\n- [Wang 等：Deep & Cross Network for Ad Click Predictions](https://arxiv.org/abs/1708.05123)\n- [Wang 等：DCN V2](https://arxiv.org/abs/2008.13535)\n- [TensorFlow Recommenders：Deep & Cross Network](https://www.tensorflow.org/recommenders/examples/dcn)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 28
+}

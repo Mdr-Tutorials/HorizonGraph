@@ -1,0 +1,40 @@
+{
+  "id": "phong-reflection-model",
+  "name": "Phong Reflection Model",
+  "aliases": [
+    "冯氏光照模型",
+    "Phong 光照模型",
+    "Phong 反射模型",
+    "冯氏反射模型",
+    "Phong Lighting Model",
+    "Phong Illumination Model"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "graphics_gaming",
+    "graphics-api-ecosystem"
+  ],
+  "domains": [
+    "graphics",
+    "real-time-rendering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "real-time-rendering-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "lighting-model",
+      "context": "给光照模型填入具体公式：环境项、余弦漫反射项与幂次高光项直接相加。"
+    }
+  ],
+  "summary": "以环境光、漫反射和镜面高光三项相加的经验光照公式。",
+  "description": "塑料球为什么看上去是塑料？因为它有均匀的底色，还有一小块亮斑。Phong 反射模型用三项简单的计算凑出这种观感，出自 Bui Tuong Phong 1975 年的论文 *Illumination for Computer Generated Pictures*。\n\n## 三项之和\n\n- **环境光**：一个常数，粗略代替四处反弹的光。\n- **漫反射**：与“法线和光线方向的夹角余弦”成正比，决定明暗过渡，和观察位置无关。\n- **镜面反射**：取反射方向与观察方向的点积，再做 n 次幂。n 称为高光指数，越大则亮斑越小、越锐利。\n\n多盏灯时，后两项逐灯累加。整个过程只看表面这一点与光源，不检查途中有没有遮挡，阴影需要另外计算。\n\nBlinn-Phong 是使用很广的变体。它改用光线与视线的“半程向量”和法线做点积，免去计算反射向量；想得到相近的高光，指数约需取 Phong 模型的四倍。\n\n## 与 Phong 着色不是一回事\n\nPhong 着色指在三角形内部插值法线、逐像素计算光照，它规定“在哪里算”；反射模型规定“算什么公式”。例如只在顶点处计算这套公式，再插值颜色，就成了 Gouraud 着色。\n\n这套公式出于经验，不保证能量守恒，参数也没有物理单位，换一种照明环境往往要重新调整。基于物理的渲染已在许多场合取代它，但它仍适合教学与风格化画面。\n\n## 参考\n\n- [帝国理工学院图形学讲义：Approximation of Illumination](https://www.doc.ic.ac.uk/~bkainz/graphics/notes/GraphicsNotes06.pdf)\n- [The Cg Tutorial 第 5 章：Lighting](https://developer.nvidia.com/w/CgTutorial/cg_tutorial_chapter05.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 38
+}

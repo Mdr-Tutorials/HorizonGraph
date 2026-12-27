@@ -1,0 +1,43 @@
+{
+  "id": "subpixel-rendering",
+  "name": "Subpixel Rendering",
+  "aliases": [
+    "亚像素渲染",
+    "次像素渲染",
+    "子像素渲染",
+    "LCD 文字平滑",
+    "Sub-pixel Rendering"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "graphics_gaming",
+    "windows-ecosystem"
+  ],
+  "domains": [
+    "text-rendering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "text-layout-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "anti-aliasing",
+      "context": "在普通灰度抗锯齿的基础上，把采样精度细化到像素内部的彩色条纹。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "liquid-crystal-display",
+      "context": "利用液晶屏每个像素由红、绿、蓝竖条并排组成的物理结构。"
+    }
+  ],
+  "summary": "利用像素内红绿蓝子像素分别控制亮度，使屏幕文字更清晰。",
+  "description": "把液晶屏放大看，一个“白色像素”其实是红、绿、蓝三个并排的小条。普通文字渲染把它们当成一个整体；亚像素渲染则分别控制三条的亮度，于是横向可用的采样位置约为原来的三倍，细小的笔画和斜线看上去更平滑。\n\n直接这样做会在笔画边缘露出彩边，因此需要滤波，把每个子像素的覆盖量适当分摊给邻近子像素。清晰与彩边之间存在取舍，滤波器越窄越锐利，也越容易看出颜色。\n\n## ClearType 与其他实现\n\nClearType 是微软的实现，最初用于改善液晶屏上的文字可读性。FreeType 也提供 ClearType 风格的渲染，默认则使用名为 Harmony 的方法：按各颜色子像素的位置分别移动字形轮廓再计算覆盖，无需上述滤波。\n\n这项技术依赖屏幕的真实排列。若面板的颜色顺序不同、子像素并非竖条，或屏幕被旋转，按 RGB 竖条计算的结果就会失准。缩放截图同样会把彩边一起放大。\n\n还要与“亚像素定位”区分：后者允许字形从像素内部的某个位置开始，改善字距；前者处理的是每个像素怎样着色。两者可以同时使用。屏幕像素密度足够高时，亚像素渲染带来的差别会变小。\n\n## 参考\n\n- [Microsoft Typography：ClearType](https://learn.microsoft.com/en-us/typography/cleartype/)\n- [FreeType：亚像素渲染](https://freetype.org/freetype2/docs/reference/ft2-lcd_rendering.html)\n- [Microsoft：WPF 中的 ClearType 与亚像素定位](https://learn.microsoft.com/en-us/dotnet/desktop/wpf/advanced/cleartype-overview)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 28
+}

@@ -1,0 +1,38 @@
+{
+  "id": "baseboard-management-controller",
+  "name": "Baseboard Management Controller",
+  "abbreviation": "BMC",
+  "aliases": [
+    "基板管理控制器",
+    "BMC",
+    "服务器带外管理控制器"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot",
+    "cloud_native"
+  ],
+  "domains": [
+    "computer-architecture",
+    "cloud-infrastructure"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "computer-architecture"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "rest",
+      "context": "通过 Redfish 服务对外提供 REST 风格的管理接口，用 HTTPS 与 JSON 表示服务器资源。"
+    }
+  ],
+  "summary": "服务器主板上独立于主 CPU 运行的监控与管理控制器。",
+  "description": "机房里的服务器死机了，管理员不在现场，却仍能远程查看温度、重启机器。做到这一点靠的是主板上的一台“小电脑”：基板管理控制器。Redfish 规范把它描述为计算机系统内的嵌入式设备或服务，通常是独立的微处理器或片上系统，配有自己的固件，用来完成监控和管理任务。\n\n## 为什么要独立\n\nBMC 的工作不依赖主 CPU 和主操作系统，这种方式叫带外管理。主系统没有安装、没有启动或已经崩溃时，它仍可工作。常见功能有读取温度等传感器、远程开关机与重启、查看硬件日志，许多产品还自带网页界面。\n\n## 管理接口\n\n- IPMI：较早的带外管理标准，可用命令集中在开关机、温度读数等各厂商共有的部分。\n- Redfish：DMTF 制定的后继方案，基于 HTTPS，用 JSON 表示资源，便于脚本和自动化平台调用，设计目标之一就是取代基于局域网的 IPMI。\n\nBMC 上运行什么软件由厂商决定，既有闭源固件，也有 OpenBMC 这样面向管理控制器的开源 Linux 发行版。\n\n## 安全与边界\n\nBMC 权限很高，能控制整机电源和启动过程，因此一般应放在隔离的管理网络，更换默认口令并及时更新固件，不宜直接暴露在公网。它也不同于 BIOS/UEFI：后者在主 CPU 上执行，负责初始化硬件并引导系统；BMC 则是另一颗处理器上持续运行的管理环境。\n\n## 参考\n\n- [DMTF DSP0266：Redfish Scalable Platforms Management API Specification](https://redfish.dmtf.org/schemas/DSP0266_1.5.0.html)\n- [DMTF：Redfish Tech Note（2020）](https://www.dmtf.org/sites/default/files/Redfish_Tech_Note-Feb-18-2020.pdf)\n- [OpenBMC 项目仓库](https://github.com/openbmc/openbmc)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 28
+}

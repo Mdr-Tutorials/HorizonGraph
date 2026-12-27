@@ -1,0 +1,38 @@
+{
+  "id": "mavlink",
+  "name": "MAVLink",
+  "aliases": [
+    "MAVLink 无人机通信协议",
+    "微型飞行器链路协议",
+    "Micro Air Vehicle Link"
+  ],
+  "type": "protocol",
+  "ecosystems": [
+    "robotics-ecosystem",
+    "embedded-ecosystem"
+  ],
+  "domains": [
+    "robotics",
+    "embedded-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-protocol"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "publish-subscribe-pattern",
+      "context": "遥测数据流按主题发布给多个接收方，任务与参数等子协议则改用带重传的点对点交互。"
+    }
+  ],
+  "summary": "无人机、地面站与机载部件之间的轻量二进制消息协议。",
+  "description": "飞控要不断把姿态、位置和电量报给地面站，同时接收航点与参数修改，而数传电台的带宽往往很窄。MAVLink 为这种场景规定了紧凑的二进制消息格式，也用于机载部件之间的通信。它由 Lorenz Meier 在 2009 年初首次发布。\n\n## 消息如何定义与传输\n\n消息写在 XML 文件里，一份文件定义的消息集合称为一种“方言”，多数方言以 common.xml 为基础。代码生成器读取 XML，产出 C、Python 等语言的收发库。遥测流采用类似发布订阅的方式，不逐条确认；上传任务、修改参数等必须送达的操作则走点对点子协议，并带重传。\n\n帧头带有序号、系统编号和组件编号，接收方据此发现丢包、辨认来源，末尾的校验用于检出损坏。MAVLink 2 的消息编号扩展到 24 位，每包开销为 12 字节，MAVLink 1 为 8 字节。v2 的实现可以解析和发送 v1 数据包。\n\n## 安全边界\n\nMAVLink 2 可以附加 13 字节签名，让接收方验证消息来自可信来源。签名解决的是认证与防篡改，并不加密内容，而且属于可选功能，是否启用取决于具体系统。\n\nArduPilot 与 PX4 都支持该协议，但各自的方言、飞行模式和参数含义有差别，协议相同不代表行为完全一致。\n\n## 参考\n\n- [MAVLink 开发者指南：简介](https://mavlink.io/en/)\n- [MAVLink：协议概览与帧格式](https://mavlink.io/en/about/overview.html)\n- [MAVLink：消息签名](https://mavlink.io/en/guide/message_signing.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://mavlink.io/en/",
+  "abstraction_level": "application_tool",
+  "popular": 32
+}

@@ -1,0 +1,42 @@
+{
+  "id": "tendermint",
+  "name": "Tendermint",
+  "aliases": [
+    "Tendermint 共识协议",
+    "Tendermint 共识算法",
+    "Tendermint BFT",
+    "Tendermint Core"
+  ],
+  "type": "protocol",
+  "ecosystems": [
+    "web3-blockchain-ecosystem"
+  ],
+  "domains": [
+    "blockchain-and-web3",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "blockchain-protocol"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "state-machine-replication",
+      "context": "各副本从同一初始状态出发，按共识给出的相同顺序执行每个区块中的交易。"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "practical-byzantine-fault-tolerance",
+      "context": "论文说明其算法受 PBFT 启发，正常情形的通信模式相近，但改为常规轮换提议者并采用新的终止机制。"
+    }
+  ],
+  "summary": "按轮次提议并两阶段投票的拜占庭容错共识协议。",
+  "description": "互不信任的一组节点怎样对交易顺序达成一致，又不靠挖矿？Tendermint 的答案是把经典拜占庭容错算法改造得适合区块链：节点很多，彼此只与部分邻居相连，消息靠点对点流言协议扩散。\n\n## 一轮如何进行\n\n每个高度可以经历多轮。当轮的提议者广播区块，验证者先投预投票（prevote），看到超过三分之二投票权支持后再投预提交（precommit）；预提交同样过线，区块即被决定。节点会锁定自己支持过的值，防止后续轮次出现相互矛盾的决定。算法要求作恶者的投票权少于总量的三分之一。与 PBFT 只在主节点出问题时换届不同，这里更换提议者属于正常流程。\n\n## 算法与软件要分开说\n\n- Tendermint 共识算法：由 Buchman、Kwon 和 Milosevic 的论文描述。\n- Tendermint Core：用 Go 编写的实现，仓库说明其功能已经冻结。\n- CometBFT：Tendermint Core 的分叉与继任者，仍实现同一算法。\n\n软件通过 ABCI 接口与应用分离，应用可以用任意语言编写。它常与权益证明一起出现，但算法本身只要求给投票者分配权重，质押与惩罚规则是上层应用的事。\n\n## 参考\n\n- [Buchman、Kwon、Milosevic：The latest gossip on BFT consensus](https://arxiv.org/abs/1807.04938)\n- [CometBFT 文档：What is CometBFT](https://docs.cosmos.network/cometbft/latest/docs/introduction/intro)\n- [Tendermint Core 仓库](https://github.com/tendermint/tendermint)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 24
+}

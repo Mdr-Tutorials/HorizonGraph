@@ -1,0 +1,42 @@
+{
+  "id": "bulkhead-pattern",
+  "name": "Bulkhead Pattern",
+  "aliases": [
+    "舱壁模式",
+    "隔舱模式",
+    "舱壁隔离",
+    "Bulkhead"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cloud_native"
+  ],
+  "domains": [
+    "distributed-systems",
+    "software-design"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-systems"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "semaphore",
+      "context": "轻量实现用信号量限制对某个依赖的并发调用数，超出部分等待或被拒绝。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "threadpool",
+      "context": "另一种实现为每个依赖分配独立线程池，其中一个耗尽不影响其余调用。"
+    }
+  ],
+  "summary": "把资源分隔成互不影响的池，防止局部故障拖垮整体。",
+  "description": "船体内部用隔板分成许多舱室，一处破损只淹一间。软件里的舱壁模式借用了这个想法：把线程、连接或服务实例分成若干份，一份被耗尽时，其他部分还能正常工作。\n\n## 不隔离会怎样\n\n假设一个应用调用推荐、支付两个服务，共用同一个连接池。推荐服务突然变慢，请求迟迟不返回，连接逐渐全被占住，本来健康的支付调用也拿不到连接了。若两者各有自己的连接池，受影响的就只有推荐功能。\n\n## 可以在哪里设隔板\n\n- 调用方：为每个下游依赖设单独的线程池、连接池或并发上限。\n- 服务方：为不同客户或重要程度的请求准备独立的实例组，避免一个大客户挤占所有人。\n- 整套部署：按客户编号等分区键，把系统切成多个互不共享状态的单元，每个单元只服务一部分请求。微软与 AWS 的文档把这种做法称为基于单元的架构。\n\n## 与相邻手段的区别\n\n熔断器根据失败情况决定是否暂停调用，限流按速率约束请求，舱壁约束的是一项工作最多能占用多少资源。它们经常一起使用。\n\n## 代价\n\n隔开的资源不能随意互借，整体利用率会下降，配置和监控也更复杂。隔板若设在共用的数据库之上，数据库故障照样波及所有分区，因此划分前要先找出仍然共享的部分。\n\n## 参考\n\n- [Azure 架构中心：Bulkhead Pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead)\n- [Resilience4j 文档：Bulkhead](https://resilience4j.readme.io/docs/bulkhead)\n- [AWS 白皮书：What is a cell-based architecture?](https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/what-is-a-cell-based-architecture.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 20
+}

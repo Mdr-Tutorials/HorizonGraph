@@ -1,0 +1,32 @@
+{
+  "id": "persistent-data-structure",
+  "name": "Persistent Data Structure",
+  "aliases": [
+    "可持久化数据结构",
+    "持久化数据结构",
+    "持久数据结构",
+    "Persistent Data Structures"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "data-structures-and-algorithms",
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-structure"
+    }
+  ],
+  "summary": "更新后旧版本仍可访问的数据结构。",
+  "description": "普通数据结构修改之后，原来的样子就不复存在。可持久化数据结构的每次更新都产生一个新版本，旧版本照常可读。这里的“持久”说的是历史版本的保留，与把数据写入磁盘是两件事。\n\n## 几个层次\n\n只能修改最新版本、但可以查询所有旧版本的，称为部分可持久；任何版本都能继续修改、使历史形成分支的，称为完全可持久。Driscoll、Sarnak、Sleator 与 Tarjan 在 1989 年的论文中，给出了把链式结构系统地改造成可持久形式的通用方法。\n\n## 如何避免整份复制\n\n- **路径复制**：修改树中一个节点时，只复制从根到它的路径，其余子树由新旧版本共享。平衡树每次更新因此只需多用对数级的空间。\n- **胖节点**：节点保存各字段的全部历史值及其版本号，每次更新只增加常数空间，但读取时要先找到对应版本。\n- **节点复制**：给节点预留少量修改位，写满后才复制，对入度有界的结构可把均摊的额外时间和空间都控制在常数。\n\n## 应用与边界\n\nClojure 的列表、向量和映射默认就是这种不可变集合，更新会返回新值，线程之间可以放心共享。算法竞赛中的可持久化线段树可用来回答区间第 k 小等查询。编辑器撤销和计算几何中的点定位也用到它。\n\n代价是更多的内存分配与指针跳转，旧版本何时能释放还依赖垃圾回收或引用计数。若只在单线程中使用且从不回看历史，普通可变结构通常更快。\n\n## 参考\n\n- [Driscoll、Sarnak、Sleator、Tarjan：Making Data Structures Persistent](https://www.cs.cmu.edu/~sleator/papers/another-persistence.pdf)\n- [Clojure 官方文档：Data Structures](https://clojure.org/reference/data_structures)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

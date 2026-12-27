@@ -1,0 +1,61 @@
+{
+  "id": "kaldi",
+  "name": "Kaldi",
+  "aliases": [
+    "Kaldi 语音识别工具包",
+    "Kaldi ASR",
+    "Kaldi Speech Recognition Toolkit"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "ai_data_science",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "audio-and-speech-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-data-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "speech-recognition"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "blas"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cpp",
+      "context": "核心库与命令行程序以 C++ 编写，训练流程再由脚本把这些程序串接起来。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "hidden-markov-model",
+      "context": "用 HMM 拓扑描述音素的状态转移，并据此完成对齐与声学模型训练。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "mel-frequency-cepstral-coefficients",
+      "context": "compute-mfcc-feats 程序从波形提取 MFCC，作为传统训练流程的输入特征。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "librispeech",
+      "context": "语料作者在 Kaldi 中加入了配套脚本，便于复现训练与评测。"
+    }
+  ],
+  "summary": "面向语音识别研究的 C++ 开源工具包，附带可复现的完整训练脚本。",
+  "description": "Kaldi 是一套用 C++ 编写、以 Apache 2.0 许可发布的语音识别工具包，主要使用者是研究人员。它要解决的问题很具体：早先的识别系统常由零散脚本拼成，别人难以复现，而 Kaldi 把特征提取、训练、解码的程序和整套脚本一起公开。项目文档强调，提供能在公开语料上跑通的完整“配方”（recipe）是重要目标。\n\n## 来历\n\n项目起源于 2009 年约翰斯·霍普金斯大学的一次研讨会，2010 年参与者在捷克布尔诺继续开发，代码于 2011 年 5 月 14 日发布。此后很长时间由 Daniel Povey 主要维护。名字取自传说中发现咖啡的埃塞俄比亚牧羊人。\n\n## 技术特点\n\n它在代码层面接入 OpenFst，把发音词典、语言模型和 HMM 拓扑都表示为有限状态转录机，再组合成解码图。矩阵运算封装自 BLAS 与 LAPACK。声学模型部分先后支持高斯混合模型和多套神经网络实现，其中 nnet3 及其上的 chain 模型较晚加入。\n\n## 使用前须知\n\nKaldi 不是装好即用的听写软件，官方也说明文档面向专业读者。上手需要熟悉命令行脚本，并理解 HMM、对齐与加权有限状态机。它代表“声学模型、词典、语言模型分开构建”的路线，与直接从音频输出文字的端到端模型思路不同；学习它有助于看清识别系统由哪些部件构成，只想转写音频则有更省事的选择。\n\n## 参考\n\n- [Kaldi 文档：About the Kaldi project](https://kaldi-asr.org/doc/about.html)\n- [Kaldi 文档：History of the Kaldi project](https://kaldi-asr.org/doc/history.html)\n- [Kaldi 文档：Deep Neural Networks in Kaldi](https://kaldi-asr.org/doc/dnn.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://kaldi-asr.org/",
+  "first_released": "2011-05-14",
+  "abstraction_level": "framework_library",
+  "popular": 34
+}

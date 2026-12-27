@@ -1,0 +1,52 @@
+{
+  "id": "dino-vision-model",
+  "name": "DINO",
+  "aliases": [
+    "DINO 自监督视觉模型",
+    "DINOv2",
+    "DINOv3",
+    "自蒸馏视觉模型"
+  ],
+  "type": "model_family",
+  "ecosystems": [
+    "open-source-ai-ecosystem",
+    "python-ecosystem"
+  ],
+  "domains": [
+    "computer-vision",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "model-family"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "meta"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "self-supervised-learning"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "vision-transformer",
+      "context": "三代模型都以视觉 Transformer 为主要骨干，DINOv3 另外提供 ConvNeXt 版本。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "distillation",
+      "context": "学生网络去匹配教师网络的输出，教师由学生权重的指数移动平均得到，全程不需要标签。"
+    }
+  ],
+  "summary": "Meta 的自监督视觉模型族，不靠人工标签学习通用图像特征。",
+  "description": "DINO 让视觉网络在没有类别标签的情况下学会“看图”。学到的特征可以冻结起来，供分类、分割、深度估计或图像检索等任务使用。\n\n2021 年的初代方法是一种无标签自蒸馏：同一张图被裁成多个视图，学生网络要预测教师网络对其他视图的输出，而教师是学生权重的指数移动平均。为了防止所有图片都得到同一个答案，教师输出要经过中心化与锐化。论文发现，这样训练的 ViT 会在特征里显露出物体的轮廓信息。\n\n## 后续两代\n\n- **DINOv2（2023）**：重点在数据与规模。团队用自动流程筛出 1.42 亿张图像，训练约 10 亿参数的 ViT，再蒸馏出较小的模型。\n- **DINOv3（2025）**：主模型扩大到 70 亿参数，精选网络图像约 16.89 亿张。新增的 Gram anchoring 用于缓解长时间训练后局部特征变差的问题。\n\n## 同名辨析\n\n目标检测领域另有一个 DINO，全称是 DETR with Improved DeNoising Anchor Boxes，属于 DETR 系检测器；Grounding DINO 则是在那个检测器上加入语言输入的开放集检测模型。二者都不是本词条的自监督模型。DINO 与 CLIP 也不同：它主要从图像本身学习，不以图文配对为训练前提。\n\n## 参考\n\n- [Emerging Properties in Self-Supervised Vision Transformers](https://arxiv.org/abs/2104.14294)\n- [DINOv2: Learning Robust Visual Features without Supervision](https://arxiv.org/abs/2304.07193)\n- [DINOv3](https://arxiv.org/abs/2508.10104)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://ai.meta.com/research/dinov3/",
+  "abstraction_level": "runtime_vm",
+  "popular": 38
+}

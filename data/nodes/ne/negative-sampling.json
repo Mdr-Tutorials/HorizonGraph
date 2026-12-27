@@ -1,0 +1,32 @@
+{
+  "id": "negative-sampling",
+  "name": "Negative Sampling",
+  "aliases": [
+    "负采样",
+    "负样本采样",
+    "负例采样"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "recommender-systems",
+    "natural-language-processing",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "recommender-system-concept"
+    }
+  ],
+  "summary": "训练时只抽取少量负例参与计算，避免遍历全部候选。",
+  "description": "召回模型要从百万乃至更多的物品中挑出用户可能喜欢的几个。若每个正例都与全库比较，一次更新就要算遍所有物品。负采样只抽少量“没有发生”的样本与正例对照，用近似换来可训练性。\n\n## 来源\n\n这个名称因 2013 年 word2vec 的后续论文而普及：作者用区分真实词对与随机噪声词的二分类任务，作为层次 softmax 的简化替代。推荐系统沿用了思路，但负例的含义更棘手，因为没有交互过的物品未必是用户不喜欢的，可能只是没曝光。\n\n## 召回中的常见做法\n\n- 均匀或按热度抽样：容易实现，但随机负例往往太简单。\n- 批内负例：把同一批里其他用户的正例拿来当负例，省去额外编码。热门物品因出现频繁而被过度打压，Google 的双塔论文据此估计物品频率并修正打分。\n- 困难负例：专挑模型容易混淆的物品，能提高区分度，也更容易误伤潜在正例。\n\n## 边界\n\n采样分布会改变模型实际学到的目标，所以它属于建模选择，不只是提速技巧。经负采样训练的打分通常不能直接当作真实点击概率；精排若对负例降采样，也需要另做校准。\n\n## 参考\n\n- [Mikolov 等：Distributed Representations of Words and Phrases](https://arxiv.org/abs/1310.4546)\n- [Google Research：Sampling-Bias-Corrected Neural Modeling](https://research.google/pubs/sampling-bias-corrected-neural-modeling-for-large-corpus-item-recommendations/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 40
+}

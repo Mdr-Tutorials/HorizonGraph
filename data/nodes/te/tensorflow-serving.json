@@ -1,0 +1,51 @@
+{
+  "id": "tensorflow-serving",
+  "name": "TensorFlow Serving",
+  "aliases": [
+    "TensorFlow Serving 模型服务",
+    "TF Serving",
+    "TensorFlow-Serving"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "google-ai-ecosystem",
+    "dl-framework-ecosystem"
+  ],
+  "domains": [
+    "mlops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-serving-and-app-tool"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "google",
+      "context": "论文作者介绍该系统在谷歌内部服务机器学习模型，同时以开源形式提供。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "model-serving"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "grpc",
+      "context": "ModelServer 提供 gRPC 接口，并另设返回 JSON 的 RESTful 接口。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "triton-inference-server",
+      "context": "两者都是通用模型服务器，Triton 以同时支持多种框架见长。"
+    }
+  ],
+  "summary": "为生产环境设计的模型服务系统，管理模型版本的加载与切换。",
+  "description": "模型训练完成后还会不断更新。若每次更新都要改服务代码、重启进程，线上既不稳定也难以回退。TensorFlow Serving 把“模型换了”与“服务架构”分开：新版本可以陆续载入，对外接口保持不变。\n\n系统的核心抽象是 servable，即客户端用来计算的对象，可以是一个模型，也可以是一张嵌入查找表。Source 发现新版本并交出对应的 Loader，Manager 根据版本策略决定何时加载、何时卸载。内置策略有两种取向：可用性优先，通常先加载新版再卸下旧版；资源优先，先卸旧版再装新版，避免两份模型同时占用内存。客户端可以请求最新版本，也可以指定版本号。\n\n它还能把多个请求合并成批，以便更好地利用 GPU 等加速器。需要分清的是，版本并存为灰度和实验提供了条件，但流量如何分配、指标怎样比较，仍要由外部系统决定。它也不负责训练。对于大语言模型的逐词生成，vLLM 一类引擎围绕 KV 缓存做了专门设计，关注点与这里的通用服务不同。\n\n## 参考\n\n- [TensorFlow Serving 架构](https://www.tensorflow.org/tfx/serving/architecture)\n- [TensorFlow Serving RESTful API](https://www.tensorflow.org/tfx/serving/api_rest)\n- [Olston 等：TensorFlow-Serving: Flexible, High-Performance ML Serving](https://arxiv.org/abs/1712.06139)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.tensorflow.org/tfx/guide/serving",
+  "abstraction_level": "framework_library",
+  "popular": 46
+}

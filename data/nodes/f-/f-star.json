@@ -1,0 +1,51 @@
+{
+  "id": "f-star",
+  "name": "F*",
+  "aliases": [
+    "F* 语言",
+    "F Star",
+    "FStar",
+    "F*（证明导向语言）"
+  ],
+  "type": "language",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "formal-methods",
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "scientific-and-formal-language"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "dependent-types"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "refinement-type"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "smt-solver",
+      "context": "把证明义务编码成一阶逻辑公式，让求解器自动完成其中一大部分。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "separation-logic",
+      "context": "内嵌语言 Pulse 以并发分离逻辑推理可变内存和共享状态。"
+    }
+  ],
+  "summary": "面向证明的函数式语言，结合依赖类型、精化类型与 SMT 自动证明。",
+  "description": "F* 读作 F Star，是一门把“写程序”和“证明程序正确”放在一起的语言。它既是函数式编程语言，也是证明助手和程序验证器，由微软研究院与开源社区共同开发。\n\n## 规约写在类型里\n\n拼接两个列表的函数，返回类型可以写成 `l:list a {length l = length l1 + length l2}`，即“长度等于两个输入长度之和的列表”。大括号里的条件就是精化谓词，类型检查时必须证明它对所有输入都成立。\n\n小的证明义务会转换成一阶逻辑公式，交给 SMT 求解器自动处理；求解器力所不及时，再用引理、符号计算或证明策略补上。这让它的手感介于全手工的证明助手与全自动的验证器之间。\n\n## 也能写带副作用的程序\n\n许多依赖类型语言要求函数必须终止，F* 则用“效应”区分不同的计算：纯函数须终止，可能发散、读写内存或抛出异常的计算另作标记，所以整门语言仍是图灵完备的。需要手动管理内存或编写并发代码时，可以使用内嵌的 Pulse。\n\n验证后的程序可以提取为 OCaml、F# 或 C 等代码，类型中的证明信息会被抹去。密码学库 HACL* 就是用 F* 编写和验证的。\n\n## 辨析\n\nF* 与 .NET 上的 F# 是两门语言，后者只是它的提取目标之一。学习门槛主要在规约与证明调试；证明通过也只覆盖写进规约的内容。\n\n## 参考\n\n- [F* 主页](https://fstar-lang.org/)\n- [Proof-Oriented Programming in F*：Introduction](https://fstar-lang.org/tutorial/book/intro.html)\n- [HACL* 仓库](https://github.com/hacl-star/hacl-star)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://fstar-lang.org/",
+  "abstraction_level": "theoretical",
+  "popular": 23
+}

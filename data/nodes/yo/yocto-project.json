@@ -1,0 +1,46 @@
+{
+  "id": "yocto-project",
+  "name": "Yocto Project",
+  "aliases": [
+    "Yocto 项目",
+    "Yocto"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "embedded-ecosystem",
+    "linux-gnu-ecosystem"
+  ],
+  "domains": [
+    "embedded-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-and-build-tool"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "python",
+      "context": "任务执行器 BitBake 用 Python 编写，配方中也可以直接写 Python 任务。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cross-compiler",
+      "context": "在开发主机上先构建面向目标架构的交叉编译器，再编译其余软件。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "linux-foundation",
+      "context": "是 Linux 基金会旗下的协作项目，由会员组成的顾问委员会参与治理。"
+    }
+  ],
+  "summary": "用于构建定制嵌入式 Linux 发行版的开源协作项目。",
+  "description": "Yocto 不是一个现成的 Linux 发行版，而是一套用来“造发行版”的工具和元数据。设备厂商用它为自己的硬件生成系统镜像、软件包和开发工具包，支持 Arm、x86、RISC-V 等多种架构。项目由 Linux 基金会托管，众多芯片公司参与。\n\n## 几个名字的关系\n\n- BitBake 是任务执行器：读取元数据，算出任务及依赖，再依次执行。\n- 配方（recipe）说明一个软件从哪里下载、怎样编译和安装。\n- OpenEmbedded 构建系统由 BitBake 与核心元数据组成，Yocto 与 OpenEmbedded 社区共同维护。\n- Poky 是用来演示和测试的参考发行版。\n\n## 分层\n\nYocto 最有特色的做法是把配方按用途放进不同的“层”，例如芯片厂商的板级支持层、公司的产品层。更换硬件时，往往只需替换对应的层，自己的定制不必混进上游代码。\n\n## 代价\n\n第一次构建要从源码编译大量软件，耗时很长。之后共享状态缓存会跳过没有变动的部分，速度才明显提高。官方文档也承认它学习曲线陡峭，同一件事常有多种做法。只想快速做出一个小型固定系统时，Buildroot 往往更省事。\n\n## 参考\n\n- [Yocto 文档：Introducing the Yocto Project](https://docs.yoctoproject.org/overview-manual/yp-intro.html)\n- [Yocto 文档：Yocto Project Concepts](https://docs.yoctoproject.org/overview-manual/concepts.html)\n- [Yocto Project：Project Overview](https://www.yoctoproject.org/about/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.yoctoproject.org/",
+  "abstraction_level": "application_tool",
+  "popular": 35
+}

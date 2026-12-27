@@ -1,0 +1,52 @@
+{
+  "id": "gnu-autotools",
+  "name": "GNU Autotools",
+  "aliases": [
+    "GNU Autotools 构建工具集",
+    "GNU 构建系统",
+    "GNU Build System",
+    "Autotools"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "linux-gnu-ecosystem",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "language-tooling",
+    "systems-programming"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-and-build-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "build-system"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "posix-shell",
+      "context": "Autoconf 产出的 configure 是 shell 脚本，力求在各类 Unix 系统上直接运行。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "macro-programming",
+      "context": "configure.ac 由 M4 宏写成，展开后得到检测系统特性的脚本。"
+    },
+    {
+      "relation_type": "integrates_with",
+      "target_id": "gnu-make",
+      "context": "Automake 生成 Makefile，用户随后运行 make 完成编译与安装。"
+    }
+  ],
+  "summary": "生成 configure 脚本与 Makefile 的 GNU 工具集。",
+  "description": "从源码安装 Linux 软件时常见的 ./configure、make、make install 三步，背后多半就是 GNU Autotools。它又称 GNU 构建系统，核心成员是 Autoconf、Automake 与 Libtool，目标是让同一份源码包能在不同的类 Unix 系统上编译。\n\n## 三个工具的分工\n\n- Autoconf：读取开发者写的 configure.ac，生成 configure 脚本。脚本在用户机器上检测函数、头文件和类型是否存在，让源码据此适配。\n- Automake：把较短的 Makefile.am 转成遵循 GNU 惯例的 Makefile 模板，并处理依赖跟踪、打包等常规目标。\n- Libtool：为编译器和链接器提供统一的命令行接口，屏蔽各平台生成静态库与动态库的差别。\n\n## 开发者与用户的区别\n\n发布源码包时通常会附上已生成的 configure，因此只想安装软件的人不需要装 Autoconf 或 Automake，有 shell、make 和编译器就行。直接从版本库检出的代码往往没有这些生成文件，需要开发者先运行 autoreconf 一类的命令。\n\n## 局限\n\nM4 宏与 shell 混写，出错时不易排查；逐项检测也会占用不少时间。它以类 Unix 环境为中心，在 Windows 上一般要借助 MSYS2 或 Cygwin，不直接生成 Visual Studio 工程。新项目常改用 CMake 或 Meson，但许多基础软件仍在使用这套工具。\n\n## 参考\n\n- [Autoconf, Automake, and Libtool：Introduction](https://sourceware.org/autobook/autobook/autobook_1.html)\n- [Autoconf, Automake, and Libtool：运行 configure 与 make](https://sourceware.org/autobook/autobook/autobook_13.html)\n- [Debian 手册：autoconf(1)](https://manpages.debian.org/bookworm/autoconf/autoconf.1.en.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 30
+}

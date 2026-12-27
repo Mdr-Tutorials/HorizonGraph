@@ -1,0 +1,51 @@
+{
+  "id": "temporal-difference-learning",
+  "name": "Temporal-Difference Learning",
+  "abbreviation": "TD",
+  "aliases": [
+    "时序差分学习",
+    "时间差分学习",
+    "TD 学习",
+    "TD Learning"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "reinforcement-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "reinforcement-learning-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "reinforcement-learning"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "bellman-equation",
+      "context": "以实际观察到的一步奖励与后继估计，近似贝尔曼方程中的期望项作为更新目标。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "value-function-reinforcement-learning",
+      "context": "学习对象就是价值函数，每一步按误差的一小部分调整对应状态的估计。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "richard-sutton",
+      "context": "萨顿撰写了时序差分学习的原始论文，相近想法在更早的跳棋程序中已经出现。"
+    }
+  ],
+  "summary": "每走一步就用下一状态的估计来修正当前价值估计的学习方法。",
+  "description": "时序差分学习是强化学习中估计长期价值的一类方法，特点是不等结局揭晓就开始修正。设想估计下班回家要多久：出门时猜 30 分钟，上路后发现堵车，立刻就能调高预计，不必到家后才更新。\n\n## 更新方式\n\n最简单的 TD(0) 在每一步之后计算 TD 误差：实际奖励，加上打折后的下一状态估计，再减去当前状态的估计。误差为正，说明比预想的好，就把当前估计调高一点；为负则调低。步长控制每次改多少。\n\n## 介于两种方法之间\n\n蒙特卡洛方法等一局结束后用真实总回报更新，不依赖其他估计，但必须有明确的结局。动态规划用后继状态的估计更新，却需要完整的环境模型。TD 两边各取一点：像前者一样从实际经历中学习，像后者一样用估计更新估计，后者称为自举（bootstrapping）。TD(λ) 与多步方法则在两者之间提供连续的选择。\n\n## 家族与局限\n\nSarsa、Q 学习都属于控制用的 TD 方法，演员-评论家中的评论家也常用 TD 误差训练。用估计修正估计会带入偏差；若再与函数近似、离策略训练同时出现，三者合在一起可能导致发散，教材称之为“致命三要素”。缩写 TD 在技术债务等语境中另有含义。\n\n## 参考\n\n- [Sutton 与 Barto：Reinforcement Learning: An Introduction（第 2 版，全文可下载） 第 6、11 章](http://incompleteideas.net/book/the-book-2nd.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

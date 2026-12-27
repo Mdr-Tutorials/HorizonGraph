@@ -1,0 +1,49 @@
+{
+  "id": "the-update-framework",
+  "name": "The Update Framework",
+  "aliases": [
+    "TUF 软件更新安全框架",
+    "软件更新框架",
+    "TUF"
+  ],
+  "type": "framework",
+  "ecosystems": [
+    "cybersecurity-ecosystem",
+    "cloud_native"
+  ],
+  "domains": [
+    "security",
+    "software-supply-chain"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "security-and-governance-framework"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "cncf",
+      "context": "TUF 于 2017 年进入 CNCF 孵化，2019 年 12 月成为毕业项目。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "digital-signature",
+      "context": "各角色用自己的密钥给元数据签名，客户端验证签名数达到阈值后才信任。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cryptographic-hash-function",
+      "context": "目标元数据记录每个更新文件的哈希与大小，用来核对下载内容。"
+    }
+  ],
+  "summary": "在密钥可能泄露的前提下保护软件更新的元数据框架。",
+  "description": "TUF 规定了一套签名元数据和验证流程，用来保护软件更新系统。只给安装包签一次名并不够：攻击者可以重放带漏洞的旧版本、让客户端一直看不到新版本，或者偷走唯一的签名密钥。TUF 的设计前提是某些密钥迟早会失守，因此重点在于失守后仍能限制损失。\n\n## 四个角色\n\n根角色（Root）声明其他角色的公钥，以及各自需要多少个签名才算有效；目标角色（Targets）登记更新文件的哈希与大小，还能把部分路径委托给其他签名者；快照角色（Snapshot）固定当前各份目标元数据的版本，防止攻击者把不同时期的文件拼在一起；时间戳角色（Timestamp）频繁重签、有效期很短，客户端据此发现更新是否被人扣住。影响最大的根密钥可以离线保存，在线密钥只承担影响较小的职责。所有元数据都带有过期时间。\n\n## 来历\n\n这项技术由华盛顿大学的 Justin Samuel 和 Justin Cappos 在 2009 年开发，相关论文与 Tor 项目的两位研究者合著。2011 年起，项目由纽约大学的团队主持。\n\n## 边界\n\nTUF 证明客户端拿到的是仓库授权的最新文件，但不判断文件本身是否安全。如果恶意代码在签名之前就已混入构建过程，TUF 会照样放行。记录和核验构建步骤属于 in-toto 一类框架的工作。它也不是安装器，软件包管理器需要自行集成它的实现。\n\n## 参考\n\n- [TUF：Roles and metadata](https://theupdateframework.io/docs/metadata/)\n- [TUF：Security](https://theupdateframework.io/docs/security/)\n- [TUF：History](https://theupdateframework.io/docs/project/history/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://theupdateframework.io/",
+  "abbreviation": "TUF",
+  "abstraction_level": "framework_library",
+  "popular": 22
+}

@@ -1,0 +1,36 @@
+{
+  "id": "eventual-consistency",
+  "name": "Eventual Consistency",
+  "aliases": [
+    "最终一致性",
+    "最终一致性模型",
+    "Eventually Consistent"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem",
+    "cloud_native"
+  ],
+  "domains": [
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-systems"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "consistency-model",
+      "context": "弱一致性的一种，只约束停止更新之后的状态，不约束中途读到什么。"
+    }
+  ],
+  "summary": "若不再有新的更新，所有副本终将返回最后写入的值。",
+  "description": "修改头像后，自己看到了新图，朋友那边几秒钟内还是旧图，过一会儿才变。这类现象背后往往就是最终一致性：系统先确认写入，再把变化陆续送到其他副本。它承诺的是，只要不再有新的更新，所有读取最终都会得到最后写入的值。\n\n从写入完成到人人都能看到新值之间的这段时间，叫不一致窗口。没有故障时，它的长短取决于通信延迟、系统负载和副本数量。之所以愿意接受这个窗口，是因为写入不必等待全部副本响应，网络分区时仍能继续服务，延迟也更低。域名系统（DNS）就是大规模运行的例子，更新记录后要等各级缓存过期才会全网生效。\n\n定义里“最终”没有给出时限，单凭这一条，中途读到什么都不算违约，甚至可能先看到新值再看到旧值。因此实际系统常附加更具体的保证，例如“读己之写”确保用户总能看到自己刚做的修改，“单调读”确保不会越读越旧。有些数据库还允许逐次选择，DynamoDB 的读取默认是最终一致的，也可以指定强一致读取。\n\n它也不会自动解决冲突。两个副本同时被改成不同的值时，要有明确的合并规则，比如以时间戳较晚者为准，但这样会丢掉另一次修改。它与 BASE 的关系是部分与整体：BASE 是一套设计取向，最终一致性是其中的一条。\n\n## 参考\n\n- [Werner Vogels：Eventually Consistent - Revisited](https://www.allthingsdistributed.com/2008/12/eventually_consistent.html)\n- [Amazon DynamoDB 文档：读取一致性](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 42
+}

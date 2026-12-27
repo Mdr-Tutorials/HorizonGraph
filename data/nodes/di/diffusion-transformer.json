@@ -1,0 +1,51 @@
+{
+  "id": "diffusion-transformer",
+  "name": "Diffusion Transformer",
+  "abbreviation": "DiT",
+  "aliases": [
+    "扩散 Transformer",
+    "扩散变换器",
+    "Diffusion Transformers"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "open-source-ai-ecosystem"
+  ],
+  "domains": [
+    "deep-learning",
+    "computer-vision"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "diffusion-model"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "transformer",
+      "context": "把带噪潜变量切成图块序列，由一串 Transformer 块预测噪声。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "classifier-free-guidance",
+      "context": "论文在类别条件的 ImageNet 生成中使用无分类器引导来提高样本质量。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "u-net",
+      "context": "二者都可充当扩散模型的去噪骨干：一个处理图块序列，另一个用带跳跃连接的多尺度卷积网络。"
+    }
+  ],
+  "summary": "以 Transformer 代替 U-Net 充当去噪骨干的扩散模型。",
+  "description": "扩散模型需要一个网络，反复判断“当前画面里哪些是噪声”。早期图像扩散模型普遍用卷积式的 U-Net，DiT 则证明这个位置可以换成标准的 Transformer。它由 William Peebles 与谢赛宁在 2022 年的论文中提出。\n\n## 数据怎样流过网络\n\n图像先由变分自编码器压成较小的潜变量，再切成边长为 p 的图块，每块变成一个词元。经过多层 Transformer 后，输出重新拼成噪声预测。p 减半，词元数就变为四倍，计算量也随之大增，参数量却几乎不变。\n\n去噪还需要知道当前时间步和类别。论文比较了几种注入方式，效果最好的是 adaLN-Zero：由条件算出归一化的缩放与平移参数，并在初始化时让每个块等同于恒等映射。\n\n作者的主要观察是，增加深度、宽度或词元数，使前向计算量上升，FID 就稳定下降。这种可预测的扩展性吸引了后来的图像与视频模型；OpenAI 也把 Sora 描述为扩散 Transformer。\n\n## 边界\n\nDiT 换掉的是骨干网络，不是扩散过程，采样仍需多步。类似的骨干也能用流匹配目标训练，例如 Stable Diffusion 3 的论文。软件度量中的 DIT 指继承树深度，只是缩写相近。\n\n## 参考\n\n- [Scalable Diffusion Models with Transformers](https://arxiv.org/abs/2212.09748)\n- [Scaling Rectified Flow Transformers for High-Resolution Image Synthesis](https://arxiv.org/abs/2403.03206)\n- [Video generation models as world simulators](https://openai.com/index/video-generation-models-as-world-simulators/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 42
+}

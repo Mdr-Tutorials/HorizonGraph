@@ -1,0 +1,39 @@
+{
+  "id": "anti-aliasing",
+  "name": "Anti-Aliasing",
+  "aliases": [
+    "抗锯齿",
+    "反走样",
+    "反锯齿",
+    "Antialiasing",
+    "AA"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "graphics_gaming",
+    "graphics-api-ecosystem"
+  ],
+  "domains": [
+    "graphics",
+    "real-time-rendering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "real-time-rendering-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "mipmapping",
+      "context": "对纹理采用预先滤波的多级图像，在缩小显示时去除像素网格无法表达的高频细节。"
+    }
+  ],
+  "summary": "减轻图像因采样不足而产生的锯齿、闪烁和摩尔纹的一类方法。",
+  "description": "屏幕由有限的像素组成，斜线和曲线却是连续的。若每个像素只在中心看一眼，“是”或“不是”的二选一就会把斜边变成台阶。抗锯齿让像素反映它所覆盖区域的综合情况，而不是单个点的答案。\n\n锯齿只是最显眼的症状。细电线时断时续、远处格纹出现波纹、高光在移动中闪烁，都源于同一件事：图像细节的频率超过了采样所能表达的上限。物体边缘是突变，频率没有上限，所以仅靠提高分辨率可以减轻，却无法消除。\n\n## 主要路线\n\n- **多取样再平均**：超采样（SSAA）对每个样本都做完整着色，效果直接，开销也最大；MSAA 只在几何覆盖上多取样，以节省着色。\n- **借用时间**：TAA 把样本分散到多帧中累积。\n- **事后修图**：FXAA、SMAA 在成品画面上寻找边缘并加以柔化，便宜，但找不回未采到的细节。\n- **事先滤波**：为纹理准备多级缩小版本，避免高频进入采样环节，mipmap 即属此类。\n\n它们处理的对象不同：MSAA 管不到着色造成的闪烁，后处理类方法遇到细小物体容易闪烁，时间类方法可能带来拖影。\n\n信号处理中的“混叠”指采样后频率无法区分的现象，抗锯齿是图形学里针对它的对策。画面变糊往往是滤波过度的副作用，并不等于抗锯齿做得好。\n\n## 参考\n\n- [PBRT 第 4 版：Sampling Theory](https://pbr-book.org/4ed/Sampling_and_Reconstruction/Sampling_Theory)\n- [Unreal Engine：Anti Aliasing and Upscaling](https://dev.epicgames.com/documentation/en-us/unreal-engine/anti-aliasing-and-upscaling-in-unreal-engine)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "framework_library",
+  "popular": 59
+}

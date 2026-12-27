@@ -1,0 +1,58 @@
+{
+  "id": "pl-sql",
+  "name": "PL/SQL",
+  "aliases": [
+    "PL/SQL 过程化语言",
+    "Procedural Language/SQL",
+    "PLSQL",
+    "Oracle PL/SQL"
+  ],
+  "type": "language",
+  "ecosystems": [
+    "database-ecosystem",
+    "enterprise-apps-ecosystem"
+  ],
+  "domains": [
+    "databases",
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "query-and-markup-dsl"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "oracle"
+    },
+    {
+      "relation_type": "extends",
+      "target_id": "sql",
+      "context": "在 SQL 之上加入变量、分支、循环和异常处理，SQL 语句可以直接写在程序中。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "stored-procedure",
+      "context": "过程、函数和触发器都可以用它编写，也可以组织成包。"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "oracle-database",
+      "context": "程序单元由数据库服务器编译并保存在库中，与 SQL 在同一个服务器进程内执行。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "transact-sql",
+      "context": "两者分别是 Oracle 与 SQL Server 的过程化 SQL 方言，语法不通用。"
+    }
+  ],
+  "summary": "Oracle 数据库的过程化 SQL 扩展，用于编写库内程序。",
+  "description": "PL/SQL 是 Oracle 数据库的过程化语言，全称 Procedural Language/SQL。SQL 只描述要什么数据，不擅长表达“先判断、再循环、出错时怎么办”。PL/SQL 在它之上加入变量、条件、循环、游标和异常处理，让这类逻辑可以在数据库里完成。\n\n## 程序的样子\n\n基本单位是块，由声明、执行和异常处理三部分组成。没有名字的叫匿名块，用完即止；命名后保存在数据库里的是过程和函数，应用可以按名字调用。相关的过程、函数、变量和游标还可以放进一个包，对外只公开接口。触发器也可以用它编写。\n\n代码在服务器端运行，应用只需发送一次调用，不必为每一步往返传输 SQL。需要注意的是，在循环里逐行执行 SQL 仍会反复切换执行环境，处理大量数据时应优先使用集合操作或 BULK COLLECT、FORALL。\n\n## 与 PL/pgSQL 的区别\n\nPostgreSQL 的 PL/pgSQL 在结构上与它相似，却是另一种语言。PostgreSQL 没有包，也就没有包级变量，官方建议用模式来组织函数；函数体要写成字符串常量；变量与列重名时，PL/SQL 当作列名，PL/pgSQL 默认报错。因此迁移存储过程需要逐项改写。\n\n把业务逻辑写进数据库能减少网络往返并集中控制数据访问，但也让应用更依赖特定厂商，测试和版本管理要另作安排。\n\n## 参考\n\n- [Oracle 文档：Server-Side Programming: PL/SQL and Java](https://docs.oracle.com/en/database/oracle/oracle-database/19/cncpt/server-side-programming.html)\n- [Oracle：PL/SQL for Developers](https://www.oracle.com/database/technologies/appdev/plsql.html)\n- [PostgreSQL 文档：Porting from Oracle PL/SQL](https://www.postgresql.org/docs/current/plpgsql-porting.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.oracle.com/database/technologies/appdev/plsql.html",
+  "abstraction_level": "application_tool",
+  "popular": 50
+}

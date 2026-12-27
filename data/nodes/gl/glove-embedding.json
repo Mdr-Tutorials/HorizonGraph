@@ -1,0 +1,50 @@
+{
+  "id": "glove-embedding",
+  "name": "GloVe",
+  "aliases": [
+    "GloVe 全局词向量",
+    "全局向量词表示",
+    "Global Vectors for Word Representation"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "natural-language-processing",
+    "machine-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "natural-language-processing-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "embeddings"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "stanford-university"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "christopher-manning",
+      "context": "与 Jeffrey Pennington、Richard Socher 共同提出，第一作者为 Pennington。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "word2vec",
+      "context": "两者都产出静态词向量：GloVe 拟合全局共现统计，Word2vec 逐个窗口做预测。"
+    }
+  ],
+  "summary": "从全语料的词共现次数中学习词向量的方法。",
+  "description": "“冰”和“蒸汽”有什么不同？看它们各自与哪些词同时出现就能发现：“固体”多与冰为伴，“气体”多与蒸汽为伴，而“水”与两者都常见，“时尚”与两者都少见。GloVe 的出发点正是这种共现概率的比值，它希望向量之间的运算能反映出这样的差别。\n\n训练先扫描一遍语料，记录每对词在一定窗口内共同出现的次数，再学习向量，使两个词向量的点积加上偏置项后，接近共现次数的对数。过于稀少的共现噪声大，过于频繁的又会喧宾夺主，因此误差要按频次加权；从未共现的词对不参与计算。\n\n这项工作由斯坦福大学的 Pennington、Socher 和 Manning 于 2014 年发表，意在兼取两类方法之长：矩阵分解能利用全局统计，Word2vec 的滑动窗口训练则在词语类比任务上表现突出。论文称它在类比、相似度等测试上占优，但结果受语料、窗口和训练轮数影响，不宜理解为处处胜出。\n\n官方仓库提供可直接下载的预训练向量，2024 年又补充了以较新语料训练的版本，主要覆盖英文。\n\n每个词只有一个固定向量，是它与 BERT 类模型的根本区别：“苹果”无论指水果还是公司，取到的都是同一串数字。训练语料中的社会偏见也会留在向量里。\n\n## 参考\n\n- [GloVe: Global Vectors for Word Representation（论文）](https://aclanthology.org/D14-1162.pdf)\n- [stanfordnlp/GloVe 官方仓库](https://github.com/stanfordnlp/GloVe)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/stanfordnlp/GloVe",
+  "abstraction_level": "theoretical",
+  "popular": 32
+}

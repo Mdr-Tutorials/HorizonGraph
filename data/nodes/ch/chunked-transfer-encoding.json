@@ -1,0 +1,41 @@
+{
+  "id": "chunked-transfer-encoding",
+  "name": "Chunked Transfer Encoding",
+  "aliases": [
+    "分块传输编码",
+    "分块编码",
+    "Chunked Transfer Coding"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "web-services",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "web-service-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "http",
+      "context": "由 HTTP/1.1 消息格式规范定义，用于界定消息体的结束位置。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "http-header",
+      "context": "以 Transfer-Encoding 字段声明消息体采用了分块编码。"
+    }
+  ],
+  "summary": "HTTP/1.1 中把消息体分段发送、无需预知总长度的编码方式。",
+  "description": "HTTP/1.1 的一个连接可以连续传送多条消息，接收方必须知道每条消息在哪里结束。通常靠 `Content-Length` 给出总字节数，但边生成边发送的内容事先并不知道长度。分块传输编码解决的就是这个问题。\n\n## 格式\n\n发送方声明 `Transfer-Encoding: chunked`，随后逐块发送：先写该块长度的十六进制数字，换行后是数据，再换行。长度为零的块表示结束，其后还可以附带少量尾部字段（trailer），最后以空行收尾。\n\n## 容易混淆的地方\n\n- 它不同于内容编码。`Content-Encoding: gzip` 描述内容本身如何压缩；分块只是一段连接上的传输包装，代理服务器可以拆开后重新分块。\n- 块的边界没有业务含义，应用不能假定每次读到的恰好是一条完整记录。\n- 它只属于 HTTP/1.1。HTTP/2 用 DATA 帧承载内容并标记流的结束，规范明确禁止使用分块编码。\n\n## 安全影响\n\n如果一条消息同时带有 `Content-Length` 和 `Transfer-Encoding`，前后两台服务器又采用不同的判断方式，就可能对消息边界产生分歧，形成请求走私。RFC 9112 因此规定了两者的优先关系，并提醒把这类消息当作错误处理。解析块长度时还要防止整数溢出，也不能无限制地缓存数据。\n\n## 参考\n\n- [RFC 9112 第 7.1 节：Chunked Transfer Coding](https://www.rfc-editor.org/rfc/rfc9112.html#section-7.1)\n- [RFC 9113：HTTP/2](https://www.rfc-editor.org/rfc/rfc9113.html)\n- [MDN：Transfer-Encoding](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Transfer-Encoding)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 28
+}

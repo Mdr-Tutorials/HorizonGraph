@@ -1,0 +1,49 @@
+{
+  "id": "block-cipher-mode-of-operation",
+  "name": "Block Cipher Mode of Operation",
+  "aliases": [
+    "分组密码工作模式",
+    "块密码工作模式",
+    "分组加密模式",
+    "Block Cipher Modes",
+    "ECB 模式",
+    "CBC 模式",
+    "CTR 模式",
+    "GCM 模式"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cryptography-pki-ecosystem"
+  ],
+  "domains": [
+    "cryptography"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cryptography-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "block-cipher",
+      "context": "把只能处理单个数据块的分组密码反复调用，扩展成能处理任意长消息的方案。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cryptographic-nonce",
+      "context": "CBC、CTR、GCM 等模式都要为每条消息提供初始化向量或唯一计数起点。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "padding-oracle-attack"
+    }
+  ],
+  "summary": "规定如何反复调用分组密码来处理长消息的方法，如 ECB、CBC、CTR、GCM。",
+  "description": "AES 一次只能加密 16 字节。工作模式规定怎样反复调用它来处理一整段消息，以及每次调用之间如何衔接。密码算法相同，模式选错仍可能泄露信息。\n\n## 几种常见模式\n\n- ECB：各块独立加密。同一密钥下，相同的明文块总得到相同的密文块，图像轮廓、重复字段都会显露出来。\n- CBC：每块明文先与前一块密文异或再加密，第一块使用初始化向量（IV）。IV 不必保密，但必须无法预测。加密只能顺序进行。\n- CTR：加密一串不重复的计数器，把结果当作密钥流与明文异或。可以并行处理，但计数器块一旦重复，对应数据就会失去保密性。\n- GCM：在计数器模式之上加入认证标签，既保密又能发现篡改，属于认证加密。\n\n## 保密不等于防篡改\n\nECB、CBC、CTR 都只管保密。以 CTR 为例，翻转密文中的一位，解密后的明文对应位也会翻转，而接收方毫不知情。因此新设计通常选用 GCM、CCM 这类带认证的模式，或另外附加消息认证码。\n\n## 标准状态\n\nNIST SP 800-38A 于 2001 年规定了 ECB、CBC、CFB、OFB、CTR 五种保密模式。NIST 在 2023 年决定修订它，目标之一是把 ECB 限制在其他标准明确允许的场合，并提醒使用者在可行时加入认证；修订草案已于 2026 年 12 月公开征求意见。磁盘加密则有专门的 XTS 模式。\n\n## 参考\n\n- [NIST SP 800-38A：保密工作模式](https://csrc.nist.gov/pubs/sp/800/38/a/final)\n- [NIST：分组密码现行工作模式一览](https://csrc.nist.gov/projects/block-cipher-techniques/bcm/current-modes)\n- [NIST：修订 SP 800-38A 的决定](https://csrc.nist.gov/News/2023/decision-to-revise-nist-sp-800-38a)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 30
+}

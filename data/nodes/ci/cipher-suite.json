@@ -1,0 +1,48 @@
+{
+  "id": "cipher-suite",
+  "name": "Cipher Suite",
+  "aliases": [
+    "密码套件",
+    "加密套件",
+    "TLS 密码套件"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cryptography-pki-ecosystem",
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "cryptography",
+    "security",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cryptography-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "aead",
+      "context": "TLS 1.3 的套件都指定一种 AEAD 算法来保护记录层数据。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cryptographic-hash-function",
+      "context": "套件名末尾的哈希算法在 TLS 1.3 中供 HKDF 派生密钥使用。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "key-exchange",
+      "context": "TLS 1.2 及更早版本把密钥交换方式也写进套件，TLS 1.3 改为单独协商。"
+    }
+  ],
+  "summary": "一组打包命名的密码算法，供通信双方在握手时协商选用。",
+  "description": "两台设备要加密通信，得先商量好用哪些算法。逐项讨价还价既麻烦又容易拼出不安全的组合，密码套件就把配套的算法打包起个名字，各分配一个编号。客户端在握手开头报出自己支持的清单，服务器从中选一个。\n\n## 名字怎么读\n\nTLS 1.2 的 TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256 依次说明：用 ECDHE 交换密钥、用 RSA 验证身份、用 AES-128-GCM 加密数据，最后是相关的哈希算法。TLS 1.3 的 TLS_AES_128_GCM_SHA256 短得多，只剩 AEAD 加密算法和供 HKDF 使用的哈希，密钥交换与签名算法另行协商。两代套件共用同一编号空间，却不能混用。\n\n## 选择与淘汰\n\nTLS 1.3 规范只定义了五个套件，其中 TLS_AES_128_GCM_SHA256 是实现必须支持的。旧版本积累的套件多得多，RFC 9325 明确禁止协商 NULL（不加密）和 RC4 套件，并为 TLS 1.2 推荐带前向保密的 ECDHE 加 AES-GCM 组合。\n\n配置服务器时，常见误区是把套件列得越全越好；留下弱套件反而给了攻击者可乘之机。套件也不等于全部安全性：证书校验、协议版本和实现漏洞都在它的管辖之外。\n\n## 参考\n\n- [RFC 9846：TLS 1.3（附录 B.4 Cipher Suites，2026 年取代 RFC 8446）](https://www.rfc-editor.org/rfc/rfc9846.html)\n- [RFC 9325：TLS 与 DTLS 安全使用建议](https://www.rfc-editor.org/rfc/rfc9325.html)\n- [IANA：TLS 参数登记表](https://www.iana.org/assignments/tls-parameters)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 40
+}

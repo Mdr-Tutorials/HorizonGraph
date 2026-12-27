@@ -1,0 +1,35 @@
+{
+  "id": "yara",
+  "name": "YARA",
+  "aliases": [
+    "YARA 恶意软件识别规则",
+    "YARA 规则"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "security-and-network-tool"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "regex",
+      "context": "规则中的特征除文本与十六进制串外，也可以写成正则表达式。"
+    }
+  ],
+  "summary": "用文本或字节特征编写规则、识别恶意软件的工具。",
+  "description": "YARA 让分析人员把“某类恶意软件长什么样”写成规则，再用规则批量检查文件或进程。单纯比对文件哈希很脆弱，样本改动一个字节就会失效；YARA 描述的是一组特征及其逻辑关系，能够覆盖同一家族的多个变种。\n\n## 规则的结构\n\n一条规则通常有三段。元信息段记录说明和作者；特征段列出要寻找的内容，可以是文本、带通配符的十六进制字节或正则表达式；条件段是一个布尔表达式，决定怎样才算命中，例如“三个特征中至少出现两个，并且文件小于某个大小”。条件段必不可少，其余两段可以省略。\n\n规则还能引用模块，PE 与 ELF 模块可以读取可执行文件的头部字段，数学模块可以计算熵值。被标为私有的规则命中后不单独报告，适合当作其他规则的积木；全局规则则为所有规则附加共同的前提。\n\n## 后继者\n\nVirusTotal 用 Rust 重写了 YARA-X，绝大多数现有规则可以直接使用。官方说明原版 YARA 仍会修复错误并加入小的改进，但较大的新功能和新模块只放到 YARA-X 上，新项目可以优先考虑后者。\n\n## 边界\n\n命中只说明内容与规则相符，不等于确认恶意，过于宽泛的特征会误报正常软件。样本经过加壳后，磁盘文件里可能找不到原有特征，需要检查内存或先脱壳。描述日志事件的检测规则一般用 Sigma，它与 YARA 面对的是不同数据。\n\n## 参考\n\n- [YARA Docs：Welcome to YARA’s documentation](https://yara.readthedocs.io/en/stable/)\n- [YARA Docs：Writing YARA rules](https://yara.readthedocs.io/en/stable/writingrules.html)\n- [GitHub：VirusTotal/yara-x](https://github.com/VirusTotal/yara-x)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://virustotal.github.io/yara/",
+  "abstraction_level": "application_tool",
+  "popular": 32
+}

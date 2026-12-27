@@ -1,0 +1,53 @@
+{
+  "id": "shared-memory",
+  "name": "Shared Memory",
+  "aliases": [
+    "共享内存",
+    "共享内存段",
+    "共享存储",
+    "Shared Memory IPC",
+    "SHM"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "operating_systems",
+    "linux-gnu-ecosystem"
+  ],
+  "domains": [
+    "operating-systems",
+    "systems-programming"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "os-mechanism"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "inter-process-communication"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "virtual-memory",
+      "context": "把同一批物理页映射进多个进程各自的虚拟地址空间，使它们看到相同的数据。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "semaphore",
+      "context": "共享区本身不协调读写次序，通常另用信号量等同步原语保护并发访问。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "mmap",
+      "context": "POSIX 接口先创建共享内存对象，再通过该调用把它映射到进程地址空间。"
+    }
+  ],
+  "summary": "让多个进程映射同一块物理内存来交换数据的通信方式。",
+  "description": "进程之间默认互相隔离，一方看不到另一方的内存。共享内存在这道隔离上开了一个受控的口子：内核把同一批物理页映射到多个进程的地址空间，一方写入，另一方直接就能读到。\n\n映射建立之后，读写就是普通的内存访问，不必像管道或套接字那样每次都陷入内核、把数据复制进出，因此适合传递大块或高频的数据。\n\n在 POSIX 接口下，进程用 `shm_open` 创建或打开一个对象，用 `ftruncate` 设定大小，再用 `mmap` 映射；用完后解除映射，并以 `shm_unlink` 删除名字。更早的 System V 接口（`shmget`、`shmat`）至今仍可使用。POSIX 对象具有内核级持久性：创建它的进程退出了，对象也不会自动消失，忘记删除就会一直占着内存。\n\n使用时有两点容易出错。其一，共享内存只提供数据通道，不提供同步，必须配合信号量、互斥锁或原子操作，否则对方可能读到写了一半的数据。其二，同一块内存在各进程中的映射地址可能不同，所以里面不宜存放普通指针，通常改存偏移量。\n\n体系结构领域也说“共享内存”，指多个处理器共用一个物理地址空间的多处理器结构，与分布式内存相对。那是硬件组织方式，不是这里的进程间通信机制。\n\n## 参考\n\n- [Linux man-pages：shm_overview(7)](https://man7.org/linux/man-pages/man7/shm_overview.7.html)\n- [The Open Group：shm_open](https://pubs.opengroup.org/onlinepubs/9799919799/functions/shm_open.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "kernel_os",
+  "popular": 42
+}

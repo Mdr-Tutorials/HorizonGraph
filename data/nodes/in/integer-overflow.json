@@ -1,0 +1,32 @@
+{
+  "id": "integer-overflow",
+  "name": "Integer Overflow",
+  "aliases": [
+    "整数溢出",
+    "整数回绕",
+    "Integer Wraparound"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "native-cpp-ecosystem",
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "systems-programming"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    }
+  ],
+  "summary": "整数运算结果超出类型可表示范围，得到回绕值或未定义行为。",
+  "description": "计算机里的整数类型位数固定。8 位无符号整数最大是 255，再加 1 就装不下了。这时会发生什么，取决于语言：结果可能绕回 0，可能触发异常，也可能连“会发生什么”都没有规定。\n\n## 各语言的约定\n\nC 和 C++ 中，无符号运算按模回绕，有符号溢出则属于未定义行为，编译器可以假设它不会出现，并据此删掉一些看似多余的检查。Rust 在调试构建中遇到溢出会 panic，发布构建默认按补码回绕；若要表达明确意图，可调用 checked、wrapping、saturating 等系列方法。\n\n## 为什么算安全问题\n\n算错一个数本身未必危险，危险在于这个数接着被用来做什么。典型情形是用“元素个数 × 元素大小”计算缓冲区长度：乘积回绕成一个很小的值，程序分配到过小的内存，随后仍按原来的个数写入，于是演变成缓冲区溢出。循环计数器回绕可能造成死循环，时间值回绕则可能让期限判断颠倒。\n\n## 如何防范\n\n检查要放在运算之前，或者使用能报告溢出的运算。先算完 a + b 再看结果是否变小，这种写法对有符号数并不可靠。GCC 提供 __builtin_add_overflow 一类内建函数，在返回结果的同时说明是否溢出；测试阶段可以打开 Clang 的 UndefinedBehaviorSanitizer。\n\n赋值给更窄的类型时丢掉高位叫截断，与运算溢出是两回事，但后果相近，常需一并检查。\n\n## 参考\n\n- [CWE-190：整数溢出或回绕](https://cwe.mitre.org/data/definitions/190.html)\n- [GCC 文档：带溢出检查的运算内建函数](https://gcc.gnu.org/onlinedocs/gcc/Integer-Overflow-Builtins.html)\n- [Rust 程序设计语言：数据类型](https://doc.rust-lang.org/book/ch03-02-data-types.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 50
+}

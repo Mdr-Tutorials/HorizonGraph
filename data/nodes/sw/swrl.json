@@ -1,0 +1,47 @@
+{
+  "id": "swrl",
+  "name": "Semantic Web Rule Language",
+  "aliases": [
+    "语义网规则语言"
+  ],
+  "abbreviation": "SWRL",
+  "type": "language",
+  "ecosystems": [
+    "w3c-standards-ecosystem"
+  ],
+  "domains": [
+    "semantic-web",
+    "knowledge-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "scientific-and-formal-language"
+    },
+    {
+      "relation_type": "extends",
+      "target_id": "owl",
+      "context": "在 OWL DL 与 OWL Lite 的公理之外增加规则公理，并给出相应的模型论语义。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "horn-clause",
+      "context": "规则写成“若前件成立则后件成立”的类霍恩形式，前件由多个原子合取而成。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "datalog",
+      "context": "规则部分取自 RuleML 中只含一元与二元谓词的 Datalog 子语言。"
+    }
+  ],
+  "summary": "在 OWL 本体上书写“若…则…”规则的语言提案。",
+  "description": "2004 年的 OWL（即后来的 OWL 1）擅长描述类与属性，却不能由几条属性推出另一条属性。典型例子是“父亲的兄弟是叔伯”：需要让两条关系通过同一个中间人连接起来。SWRL 为此在 OWL 之上加入规则。后来的 OWL 2 增加了属性链，这个例子已不必借助规则，但涉及数值比较、多条件组合的推论仍常用规则书写。\n\n一条规则由前件和后件组成，前件的条件都满足时，后件也必须成立。上例可写作：hasParent(?x,?y) ∧ hasBrother(?y,?z) → hasUncle(?x,?z)。原子可以是类、属性、个体相同或相异的判断，也可以调用比较大小、处理字符串与日期等内建谓词。\n\n## 代价是可判定性\n\n规范自己指出，OWL DL 加上不受限制的规则后不再可判定，也就是不存在一种算法能保证对所有情况都在有限时间内给出答案。实际的推理机因此往往限制规则的适用范围，例如只让变量绑定到本体中已经命名的个体，或只支持部分内建谓词。迁移规则前应先查目标推理机的支持情况。\n\n## 规范地位\n\nSWRL 于 2004 年 5 月由加拿大国家研究委员会、Network Inference 与斯坦福大学作为成员提交文件交给 W3C。W3C 公布它并不表示认可，它从未成为 W3C 推荐标准；不过 Protégé、Owlready2 等工具仍沿用这套写法。\n\n## 参考\n\n- [SWRL: A Semantic Web Rule Language（W3C 成员提交文件）](https://www.w3.org/submissions/SWRL/)\n- [OWL 2 新特性：属性链（Property Chain Inclusion）](https://www.w3.org/TR/owl2-new-features/)\n- [Owlready2 文档：SWRL rules](https://owlready2.readthedocs.io/en/latest/rule.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://www.w3.org/submissions/SWRL/",
+  "abstraction_level": "theoretical",
+  "first_released": "2004-05-21",
+  "popular": 10
+}

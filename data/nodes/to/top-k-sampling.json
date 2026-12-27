@@ -1,0 +1,41 @@
+{
+  "id": "top-k-sampling",
+  "name": "Top-k Sampling",
+  "aliases": [
+    "Top-k 采样",
+    "前 k 采样",
+    "top_k"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "llm-agent-ecosystem"
+  ],
+  "domains": [
+    "natural-language-processing",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "softmax-function",
+      "context": "先由 softmax 得到词表上的概率，再取最大的 k 项重新归一化。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "top-p",
+      "context": "两者都截断概率分布：一个固定候选个数，一个固定累计概率。"
+    }
+  ],
+  "summary": "每步只在概率最高的 k 个词元中随机抽取的解码策略。",
+  "description": "语言模型每一步都会给词表中的所有词元打分。总选第一名，文字容易单调重复；按完整概率随机抽，又可能抽中长尾里极不合适的词。Top-k 采样取折中：保留概率最高的 k 个，丢弃其余，把留下的概率重新归一化后再抽一个。\n\n2018 年 Fan 等人在故事生成研究中采用 k = 10，并观察到它比束搜索更适合这一任务，因为束搜索得到的故事偏短、偏套路。k = 1 时，它退化为每次都取最大值的贪心解码；k 等于词表大小时，等同于不截断。\n\n固定的 k 有个天然毛病。上文是“中国的首都是”时，合理的续写只有一两个，k 取 40 会放进许多噪声；上文是“我喜欢”时，合理的词成百上千，同样的 k 又砍掉了不少好选择。Top-p（核采样）正是针对这点，让候选数量随分布形状伸缩。\n\n温度与它作用不同：温度改变概率的陡峭程度，Top-k 决定谁有资格参与抽取，两者可以叠加。多数推理框架把它作为 `top_k` 参数提供，具体的默认值和执行顺序需要查阅各自文档。\n\n算法题里的“Top-K 问题”是从一堆数据中找出最大的 k 个元素；本词条只在第一步用到它，核心是随后的随机抽取。\n\n## 参考\n\n- [Hierarchical Neural Story Generation（Fan 等，2018）](https://arxiv.org/abs/1805.04833)\n- [The Curious Case of Neural Text Degeneration（核采样论文）](https://arxiv.org/abs/1904.09751)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

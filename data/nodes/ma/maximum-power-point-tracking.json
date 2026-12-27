@@ -1,0 +1,36 @@
+{
+  "id": "maximum-power-point-tracking",
+  "name": "Maximum Power Point Tracking",
+  "abbreviation": "MPPT",
+  "aliases": [
+    "最大功率点跟踪",
+    "最大功率点追踪",
+    "MPPT"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "power-energy-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "power-energy-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dc-dc-converter",
+      "context": "通过调节变换器占空比改变光伏阵列看到的等效负载，从而移动工作点。"
+    }
+  ],
+  "summary": "持续调整光伏阵列工作电压，使其输出功率接近当前最大值的控制方法。",
+  "description": "一块太阳能板能输出多少功率，不只取决于阳光，还取决于接了什么负载。电压太低或电流太小，两者的乘积都不大；中间有一个使功率最大的工作点。日照和温度一变，这个点也跟着移动，最大功率点跟踪就是让系统不断追上它。\n\n## 怎么追\n\n光伏阵列后面通常接功率变换器。控制器改变变换器的占空比，就等于改变阵列看到的负载，从而移动工作点。常见策略有：\n\n- 恒定电压或开路电压法：最大功率点电压大约是开路电压的 0.7 至 0.8 倍，按比例设定即可，简单但不够准。\n- 扰动观察法：把电压调一小步，功率增大就继续，减小就掉头。\n- 电导增量法：比较电导的瞬时值与增量，判断工作点位于峰值的哪一侧，对快速变化的日照适应更好，但易受测量噪声干扰。\n\n步长是绕不开的取舍：太大时在峰值附近来回摆动，太小时跟不上云层变化。\n\n## 局部遮挡的麻烦\n\n组串中部分组件被遮挡时，功率曲线可能出现多个峰。只会“爬坡”的算法容易停在较低的局部峰，需要先做全局扫描再细调。\n\n有两点常被误会。它不能提高电池本身的转换效率，只是减少因工作点不合适造成的浪费。它也和让面板转动追日的机械跟踪是两回事，前者调电气工作点，后者调朝向，可以同时使用。\n\n## 参考\n\n- [德州仪器 SLVA446：Introduction to Photovoltaic Systems Maximum Power Point Tracking（PDF）](https://www.ti.com/lit/an/slva446/slva446.pdf)\n- [MathWorks：MPPT Algorithm](https://www.mathworks.com/discovery/mppt-algorithm.html)\n- [Ghasemi 等：局部遮挡检测与最大功率点跟踪](https://arxiv.org/abs/1810.12431)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 34
+}

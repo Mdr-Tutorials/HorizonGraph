@@ -1,0 +1,56 @@
+{
+  "id": "gpt-sovits",
+  "name": "GPT-SoVITS",
+  "aliases": [
+    "GPT-SoVITS 声音克隆工具",
+    "GPT-SoVITS-WebUI"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "open-source-ai-ecosystem",
+    "python-ecosystem"
+  ],
+  "domains": [
+    "audio-and-speech-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-serving-and-app-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "voice-cloning",
+      "context": "用数秒参考音频直接模仿音色，或用约 1 分钟素材微调出特定说话人的声音。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "pytorch",
+      "context": "训练与推理脚本均以 PyTorch 为运行环境。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "vits-speech-synthesis",
+      "context": "项目致谢列出 VITS，SoVITS 部分沿用这一路线把中间表示还原为语音。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "funasr",
+      "context": "制作训练集时调用 FunASR 为中文音频自动打文本标注。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "audio-source-separation",
+      "context": "网页界面内置人声与伴奏分离，用于从带背景音乐的素材中取出干声。"
+    }
+  ],
+  "summary": "用少量录音克隆音色并合成语音的开源网页工具。",
+  "description": "GPT-SoVITS 解决的是“只有一小段录音，也想合成同一音色的语音”。项目说明给出两种用法：零样本模式输入约 5 秒参考音频即可合成；少样本模式用约 1 分钟素材微调，以提高相似度。代码采用 MIT 许可证，并附带网页界面，把伴奏分离、音频切分、自动识别与文本校对等数据准备步骤放在一起。\n\n名字对应两段模型。GPT 部分是自回归模型，根据文本和参考音频逐个预测中间语音单元；SoVITS 部分再把这些单元转换成目标音色的波形。这里的 GPT 指模型结构，项目与 OpenAI 及其 GPT 系列产品没有隶属关系。v3、v4 与 v2Pro 等版本在音质、显存和对训练素材质量的要求上各有取舍，版本号更大并不意味着在每种素材上都更合适。\n\n## 授权与滥用风险\n\n能克隆不等于有权克隆。未经同意模仿他人声音，可能被用于冒充与诈骗。在中国境内，《互联网信息服务深度合成管理规定》要求提供人声等生物识别信息编辑功能的服务方，提示使用者告知被编辑者并取得其单独同意；可能造成公众混淆的合成人声还应显著标识。软件许可证只约束代码，不能替代声音本人的授权。\n\n## 参考\n\n- [GPT-SoVITS 代码仓库](https://github.com/bilibili/GPT-SoVITS)\n- [互联网信息服务深度合成管理规定](https://www.gov.cn/zhengce/zhengceku/2022-12/12/content_5731431.htm)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://github.com/bilibili/GPT-SoVITS",
+  "abstraction_level": "application_tool",
+  "popular": 35
+}

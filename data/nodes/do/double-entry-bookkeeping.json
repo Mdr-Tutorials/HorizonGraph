@@ -1,0 +1,33 @@
+{
+  "id": "double-entry-bookkeeping",
+  "name": "Double-Entry Bookkeeping",
+  "aliases": [
+    "复式记账",
+    "复式簿记",
+    "借贷记账法",
+    "Double-Entry Accounting"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "enterprise-apps-ecosystem",
+    "fintech-ecosystem"
+  ],
+  "domains": [
+    "quantitative-finance",
+    "personal-finance"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "finance-concept"
+    }
+  ],
+  "summary": "每笔业务同时记入至少两个账户，且借贷总额相等的记账方法。",
+  "description": "只记“今天花了 79 元”，能知道余额，却看不出钱从哪里来、变成了什么。复式记账要求每笔业务至少涉及两个账户：付餐费时，银行账户减少，餐饮费用增加，两边金额相等。\n\n## 不变量\n\n借方合计始终等于贷方合计。如果把借方记为正、贷方记为负，所有账户余额之和恒为零；这时负债和收入账户的余额通常是负数。借和贷只是两个方向的名称，不等于“好”与“坏”，对资产和负债账户的含义也不同。\n\n用计算机的眼光看，账户是节点，每笔转账是一条带金额的有向边，资金只在节点间移动，不会凭空产生或消失。\n\n## 设计账本系统\n\n- 余额由分录推导。为了查询速度可以缓存余额，但要能用分录重新算出来核对。\n- 已入账的记录不修改也不删除，出错时另记一笔冲正，保留完整历史。\n- 一笔业务的各条分录要么全部写入，要么全部不写。\n- 金额用整数最小货币单位或定点数，不用二进制浮点数；不同币种分账处理。\n\n## 它不能保证什么\n\n平衡只说明两边金额一致，查不出记错科目、漏记整笔业务或重复入账。对外还要与银行流水等独立来源对账。支付、钱包、交易所和 ERP 的财务模块都会遇到这些问题。\n\n## 参考\n\n- [TigerBeetle 文档：Debit/Credit, The Schema for OLTP](https://docs.tigerbeetle.com/concepts/debit-credit/)\n- [Beancount 文档：The Double-Entry Counting Method](https://beancount.github.io/docs/the_double_entry_counting_method/)\n- [Martin Kleppmann：Accounting for Computer Scientists](https://martin.kleppmann.com/2011/03/07/accounting-for-computer-scientists.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 74
+}

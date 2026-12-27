@@ -1,0 +1,34 @@
+{
+  "id": "turbulence-modeling",
+  "name": "Turbulence Modeling",
+  "aliases": [
+    "湍流模型",
+    "湍流建模",
+    "紊流模型",
+    "Turbulence Model"
+  ],
+  "type": "concept",
+  "domains": [
+    "computational-engineering",
+    "scientific-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "scientific-computing-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "navier-stokes-equations",
+      "context": "对方程做平均或滤波，再为由此多出的未知项补充封闭关系。"
+    }
+  ],
+  "summary": "用近似关系代替难以逐一计算的湍流涡旋，使流动模拟可行的方法。",
+  "description": "水龙头开大后，水流会从平顺变得翻滚杂乱，这就是湍流。它同时包含大大小小的涡旋，要把最小的涡也算清楚，网格和时间步会多到难以承受。湍流模型的作用，是只计算关心的部分，其余涡旋的平均影响用近似关系代替。\n\n## 三种思路\n\n- **RANS（雷诺平均）**：只求平均流场，所有湍流脉动都交给模型。平均之后方程里会多出“雷诺应力”，未知数比方程多，必须补充假设，这称为封闭问题。k-ε、k-ω 和 Spalart–Allmaras 都属于这一类。计算便宜，是工业中的主力。\n- **LES（大涡模拟）**：直接计算大涡，只对最小的涡建模。能看到随时间变化的流动结构，代价明显更高。\n- **DNS（直接数值模拟）**：所有尺度全部解析，不使用湍流模型。多用于研究，也为检验模型提供数据。\n\n还有混合方法：靠近壁面用 RANS，远离壁面用 LES，在成本与细节之间折中。\n\n## 选择与局限\n\n没有一种模型适合所有流动。NASA 的综述指出，许多 RANS 模型对附着流动的预测比较可靠，遇到流动分离时则常常不准。模型差异也可能被网格误差掩盖，因此应先确认网格足够细，再比较模型优劣。\n\n注意名称：这里的 DNS 与互联网的域名系统无关。严格地说，DNS 不是湍流“模型”，把它放在一起，是为了说明建模程度从高到低的变化。\n\n## 参考\n\n- [Rumsey（NASA 兰利）：Turbulence Modeling Verification and Validation](https://ntrs.nasa.gov/citations/20140003976)\n- [Turbulence Modeling Resource：RANS 模型与验证算例](https://tmbwg.github.io/turbmodels/)\n- [OpenFOAM 用户指南：Turbulence models](https://doc.cfd.direct/openfoam/user-guide-v12/turbulence)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 14
+}

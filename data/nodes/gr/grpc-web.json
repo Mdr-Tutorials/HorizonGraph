@@ -1,0 +1,53 @@
+{
+  "id": "grpc-web",
+  "name": "gRPC-Web",
+  "aliases": [
+    "gRPC-Web 协议",
+    "grpcweb",
+    "浏览器端 gRPC"
+  ],
+  "type": "protocol",
+  "ecosystems": [
+    "web_frontend",
+    "cloud_native"
+  ],
+  "domains": [
+    "api-engineering",
+    "web-services"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-protocol"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "google",
+      "context": "谷歌与 Improbable 的团队在 2016 年各自起步，随后共同拟定了协议。"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "grpc",
+      "context": "协议文档以“与原生 gRPC 的差异”写成，沿用其消息分帧，去掉了浏览器无法满足的 HTTP/2 帧依赖。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "http",
+      "context": "用普通的 HTTP 请求与响应承载调用，不限定 HTTP 版本。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "base64",
+      "context": "文本模式默认用 Base64 编码响应流，以适应浏览器的限制。"
+    }
+  ],
+  "summary": "让浏览器中的网页能够调用 gRPC 服务的协议变体，通常经代理转换。",
+  "description": "原生 gRPC 建立在 HTTP/2 之上，而网页脚本既不能强制使用 HTTP/2，也接触不到底层的帧，因此无法直接实现它。gRPC-Web 换了一套浏览器做得到的编码方式，再由中间环节翻译成后端认识的 gRPC。\n\n## 改动了什么\n\n它尽量保留原有的消息分帧，但不依赖 HTTP/2 特有的机制，可以跑在任意版本的 HTTP 上。最明显的变化是尾部信息：原生 gRPC 把调用状态放在 HTTP 尾部，gRPC-Web 则把它编码进响应体的最后一段，并用帧首字节的最高位标明“这是尾部而不是数据”。除二进制格式外，还有一种文本格式，默认用 Base64 编码。\n\n## 谁来翻译\n\n官方 JavaScript 客户端默认搭配 Envoy 代理。翻译也不一定要单独部署一个进程，例如 Improbable 早年开发的 Go 包可以直接嵌入已有的 Go gRPC 服务；不过该仓库已进入维护模式，并建议用户改用官方客户端。\n\n## 能力边界\n\n谷歌维护的客户端支持一元调用；服务端流式调用只在文本模式下可用；客户端流和双向流目前不支持。需要浏览器持续向服务器推送数据的场景，应另选方案。\n\n另外，gRPC-Web 不等于“把 gRPC 转成 REST”。前端仍使用由 proto 文件生成的强类型客户端，网络上传的也不是普通 JSON 接口。\n\n## 参考\n\n- [gRPC 仓库：gRPC-Web 协议说明](https://github.com/grpc/grpc/blob/master/doc/PROTOCOL-WEB.md)\n- [GitHub：grpc/grpc-web](https://github.com/grpc/grpc-web)\n- [gRPC 博客：The state of gRPC in the browser](https://grpc.io/blog/state-of-grpc-web/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/grpc/grpc-web",
+  "abstraction_level": "framework_library",
+  "popular": 36
+}

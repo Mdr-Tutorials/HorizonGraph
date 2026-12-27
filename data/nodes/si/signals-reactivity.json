@@ -1,0 +1,48 @@
+{
+  "id": "signals-reactivity",
+  "name": "Signals (Fine-Grained Reactivity)",
+  "display_primary": "细粒度响应式（Signals）",
+  "aliases": [
+    "细粒度响应式",
+    "信号响应式",
+    "响应式信号",
+    "Signals",
+    "Fine-Grained Reactivity"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "modern-web-frameworks-ecosystem"
+  ],
+  "domains": [
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "web-frontend-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "memoization",
+      "context": "派生信号缓存上次结果，依赖未变时再次读取不会重算。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "topological-sort",
+      "context": "读取派生值时按依赖图的拓扑顺序更新变脏的部分，避免重复计算和中间态。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "virtual-dom",
+      "context": "同为更新界面的思路：信号按订阅关系定位受影响处，虚拟 DOM 则比较前后两棵树。"
+    }
+  ],
+  "summary": "用可追踪读写的值容器，把状态变化只传给真正依赖它的地方。",
+  "description": "界面状态之间常有派生关系：计数变了，“是否为偶数”要变，页面文字也要变。手工维护这些订阅既啰嗦又容易漏掉清理。信号（signal）是一种值的容器，会记录谁读取过它，值改变时再通知这些读取者。\n\n## 三类角色\n\n- 可写信号：保存原始状态。\n- 派生信号：由其他信号计算得到，自动收集依赖并缓存结果。\n- 副作用：依赖变化后执行的动作，例如更新某个 DOM 节点。\n\n以 TC39 的 Signals 提案为例，派生值是惰性的：依赖改变只会标记它可能过期，真正读取时才重算；同时要求不出现“毛刺”，即不让使用者读到新旧状态混杂的结果。所谓“细粒度”，是指更新可以精确到用到该值的位置，而不必重新执行整个组件。\n\n## 现状与边界\n\nSolid、Angular、Preact、Qwik 等框架都提供信号，Vue 文档也说明它与 Vue 的 ref 属于同一类响应式原语；这种思路可追溯到更早的 Knockout。JavaScript 语言层面的提案仍处于 Stage 1，尚不是标准。各框架的读写语法不同，对象内部的深层修改也未必会触发更新，需要查阅具体文档。\n\n这里的信号与 Unix 进程信号、信号处理中的信号无关。\n\n## 参考\n\n- [TC39 Signals 提案](https://github.com/tc39/proposal-signals)\n- [Vue：深入响应式系统](https://vuejs.org/guide/extras/reactivity-in-depth.html)\n- [Angular：Signals 概览](https://angular.dev/guide/signals)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 30
+}

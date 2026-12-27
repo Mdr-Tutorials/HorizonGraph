@@ -1,0 +1,53 @@
+{
+  "id": "language-model",
+  "name": "Language Model",
+  "abbreviation": "LM",
+  "aliases": [
+    "语言模型",
+    "LM",
+    "Language Modeling",
+    "语言建模"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "natural-language-processing",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "natural-language-processing-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "conditional-probability",
+      "context": "借助链式法则把整句概率拆成每个词在上文条件下的概率之积。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "n-gram",
+      "context": "统计语言模型用 N 元词组的计数估计下一个词的条件概率。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cross-entropy",
+      "context": "神经语言模型以预测分布与真实下一词的交叉熵作训练损失，困惑度也由它换算而来。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "emergent-abilities",
+      "context": "该说法描述的正是语言模型在规模增大时的表现变化。"
+    }
+  ],
+  "summary": "为词序列赋予概率，并据上文预测下一个词的模型。",
+  "description": "给出“今天天气很”，多数人会猜“好”而不是“桌子”。语言模型把这种预期量化：输入一段上文，输出词表中每个词接在后面的概率。把各步的条件概率连乘，就得到整句话的概率。\n\n这个定义不限定实现方式。N 元模型数语料里的词组频次，只能看前面几个词；2003 年 Bengio 等人的神经概率语言模型用词向量和前馈网络估计同一个分布，相似的词因此可以共享统计规律；之后又有循环网络和 Transformer。大语言模型仍属于这个家族，区别在于参数与语料的规模、更长的上文，以及预训练之后的指令微调和偏好对齐。\n\n## 它能做什么\n\n语音识别和机器翻译早就用语言模型在读音相近、译法相近的候选中挑出更通顺的一个。从分布里反复抽取下一个词并接回上文，就成了文本生成，这类从左到右的模型叫自回归语言模型。BERT 一类模型根据两侧上下文填补被遮住的词，常称掩码语言模型，它不直接给出从左到右的句子概率。\n\n## 怎样评价\n\n常用困惑度，即测试文本概率的倒数按长度取几何平均，越低越好。只有词表和切分方式一致时，两个模型的困惑度才可比。概率高只说明一句话像训练语料，不说明内容属实。\n\n## 参考\n\n- [Jurafsky 与 Martin：N-gram Language Models（第 3 章）](https://web.stanford.edu/~jurafsky/slp3/3.pdf)\n- [Jurafsky 与 Martin：Introduction（第 1 章）](https://web.stanford.edu/~jurafsky/slp3/1.pdf)\n- [Bengio 等：A Neural Probabilistic Language Model](https://www.jmlr.org/papers/volume3/bengio03a/bengio03a.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 5,
+  "abstraction_level": "theoretical",
+  "popular": 74
+}

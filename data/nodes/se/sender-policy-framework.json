@@ -1,0 +1,54 @@
+{
+  "id": "sender-policy-framework",
+  "name": "Sender Policy Framework",
+  "abbreviation": "SPF",
+  "aliases": [
+    "发件人策略框架",
+    "SPF 记录",
+    "SPF 邮件认证"
+  ],
+  "type": "protocol",
+  "ecosystems": [
+    "tcp-ip-ecosystem",
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "security-protocol"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "smtp",
+      "context": "检查对象是 SMTP 会话中的 MAIL FROM 与 HELO 身份以及连接方 IP 地址。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dns",
+      "context": "授权主机清单以 TXT 记录发布在域名下，收信方在接收邮件时查询。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "ietf",
+      "context": "现行规范 RFC 7208 由 IETF 于 2014 年发布，取代 RFC 4408。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dns-resource-record",
+      "context": "发送策略只能以 TXT 类型的 DNS 资源记录发布，供收信方查询。"
+    }
+  ],
+  "summary": "域名在 DNS 中声明哪些主机可代其发信的邮件认证协议。",
+  "description": "SMTP 本身不限制发信主机在信封上填写哪个域名，冒名发信因此很容易。SPF 让域名所有者公开一份“谁可以替我发信”的清单，收信服务器用连接方的 IP 地址去核对。这里的 SPF 与防晒系数、最短路径优先算法只是缩写相同。\n\n## 一条记录怎样读\n\n例如 `v=spf1 ip4:192.0.2.0/24 include:mail.example.net -all`：允许这个网段，允许另一域名记录中认可的主机，其余一律判为未授权。末尾的 `-all` 得出 fail，`~all` 得出 softfail，后者只是较弱的“可能未授权”。最终是拒收、标记还是放行，由收信方自行决定。\n\n## 常见的坑\n\n检查一次最多允许 10 个会触发 DNS 查询的条目，超出就返回 permerror。企业接入多家邮件服务、层层 include 之后，很容易碰到这个上限。\n\n转发是另一个难点：转发服务器的 IP 不在原域名的清单里，若它沿用原来的信封地址，检查就可能失败。\n\n## 边界\n\n它检查的是信封发件人，而非邮件客户端里显示的 From，两者可以不同，需要 DMARC 再做对齐。它也只授权主机，分辨不出同一台服务器上的用户是否互相冒充。\n\n## 参考\n\n- [RFC 7208：Sender Policy Framework (SPF)](https://www.rfc-editor.org/info/rfc7208)\n- [RFC 7208 全文](https://www.rfc-editor.org/rfc/rfc7208.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.rfc-editor.org/info/rfc7208",
+  "abstraction_level": "runtime_vm",
+  "popular": 35
+}

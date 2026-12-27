@@ -1,0 +1,47 @@
+{
+  "id": "part-of-speech-tagging",
+  "name": "Part-of-Speech Tagging",
+  "abbreviation": "POS",
+  "aliases": [
+    "词性标注",
+    "词类标注",
+    "POS Tagging",
+    "POS 标注"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "natural-language-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "natural-language-processing-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "hidden-markov-model",
+      "context": "经典方法把词性视为隐藏状态、词语视为观测，求最可能的词性序列。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "conditional-random-field",
+      "context": "判别式方法用条件随机场综合词形、前后词等特征为整句打标签。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "viterbi-algorithm",
+      "context": "在隐马尔可夫等序列模型中，用动态规划找出得分最高的标签序列。"
+    }
+  ],
+  "summary": "为句子中的每个词标出名词、动词等语法类别。",
+  "description": "英语 book 在“book that flight”里是动词“预订”，在“hand me that book”里是名词“书”。中文同样如此，“他在报告工作”与“他写了报告”中的“报告”词性不同。词性标注根据上下文为每个词选定类别，输出与输入等长，是序列标注的典型例子。\n\n标签的粗细取决于标注体系。Universal Dependencies 定义了 17 个跨语言通用的大类；英语常用的 Penn Treebank 标签更细，还区分动词时态和名词单复数。中文要先切词，分词错误会一路传到词性上，也有系统把两步合并处理。\n\n方法上依次出现过规则、隐马尔可夫模型、条件随机场和微调预训练模型。英语树库上的准确率约为 97%，几种方法差距很小，也接近人工标注的一致程度。不过，仅给每个词分配它最常见的词性就有约 92%，所以看成绩时应与这条基线相比，而不是与零相比；换成网络用语或专业文本，表现往往会下降。\n\n它常为其他任务服务，例如词形还原需要知道词性，依存分析也把它作为线索。端到端的大模型未必再单独输出词性，但语言学研究、语料统计和轻量文本处理仍会用到。\n\n缩写 POS 还指区块链的权益证明（通常写作 PoS）和商店的销售终端，需凭语境判断。\n\n## 参考\n\n- [Speech and Language Processing 第 18 章：Sequence Labeling for Parts of Speech and Named Entities](https://web.stanford.edu/~jurafsky/slp3/18.pdf)\n- [Universal Dependencies（Computational Linguistics，2021）](https://aclanthology.org/2021.cl-2.11/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 30
+}

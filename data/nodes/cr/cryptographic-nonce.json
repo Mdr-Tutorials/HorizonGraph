@@ -1,0 +1,38 @@
+{
+  "id": "cryptographic-nonce",
+  "name": "Cryptographic Nonce",
+  "aliases": [
+    "密码学随机数",
+    "一次性随机数",
+    "初始化向量",
+    "Initialization Vector",
+    "Nonce"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cryptography-pki-ecosystem"
+  ],
+  "domains": [
+    "cryptography",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cryptography-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "csprng",
+      "context": "无法可靠维护计数器时，常用安全随机数生成器取足够长的值，把重复概率压到可以忽略。"
+    }
+  ],
+  "summary": "在规定范围内只使用一次的值，用来区分每次加密或交互，未必随机。",
+  "description": "nonce 指在给定范围内（通常是同一把密钥之下）只用一次的值。它让两次本来相同的操作变得不同：同一句话加密两次得到不同密文，旧的认证应答也不能原样再用。\n\n## 关键是不重复\n\n中文常译作“随机数”，容易让人误会。NIST 的定义只要求重复的机会小到可以忽略，它可以是随机值，也可以是时间戳、序列号，或几者的组合。多数情况下它不需要保密，可以随密文明文发送。\n\n## 与初始化向量的关系\n\n初始化向量（IV）是加密过程的起始输入，要求随模式而变：\n\n- GCM、CTR：不重复即可，用计数器完全可行。\n- CBC：除了不重复，还必须让攻击者事先无法预测，直接用计数器并不安全。\n\n所以“IV 就是 nonce”只在部分模式下成立，应以所用算法的说明为准。\n\n## 重复的后果\n\nRFC 5116 指出，GCM 在同一密钥下重复使用 nonce，会泄露两段明文的异或值，还能让攻击者恢复内部的认证密钥，从而伪造消息。常见诱因是设备重启后计数器归零，或多台机器共用密钥却各自计数。\n\n## 其他语境\n\n认证协议中的随机挑战是同一思想，用来抵御重放攻击。区块链工作量证明里也有名为 nonce 的字段，但那是矿工反复试改、以求哈希值达标的数，与这里“只用一次”的安全要求不是一回事。\n\n## 参考\n\n- [NIST 术语表：nonce](https://csrc.nist.gov/glossary/term/nonce)\n- [RFC 5116：认证加密接口（nonce 要求与重用后果）](https://datatracker.ietf.org/doc/html/rfc5116)\n- [NIST SP 800-38A：各模式对 IV 的要求](https://csrc.nist.gov/pubs/sp/800/38/a/final)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 34
+}

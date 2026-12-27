@@ -1,0 +1,50 @@
+{
+  "id": "active-active-architecture",
+  "name": "Active-Active Architecture",
+  "aliases": [
+    "双活架构",
+    "多活架构",
+    "同城双活",
+    "异地多活",
+    "异地双活",
+    "Multi-Site Active/Active"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cloud_native",
+    "enterprise_industry"
+  ],
+  "domains": [
+    "cloud-infrastructure",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-architecture"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "replication",
+      "context": "各站点需要彼此同步数据，才能在一侧失效后由其他站点继续服务。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "load-balancing",
+      "context": "入口按延迟、地域或业务规则把请求分给多个同时工作的站点。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "failover",
+      "context": "主备切换平时只让一侧接流量，双活让多侧同时服务，故障时撤下失效一侧。"
+    }
+  ],
+  "summary": "多个站点同时对外服务、互为备份的容灾与高可用架构。",
+  "description": "主备架构里，备用机房平时不接用户流量，既闲置资源，又难确认真出事时能否顶上。双活架构让两个或更多站点同时处理请求，某一处失效时把流量导向其余站点。前提是剩余站点有足够容量，否则故障只会转移。\n\n## 难点在写数据\n\n读流量容易分摊，写入则要解决两地同时修改同一数据的问题，并在延迟与一致性之间取舍。\n\n- 同城双活：机房相距近、延迟小，应用在两边同时服务，数据库常仍采用一处写入、跨机房主备的方式，回避写冲突。它能应付单机房故障，挡不住整个城市或地域的灾难。\n- 异地多活：距离带来的延迟使跨地同步写入代价很高。阿里提出的“单元化”按用户等维度切分数据和流量，让某一分片的读写固定在一个中心完成，再异步复制到别处。这往往要求改造业务代码，因此通常只覆盖核心业务。\n\n也有数据库直接支持多地写入，例如 DynamoDB 全局表，默认模式为最终一致，冲突以最后写入者为准。\n\n## 不能替代备份\n\n多活能把站点故障的恢复时间压得很短，但误删或损坏的数据同样会被复制过去，仍需要可回到过去时点的备份。AWS 的容灾指南把它列为各方案中最复杂、成本最高的一种，业务能接受短暂中断时，温备通常更划算。\n\n## 参考\n\n- [AWS：Disaster recovery options in the cloud](https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html)\n- [阿里云：跨地域多活容灾架构设计](https://help.aliyun.com/zh/well-architected/application-disaster-tolerance)\n- [AWS：How DynamoDB global tables work](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_HowItWorks.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 46
+}

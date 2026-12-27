@@ -1,0 +1,52 @@
+{
+  "id": "lustre-file-system",
+  "name": "Lustre",
+  "aliases": [
+    "Lustre 并行文件系统",
+    "Lustre 文件系统",
+    "Lustre File System"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "linux-gnu-ecosystem"
+  ],
+  "domains": [
+    "high-performance-computing",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-product"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "file-system",
+      "context": "向应用提供目录、文件和权限等常规文件系统语义。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "posix",
+      "context": "客户端呈现符合 POSIX 语义的统一命名空间，程序无需改写。"
+    },
+    {
+      "relation_type": "runs_on",
+      "target_id": "linux-kernel",
+      "context": "服务端与客户端都运行在 Linux 系统上。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "infiniband",
+      "context": "自带的 LNet 网络层可运行在 InfiniBand 等高速互连上传输数据。"
+    }
+  ],
+  "summary": "面向超级计算机的开源并行分布式文件系统。",
+  "description": "超级计算机上成千上万个节点往往同时读写同一批文件，普通网络文件系统背后往往只有一台服务器，很快就会堵住。Lustre 的办法是把一个文件切成条带，分散存到许多存储服务器上，客户端直接与它们并行传输，总带宽随服务器数量增长。\n\n## 几个角色\n\n- 元数据服务器 MDS：管理文件名、目录、权限和文件布局，数据存放在 MDT 上。\n- 对象存储服务器 OSS：保存文件内容，每台通常带若干个 OST。\n- 管理服务器 MGS：登记整个集群的配置。\n- 客户端：挂载后像本地目录一样使用，读写同一文件时由分布式锁保证一致。\n\n打开文件时先问 MDS 内容在哪，之后的大块读写不再经过它，元数据与数据的负载由此分开。\n\n## 适合与不适合\n\n它擅长大文件的高吞吐顺序读写，例如仿真的检查点和训练数据。大量零碎小文件会把压力集中到元数据服务上，效果往往不理想。Lustre 自身的高可用主要依靠成对服务器共享磁盘来切换，与 Ceph、HDFS 默认在多个节点保存副本的思路不同。\n\n## 背景与同名\n\n项目源自卡内基梅隆大学的研究，早期用户包括美国能源部的多个国家实验室，商标现由 OpenSFS 与 EOFS 共同持有。编程语言领域还有一门同步数据流语言也叫 Lustre，两者无关。\n\n## 参考\n\n- [Lustre Wiki：Introduction to Lustre](https://wiki.lustre.org/Introduction_to_Lustre)\n- [Lustre 官网：About](https://www.lustre.org/about/)\n- [Lustre 2.x 操作手册](https://doc.lustre.org/lustre_manual.xhtml)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://www.lustre.org/",
+  "abstraction_level": "kernel_os",
+  "popular": 25
+}

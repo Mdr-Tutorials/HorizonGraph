@@ -1,0 +1,29 @@
+{
+  "id": "basis-set",
+  "name": "Basis Set",
+  "aliases": [
+    "基组",
+    "基函数组",
+    "量子化学基组",
+    "原子轨道基组",
+    "高斯型基组"
+  ],
+  "type": "concept",
+  "domains": [
+    "computational-chemistry"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "materials-chemistry-concept"
+    }
+  ],
+  "summary": "用来展开分子轨道的一组已知函数，影响量子化学计算的精度与成本。",
+  "description": "分子轨道是未知函数，计算机没法直接“解出一个函数”。常用办法是预先选好一组形状已知的函数，把轨道写成它们的加权和，剩下的任务就只是求权重。这组函数就叫基组。函数越多越灵活，结果越接近所用方法的极限，计算量也随之上升。\n\n## 为什么多用高斯函数\n\n与氢原子轨道最像的是斯莱特型函数（STO），但用它算积分很慢。高斯型函数（GTO）在原子核附近的形状不如前者准确，积分却容易得多。折中方案是把几个高斯函数按固定比例捆成一个“收缩高斯函数”，去模仿斯莱特函数。STO-3G 这个名字的意思就是：用 3 个高斯函数模仿一个 STO。\n\n## 怎样读懂名称\n\n- **最小基组**：每个原子轨道只配一个基函数。\n- **双 ζ、三 ζ**：每个轨道配两个、三个大小不同的函数，让轨道能胀能缩。\n- **分裂价层**：内层电子从简，只加强价层，如 6-31G。\n- **极化函数**：加入角动量更高的函数，让轨道可以偏向一侧，如 6-31G(d) 给非氢原子加 d 函数。\n- **弥散函数**：伸展得很远，计算阴离子和弱相互作用时尤其需要。\n\n基组和计算方法是两件事：Hartree–Fock 或密度泛函决定“怎样描述电子”，基组决定“用什么材料拼出轨道”，换大基组并不能弥补方法本身的缺陷。固体计算常改用平面波来展开，见平面波基组。\n\n## 参考\n\n- [Sherrill（佐治亚理工）：Basis Sets in Quantum Chemistry](https://vergil.chemistry.gatech.edu/static/content/basis-sets.pdf)\n- [Psi4 手册：Basis Sets](https://psicode.org/psi4manual/master/basissets.html)\n- [Basis Set Exchange 基组数据库](https://www.basissetexchange.org/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 10
+}

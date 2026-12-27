@@ -1,0 +1,38 @@
+{
+  "id": "static-random-access-memory",
+  "name": "Static Random-Access Memory",
+  "abbreviation": "SRAM",
+  "aliases": [
+    "静态随机存取存储器",
+    "SRAM",
+    "静态随机访问内存",
+    "Static RAM"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "computer-architecture",
+    "semiconductor-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "digital-design-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cmos",
+      "context": "典型六管单元以两只交叉耦合的 CMOS 反相器保存一位数据。"
+    }
+  ],
+  "summary": "用双稳态电路保存数据、通电期间无需刷新的易失存储器。",
+  "description": "静态随机存取存储器（SRAM）把每一位存放在一个双稳态电路里：两只反相器首尾相接，互相维持对方的输出，于是电路只能停在“0”或“1”两种稳定状态之一。只要供电不断，状态就一直保持，不像 DRAM 那样需要周期性刷新，“静态”一词由此而来。断电后内容仍会丢失，所以它属于易失存储器，与能长期保存数据的闪存不是一类。\n\n## 六管单元怎样读写\n\n常见的 SRAM 单元用六只晶体管：四只组成两个反相器，另外两只是由字线控制的存取管，把单元接到一对位线上。读取时，单元在两条位线之间拉出微小的电压差，再由灵敏放大器判定为 0 或 1；写入时，驱动电路用更强的力量把位线拉到目标电平，压过单元原有的状态。两种操作本质上都是模拟过程，晶体管尺寸需要仔细平衡。\n\n## 为什么不用它做主存\n\n六只晶体管占的面积远大于 DRAM 每位一只晶体管加一个电容的结构，同样面积存不下多少数据，成本也更高。阵列做大后连线变长，访问还会变慢。因此 SRAM 多用在容量不大但要求低延迟的位置，例如处理器片内的各级缓存；大容量主存则交给 DRAM。增加读写端口可以提高并行度，但单元面积大致随端口数的平方增长。\n\n## 参考\n\n- [MIT 6.004：14.1 存储层次讲义（SRAM、DRAM 与缓存）](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c14/c14s1/)\n- [香港中文大学 CENG4480：存储器讲义（12T 与 6T SRAM 单元）](https://www.cse.cuhk.edu.hk/~byu/CENG4480/2020Fall/slides/L09-memory-2.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "hardware",
+  "popular": 56
+}

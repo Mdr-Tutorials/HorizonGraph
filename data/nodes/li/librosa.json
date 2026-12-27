@@ -1,0 +1,59 @@
+{
+  "id": "librosa",
+  "name": "librosa",
+  "aliases": [
+    "librosa 音频分析库"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "python-ecosystem",
+    "ai_data_science"
+  ],
+  "domains": [
+    "audio-and-speech-processing",
+    "signal-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "ai-and-data-library"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "mel-spectrogram",
+      "context": "librosa.feature.melspectrogram 从波形或已有频谱计算梅尔频谱。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "mel-frequency-cepstral-coefficients",
+      "context": "librosa.feature.mfcc 对对数梅尔频谱做离散余弦变换，得到 MFCC。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "short-time-fourier-transform",
+      "context": "librosa.stft 与 istft 提供短时傅里叶变换及其逆变换。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "numpy"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "scipy"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "dynamic-time-warping",
+      "context": "sequence 模块的 dtw 函数计算累计代价矩阵与对齐路径。"
+    }
+  ],
+  "summary": "用于音乐与音频信号分析的 Python 库，常用来读取音频和提取特征。",
+  "description": "librosa 是一个分析音乐与音频信号的 Python 库。它最初服务于音乐信息检索，也就是让程序从录音里识别节拍、和声、音色等内容；如今做语音或环境声音项目的人也常用它完成数据读取和特征提取。它以 ISC 许可开源，设计说明见 Brian McFee 等人在 SciPy 2015 会议上发表的论文。\n\n## 能做什么\n\n- 读取与变换：把音频载入为 NumPy 数组，做重采样、短时傅里叶变换及其逆变换。它自身不再提供写文件的函数，保存音频通常改用 soundfile 库。\n- 特征：梅尔频谱、MFCC、色度图、频谱质心、过零率等。\n- 音乐分析：节拍跟踪、起音检测、谐波与打击声分离。\n- 绘图：配合 Matplotlib 画波形和频谱。\n\n由于输入输出都是普通数组，它很容易与 scikit-learn 或深度学习框架衔接。\n\n## 容易踩的坑\n\n`librosa.load` 默认会把音频重采样到 22050 Hz 并混成单声道，想保留原始采样率须显式传入 `sr=None`。许多“同一文件特征对不上”的问题都来自这里。不同库的梅尔刻度公式和归一化默认值也可能不同，训练与推理应使用同一套实现和参数。\n\n## 定位\n\nlibrosa 是分析工具，不是播放器、剪辑软件，也不提供现成的语音识别模型。它主要在 CPU 上运行，适合离线实验和小批量预处理；若要在训练循环里用 GPU 批量计算特征，可以考虑 torchaudio 一类的库。\n\n## 参考\n\n- [librosa 官方仓库](https://github.com/librosa/librosa)\n- [librosa.load 文档（默认采样率与声道）](https://librosa.org/doc/0.11.0/generated/librosa.load.html)\n- [librosa: Audio and Music Signal Analysis in Python（SciPy 2015）](https://proceedings.scipy.org/articles/Majora-7b98e3ed-003)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://librosa.org/",
+  "abstraction_level": "framework_library",
+  "popular": 36
+}

@@ -1,0 +1,50 @@
+{
+  "id": "efficientnet",
+  "name": "EfficientNet",
+  "aliases": [
+    "EfficientNet 复合缩放卷积网络",
+    "EfficientNetV2"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "computer-vision",
+    "deep-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "cnn",
+      "context": "是由基线网络按统一系数放大得到的一族卷积网络。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "neural-architecture-search",
+      "context": "基线模型 B0 由兼顾精度与计算量的架构搜索得到。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "mobilenet",
+      "context": "主要构件沿用 MobileNetV2 的倒残差模块，并加入压缩激励。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "resnet",
+      "context": "两者都可作图像分类骨干，论文也把复合缩放用在 ResNet 上作对照。"
+    }
+  ],
+  "summary": "按固定比例同时放大深度、宽度和分辨率的卷积网络系列。",
+  "description": "卷积网络想提高精度，常见做法是加层数、加通道数或增大输入分辨率，过去往往只挑其中一项放大。EfficientNet 论文（2019 年）指出三者应当配合：图像变大时，网络需要更多层来扩大感受野，也需要更多通道来捕捉细节。\n\n它的复合缩放用一个系数统一控制三个维度。先在小模型上做小范围网格搜索，确定深度、宽度、分辨率各自的增长底数，并约束深度底数乘以宽度底数的平方、再乘以分辨率底数的平方约等于 2。这样系数每加 1，计算量大约翻一倍。\n\n缩放效果取决于起点，所以作者另用神经架构搜索得到基线 B0，主要模块是带压缩激励的移动倒残差结构，再依次放大到 B7。论文报告 B7 在 ImageNet 上的 top-1 准确率为 84.3%，模型大小约为当时精度最好的卷积网络 GPipe 的 1/8.4。\n\n## 注意\n\n参数少、浮点运算少，不代表训练快。2021 年的 EfficientNetV2 就把训练速度和参数效率一起作为搜索目标，并在训练过程中逐步增大图像尺寸，同时相应加强正则化。\n\n## 参考\n\n- [EfficientNet: Rethinking Model Scaling for CNNs](https://arxiv.org/abs/1905.11946)\n- [EfficientNetV2: Smaller Models and Faster Training](https://arxiv.org/abs/2104.00298)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

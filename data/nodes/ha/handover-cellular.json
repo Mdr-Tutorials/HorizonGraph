@@ -1,0 +1,36 @@
+{
+  "id": "handover-cellular",
+  "name": "Handover",
+  "aliases": [
+    "越区切换",
+    "切换（蜂窝网）",
+    "小区切换",
+    "Handoff"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "mobile-network-ecosystem"
+  ],
+  "domains": [
+    "telecommunications"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "telecommunications-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "cellular-network",
+      "context": "蜂窝网分小区覆盖，终端跨越小区边界时靠它保持连接。"
+    }
+  ],
+  "summary": "终端移动时把进行中的连接从一个小区转到另一个小区。",
+  "description": "蜂窝网把服务区划分成许多小区，坐车打电话的人几分钟就可能穿过好几个。越区切换负责在信号变差之前，把正在进行的连接交给更合适的小区，使通话或下载不中断。英文资料中 handover 与 handoff 指同一件事。\n\n## 一次 5G 切换的经过\n\n1. 终端测量周围小区并上报，源基站据此决定切换。\n2. 源基站向目标基站发出请求，目标基站做接纳控制，预留资源并返回配置。\n3. 源基站把配置转发给终端。\n4. 终端接入目标小区，回复完成消息。\n\n基站之间有直连接口时，准备过程可以在基站间直接完成（LTE 走 X2，5G 走 Xn），否则经由核心网协调。\n\n## 几种类型\n\n- 硬切换：先断开旧小区，再连接新小区，会有短暂中断。\n- 软切换：CDMA 系统的相邻小区使用同一频谱，终端可以同时与多个基站保持联系。上行由各基站分别接收，网络选用较好的一路；下行则由多个基站同时向终端发送。\n- 双激活协议栈（DAPS）切换：接入目标小区成功之前，继续保留与源小区的连接。\n- 条件切换：网络提前下发候选小区和触发条件，由终端在条件满足时自行执行，减少因信号骤降而来不及切换的情况。\n\n## 边界\n\n终端空闲时自行挑选驻留小区，叫小区重选，不算切换。Wi-Fi 终端在多个接入点之间的转移一般称为漫游，决定权多在终端一侧；蜂窝网中的“漫游”则通常指使用其他运营商的网络。\n\n## 参考\n\n- [3GPP TS 38.300（ETSI TS 138 300）：NR 与 NG-RAN 总体描述](https://www.etsi.org/deliver/etsi_ts/138300_138399/138300/19.04.00_60/ts_138300v190400p.pdf)\n- [NIST SP 800-187：Guide to LTE Security](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-187.pdf)\n- [Tse & Viswanath《Fundamentals of Wireless Communication》第 4 章](https://web.stanford.edu/~dntse/Chapters_PDF/Fundamentals_Wireless_Communication_chapter4.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 27
+}

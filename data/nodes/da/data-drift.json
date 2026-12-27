@@ -1,0 +1,41 @@
+{
+  "id": "data-drift",
+  "name": "Data Drift",
+  "aliases": [
+    "数据漂移",
+    "输入分布漂移"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "mlops",
+    "machine-learning",
+    "statistics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "mlops-concept"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "model-monitoring",
+      "context": "先明白输入分布为何会变，才能理解监控为何要拿线上数据与参考数据比较。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "continuous-training",
+      "context": "漂移是需要用新数据重新训练的主要原因之一，也常用作触发条件。"
+    }
+  ],
+  "summary": "线上输入数据的分布随时间偏离训练或参考数据的现象。",
+  "description": "模型上线时表现良好，几个月后却越来越不准，代码和权重都没有改动。一个常见原因是世界变了：用户群体、传感器、业务规则或上游字段发生变化，模型面对的输入不再像训练数据。这种输入分布的变化称为数据漂移。\n\n## 与概念漂移的区别\n\n设 X 为输入，y 为目标：\n\n- 数据漂移：P(X) 改变。例如用户突然年轻化，但“同样的人会不会购买”的规律未变。\n- 概念漂移：P(y|X) 改变。例如相同特征的交易，过去正常，如今却是新型诈骗。\n\n两者可能同时出现。文献用词并不统一，有些综述把联合分布的任何变化都叫概念漂移，并把只有 P(X) 变化的情形称作虚拟漂移，阅读时应先看定义。\n\n## 如何检测\n\n选一段参考数据，与当前窗口逐特征比较。小样本可用 Kolmogorov–Smirnov 或卡方检验；数据量大时，微小差异也会显著，更适合看 Wasserstein 距离、PSI 等差异大小，并设定阈值。\n\n## 报警之后\n\n检测到漂移不等于模型已经失效，次要特征的变化可能毫无影响；没有检测到漂移，也不能排除概念漂移。真实标签往往迟到，输入漂移因而常作为早期信号。收到报警应先排查数据管道故障，再决定是否重新训练。\n\n## 参考\n\n- [Céspedes Sisniega 与 López García：Frouros: A Python library for drift detection](https://arxiv.org/abs/2208.06868)\n- [Lu 等：Learning under Concept Drift: A Review](https://arxiv.org/abs/2004.05785)\n- [Evidently：Data drift](https://docs.evidentlyai.com/metrics/explainer_drift)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 34
+}

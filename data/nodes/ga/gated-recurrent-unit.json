@@ -1,0 +1,49 @@
+{
+  "id": "gated-recurrent-unit",
+  "name": "Gated Recurrent Unit",
+  "abbreviation": "GRU",
+  "display_primary": "GRU",
+  "display_secondary": "门控循环单元",
+  "aliases": [
+    "门控循环单元",
+    "门控递归单元",
+    "GRU 网络"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "deep-learning",
+    "natural-language-processing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "rnn",
+      "context": "在循环神经网络的隐藏状态更新中加入重置门与更新门。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "activation-function",
+      "context": "两个门用 Sigmoid 输出 0 到 1 之间的比例，候选状态常用 tanh。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "lstm",
+      "context": "两者都用门控缓解长期依赖问题；GRU 只有两个门和一个状态，参数更少。"
+    }
+  ],
+  "summary": "用重置门和更新门控制记忆的循环神经网络单元。",
+  "description": "普通循环网络在每一步都改写隐藏状态，较早的信息很快被冲淡。门控循环单元由 Cho 等人于 2014 年在机器翻译研究中提出，让网络自己学习哪些内容保留、哪些内容更新。作者说明其设计受 LSTM 启发，但计算和实现更简单。\n\n## 两个门\n\n- **重置门**决定生成候选状态时参考多少旧状态。接近 0 时，单元近似从当前输入重新开始。\n- **更新门**在旧状态与候选状态之间按比例混合。若比例偏向旧状态，信息就能跨越许多步几乎原样传递，梯度也更容易回传。\n\n不同文献和框架对更新门取 1 表示“保留旧值”还是“采用新值”的约定可能相反，对照公式时要先看定义。\n\n## 与 LSTM 怎么选\n\nLSTM 有三个门，并区分记忆单元与隐藏状态；GRU 只有两个门和一个状态，相同隐藏维度下参数更少。Chung 等人 2014 年在音乐与语音建模上比较后发现，两者都优于传统 tanh 单元，彼此表现相当，没有普遍的胜者，通常需要在自己的数据上比较。\n\n门控减轻了梯度消失，却没有消除逐步计算的限制：后一步必须等待前一步，长序列训练难以像 Transformer 那样充分并行。\n\n## 参考\n\n- [Cho 等：Learning Phrase Representations using RNN Encoder–Decoder](https://arxiv.org/abs/1406.1078)\n- [Chung 等：Empirical Evaluation of Gated Recurrent Neural Networks](https://arxiv.org/abs/1412.3555)\n- [PyTorch：GRU](https://docs.pytorch.org/docs/2.16/generated/torch.nn.GRU.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 28
+}

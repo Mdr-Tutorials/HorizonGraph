@@ -1,0 +1,43 @@
+{
+  "id": "contextual-bandit",
+  "name": "Contextual Bandit",
+  "aliases": [
+    "上下文老虎机",
+    "情境老虎机",
+    "上下文赌博机",
+    "上下文多臂老虎机",
+    "Contextual Multi-Armed Bandit"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "reinforcement-learning",
+    "recommender-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "reinforcement-learning-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "reinforcement-learning",
+      "context": "可视为每次决策后回合即结束、动作不影响后续状态的简化强化学习问题。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "upper-confidence-bound",
+      "context": "LinUCB 按预期收益加置信宽度给每个选项打分，并选取分数最高者。"
+    }
+  ],
+  "summary": "根据当前情境选择动作、只观察所选动作收益的在线决策问题。",
+  "description": "新闻首页每来一位读者，就要从几十篇文章里选一篇放在头条，读者点或不点就是反馈。普通多臂老虎机会找出“平均最受欢迎”的那篇，上下文老虎机则先看这位读者和文章的特征，再决定给他看哪篇。\n\n## 机制\n\n每一轮依次发生：观察上下文，选择动作，得到该动作的收益。没有选的动作若被选中会怎样，永远不知道，这称为部分反馈，也是必须主动探索的原因。\n\nLinUCB 是常被引用的算法，由 Li 等人在 2010 年提出，用于雅虎首页新闻推荐。它假设收益与特征近似线性，为每个动作估计预期收益和不确定程度，选两者之和最大的动作：把握小的选项获得额外加分，样本多了加分自然缩小。论文还给出用随机流量日志离线评估策略的方法，并报告在这种离线评估中，点击比不看上下文的标准算法高 12.5%。\n\n## 位置与边界\n\n它介于监督学习和完整强化学习之间：不同于前者，只能看到所选动作的结果；不同于后者，假定这次选择不改变下一轮的情境。若推荐内容会长期改变用户兴趣，这个假定就不成立，需要按序贯决策处理。\n\n上线时还要防备延迟反馈、收益随时间漂移，以及日志没有记录选择概率而无法事后评估的问题。\n\n## 参考\n\n- [Li 等：A Contextual-Bandit Approach to Personalized News Article Recommendation](https://arxiv.org/abs/1003.0146)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 30
+}

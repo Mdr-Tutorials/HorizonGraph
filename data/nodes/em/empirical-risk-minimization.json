@@ -1,0 +1,41 @@
+{
+  "id": "empirical-risk-minimization",
+  "name": "Empirical Risk Minimization",
+  "aliases": [
+    "经验风险最小化",
+    "ERM 原则"
+  ],
+  "abbreviation": "ERM",
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "machine-learning",
+    "statistics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "machine-learning-method"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "loss-function",
+      "context": "先用损失函数衡量单个样本上的错误，再对训练集取平均得到经验风险。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "generalization-machine-learning",
+      "context": "泛化误差讨论的正是经验风险与真实风险之间的差距，需要先明白两者各指什么。"
+    }
+  ],
+  "summary": "以训练集上的平均损失代替未知的真实风险来选择模型的原则。",
+  "description": "我们真正想要的是模型在未来所有数据上平均犯错最少，这个平均损失叫期望风险。可是数据的真实分布未知，期望风险算不出来。经验风险最小化的做法是退一步：用训练样本上的平均损失作替身，在候选模型中挑出使它最小的那个。线性回归最小化平方误差、神经网络最小化交叉熵，都可以这样理解。\n\n## 替身什么时候可靠\n\n样本足够多、候选模型的范围又不太大时，经验风险会接近期望风险。反过来，如果模型灵活到能记住每个训练样本，经验风险可以降到零，新数据上的表现却很差，这就是过拟合。Vapnik 的分析用函数集合的 VC 维来刻画这种容量：样本数与 VC 维之比越大，训练误差越可信。\n\n## 结构风险最小化\n\n样本相对不足时，Vapnik 主张同时控制两项：训练误差，以及随模型容量增大的置信范围。具体做法是把候选函数排成由简到繁的嵌套序列，在其中找到两项之和最小的位置。实践中常见的“损失加正则项”与它思路相通，康奈尔大学的课程讲义就把带正则项的目标直接放在经验风险最小化的标题下讲解。\n\n## 边界\n\n分类真正关心的 0-1 损失不连续，难以直接优化，通常改用合页损失、对数损失等替代。另外，ERM 这一缩写在企业管理中多指企业风险管理（Enterprise Risk Management），与本条无关。\n\n## 参考\n\n- [Vapnik：Principles of Risk Minimization for Learning Theory（NIPS 1991）](https://papers.nips.cc/paper/1991/hash/ff4d5fbbafdf976cfdc032e3bde78de5-Abstract.html)\n- [康奈尔大学 CS4780 讲义：Empirical Risk Minimization](https://www.cs.cornell.edu/courses/cs4780/2018fa/lectures/lecturenote10.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 24
+}

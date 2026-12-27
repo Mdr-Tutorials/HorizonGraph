@@ -1,0 +1,48 @@
+{
+  "id": "multisample-anti-aliasing",
+  "name": "Multisample Anti-Aliasing",
+  "aliases": [
+    "多重采样抗锯齿",
+    "多采样抗锯齿",
+    "MSAA",
+    "Multi-Sample Anti-Aliasing"
+  ],
+  "type": "concept",
+  "abbreviation": "MSAA",
+  "ecosystems": [
+    "graphics-api-ecosystem"
+  ],
+  "domains": [
+    "graphics",
+    "real-time-rendering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "real-time-rendering-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "anti-aliasing",
+      "context": "针对几何边缘的一种做法：只提高覆盖与深度的采样率，着色仍大多每像素一次。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "rasterization",
+      "context": "由光栅化阶段对像素内的多个样本位置分别做覆盖测试。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "temporal-anti-aliasing",
+      "context": "MSAA 在单帧内增加空间样本，画面清晰且无拖影；TAA 跨帧累积样本，还能抑制着色闪烁。"
+    }
+  ],
+  "summary": "每像素取多个覆盖样本但通常只着色一次的硬件抗锯齿方法。",
+  "description": "用四倍的像素数渲染再缩小，边缘自然平滑，但着色量也变成四倍。MSAA 的取巧之处在于：锯齿主要出现在三角形边缘，而同一三角形内部的颜色变化往往不大，所以只需多测几次“盖没盖住”，不必多算几次颜色。\n\n## 一个像素里发生的事\n\n以 4x MSAA 为例，像素内有 4 个采样位置。光栅化逐一判断三角形是否覆盖它们，并对每个样本做深度测试；片元着色器一般只为该像素执行一次，所得颜色写入所有通过测试的样本。绘制结束后，再把各样本合并为一个像素值，这一步叫解析（resolve）。落在边缘上的像素因此混合了前景与背景。\n\n这样节省的是着色，不是存储：颜色与深度都要按样本保存，显存与带宽随倍数上升。\n\n## 管不到的锯齿\n\n微软文档明确写道，MSAA 不会减少表面内部的走样。法线贴图造成的高光闪烁、用 alpha 裁切的树叶边缘，默认都不在它的处理范围；后者可借助 alpha-to-coverage 把透明度换算成覆盖样本来缓解。图形 API 可以启用逐样本着色来补救，不过成本会逐渐接近超采样。\n\n延迟渲染把材质属性写进 G-buffer，不同表面的法线平均起来没有意义，必须逐样本保存和计算光照，MSAA 在那里因而很昂贵。它在前向渲染与 VR 中更常见：没有历史帧，也就没有时间类方法的拖影和模糊。\n\n## 参考\n\n- [Microsoft：Direct3D 11 Rasterization Rules](https://learn.microsoft.com/en-us/windows/win32/direct3d11/d3d10-graphics-programming-guide-rasterizer-stage-rules)\n- [Vulkan 规范：Rasterization（Multisampling）](https://docs.vulkan.org/spec/latest/chapters/primsrast.html)\n- [Unreal Engine：Forward Shading Renderer](https://dev.epicgames.com/documentation/en-us/unreal-engine/forward-shading-renderer-in-unreal-engine)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 44
+}

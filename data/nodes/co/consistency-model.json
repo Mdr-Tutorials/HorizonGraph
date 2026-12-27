@@ -1,0 +1,32 @@
+{
+  "id": "consistency-model",
+  "name": "Consistency Model",
+  "aliases": [
+    "一致性模型",
+    "分布式一致性模型",
+    "数据一致性模型",
+    "Consistency Models"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cloud_native",
+    "database-ecosystem"
+  ],
+  "domains": [
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-systems"
+    }
+  ],
+  "summary": "系统对并发读写可能返回哪些结果所作的约定。",
+  "description": "数据存了多份，又有许多客户端同时读写，那么一次读取应该看到什么？是最新写入的值，还是允许看到旧值？一致性模型就是存储系统与使用者之间关于这个问题的约定。形式上，它规定了哪些操作历史合法；历史落在范围内，系统就算遵守了承诺。\n\n模型有强弱之分。线性一致性要求每个操作看起来在调用与返回之间的某一刻瞬间完成，因此后开始的读一定能看到先完成的写；顺序一致性只要求所有人看到同一个排列，并保持每个进程自己的先后，不受真实时间约束；因果一致性只保证有因果关系的操作不颠倒；最终一致性则只承诺停止更新后，各处最终会相同。约束越强，写程序时要考虑的意外越少，但系统需要的协调越多。在可能发生网络分区的环境里，较强的模型无法做到始终可用。\n\n“一致性”一词在不同语境下含义不同，至少要分清三处。ACID 中的 C 指事务前后数据满足业务约束，比如账目平衡；处理器的缓存一致性说的是同一内存位置在各核心缓存之间的同步；这里说的是多次读写之间的可见性约定。另外，可串行化描述的是多个事务的执行结果，不必然包含真实时间顺序，与线性一致性也不是同一回事。\n\n选择模型应从业务出发：抢库存往往需要强约束，点赞数晚几秒更新则无妨。\n\n## 参考\n\n- [Jepsen：Consistency Models 层级图与定义](https://jepsen.io/consistency/models)\n- [Werner Vogels：Eventually Consistent - Revisited](https://www.allthingsdistributed.com/2008/12/eventually_consistent.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 36
+}

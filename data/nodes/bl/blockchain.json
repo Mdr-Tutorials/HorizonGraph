@@ -1,0 +1,66 @@
+{
+  "id": "blockchain",
+  "name": "Blockchain",
+  "aliases": [
+    "区块链",
+    "区块链技术",
+    "Block Chain",
+    "Blockchain Technology"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "web3-blockchain-ecosystem"
+  ],
+  "domains": [
+    "blockchain-and-web3",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "blockchain-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cryptographic-hash-function",
+      "context": "每个区块保存前一区块的哈希，改动旧数据会使其后的链接全部对不上。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "digital-signature",
+      "context": "交易由资产持有人签名，其他节点据此核实发起者有权动用该资产。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "consensus",
+      "context": "互不隶属的节点要靠共识规则决定下一个区块由谁发布、以哪条链为准。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "p2p",
+      "context": "交易和新区块在对等节点之间传播，各节点保存账本副本。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "blockchain-layer-2"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "cross-chain-bridge",
+      "context": "需要先明白各链独立验证自身状态，才能理解跨链为何要额外的验证者或轻客户端。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "hard-fork",
+      "context": "先了解节点如何验证并延长同一条链，才能理解规则不兼容为何造成分裂。"
+    }
+  ],
+  "summary": "由多方共同维护、按区块哈希相连的分布式账本。",
+  "description": "区块链是一种账本：带签名的交易被成批装进区块，每个区块写入前一区块的哈希，由许多节点各自保存副本并共同决定如何续写。它要解决的是没有公认记账人时，互不完全信任的各方怎样就“发生过什么、先后顺序如何”达成一致。NIST 的概述用“防篡改、可察觉篡改”来形容它，并说明这类账本通常没有中央机构。\n\n## 怎样运转\n\n用户用私钥给交易签名并广播，节点检查签名和余额等规则，再由共识机制选出的节点把交易打包成块。工作量证明靠算力竞争，权益证明靠质押资产，许可型网络则常用已知成员投票。因为后块包含前块的哈希，想改掉一笔旧交易，就必须重做它之后的所有区块，还要让其他节点接受新链。\n\n## 不能混为一谈的几件事\n\n- 链式结构本身不会阻止篡改，真正的阻力来自多方副本与共识成本；最靠近末端的区块仍可能因分叉被替换。\n- 账本只能保证写入后难以改动，无法保证写入时的内容属实。\n- 它不等于加密货币，后者只是最早也最知名的应用。\n- 公开链的数据默认人人可读，账户只是假名，并非天然匿名。\n\n按谁能发布区块，网络可分为无需许可与需要许可两类。如果参与者本来就信任同一个管理者，普通数据库通常更简单、更快。\n\n## 参考\n\n- [NIST IR 8202：区块链技术综述](https://csrc.nist.gov/pubs/ir/8202/final)\n- [中本聪：Bitcoin: A Peer-to-Peer Electronic Cash System](https://bitcoin.org/bitcoin.pdf)\n- [Bitcoin 开发者指南：Block Chain](https://developer.bitcoin.org/devguide/block_chain.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "framework_library",
+  "popular": 86
+}

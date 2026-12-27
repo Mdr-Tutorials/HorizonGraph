@@ -1,0 +1,56 @@
+{
+  "id": "hashcat",
+  "name": "Hashcat",
+  "aliases": [
+    "Hashcat 密码恢复工具"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "cybersecurity-ecosystem",
+    "gpu-computing"
+  ],
+  "domains": [
+    "security",
+    "cryptography"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "security-and-network-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "brute-force-attack",
+      "context": "按词表、规则或掩码生成候选口令，计算哈希后与目标值比对。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "opencl",
+      "context": "以 OpenCL 作为计算后端之一，在不同厂商的 GPU 上执行哈希计算。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cuda",
+      "context": "在 NVIDIA 显卡上可使用 CUDA 后端运行计算内核。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "markov-chain",
+      "context": "用马尔可夫链给候选空间排序，让更可能出现的口令先被尝试。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "john-the-ripper",
+      "context": "两者都离线检验口令哈希的强度，常被放在一起比较和选用。"
+    }
+  ],
+  "summary": "利用 GPU 并行计算检验口令哈希强度的开源工具。",
+  "description": "Hashcat 是一款离线口令恢复工具，拿到口令的哈希值后，通过大量试算找出对应的明文。它不会“解密”哈希，因为哈希本来就不可逆；做的事情是生成候选口令，按同样的算法计算，再比较结果是否一致。\n\n## 为什么用 GPU\n\n口令试算由大量互不相关的重复计算组成，适合并行。Hashcat 支持 CUDA、HIP、Metal 和 OpenCL 等后端，可以同时使用多块设备，也能组成分布式任务。它支持数百种哈希类型，候选口令可以来自词表、变形规则或字符掩码，并能按马尔可夫链统计出的可能性排序。\n\n## 在防守中的用途\n\n企业在取得授权后，会用它检查员工口令是否过弱，或者评估一次数据泄露的实际后果。它也能直观说明存储方式的差别：未加盐的快速哈希每秒可以被尝试极多次，而 bcrypt、Argon2 这类算法刻意抬高单次计算的成本，会让同样的硬件慢得多。口令审计的结论因此通常落在两点上，一是用户侧改用更长的口令并避免重复使用，二是系统侧选对口令哈希算法。\n\n## 边界\n\n它处理的是已经取得的哈希，与在登录页上反复尝试密码的在线攻击不是一回事，账户锁定策略对它不起作用。项目以 MIT 许可证开源。对不属于自己、也未获授权的数据使用它，可能触犯法律。\n\n## 参考\n\n- [GitHub：hashcat/hashcat](https://github.com/hashcat/hashcat)\n- [hashcat：Frequently Asked Questions](https://hashcat.net/wiki/doku.php?id=frequently_asked_questions)\n- [hashcat：advanced password recovery](https://hashcat.net/hashcat/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://hashcat.net/hashcat/",
+  "abstraction_level": "application_tool",
+  "popular": 40
+}

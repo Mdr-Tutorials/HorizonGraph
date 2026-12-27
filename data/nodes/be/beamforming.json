@@ -1,0 +1,33 @@
+{
+  "id": "beamforming",
+  "name": "Beamforming",
+  "aliases": [
+    "波束成形",
+    "波束赋形",
+    "波束形成"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot",
+    "mobile-network-ecosystem"
+  ],
+  "domains": [
+    "signal-processing",
+    "audio-and-speech-processing",
+    "telecommunications"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "signal-processing-concept"
+    }
+  ],
+  "summary": "调节阵列各单元的延时、相位与幅度，使收发具有方向性的技术。",
+  "description": "单个全向麦克风或天线分不清信号来自哪个方向。把多个单元排成阵列后，同一个波到达各单元的时间略有先后，这些差异就携带了方向信息。波束成形对每个单元施加不同的延时或复数权重再求和，让目标方向的信号同相叠加，其他方向则部分抵消，因此也称空间滤波。\n\n## 两类用途，同一原理\n\n在麦克风阵列中，它用于远场拾音。智能音箱和会议设备先估计声音到达各麦克风的时间差，对齐后相加，即“延时求和”，以减轻噪声和混响，再送入语音识别。声源方向通常不能预知，需要与波达方向估计配合。\n\n在天线阵列中，它既可用于接收，也可用于发射，常见于雷达、卫星和蜂窝通信。模拟方案在射频端用移相器调整，数字方案为每个天线配备独立射频链路，能同时形成多个波束，但硬件开销较高；混合方案用少于天线数的射频链路折中，是大规模 MIMO 研究的重点之一。\n\n## 固定与自适应\n\n常规波束成形按预设方向决定权重。自适应方法还利用接收数据的统计特性，例如 MVDR 在保持目标方向增益的同时压低总输出功率，从而在干扰方向形成零陷。\n\n阵元间距需要权衡：均匀阵列的间距不超过半个波长时不会产生栅瓣，超过后就可能在其他方向出现同样强的波瓣，使方向难以区分；阵元数不变而间距缩小，主瓣则会变宽。要在不引入栅瓣的前提下得到更窄的波束，通常得增加阵元数。指向的改变靠调整权重完成，并不需要转动天线。\n\n## 参考\n\n- [PySDR：Beamforming & DOA](https://pysdr.org/content/doa.html)\n- [SpeechBrain：Multi-microphone Beamforming](https://speechbrain.readthedocs.io/en/latest/tutorials/preprocessing/multi-microphone-beamforming.html)\n- [Ioushua & Eldar：Hybrid Analog-Digital Beamforming for Massive MIMO Systems](https://arxiv.org/abs/1712.03485)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 45
+}

@@ -1,0 +1,49 @@
+{
+  "id": "second-level-address-translation",
+  "name": "Second Level Address Translation",
+  "abbreviation": "SLAT",
+  "aliases": [
+    "二级地址转换",
+    "嵌套分页",
+    "扩展页表",
+    "EPT",
+    "NPT"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "virtualization-ecosystem",
+    "x86-ecosystem"
+  ],
+  "domains": [
+    "virtualization",
+    "computer-architecture"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "virtualization-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "hardware-assisted-virtualization"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "page-table",
+      "context": "除客体自己的页表外，再用一套由监控器维护的页表描述客体物理地址到宿主物理地址的映射。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "tlb",
+      "context": "把客体虚拟地址到宿主物理地址的最终结果缓存在 TLB 中，命中时无需二维遍历。"
+    }
+  ],
+  "summary": "由硬件完成客体物理地址到宿主物理地址转换的机制。",
+  "description": "二级地址转换（SLAT）是处理器为虚拟机提供的内存管理功能。Intel 的实现叫扩展页表（EPT），AMD 的叫嵌套页表（NPT）；Linux 内核中的 KVM 用中性的“二维分页”统称两者。\n\n## 为什么多出一级\n\n普通系统只需把虚拟地址转换为物理地址。虚拟机里的操作系统也维护这样的页表，但它看到的“物理地址”只是监控器分配的编号，还要再转换一次才是真实内存地址。\n\n早期由软件合并两次转换，做法是影子页表：监控器维护一份从客体虚拟地址直达宿主物理地址的页表，并时刻与客体页表同步。客体频繁修改页表时，同步引起的陷入代价很高。SLAT 让硬件依次查两套页表，客体改自己的页表便不再需要监控器介入。\n\n## 代价\n\nTLB 未命中时查找变长。两套页表都是四级时，一次查找最多访问内存 24 次，非虚拟化环境为 4 次。使用大页可以减少级数，缓解这一开销。\n\n## 容易混淆\n\n- 它不是多级页表。多级页表是一套映射的内部分层，SLAT 是两套映射叠加。\n- 它管的是 CPU 访问内存；设备 DMA 的地址转换由 IOMMU 负责。\n- 它已是一些平台的硬性条件，例如 Hyper-V 要求处理器支持 SLAT。\n\n## 参考\n\n- [Linux 内核文档：The x86 kvm shadow mmu](https://docs.kernel.org/virt/kvm/x86/mmu.html)\n- [Gandhi 等：Efficient Memory Virtualization（MICRO 2014）](https://research.cs.wisc.edu/multifacet/papers/micro14_virtualization.pdf)\n- [Microsoft Learn：Hyper-V 硬件要求](https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/host-hardware-requirements)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "hardware",
+  "popular": 25
+}

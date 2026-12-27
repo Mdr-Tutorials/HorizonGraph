@@ -1,0 +1,53 @@
+{
+  "id": "gif",
+  "name": "Graphics Interchange Format",
+  "display_primary": "GIF 图像格式",
+  "display_secondary": "Graphics Interchange Format",
+  "abbreviation": "GIF",
+  "aliases": [
+    "GIF 图像格式",
+    "GIF 动图",
+    "图形交换格式",
+    "GIF"
+  ],
+  "type": "format",
+  "ecosystems": [
+    "web_frontend"
+  ],
+  "domains": [
+    "multimedia-codecs",
+    "graphics",
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "graphics-asset-format"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "lzw",
+      "context": "像素的颜色索引序列用变长码 LZW 压缩，这一步本身是无损的。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "png",
+      "context": "PNG 以免专利的替代者身份设计，静态图上压缩更好、颜色更多，如今也支持动画。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "webp",
+      "context": "WebP 同样支持动画与透明，颜色不受 256 色限制，体积通常更小。"
+    }
+  ],
+  "summary": "1987 年由 CompuServe 推出的调色板位图格式，因支持简单动画而流行。",
+  "description": "GIF 由在线服务商 CompuServe 于 1987 年 6 月发布，目的是让不同电脑在慢速线路上交换图片。1989 年的 89a 版加入透明色、帧间延时等控制信息，今天所说的“动图”依靠的就是它。\n\n## 结构\n\n图像不直接保存颜色，而是保存调色板中的编号。每张调色板最多 256 种颜色，编号序列再用 LZW 无损压缩。一个文件可以顺序存放多幅图像，每幅前面的控制块说明：\n\n- 停留多久，以百分之一秒为单位；\n- 显示后保留、清除还是恢复原状；\n- 哪个编号代表透明。\n\n透明只有“有”和“无”两种，没有半透明，所以边缘常见锯齿或白边。照片转成 GIF 会出现色带，原因是颜色先被减到 256 种以内，并不是 LZW 造成了损失。\n\n规范附录写明，GIF 并非为动画平台而设计，只能有限地做到。它没有帧间运动预测，也没有声音，几秒的影像就可能比同等观感的 MP4 大得多。许多网站上的“GIF”，实际播放的是无声循环视频。\n\n## 专利风波\n\nLZW 当时受 Unisys 的专利保护，1994 年该公司开始收取许可费，引发不满，并直接促成了 PNG 的诞生。相关美国专利已于 2003 年到期，欧洲与日本的专利在 2004 年到期。\n\n现在它主要用于表情和简短演示。界面图标宜用 PNG 或 SVG，较长的动态画面宜用视频，或 WebP、AVIF 等支持动画的格式。\n\n## 参考\n\n- [W3C 存档：GIF89a 规范](https://www.w3.org/Graphics/GIF/spec-gif89a.txt)\n- [W3C 存档：GIF87a 规范](https://www.w3.org/Graphics/GIF/spec-gif87.txt)\n- [美国国会图书馆：GIF, Version 89a 格式说明](https://www.loc.gov/preservation/digital/formats/fdd/fdd000133.shtml)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "first_released": "1987-06-15",
+  "importance": 3,
+  "official_site": "https://www.w3.org/Graphics/GIF/spec-gif89a.txt",
+  "abstraction_level": "framework_library",
+  "popular": 92
+}

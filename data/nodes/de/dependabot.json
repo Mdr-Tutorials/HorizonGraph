@@ -1,0 +1,60 @@
+{
+  "id": "dependabot",
+  "name": "Dependabot",
+  "display_primary": "Dependabot",
+  "display_secondary": "依赖更新机器人",
+  "aliases": [
+    "Dependabot 依赖更新机器人",
+    "GitHub Dependabot",
+    "dependabot-core"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "devops_tooling",
+    "git-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "software-supply-chain",
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "security-and-network-tool"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "github"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "pull-request",
+      "context": "每次更新都以拉取请求的形式提交，由维护者审查、测试后决定是否合并。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "semantic-versioning",
+      "context": "比较依赖的语义化版本号，判断是否存在应当升级的新版本。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dependency-lockfile",
+      "context": "读取并改写清单与锁文件，使升级后的依赖版本落到仓库中。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "renovate-bot",
+      "context": "都会自动为依赖升级提交拉取请求；Renovate 支持更多代码平台，Dependabot 内置于 GitHub。"
+    }
+  ],
+  "summary": "GitHub 的依赖维护工具，自动为过时或有漏洞的依赖提交更新请求。",
+  "description": "Dependabot 是 GitHub 提供的依赖维护工具。现代项目往往引用大量第三方包，人工跟踪每个包的新版本和漏洞公告很难持续；Dependabot 自动检查这些依赖，并把需要的改动做成拉取请求，留给维护者确认。\n\n## 三种容易混淆的能力\n\n- 警报：依赖命中已公开的漏洞时提醒仓库维护者。\n- 安全更新：针对警报自动提出修复，升级到包含补丁的最低版本。\n- 版本更新：即使没有漏洞，也按计划把依赖升到较新版本，需要在仓库中加入 dependabot.yml 配置文件才会启用。\n\n机器人会解析清单与锁文件，在项目其余依赖的约束下寻找可行版本，再连同变更日志、发布说明一起写进拉取请求。核心逻辑以 dependabot-core 库开源，支持多种语言的包管理器，也能更新 Docker 文件和 Git 子模块等。\n\n## 使用边界\n\n它提出改动，但不保证改动安全：升级可能引入不兼容行为，需要靠项目自己的测试把关。无人处理的更新请求会堆积成噪声，可以通过分组、调整频率和忽略规则控制。它依据公开漏洞信息工作，也不检查业务代码自身的缺陷，后者要靠静态分析与代码审查。\n\n## 参考\n\n- [GitHub Docs：Dependabot 版本更新](https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-version-updates)\n- [GitHub Docs：Dependabot 安全更新](https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-security-updates)\n- [GitHub：dependabot-core 仓库](https://github.com/dependabot/dependabot-core)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://github.com/dependabot/dependabot-core",
+  "abstraction_level": "application_tool",
+  "popular": 35
+}

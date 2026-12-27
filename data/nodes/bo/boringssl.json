@@ -1,0 +1,45 @@
+{
+  "id": "boringssl",
+  "name": "BoringSSL",
+  "aliases": [
+    "BoringSSL 密码库",
+    "谷歌 BoringSSL"
+  ],
+  "type": "library",
+  "ecosystems": [
+    "cryptography-pki-ecosystem",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "cryptography",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "systems-and-networking-library"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "google"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "tls"
+    },
+    {
+      "relation_type": "evolved_from",
+      "target_id": "openssl",
+      "context": "Google 把多年积累的 OpenSSL 补丁整理成独立分支，删去了不用的功能。"
+    }
+  ],
+  "summary": "Google 从 OpenSSL 分出、为自家产品维护的密码与 TLS 库。",
+  "description": "Google 曾长期在 OpenSSL 上叠加自己的补丁。产品越来越多，每处都要跟随上游重新合并补丁，成本不断上升，于是它干脆分出一个独立分支，这就是 BoringSSL。Chrome、Chromium 和 Android 都在用它。\n\n它保留了 OpenSSL 的大部分接口形态，但只留下需要的子集。移植文档称，两者在保留的部分上基本源码兼容，不少项目几乎不用改就能编译；遇到差异时，可以用 OPENSSL_IS_BORINGSSL 宏区分。\n\n项目方明确不建议第三方依赖它，原因是没有 API 和 ABI 稳定性承诺。Google 的做法是每个程序自带一份特定版本，接口变动时连同调用方一起修改。所以它不适合当作 Linux 发行版里的共享系统库，Android 内部的那一份也没有通过 NDK 开放给应用。\n\n合规方面常有误解：BoringSSL 整体没有通过 FIPS 验证，通过验证的是其中名为 BoringCrypto 的核心模块。选型时如果看重长期稳定的接口，OpenSSL 通常更合适；能够随上游同步更新的大型项目，才适合考虑 BoringSSL。\n\n## 参考\n\n- [BoringSSL 项目说明](https://boringssl.googlesource.com/boringssl/+/HEAD/README.md)\n- [从 OpenSSL 移植到 BoringSSL](https://boringssl.googlesource.com/boringssl/+/HEAD/PORTING.md)\n- [BoringSSL 的 FIPS 140-3 说明](https://boringssl.googlesource.com/boringssl/+/HEAD/crypto/fipsmodule/FIPS.md)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://boringssl.googlesource.com/boringssl/",
+  "abstraction_level": "framework_library",
+  "popular": 44
+}

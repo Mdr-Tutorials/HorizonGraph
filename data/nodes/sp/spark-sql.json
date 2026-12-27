@@ -1,0 +1,52 @@
+{
+  "id": "spark-sql",
+  "name": "Spark SQL",
+  "aliases": [
+    "Spark SQL 引擎",
+    "SparkSQL"
+  ],
+  "type": "framework",
+  "ecosystems": [
+    "big-data-ecosystem",
+    "jvm-ecosystem",
+    "python-ecosystem"
+  ],
+  "domains": [
+    "data-engineering",
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "distributed-and-cloud-framework"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "apache-spark"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "sql",
+      "context": "接受 SQL 文本查询，并与 DataFrame 接口共用同一执行引擎。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "query-optimization",
+      "context": "由 Catalyst 优化器对查询树套用规则，并按代价选择部分连接算法。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "predicate-pushdown",
+      "context": "读取 Parquet 时可把过滤条件下推到文件扫描，由 spark.sql.parquet.filterPushdown 控制。"
+    }
+  ],
+  "summary": "Spark 处理结构化数据的模块，支持 SQL 与 DataFrame。",
+  "description": "直接用 RDD 写程序时，Spark 只看到一段段函数，不知道数据有哪些列，也就难以替你优化。Spark SQL 要求数据带有结构：列名、类型和要执行的关系操作都是可见的，引擎因此能改写查询、只读需要的列、提前过滤。\n\n## 两种写法，一个引擎\n\n既可以提交 SQL 文本，也可以在 Python、Scala、Java、R 中调用 DataFrame 方法。两者最终使用同一执行引擎，所以可按习惯混用，不必以为 SQL 一定更慢或更快。DataFrame 相当于带列名的分布式表；带编译期类型的 Dataset 接口只提供给 Scala 和 Java。\n\n## 背后的优化\n\n2015 年的 SIGMOD 论文介绍了其优化器 Catalyst：查询先表示成树，再经过分析、逻辑优化、物理计划和代码生成四个阶段。后来的版本又加入自适应查询执行，在运行中依据实际数据量合并过小的分区、改换连接方式或拆分倾斜分区。\n\n## 不宜误用的地方\n\n- 它是计算模块，不是自带存储的数据库，数据来自 Parquet、ORC、JSON 文件、Hive 表或 JDBC 数据源等。\n- 它面向大批量分析，不适合用来承接要求毫秒级响应的单行增删改。\n- 自定义 Python 函数对优化器来说往往是黑箱，能用内置函数时应优先使用。\n\n它与 Hive 都能用 SQL 查询大数据，也可共用表的元数据，但优化器和执行引擎不同。\n\n## 参考\n\n- [Apache Spark：Spark SQL, DataFrames and Datasets Guide](https://spark.apache.org/docs/latest/sql-programming-guide.html)\n- [Armbrust 等：Spark SQL 论文（SIGMOD 2015，斯坦福 CS245 副本）](https://web.stanford.edu/class/cs245/win2020/readings/spark-sql.pdf)\n- [Apache Spark：SQL 性能调优](https://spark.apache.org/docs/latest/sql-performance-tuning.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "official_site": "https://spark.apache.org/sql/",
+  "abstraction_level": "framework_library",
+  "popular": 50
+}

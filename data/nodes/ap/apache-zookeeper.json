@@ -1,0 +1,66 @@
+{
+  "id": "apache-zookeeper",
+  "name": "Apache ZooKeeper",
+  "aliases": [
+    "ZooKeeper 协调服务",
+    "ZooKeeper",
+    "ZK"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "big-data-ecosystem",
+    "jvm-ecosystem"
+  ],
+  "domains": [
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "distributed-lock",
+      "context": "官方配方用临时顺序节点实现公平排队的锁，会话失效时锁自动释放。"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "yahoo",
+      "context": "最初由雅虎的网格与研究部门开发，2010 年的论文作者均来自雅虎。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "java",
+      "context": "服务端以 Java 编写，运行需要 JDK。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "apache-software-foundation",
+      "context": "作为 Apache 顶级项目，由基金会下的项目管理委员会发布版本并维护文档。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "leader-election",
+      "context": "集群先选出领导者，再由它为所有更新排定顺序并广播给其他服务器。"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "etcd"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "zab-protocol",
+      "context": "服务器之间用该协议按同一顺序复制状态变更，并在领导者更换后恢复一致。"
+    }
+  ],
+  "summary": "为分布式应用提供配置、命名、同步与组成员管理的协调服务。",
+  "description": "ZooKeeper 是一个专门帮其他分布式系统“对表”的服务。多台机器要就谁是主节点、当前配置是什么、哪些成员还活着达成一致，自己实现很容易出错；ZooKeeper 把这些需求归结为一小组可靠的基本操作，供上层组合使用。\n\n它的数据像一棵目录树，每个节点叫 znode，可以存少量数据，也可以有子节点。两个机制最常用：临时节点在创建它的会话结束后自动消失，适合表示“我还在线”；监视（watch）让客户端在数据变化时收到通知（普通监视触发一次即失效，需重新设置），不必反复轮询。再加上自动编号的顺序节点，就能拼出选主、锁、队列等功能，官方文档给出了相应的做法。\n\n一组 ZooKeeper 服务器称为 ensemble，数据保存在内存中并复制到每台机器，只要多数服务器可用，服务就可用。所有写入经领导者排序，写操作满足线性一致；读由所连的服务器直接回答，因此可能读到稍旧的数据，需要时可先调用 sync。它在读多写少时表现最好。\n\n常见误用是把它当数据库或消息队列。它为协调元数据设计，不适合存放大对象。另外，它曾是 Kafka 的必备组件，但 Kafka 4.0 已完全改用内置的 KRaft 模式，新教程和旧教程在这一点上会有出入。\n\n## 参考\n\n- [ZooKeeper 3.9 文档：概览](https://zookeeper.apache.org/doc/r3.9.4/zookeeperOver.html)\n- [ZooKeeper 3.9 文档：内部机制与一致性保证](https://zookeeper.apache.org/doc/r3.9.4/zookeeperInternals.html)\n- [Apache Kafka 4.0.0 发布公告](https://kafka.apache.org/blog/2025/03/18/apache-kafka-4.0.0-release-announcement/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "official_site": "https://zookeeper.apache.org/",
+  "abstraction_level": "application_tool",
+  "popular": 46
+}

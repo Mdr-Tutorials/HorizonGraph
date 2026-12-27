@@ -1,0 +1,49 @@
+{
+  "id": "function-as-a-service",
+  "name": "Function as a Service",
+  "abbreviation": "FaaS",
+  "aliases": [
+    "函数即服务",
+    "FaaS",
+    "云函数",
+    "Functions as a Service"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "public-cloud-ecosystem",
+    "edge-serverless-ecosystem",
+    "cloud_native"
+  ],
+  "domains": [
+    "cloud-infrastructure"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cloud-computing-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "serverless",
+      "context": "无服务器还包括后端即服务等形态，函数即服务只指由平台按次执行函数的计算部分。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "event-driven-architecture",
+      "context": "函数通常由 HTTP 请求、消息或文件上传等事件触发执行。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "platform-as-a-service",
+      "context": "PaaS 通常部署常驻应用进程，函数即服务则按事件执行较小的函数。"
+    }
+  ],
+  "summary": "上传函数代码，由平台在事件到来时运行的云服务模型。",
+  "description": "函数即服务（FaaS）让开发者只提交一小段处理函数，由平台决定在哪里启动、启动多少份。图片上传后生成缩略图、收到消息后写一条记录，这类工作偶尔发生，为它长期开一台服务器并不划算，FaaS 正好对应这种需求。\n\n## 一次调用经历了什么\n\n请求或消息到达时，平台寻找空闲的执行环境；没有就新建一个，载入代码并完成初始化，这段额外等待称为冷启动。处理结束后环境可能被冻结，供后续调用复用，也可能被回收。调用量上升时，平台并行启动更多环境，空闲时缩减到零。\n\n## 编写约束\n\n不能假设两次调用落在同一环境，需要保留的状态应写入数据库或对象存储。平台会限制运行时长和内存，事件还可能重复投递，因此处理逻辑宜设计成重复执行也不出错。持续高负载、长连接或对延迟极敏感的程序，未必适合这种形式。\n\n## 与“无服务器”的关系\n\n两词常被混用。CNCF 的无服务器白皮书把 FaaS 与后端即服务（BaaS）并列为无服务器平台可提供的两类能力，托管数据库、身份服务属于后者。因此 FaaS 是无服务器的一部分，不是它的全部。\n\n## 参考\n\n- [CNCF Serverless 白皮书](https://github.com/cncf/wg-serverless/tree/master/whitepapers/serverless-overview)\n- [AWS：Lambda execution environment lifecycle](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html)\n- [Jonas 等：Cloud Programming Simplified: A Berkeley View on Serverless Computing](https://arxiv.org/abs/1902.03383)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 46
+}

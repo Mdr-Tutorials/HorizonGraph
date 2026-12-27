@@ -1,0 +1,35 @@
+{
+  "id": "database-trigger",
+  "name": "Database Trigger",
+  "aliases": [
+    "数据库触发器",
+    "SQL 触发器",
+    "SQL Trigger"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "domains": [
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "transactions",
+      "context": "在 PostgreSQL 等系统中，触发器与引发它的语句处于同一事务，任一方出错都会一并回滚。"
+    }
+  ],
+  "summary": "绑定在表或视图上的程序，发生指定的数据变更时由数据库自动执行。",
+  "description": "有些规则希望无论谁来改数据都生效，例如把每次修改记入审计表，或在写入前补全、校验字段。放在应用代码里，绕过应用的脚本就会漏掉。触发器把这段逻辑挂到表上，由数据库在插入、更新或删除时自动调用，没有人需要显式执行它。\n\n## 三个选择\n\n- 时机：BEFORE 在操作前运行，可以改写即将写入的行；AFTER 在操作后运行，适合记录或级联更新；INSTEAD OF 取代原操作，多用于视图，SQL Server 也允许建在表上。\n- 粒度：行级触发器对每个受影响的行运行一次；语句级触发器每条语句只运行一次，即使没有行受影响也会执行。\n- 事件：由哪类语句引发，PostgreSQL 还可限定为更新了某些列时。\n\n各系统的支持范围不同。例如 MySQL 只有行级触发器，也不允许在视图上创建；它还规定触发器内不能提交或回滚整个事务。\n\n## 使用时的顾虑\n\n触发器在原语句的路径上执行，会拉长写操作；一个触发器又可能引发另一个，连锁行为从应用代码里看不出来，排查较难。能用外键、CHECK 等约束表达的规则，优先使用约束。它与数字电路中保存一位状态的触发器（flip-flop）只是中文同名。\n\n## 参考\n\n- [PostgreSQL 文档：触发器行为概述](https://www.postgresql.org/docs/current/trigger-definition.html)\n- [MySQL 8.4 手册：触发器语法与示例](https://dev.mysql.com/doc/refman/8.4/en/trigger-syntax.html)\n- [MySQL 8.4 手册：CREATE TRIGGER 语句](https://dev.mysql.com/doc/refman/8.4/en/create-trigger.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 34
+}

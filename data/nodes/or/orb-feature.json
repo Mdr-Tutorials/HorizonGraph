@@ -1,0 +1,42 @@
+{
+  "id": "orb-feature",
+  "name": "ORB",
+  "aliases": [
+    "ORB 特征",
+    "Oriented FAST and Rotated BRIEF",
+    "ORB 描述子"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "robotics-ecosystem"
+  ],
+  "domains": [
+    "computer-vision",
+    "robotics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "computer-vision-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "hamming-distance",
+      "context": "描述子是二进制串，比较两个特征只需统计不同的位数。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "sift-algorithm",
+      "context": "论文以替代 SIFT 为目标：速度快约两个数量级，许多场景下匹配表现相近。"
+    }
+  ],
+  "summary": "结合 FAST 角点与旋转 BRIEF 描述子的快速二进制局部特征。",
+  "description": "ORB 是 Oriented FAST and Rotated BRIEF 的缩写，由 Ethan Rublee、Vincent Rabaud、Kurt Konolige 和 Gary Bradski 在 2011 年提出。它要解决的是实时性：SIFT 匹配可靠，但在手机或没有 GPU 的设备上计算太重，当时还受专利限制。\n\n名字交代了它的两个来源，也交代了作者补上的东西。\n\n- **FAST** 比较候选点与其周围一圈像素的亮度来判断角点，速度很快，却不给出方向，也不评估角点强弱。ORB 用 Harris 响应排序筛选，在图像金字塔上检测以应对缩放，并由邻域的灰度质心算出朝向。\n- **BRIEF** 对平滑后的图像块做一组两点亮度比较，每次得到一位，拼成二进制描述子，但图像一转就失效。ORB 按特征点朝向旋转这组采样点，并通过贪心搜索挑出 256 个区分度高、彼此相关性低的比较对。\n\n描述子共 256 位，即 32 字节，可用异或和位计数快速匹配。代价是表达能力有限：视角变化大、模糊或重复纹理较多时误匹配会增加，通常要再经 RANSAC 等几何验证。它对缩放的适应也来自离散的金字塔层，并非严格的尺度不变。\n\n分布式对象标准 CORBA 中的 ORB 指对象请求代理，与这里无关。\n\n## 参考\n\n- [OpenCV 教程：ORB](https://docs.opencv.org/4.x/d1/d89/tutorial_py_orb.html)\n- [ORB: an efficient alternative to SIFT or SURF（ICCV 2011）](https://sites.cc.gatech.edu/classes/AY2024/cs4475_summer/images/ORB_an_efficient_alternative_to_SIFT_or_SURF.pdf)\n- [ORB-SLAM: a Versatile and Accurate Monocular SLAM System](https://arxiv.org/abs/1502.00956)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 15
+}

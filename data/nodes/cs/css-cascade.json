@@ -1,0 +1,39 @@
+{
+  "id": "css-cascade",
+  "name": "CSS Cascade",
+  "aliases": [
+    "CSS 层叠",
+    "层叠算法",
+    "CSS 优先级",
+    "选择器优先级",
+    "CSS Specificity"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "w3c-standards-ecosystem",
+    "browser-engine-ecosystem"
+  ],
+  "domains": [
+    "web-development"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "web-frontend-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "css",
+      "context": "规定同一元素的同一属性收到多条声明时如何得出唯一结果，是语言名称中“层叠”的由来。"
+    }
+  ],
+  "summary": "多条 CSS 声明争夺同一属性时，决定谁生效的排序算法。",
+  "description": "同一个元素的颜色，可能同时被浏览器默认样式、第三方组件库和你自己写的规则指定。层叠就是解决这种冲突的算法：输入是针对某元素某属性的一组声明，输出是唯一胜出的值。\n\n## 比较顺序\n\nCSS Cascading Level 5 从高到低依次比较，前一项分出胜负就不再看后一项：\n\n1. 来源与重要性：普通声明中作者样式高于用户样式，用户样式高于浏览器默认；带 `!important` 时三者次序反转。\n2. 封装上下文：处理影子树内外的样式。\n3. 是否直接写在元素的 style 属性上。\n4. 层叠层 `@layer`：普通声明中后声明的层胜出，未分层的样式视为在最后一层；带 `!important` 时层的次序同样反转。\n5. 选择器优先级（specificity）。\n6. 出现顺序：后写的胜出。\n\n选择器优先级按“ID、类、类型”三列计数，从左往右比较，不会进位，所以再多的类选择器也敌不过一个 ID。类这一列还包括属性选择器和伪类；通配符 `*` 与 `:where()` 计为零。\n\n## 常见误解\n\n“优先级高就一定生效”并不成立，它只是第五步。普通规则放进较早的层以后，选择器写得再重也会输给后面的层。另外，继承不参与这场竞争：只有当元素自身没有得到任何层叠值时，可继承属性才会取父元素的值。\n\n## 参考\n\n- [W3C：CSS Cascading and Inheritance Level 5](https://www.w3.org/TR/css-cascade-5/)\n- [MDN：Specificity](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Specificity)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "official_site": "https://www.w3.org/TR/css-cascade-5/",
+  "abstraction_level": "runtime_vm",
+  "popular": 45
+}

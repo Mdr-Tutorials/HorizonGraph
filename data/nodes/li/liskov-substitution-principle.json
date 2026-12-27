@@ -1,0 +1,50 @@
+{
+  "id": "liskov-substitution-principle",
+  "name": "Liskov Substitution Principle",
+  "abbreviation": "LSP",
+  "aliases": [
+    "里氏替换原则",
+    "里氏代换原则",
+    "利斯科夫替换原则"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes",
+    "devops_tooling"
+  ],
+  "domains": [
+    "software-design",
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "software-design-principle"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "solid"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "barbara-liskov"
+    },
+    {
+      "relation_type": "governs",
+      "target_id": "subtyping"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "design-by-contract",
+      "context": "以前置条件不加强、后置条件不削弱来检验子类能否替换父类。"
+    }
+  ],
+  "summary": "子类型对象替换父类型对象后，程序仍应保持预期行为。",
+  "description": "如果一段程序是按父类型写的，那么换成任何子类型的对象，它都应照常正确工作。这就是里氏替换原则，得名于 Barbara Liskov。她在《数据抽象与层次》中用替换性质描述子类型，1994 年又与 Jeannette Wing 发表论文，给出更严格的行为子类型定义。\n\n## 编译通过还不够\n\n类型检查只能保证方法存在、签名相符，行为是否相容要看规约。典型反例是让正方形继承长方形：为维持四边相等，设置宽度时高度也跟着变；而使用者有理由认为改宽不影响高，于是依据这一假设写的面积计算便会出错。\n\n检查时可以借用契约式设计的语言：子类方法的前置条件不能更严，后置条件不能更松。Liskov 与 Wing 的论文还要求考虑历史性质，例如父类型保证某个值创建后不变，子类型就不能通过新增方法去改变它。\n\n## 适用范围\n\n它约束的是使用者可以依赖的行为，不是说子类不能有新功能，也不要求实现或性能完全一样。因此判断是否违反，先要明确父类型究竟承诺了什么。\n\n该原则也是 SOLID 中的 L。编辑器领域的 LSP 指语言服务器协议，与此无关。\n\n## 参考\n\n- [Liskov：Data Abstraction and Hierarchy](https://www.cs.tufts.edu/~nr/cs257/archive/barbara-liskov/data-abstraction-and-hierarchy.pdf)\n- [Liskov & Wing：A Behavioral Notion of Subtyping（1994）](https://www.cs.cmu.edu/~wing/publications/LiskovWing94.pdf)\n- [Robert C. Martin：The Liskov Substitution Principle](https://www.cs.utexas.edu/~downing/papers/LSP-1996.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 50
+}

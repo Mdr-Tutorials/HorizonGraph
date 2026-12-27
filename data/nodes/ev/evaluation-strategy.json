@@ -1,0 +1,30 @@
+{
+  "id": "evaluation-strategy",
+  "name": "Evaluation Strategy",
+  "aliases": [
+    "求值策略",
+    "参数传递方式",
+    "Parameter Passing"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "programming-language-concept"
+    }
+  ],
+  "summary": "规定实参何时求值、以什么形式交给函数的语言规则。",
+  "description": "调用 `f(g(x))` 时，`g(x)` 是先算出来，还是等 `f` 用到再算？函数里修改参数，外面的变量会不会变？求值策略就是语言对这类问题的统一规定，它同时涉及求值时机和传递内容两件事。\n\n## 常见策略\n\n- 传值：先算出实参，再用结果初始化形参。Java 的规范即如此规定，C 也是。\n- 传引用：形参成为调用者变量的别名，赋值会反映到外面，C++ 的引用参数属于这一种。\n- 传名：不先求值，把实参表达式代入函数体，每用一次算一次。ALGOL 60 报告同时定义了传值与传名。\n- 传需：同样推迟，但首次算出后保存结果供后续使用，是惰性求值的常见实现。\n\n## 为什么会有差别\n\n没有副作用时，这些策略只影响效率和能否终止：传名遇到用不到的死循环参数仍能返回，传值则会卡住。一旦实参带有赋值或输入输出，执行次数和先后就会改变程序结果。\n\n## 常见误解\n\nJava 和 Python 传递对象时，复制的是指向对象的引用，所以函数内能修改对象内容，却不能让调用者的变量改指别处。Python 文档称之为按赋值传递，它不是传引用。\n\n## 参考\n\n- [Cornell CS 6110：Reduction Strategies and Equivalence](https://www.cs.cornell.edu/courses/cs6110/2018sp/lectures/lec04.pdf)\n- [Revised Report on the Algorithmic Language Algol 60](https://www.masswerk.at/algol60/report.htm)\n- [Python Programming FAQ：call by reference](https://docs.python.org/3/faq/programming.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 40
+}

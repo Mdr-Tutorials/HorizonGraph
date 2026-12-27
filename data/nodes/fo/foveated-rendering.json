@@ -1,0 +1,42 @@
+{
+  "id": "foveated-rendering",
+  "name": "Foveated Rendering",
+  "aliases": [
+    "注视点渲染",
+    "中央凹渲染",
+    "注视点渲染技术",
+    "Foveation"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "graphics_gaming"
+  ],
+  "domains": [
+    "spatial-computing",
+    "real-time-rendering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "spatial-computing-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "anti-aliasing",
+      "context": "周边以低采样率绘制容易闪烁，需要抗锯齿处理来减少可见瑕疵。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "eye-tracking",
+      "context": "动态注视点渲染依据实时视线位置，决定哪一块画面以高分辨率绘制。"
+    }
+  ],
+  "summary": "视线中心保持清晰、周边降低渲染精度以节省算力的方法。",
+  "description": "人眼只有视线中央的一小块区域能分辨精细细节，越往周边越模糊。注视点渲染利用这一特性：视线附近按高分辨率绘制，周边则少算一些像素，把省下的算力用于提高帧率、画质或续航。头显的屏幕离眼睛近、视场大、刷新率高，因此尤其需要它。\n\n## 固定与跟随视线\n\n- 固定注视点渲染假定用户多半看向画面中央，始终让中央清晰、边缘粗略。它不需要眼动硬件，但用户转动眼球看向边缘时，可能察觉模糊。\n- 眼动追踪注视点渲染根据实时视线移动高清区域，可以更大胆地削减周边。它依赖眼动硬件，还要求从测到视线到更新画面的延迟足够低；这类数据也涉及隐私，通常需要用户授权。\n\n微软研究院 2012 年的实验在桌面高清显示器上围绕视线绘制三层不同采样率的图像，着色像素减少到原来的十分之一到十五分之一，图形计算加速约 5 到 6 倍。这是特定系统的结果，不能直接套用到其他设备。\n\n周边细节过低会出现闪烁，文字和界面也容易发糊，因此应用常只对场景启用，或在负载高时才提高强度。它减少的主要是像素着色开销，若瓶颈在 CPU 或几何处理，收益有限。\n\n## 参考\n\n- [Microsoft Research：Foveated 3D Graphics](https://www.microsoft.com/en-us/research/publication/foveated-3d-graphics/)\n- [Meta：固定注视点渲染](https://developers.meta.com/vr/documentation/unity/os-fixed-foveated-rendering/)\n- [Meta：眼动追踪注视点渲染](https://developers.meta.com/vr/documentation/unity/unity-eye-tracked-foveated-rendering/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "abstraction_level": "theoretical",
+  "popular": 30
+}

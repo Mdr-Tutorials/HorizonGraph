@@ -1,0 +1,43 @@
+{
+  "id": "debugger",
+  "name": "Debugger",
+  "aliases": [
+    "调试器",
+    "除错器",
+    "调试工具",
+    "Debugging Tool"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "editor-ide-ecosystem",
+    "languages_runtimes"
+  ],
+  "domains": [
+    "developer-environments",
+    "language-tooling"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "developer-environment-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "symbol-table",
+      "context": "借助编译时保留的符号与调试信息，把机器地址还原为函数名、变量名和源码行。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "call-stack",
+      "context": "程序停下后逐层回溯栈帧，显示当前函数由谁调用、各层的局部变量是什么。"
+    }
+  ],
+  "summary": "控制另一个程序的执行，并查看其内部状态的工具。",
+  "description": "程序出错时，光看代码未必能猜到运行中发生了什么。调试器让人能把正在运行的程序停在某一处，打开来看：执行到哪一行、变量是什么值、是谁调用了当前函数。GDB 手册把它能做的事归为四类：启动程序并设定影响其行为的条件；让程序在指定条件下停住；停住后检查发生了什么；修改程序中的内容，试验某个修正是否有效。\n\n## 常用功能\n\n- 断点：运行到指定行或函数时暂停，也可以附加条件，如“i 等于 100 时才停”。\n- 单步执行：一行一行往下走，可选择进入被调用的函数或直接越过。\n- 观察变量与调用栈。\n- 分析崩溃现场：程序已经崩溃时，读取它留下的内存转储。\n\n## 背后需要什么\n\n首先是控制权。操作系统会提供接口，让一个进程观察并控制另一个进程，Linux 上是 ptrace 系统调用，可以读写对方的内存和寄存器。虚拟机和解释型语言则往往由运行时自己提供调试接口。\n\n其次是对照表。CPU 只认识地址，要显示源码行和变量名，得靠编译器写入的调试信息，DWARF 是 Unix 类系统上常用的格式。所以用 GCC 编译时要加 -g 选项。优化级别较高时，变量可能被消除，代码次序也会改变，单步执行时看起来会来回跳。\n\n## 区分\n\n调试器是程序，“调试”是查找并修正错误的活动，后者还包括读日志、写测试、缩小复现范围。编辑器里的调试按钮通常只是界面，真正工作的是后端调试器，两者可以通过调试适配器协议（DAP）连接。性能分析器回答“慢在哪里”，也不属于调试器。\n\n## 参考\n\n- [GDB 手册：Summary of GDB](https://sourceware.org/gdb/current/onlinedocs/gdb.html/Summary.html)\n- [Linux 手册页：ptrace(2)](https://man7.org/linux/man-pages/man2/ptrace.2.html)\n- [GDB 手册：Compiling for Debugging](https://sourceware.org/gdb/current/onlinedocs/gdb.html/Compilation.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 5,
+  "abstraction_level": "application_tool",
+  "popular": 54
+}

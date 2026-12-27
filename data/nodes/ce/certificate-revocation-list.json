@@ -1,0 +1,47 @@
+{
+  "id": "certificate-revocation-list",
+  "name": "Certificate Revocation List",
+  "abbreviation": "CRL",
+  "aliases": [
+    "证书吊销列表",
+    "证书撤销列表",
+    "CRL"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cryptography-pki-ecosystem"
+  ],
+  "domains": [
+    "cryptography",
+    "security"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "pki",
+      "context": "公钥基础设施用它公布哪些证书在到期前已经作废。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "digital-signature",
+      "context": "列表由签发者签名，使用者据此确认内容未被篡改。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "ocsp",
+      "context": "两种吊销查询方式：CRL 要下载整份名单，OCSP 逐张在线询问。"
+    }
+  ],
+  "summary": "由证书颁发机构签名发布的名单，列出到期前已作废的证书。",
+  "description": "证书签发时就写死了有效期，但私钥可能中途泄露，域名也可能易主。证书吊销列表解决“还没到期却不该再信”的问题：颁发机构定期发布一份带签名的名单，验证方查到证书在名单上就应拒绝。\n\n## 名单里有什么\n\nRFC 5280 规定，每个条目以证书序列号标识，并附吊销日期，还可以注明原因。列表本身带有签发时间，以及 nextUpdate 字段，表示下一份最迟何时发布。完整列表收录范围内所有未到期的已吊销证书；增量列表（delta CRL）只记录相对某份基准列表的变化，用来减少传输量。\n\n## 为什么一度被冷落，又重新受重视\n\n大型颁发机构的名单可能很大，为核对一张证书而下载整份名单既慢又浪费，于是出现了逐张查询的 OCSP。但 OCSP 会让颁发机构知道谁在访问哪个网站，响应服务一旦不可用，多数浏览器又会当作未吊销放行。后来浏览器厂商改为集中下载各家 CRL，压缩后推送给用户，例如 Firefox 的 CRLite 和 Chrome 的 CRLSets。Let's Encrypt 也在 2024 年底公布了停用 OCSP、只保留 CRL 的时间表。\n\n名单有发布周期，因此吊销并非即时生效。到期的证书不必继续列入，因为它本来就通不过有效期检查。\n\n## 参考\n\n- [RFC 5280：互联网 X.509 证书与 CRL 规范](https://www.rfc-editor.org/rfc/rfc5280.html)\n- [Let's Encrypt：A New Life for Certificate Revocation Lists](https://letsencrypt.org/2022/09/07/new-life-for-crls)\n- [Let's Encrypt：Ending OCSP Support in 2025](https://letsencrypt.org/2024/12/05/ending-ocsp)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "application_tool",
+  "popular": 34
+}

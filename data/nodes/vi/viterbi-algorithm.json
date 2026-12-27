@@ -1,0 +1,39 @@
+{
+  "id": "viterbi-algorithm",
+  "name": "Viterbi Algorithm",
+  "aliases": [
+    "维特比算法",
+    "Viterbi 算法",
+    "维特比译码",
+    "Viterbi Decoding"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science",
+    "mobile-network-ecosystem"
+  ],
+  "domains": [
+    "natural-language-processing",
+    "information-theory",
+    "data-structures-and-algorithms"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "algorithm"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dynamic-programming",
+      "context": "每个时刻对每个状态只保留到达它的最优路径，以重叠子问题的解递推到终点。"
+    }
+  ],
+  "summary": "用动态规划在网格图中找出整体最优状态序列的算法。",
+  "description": "只看到一串观测，想推断背后最可能的那串隐藏状态，逐一枚举会随长度指数增长。维特比算法利用一个事实来避免枚举：如果两条路径在某一时刻汇合到同一状态，以后的代价完全相同，那么当下较差的一条可以直接丢掉。\n\n## 步骤\n\n按时间从左到右填表，每格记录“到达该状态的最佳得分”以及它来自哪个前驱；到终点后沿指针往回走，即得整条路径。有 N 个状态、T 个时刻时，时间约为 `N²·T`。\n\n## 两种常见语境\n\n- 通信：安德鲁·维特比 1967 年发表该算法，原意是推导卷积码的错误概率界。他当时并未意识到它是最优的，后来由 Forney 指出这等于在网格图上求最短路，因而就是最大似然译码。卫星通信和第二代移动通信随后都采用了它。\n- 语言与语音：在隐马尔可夫模型中，它把词序列解码为词性序列，或把声学特征解码为音素；中文分词中识别未登录词也用到同样的过程。\n\n## 容易混淆\n\n它求的是“整体最可能的一条序列”，不是“每个位置各自最可能的状态”，两者的答案可能不同。前向算法与它结构几乎一样，只是把取最大换成求和，得到的是观测的总概率。束搜索只保留有限个候选，速度更快，但不保证最优。\n\n## 参考\n\n- [Forney：The Viterbi Algorithm: A Personal History](https://arxiv.org/abs/cs/0504020)\n- [Jurafsky 与 Martin：Hidden Markov Models（附录 A）](https://web.stanford.edu/~jurafsky/slp3/A.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 34
+}

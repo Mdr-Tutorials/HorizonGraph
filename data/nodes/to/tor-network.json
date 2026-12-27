@@ -1,0 +1,57 @@
+{
+  "id": "tor-network",
+  "name": "Tor",
+  "aliases": [
+    "洋葱路由网络",
+    "Tor 匿名网络",
+    "洋葱网络",
+    "Tor 网络",
+    "The Onion Router",
+    "The Onion Routing"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "cybersecurity-ecosystem",
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "networking",
+    "security",
+    "privacy-and-compliance"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "security-and-network-tool"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "tls",
+      "context": "中继之间、客户端与首个中继之间的通道都用 TLS 加密。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "socks",
+      "context": "客户端在本机提供 SOCKS 代理接口，应用经它把 TCP 连接送进匿名网络。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "forward-secrecy",
+      "context": "逐跳协商临时密钥，中继日后被攻破也解不开此前录下的流量。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "vpn",
+      "context": "同为隐藏来源地址的手段，但 VPN 把信任集中在一家服务商，Tor 把它拆给多个中继。"
+    }
+  ],
+  "summary": "由志愿者中继组成的匿名通信网络，用多层加密隐藏谁在访问谁。",
+  "description": "HTTPS 能让旁人看不懂内容，却遮不住“谁在和谁通信”。Tor 想解决的正是后一个问题。客户端从公开的中继名单里选出一条路径，通常是三跳，再给数据包上对应的几层加密，每个中继只能剥开自己那一层，如同剥洋葱。\n\n## 谁知道什么\n\n入口中继看得到用户地址，却不知道目的地；出口中继看得到目的地，却不知道用户是谁；中间那一跳两样都不知道。中继名单由少数半可信的目录权威服务器签名发布。网站也可以藏在网络内部，成为洋葱服务，这样连服务器的位置也不公开。\n\n洋葱路由的研究始于 20 世纪 90 年代中期的美国海军研究实验室，Tor 网络在 2002 年 10 月首次部署，代码以自由软件许可发布；2006 年成立的非营利组织 Tor Project 负责后续开发，Tor 浏览器也出自该组织。\n\n## 不能保证什么\n\n- 设计论文明确说明，它无法完全抵御同时观察两端流量的时序关联分析。\n- 出口到网站这一段若用明文 HTTP，出口中继能读到内容，仍需 HTTPS。\n- 它不掩盖“正在使用 Tor”这件事，本地运营商可以看出来。\n- 登录实名账号、浏览器泄露特征，都会让匿名失效。\n\n它也不等于“暗网”：洋葱服务只是其中一项功能，多数人用它访问的是普通网站。数据中心里写作 ToR 的是机架顶部交换机，与此无关。各地对这类工具的法律规定不同，使用前应自行了解。\n\n## 参考\n\n- [Tor Project：项目历史（EFF 镜像）](https://tor.eff.org/about/)\n- [USENIX Security 2004：Tor 设计论文全文](https://www.usenix.org/legacy/publications/library/proceedings/sec04/tech/full_papers/dingledine/dingledine_html/index.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.torproject.org",
+  "abstraction_level": "application_tool",
+  "popular": 58
+}

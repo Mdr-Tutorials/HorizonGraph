@@ -1,0 +1,49 @@
+{
+  "id": "git-branch",
+  "name": "Git Branch",
+  "aliases": [
+    "Git 分支",
+    "Git Branching"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "git-ecosystem"
+  ],
+  "domains": [
+    "devops"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "version-control-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "git",
+      "context": "分支以引用的形式保存在 Git 仓库中，由 Git 的提交与切换操作移动。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "git-object-model",
+      "context": "分支引用记录一个提交对象的标识，历史则沿提交的父指针回溯得到。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "git-rebase",
+      "context": "变基是把一条分支的提交改接到另一处，先要明白分支只是提交的指针。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "merge-conflict",
+      "context": "冲突出现在合并分支之时，先要明白两条分支如何从共同祖先分叉。"
+    }
+  ],
+  "summary": "指向某个提交、随新提交自动前移的轻量指针，用来并行推进多条开发线。",
+  "description": "Git 分支让多条开发线并行：一条修复线上缺陷，另一条开发新功能，互不干扰，完成后再合并。它在实现上很简单，只是一个可移动的指针，指向某次提交。\n\n## 工作原理\n\nGit 的每次提交都保存一份项目快照，并记录自己的父提交。分支引用里只存一个提交的标识，“这条分支的历史”就是从该提交沿父指针一路往回走能到达的全部提交。因此新建分支几乎不花时间，不会复制任何文件。\n\n特殊指针 `HEAD` 表示当前所在的分支。执行 `git commit` 时，新提交以当前提交为父，然后当前分支的指针前移一步，其他分支不动。执行 `git switch` 时，`HEAD` 改指另一条分支，工作目录中的文件也换成那条分支的快照。\n\n## 常见误解\n\n- 分支不是目录副本。在一些集中式系统里，开分支意味着复制一份目录，Git 不是这样。\n- 分支不“拥有”提交，同一个提交可以同时属于多条分支。删除分支只是删掉指针；如果其上的提交还没有合并，就可能变得难以找回。\n- 默认分支 `master` 或 `main` 没有特殊能力，只是初始化时起的名字，其重要性来自团队约定。\n\n直接切换到某个提交而不是分支时，会进入“分离头指针”状态。此时新做的提交不属于任何分支，想保留就应立刻为它建一条分支。\n\n## 参考\n\n- [Pro Git：Branches in a Nutshell](https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell)\n- [Git 官方术语表](https://git-scm.com/docs/gitglossary)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 5,
+  "abstraction_level": "application_tool",
+  "popular": 48
+}

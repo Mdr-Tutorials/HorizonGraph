@@ -1,0 +1,49 @@
+{
+  "id": "sstable",
+  "name": "Sorted String Table",
+  "abbreviation": "SSTable",
+  "display_primary": "SSTable",
+  "display_secondary": "排序字符串表",
+  "aliases": [
+    "排序字符串表",
+    "有序字符串表",
+    "SSTable",
+    "SST 文件"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "domains": [
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "data-structure"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "binary-search",
+      "context": "先在载入内存的块索引中二分定位，再读取对应的那个数据块。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "bloom-filter",
+      "context": "可附带过滤器，在读盘之前排除肯定不存在的键。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "lsm-compaction",
+      "context": "压实的输入与输出都是不可变的有序文件，需先了解 SSTable 的结构。"
+    }
+  ],
+  "summary": "按键排序、写成后不再修改的键值文件结构。",
+  "description": "把键值对随机写进磁盘上的不同位置很慢，顺序写则快得多。SSTable 的做法是：一批数据先在内存中排好序，再一次性写成文件，之后不再改动。Google 的 Bigtable 论文把它描述为持久、有序、不可变的键值映射，键和值都是任意字节串。\n\n## 内部布局\n\n文件由一系列数据块组成，Bigtable 中每块通常为 64 KB。末尾的块索引记录各块的键范围，打开文件时载入内存。查一个键，先在索引里二分找到所在的块，再读这一块，一次磁盘寻道就够。键是有序的，所以按范围扫描也很高效。LevelDB 的格式还可以在文件中附带过滤器块，用来提前排除不存在的键。\n\n## 不能改，怎么更新和删除\n\n更新会写入一条较新的记录，删除则写入一个删除标记，旧值仍留在旧文件里。读取时要由新到旧查找，后台任务再把多个文件归并成新文件，清掉过期内容，这叫压实。不可变也带来好处：读取者不必担心文件被中途改写，无需为此加锁。\n\n## 与 LSM 树的关系\n\nSSTable 只是单个文件的结构。LSM 树是更大的一套方案，包括内存表、预写日志、多层 SSTable 和压实策略。两者常被混着说，但不是同一概念。B+ 树索引则选择就地更新页面，读写的取舍不同。\n\n## 参考\n\n- [Google：Bigtable 论文（OSDI 2006）](https://static.googleusercontent.com/media/research.google.com/en//archive/bigtable-osdi06.pdf)\n- [LevelDB：Table format](https://github.com/google/leveldb/blob/main/doc/table_format.md)\n- [LevelDB：实现说明（层级与压实）](https://github.com/google/leveldb/blob/main/doc/impl.md)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "framework_library",
+  "popular": 26
+}

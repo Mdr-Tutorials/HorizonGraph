@@ -166,6 +166,84 @@
       "relation_type": "implements",
       "target_id": "monotonic-clock",
       "context": "内核基于所选硬件时钟源维护 CLOCK_MONOTONIC，并经 clock_gettime 向用户态提供不倒退的时间。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "process-control-block",
+      "context": "以 task_struct 结构记录每个任务的状态、标识、地址空间与打开文件等信息。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "virtual-file-system",
+      "context": "以超级块、inode、dentry 和 file 对象及其操作表接入多种文件系统。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "paravirtualization",
+      "context": "pv_ops 把底层敏感操作抽象为可替换的函数，使同一内核镜像适配裸机与多种虚拟机监控器。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "watchdog-timer",
+      "context": "内核的看门狗驱动框架通过 /dev/watchdog 让用户态进程定期喂狗。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "aslr",
+      "context": "按 randomize_va_space 的设置随机化用户进程的栈、mmap 基址和堆，并可随机化内核自身的位置。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "disk-scheduling",
+      "context": "块层提供 mq-deadline、BFQ、Kyber 等可按设备切换的 I/O 调度器。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "loadable-kernel-module"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "procfs"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "fault-injection",
+      "context": "内置故障注入设施，可让内存分配、磁盘读写等操作按配置失败。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "device-tree",
+      "context": "在 Arm、RISC-V 等平台启动时读取设备树，据此识别机型并创建设备、匹配驱动。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "earliest-deadline-first",
+      "context": "SCHED_DEADLINE 调度类先用 CBS 算法确定截止时间，再按 EDF 选择任务。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "buddy-memory-allocation",
+      "context": "物理页分配器按伙伴算法管理各阶连续空闲页。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "slab-allocator",
+      "context": "内核用 SLUB 为频繁创建和释放的小对象提供缓存。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "lz4",
+      "context": "SquashFS 等文件系统可选用 LZ4 压缩文件数据、inode 与目录。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "developer-certificate-of-origin",
+      "context": "要求每个补丁带有 Signed-off-by 行，以此确认提交者有权贡献该代码。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "contributor-covenant",
+      "context": "内核社区的行为准则改编自贡献者公约 1.4 版，并另附解释文件。"
     }
   ],
   "summary": "提供进程、内存、文件、设备与网络机制的 Linux 内核。",

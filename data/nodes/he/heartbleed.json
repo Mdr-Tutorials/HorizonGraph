@@ -1,0 +1,40 @@
+{
+  "id": "heartbleed",
+  "name": "Heartbleed",
+  "aliases": [
+    "心脏滴血漏洞",
+    "心脏出血漏洞",
+    "心血漏洞",
+    "CVE-2014-0160",
+    "Heartbleed Bug"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "cryptography-pki-ecosystem",
+    "cybersecurity-ecosystem"
+  ],
+  "domains": [
+    "security",
+    "cryptography"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-security-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "security-vulnerability",
+      "context": "OpenSSL 心跳处理代码缺少边界检查而形成的一个具体漏洞，编号 CVE-2014-0160。"
+    }
+  ],
+  "summary": "2014 年公开的 OpenSSL 越界读漏洞，可泄露通信对端的内存内容。",
+  "description": "Heartbleed 是 OpenSSL 中的一个越界读漏洞，编号 CVE-2014-0160，2014 年 4 月 7 日公开。攻击者无需登录，也无需身处通信链路之中，就能一次次读出对方进程内存里的片段，其中可能有私钥、会话信息和用户口令。\n\n## 一次说谎的心跳\n\nTLS 有一个心跳扩展，用来确认连接仍然存活：一方发来一段数据并注明长度，另一方原样送回。有漏洞的 OpenSSL 没有核对声称的长度与实际收到的数据是否相符。攻击者只发几个字节却声称有数万字节，对方便把缓冲区后面的内存一并寄回，每次最多约 64 KB，并且可以反复请求。\n\n## 是实现缺陷，不是协议缺陷\n\n定义心跳扩展的 RFC 6520 明确要求：声称的长度过大时，必须丢弃该消息。协议没有错，错在代码漏了这一步检查。因此受影响的是 OpenSSL 1.0.1 至 1.0.1f 以及 1.0.2 测试版，1.0.0 和 0.9.8 分支不受影响，1.0.1g 完成修复。\n\n## 为什么升级还不够\n\n这种读取不会在日志中留下异常，受害者难以确认是否已被攻击。补丁只能堵住以后，不能收回已经泄露的私钥，所以还要更换密钥、吊销并重新签发证书，再请用户修改口令。前向保密能使过去录下的流量不至于因私钥泄露而被解开。\n\n该漏洞由 Google 的 Neel Mehta 与芬兰公司 Codenomicon 的团队各自独立发现。它留下的教训很朴素：来自对方的长度字段不可直接相信。\n\n## 参考\n\n- [OpenSSL 安全公告（2014-04-07）](https://openssl-library.org/news/secadv/20140407.txt)\n- [Heartbleed 官方说明页](https://heartbleed.com/)\n- [RFC 6520：TLS/DTLS 心跳扩展](https://datatracker.ietf.org/doc/html/rfc6520)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://heartbleed.com/",
+  "abstraction_level": "framework_library",
+  "popular": 56
+}

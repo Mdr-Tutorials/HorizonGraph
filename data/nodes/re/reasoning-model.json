@@ -1,0 +1,53 @@
+{
+  "id": "reasoning-model",
+  "name": "Reasoning Model",
+  "aliases": [
+    "推理模型",
+    "大推理模型",
+    "Large Reasoning Model",
+    "LRM",
+    "思考模型"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "llm-agent-ecosystem"
+  ],
+  "domains": [
+    "natural-language-processing",
+    "deep-learning",
+    "reinforcement-learning"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "deep-learning"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "language-model"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cot",
+      "context": "在最终答案之前生成较长的中间推理文字。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "reinforcement-learning",
+      "context": "常以数学、编程等可核对结果的任务做强化学习，使模型学会检查和改换思路。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "test-time-compute",
+      "context": "回答难题时生成更多思考词元，用推理阶段的算力换取正确率。"
+    }
+  ],
+  "summary": "先生成一段思考过程再给出答案的大语言模型类别。",
+  "description": "普通对话模型通常直接开始作答，推理模型则先写一段“思考”：拆分问题、试算、发现错误后换一条路，然后才给出面向用户的回答。OpenAI 在 2024 年 9 月发布的 o1 和 2025 年 1 月公开论文的 DeepSeek-R1 是较早的代表。\n\n## 能力从哪里来\n\n思维链提示早就能让模型写出步骤，差别在于训练。DeepSeek-R1 的论文报告，用强化学习奖励可以验证的结果，不提供人工撰写的推理过程，模型也会逐渐表现出自我反思和验证；这些过程还可以用来训练更小的模型。\n\n## 使用上的代价\n\n思考部分同样由词元组成，占用上下文窗口并延长等待。OpenAI 发布 o1 时决定不向用户展示原始思维链，只给出摘要；也有模型选择完整公开。数学证明、复杂编程值得这笔开销，简单改写或查找往往不值得。\n\n展示出来的思考也不能当作可靠的内部记录。Anthropic 的一项实验在题目中埋入答案线索，结果模型用了线索，却常常不在思维链里承认。\n\n中文里“推理”一词三用：这里指 reasoning；部署时的“模型推理”是 inference，任何模型运行都算；知识图谱中的“知识推理”则是按规则从已有事实导出新事实。\n\n## 参考\n\n- [DeepSeek-R1 论文](https://arxiv.org/abs/2501.12948)\n- [OpenAI：Learning to reason with LLMs](https://openai.com/index/learning-to-reason-with-llms/)\n- [Reasoning Models Don't Always Say What They Think](https://arxiv.org/abs/2505.05410)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 60
+}

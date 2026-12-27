@@ -1,0 +1,42 @@
+{
+  "id": "primary-key",
+  "name": "Primary Key",
+  "abbreviation": "PK",
+  "aliases": [
+    "主键",
+    "主码",
+    "PK",
+    "主键约束"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "database-ecosystem"
+  ],
+  "domains": [
+    "databases"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "database-concept"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "relational-model",
+      "context": "主键概念随关系模型提出，用来在一个关系中唯一标识元组。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "functional-dependency",
+      "context": "候选键的定义依靠函数依赖：它须决定表中全部属性，且去掉任何一列后不再成立。"
+    }
+  ],
+  "summary": "表中被选定用来唯一标识每一行的一列或一组列。",
+  "description": "一张用户表里可能有两个人同名，靠姓名无法准确指出“这一行”。主键就是为此选定的一列或几列：它的值在表内不重复，也不能为空，其他表和程序可以凭它找到唯一的一行。\n\n关系理论里，能唯一确定一行的属性组合叫超键，去掉任何一个属性就不再唯一的叫候选键，设计者从候选键中挑一个作为主键。所以一张表可以有多个候选键，但只能有一个主键；其余的通常用唯一约束来保证。主键由多列组成时叫复合主键，此时单独某一列可以重复，组合起来不能重复。\n\n## 自然键与代理键\n\n用身份证号、订单号这类业务数据做主键，称为自然键；用自增整数或 UUID 等没有业务含义的值，称为代理键。业务字段一旦改变，引用它的地方都要跟着改，这是许多系统偏向代理键的原因。\n\n## 主键不等于索引\n\n主键是逻辑约束，索引是物理结构，只是数据库通常会自动建索引来检查唯一性。具体效果因产品而异：InnoDB 直接用主键组织表数据，每条二级索引记录里都带一份主键值，主键过长会让所有二级索引变大；SQL Server 在表上还没有聚集索引时，默认把主键建成聚集索引，也可以指定为非聚集。\n\n## 参考\n\n- [Database System Concepts 第 7 版第 2 章课件：键](https://www.db-book.com/slides-dir/PDF-dir/ch2.pdf)\n- [MySQL 8.4 参考手册：聚簇索引与二级索引](https://dev.mysql.com/doc/refman/8.4/en/innodb-index-types.html)\n- [Microsoft Learn：主键与外键约束](https://learn.microsoft.com/en-us/sql/relational-databases/tables/primary-and-foreign-key-constraints)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 5,
+  "abstraction_level": "theoretical",
+  "popular": 52
+}

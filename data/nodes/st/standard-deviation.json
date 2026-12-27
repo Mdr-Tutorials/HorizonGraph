@@ -1,0 +1,37 @@
+{
+  "id": "standard-deviation",
+  "name": "Standard Deviation",
+  "aliases": [
+    "标准差",
+    "标准偏差",
+    "SD"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "statistics",
+    "mathematics"
+  ],
+  "abbreviation": "SD",
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "mathematical-foundations"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "statistical-variance",
+      "context": "对方差开平方得到标准差，使离散程度回到原数据的单位。"
+    }
+  ],
+  "summary": "方差的平方根，以原数据的单位表示数据的离散程度。",
+  "description": "两组考试成绩的平均分都是 75，一组集中在 70 到 80，另一组从 40 散到 100，只看均值分不出差别。标准差衡量数据围绕均值散开的程度：先求各值与均值之差的平方，取平均得到方差，再开平方。开方这一步让结果恢复原来的单位，因此比方差更便于直接解读。\n\n## 分母是 n 还是 n−1\n\n若手头数据就是要描述的全体，分母用 n。若数据是从更大总体抽出的样本，通常用 n−1，这一修正使方差的估计无偏，但开方后的标准差仍略有偏差。软件默认值并不一致，NumPy 的 `std` 默认除以 n，需要样本标准差时应设 `ddof=1`。\n\n## 与标准误的区别\n\n标准差描述单个观测值有多分散，样本增多时不会系统性变小。标准误描述样本均值这个估计有多不稳定，等于标准差除以样本量的平方根，随样本增多而下降。论文里只写“均值 ± 某数”而不说明是哪一种，读者便无从判断。\n\n## 局限\n\n“约 95% 的数据落在两个标准差内”依据的是正态分布，偏斜数据不能照搬。平方运算会放大离群值的影响，厚尾数据可以改用四分位距或中位数绝对偏差。\n\n## 参考\n\n- [NIST/SEMATECH 手册：Measures of Scale](https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm)\n- [Altman 与 Bland：Standard deviations and standard errors（BMJ，2005）](https://pmc.ncbi.nlm.nih.gov/articles/PMC1255808/)\n- [NumPy 文档：numpy.std](https://numpy.org/doc/stable/reference/generated/numpy.std.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 74
+}

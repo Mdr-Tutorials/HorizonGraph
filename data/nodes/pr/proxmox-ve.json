@@ -1,0 +1,50 @@
+{
+  "id": "proxmox-ve",
+  "name": "Proxmox Virtual Environment",
+  "abbreviation": "PVE",
+  "aliases": [
+    "Proxmox VE 虚拟化平台",
+    "Proxmox VE",
+    "PVE"
+  ],
+  "type": "product",
+  "ecosystems": [
+    "virtualization-ecosystem",
+    "linux-gnu-ecosystem"
+  ],
+  "domains": [
+    "virtualization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "cloud-and-infra-service"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "kvm"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "lxc"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "debian"
+    },
+    {
+      "relation_type": "competes_with",
+      "target_id": "vmware-vsphere",
+      "context": "同为带集群、迁移和高可用能力的服务器虚拟化平台，Proxmox VE 还提供 ESXi 客体导入。"
+    }
+  ],
+  "summary": "基于 Debian 的开源服务器虚拟化平台，统一管理虚拟机与容器。",
+  "description": "Proxmox VE 是安装在物理服务器上的虚拟化平台，以 Debian GNU/Linux 为基础，源代码按 AGPLv3 发布。它把两种技术放进同一套界面：用 KVM 运行完整虚拟机，用 LXC 运行共享宿主内核的系统容器。\n\n## 解决什么问题\n\n单独使用 KVM 时，存储、网络、备份、集群都要自己拼装。Proxmox VE 把这些做成随安装包提供的整体，既能在一台机器上使用，也能把多台机器组成集群，日常操作可以在网页、命令行或 REST API 中完成。\n\n## 集群设计\n\n集群采用多主结构，任何节点都能管理全部节点，不需要单独的管理服务器。配置保存在专用的集群文件系统 pmxcfs 中，由 Corosync 实时复制到各节点。高可用管理器发现节点失效后，会在健康节点上重启受影响的虚拟机和容器。虚拟机磁盘可以放在本地目录、ZFS、LVM，也可以放在 NFS、iSCSI 或 Ceph 上；使用共享存储时便于在线迁移。\n\n## 容易混淆的地方\n\n- 它不是新的虚拟机监控器，执行客体代码的仍是 KVM。\n- 高可用靠的是故障后重启，应用会经历一次中断，不等于零停机。\n- Proxmox Backup Server 是另一个配套产品，内置的 vzdump 已能完成基本备份。\n\n## 参考\n\n- [Proxmox VE 管理指南](https://pve.proxmox.com/pve-docs/pve-admin-guide.html)\n- [Proxmox VE 产品页](https://www.proxmox.com/en/products/proxmox-virtual-environment/overview)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.proxmox.com/en/products/proxmox-virtual-environment/overview",
+  "abstraction_level": "application_tool",
+  "popular": 42
+}

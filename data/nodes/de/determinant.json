@@ -1,0 +1,39 @@
+{
+  "id": "determinant",
+  "name": "Determinant",
+  "aliases": [
+    "行列式"
+  ],
+  "type": "concept",
+  "domains": [
+    "mathematics"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "mathematical-foundations"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "linear-algebra"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "gaussian-elimination",
+      "context": "数值软件先把方阵做 LU 分解，再由对角元之积和行交换符号得到结果。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "matrix-mathematics",
+      "context": "只对方阵定义，把整个矩阵映射为一个数。"
+    }
+  ],
+  "summary": "方阵对应的一个数，表示线性变换对有向体积的缩放。",
+  "description": "把平面上的单位正方形交给一个 2×2 矩阵变换，它会变成平行四边形。新面积与原面积之比就是行列式的绝对值；符号为负，表示图形像照镜子一样翻转了朝向。三维对应体积，更高维依此类推。\n\n由此可以理解它最常用的性质。行列式为 0，意味着空间被压扁到更低的维度，不同的点落到了一起，变换无法撤销，矩阵也就不可逆；不为 0 时，以该矩阵为系数的线性方程组恰有一个解。两个变换先后作用，缩放倍数相乘，所以 det(AB) = det(A)·det(B)。非方阵没有行列式。\n\n## 定义式不是算法\n\n2 阶行列式是 ad − bc，更高阶可按行展开。但直接展开的项数随阶数以阶乘增长，实际程序不会这样算。NumPy 的 `det` 先做 LU 分解，再将对角元相乘；矩阵较大时乘积可能上溢或下溢，文档建议改用 `slogdet` 分别返回符号和对数绝对值。\n\n## 用错的地方\n\n“行列式很小”不等于“接近奇异”。100 阶矩阵 0.1·I 的行列式是 10 的 −100 次方，但求逆毫无困难。判断方程组对误差是否敏感应看条件数。求解方程组也不必借助克拉默法则，直接分解更省时。\n\n## 参考\n\n- [MIT 18.06 第 20 讲：Cramer’s rule, inverse matrix, and volume](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-20-cramers-rule-inverse-matrix-and-volume/)\n- [MathWorld：Determinant](https://mathworld.wolfram.com/Determinant.html)\n- [NumPy：numpy.linalg.det](https://numpy.org/doc/stable/reference/generated/numpy.linalg.det.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 46
+}

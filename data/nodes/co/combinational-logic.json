@@ -1,0 +1,56 @@
+{
+  "id": "combinational-logic",
+  "name": "Combinational Logic",
+  "aliases": [
+    "组合逻辑",
+    "组合逻辑电路",
+    "组合电路",
+    "Combinational Circuit"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "hardware_iot"
+  ],
+  "domains": [
+    "digital-design"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "digital-design-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "digital-circuit",
+      "context": "是数字电路中不含存储元件的一类，与带有记忆的时序逻辑相对。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "logic-gate",
+      "context": "由逻辑门无环连接而成，输入变化逐级传到输出。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "boolean-algebra",
+      "context": "用布尔表达式描述每个输出，并据此化简电路。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "karnaugh-map",
+      "context": "先会把组合逻辑写成真值表和与或式，才能理解卡诺图在化简什么。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "critical-path-digital",
+      "context": "关键路径的延迟主要来自两级寄存器之间的组合逻辑，需先明白组合电路的传播延迟。"
+    }
+  ],
+  "summary": "输出只由当前输入决定、不保存历史状态的数字电路。",
+  "description": "组合逻辑是没有记忆的数字电路：给定一组输入，等待一段传播延迟之后，输出就是确定的，与之前输入过什么无关。因此它的功能可以用一张真值表完整描述，也可以写成布尔表达式。加法器、多路选择器、译码器、比较器都属于这一类。\n\n## 从功能到电路\n\n最直接的办法是列出真值表，把输出为 1 的每一行写成一个“与”项，再把它们“或”起来，称为与或式。这样得到的电路正确但往往不够精简，还可以用布尔代数、卡诺图或综合工具化简。逻辑门之间不能形成环路，否则输出可能反过来影响输入，电路就不再是组合逻辑。\n\n## 延迟与毛刺\n\n各条路径长短不一，输入变化后输出可能先出现短暂的错误电平，称为毛刺。整块电路的传播延迟由最长的那条路径决定。同步设计只在时钟边沿采样，等输出稳定后才取值，因此能容忍毛刺，不过多余的翻转仍会消耗功率。\n\n## 与时序逻辑对照\n\n按一下开灯、再按一下关灯的按钮，单靠组合逻辑做不出来，因为相同的输入要产生不同结果，电路必须记得灯现在的状态。加入触发器等存储元件后，就成了时序逻辑：输出取决于输入和已保存的状态。实际的处理器由两者交替组成，寄存器保存状态，组合逻辑计算下一个状态。\n\n这里的“组合”与研究计数的组合数学没有关系。\n\n## 参考\n\n- [MIT 6.004：4.1 组合逻辑讲义](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c4/c4s1/)\n- [MIT 6.004：5.1 时序逻辑讲义（与组合逻辑对比）](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s1/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 5,
+  "abstraction_level": "hardware",
+  "popular": 44
+}

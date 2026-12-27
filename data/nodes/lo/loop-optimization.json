@@ -1,0 +1,51 @@
+{
+  "id": "loop-optimization",
+  "name": "Loop Optimization",
+  "aliases": [
+    "循环优化",
+    "循环变换"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "llvm-ecosystem",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "compilers",
+    "high-performance-computing"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "compiler-mechanism"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "dominator-tree",
+      "context": "借助支配关系从控制流图中识别自然循环及其入口。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "principle-of-locality",
+      "context": "循环交换与分块通过调整访问次序改善数据的局部性。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "alias-analysis",
+      "context": "移动或重排循环内的读写之前，要确认它们不会访问同一位置。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "polyhedral-model",
+      "context": "部分编译器用它统一描述、组合循环变换并检查合法性，如 LLVM 的 Polly。"
+    }
+  ],
+  "summary": "针对循环结构减少重复计算、改善访存次序的一类编译优化。",
+  "description": "程序的大部分时间常常花在少数循环里，循环体中省下的一条指令会随迭代次数成倍放大。循环优化是一组变换的统称，它们目标各异，前提都是不改变程序结果。\n\n## 常见变换\n\n**不变代码外提**：某个表达式在每次迭代中结果都相同，就把它移到循环之前只算一次。\n\n**展开**：把循环体复制若干份，减少跳转与计数的次数，也为后续调度和向量化提供更多材料。代价是代码变大，GCC 文档明确提示它未必会让程序更快。\n\n**交换**：调换嵌套循环的内外层次序。对按行存放的矩阵做乘法时，把三层循环由 i、j、k 改为 i、k、j，最内层就会连续访问内存。\n\n**分块**：又称 tiling，把大范围的遍历切成小块，使一块数据在被挤出缓存之前尽可能多用几次。\n\n## 能不能变\n\n编译器需要先识别循环，再检查迭代之间的依赖。如果后一次迭代要用到前一次写入的值，随意调换次序就会出错。指针可能重叠、循环中调用未知函数，都会让编译器趋于保守。多面体模型提供了一种统一描述并组合这些变换的数学方法。\n\n不要把“循环不变代码”和“循环不变式”弄混：前者是可以搬到循环外的计算，后者是用来证明循环正确性的逻辑断言。\n\n## 参考\n\n- [GCC：优化选项](https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html)\n- [LLVM：分析与变换趟](https://llvm.org/docs/Passes.html)\n- [LLVM：循环术语](https://llvm.org/docs/LoopTerminology.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "runtime_vm",
+  "popular": 28
+}

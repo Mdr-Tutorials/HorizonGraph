@@ -1,0 +1,57 @@
+{
+  "id": "volte",
+  "name": "Voice over LTE",
+  "aliases": [
+    "LTE 语音承载",
+    "VoLTE",
+    "VoLTE 高清语音"
+  ],
+  "abbreviation": "VoLTE",
+  "type": "concept",
+  "ecosystems": [
+    "mobile-network-ecosystem"
+  ],
+  "domains": [
+    "telecommunications",
+    "networking"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "telecommunications-concept"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "voip",
+      "context": "同样把语音装进 IP 分组，但由运营商网络提供专用承载和服务质量保障。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "lte",
+      "context": "语音分组经 LTE 无线接入和演进分组核心网传送，信令与媒体走不同承载。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "rtp",
+      "context": "编码后的语音帧封装为 RTP 载荷传输，编码速率也可在其中协商调整。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "ip-multimedia-subsystem",
+      "context": "语音会话的注册与呼叫控制由 IMS 完成，LTE 只提供 IP 承载。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "gsma",
+      "context": "GSMA 的 IR.92 文件规定了 LTE 语音与短信所需的 IMS 配置，供运营商和终端互通。"
+    }
+  ],
+  "summary": "在 LTE 网络上通过 IMS 提供运营商语音通话的方案。",
+  "description": "2G 和 3G 用电路交换打电话，LTE 却只有分组网络，没有为通话保留的电路。早期 4G 手机来电时，往往要退回旧网络接听。VoLTE 让语音也走 LTE：声音编码后变成 IP 分组，通话的注册、呼叫和挂断由 IP 多媒体子系统（IMS）处理。\n\n## 与网络电话应用的差别\n\n两者都是 IP 语音，但 VoLTE 使用手机号码和系统自带的拨号界面，并由网络建立专门的承载。按 GSMA 的 IR.92 规范，IMS 信令走 QCI 5 的默认承载，语音走 QCI 1 的专用承载，后者属于保证比特率的承载。\n\nIR.92 还统一了各方必须实现的功能，例如头压缩和宽带语音编码 AMR-WB；若提供超宽带语音，则须支持 EVS。没有这样的共同配置，不同厂商的手机和网络就很难互通。\n\n## 覆盖与回退\n\n通话能否使用 VoLTE，取决于手机、运营商配置和所在位置的覆盖。运营商如需兼容旧网络，可以另外支持与电路交换并存的功能；旧网络关停后，不支持 VoLTE 的手机可能无法通话。\n\n## VoNR\n\nVoNR 是 5G 上的对应方案，语音改经 NR 接入和 5G 核心网，仍由 IMS 控制，相关配置见 GSMA 的 NG.114。网络若尚未启用 VoNR，可以让手机在通话时回落到 4G，即 EPS 回落。所以手机显示 5G，通话未必由 5G 承载。\n\n## 参考\n\n- [GSMA IR.92 v24.0：IMS Profile for Voice and SMS](https://www.gsma.com/newsroom/wp-content/uploads/IR.92-v24.0.pdf)\n- [GSMA NG.114 v11.0：IMS Profile for Voice, Video and Messaging over 5GS](https://www.gsma.com/newsroom/wp-content/uploads/NG.114-v11.0.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 52
+}

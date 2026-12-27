@@ -1,0 +1,48 @@
+{
+  "id": "rtsp",
+  "name": "Real-Time Streaming Protocol",
+  "abbreviation": "RTSP",
+  "aliases": [
+    "实时流传输协议",
+    "实时流协议",
+    "RTSP 协议"
+  ],
+  "type": "protocol",
+  "ecosystems": [
+    "tcp-ip-ecosystem"
+  ],
+  "domains": [
+    "networking",
+    "multimedia-codecs"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "application-protocol"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "tcp",
+      "context": "2.0 版要求控制消息经 TCP 或其上的 TLS 传送；1.0 版曾提出经 UDP 传送的可选方式，2.0 未再定义。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "rtp",
+      "context": "会话建立时协商传输方式，音视频数据通常由 RTP 承载，RTSP 自身只传控制消息。"
+    },
+    {
+      "relation_type": "stewarded_by",
+      "target_id": "ietf",
+      "context": "IETF 先后以 RFC 2326 和 RFC 7826 发布 1.0 与 2.0 两版规范。"
+    }
+  ],
+  "summary": "控制音视频流建立、播放和暂停的应用层协议。",
+  "description": "RTSP 常被比作多媒体服务器的“网络遥控器”：客户端用它请求媒体描述、建立会话、开始播放、暂停或结束，真正的音视频数据则走另外的通道。\n\n一次典型过程是：DESCRIBE 取得媒体说明，SETUP 为每路流协商传输方式，PLAY 开始发送，PAUSE 暂停，TEARDOWN 释放会话。消息是文本格式，外形很像 HTTP，不过 RTSP 需要维护会话状态，服务器也可以向客户端发请求。rtsp 地址的默认端口为 554。\n\n媒体数据多由 RTP 承载，可以走 UDP；若防火墙阻挡，也能与控制消息交织在同一条 TCP 连接里。排查“能连上却没有画面”时，首先要分清是控制通道还是媒体通道出了问题。\n\n协议有两个版本。1.0 发布于 1998 年（RFC 2326），2.0 发布于 2016 年（RFC 7826）。2.0 在标准上取代了 1.0，但除版本协商外互不兼容，对接设备前要确认对方实现的是哪一版。\n\n它与 HLS 的思路不同：HLS 把媒体切成文件，用普通 HTTP 分发，便于借助 CDN；RTSP 保持会话，便于直接控制媒体源。\n\n## 参考\n\n- [RFC 7826：RTSP 2.0](https://www.rfc-editor.org/rfc/rfc7826.html)\n- [RFC 2326：RTSP 1.0](https://www.rfc-editor.org/rfc/rfc2326.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "official_site": "https://www.rfc-editor.org/rfc/rfc7826.html",
+  "abstraction_level": "runtime_vm",
+  "popular": 46
+}

@@ -1,0 +1,37 @@
+{
+  "id": "resolution-logic",
+  "name": "Resolution (Logic)",
+  "aliases": [
+    "归结原理",
+    "消解原理",
+    "归结法",
+    "Resolution Principle"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "languages_runtimes"
+  ],
+  "domains": [
+    "formal-methods",
+    "knowledge-engineering"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "knowledge-representation-concept"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "unification",
+      "context": "含变量的子句先求最一般合一，使两个互补文字变得一致，再进行归结。"
+    }
+  ],
+  "summary": "消去两个子句中的互补文字并得到新子句的推理规则，常用于反证法。",
+  "description": "归结只有一条规则：已知“p 或 q”与“非 q 或 r”，就能推出“p 或 r”。q 要么真要么假，无论哪种情况，剩下两者中必有一个成立，于是互补的 q 与非 q 可以一起消去。\n\n只用一条规则，机器就不必在许多推理规则之间选择，这正是它适合自动证明的原因。\n\n## 用反证法证明\n\n想证明结论 α 可由前提推出，先把 α 的否定加入前提，全部化成子句，然后反复归结。若最终得到不含任何文字的空子句，说明出现矛盾，α 得证。归结对这种反驳方式是完备的：只要子句集合不可满足，就一定存在推出空子句的过程。\n\n## 从命题到一阶逻辑\n\n带变量的子句要先做合一，也就是寻找一组代换，使两个文字除正负号外完全相同。例如 P(x) 与 ¬P(a) 在令 x 为 a 后即可归结。此前的方法需要枚举大量不含变量的实例，效率很低；J. A. Robinson 在 1965 年的论文中把归结与合一结合，只在需要时才代入。\n\n## 容易忽略的限制\n\n完备只保证“若有矛盾，终能找到”。如果结论其实推不出来，搜索可能一直进行下去。不加控制时还会产生大量无用子句，实用的证明器因此要配上选择与删除子句的策略。Prolog 使用的 SLD 归结，是针对霍恩子句的受限形式。\n\n## 参考\n\n- [斯坦福哲学百科：Automated Reasoning（Resolution 一节）](https://plato.stanford.edu/entries/reasoning-automated/)\n- [《符号逻辑杂志》对 Robinson 1965 年论文的评介](https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/ja-robinson-a-machineoriented-logic-based-on-the-resolution-principle-journal-of-the-association-for-computing-machinery-vol-12-1965-pp-2341/65679C30B9D7D7763FFB700CA77B18B1)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 26
+}

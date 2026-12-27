@@ -1,0 +1,36 @@
+{
+  "id": "histogram",
+  "name": "Histogram",
+  "aliases": [
+    "直方图",
+    "频率分布直方图",
+    "频数直方图"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "ai_data_science"
+  ],
+  "domains": [
+    "statistics",
+    "data-visualization"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "visualization-concept"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "kernel-density-estimation",
+      "context": "两者都估计数据分布：核密度估计以平滑核代替直方图的固定分箱，结果不受箱子起点影响，但依赖带宽。"
+    }
+  ],
+  "summary": "把数值分段计数并画成相连柱子，用来展示分布形状。",
+  "description": "直方图把一个数值变量的取值范围切成若干连续的小段，统计落入每段的数据个数，再用柱子表示。它让人一眼看出数据集中在哪里、散得多开、是否偏向一侧、有没有多个峰或离群值，而这些信息单靠平均数是看不到的。\n\n纵轴可以是个数、占比或密度。用密度时，柱子的面积代表比例，总面积为 1，便于与概率密度曲线叠加。各段宽度不相等时也必须用面积表示数量，否则较宽的一段会显得过高。\n\n## 分段宽度会改变印象\n\n段太宽会把两个峰并成一个，段太窄则满是偶然的毛刺，起点的位置也有影响。Sturges、Freedman–Diaconis 等规则可给出初始选择，NumPy 的 auto 选项就综合了这两种规则。更稳妥的办法是换几种宽度，看结论是否依旧。\n\n## 与条形图的区别\n\n条形图比较的是城市、品牌等类别，柱子之间留有间隔，顺序可以调整；直方图的横轴是连续数轴，相邻柱子紧挨着，顺序不能变动。\n\n同样的分桶计数思路也用于监控系统：只记录每个延迟区间内的请求数，不必保存每次请求的耗时，代价是看不到区间内部的细节。\n\n## 参考\n\n- [NIST/SEMATECH 手册：Histogram](https://www.itl.nist.gov/div898/handbook/eda/section3/histogra.htm)\n- [NumPy：histogram_bin_edges](https://numpy.org/doc/stable/reference/generated/numpy.histogram_bin_edges.html)\n- [Storytelling with Data：Histogram vs Bar Chart: Key differences](https://www.storytellingwithdata.com/blog/2021/1/28/histograms-and-bar-charts)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 62
+}
