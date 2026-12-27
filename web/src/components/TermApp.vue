@@ -2,7 +2,7 @@
 import { computed, onMounted, onUnmounted, ref } from "vue";
 import { ArrowUpRight, ChevronDown, ChevronUp, GitBranch } from "lucide-vue-next";
 import { ABSTRACTION_LEVEL_LABELS, RELATION_GROUP_LABELS } from "../generated/contracts.gen";
-import { getNode, getRelations, getEcoChains, getDomainChains, findPath, type NodeView, type EcoLabel, type PathHop, type Row } from "../lib/graph";
+import { getNode, resolveRedirect, getRelations, getEcoChains, getDomainChains, findPath, type NodeView, type EcoLabel, type PathHop, type Row } from "../lib/graph";
 import { search, type Hit } from "../lib/search";
 import { loadDesc } from "../lib/l2";
 import { renderMarkdown } from "../lib/markdown";
@@ -76,6 +76,14 @@ async function show(tid: string) {
       getNode(tid), getRelations(tid), getEcoChains(tid), getDomainChains(tid),
     ]);
     if (request !== requestId || id.value !== tid) return;
+    if (!nextNode) {
+      const target = await resolveRedirect(tid);
+      if (request !== requestId || id.value !== tid) return;
+      if (target) {
+        history.replaceState(null, "", `${B}term/${target}`);
+        return show(target);
+      }
+    }
     missing.value = nextNode === null;
     node.value = nextNode;
     rows.value = nextRows;

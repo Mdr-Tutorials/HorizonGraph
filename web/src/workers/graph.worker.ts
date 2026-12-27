@@ -22,6 +22,7 @@ self.addEventListener("message", async (event: MessageEvent<EngineRequest>) => {
       if (!engine || request.dataVersion !== version) throw new Error("图谱 Worker 数据版本不一致");
       switch (request.op) {
         case "getNode": response.value = await engine.getNode(request.payload as string); break;
+        case "resolveRedirect": response.value = await engine.resolveRedirect(request.payload as string); break;
         case "getRelations": response.value = await engine.getRelations(request.payload as string); break;
         case "getEcoChains": response.value = await engine.getEcoChains(request.payload as string); break;
         case "getDomainChains": response.value = await engine.getDomainChains(request.payload as string); break;

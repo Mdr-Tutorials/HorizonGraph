@@ -152,6 +152,17 @@ export class GraphEngineCore implements GraphEngine {
     return idx === undefined ? null : viewOf(graph, idx);
   }
 
+  /** 退役 id 的现行去向；仅在词条未命中时调用，不增加正常访问的下载。 */
+  async resolveRedirect(id: string): Promise<string | null> {
+    if (!this.dataset.manifest.assets["redirects.json"]) return null;
+    const [ids, raw] = await Promise.all([
+      this.getIds(), this.dataset.assetJson<{ entries: Array<{ from: string; to: string }> }>("redirects.json"),
+    ]);
+    if (!raw || !Array.isArray(raw.entries)) throw new EngineDataError("词条重定向表无效");
+    const target = raw.entries.find((entry) => entry.from === id)?.to;
+    return target !== undefined && ids.includes(target) ? target : null;
+  }
+
   async getRelations(id: string): Promise<Row[]> {
     const graph = await this.ensureGraph();
     const idx = graph.idToIndex.get(id);

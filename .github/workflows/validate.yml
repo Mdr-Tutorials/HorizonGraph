@@ -12,6 +12,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: pnpm/action-setup@v4
         with:
           version: 11
@@ -32,7 +34,11 @@ jobs:
       - run: if ! wasm-bindgen --version 2>/dev/null | grep -q "0.2.126"; then cargo install wasm-bindgen-cli --version 0.2.126 --locked --force; fi
       - run: pnpm build
       - run: pnpm audit:topology --ci
-      - run: pnpm -C tools exec tsc --noEmit -p tsconfig.build.json
+      - run: pnpm audit:changes --base "$BASE_SHA"
+        if: github.event.before != '0000000000000000000000000000000000000000'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+      - run: pnpm -C tools exec tsc --noEmit -p tsconfig.json
       - run: pnpm -C web exec tsc --noEmit -p tsconfig.json
       - run: cargo fmt --manifest-path crates/graph-core/Cargo.toml --check
       - run: cargo clippy --locked --manifest-path crates/graph-core/Cargo.toml --all-targets -- -D warnings

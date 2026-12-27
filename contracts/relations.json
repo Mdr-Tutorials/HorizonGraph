@@ -1,5 +1,5 @@
 {
-  "version": "2.1.0",
+  "version": "2.2.0",
   "policy": {
     "storage": "数据平面仅存规范方向（canonical_owner 一侧）；反向视图由 build 派生",
     "self_loops": "全部禁止；自举属叙事，写入 description",
@@ -202,7 +202,7 @@
       "range": [
         "organization"
       ],
-      "decision": "具有来源依据的直接母子公司关系。context 说明法律主体、关系时间或重组背景；不传递存储间接控股关系。公司更名走同一节点的显示名与 aliases，产品归属走 provides，项目治理走 stewarded_by，企业合称走 refers_to。",
+      "decision": "具有来源依据的直接母子公司关系。context 说明法律主体、关系时间或重组背景；不传递存储间接控股关系。公司更名走同一节点的显示名与 aliases，产品归属走 provides，项目治理走 stewarded_by，企业合称走 describes。",
       "group": "industry",
       "acyclic": true
     },
@@ -384,7 +384,7 @@
         "model_family",
         "product"
       ],
-      "decision": "有具体应用依据的方法、机制、指标或能力采用（BFS uses Queue；SLO uses SLI；工具 uses 算法）。context 必须说明使用场景；抽象理论/机制/指标禁止反向 uses 具体软件产品/工具/库（应由工件 implements 或 uses 概念），但挂载 career-role 的职业岗位作为人类/组织实践主体，允许附带工作场景 context 使用具体工程工具、框架、库或平台（ADR-0038）；禁止互指 2-cycle，禁止与 part_of/implements/governs 重复存边。",
+      "decision": "有具体应用依据的方法、机制、指标或能力采用（BFS uses Queue；SLO uses SLI；工具 uses 算法）。context 必须说明使用场景；“目标是使用对象、攻击目标或应用场景”不构成 uses；抽象理论/机制/指标禁止反向 uses 具体软件产品/工具/库（工件确实采用该概念时才由工件持有边，不得为过校验机械反转），但挂载 career-role 的职业岗位作为人类/组织实践主体，允许附带工作场景 context 使用具体工程工具、框架、库或平台（ADR-0038）；禁止互指 2-cycle，禁止与 part_of/implements/governs 重复存边。",
       "group": "usage"
     },
     "stewarded_by": {
@@ -670,7 +670,7 @@
         "model_family",
         "product"
       ],
-      "decision": "时间与版本维度的切分（C++23 version_of C++；GLM-4.5 version_of GLM）。判定：源与目标同 type，目标是家族或母体，源是其某个版本，且源已通过独立生态位判定。与 part_of 分界：part_of 是空间组成，version_of 是时间切片。与 extends 分界：extends 是超集扩展，version_of 是母体在时间轴上的投影。版本页渲染为母体差异视图，时间线由 first_released 排序，版本先后不另设后继边；搜索中版本折叠于母体名下。",
+      "decision": "时间与版本维度的切分（C++23 version_of C++；GLM-4.5 version_of GLM）。判定：源与目标同 type，目标是家族或母体，源是其某个版本，且源已通过独立生态位判定。与 part_of 分界：part_of 是空间组成，version_of 是时间切片。与 extends 分界：extends 是超集扩展，version_of 是母体在时间轴上的投影。版本页渲染为母体差异视图，时间线由 first_released 排序，版本先后不另设后继边，仅代际之间存在设计断点时可补 evolved_from；搜索中版本折叠于母体名下。",
       "group": "lineage",
       "acyclic": true
     },
@@ -899,7 +899,7 @@
         "model_family",
         "product"
       ],
-      "decision": "技术血缘、设计启发与代际演进关系（C++ evolved_from C；Linux evolved_from Unix；Transformer evolved_from RNN；HTTP/3 evolved_from HTTP/2）。与 extends 分界：extends 要求向后兼容超集，evolved_from 表达思想承袭、架构演进或瓶颈替代；与 version_of 分界：version_of 是同一母体的时间切片，evolved_from 跨独立实体。必须写明演进动因与关键突破。"
+      "decision": "有公开依据的技术血缘：源的设计直接承接、继承或明确回应目标（C++ evolved_from C；Linux evolved_from Unix；Transformer evolved_from RNN）。不用于三种情形：基于、使用或实现目标的走 depends_on / uses / implements / extends；只是更新、更好或不同选择的走 competes_with / alternative_to；普通版本先后走 version_of。同一母体的两个版本之间，仅当 context 写出真实的设计断点时才可存边（HTTP/3 evolved_from HTTP/2）。context 必须写明承接了什么、为何改变。"
     },
     "prerequisite_of": {
       "requires_context": false,

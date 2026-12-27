@@ -66,6 +66,7 @@ export type EngineInitPayload = { base: string; manifest: DatasetManifest; backe
 
 export interface GraphEngine {
   getNode(id: string): Promise<NodeView | null>;
+  resolveRedirect(id: string): Promise<string | null>;
   getRelations(id: string): Promise<Row[]>;
   getEcoChains(id: string): Promise<EcoLabel[][]>;
   getDomainChains(id: string): Promise<EcoLabel[][]>;

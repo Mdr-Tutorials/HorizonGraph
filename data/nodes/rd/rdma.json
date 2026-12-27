@@ -27,9 +27,19 @@
       "context": "在注册的应用缓冲区之间直接搬运数据，减少中间缓冲区复制。"
     },
     {
-      "relation_type": "evolved_from",
+      "relation_type": "alternative_to",
       "target_id": "tcp",
-      "context": "绕过操作系统内核协议栈与 CPU 拷贝实现网卡间零拷贝微秒级直接内存访问。"
+      "context": "数据中心通信的两种路径：RDMA 由网卡直接读写远端内存、绕过内核，TCP 由内核协议栈处理但部署通用。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "lossless-network",
+      "context": "RoCEv2 部署常以 PFC 与 ECN 抑制丢包，避免重传导致吞吐骤降。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "kernel-bypass",
+      "context": "应用通过 verbs 接口在用户态直接向网卡队列提交收发请求，数据路径不经过内核协议栈。"
     }
   ],
   "summary": "让网络适配器直接访问授权内存区域、降低数据搬运开销的机制。",

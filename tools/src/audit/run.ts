@@ -138,7 +138,7 @@ if (lcc.length > 0) {
     } else {
       stack.pop();
       const p = par.get(u);
-      if (p !== null) {
+      if (p != null) {
         low.set(p, Math.min(low.get(p)!, low.get(u)!));
         if (low.get(u)! > disc.get(p)!) bridgeCount++;
       }
@@ -368,7 +368,7 @@ if (args.has("--ci")) {
   if (report.relation_quality.uses_mutual_2cycles > 0) failures.push(`uses 存在双向互指: ${report.relation_quality.uses_mutual_2cycles}`);
   if (report.relation_quality.concept_uses_artifact > 0) failures.push(`存在概念 uses 具体工件方向倒置: ${report.relation_quality.concept_uses_artifact}`);
   if (report.relation_quality.redundant_pair_collisions > 0) failures.push(`存在语义重叠双存边对: ${report.relation_quality.redundant_pair_collisions}`);
-  if (report.connectivity.orphans_imp4_plus > 0) failures.push(`存在 importance>=4 语义孤岛: ${report.connectivity.orphans_imp4_plus}`);
+  // 孤立节点由 validate 按 data/isolated-nodes.json 登记把关，不在此按数量失败，避免诱导硬补边。
   if (report.connectivity.multi_node_islands > 5) failures.push(`多节点孤岛过多: ${report.connectivity.multi_node_islands} > 5`);
   if (report.connectivity.lcc_pct < 95) failures.push(`LCC 覆盖率偏低: ${report.connectivity.lcc_pct}% < 95%`);
   if (failures.length) {

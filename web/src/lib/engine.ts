@@ -98,6 +98,7 @@ class EngineClient implements GraphEngine {
   }
 
   getNode(id: string) { return this.call<NodeView | null>("getNode", id); }
+  resolveRedirect(id: string) { return this.call<string | null>("resolveRedirect", id); }
   getRelations(id: string) { return this.call<Row[]>("getRelations", id); }
   getEcoChains(id: string) { return this.call<EcoLabel[][]>("getEcoChains", id); }
   getDomainChains(id: string) { return this.call<EcoLabel[][]>("getDomainChains", id); }
@@ -117,6 +118,7 @@ export function getEngine(): Promise<GraphEngine> {
 }
 
 export const getNode = async (id: string) => (await getEngine()).getNode(id);
+export const resolveRedirect = async (id: string) => (await getEngine()).resolveRedirect(id);
 export const getRelations = async (id: string) => (await getEngine()).getRelations(id);
 export const getEcoChains = async (id: string) => (await getEngine()).getEcoChains(id);
 export const getDomainChains = async (id: string) => (await getEngine()).getDomainChains(id);

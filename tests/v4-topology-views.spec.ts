@@ -43,6 +43,17 @@ test("home navigation sections, macro domains, category aggregation, and term pa
   await context.close();
 });
 
+test("a merged term id opens the surviving term and rewrites the address", async ({ browser }) => {
+  const context = await browser.newContext({ serviceWorkers: "block" });
+  const page = await context.newPage();
+  await page.goto(`${base}term/mitre-attck`);
+  await expect(page.locator("main h1")).toContainText("ATT&CK");
+  await expect(page).toHaveURL(new RegExp(`${base}term/mitre-attack$`));
+  await page.goto(`${base}term/no-such-term`);
+  await expect(page.locator("main")).toContainText("未找到词条");
+  await context.close();
+});
+
 test("ADR-0038 career/recruitment domains, HR Tech ecosystem, and role-to-tech views render cleanly", async ({ browser }) => {
   const context = await browser.newContext({ serviceWorkers: "block" });
   const page = await context.newPage();

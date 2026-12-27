@@ -59,8 +59,10 @@
 - 身份由 id 承担，id 跨全图唯一；name/abbreviation/aliases 允许同名，同名异物是正常现象
 - 名称易混或冲突时，slug 自带限定词：`glm-llm-zhipu`（智谱大模型）、`glm-stat-model`（统计模型）、`apache-spark`、`spark-framework`
 - 先例：公司本体与产品同名时产品加限定词——`gitlab-ci`、`mongodb-database`、`snowflake-data-cloud`、`okta-idp`、`coinbase-exchange`、`binance-exchange`、`palantir-foundry`、`datadog-platform`、`coreweave-cloud`、`metabit-platform`；多义专名按生态分词——`baidu-apollo`（为 GraphQL Apollo 留 `apollo-graphql`）、`iflytek-spark`（`spark` 留给 Apache Spark）、`jane-street-core`、`deepseek-llm`
+- 新增节点前先查重：`pnpm audit:changes --base origin/main` 列出与新节点同名、同别名或文本最相近的现有节点，供人工确认；名称相同不构成失败
+- 合并重复实体时保留一个 id，其余在 `data/renames.json` 登记，旧链接自动跳到现行词条
 - 搜索命中多个节点时返回全部命中，以 type、生态、summary 区分；检索层动态匹配，不设消歧登记
-- 同词同物（重复实体）由审校合并；slug 与别名近似检测列入百万级批量管线
+- 同词同物（重复实体）由审校合并
 
 ## 6. 生态维度
 
@@ -108,18 +110,17 @@
 
 ## 11. 招聘语境的关系与别名
 
-- assesses 表评估活动考察知识或方法；prepares_for 表资源或方法用于准备评估。
-- describes 表文书或记录描述内容；discusses 表沟通活动涉及议题。它们不推导组成、审批结果、流程先后或录用结论。
-- 关系契约的 requires_context 为 true 时，数据边与本体叙事边必须提供非空字符串 context；当前包括 uses、stewarded_by、refers_to、subsidiary_of、can_bias 与上述四种关系。
+- 评估活动考察的知识、文书描述的内容、沟通涉及的议题统一用 describes；准备评估所用的资源或方法用 uses。它们不推导组成、审批结果、流程先后或录用结论。
+- 关系契约的 requires_context 为 true 时，数据边与本体叙事边必须提供非空字符串 context；具体清单以 relations.json 为准。
 - OC、HC、JD、STAR、QR、QD 使用 abbreviation；招聘俗称进入 aliases 与正文。歧义俗称可返回多个词条，不为缺少稳定定义的说法建立标准流程节点。
 - 详见 ADR-0022；可选的招聘做法与岗位技术须限定场景，不作为所有公司的统一要求。
 
 ## 12. 企业合称与所指组织
 
-- 企业合称作为 concept，使用 refers_to 指向各组织；它不是 organization，也不代表一个共同法人或组织隶属。
+- 企业合称作为 concept，使用 describes 指向各组织；它不是 organization，也不代表一个共同法人或组织隶属。
 - 多义缩写使用限定 id 与显示名，context 明确该边采用的释义。BAT 的 ByteDance 用法使用 bat-bytedance-alibaba-tencent，只连接字节跳动、阿里巴巴与腾讯；传统 Baidu 用法在正文区分。
 - 单一组织的同义名称沿用 aliases；产业圈层沿用 ecosystems，不用指代关系表达泛化关联。
-- 公司更名时保持组织 id，更新显示名并将公司旧名保留为 aliases；历史合称可保留原缩写，refers_to 指向同一组织，context 说明旧名与现名。FLAG 的 F 使用旧名 Facebook，指向 meta；不因更名自动制造新的合称。
+- 公司更名时保持组织 id，更新显示名并将公司旧名保留为 aliases；历史合称可保留原缩写，describes 指向同一组织，context 说明旧名与现名。FLAG 的 F 使用旧名 Facebook，指向 meta；不因更名自动制造新的合称。
 
 ## 13. 职业、量化与公司主体的边界
 
@@ -206,3 +207,10 @@
 - **领域与本体分层**：在 `career_cognition_life` 宏根下拆分 `recruitment-and-hiring`、`technical-interviewing`、`compensation-and-equity`、`employment-and-labor-compliance`、`engineering-management`、`independent-career` 六个细分领域，同时保留 `career-development` 稳定 ID。本体新增 `interview-and-assessment`、`employment-compliance-and-mobility`、`engineering-org-and-management`、`hiring-and-org-metric`、`hr-and-assessment-platform`、`professional-certification` 六个分类，并将招聘软件与运营公司归入真实产业生态 `hrtech-and-recruitment-ecosystem`。
 - **职业岗位连接技术栈的精准放行**：仅直接挂载 `career-role` 的职业岗位节点允许持有 `uses` 指向具体工程工件（`tool`/`library`/`framework`/`product`/`model_family`），且必须通过非空 `context` 限定工作场景与可选性，不得表述为所有岗位的唯一要求；其他所有抽象概念与指标继续严格禁止反向 `uses` 具体工件。
 - **拓扑闭环与法域边界**：优先使用 `prerequisite_of` 连接技术基础与岗位/面试专题，用 `specializes` 表达岗位与面试/权益细分，用 `can_bias` 连接面试及绩效认知偏差与受影响环节/指标，用 `implements` 表达 ATS/测评产品对招聘机制的软件化落地。劳动合同、三方协议、竞业补偿、离职裁员与工签类词条必须明确标注中国大陆、美国或欧盟等适用法域，不作跨法域统一法律推论。
+
+## 23. 拓扑诚实性约定（ADR-0039）
+
+- **分类**：先找定义真正覆盖该节点的叶子分类；找不到时挂类型根，并在 PR 中说明缺口。不为填满叶子分类而勉强归类，也不参照邻居推断——邻居可能同样挂错。声明了 `expected_domains` 的分类由 CI 校验成员领域。
+- **关系**：先问“这句话单独读是否为真”，再选关系。选型顺序：组成 `part_of`、特化 `specializes` → 实现 `implements` → 硬依赖 `depends_on` → 采用 `uses` → 可比选 `competes_with` / `alternative_to` → 学习前置 `prerequisite_of`；只有存在公开血缘时才用 `evolved_from`。context 须从源的视角说明关系，不写源或目标各自的介绍。
+- **孤立节点**：没有可证实的关系时允许孤立，在 `data/isolated-nodes.json` 写明理由。连通率不是目标，不得为它补边。
+- **批量改写**：脚本可以搬运数据，不得用脚本判定分类、反转方向或生成关系；这类改动须逐条复核。

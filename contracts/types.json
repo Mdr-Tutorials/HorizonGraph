@@ -1,5 +1,5 @@
 {
-  "schema_version": "4.0.0",
+  "schema_version": "4.1.0",
   "source_of_truth": "TechTermSchema 唯一来源，tools/src/gen 从本文件生成 TS 类型与校验 schema。",
   "layers": {
     "L0": "首屏必载：搜索预览、悬浮卡片、邻域面板",
@@ -538,6 +538,7 @@
       "parents": "数组，多亲 DAG——一个分类可属多个上级；锚点为空数组；生效 entity_type 为各 parent 链的并集",
       "relations": "required，可为空数组；与数据节点同一 RelationEdge 形状，锚点间元叙事为普通关系边",
       "entity_type": "类型根必填；超根声明数组；中间分类按需覆写；未声明时取各 parent 链生效集的并集",
+      "expected_domains": "optional，domains.json 取值数组；声明后，直接挂载的数据节点其领域（含祖先）须至少命中一个",
       "importance": "optional，导航权重",
       "last_reviewed": "optional，本体整体带版本号"
     }
@@ -551,6 +552,8 @@
     "数据平面文件被 is_instance_of 指向时 CI 失败；specializes 为数据平面 concept/architecture 间特化关系",
     "所有 symmetric=true 关系仅存 id 字典序较小一侧；所有 acyclic=true 关系全图无环",
     "id 跨全图唯一；name/abbreviation/aliases 允许跨类型同名，同类型精确重名须在消歧白名单登记",
+    "已退役或合并的 id 须在 data/renames.json 登记去向，且不得重新使用；去向必须是现存数据节点",
+    "没有数据节点间语义边的节点须在 data/isolated-nodes.json 写明理由，登记过期同样失败",
     "契约目录不含派生物"
   ]
 }

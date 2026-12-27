@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync, existsSync, statSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import { categoryDomainErrors, isolationErrors, renameErrors, roleDirectionErrors } from "./topology-rules.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const CONTRACTS = path.join(ROOT, "contracts");
@@ -26,7 +27,7 @@ const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const HOMONYM_ALLOWLIST = new Set(["tool:tern"]);
 
 // ---------- 本体 ----------
-type ONode = { id: string; name: string; aliases?: string[]; parents?: string[]; relations?: any[]; entity_type?: string | string[] };
+type ONode = { id: string; name: string; aliases?: string[]; parents?: string[]; relations?: any[]; entity_type?: string | string[]; expected_domains?: string[] };
 const onto = new Map<string, ONode>();
 for (const n of ontologyJ.nodes as ONode[]) {
   if (onto.has(n.id)) err(`ontology: 重复 id ${n.id}`);
@@ -228,7 +229,7 @@ for (const { n, file } of nodes.values()) {
       err(`${file}: deprecated_by 要求源 status=deprecated 且填 deprecated_at`);
     if (rt === "uses") {
       if ((t === "concept" || t === "metric") && !careerRoleIds.has(n.id) && ARTIFACT_TYPES.has(target.n.type))
-        err(`${file}: 方向倒置 — 抽象概念/指标不应 uses 具体工件 ${tid}（${target.n.type}）`);
+        err(`${file}: 方向倒置 — 抽象概念/指标不应 uses 具体工件 ${tid}（${target.n.type}）；不要机械反转，工件确实采用该概念时才由工件持有边，否则删除或改用其他关系`);
       usesEdges.add(`${n.id}|${tid}`);
     }
     if (spec.acyclic) {
@@ -349,6 +350,16 @@ for (const e of eco.values()) {
   const hasConcrete = ms.some((m) => m.type !== "concept" && m.type !== "metric");
   if (ms.length > 0 && !hasConcrete) err(`ecosystems: ${e.value} 仅含概念/指标（纯学科伪生态请迁至 domains.json）`);
 }
+
+// ---------- 拓扑规则：id 去向、孤立节点、分类与领域、岗位方向 ----------
+const allNodes = [...nodes.values()].map(({ n }) => n);
+const dataIds = new Set(nodes.keys());
+for (const message of [
+  ...renameErrors(J(path.join(ROOT, "data", "renames.json")).entries, dataIds, new Set(onto.keys())),
+  ...isolationErrors(allNodes, J(path.join(ROOT, "data", "isolated-nodes.json")).entries),
+  ...categoryDomainErrors(allNodes, [...onto.values()], new Map([...dom.values()].map((e) => [e.value, e.parents ?? []]))),
+  ...roleDirectionErrors(allNodes),
+]) err(message);
 
 // ---------- 许可文件 ----------
 for (const f of ["LICENSE", "LICENSE-DATA.md"])

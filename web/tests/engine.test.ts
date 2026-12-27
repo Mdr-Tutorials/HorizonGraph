@@ -35,6 +35,7 @@ function fixture(options: { corruptCsr?: boolean; tamperAsset?: string; failOnce
   const nodes = records.map((r) => [r.name, "", r.type, `About ${r.name}`, r.importance, "active", "", [], r.kind, "", r.aliases, "", r.primary, "", 80]);
   assets.set("graph/ids.json", encode(records.map((r) => r.id)));
   assets.set("graph/nodes.json", encode(nodes));
+  assets.set("redirects.json", encode({ entries: [{ from: "old-alpha", to: "alpha" }, { from: "stale", to: "gone" }] }));
   assets.set("graph/manifest.json", encode({ relations: ["version_of", "depends_on"], contexts: ["context"],
     relation_display: { depends_on: { zh: "依赖" } }, relation_inverse: { depends_on: "依赖方" } }));
   const words = [...csrWords];
@@ -139,6 +140,15 @@ test("graph queries preserve version siblings, direction labels, ecosystems and 
   assert.ok(!f.requests.some((name) => name.startsWith("l2/")));
   assert.equal(await engine.getDescription("alpha"), "Long description");
   assert.ok(!f.requests.includes("graph/edges.json") && !f.requests.includes("graph/reverse.json"));
+});
+
+test("retired ids resolve through redirects only when asked, and never to a missing node", async () => {
+  const f = fixture(), engine = new GraphEngineCore(await f.open());
+  assert.equal(await engine.getNode("old-alpha"), null);
+  assert.ok(!f.requests.includes("redirects.json"));
+  assert.equal(await engine.resolveRedirect("old-alpha"), "alpha");
+  assert.equal(await engine.resolveRedirect("stale"), null);
+  assert.equal(await engine.resolveRedirect("missing"), null);
 });
 
 test("WASM loading can fall back while data or WASM decoder failures remain visible", async () => {
