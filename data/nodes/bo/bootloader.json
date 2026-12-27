@@ -1,0 +1,50 @@
+{
+  "id": "bootloader",
+  "name": "Bootloader",
+  "aliases": [
+    "引导加载程序",
+    "引导程序",
+    "启动加载器",
+    "引导加载器",
+    "Boot Loader",
+    "Bootstrap Loader"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "operating_systems",
+    "hardware_iot"
+  ],
+  "domains": [
+    "operating-systems",
+    "embedded-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "os-mechanism"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "uefi",
+      "context": "在 UEFI 平台上，引导加载程序以 UEFI 应用的形式存在，由固件的启动管理器按启动顺序装入执行。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "secure-boot",
+      "context": "逐级验证的对象就是引导链，先了解引导程序的职责才能看懂信任如何传递。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "magisk",
+      "context": "安装 Magisk 前须解锁引导加载程序并刷入修补后的启动镜像，不了解启动链就难以理解其原理。"
+    }
+  ],
+  "summary": "开机后由固件启动，负责把操作系统内核装入内存并移交控制权的程序。",
+  "description": "引导加载程序是夹在固件与操作系统之间的那段程序。机器通电后先运行固件，但固件并不清楚某个具体系统的内核放在哪里、要带什么参数。引导加载程序补上这一环：做必要的硬件初始化，找到内核映像装入内存，备好启动参数，然后跳转过去。\n\n## 为什么常分成几个阶段\n\n最先运行的代码能用的空间和内存都很少，只能做一点点事，于是由小的阶段去加载大的阶段。以 U-Boot 为例，它的文档列出 TPL、VPL、SPL 和 U-Boot 本体几个阶段，前三个可选：TPL 做尽量少的早期初始化；SPL 配置好 SDRAM 并加载 U-Boot 本体；本体才提供命令行和完整的启动逻辑。\n\n## 不止是加载\n\n在 PC 和服务器上，UEFI 固件的启动管理器按非易失变量里记录的顺序加载 UEFI 应用，操作系统的引导加载程序就是其中一种。GRUB 是这类平台上常见的例子，U-Boot 则多见于嵌入式设备。\n\n在 Android 设备上，引导加载程序的职责更多：按“启动时验证”流程检查 boot、recovery 等分区的完整性；采用 A/B 更新时决定从哪个槽位启动；判断是否进入恢复模式；最后把内核和 ramdisk 装入内存。设备的锁定状态也由它看守。\n\n## 边界\n\n固件对外提供的接口规范（BIOS、UEFI）不算引导加载程序；内核接手之后的初始化同样不算。它只管从固件交出控制权到内核开始执行之间的这一段。\n\n## 参考\n\n- [U-Boot 文档：Generic xPL framework](https://docs.u-boot.org/en/latest/develop/spl.html)\n- [Android 开源项目：Bootloader overview](https://source.android.com/docs/core/architecture/bootloader)\n- [UEFI 规范 2.10：Boot Manager](https://uefi.org/specs/UEFI/2.10/03_Boot_Manager.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "kernel_os",
+  "popular": 38
+}

@@ -1,0 +1,37 @@
+{
+  "id": "dining-philosophers-problem",
+  "name": "Dining Philosophers Problem",
+  "aliases": [
+    "哲学家就餐问题",
+    "哲学家进餐问题",
+    "餐桌哲学家问题",
+    "Dining Philosophers",
+    "Five Dining Philosophers"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "operating_systems"
+  ],
+  "domains": [
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "concurrency-theory"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "edsger-dijkstra",
+      "context": "Dijkstra 在手稿 EWD310 中以“五位就餐的哲学家”为题提出并分析了它。"
+    }
+  ],
+  "summary": "五位哲学家共用五把叉子的同步问题，用来说明死锁与饥饿。",
+  "description": "哲学家就餐问题是 Dijkstra 提出的并发同步问题：五位哲学家围坐一桌，一生在思考与进餐之间交替；相邻两人之间放一把叉子，进餐必须同时拿到左右两把。相邻的两人因此不能同时进餐，问题是怎样为每位哲学家编写取叉和放叉的规则。OSTEP 直言它的实际用途不大，但它把“每个进程都要同时占有多个共享资源”的困难压缩成了一个好记的场景。\n\n## 直接写法为何失败\n\nDijkstra 在 EWD310 里先给出最直接的写法：每把叉子配一个初值为 1 的二元信号量，哲学家先对左手叉子做 P 操作，再对右手叉子做 P 操作。五人同时饿了，各自拿起左手那把，就会永远等右手那把。他称之为“死亡拥抱”，也就是今天说的死锁。\n\n## 合格的解法\n\nOSTEP 列了三条标准：不死锁；没有哪位哲学家一直吃不上；并发度尽量高，让尽可能多的人同时进餐。\n\n常见思路有两种。一是打破对称：让其中一位先拿右手再拿左手，环形等待就无法形成。二是不让人握着一把叉子等另一把：给每人记录思考、饥饿、进餐三种状态，只有左右邻居都不在进餐时才放行。Dijkstra 在同一份手稿里指出，后一种写法不会死锁，但一位哲学家仍可能被两位邻居轮流进餐“合谋”饿死。避免死锁和避免饥饿是两项不同的要求。\n\n## 参考\n\n- [E. W. Dijkstra：Hierarchical Ordering of Sequential Processes (EWD310)](https://www.cs.utexas.edu/~EWD/transcriptions/EWD03xx/EWD310.html)\n- [OSTEP 第 31 章：Semaphores](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-sema.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 45
+}

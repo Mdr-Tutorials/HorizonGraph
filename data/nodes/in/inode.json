@@ -1,0 +1,42 @@
+{
+  "id": "inode",
+  "name": "inode",
+  "aliases": [
+    "索引节点",
+    "i 节点",
+    "i-node",
+    "Index Node"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "operating_systems",
+    "linux-gnu-ecosystem"
+  ],
+  "domains": [
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "os-mechanism"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "file-system",
+      "context": "inode 是 Unix 类文件系统内部的元数据结构，脱离文件系统就没有意义。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "journaling-file-system",
+      "context": "日志要保护的正是 inode、位图这些元数据之间的一致，先知道一次写入会改动哪些结构才能看懂日志。"
+    }
+  ],
+  "summary": "Unix 类文件系统中记录一个文件的元数据及其数据块位置的结构。",
+  "description": "inode 是 index node（索引节点）的缩写，是 Unix 类文件系统为每个文件保存的一条记录。文件的内容放在数据块里，名字放在目录里，其余关于这个文件的信息都在 inode 中，它把名字和内容连接起来。\n\n## 里面有什么\n\n按 Linux 手册的列举，inode 中通常有：文件类型与权限位、属主和属组、硬链接计数、文件大小、已分配的块数、几个时间戳，以及所在的设备。除此之外还有找到数据块所需的位置信息。经典设计在 inode 里放若干个直接指针，文件更大时启用间接指针，它指向一个装满指针的块，还可以有二级、三级间接，合起来叫多级索引。另一种做法是区段（extent），用“起始位置加长度”描述一段连续空间，不够灵活但更紧凑。\n\n## 名字不在 inode 里\n\n每个 inode 有一个编号。目录保存的是“文件名到 inode 编号”的对应，所以一个 inode 可以有多个名字，这就是硬链接，链接计数记录的正是名字的个数。inode 编号只保证在一个文件系统内唯一，不同文件系统可能用到相同的编号，硬链接因此不能跨文件系统。符号链接则是另一种文件类型，它的大小就是所存路径的长度。\n\n## 实际影响\n\n在 OSTEP 用来教学的那种简单文件系统里，inode 表的大小在创建时确定，表里能放多少个 inode，文件系统就最多容纳多少个文件。stat 系统调用返回的就是 inode 里的信息。\n\ninode 也是 Linux 内核虚拟文件系统层的一种内存对象：它代表文件系统中的一个对象，可能来自磁盘，也可能只存在于内存中的伪文件系统里，上层因此可以用同一套方式对待它们。\n\n## 参考\n\n- [Linux 手册：inode(7)](https://man7.org/linux/man-pages/man7/inode.7.html)\n- [OSTEP 第 40 章：File System Implementation](https://pages.cs.wisc.edu/~remzi/OSTEP/file-implementation.pdf)\n- [Linux 内核文档：Overview of the Linux Virtual File System](https://docs.kernel.org/filesystems/vfs.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "kernel_os",
+  "popular": 26
+}

@@ -1,0 +1,47 @@
+{
+  "id": "journaling-file-system",
+  "name": "Journaling File System",
+  "aliases": [
+    "日志文件系统",
+    "日志式文件系统",
+    "日志型文件系统",
+    "Journaled File System",
+    "Journalling File System"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "operating_systems"
+  ],
+  "domains": [
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "os-mechanism"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "file-system",
+      "context": "日志文件系统是在常规磁盘布局之外加了一块日志区、用来保证崩溃一致性的文件系统。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "wal",
+      "context": "文件系统的日志就是预写日志在磁盘元数据更新上的应用：先记下要做的修改，再改最终位置。"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "log-structured-file-system",
+      "context": "日志文件系统在原有布局旁另设一块日志区，日志结构文件系统把全部数据都写成一条追加日志，两者是保证崩溃后一致的不同设计。"
+    }
+  ],
+  "summary": "先把将要做的修改记入日志、再写到最终位置，使崩溃后能快速恢复一致的文件系统。",
+  "description": "一次看似简单的文件操作往往要改动磁盘上好几处。给文件追加一个数据块，要写数据块本身、更新 inode、修改空闲位图。如果只写了一部分就断电或崩溃，这些结构互相矛盾，文件系统便处于不一致状态。日志文件系统借用了数据库的预写日志：动手之前，先把打算怎么改记到磁盘上一块专门的区域，也就是日志（journal）。\n\n## 写入与恢复\n\n一组相关修改构成一个事务。先把事务内容写进日志，再写一条提交记录；此后才把这些块写到它们在文件系统里的最终位置，这一步叫检查点。崩溃后重新挂载时扫描日志即可：已提交的事务重放一遍，没有提交记录的不予理会。\n\n在此之前的办法是 fsck，崩溃后把整个磁盘上的结构检查一遍再修补。磁盘越大它越慢，为了补救几个块的不一致而扫描整盘，代价不相称。日志把恢复的工作量缩小到日志本身。日志空间有限，循环使用，事务完成检查点后所占空间即可回收。\n\n## 记多少\n\n把数据块也写进日志最稳妥，但每份数据要写两遍。以 ext4 为例，日志（jbd2）有三种模式：data=journal 时数据和元数据都经过日志，最慢也最安全；默认的 data=ordered 只把元数据写入日志，并在提交元数据之前先把数据块写到磁盘；data=writeback 不保证这个先后。所以默认配置保护的是文件系统结构不被写坏，内核文档明确说，崩溃后文件数据块不保证处于一致状态。\n\nOSTEP 列举的采用日志的文件系统有 ext3、ext4、reiserfs、JFS、XFS 和 NTFS。\n\n## 不要混淆\n\n日志结构文件系统（log-structured file system）是另一种设计，它把所有数据都写成一条只追加的日志，没有另外的“最终位置”。日志文件系统的日志只是附在常规布局旁边、供恢复使用的一块区域。\n\n## 参考\n\n- [OSTEP 第 42 章：Crash Consistency: FSCK and Journaling](https://pages.cs.wisc.edu/~remzi/OSTEP/file-journaling.pdf)\n- [Linux 内核文档：ext4 Journal (jbd2)](https://www.kernel.org/doc/html/latest/filesystems/ext4/journal.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "kernel_os",
+  "popular": 18
+}

@@ -1,0 +1,49 @@
+{
+  "id": "memory-allocator",
+  "name": "Memory Allocator",
+  "aliases": [
+    "内存分配器",
+    "动态内存分配器",
+    "堆分配器",
+    "Dynamic Memory Allocator",
+    "Heap Allocator"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "operating_systems",
+    "native-cpp-ecosystem"
+  ],
+  "domains": [
+    "operating-systems",
+    "systems-programming"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "os-mechanism"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "mmap",
+      "context": "glibc 的 malloc 对超过阈值的大块请求改用 mmap 建立私有匿名映射，而不是扩展堆。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "memory-leak",
+      "context": "先了解堆内存如何申请与归还，才能看清遗漏释放的后果。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "memory-fragmentation",
+      "context": "碎片是分配器反复拆分与回收空闲块的副产物，先知道分配器怎样工作才能理解碎片从何而来。"
+    }
+  ],
+  "summary": "管理一片内存区域，响应程序运行时大小不定的申请与释放请求的组件。",
+  "description": "程序运行时需要多少内存常常事先不知道。内存分配器负责应付这些零散的请求：从它管理的一大片空间里切出合适的一段交出去，等这段内存归还后再设法重新利用。C 语言的 malloc 与 free 是最常见的接口，操作系统内核里也有自己的分配器。\n\n## 要解决的难题\n\n请求的大小各不相同，归还的顺序无法预料，空闲空间于是被切成大小不一的碎块。分配器通常用空闲链表记录这些块：分配时把一个较大的空闲块拆开，释放时把相邻的空闲块合并。挑哪一块有不同策略，最佳适配选大小最接近的，首次适配取找到的第一个够大的，在速度和碎片上各有得失。free 只接收一个指针却知道该还多少，是因为分配器在交出去的内存前面留了一个头部，里面记着这一块的大小。\n\n## 常见设计\n\n分离空闲链表为常用的尺寸各维护一组等大的块，Slab 分配器属于这一类。伙伴系统把空间按 2 的幂对半拆分，释放时只需检查“伙伴”是否空闲就能合并。\n\n多线程程序还要避免所有线程争抢同一把锁。glibc 的 malloc 在发现锁竞争时会另建分配区（arena）。TCMalloc 分成三层：前端是缓存，可以按 CPU 或按线程设置，负责快速分配与释放；中端给前端补货；后端向操作系统申请内存。jemalloc 是另一个常被拿来替换系统默认实现的通用分配器。\n\n## 两个层次\n\n用户态分配器并不凭空变出内存，它向内核成批申请。按 Linux 手册，glibc 的 malloc 通常用 sbrk 调整堆的大小，超过 MMAP_THRESHOLD（默认 128 kB）的请求改用 mmap 建立私有匿名映射。内核里的分配器则直接管理物理内存。\n\n这里的“堆”指进程中供动态分配使用的内存区域，与数据结构里的堆（优先队列）没有关系。\n\n## 参考\n\n- [OSTEP 第 17 章：Free-Space Management](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-freespace.pdf)\n- [Linux 手册：malloc(3)](https://man7.org/linux/man-pages/man3/malloc.3.html)\n- [TCMalloc 设计文档](https://google.github.io/tcmalloc/design.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "runtime_vm",
+  "popular": 28
+}

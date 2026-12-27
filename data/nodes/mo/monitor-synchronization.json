@@ -1,0 +1,48 @@
+{
+  "id": "monitor-synchronization",
+  "name": "Monitor (Synchronization)",
+  "aliases": [
+    "管程",
+    "监视器（同步）",
+    "Monitor",
+    "Hoare Monitor"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "operating_systems",
+    "languages_runtimes"
+  ],
+  "domains": [
+    "operating-systems",
+    "programming-languages"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "concurrency-theory"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "tony-hoare",
+      "context": "Hoare 在 Per Brinch Hansen 的早期描述之上完善了这一结构，“Hoare 语义”即由此得名。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "condition-variable",
+      "context": "管程内的线程要等某个条件成立时，就在条件变量上 wait，由其他线程 signal 唤醒。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "mutex",
+      "context": "每个管程隐含一把锁，进入管程过程时自动获取、离开时自动释放，以此保证过程之间互斥。"
+    }
+  ],
+  "summary": "把共享数据与操作过程封装在一起，并自动保证互斥的同步结构。",
+  "description": "管程是一种语言层面的同步结构：把共享数据和操作这些数据的过程封装成一个模块，并规定任一时刻至多一个线程在其中执行。调用管程的过程时隐式加锁，返回时隐式解锁。按 OSTEP 的说法，这一想法最早由 Per Brinch Hansen 描述，后经 Tony Hoare 完善。\n\n## 条件等待\n\n只有互斥还不够，线程常要等某个条件成立，比如缓冲区非空。管程为此配有条件变量：`wait` 让线程交出管程并睡眠，`signal` 唤醒一个等待者。唤醒之后谁先运行，有两种约定：\n\n- Hoare 语义：`signal` 立即把管程的锁转交给被唤醒的线程并让它运行。\n- Mesa 语义：`signal` 只是提示，被唤醒的线程转为就绪，发信号者继续执行；轮到它运行时，条件可能已被别人改变。\n\nLampson 与 Redell 在 Xerox PARC 实现 Mesa 语言时采用了后者，如今的系统几乎都是 Mesa 语义，所以等待条件要写在 `while` 循环里，醒来后重新检查。\n\n## 今天的形态\n\nJava 的每个对象都关联一个监视器，`synchronized` 方法和语句自动对它加锁、解锁，对象还带一个等待集合供 `wait` 与 `notify` 使用。没有管程语法的语言里，通常用一把互斥锁加若干条件变量手工搭建。\n\n英文 monitor 还可以指显示器、运维监控和虚拟机监控器，都与这里的同步结构无关。\n\n## 参考\n\n- [OSTEP 附录 D：Monitors (Deprecated)](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-monitors.pdf)\n- [Java 语言规范 SE 21，第 17 章 Threads and Locks](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html)\n- [OSTEP 第 30 章：Condition Variables](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-cv.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "runtime_vm",
+  "popular": 30
+}

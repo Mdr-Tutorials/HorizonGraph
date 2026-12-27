@@ -1,0 +1,37 @@
+{
+  "id": "producer-consumer-problem",
+  "name": "Producer-Consumer Problem",
+  "aliases": [
+    "生产者-消费者问题",
+    "生产者消费者问题",
+    "有界缓冲区问题",
+    "Bounded-Buffer Problem",
+    "Producer/Consumer Problem"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "operating_systems"
+  ],
+  "domains": [
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "concurrency-theory"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "edsger-dijkstra",
+      "context": "问题由 Dijkstra 提出；他在《协作的顺序进程》中先讨论无界缓冲区，再给出有界缓冲区的信号量程序。"
+    }
+  ],
+  "summary": "生产者与消费者经容量有限的缓冲区传递数据时如何同步的经典问题。",
+  "description": "生产者-消费者问题又叫有界缓冲区问题：一个或多个生产者线程把数据项放进容量固定的缓冲区，一个或多个消费者线程从中取走。要求是缓冲区满时生产者等待，空时消费者等待，并且对缓冲区本身的操作互不干扰。OSTEP 称它最早由 Dijkstra 提出。现实中的对应物很多：多线程服务器把请求放进工作队列，由工作线程取出处理；UNIX 管道连接的两个进程之间，也隔着一个内核里的有界缓冲区。\n\n## 信号量解法\n\nDijkstra 在《协作的顺序进程》中的程序用了三个信号量：一个统计空位，初值为缓冲区容量 N；一个统计排队的数据项，初值为 0；还有一个二元信号量保护对缓冲区的操作。生产者先对“空位”做 P，放入数据后对“数据项”做 V；消费者正好相反。他特意点出其中的对称：消费者在“生产”空位，生产者在“消费”空位。\n\n次序不能随意调换。如果先拿到保护缓冲区的那把锁，再去等空位或数据项，持锁者一睡眠，对方也进不来，双方互相等待，形成死锁。\n\n## 条件变量解法\n\n用互斥锁加条件变量同样能解，OSTEP 演示了两个常见的坑：等待条件要用 `while` 而不是 `if` 重新检查；生产者和消费者应各用一个条件变量，否则消费者可能只唤醒另一个消费者，结果所有线程都在睡眠。\n\n## 边界\n\n消息队列里也说“生产者”“消费者”，那是指经中间件收发消息的角色；本词条说的是共享内存中有界缓冲区的同步问题。\n\n## 参考\n\n- [E. W. Dijkstra：Cooperating sequential processes (EWD 123)，第 4 节](https://www.cs.utexas.edu/~EWD/transcriptions/EWD01xx/EWD123.html)\n- [OSTEP 第 30 章：Condition Variables](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-cv.pdf)\n- [OSTEP 第 31 章：Semaphores](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-sema.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 45
+}

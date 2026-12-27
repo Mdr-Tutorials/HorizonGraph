@@ -1,0 +1,41 @@
+{
+  "id": "asynchronous-io",
+  "name": "Asynchronous I/O",
+  "aliases": [
+    "异步 I/O",
+    "异步输入输出",
+    "异步 IO",
+    "Async I/O",
+    "AIO",
+    "重叠 I/O",
+    "Overlapped I/O"
+  ],
+  "abbreviation": "AIO",
+  "type": "concept",
+  "ecosystems": [
+    "operating_systems"
+  ],
+  "domains": [
+    "operating-systems",
+    "systems-programming"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "os-mechanism"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "io-multiplexing",
+      "context": "异步 I/O 在操作完成后才通知程序，I/O 多路复用只报告描述符已就绪、读写仍由程序自己发起，两者是处理大量并发 I/O 的两种思路。"
+    }
+  ],
+  "summary": "发起读写后立即返回，由系统在后台完成操作并在结束时通知结果的 I/O 方式。",
+  "description": "异步 I/O 指程序把一次读写请求交给操作系统后不等结果就继续做别的事，数据传输在后台进行，完成时系统再把结果告诉程序。与它相对，同步 I/O 的线程发起请求后进入等待，操作结束才继续往下走。\n\n## 与两个近邻的区别\n\n非阻塞 I/O 只保证调用不会卡住：数据没准备好就立刻返回，程序要自己稍后再试。I/O 多路复用（select、epoll 一类）让程序同时盯住许多文件描述符，等到其中某些“就绪”，也就是此刻对它读写不会阻塞；真正的读写仍由程序随后自己调用。异步 I/O 通知的则是“这次操作已经做完”。前两者报告就绪，异步 I/O 报告完成。\n\n## 常见接口\n\nPOSIX 定义了 aio_read、aio_write、aio_fsync 等一组函数，每个请求用一个 aiocb 控制块描述。完成时可以选择投递信号、启动一个线程，或者不通知，由程序用 aio_error 和 aio_return 查询状态与返回值。\n\nWindows 把异步 I/O 也叫重叠（overlapped）I/O：以 FILE_FLAG_OVERLAPPED 标志打开文件，每次 ReadFile、WriteFile 附带一个 OVERLAPPED 结构；系统不再替这种句柄维护文件位置，偏移量要写在结构里。结果可以通过事件对象、完成例程或 I/O 完成端口领取。Linux 上较新的接口是 io_uring。\n\n## 何时值得用\n\n微软的文档提醒：耗时长的操作适合异步；本身很快的操作，处理请求和通知的开销可能让异步反而不如同步。\n\n本词条说的是操作系统提供的 I/O 模型。编程语言里的 async/await 是组织代码的写法，底层既可以建立在异步 I/O 上，也可以建立在非阻塞 I/O 加多路复用上，不能把两者划等号。\n\n## 参考\n\n- [Linux 手册：aio(7) — POSIX asynchronous I/O overview](https://man7.org/linux/man-pages/man7/aio.7.html)\n- [Microsoft Learn：Synchronous and Asynchronous I/O](https://learn.microsoft.com/en-us/windows/win32/fileio/synchronous-and-asynchronous-i-o)\n- [Linux 手册：select(2)](https://man7.org/linux/man-pages/man2/select.2.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "kernel_os",
+  "popular": 30
+}

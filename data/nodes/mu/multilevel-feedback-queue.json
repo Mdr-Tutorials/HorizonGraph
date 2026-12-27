@@ -1,0 +1,44 @@
+{
+  "id": "multilevel-feedback-queue",
+  "name": "Multilevel Feedback Queue",
+  "aliases": [
+    "多级反馈队列",
+    "多级反馈队列调度",
+    "多级反馈队列调度算法",
+    "MLFQ",
+    "Multi-level Feedback Queue",
+    "Multilevel Feedback Queue Scheduling"
+  ],
+  "abbreviation": "MLFQ",
+  "type": "concept",
+  "ecosystems": [
+    "operating_systems"
+  ],
+  "domains": [
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "os-mechanism"
+    },
+    {
+      "relation_type": "specializes",
+      "target_id": "process-scheduling",
+      "context": "多级反馈队列是一种具体的 CPU 调度策略，根据作业的运行历史动态调整其优先级。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "preemptive-multitasking",
+      "context": "作业用完时间片就被抢占，高优先级队列有作业到来时低优先级作业也要让出 CPU。"
+    }
+  ],
+  "summary": "根据作业过去占用 CPU 的表现，在多个优先级队列间升降其位置的 CPU 调度算法。",
+  "description": "调度器既想让交互式任务反应快，又想让短作业尽早做完。如果事先知道每个作业要跑多久，优先运行最短的就行，可这个信息通常拿不到。多级反馈队列的思路是从历史中学习：观察一个作业过去怎样使用 CPU，据此猜测它属于哪一类，并随时修正。\n\n## 五条规则\n\n系统设若干个优先级不同的队列。OSTEP 把算法归纳为：\n\n1. 优先级高的作业先运行；\n2. 优先级相同的作业按所在队列的时间片轮转；\n3. 新作业放进最高优先级队列；\n4. 作业在某一级用完分给它的时间配额后降一级，不管它中途让出过多少次 CPU；\n5. 每隔一段时间 S，把所有作业移回最高优先级队列。\n\n新来的作业先被当作短作业。很快结束的，在高优先级就做完了；长时间占着 CPU 的计算型作业一级级沉下去。\n\n## 后两条的由来\n\n规则 5 针对饥饿：交互作业太多时，沉在底层的长作业可能一直轮不到。定期提升保证它们多少能前进一点，也让后来转为交互型的作业重新获得应有的待遇。\n\n规则 4 针对钻空子。早先的规则是，只要在时间片用完之前让出 CPU 就能保住优先级。程序于是可以故意赶在时间片结束前发起一次 I/O，长期占住高优先级。改成按累计用时记账后，这一招不再有效。\n\n## 调参与实际系统\n\n设几级队列、每级时间片多长、S 取多少，没有现成的正确答案。S 太大长作业会挨饿，太小交互作业又拿不到应得的份额。许多变体给高优先级队列短时间片、低优先级队列长时间片。\n\n这种调度器最早由 Corbató 等人于 1962 年在兼容分时系统 CTSS 中描述。Solaris 的分时调度类用一组可配置的表规定优先级怎样变化。OSTEP 指出，BSD 系 Unix、Solaris 以及 Windows NT 和之后的 Windows 都以某种形式的多级反馈队列作为基础调度器。\n\n名称里的“队列”指调度器内部按优先级划分的一组就绪队列。它是一种调度策略，不是通用的数据结构。\n\n## 参考\n\n- [OSTEP 第 8 章：Scheduling: The Multi-Level Feedback Queue](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched-mlfq.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "kernel_os",
+  "popular": 14
+}

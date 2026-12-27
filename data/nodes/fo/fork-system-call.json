@@ -1,0 +1,43 @@
+{
+  "id": "fork-system-call",
+  "name": "fork",
+  "aliases": [
+    "fork 系统调用",
+    "fork()",
+    "fork(2)",
+    "Fork System Call"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "operating_systems",
+    "linux-gnu-ecosystem"
+  ],
+  "domains": [
+    "operating-systems",
+    "systems-programming"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "os-mechanism"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "copy-on-write",
+      "context": "Linux 用写时复制页实现 fork，父子进程先共享物理页，开销主要剩下复制页表。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "zombie-process",
+      "context": "僵尸进程是 fork 出的子进程终止后、父进程尚未回收时的状态，先懂父子进程关系才能理解它。"
+    }
+  ],
+  "summary": "Unix 创建新进程的系统调用：把调用进程复制一份，得到子进程。",
+  "description": "fork 是 Unix 及类 Unix 系统创建进程的基本方式。它不带参数：调用之后系统里多出一个子进程，它是调用者（父进程）的副本，父子两边各自从 fork 返回的地方继续往下执行。\n\n## 一次调用，两次返回\n\n区分父子靠返回值：在子进程里 fork 返回 0，在父进程里返回子进程的进程号。POSIX 规定子进程是父进程的精确副本，但有一串例外，常用到的几条是：子进程有自己唯一的进程号；它得到父进程文件描述符的副本，每个副本与父进程对应的描述符指向同一个打开文件描述；父进程设置的文件锁不继承；待处理的信号集合初始为空。多线程进程调用 fork 时，新进程里只有一个线程。\n\n## 为什么不贵\n\n把整个地址空间逐页复制既慢又费内存，而子进程往往紧接着调用 exec 换成另一个程序，刚复制的内容大半立刻作废。Linux 因此用写时复制实现 fork：手册的说法是，它付出的代价只有复制父进程页表以及为子进程建立任务结构所需的时间和内存。在 Linux 上，glibc 的 fork 包装函数实际调用的是 clone，传入的标志使效果与传统的 fork 相同。\n\n## 争议\n\nfork 的接口极简，却要求内核能复制一个进程的全部状态。2019 年的 HotOS 研讨会上，Baumann、Appavoo、Krieger 和 Roscoe 发表《A fork() in the road》，认为 fork 对今天的程序员已不是合适的抽象，论述了它怎样拖累操作系统的实现，并提出替代方案。\n\n本词条说的是系统调用。代码托管平台上的“fork 仓库”和区块链的“分叉”只是借用了同一个词。\n\n## 参考\n\n- [POSIX.1-2017：fork](https://pubs.opengroup.org/onlinepubs/9699919799/functions/fork.html)\n- [Linux 手册：fork(2)](https://man7.org/linux/man-pages/man2/fork.2.html)\n- [Microsoft Research：A fork() in the road](https://www.microsoft.com/en-us/research/publication/a-fork-in-the-road/)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "kernel_os",
+  "popular": 30
+}

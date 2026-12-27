@@ -1,0 +1,36 @@
+{
+  "id": "readers-writer-lock",
+  "name": "Readers-Writer Lock",
+  "aliases": [
+    "读写锁",
+    "读者-写者锁",
+    "共享-独占锁",
+    "Read-Write Lock",
+    "Reader-Writer Lock",
+    "Shared-Exclusive Lock"
+  ],
+  "type": "concept",
+  "abbreviation": "RWLock",
+  "ecosystems": [
+    "operating_systems",
+    "languages_runtimes"
+  ],
+  "domains": [
+    "operating-systems",
+    "systems-programming"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "concurrency-theory"
+    }
+  ],
+  "summary": "允许多个读者同时持有、写者独占的锁。",
+  "description": "读写锁把对共享数据的访问分成两种模式：读模式可以被多个线程同时持有，写模式是独占的。普通互斥锁不分读写，纯读操作也得排队；读写锁针对的是读多写少的数据结构，例如查找远多于插入的链表。OSTEP 把它的出处标为 Courtois、Heymans 与 Parnas 1971 年发表的读者-写者论文。\n\n## 一种简单实现\n\n两个信号量加一个计数器就够了：第一个读者进入时顺带拿下写锁，其后的读者只把计数加一，最后一个读者离开时才释放写锁；写者直接争用写锁。\n\n## 公平性\n\n上面的实现偏向读者：只要读者不断到来，写者就可能长期拿不到锁。实际的锁因此要选定策略。POSIX 对 `pthread_rwlock_rdlock` 的规定是：在支持线程执行调度选项并采用 `SCHED_FIFO`、`SCHED_RR` 或 `SCHED_SPORADIC` 策略时，如果有同等或更高优先级的写者在等待，读者不得获取锁；不支持该选项时，有写者在等待的情况下读者能否获取锁由实现决定。Java 的 `ReadWriteLock` 文档同样把读者优先还是写者优先留给具体实现。\n\n## 何时值得用\n\n读写锁要维护的状态比互斥锁多，自身开销更大。Java 文档指出，它能否带来提升，取决于读与写的频率之比、每次操作的时长以及争用程度；写入频繁时，开销可能超过收益。OSTEP 也提醒，简单的锁往往更快，应先试简单方案。\n\n## 参考\n\n- [OSTEP 第 31 章：Semaphores](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-sema.pdf)\n- [POSIX.1-2017：pthread_rwlock_rdlock](https://pubs.opengroup.org/onlinepubs/9699919799/functions/pthread_rwlock_rdlock.html)\n- [Java SE 21 API：ReadWriteLock](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReadWriteLock.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "kernel_os",
+  "popular": 38
+}

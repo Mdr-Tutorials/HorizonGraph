@@ -1,0 +1,47 @@
+{
+  "id": "demand-paging",
+  "name": "Demand Paging",
+  "aliases": [
+    "按需调页",
+    "请求调页",
+    "按需分页",
+    "请求分页",
+    "请求式分页"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "operating_systems"
+  ],
+  "domains": [
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "os-mechanism"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "virtual-memory",
+      "context": "按需调页是虚拟内存中决定页面何时装入物理内存的策略。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "page-fault",
+      "context": "未装入的页在首次被访问时触发缺页异常，内核借这次异常把页装入。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "thrashing-virtual-memory",
+      "context": "先明白页面是访问时才装入的，才能理解内存不足时系统为何会陷入不停换页。"
+    }
+  ],
+  "summary": "只在页面第一次被访问时才把它装入物理内存的虚拟内存策略。",
+  "description": "按需调页回答的问题是“什么时候把一页内容放进物理内存”。它的答案是不提前装，等程序真的访问到这一页再装。Linux 内核文档把这列为虚拟内存的用处之一：物理内存里只保留需要的信息。\n\n## 怎样做到\n\n操作系统先只登记“这段地址是合法的”，并不分配物理页。等程序第一次访问时，处理器陷入内核，内核这才找一个物理页框、填好内容、建立映射，再让程序继续。应用程序对此没有感知，只是那一次访问慢一些。\n\n匿名内存（栈、堆）是个直观的例子。按 Linux 文档的描述，匿名映射起初只划定程序可以访问的虚拟地址范围；读访问得到的页表项指向一个全零的特殊物理页，写入时才真正分配普通物理页。OSTEP 把这类做法叫按需清零：如果程序始终没碰过申请来的页，找页框和清零的工作就全省掉了。写时复制是同一思路的另一种用法，复制地址空间时先共享只读页，谁写谁再复制。\n\n## 预取、置换与抖动\n\n每一页都等到被访问才从磁盘读，会一次次停下来等 I/O。操作系统因此也做预取，例如装入代码页 P 时猜测 P+1 很快会用到，顺带读入；这种猜测只有在命中机会足够大时才值得做。\n\n按需调页只管“何时装入”。物理内存不够时把哪一页换出去，是页面置换算法的事。如果正在运行的进程所需内存合起来超过了物理内存，系统会不停地换页，这种状态叫抖动。\n\n缺页异常本身的处理步骤见“缺页异常”词条。\n\n## 参考\n\n- [OSTEP 第 22 章：Beyond Physical Memory: Policies](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys-policy.pdf)\n- [OSTEP 第 23 章：Complete Virtual Memory Systems](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-complete.pdf)\n- [Linux 内核文档：Concepts overview（内存管理）](https://www.kernel.org/doc/html/latest/admin-guide/mm/concepts.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "kernel_os",
+  "popular": 18
+}

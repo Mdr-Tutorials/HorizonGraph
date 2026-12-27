@@ -1,0 +1,49 @@
+{
+  "id": "race-condition",
+  "name": "Race Condition",
+  "aliases": [
+    "竞态条件",
+    "竞争条件",
+    "竞态",
+    "竞争冒险",
+    "Race Hazard"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "operating_systems",
+    "languages_runtimes"
+  ],
+  "domains": [
+    "operating-systems",
+    "systems-programming"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "concurrency-theory"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "critical-section",
+      "context": "临界区正是按“哪段代码被同时执行会产生竞态”来划定的，先见过竞态才明白为什么要划。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "thread-safety",
+      "context": "线程安全要排除的首要问题就是竞态，先知道竞态怎样产生，才能判断一段代码是否线程安全。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "data-race",
+      "context": "先理解结果依赖执行次序的一般问题，再看内存模型为其中无同步访问给出的严格定义。"
+    }
+  ],
+  "summary": "程序结果取决于并发操作的相对时序，某些交错下会出错的缺陷。",
+  "description": "竞态条件指程序的结果取决于多个执行流的相对时序：同样的输入，换一种交错顺序，结果就不同，而其中某些顺序是错的。OSTEP 的例子是两个线程各对同一个计数器加一：读出、加一、写回三步如果被一次不凑巧的切换打断，两次自增只生效一次。这类错误不是每次都出现，输出随运行而变，所以难以复现和调试。\n\n## 形成条件\n\n通常同时具备三点：存在共享状态；至少一方会修改它；对它的一组操作本应不可分割，却没有同步手段来保证。CWE-362 的描述是，一段代码需要暂时独占某个共享资源，却留有一个时间窗口，让并发的另一段代码可以修改这个资源。“先检查、后使用”和“读出、修改、写回”是最常见的两种形态。\n\n## 与数据竞争的区别\n\n两个词常被混用，连教材也不例外，但所指不同。数据竞争有严格定义：多个线程并发访问同一内存位置，至少一个是写，且至少一个访问没有同步。Rust 的文档把两者分开讲：安全 Rust 保证没有数据竞争，却不阻止一般的竞态条件。把每次访问都换成原子操作，数据竞争就消失了，但“检查”与“使用”之间的空隙还在，逻辑上的竞态依旧。\n\n## 对策\n\n把相关操作划成临界区，用互斥手段保证一次只有一个线程进入；或者把多步合成一个原子操作。两种办法都是让这组操作对其他线程表现为不可分割。\n\n## 参考\n\n- [OSTEP 第 26 章：Concurrency: An Introduction](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf)\n- [The Rustonomicon：Data Races and Race Conditions](https://doc.rust-lang.org/nomicon/races.html)\n- [CWE-362：Concurrent Execution using Shared Resource with Improper Synchronization](https://cwe.mitre.org/data/definitions/362.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 5,
+  "abstraction_level": "theoretical",
+  "popular": 55
+}

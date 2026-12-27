@@ -1,0 +1,45 @@
+{
+  "id": "device-driver",
+  "name": "Device Driver",
+  "aliases": [
+    "设备驱动程序",
+    "设备驱动",
+    "驱动程序",
+    "驱动",
+    "Driver",
+    "Hardware Driver"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "operating_systems",
+    "hardware_iot"
+  ],
+  "domains": [
+    "operating-systems",
+    "embedded-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "os-mechanism"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "loadable-kernel-module",
+      "context": "在 Linux 上，驱动常编译成模块，检测到硬件后再装入内核。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "interrupt",
+      "context": "驱动注册中断处理例程，设备完成操作或有数据到达时借中断通知驱动。"
+    }
+  ],
+  "summary": "让操作系统能够与某类硬件设备通信并加以控制的软件组件。",
+  "description": "设备驱动程序是操作系统与具体硬件之间的翻译层。应用程序要从设备读数据时，调用的是操作系统提供的函数；操作系统再调用驱动实现的函数，由驱动按这款硬件的规矩与它通信，取回数据后一层层交还。驱动通常由设计这款设备的公司编写，因为他们最清楚怎样与自己的硬件打交道。有了这一层，内核的其余部分和应用程序不必为每种网卡、磁盘各写一套代码。\n\n## 在系统里的位置\n\n微软的驱动入门文档给出了几个容易被忽略的事实。其一，驱动不一定只有一个：一次 I/O 请求可能穿过由多个驱动叠成的栈，直接与设备通信的叫功能驱动，做辅助处理的叫过滤驱动。其二，驱动不一定对应硬件：有的“软件驱动”只是为了让某个工具能进入内核态读取受保护的数据。其三，驱动不一定在内核态：软件驱动总在内核态运行，但有些设备驱动运行在用户态。\n\n## Linux 的做法\n\n《Linux Device Drivers》第三版分章讲解字符设备、块设备、网络设备等几类驱动，并用专章讨论中断处理、内存映射与 DMA。在内核的驱动模型里，驱动用 device_driver 结构表示，它代表驱动整体而不是某个设备实例；驱动至少要填写名称和所属总线，并且通常带一张自己支持的设备 ID 表，ID 的格式与比较方式由各总线自行规定。\n\n## 边界\n\n驱动只负责让系统能和设备对话。设备出现之后在 /dev 下叫什么名字、赋予什么权限，是 udev 这类用户态程序的工作。\n\n## 参考\n\n- [Microsoft Learn：What is a Driver?](https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/what-is-a-driver-)\n- [LWN：Linux Device Drivers, Third Edition](https://lwn.net/Kernel/LDD3/)\n- [Linux 内核文档：Device Drivers（驱动模型）](https://www.kernel.org/doc/html/latest/driver-api/driver-model/driver.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "kernel_os",
+  "popular": 62
+}

@@ -6,7 +6,7 @@
 
 | 指标 | 扩充前 | 扩充后 |
 |---|---:|---:|
-| 数据节点 | 4,463 | **7,858**（+3,395：第一轮 1,310，第二轮 2,085） |
+| 数据节点 | 4,463 | **7,882**（+3,419：第一轮 1,310，第二轮 2,085，补写 24） |
 | 本体分类 | 207 | **235** |
 | 领域 | 115 | **122** |
 | 登记的孤立节点 | 12 | **28** |
@@ -43,9 +43,12 @@
 
 审校节点数略多于新增节点数，因为审校计数包含少量连带检查的条目。严重错误主要是关系不成立或方向错误，以及事实陈述有误。盲查样本不大，只能说明残留错误率的大致量级；**未抽中的词条里仍会有错误**，这些内容都应视为 AI 草稿。
 
+## 补写的 24 个词条
+
+操作系统、并发同步与国产 AI 芯片中有 24 个词条在第一轮写作时被模型的安全机制误拦，随后换用其他模型补齐：并发同步 8 个、操作系统 12 个、国产 AI 芯片相关 4 个（`cann`、`enflame`、`kunlunxin`、`metax`）。同样由独立审校者核查：2 处严重错误（把“某种解法用到信号量”写成“问题本身使用信号量”）已删除，另改正若干轻微问题。此前略去的 39 条关系逐条复核后接回，其中 2 条不成立，未收入。这批没有另做盲查。
+
 ## 已知缺口
 
-- **24 个操作系统与国产 AI 芯片词条未写**。该批在写作时被安全机制拦下，没有绕过：`cann`、`enflame`、`kunlunxin`、`metax`、`atomic-operation`、`bankers-algorithm`、`critical-section`、`dining-philosophers-problem`、`monitor-synchronization`、`producer-consumer-problem`、`race-condition`、`readers-writer-lock`、`udev`、`asynchronous-io`、`bootloader`、`demand-paging`、`device-driver`、`fork-system-call`、`inode`、`journaling-file-system`、`memory-allocator`、`memory-fragmentation`、`memory-segmentation`、`multilevel-feedback-queue`。指向它们的 39 条关系也一并略去，补写时需要重新接上。
 - 部分来源无法由脚本完整打开（证书链、超时、付费标准、扫描版 PDF），这些词条依据二手资料或标准目录页。
 - 28 个孤立节点没有可证实的直接关系，理由见 `data/isolated-nodes.json`；多数是人物与机构，缺少“任职”“运营”一类关系类型。
 - 法规、价格、版本与产品归属会变化，正文以 2026 年 12 月能查到的资料为准。

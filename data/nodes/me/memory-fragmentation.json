@@ -1,0 +1,43 @@
+{
+  "id": "memory-fragmentation",
+  "name": "Memory Fragmentation",
+  "aliases": [
+    "内存碎片",
+    "内存碎片化",
+    "内部碎片",
+    "外部碎片",
+    "Internal Fragmentation",
+    "External Fragmentation"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "operating_systems"
+  ],
+  "domains": [
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "os-mechanism"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "buddy-memory-allocation",
+      "context": "伙伴系统的拆分与合并规则是为了控制外部碎片，代价是内部碎片，先懂两种碎片才能评价它。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "slab-allocator",
+      "context": "Slab 让缓存中的格子与对象等大，目的之一就是压低内部碎片。"
+    }
+  ],
+  "summary": "内存因被隔成零散小段或浪费在已分配块内部而无法利用的现象。",
+  "description": "内存碎片指内存没有被用掉、却也派不上用场的状态。它分两种，成因和对策都不相同。\n\n## 外部碎片\n\n空闲空间被已分配的块隔成许多不相连的小段。OSTEP 的例子是：总共空着 20 字节，却分成两段各 10 字节，这时申请 15 字节会失败。凡是按可变大小分配的地方都会遇到它。分段内存管理中，长短不一的段在物理内存里留下一个个空洞；malloc 管理的堆经过反复申请和释放也是如此。\n\n## 内部碎片\n\n分配器交出去的块比请求的大，多出来的部分留在块内部，别人用不了。按固定规格分配就会这样。伙伴系统只提供 2 的幂大小的块，请求稍微超过某一档，就要拿走大一档的整块。\n\n## 对策与代价\n\n释放时把相邻的空闲块合并，是分配器对付外部碎片的常规手段。分离空闲链表为常见尺寸准备专用的块，这些尺寸的请求就不会再把空间切碎。\n\n更直接的办法是规整（compaction）：挪动已分配的内容，把空闲空间拼成一整片。它要复制大量内存，开销很高。用户态的 malloc 也做不了这件事，因为内存一旦交给 C 程序，程序里就有指针指向它，分配器不能再搬动。操作系统管理段或物理页时可以规整。Linux 内核在启用 CONFIG_COMPACTION 时提供这一功能，向 /proc/sys/vm/compact_memory 写入 1 会规整所有内存区域，使空闲内存尽量连成片，内核文档指出这对分配大页之类的请求很重要。\n\n外部碎片没有一劳永逸的解法。OSTEP 的结论是，分配算法再聪明它也依然存在，好的算法只是尽量把它减少。\n\n## 参考\n\n- [OSTEP 第 17 章：Free-Space Management](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-freespace.pdf)\n- [OSTEP 第 16 章：Segmentation](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-segmentation.pdf)\n- [Linux 内核文档：Documentation for /proc/sys/vm/](https://docs.kernel.org/admin-guide/sysctl/vm.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "kernel_os",
+  "popular": 25
+}

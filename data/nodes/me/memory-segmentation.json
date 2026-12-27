@@ -1,0 +1,44 @@
+{
+  "id": "memory-segmentation",
+  "name": "Memory Segmentation",
+  "aliases": [
+    "内存分段",
+    "分段式内存管理",
+    "段式存储管理",
+    "分段内存管理",
+    "Segmented Memory"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "operating_systems",
+    "hardware_iot"
+  ],
+  "domains": [
+    "operating-systems",
+    "computer-architecture"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "os-mechanism"
+    },
+    {
+      "relation_type": "alternative_to",
+      "target_id": "paging",
+      "context": "内存分段按长度可变的逻辑段映射地址空间，分页按固定大小的页映射；内存分段会产生外部碎片，分页不会。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "memory-fragmentation",
+      "context": "长短不一的段在物理内存中留下空洞，是理解外部碎片最直接的例子。"
+    }
+  ],
+  "summary": "把地址空间划分成代码、堆、栈等长度可变的逻辑段，各自独立映射的内存管理方式。",
+  "description": "最简单的地址翻译给每个进程一对基址和界限寄存器，把整个地址空间当成一整块放进物理内存。可是地址空间里堆和栈之间有大片没用到的区域，也跟着占了物理内存。分段的改进是不再只用一对寄存器，而是给代码、堆、栈这些逻辑上独立的段各配一对基址和界限。每段可以单独放在物理内存的任意位置，没用到的区域不再占内存，稀疏的地址空间因此放得下。\n\n## 地址怎样翻译\n\n虚拟地址被拆成“属于哪个段”和“段内偏移”。一种做法是用地址的最高几位选段，其余位作偏移。硬件把偏移与该段的基址相加，同时检查偏移是否越界，越界就产生异常。“段错误”（segmentation fault）一词就来自这里，今天在根本不分段的机器上也照样这么叫。栈朝低地址方向增长，所以硬件还要为每段记一个增长方向位。再加上读、写、执行保护位，只读的代码段就能被多个进程共享。\n\n## 问题与去向\n\n段的长度各不相同，物理内存很快布满大小不一的空洞，这就是外部碎片。规整内存可以把空洞拼起来，但要复制段，代价高。另外，一个很大但只用了一点的堆仍然得作为整段留在内存里，分段还是不够灵活。OSTEP 由此引出分页。\n\nMultics 是以分段为核心的系统：在它的用户看来，全部内存由大量相互独立、各带访问属性的段组成，硬件在每次访问时检查这些属性；大容量的分段内存则通过分页模拟出来。\n\n本词条讲的是内存管理中的分段，与网络分段、图像分割是不同的概念。\n\n## 参考\n\n- [OSTEP 第 16 章：Segmentation](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-segmentation.pdf)\n- [Bensoussan、Clingen、Daley：The Multics Virtual Memory: Concepts and Design](https://multicians.org/multics-vm.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "kernel_os",
+  "popular": 15
+}

@@ -1,0 +1,38 @@
+{
+  "id": "atomic-operation",
+  "name": "Atomic Operation",
+  "aliases": [
+    "原子操作",
+    "原子性操作",
+    "Atomic Action",
+    "原子动作"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "operating_systems",
+    "languages_runtimes"
+  ],
+  "domains": [
+    "operating-systems",
+    "systems-programming"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "concurrency-theory"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "memory-ordering",
+      "context": "先明白单次访问不可分割，才轮到讨论原子访问附带的内存序参数约定了怎样的可见顺序。"
+    }
+  ],
+  "summary": "在其他线程看来要么已完整发生、要么尚未发生的不可分割操作。",
+  "description": "原子操作指在并发执行者看来不可分割的操作：它要么已经完整发生，要么还没有发生，别的线程看不到中间状态，也无法把自己的步骤插进去。需要它的原因是，高级语言的一条语句往往对应多条机器指令。`counter = counter + 1` 至少要读出、加一、写回三步，两个线程各做一遍时，中途发生切换就可能丢掉一次更新。\n\n## 由谁提供\n\n最底层的保证来自处理器：一条指令遇到中断时，要么还没执行，要么已经执行完。这只是针对中断的保证；多处理器上，另一个核仍可能在一条普通读改写指令的读与写之间访问同一内存，所以要用处理器专门提供的原子指令。测试并设置、比较并交换这类指令把“读出、判断、写回”合成一步。语言和内核把它们包装成原子类型，例如 C++ 的 `std::atomic` 和 Linux 内核的 `atomic_t`。内核文档把接口分成两类：普通的读、写，以及加减、交换、比较并交换等“读-改-写”操作。\n\n更长的指令序列没有现成指令可用，只能靠锁等同步手段，让它对外表现得像一步完成。\n\n## 边界\n\n- 单个操作原子，不等于它们组成的序列原子。“先检查再更新”即使每一步都原子，两步之间仍可能被别的线程插入。\n- 原子性回答“会不会被拆开”，不回答“别的线程何时看见”。C++ 的原子访问另有内存序参数来约定可见顺序。\n- 数据库事务的原子性指一组修改要么全部提交、要么全部回滚，面对的是故障与撤销，和这里说的并发不可分割不是一回事。\n\n## 参考\n\n- [OSTEP 第 26 章：Concurrency: An Introduction](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf)\n- [Linux 内核文档：Atomic types](https://docs.kernel.org/core-api/wrappers/atomic_t.html)\n- [cppreference：std::atomic](https://en.cppreference.com/w/cpp/atomic/atomic)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "hardware",
+  "popular": 40
+}

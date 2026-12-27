@@ -1,0 +1,42 @@
+{
+  "id": "udev",
+  "name": "udev",
+  "aliases": [
+    "udev 设备管理器",
+    "systemd-udevd",
+    "udevd"
+  ],
+  "type": "tool",
+  "ecosystems": [
+    "operating_systems",
+    "linux-gnu-ecosystem"
+  ],
+  "domains": [
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "devops-and-container-tool"
+    },
+    {
+      "relation_type": "part_of",
+      "target_id": "systemd",
+      "context": "udev 的守护进程 systemd-udevd、规则语言和 udevadm 工具都随 systemd 一起发布。"
+    },
+    {
+      "relation_type": "depends_on",
+      "target_id": "linux-kernel",
+      "context": "udev 的全部工作都由 Linux 内核发出的设备事件（uevent）触发。"
+    }
+  ],
+  "summary": "Linux 上接收内核设备事件、按规则设置设备节点权限与名称的用户态服务。",
+  "description": "udev 是 Linux 的动态设备管理机制，运行在用户态。内核发现设备接入、移除或状态变化时只负责发出事件（uevent）；设备节点该给谁权限、要不要再起一个稳定好认的名字，由 udev 按规则决定。它的手册与程序随 systemd 项目发布，守护进程名为 systemd-udevd。\n\n## 做什么\n\n内核通常按发现的先后给设备命名，同一块磁盘两次开机可能拿到不同的名字。udev 收到事件后，用规则去匹配设备的各项属性，据此设置设备节点的权限、在 /dev 下创建额外的符号链接，或者给网络接口改名。处理过的设备信息存入 udev 数据库，并转发给订阅事件的程序；其他软件通过 libudev 库读取这些数据和事件。\n\n## 规则文件\n\n规则写在扩展名为 .rules 的文本文件里，放在 /usr/lib/udev/rules.d、/run/udev/rules.d、/etc/udev/rules.d 等目录。所有文件不分目录，按文件名的字典序统一处理；出现同名文件时 /etc 下的那个优先，管理员因此可以在 /etc 里放一个同名文件来覆盖发行版自带的规则。一条规则由逗号分隔的若干“键、操作符、值”组成，既有用来匹配的键，也有用来赋值的键，全部匹配成功才执行赋值。\n\n## 边界\n\nudev 不是驱动，不与硬件直接通信；它处理的是设备出现之后用户态怎样看到它。排查问题时用 udevadm 查看设备属性、监听事件、试运行规则。\n\n## 参考\n\n- [systemd 手册：udev — Dynamic device management](https://www.freedesktop.org/software/systemd/man/latest/udev.html)\n- [systemd 手册：systemd-udevd.service](https://www.freedesktop.org/software/systemd/man/latest/systemd-udevd.service.html)\n- [systemd 手册：udevadm](https://www.freedesktop.org/software/systemd/man/latest/udevadm.html)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 2,
+  "official_site": "https://www.freedesktop.org/software/systemd/man/latest/udev.html",
+  "abstraction_level": "kernel_os",
+  "popular": 12
+}

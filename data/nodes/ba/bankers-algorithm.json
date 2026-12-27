@@ -1,0 +1,35 @@
+{
+  "id": "bankers-algorithm",
+  "name": "Banker's Algorithm",
+  "aliases": [
+    "银行家算法",
+    "Dijkstra's Banker's Algorithm",
+    "银行家死锁避免算法"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "operating_systems"
+  ],
+  "domains": [
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "concurrency-theory"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "edsger-dijkstra",
+      "context": "出自 Dijkstra 的手稿 EWD108，他后来在《协作的顺序进程》中用银行家放贷的比喻重新讲解。"
+    }
+  ],
+  "summary": "只在分配后系统仍处于安全状态时才批准资源请求的死锁避免算法。",
+  "description": "银行家算法是一种死锁避免算法：进程申请资源时，系统先假设批准，再检查批准之后是否仍有办法让所有进程依次运行完毕；有，才真正分配，否则让申请者等待。它由 Dijkstra 提出，最早的手稿 EWD108 用荷兰文写成，题目意为“一种防止死亡拥抱的算法”，“死亡拥抱”是他对死锁的叫法。\n\n## 比喻与前提\n\nDijkstra 在《协作的顺序进程》里用放贷来讲：银行家资金有限，每位客户事先声明这笔交易最多要借多少，此后可以一枚一枚地借或还；银行家可以暂缓放款，但要保证每位客户最终都能做完交易并还清。对应到操作系统，资金是资源，客户是进程。由此可见两个前提：进程必须预先声明最大需求，并且拿到所需资源后会在有限时间内结束并归还。\n\n## 安全状态\n\n教材中的多资源版本为每个进程记录最大需求、已分配量和二者之差，另记系统当前可用量。若能排出一个进程序列，使每个进程还需要的资源都能由当前可用量加上排在它前面的进程归还的资源满足，这个状态就是安全的。不安全状态不一定死锁，只是系统不再能保证避开死锁。\n\n## 与预防、检测的区别\n\n死锁预防是事先破坏死锁的某个必要条件，例如规定加锁顺序；死锁检测是允许死锁发生，事后发现再恢复。银行家算法靠运行时逐次审批绕开危险状态。它要预知全部任务及其最大需求，还会压低并发度；OSTEP 认为这类做法只适用于很有限的环境，例如任务集合完全已知的嵌入式系统。\n\n## 参考\n\n- [E. W. Dijkstra：Cooperating sequential processes (EWD 123)，第 6 节](https://www.cs.utexas.edu/~EWD/transcriptions/EWD01xx/EWD123-2.html)\n- [UIC 课程讲义 Operating Systems: Deadlocks](https://www.cs.uic.edu/~jbell/CourseNotes/OperatingSystems/7_Deadlocks.html)\n- [OSTEP 第 32 章：Common Concurrency Problems](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 3,
+  "abstraction_level": "theoretical",
+  "popular": 30
+}

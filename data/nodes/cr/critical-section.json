@@ -1,0 +1,41 @@
+{
+  "id": "critical-section",
+  "name": "Critical Section",
+  "aliases": [
+    "临界区",
+    "临界段",
+    "临界区段",
+    "Critical Region"
+  ],
+  "type": "concept",
+  "ecosystems": [
+    "operating_systems"
+  ],
+  "domains": [
+    "operating-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "concurrency-theory"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "mutex",
+      "context": "先弄清哪段代码不能被同时执行，才谈得上用互斥锁在它的入口和出口加以保护。"
+    },
+    {
+      "relation_type": "prerequisite_of",
+      "target_id": "petersons-algorithm",
+      "context": "需先明白临界区要求同一时刻至多一个线程进入，才能理解该算法要保证什么。"
+    }
+  ],
+  "summary": "访问共享资源、同一时刻至多允许一个执行流进入的代码片段。",
+  "description": "临界区是访问共享变量或其他共享资源的一段代码，它不能被多个线程同时执行。两个线程同时处在同一个临界区里，就可能出现竞态条件，结果随调度时机而变。OSTEP 提到，临界区、互斥这些术语几乎都出自 Dijkstra。\n\n## 对解法的要求\n\n让临界区一次只进一个线程，这个性质叫互斥。操作系统课程通常对“临界区问题”的解法提三条要求：\n\n- 互斥：任何时刻至多一个进程在临界区内执行。\n- 前进：临界区空着而有进程想进入时，由谁进入的决定不能无限期推迟，并且只由想进入的进程参与决定。\n- 有限等待：一个进程提出请求之后，其他进程抢在它前面进入的次数有上限。\n\n## 怎样保护\n\n入口和出口的保护代码可以由多种机制充当：单处理器内核可以在临界区期间关中断；多处理器上要靠测试并设置、比较并交换等原子指令构造自旋锁；应用程序更常直接使用互斥锁或信号量。\n\n## 容易混淆的地方\n\n临界区是“需要保护的代码”，不是某一种锁。Windows 有一种名为 critical section 的同步对象，作用与互斥体类似，但只能在同一进程的线程之间使用；它是保护临界区的工具之一，不是本词条所说的概念。\n\n## 参考\n\n- [OSTEP 第 26 章：Concurrency: An Introduction](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf)\n- [UIC 课程讲义 Operating Systems: Process Synchronization](https://www.cs.uic.edu/~jbell/CourseNotes/OperatingSystems/5_Synchronization.html)\n- [Microsoft Learn：Critical Section Objects](https://learn.microsoft.com/en-us/windows/win32/sync/critical-section-objects)",
+  "status": "active",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-27",
+  "importance": 4,
+  "abstraction_level": "theoretical",
+  "popular": 42
+}
