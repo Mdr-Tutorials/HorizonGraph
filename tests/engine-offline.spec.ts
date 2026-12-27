@@ -188,6 +188,18 @@ test("a corrupt update is discarded while the complete previous snapshot stays u
   await find(page, "rust");
 });
 
+test("a first installation survives resources that fail twice before succeeding", async ({ page, context, request }) => {
+  await request.post("/__test__/flaky");
+  await page.goto(base);
+  await ready(page);
+  // Two failures and one success for each of the three resources.
+  expect(await (await request.get("/__test__/attempts")).json()).toEqual([3, 3, 3]);
+  await page.reload();
+  await context.setOffline(true);
+  await page.goto(`${base}term/rust`);
+  await expect(page.locator(`main a[href='${base}term/llvm']`).first()).toBeVisible();
+});
+
 test("an evicted resource removes the ready status and retry repairs the complete snapshot", async ({ page, context }) => {
   await page.goto(base);
   await ready(page);

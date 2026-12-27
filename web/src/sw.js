@@ -19,6 +19,25 @@ async function cleanUnusedReleases() {
   await Promise.all(names.filter((name) => name !== CACHE && !previous.includes(name)).map((name) => caches.delete(name)));
 }
 
+// Pauses before the second and third attempt at one resource.
+const RETRY_DELAYS = [1000, 3000];
+
+// Retries network errors, integrity mismatches and temporary server errors; other HTTP errors are final.
+async function fetchResource(url, integrity) {
+  for (let attempt = 0; ; attempt++) {
+    let final = false;
+    try {
+      const response = await fetch(url, { cache: "reload", integrity });
+      if (response.ok && response.type !== "opaque") return response;
+      final = response.status < 500 && response.status !== 408 && response.status !== 429;
+      throw new Error(`HTTP ${response.status}: ${url}`);
+    } catch (error) {
+      if (final || attempt >= RETRY_DELAYS.length) throw error;
+      await new Promise((resolve) => setTimeout(resolve, RETRY_DELAYS[attempt] * (0.75 + Math.random() / 2)));
+    }
+  }
+}
+
 async function downloadSnapshot(missingOnly = false) {
     const cache = await caches.open(CACHE);
     await cache.delete(READY);
@@ -26,14 +45,13 @@ async function downloadSnapshot(missingOnly = false) {
     const failures = [];
     // Limit parallel downloads; wait for every writer before discarding a failed install.
     await Promise.all(Array.from({ length: 6 }, async () => {
-      while (cursor < PRECACHE.length) {
+      // One resource that failed every attempt dooms the snapshot, so stop starting new downloads.
+      while (cursor < PRECACHE.length && !failures.length) {
         const entry = PRECACHE[cursor++];
         try {
           const url = new URL(entry.url, BASE).href;
           if (missingOnly && await cache.match(url)) continue;
-          const response = await fetch(url, { cache: "reload", integrity: entry.integrity });
-          if (!response.ok || response.type === "opaque") throw new Error(`HTTP ${response.status}: ${url}`);
-          await cache.put(url, response);
+          await cache.put(url, await fetchResource(url, entry.integrity));
         } catch (error) {
           failures.push(String(error));
         }

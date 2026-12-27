@@ -45,7 +45,7 @@ WASM scorer 和 JavaScript scorer 共享现有精确、前缀、包含匹配及 
 
 `pnpm build:offline` 扫描最终 `web/dist`，包含当前数据清单及全部资源、全部 L2 正文、站点 HTML、JS/CSS、Worker/WASM、字体和图像。工具检查发布数据的内容哈希，再通过 Workbox `injectManifest` 注入资源清单。生成的 Service Worker 使用每个资源的 SHA-256 integrity；站点 `release` 摘要同时绑定 base、dataVersion、Worker 模板和完整资源清单。
 
-当前采用完整预缓存：`core` / `description` 是数据资源标签，离线安装会缓存两者。下载受并发限制；只有全部资源成功后写入 ready 标记，失败安装会丢弃未完成缓存。界面确认 ready 标记、资源齐全及数据版本匹配后显示“离线可用”。浏览器可因存储压力或用户操作清理缓存，离线状态需重新检查，不承诺永久存储。检查发现缺失资源时撤下就绪状态，联网重试通过同一资源清单和 integrity 补齐缓存，成功后恢复就绪标记。
+当前采用完整预缓存：`core` / `description` 是数据资源标签，离线安装会缓存两者。下载受并发限制，单个资源遇到网络错误、内容校验不符或服务器临时错误时最多重试两次；只有全部资源成功后写入 ready 标记，失败安装会丢弃未完成缓存。界面确认 ready 标记、资源齐全及数据版本匹配后显示“离线可用”。浏览器可因存储压力或用户操作清理缓存，离线状态需重新检查，不承诺永久存储。检查发现缺失资源时撤下就绪状态，联网重试通过同一资源清单和 integrity 补齐缓存，成功后恢复就绪标记。
 
 SW 固定发布在 `${BASE_URL}sw.js`，scope 使用同一个 BASE_URL。Cache 名包含完整 scope 和 release，只清理本项目缓存，支持 GitHub Pages 项目子路径。
 
