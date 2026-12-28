@@ -37,9 +37,10 @@
     }
   ],
   "summary": "Snowflake 的云数据仓库服务。",
+  "description": "Snowflake 是一个完全托管的云数据仓库，企业把销售、日志、用户行为等数据集中存进去，用 SQL 做统计分析。它没有可供自行安装的版本，只能作为服务运行在 AWS、Azure 或 Google Cloud 上。\n\n传统的数据仓库多把数据分散在每台机器的本地硬盘上，存储和计算绑在一起：数据多了要加机器，夜里没人查询时机器也不能关。Snowflake 的设计者认为，云上的存储和计算都可以按需取用，两者应当分开。\n\n## 三层结构\n\n- 存储层：表数据压缩成列式文件，放在云厂商的对象存储里。系统自动把表切成微分区，每个包含 50 MB 到 500 MB 未压缩的数据，并记录各列取值范围，查询时据此跳过无关的部分。\n- 计算层：由“虚拟仓库”执行查询。名字容易误会，它其实是一组计算资源，不存放数据。\n- 云服务层：负责登录、元数据、查询优化和事务。\n\n多个虚拟仓库可以同时读取同一份数据而互不争抢。财务的报表和工程师的批处理各用一个，谁也不会拖慢谁。虚拟仓库可以随时调整大小，默认闲置一段时间后自动挂起，有查询时再启动，计算费用按运行时间计。如果关掉自动挂起，或把等待时间设得很长，闲置的仓库也会一直计费。\n\n## 由此得到的功能\n\n存储层的文件写好就不再修改，更新会生成新文件，旧文件保留一段时间。这样便有了“时间旅行”：可以查询过去某个时刻的表，或恢复误删的数据。标准版最多保留 1 天，企业版及以上最多 90 天。事务也建立在这种多版本机制之上。2016 年的论文称之为快照隔离，现在的官方文档则写明，表只支持“读已提交”这一种隔离级别：同一事务里先后两条查询，可能看到别的事务在中途提交的改动。\n\n## 适用范围\n\n它为大范围扫描和聚合而设计，不适合高频的单行读写。标准表上可以声明主键、唯一和外键约束，但系统并不检查，重复数据照样能写入，真正强制执行的只有非空和 CHECK 约束，从 MySQL 转来的人容易在这里出错。后来推出的混合表采用行存储，会强制执行上述各类约束，用来承接一部分事务型需求。\n\n同类产品有 Google BigQuery、Amazon Redshift 和 Databricks 的 SQL 仓库，各自的计费和扩展方式不同。开发它的公司另见 Snowflake 公司词条。\n\n## 参考\n\n- [Dageville 等：The Snowflake Elastic Data Warehouse（SIGMOD 2016）](https://www.cs.cmu.edu/~15721-f24/papers/Snowflake.pdf)\n- [Snowflake 文档：关键概念与架构](https://docs.snowflake.com/en/user-guide/intro-key-concepts)\n- [Snowflake 文档：时间旅行](https://docs.snowflake.com/en/user-guide/data-time-travel)\n- [Snowflake 文档：约束概览](https://docs.snowflake.com/en/sql-reference/constraints-overview)\n- [Snowflake 文档：事务与隔离级别](https://docs.snowflake.com/en/sql-reference/transactions)",
   "status": "active",
-  "origin": "curated",
-  "last_reviewed": "2026-08-29",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-28",
   "importance": 4,
   "official_site": "https://www.snowflake.com",
   "first_released": "2014-10-21",

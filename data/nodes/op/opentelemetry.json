@@ -44,11 +44,12 @@
     }
   ],
   "summary": "指标、日志、追踪的统一埋点与导出规范。",
+  "description": "OpenTelemetry（简称 OTel）是一套产生、收集和导出遥测数据的开放标准与工具。遥测数据指程序运行时对外报告的信息，主要有三类：追踪记录一次请求经过了哪些服务，指标是运行中测得的数值，日志是对事件的文字记录。\n\n它要解决的是埋点被绑死的问题。过去每家监控厂商都有自己的 SDK，在代码里埋了一家的点，想换另一家就得重写。有了统一的接口和数据格式，代码只埋一次，数据送到哪里由配置决定。\n\n## 由哪些部分组成\n\n- 规范与 API：规定怎样创建追踪、记录指标。写函数库的人只依赖 API 即可。\n- 各语言的 SDK：实现上述接口，负责采样、批处理和导出。\n- 语义约定：统一字段名称，例如 HTTP 状态码在所有语言里都叫同一个名字，查询时才不会对不上。\n- OTLP：传输数据用的标准协议。\n- Collector：独立运行的中转程序，接收数据，做过滤、脱敏或批量处理，再发往一个或多个后端。小规模试用时可以不用它，由程序直接发送。\n\n许多常见框架有现成的自动埋点组件，不改代码就能得到基本的追踪。\n\n## 它不做什么\n\nOpenTelemetry 没有存储和查询界面，官方明确把这部分留给其他工具。数据可以送进 Jaeger、Prometheus，也可以送进商业平台。所以“用 OpenTelemetry 还是用 Prometheus”通常不是二选一：前者管数据如何产生和传递，后者可以负责存储和告警指标。\n\n## 来历\n\n此前有两个目标相近的项目，OpenTracing 和 OpenCensus，都想为埋点和上报数据定一个统一标准，但谁也没能单独把问题解决完整。两者在 2019 年合并成 OpenTelemetry，由云原生计算基金会（CNCF）托管，2026 年 5 月达到该基金会的“毕业”级别。\n\n## 参考\n\n- [OpenTelemetry 文档：What is OpenTelemetry?](https://opentelemetry.io/docs/what-is-opentelemetry/)\n- [OpenTelemetry 文档：Signals](https://opentelemetry.io/docs/concepts/signals/)\n- [OpenTelemetry 文档：Collector](https://opentelemetry.io/docs/collector/)\n- [CNCF：OpenTelemetry 项目页](https://www.cncf.io/projects/opentelemetry/)",
   "importance": 4,
   "popular": 52,
   "official_site": "https://opentelemetry.io",
-  "last_reviewed": "2026-08-30",
-  "origin": "curated",
+  "last_reviewed": "2026-12-28",
+  "origin": "ai_draft",
   "status": "active",
   "first_released": "2019-05-21"
 }

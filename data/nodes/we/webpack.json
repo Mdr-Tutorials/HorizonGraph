@@ -53,9 +53,10 @@
     }
   ],
   "summary": "静态模块打包器，曾定义一代前端工程化。",
+  "description": "webpack 是 JavaScript 应用的静态模块打包器。它从入口文件出发，顺着 `import` 和 `require` 找出项目用到的所有模块，建立一张依赖图，再把它们合并成浏览器可以加载的一个或几个文件。\n\n浏览器早年没有模块机制，代码一多就要手动安排几十个 `<script>` 标签的顺序；npm 上的包也不能直接在网页里引用。打包器解决了这两个问题，还顺带承担了转译、压缩和资源处理。\n\n## 几个核心概念\n\n- 入口（entry）：从哪个文件开始分析，默认是 `./src/index.js`。\n- 输出（output）：结果写到哪里，默认放在 `./dist`。\n- 加载器（loader）：把其他类型的文件转换成模块，例如把 TypeScript 或 Sass 转成 webpack 能处理的内容。多个加载器按从右到左的顺序执行。\n- 插件（plugin）：介入整个构建过程，用于优化打包结果、管理资源、注入环境变量等。\n\n在 webpack 看来，样式表里的 `@import` 和图片地址也算依赖，所以图片、字体、CSS 可以和代码一起纳入依赖图。\n\n## 让页面加载更少的代码\n\n把所有代码塞进一个文件，首次打开会很慢。代码分割允许把动态 `import()` 引入的部分拆成单独文件，用到时再下载。摇树优化则删除没有被引用的导出，它依赖 ES 模块的静态结构。有些文件一被导入就会改动全局环境，例如 polyfill，webpack 难以自行判断，所以要在 `package.json` 的 `sideEffects` 字段里说明：标为 `false` 表示未用到的部分可以放心删去，有副作用的文件则逐个列出，以免被误删。\n\n开发时，模块热替换可以只更新改动过的模块，不必刷新整页，表单里填的内容等状态得以保留。\n\n## 与 Vite 等新工具的关系\n\nwebpack 的开发服务器要先打包应用才能提供页面，项目越大等待越久。Vite 出现时采用了另一种办法：依赖预先处理，源码按浏览器请求逐个转换，启动因此快得多。新项目如今常选 Vite。webpack 的优势在于配置能力强、插件积累多，许多既有的大型项目仍在使用。Rspack 用 Rust 重写了类似的打包流程，并尽量兼容 webpack 的配置和生态，是这类项目常见的迁移方向。\n\n## 参考\n\n- [webpack 文档：Concepts](https://webpack.js.org/concepts/)\n- [webpack 文档：Code Splitting](https://webpack.js.org/guides/code-splitting/)\n- [webpack 文档：Tree Shaking](https://webpack.js.org/guides/tree-shaking/)\n- [Vite 文档：Why Vite](https://vite.dev/guide/why.html)",
   "status": "active",
   "origin": "ai_draft",
-  "last_reviewed": "2026-09-05",
+  "last_reviewed": "2026-12-28",
   "importance": 4,
   "official_site": "https://webpack.js.org",
   "first_released": "2012-03-10",

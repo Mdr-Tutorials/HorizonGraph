@@ -33,10 +33,11 @@
     "cpp20"
   ],
   "summary": "C++ 标准 2020 版：概念、协程、模块与 ranges 四大特性。",
+  "description": "C++20 是 C++ 标准的 2020 年版本，编号 ISO/IEC 14882:2020，当年 9 月的国际标准草案投票一致通过，12 月正式出版。这是 C++11 之后又一次大改动，最重要的四项是概念、模块、协程和范围库。\n\n## 概念：说清模板要什么\n\n过去模板参数写错类型，编译器会从模板深处吐出一长串报错。概念把要求写进接口：\n\n```cpp\ntemplate <std::integral T>\nT gcd(T a, T b) { return b == 0 ? a : gcd(b, a % b); }\n```\n\n传入 `double` 时，编译器直接指出它不满足 `std::integral`。概念在编译期求值，还能用来在多个重载之间挑选更合适的一个。\n\n## 模块：不再靠文本粘贴\n\n`#include` 会把头文件原样展开到每个源文件，既慢，又会让宏互相影响。模块用 `export` 标明对外提供的内容，使用方写 `import`。编译结果可以复用，未导出的名字和宏不会泄漏出去。它需要编译器和构建系统配合，落地较慢：截至 2026 年 12 月，GCC 的状态页仍把模块列为实验性支持。\n\n## 协程：能中途停下的函数\n\n函数里出现 `co_await`、`co_yield` 或 `co_return` 就成为协程，可以挂起，之后再继续。它是无栈协程，只保存自身的状态，开销小，但只能在自己的函数体内挂起。C++20 只规定底层机制，标准库没有现成的任务类型，实际项目通常借助第三方库。\n\n## 范围库：成串地处理数据\n\n```cpp\nauto r = v | std::views::filter([](int x) { return x % 2 == 0; })\n           | std::views::transform([](int x) { return x * x; });\n```\n\n视图遍历时才逐个计算，不会先生成中间容器；它通常不拥有数据，不能比原容器活得更久。算法也能直接接收整个容器，如 `std::ranges::sort(v)`。\n\n## 其他常用新增\n\n- 三路比较 `<=>`：写一行 `auto operator<=>(const T&) const = default;`，编译器生成全部比较运算；\n- `std::format`：格式化字符串；\n- `std::span`：带长度的连续数据视图；\n- `std::jthread`：析构时自动等待结束，支持协作式取消；\n- `consteval` 与更宽松的 `constexpr`、指定初始化 `{.x = 1}`、日历与时区。\n\n使用前应分别核对编译器和标准库对各项特性的支持。\n\n## 参考\n\n- [cppreference：C++20](https://en.cppreference.com/w/cpp/20)\n- [cppreference：协程](https://en.cppreference.com/w/cpp/language/coroutines)\n- [GCC：C++ 标准支持状态](https://gcc.gnu.org/projects/cxx-status.html)\n- [Herb Sutter：C++20 approved](https://herbsutter.com/2020/09/06/c20-approved-c23-meetings-and-schedule-update/)",
   "status": "active",
-  "origin": "curated",
+  "origin": "ai_draft",
   "first_released": "2020-12-15",
-  "last_reviewed": "2026-08-29",
+  "last_reviewed": "2026-12-28",
   "importance": 4,
   "official_site": "https://isocpp.org/std/status",
   "popular": 48

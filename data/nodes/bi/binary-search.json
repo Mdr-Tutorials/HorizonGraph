@@ -26,9 +26,10 @@
     }
   ],
   "summary": "有序数据上 O(log n) 定位，边界细节最易写错。",
+  "description": "二分查找在一个已经排好序的数组里找目标：先看正中间的元素，目标比它小就只留左半边，比它大就只留右半边，如此反复，直到找到或区间为空。翻纸质词典时大致就是这么做的。\n\n每比较一次，候选范围减半，所以 n 个元素最多比较约 log₂ n 次，最坏时间为 O(log n)。一百万个元素大约二十次就能有结果，逐个查看最坏要一百万次。\n\n这个速度有两个前提：数据有序，并且能按下标直接跳到任意位置。链表即使有序，走到中间也要一步步数过去，用不上这个优势。如果只查一次，为此先排序并不划算；排一次、查很多次才值得。\n\n## 边界为什么难写对\n\n麻烦集中在三处：区间包不包含右端点，循环条件写 `<` 还是 `<=`，更新时要不要加一。可靠的办法是先定一条始终成立的约定，再让每行代码都遵守它。下面约定答案总在 `[lo, hi]` 之内，求第一个不小于 x 的位置：\n\n```python\ndef lower_bound(a, x):\n    lo, hi = 0, len(a)\n    while lo < hi:\n        mid = lo + (hi - lo) // 2\n        if a[mid] < x:\n            lo = mid + 1   # mid 及其左边都太小\n        else:\n            hi = mid       # mid 可能就是答案\n    return lo\n```\n\n这种“找插入位置”的写法比“找到就返回”更通用，有重复元素时也有明确结果。Python 标准库的 `bisect_left` 就是这个语义。\n\n中点写成 `(lo + hi) / 2` 还有一个隐患：在整数位数固定的语言里，两数相加可能溢出成负数。Joshua Bloch 在 2006 年撰文说，自己为 JDK 写的二分查找就带着这个错误，潜伏了大约九年才有人报告。\n\n## 不限于数组\n\n只要一个条件随取值单调变化，前面一段都不成立、后面一段都成立，就可以二分出分界点。`git bisect` 在提交历史里定位引入缺陷的那次提交，用的是同一个思路。\n\n## 参考\n\n- [NIST 算法与数据结构词典：binary search](https://xlinux.nist.gov/dads/HTML/binarySearch.html)\n- [Joshua Bloch：几乎所有二分查找和归并排序都有错](https://research.google/blog/extra-extra-read-all-about-it-nearly-all-binary-searches-and-mergesorts-are-broken/)\n- [Python 文档：bisect 数组二分算法](https://docs.python.org/3/library/bisect.html)\n- [Git 文档：git-bisect](https://git-scm.com/docs/git-bisect)",
   "status": "active",
   "origin": "ai_draft",
-  "last_reviewed": "2026-09-05",
+  "last_reviewed": "2026-12-28",
   "importance": 5,
   "abstraction_level": "theoretical",
   "popular": 84

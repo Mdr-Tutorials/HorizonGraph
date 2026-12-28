@@ -56,9 +56,10 @@
     }
   ],
   "summary": "Google 开源的高性能机器学习框架，将 NumPy 程序经 XLA 编译到硬件。",
+  "description": "JAX 是一个用于数值计算和机器学习的 Python 库。它的写法接近 NumPy，特别之处在于能对你写好的函数做“变换”：输入一个函数，返回一个新函数，后者可以求导、可以编译加速，也可以批量执行。\n\n## 三个最常用的变换\n\n```python\nimport jax\nimport jax.numpy as jnp\n\ndef loss(w, x, y):\n    return jnp.mean((x @ w - y) ** 2)\n\ngrad_fn = jax.jit(jax.grad(loss))\n```\n\n`jax.grad` 把损失函数变成求梯度的函数。`jax.jit` 把函数交给 XLA 编译器，生成适合 CPU、GPU 或 TPU 的程序。`jax.vmap` 让原本处理一条数据的函数自动处理一批，不必手写循环或改动维度。它们可以互相嵌套，例如先求导、再批量、再编译，就能得到每条样本各自的梯度。\n\n## 为什么要求写纯函数\n\nJAX 变换函数时，会先用不含具体数值的占位对象跑一遍，记录做了哪些运算，这一步叫追踪。经过 `jax.jit` 的函数再次调用时，执行的是编译好的结果，不一定会重新运行原来的 Python 代码。因此函数应当是纯函数，也就是结果只取决于输入，不修改外部变量。\n\n新手常碰到的几个问题都由此而来。`print` 可能只在第一次调用时输出；数组不能原地修改，要写成 `x.at[0].set(1)`；随机数不依赖全局种子，每次都要显式传入一个密钥，同一个密钥总是得到同样的结果。输入的形状或数据类型变化时还会重新编译，所以第一次运行往往比较慢，测速时要排除这段时间。\n\n## 它在生态中的位置\n\nJAX 本身只管数组运算和函数变换，不内置完整的神经网络工具。搭建网络可以用 Flax 或 Equinox，优化器常用 Optax，Keras 3 也能把它当作后端。\n\n与 PyTorch 相比，JAX 更偏函数式，参数要作为数据显式传来传去；PyTorch 把参数放在模块对象里，边运行边记录，调试更直观。需要高阶导数、大规模并行或使用 TPU 时，JAX 的设计比较顺手。\n\n它由 Google 的研究人员发起并开源，仓库说明称其为研究项目，不是 Google 的正式产品。\n\n## 参考\n\n- [JAX 官方文档首页](https://docs.jax.dev/en/latest/)\n- [JAX：GitHub 仓库说明](https://github.com/jax-ml/jax)\n- [JAX 文档：The Sharp Bits（常见陷阱）](https://docs.jax.dev/en/latest/notebooks/Common_Gotchas_in_JAX.html)\n- [JAX 文档：Key concepts](https://docs.jax.dev/en/latest/key-concepts.html)",
   "status": "active",
-  "origin": "curated",
-  "last_reviewed": "2026-09-07",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-28",
   "importance": 4,
   "first_released": "2018-12-01",
   "popular": 68

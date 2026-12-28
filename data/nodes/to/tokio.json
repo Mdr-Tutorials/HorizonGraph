@@ -35,9 +35,10 @@
     "async"
   ],
   "summary": "Rust 事实标准的异步运行时，事件驱动非阻塞 I/O。",
+  "description": "Tokio 是 Rust 的异步运行时，也就是负责执行异步代码的库。它提供任务调度、网络读写、定时器和任务间通信等部件，Axum、Tonic 等网络框架都建立在它之上。\n\n## Rust 为什么需要额外的运行时\n\nRust 语言自带 `async` 和 `await` 语法，标准库也定义了 `Future`（一个尚未完成的计算），却没有提供执行它的程序。调用异步函数只会得到一个 `Future`，没有人去推动，里面的代码一行都不会运行。Tokio 就是那个推动者。\n\n```rust\n#[tokio::main]\nasync fn main() {\n    let task = tokio::spawn(async { 1 + 1 });\n    println!(\"{}\", task.await.unwrap());\n}\n```\n\n`#[tokio::main]` 会启动运行时，`tokio::spawn` 把一段异步代码作为任务交给它调度。\n\n## 任务怎样推进\n\n运行时轮询一个任务时，任务一直执行到需要等待的地方，例如网络数据还没到，就返回“未就绪”并让出线程。等操作系统通知数据到达，对应的唤醒器再把任务放回队列。一个线程因此可以照看大量连接。\n\n默认的多线程调度器给每个 CPU 核心开一个工作线程，各有自己的任务队列；某个线程闲下来，会从别的线程那里“偷”任务。也可以选用单线程运行时，适合轻量场景。\n\n## 常见的坑\n\n任务只在 `await` 处让出线程。如果在异步函数里做长时间计算，或者调用会阻塞的同步接口，这个线程上的其他任务都要跟着等。阻塞操作应放进 `spawn_blocking`，它使用单独的线程池。\n\n多线程运行时可能把任务移到另一个线程，因此通过 `spawn` 提交的任务要满足 `Send`，即可以安全地在线程之间转移。跨越 `await` 持有不满足这一条件的数据，会导致编译错误。\n\n官方教程也说明了不适合的情形：主要靠多核并行加速计算时，应使用 Rayon 这类库；只发一两个请求的小程序，用同步代码更简单。\n\n它与 Go 的协程用途相似，但 Go 的调度器内置在语言里，Rust 则把运行时留给库来实现。\n\n## 参考\n\n- [Tokio 教程：概览与适用场景](https://tokio.rs/tokio/tutorial)\n- [Tokio 教程：Async in depth](https://tokio.rs/tokio/tutorial/async)\n- [Tokio API 文档：runtime 模块](https://docs.rs/tokio/latest/tokio/runtime/index.html)\n- [Tokio API 文档：crate 首页（任务与阻塞代码）](https://docs.rs/tokio/latest/tokio/)",
   "status": "active",
   "origin": "ai_draft",
-  "last_reviewed": "2026-09-05",
+  "last_reviewed": "2026-12-28",
   "importance": 5,
   "official_site": "https://tokio.rs",
   "first_released": "2016-08-03",

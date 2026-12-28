@@ -26,9 +26,10 @@
     }
   ],
   "summary": "为开发者提供配置管理、服务发现、断路器与智能路由等分布式微服务通用模式工具。",
+  "description": "Spring Cloud 是一组建立在 Spring Boot 之上的项目，为微服务系统提供现成的通用部件。Spring Boot 解决“怎样写好并运行一个服务”，Spring Cloud 解决“许多服务怎样互相找到、互相调用，并在出故障时不拖垮彼此”。\n\n它不是一个单独的库。各子项目可以按需选用，由 Spring Cloud 统一安排互相兼容的版本。\n\n## 主要解决哪些问题\n\n- 服务发现：实例的地址经常变化，服务启动时到注册中心登记，调用方按服务名查找。可以接入 Eureka、Consul、ZooKeeper 等。\n- 集中配置：Spring Cloud Config 把各环境的配置放在一处，默认用 Git 仓库保存，因此改动有历史可查。\n- 负载均衡：请求写服务名即可，由客户端在多个实例之间挑选。\n- 网关：Spring Cloud Gateway 作为统一入口，按路径等条件转发请求，并处理鉴权、限流、监控等公共事务。\n- 断路器：下游服务连续失败时，暂时停止调用并返回备用结果，避免线程都耗在等待上。常用的实现是 Resilience4j。\n\n很多能力采用“统一接口加可替换实现”的方式。例如应用代码只依赖服务发现的公共接口，把底层从 Eureka 换成 Consul 时，主要是更换依赖和配置。\n\n## 使用时先核对版本\n\nSpring Cloud 以“发布列车”为单位整体发布，每一列对应特定的 Spring Boot 版本范围，官网有对照表。随意组合容易在启动时报缺少类或方法的错误。旧教程中常见的 Netflix Ribbon、Hystrix 和 Zuul，从 2020.0 版起已不再受支持，分别由 Spring Cloud LoadBalancer、Resilience4j 和 Spring Cloud Gateway 等承担相应工作。\n\n## 与相近方案的关系\n\nKubernetes 也提供服务发现、配置和负载均衡，它在平台层处理，不限编程语言；Spring Cloud 在应用代码里处理。两者可以并用，但功能重叠的部分最好只选一套。\n\nDubbo 的核心是远程调用框架，Spring Cloud 则是一整套模式的集合，服务之间通常用 HTTP 通信。Spring Cloud Alibaba 是在同一套接口下接入 Nacos、Sentinel 等组件的扩展。\n\n## 参考\n\n- [Spring 官网：Spring Cloud 项目页](https://spring.io/projects/spring-cloud)\n- [Spring Cloud Commons 文档：Common Abstractions](https://docs.spring.io/spring-cloud-commons/reference/spring-cloud-commons/common-abstractions.html)\n- [Spring Cloud Config 文档](https://docs.spring.io/spring-cloud-config/reference/)\n- [Spring 官网：Spring Cloud Circuit Breaker](https://spring.io/projects/spring-cloud-circuitbreaker)",
   "status": "active",
-  "origin": "curated",
-  "last_reviewed": "2026-09-07",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-28",
   "importance": 4,
   "popular": 69
 }

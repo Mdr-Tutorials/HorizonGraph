@@ -40,9 +40,10 @@
     }
   ],
   "summary": "云原生边缘与服务代理，Istio 数据面的底座。",
+  "description": "Envoy 是一款用 C++ 编写的开源网络代理，主要面向由许多服务组成的系统。它最初由 Lyft 开发，后来交给云原生计算基金会（CNCF），2018 年 11 月毕业，毕业是该基金会项目成熟度的最高一级。\n\n## 把网络问题移出应用\n\n一个业务拆成几十个服务后，每次调用都要处理重试、超时、负载均衡、加密和监控。用各种语言分别写一套库，升级起来很痛苦。Envoy 的做法是作为独立进程运行在每个应用旁边，应用只与本机通信，其余的事交给代理。这样 Java、Go、Python 写的服务得到一致的行为，升级代理也不用重新发布应用。这种部署方式常称为边车（sidecar）。\n\n它同样可以放在系统入口，承担 TLS 终止和按路径分流等反向代理工作。\n\n## 几个核心概念\n\n- **监听器**：在某个地址和端口上接收连接。\n- **过滤器链**：请求依次通过的一串处理模块，例如限流、路由。四层和七层各有过滤器，可以组合和扩展。\n- **集群**：一组提供同一服务的后端，Envoy 对它们做健康检查和负载均衡。\n\nEnvoy 对 HTTP/2 和 gRPC 有完整支持，客户端和后端使用不同的 HTTP 版本时，它能在中间转换。它还输出大量统计数据和链路追踪信息，便于判断故障出在网络还是应用。\n\n## 动态配置\n\n监听器、路由和后端列表都可以在运行中更新，通过一组称为 xDS 的发现接口从管理服务器获取，不必改文件再重启。容器随时创建和销毁，这一点尤其有用。\n\nEnvoy 只负责执行，配置从哪里来由控制平面决定。Istio 就是这样分工的：控制平面下发规则，数据平面由 Envoy 转发流量。Istio 较新的环境模式把四层处理交给另一个叫 ztunnel 的组件，七层部分默认仍使用 Envoy。\n\n与 Nginx 相比，Nginx 起步于 Web 服务器，能直接提供静态文件，配置以文件为主；Envoy 专做代理，直接手写配置比较繁琐，通常与控制平面配合使用。\n\n## 参考\n\n- [Envoy 文档：What is Envoy](https://www.envoyproxy.io/docs/envoy/latest/intro/what_is_envoy)\n- [Envoy 文档：xDS 协议](https://www.envoyproxy.io/docs/envoy/latest/api-docs/xds_protocol)\n- [CNCF：Envoy 毕业公告（2018）](https://www.cncf.io/announcements/2018/11/28/cncf-announces-envoy-graduation/)\n- [Istio 文档：环境模式概览](https://istio.io/latest/docs/ambient/overview/)",
   "status": "active",
   "origin": "ai_draft",
-  "last_reviewed": "2026-10-29",
+  "last_reviewed": "2026-12-28",
   "importance": 5,
   "official_site": "https://www.envoyproxy.io",
   "first_released": "2016-09-14",

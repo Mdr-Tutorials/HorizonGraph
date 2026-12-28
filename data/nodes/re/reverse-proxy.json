@@ -36,10 +36,11 @@
     }
   ],
   "summary": "部署在内部服务端前方，接收外部公网请求并将其分发给后端服务器集群的前置代理架构。",
+  "description": "反向代理站在服务器一侧，替后端接收客户端的请求，再转交给真正处理请求的服务器，最后把响应送回去。对客户端来说，它就是那台网站服务器，后面有几台机器、各自跑什么程序，都看不见。HTTP 规范给它的正式名称是网关（gateway），并注明又叫反向代理。\n\n## 为什么要在前面多放一层\n\n后端服务器可以不直接连到外网，暴露在外的只有代理这一个入口。许多公共的工作也能集中到这里做：\n\n- 把请求分给多台后端，某台出故障时绕开它；\n- 统一处理 TLS 加解密和证书；\n- 缓存不常变化的响应；\n- 按域名或路径把请求送往不同的服务，让几个程序共用一个网址。\n\nNginx、HAProxy、Caddy、Envoy 和 Apache HTTP Server 都能担任这个角色。\n\n## 正向代理与反向代理\n\n两者的机制相似，差别在于替谁办事。正向代理替客户端出面，例如公司内网的电脑通过它访问外部网站，客户端需要事先配置代理地址，并在请求里说明真正想去哪里。反向代理替服务器出面，客户端不需要任何配置，甚至不知道它存在，请求该交给哪台后端由代理决定。\n\n## 用的时候要留意什么\n\n经过代理之后，后端看到的连接来源是代理的地址。要拿到用户的真实 IP，需要代理把它写进请求头，常见的是 `X-Forwarded-For`，RFC 7239 另外定义了标准的 `Forwarded` 头。这些头客户端也能自己伪造，所以后端只应相信由自己的代理写入的部分。\n\n代理和后端还必须对“一个请求到哪里结束”理解一致。如果两边解析方式不同，攻击者可能把一个请求藏在另一个里面，这就是 HTTP 请求走私。\n\n反向代理和负载均衡器也常被混用。前者说的是位置和转发方式，后面只有一台服务器也成立；后者说的是把流量分给多台机器这项功能，还可以在不理解 HTTP 的更低层次上实现。\n\n## 参考\n\n- [RFC 9110：HTTP 语义，3.7 节中间节点](https://www.rfc-editor.org/rfc/rfc9110.html)\n- [Apache HTTP Server：mod_proxy，正向与反向代理](https://httpd.apache.org/docs/2.4/mod/mod_proxy.html)\n- [Apache HTTP Server：反向代理指南](https://httpd.apache.org/docs/2.4/howto/reverse_proxy.html)\n- [RFC 7239：Forwarded HTTP 扩展](https://www.rfc-editor.org/rfc/rfc7239.html)",
   "importance": 5,
   "status": "active",
-  "origin": "curated",
-  "last_reviewed": "2026-09-08",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-28",
   "abstraction_level": "kernel_os",
   "popular": 65
 }

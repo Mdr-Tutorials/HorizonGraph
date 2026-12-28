@@ -86,9 +86,10 @@
     }
   ],
   "summary": "分布式分区日志平台，高吞吐事件流与回放的事实标准。",
+  "description": "Apache Kafka 是一个分布式事件流平台，核心是一份可以持久保存、反复读取的日志。应用把事件（下单、点击、传感器读数）追加进去，其他应用按自己的节奏读出来。它最初由 LinkedIn 开发，2011 年 1 月开源，同年 7 月进入 Apache 孵化器，2012 年 10 月毕业。\n\n它常被归为消息队列，但有一处根本差别：传统队列在消息被消费后通常会删除，Kafka 则按设定的期限保留，与是否读过无关。因此同一份订单事件，可以既供库存系统实时扣减，又供分析系统晚上重跑，还能让新上线的服务从头补读历史。\n\n## 日志怎样组织\n\n事件写入主题，每个主题分成若干分区，分布在不同服务器（称为 broker）上，读写因此可以并行。键相同的事件默认进入同一分区，而 Kafka 只保证分区内的顺序，不保证整个主题的全局顺序。需要按订单保持先后时，就用订单号作键，不过增加分区数会改变键与分区的对应关系。\n\n读到哪里由消费者自己控制，这个位置叫偏移量，通常提交回 Kafka 保存。一组消费者可以组成消费者组来分担工作，每个分区在组内同一时刻只交给一个成员，所以分区数决定了并行上限。4.2 版起可用于生产的共享组则允许多个消费者合作处理同一分区，更接近传统队列的用法。\n\n## 吞吐量从哪里来\n\nKafka 顺序追加写盘，避开了缓慢的随机读写；它依赖操作系统的页缓存，而不在进程里再存一份；传输时用 `sendfile` 把数据从页缓存直接送往网卡，少了几次复制；再加上成批发送和压缩。\n\n## 可靠性要配置\n\n每个分区有多个副本，消息写入全部同步副本（ISR）后才算已提交；只要还有一个同步副本存活，已提交的消息就不会丢。生产者可以通过 `acks` 决定等到哪一步，设得宽松会更快，但故障时可能丢消息；`acks=all` 等的也只是当时的同步副本，所以还要用 `min.insync.replicas` 规定至少几份。\n\n投递语义默认是至少一次：消费者处理完消息、还没提交偏移量就宕机，重启后会重复处理。精确一次则有范围：从 Kafka 读、再写回 Kafka 的流程，可以靠事务做到，下游还要设为只读已提交的消息；一旦要写外部数据库，就需要对方配合，或者把写入做成幂等的。\n\n部署方面，早期版本依赖 ZooKeeper 保存元数据，后来改用基于 Raft 的 KRaft 模式，2025 年 3 月发布的 4.0 是第一个彻底去掉 ZooKeeper 的大版本。如果只是在两个服务之间传递少量任务，运行一套 Kafka 往往过重，普通消息队列更合适。\n\n## 参考\n\n- [Apache Kafka 文档：介绍](https://kafka.apache.org/43/getting-started/introduction/)\n- [Apache Kafka 文档：设计](https://kafka.apache.org/43/design/design/)\n- [Apache Kafka 4.0.0 发布公告](https://kafka.apache.org/blog/2025/03/18/apache-kafka-4.0.0-release-announcement/)\n- [Apache 孵化器：Kafka 项目记录](https://incubator.apache.org/projects/kafka.html)\n- [Apache 孵化器：Kafka 提案（项目来历）](https://cwiki.apache.org/confluence/spaces/INCUBATOR/pages/110694180/KafkaProposal)",
   "status": "active",
   "origin": "ai_draft",
-  "last_reviewed": "2026-09-05",
+  "last_reviewed": "2026-12-28",
   "importance": 5,
   "official_site": "https://kafka.apache.org",
   "first_released": "2011-01-01",

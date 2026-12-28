@@ -11,8 +11,8 @@
   ],
   "abstraction_level": "runtime_vm",
   "status": "active",
-  "origin": "curated",
-  "last_reviewed": "2026-08-30",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-28",
   "ecosystems": [
     "python-ecosystem"
   ],
@@ -75,6 +75,7 @@
     }
   ],
   "summary": "通用动态语言，数据科学与自动化的默认选择。",
+  "description": "Python 是一门解释执行、动态类型的通用编程语言，以缩进表示代码块。Guido van Rossum 在 20 世纪 90 年代初于荷兰的 CWI 创造了它，吸收了自己参与 ABC 语言时的经验。ABC 想让编程变简单，但很难扩展；Python 保留了易读的一面，又允许用 C 编写扩展模块。名字取自 BBC 喜剧《Monty Python's Flying Circus》，与蛇无关。\n\n```python\nfrom collections import Counter\n\nwith open(\"log.txt\", encoding=\"utf-8\") as f:\n    levels = Counter(line.split()[0] for line in f if line.strip())\nprint(levels.most_common(3))\n```\n\n几行就能完成读文件、拆分、计数和排序，这正是它适合脚本、数据处理和原型的原因。\n\n## 动态类型与类型标注\n\n变量没有固定类型，值才有。对象能不能用，看它有没有所需的方法，这种风格叫鸭子类型。代码里可以写 `def f(x: int) -> str`，但解释器运行时并不强制检查，标注主要供 mypy 之类的工具和编辑器使用。\n\n## 语言与 CPython\n\nPython 是语言，CPython 是用 C 写成的官方实现，也是大多数人安装的那个。它先把源码编译成字节码，再由虚拟机执行。PyPy 等是另外的实现。\n\n人们常说的全局解释器锁（GIL）属于 CPython，不属于语言本身。它保证同一个解释器里同一时刻只有一个线程执行 Python 字节码，所以多线程对网络等待有效，对纯 Python 计算帮助不大。从 3.13 起，CPython 提供可以关闭 GIL 的自由线程构建，它与默认构建是分开的，扩展库也需要适配。\n\n## 慢语言为何用于科学计算\n\n纯 Python 循环比 C 慢得多。NumPy、PyTorch 等库把大块计算放在 C、C++ 或 GPU 里完成，Python 只负责组织流程。写数值代码时应尽量调用整批运算，少写逐元素的循环。\n\nPython 2 与 Python 3 不完全兼容，如今学习和新项目都应使用 Python 3。不同项目的依赖版本容易冲突，通常为每个项目建立单独的虚拟环境。\n\n## 参考\n\n- [Python 文档：General Python FAQ](https://docs.python.org/3/faq/general.html)\n- [Python 文档：历史与许可证](https://docs.python.org/3/license.html)\n- [Python 文档：typing 模块](https://docs.python.org/3/library/typing.html)\n- [Python 文档：自由线程支持](https://docs.python.org/3/howto/free-threading-python.html)",
   "importance": 5,
   "popular": 98,
   "official_site": "https://www.python.org",

@@ -11,8 +11,8 @@
   ],
   "abstraction_level": "runtime_vm",
   "status": "active",
-  "origin": "curated",
-  "last_reviewed": "2026-10-26",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-28",
   "ecosystems": [
     "ios-ecosystem"
   ],
@@ -54,6 +54,7 @@
     }
   ],
   "summary": "Apple 平台主语言，用协议与值类型替代 Objective-C。",
+  "description": "Swift 是 Apple 推出的编译型静态语言，用来写 iOS、macOS 等平台的应用，也能用于服务端。Apple 在 2014 年 6 月 2 日的开发者大会上公布了它，2015 年 12 月 3 日将语言、标准库和包管理器以 Apache 2.0 许可证开源。最初的设计者 Chris Lattner 说，它吸收了 Objective-C、Rust、Haskell、Ruby、Python、C# 等语言的想法。\n\n此前 Apple 平台主要使用 Objective-C。Swift 可以与它在同一个工程中混用，互相调用，所以旧应用能逐步迁移，不必一次重写。\n\n## 默认偏向安全\n\nSwift 把几类常见错误挡在前面：变量必须先初始化，数组越界和整数溢出会被检查，可能缺失的值要写成可选类型。\n\n```swift\nlet ages = [\"Ann\": 30]\nif let age = ages[\"Bob\"] {\n    print(age)\n} else {\n    print(\"没有记录\")\n}\n```\n\n字典查询返回 `Int?`，不处理“没有”的情况就无法当作整数使用。用 `!` 强制取值仍会在值为空时崩溃，应少用。\n\n## 结构体是主角\n\n结构体和枚举是值类型，赋值或传参时复制，修改副本不影响原值；类是引用类型，多处共享同一个对象。标准库里的数组、字典和字符串都是结构体，内部会推迟实际复制，避免无谓开销。官方建议默认使用结构体，需要共享身份时再用类。共同的行为用协议描述，协议可以带默认实现，因此不必事事依靠继承。\n\n## 内存与并发\n\n类的实例由自动引用计数管理：没有强引用时立即释放，没有周期性的垃圾回收。两个对象互相强引用就会都释放不掉，要把其中一方改为 `weak` 或 `unowned`。\n\n并发方面，`async`/`await` 用来书写异步代码，`actor` 把可变状态隔离起来，一次只让一个任务访问。在 Swift 6 语言模式下，编译器会检查跨任务共享的数据，把多数数据竞争变成编译错误；旧的语言模式检查较松。\n\n## 容易混淆的名称\n\nSwift 是语言，Xcode 是开发工具，SwiftUI 和 UIKit 是界面框架。Swift 也能在 Linux 和 Windows 上编译运行，但 UIKit 等 Apple 框架只在 Apple 平台提供。\n\n## 参考\n\n- [Swift.org：About Swift](https://www.swift.org/about/)\n- [The Swift Programming Language：结构体与类（源文件）](https://github.com/swiftlang/swift-book/blob/main/TSPL.docc/LanguageGuide/ClassesAndStructures.md)\n- [The Swift Programming Language：并发（源文件）](https://github.com/swiftlang/swift-book/blob/main/TSPL.docc/LanguageGuide/Concurrency.md)\n- [Chris Lattner 个人主页：Swift 的由来](https://www.nondot.org/sabre/)",
   "importance": 4,
   "popular": 72,
   "official_site": "https://www.swift.org",

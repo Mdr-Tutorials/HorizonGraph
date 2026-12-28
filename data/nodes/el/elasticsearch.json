@@ -105,9 +105,10 @@
     }
   ],
   "summary": "Elastic 的分布式搜索与分析引擎。",
+  "description": "Elasticsearch 是一个分布式搜索与分析引擎，建立在 Java 全文检索库 Apache Lucene 之上，由 Elastic 公司开发。应用通过 HTTP 接口把 JSON 文档存进去，再用关键词、筛选条件或向量把它们查出来，常见用途有站内搜索、日志检索和指标分析。\n\n关系数据库的 `LIKE '%关键词%'` 需要逐行扫描，也说不清哪条结果更相关。Elasticsearch 在写入时先把文本切成词，再建立倒排索引，也就是“词到文档列表”的对照表，查询时直接按词查找，并给结果打分排序。切词由分析器完成，中文没有空格，通常要选用合适的中文分析器，否则搜索效果会很差。\n\n## 数据怎样分布\n\n文档存放在索引里，索引再切成若干分片，每个分片本身就是一个完整的 Lucene 索引，可以分布在不同节点上。分片有主副之分：写入先由主分片处理，再同步到副本分片；副本既防止数据丢失，也分担读请求。主分片数量在创建索引时就确定了，副本数量可以随时调整。\n\n## 使用时容易踩的地方\n\n- 写入不会马上被搜到。新文档要等一次“刷新”才可见，默认大约每秒一次（最近 30 秒没有被搜索过的索引除外），所以它被称为近实时搜索。\n- 字段类型一经确定，多数情况下不能直接修改，要新建索引并重新导入数据。系统会自动猜测新字段的类型，重要字段最好事先声明。\n- 它没有跨文档事务，不适合充当订单、账户的唯一数据来源。常见做法是把数据库作为权威数据，另外同步一份到 Elasticsearch 供搜索。\n\n它也支持向量检索，可以把语义相近的内容找出来，并与关键词检索的结果合并，因而常被用在检索增强生成（RAG）里。\n\n## 许可证的变化\n\n早期的核心代码采用 Apache 2.0 许可证。2021 年初，Elastic 宣布从 7.11 版起改为 SSPL 与 Elastic 许可证双重授权，两者都不是开放源代码促进会（OSI）批准的开源许可证。AWS 等随后以 7.10.2 版为基础分出 OpenSearch，继续使用 Apache 2.0。2024 年 Elastic 又增加了 AGPLv3 选项，这是 OSI 批准的许可证，原有的两种选项继续保留。可以三选一的是免费功能的源代码，官方发行的安装包和付费功能仍适用 Elastic 许可证。\n\n## 参考\n\n- [Elastic 文档：集群、节点与分片](https://www.elastic.co/docs/deploy-manage/distributed-architecture/clusters-nodes-shards)\n- [Elastic 文档：近实时搜索](https://www.elastic.co/docs/manage-data/data-store/near-real-time-search)\n- [Elastic：软件许可证常见问题（2021 与 2024 年的变化）](https://www.elastic.co/pricing/faq/licensing)\n- [OpenSearch：常见问题](https://opensearch.org/faq/)",
   "status": "active",
-  "origin": "curated",
-  "last_reviewed": "2026-08-29",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-28",
   "importance": 5,
   "official_site": "https://www.elastic.co/elasticsearch/",
   "first_released": "2010-02-08",

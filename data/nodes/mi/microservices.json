@@ -65,9 +65,10 @@
     }
   ],
   "summary": "按业务边界拆分服务独立部署，代价是分布式复杂性。",
+  "description": "微服务是一种架构风格，把一个应用拆成一组小服务，每个服务运行在自己的进程里，围绕一项业务能力构建，可以单独部署，彼此通过 HTTP 接口或消息等轻量方式通信。\n\n与它相对的是单体应用：所有功能编译、部署在一起。单体并不落后，开发和调试都更直接。问题出在规模变大之后，改一行代码也要重新发布整个应用，某个模块需要扩容时只能整体复制，几十个团队挤在同一个发布节奏里。微服务用拆分换来独立：订单组可以一天发布几次，不必等待支付组；搜索服务压力大，就只给搜索加机器。\n\n## 拆分带来的变化\n\n边界按业务划分，而不是按技术层划分。如果拆成“界面服务”“逻辑服务”“数据库服务”，每个需求仍要改遍所有服务。领域驱动设计中的限界上下文常被用来寻找合适的边界。\n\n数据也要分开。每个服务的数据只归自己所有，别的服务只能通过它的接口访问。否则大家共用一套表，改个字段就会牵连所有人，独立部署便成了空话。\n\n## 代价\n\n原来的函数调用变成了网络请求，会慢、会超时、会失败，因此需要熔断、重试和链路追踪。跨服务的操作通常无法再放进同一个数据库事务，往往要改成一串本地事务加失败时的补偿操作（Saga 模式），并接受数据短时间不一致。自动化部署、监控和服务发现也从“最好有”变成必需品。\n\nMartin Fowler 把这些额外成本称为“微服务溢价”，认为系统没有复杂到单体难以管理时，不值得支付。Fowler 还观察到，成功的案例大多从单体起步，等边界清楚了再拆。\n\n## 几点澄清\n\n“微”没有统一的行数标准，文献里既有 60 人维护 20 个服务的团队，也有 4 人维护 200 个服务的团队。微服务也不等于容器或 Kubernetes，后者只是常用的运行环境。\n\n它和面向服务架构（SOA）的界线历来有争论，有人把微服务看作更细粒度的 SOA，差别多体现在强调独立部署和去中心化治理。这个词曾在 2011 年 5 月威尼斯附近的一次架构师研讨会上讨论，次年 5 月由同一群人确定下来；2014 年 James Lewis 与 Fowler 的文章归纳了它的常见特征。\n\n## 参考\n\n- [James Lewis 与 Martin Fowler：Microservices](https://martinfowler.com/articles/microservices.html)\n- [Martin Fowler：Microservice Premium](https://martinfowler.com/bliki/MicroservicePremium.html)\n- [Martin Fowler：Monolith First](https://martinfowler.com/bliki/MonolithFirst.html)\n- [microservices.io：Database per service 模式](https://microservices.io/patterns/data/database-per-service.html)",
   "status": "active",
   "origin": "ai_draft",
-  "last_reviewed": "2026-09-05",
+  "last_reviewed": "2026-12-28",
   "importance": 5,
   "abstraction_level": "framework_library",
   "popular": 84

@@ -41,10 +41,11 @@
     }
   ],
   "summary": "Chromium 的渲染引擎，把 DOM 与 CSS 变成图层与像素。",
+  "description": "Blink 是 Chromium 项目的渲染引擎，负责把 HTML、CSS 和脚本变成可以看到、可以操作的网页。Chrome、Microsoft Edge、Opera、Brave 和 Android WebView 都使用它，所以很多不同名字的浏览器，显示网页的核心代码其实相同。\n\n## 从 WebKit 分出来\n\nChromium 起初使用 WebKit，它也是 Safari 的引擎。2013 年 4 月 3 日，Chromium 团队宣布在 WebKit 的基础上另建 Blink。公告给出的理由是，Chromium 的多进程架构与其他基于 WebKit 的浏览器不同，同一套代码长期兼顾几种架构，让双方都越来越复杂。分家之后，两个引擎各自演进，如今在新特性支持和细节行为上都有差异。\n\n## 从代码到画面\n\nBlink 先解析 HTML，建立 DOM，即文档的树状结构；然后依次做这些事：\n\n1. 样式：算出每个元素最终适用的 CSS 值。\n2. 布局：确定元素的大小和位置。\n3. 绘制：生成一份显示列表，说明该画什么、按什么顺序画。\n4. 提交：把结果交给合成线程。\n\n后面的分层、栅格化和最终上屏，由合成线程和负责 GPU 的 Viz 进程完成。严格地说，Blink 覆盖到提交为止，不包括整条渲染流水线。\n\n这个流程能解释一些性能建议。改变元素宽度要重新布局和绘制；只改 `transform` 或 `opacity` 的动画常常可以跳过这些步骤，直接在合成线程上完成，即使主线程正忙着执行脚本，画面仍能保持流畅。\n\n## 它不包括什么\n\nBlink 不执行 JavaScript，那是 V8 引擎的工作。脚本调用 `document.querySelector` 之类的接口时，由绑定层把 V8 里的调用接到 Blink 的 DOM 实现上。标签页、书签和地址栏属于浏览器外壳，也不在 Blink 里。\n\n与它并列的引擎主要有 Firefox 的 Gecko 和 Safari 的 WebKit。苹果平台有个特殊情况：iPhone 和 iPad 上的 Chrome 使用的是 WebKit，因此在那里看到的显示问题，不能按 Blink 的行为来判断。\n\n## 参考\n\n- [Chrome for Developers：What is Blink?](https://developer.chrome.com/docs/web-platform/blink)\n- [Chromium 博客：Blink 发布公告（2013-04-03）](https://blog.chromium.org/2013/04/blink-rendering-engine-for-chromium.html)\n- [Chrome for Developers：RenderingNG architecture](https://developer.chrome.com/docs/chromium/renderingng-architecture)\n- [Chrome for Developers：BlinkNG](https://developer.chrome.com/docs/chromium/blinkng)",
   "importance": 4,
   "popular": 68,
-  "last_reviewed": "2026-08-30",
-  "origin": "curated",
+  "last_reviewed": "2026-12-28",
+  "origin": "ai_draft",
   "status": "active",
   "first_released": "2013-04-03"
 }

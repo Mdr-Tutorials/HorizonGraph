@@ -49,10 +49,11 @@
     }
   ],
   "summary": "仓库里用 YAML 描述的 CI/CD，和 GitHub 托管绑在一起。",
+  "description": "GitHub Actions 是 GitHub 内置的自动化服务，最常见的用途是在有人提交代码或发起合并请求时，自动构建、测试和部署。它 2019 年 11 月正式开放使用。因为和仓库在同一个平台，不需要另外搭服务器，也不需要单独配置代码托管与 CI 之间的连接。\n\n## 几个基本概念\n\n- 工作流（workflow）：一个放在仓库 `.github/workflows` 目录下的 YAML 文件，描述什么时候做什么。\n- 事件（event）：触发工作流的原因，如推送代码、新建议题、定时或手动启动。\n- 作业（job）：工作流中的一组步骤，默认各作业并行，也可以声明先后依赖。\n- 动作（action）：别人封装好的可复用步骤，例如拉取代码、安装某种语言环境。\n- 运行器（runner）：实际执行作业的机器。GitHub 提供 Linux、Windows 和 macOS 虚拟机，每次运行都用全新的环境；也可以接入自己的机器。\n\n下面这个工作流会在每次推送后运行测试：\n\n```yaml\non: push\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v7\n      - run: npm ci\n      - run: npm test\n```\n\n同一个作业的步骤在同一台机器上运行，默认依次执行，可以直接共用文件；不同作业在不同机器上，要传文件就得通过制品（artifact）上传再下载。\n\n## 用的时候要当心什么\n\n引用第三方动作，等于让别人的代码在你的流水线里运行，并可能接触到密钥。标签可以被改指向别的代码，因此要把依赖锁定到确切的提交。GitHub 现在首推用工作流依赖锁文件，它连动作间接引用的其他动作也一并锁住；没有采用锁文件的仓库，则应把动作固定到完整的提交 SHA。工作流自带的 `GITHUB_TOKEN` 应当只给最小权限，建议把默认值设为只读，再为个别作业单独放开。处理来自外部分支的合并请求时，要避免在带有高权限的触发方式下检出并运行对方的代码。\n\n## 与同类工具的关系\n\nGitLab CI/CD 与它定位相近，绑定的是 GitLab。Jenkins 需要自己部署和维护，好处是不依赖某个代码托管平台。动作和工作流的写法是 GitHub 特有的，迁移到其他平台时需要改写；把主要逻辑放进仓库里的脚本，工作流只负责调用，可以减少这部分成本。\n\n## 参考\n\n- [GitHub 文档：Understanding GitHub Actions](https://docs.github.com/en/actions/get-started/understand-github-actions)\n- [GitHub 文档：Secure use reference](https://docs.github.com/en/actions/reference/security/secure-use)\n- [GitHub 文档：Workflow dependency lockfiles](https://docs.github.com/en/actions/concepts/security/workflow-dependency-lockfiles)\n- [GitHub Changelog：GitHub Actions is generally available](https://github.blog/changelog/2019-11-11-github-actions-is-generally-available/)",
   "importance": 4,
   "official_site": "https://github.com/features/actions",
-  "last_reviewed": "2026-08-29",
-  "origin": "curated",
+  "last_reviewed": "2026-12-28",
+  "origin": "ai_draft",
   "status": "active",
   "popular": 80
 }

@@ -18,9 +18,10 @@
     "data-structures-and-algorithms"
   ],
   "summary": "基于分治策略与基准划分的原位排序算法，平均时间复杂度为 O(n log n)。",
+  "description": "快速排序先从数组里挑一个元素作基准，把比它小的挪到左边、比它大的挪到右边，基准就落在了最终位置；再对左右两部分分别重复同样的步骤。C. A. R. Hoare 在 1959 年想出了它，1961 年正式发表。\n\n## 划分是关键\n\n挪动元素的这一步叫划分，只需扫描一遍、在原数组里交换，时间与元素个数成正比。划分做完后，左边的元素都不大于右边的，两边各自排好便整体有序，不需要再合并。归并排序正好相反，拆分不费力，力气花在合并上。\n\n划分用不着额外数组，但递归调用要占用栈空间：平均为 O(log n)，不加处理时最坏会到 O(n)。常见的改进是先递归较短的一边，较长的一边用循环处理，这样栈深度始终是 O(log n)。\n\n## 快慢取决于基准\n\n基准每次都落在中间附近时，大约分 log n 层，总时间 O(n log n)。如果每次都碰上最小或最大的元素，一边是空的，另一边只少了一个元素，总时间就变成 O(n²)。直接用第一个元素作基准时，已经排好序的数组恰好会触发最坏情况。\n\n应对办法主要有：\n\n- 事先打乱数组，或随机选取基准。只要元素大多互不相同，无论输入原来怎样排列，期望时间都是 O(n log n)；最坏情况仍存在，只是概率极小。\n- 取首、中、尾三个元素的中位数作基准，减少不均匀的划分。\n- 数组里有大量相等元素时用三路划分，把等于基准的一段单独留在中间，不再参与递归。\n- 子数组很小时改用插入排序，减少递归开销。\n\n对互不相同的 n 个元素，平均约做 2n ln n 次比较，比归并排序的比较次数多，但它顺序扫描内存、移动数据少，在内存中排序数组时通常很快。\n\n## 何时换别的算法\n\n快速排序不稳定，相等元素的先后可能改变；需要保持原有次序时用归并排序。要求最坏情况也有保证时，可以用堆排序，或者用内省排序：平时按快速排序进行，递归过深就切换到堆排序。\n\n只想找第 k 小的元素，不必全部排好。划分之后只进入包含目标的那一边，这就是快速选择算法，在随机选取基准时期望时间为 O(n)。\n\n## 参考\n\n- [普林斯顿《Algorithms, 4th Edition》2.3 节：Quicksort](https://algs4.cs.princeton.edu/23quicksort/)\n- [Jeff Erickson《Algorithms》第 1 章：Recursion](https://jeffe.cs.illinois.edu/teaching/algorithms/book/01-recursion.pdf)\n- [计算机历史博物馆：Tony Hoare 口述史](https://www.computerhistory.org/collections/catalog/102658017)\n- [NIST 算法与数据结构词典：quicksort](https://xlinux.nist.gov/dads/HTML/quicksort.html)",
   "status": "active",
   "origin": "ai_draft",
-  "last_reviewed": "2026-10-29",
+  "last_reviewed": "2026-12-28",
   "importance": 5,
   "relations": [
     {

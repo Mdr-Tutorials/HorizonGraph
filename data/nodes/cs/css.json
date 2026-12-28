@@ -36,9 +36,10 @@
     }
   ],
   "summary": "描述文档外观的样式语言，选择器与层叠是核心。",
+  "description": "CSS 是描述网页外观的语言。HTML 说明“这是标题、这是段落”，CSS 说明它们用什么字体、颜色、间距，怎样排列。两者分开后，同一份内容可以换一套样式，几百个页面也能共用一个样式文件。\n\n1994 年，在 CERN 工作的 Håkon Wium Lie 发表了最初的草案，Bert Bos 随后加入。当时网页作者几乎无法控制版面，浏览器厂商正靠添加 `<center>` 之类的标签来应付。CSS 第 1 级在 1996 年 12 月成为 W3C 推荐标准。\n\n```css\n.card { padding: 1rem; color: #333; }\n.card:hover { color: #06c; }\n@media (max-width: 600px) { .card { padding: .5rem; } }\n```\n\n每条规则由选择器和声明组成。选择器指出作用于哪些元素，声明给属性赋值；`@media` 让规则只在特定屏幕条件下生效。\n\n## “层叠”解决谁说了算\n\n同一个元素常被多条规则命中。浏览器按固定次序比较，前一项分不出高下才看下一项：\n\n1. 来源与重要性：网页作者的样式、用户设置、浏览器默认样式，以及是否带 `!important`。\n2. 层叠层：用 `@layer` 划分的先后层次。\n3. 优先级：按 ID、类、标签三类选择器的数量依次比较，一个 ID 胜过任意多个类。\n4. 出现顺序：以上都相同，后写的生效。\n\n写在元素 `style` 属性里的声明在比较层叠层之前就已胜出，因此压过普通选择器。没有任何规则命中时，颜色、字体等属性从父元素继承，边距等则使用初始值。“样式不生效”多半能在这几步里找到原因，一味添加 `!important` 只会让后续修改更难。\n\n## 没有“CSS3”这份标准\n\nCSS 第 2 级之后，规范拆成许多独立模块，各自编号和推进，例如层叠、选择器、弹性布局、网格布局。人们口中的 CSS3 只是对这些新模块的统称。W3C 会定期发布快照，说明哪些模块已经稳定。规范稳定与浏览器是否支持是两回事，使用新特性前仍要查兼容性。\n\nSass 是编译成 CSS 的语言，Tailwind CSS 则扫描代码里用到的工具类名，生成对应的样式，最终交给浏览器的都是 CSS。\n\n## 参考\n\n- [W3C：CSS Cascading and Inheritance Level 5](https://www.w3.org/TR/css-cascade-5/)\n- [W3C：CSS Snapshot（最新版）](https://www.w3.org/TR/css/)\n- [W3C：A brief history of CSS until 2016](https://www.w3.org/Style/CSS20/history.html)\n- [MDN：优先级](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_cascade/Specificity)",
   "status": "active",
   "origin": "ai_draft",
-  "last_reviewed": "2026-09-05",
+  "last_reviewed": "2026-12-28",
   "importance": 5,
   "official_site": "https://www.w3.org/Style/CSS/",
   "first_released": "1996-12-17",

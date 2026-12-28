@@ -50,9 +50,10 @@
     }
   ],
   "summary": "全家桶式 Python Web 框架，ORM、admin 与认证开箱即用。",
+  "description": "Django 是用 Python 编写的 Web 后端框架，适合做以数据库为中心的网站：内容管理、电商后台、内部系统等。它自带数据库映射、模板、表单、用户认证和管理后台，装好之后就能搭出一个完整站点。\n\n它最初由美国堪萨斯州劳伦斯市一家报纸的网络部门开发。开发者在反复做网站的过程中抽出了通用部分，并在 2005 年夏天开源。\n\n## 从模型开始\n\n写 Django 通常先定义模型，也就是用 Python 类描述数据表：\n\n```python\nclass Article(models.Model):\n    headline = models.CharField(max_length=200)\n    pub_date = models.DateField()\n```\n\n`makemigrations` 命令根据模型生成迁移文件，`migrate` 再把改动应用到数据库。之后可以直接用 Python 查询和保存数据，不必手写大部分 SQL，这一层叫 ORM（对象关系映射）。把模型注册到管理站点后，Django 还会自动生成一个可以登录、增删改数据的后台，供编辑或运营人员使用。\n\n一次请求进来，Django 先按 URL 配置找到对应的视图函数，视图取出数据，再交给模板生成页面。\n\n## 视图不是 MVC 里的视图\n\nDjango 常被归入 MVC，但名字对不上。它的“视图”决定给用户看哪些数据，“模板”决定数据怎样呈现，而通常由控制器承担的分发工作由框架和 URL 配置完成。官方 FAQ 因此半开玩笑地称它为 MTV 框架，即模型、模板、视图。\n\n## 和 Flask、FastAPI 的区别\n\nFlask 只保留很小的核心，数据库等选择交给开发者；Django 替你做了大部分决定，各部件配合紧密，代价是要接受它的项目结构。FastAPI 侧重编写接口，Django 若要做 REST 接口，常配合 Django REST Framework 这类扩展。\n\nDjango 同时支持 WSGI 和 ASGI 两种服务器接口。前者是传统的同步接口，后者支持异步。异步视图在 WSGI 下也能运行，但要高效处理长连接，需要部署在 ASGI 上。\n\n## 参考\n\n- [Django 文档：FAQ: General](https://docs.djangoproject.com/en/stable/faq/general/)\n- [Django 文档：Django at a glance](https://docs.djangoproject.com/en/stable/intro/overview/)\n- [Django 文档：Asynchronous support](https://docs.djangoproject.com/en/stable/topics/async/)",
   "status": "active",
   "origin": "ai_draft",
-  "last_reviewed": "2026-09-05",
+  "last_reviewed": "2026-12-28",
   "importance": 4,
   "official_site": "https://www.djangoproject.com",
   "first_released": "2005-07-21",

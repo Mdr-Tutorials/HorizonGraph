@@ -64,10 +64,11 @@
     }
   ],
   "summary": "沿计算图回传梯度，深度网络能训练的算法基础。",
+  "description": "反向传播（常简称 BP）是计算神经网络梯度的方法。给定一次前向计算和最后得到的损失值，它从输出端往输入端倒着走一遍，求出损失对每个参数的偏导数。偏导数告诉我们“这个权重稍微变大一点，损失会怎么变”，优化器再据此调整权重。\n\n## 为什么要倒着算\n\n网络可能有上亿个参数，损失却只有一个数。如果逐个微调参数、观察损失的变化，每个参数都要重跑一次网络。反向传播用链式法则避开了这种重复：离输出近的中间结果先算好，靠前的层直接拿来用。这样一次反向遍历就能得到全部梯度，计算量与一次前向计算处于同一量级。\n\n用斯坦福 CS231n 讲义里的例子走一遍。设 f = (x + y) · z，x = -2，y = 5，z = -4。前向先得到 q = x + y = 3，再得到 f = -12。反向时，乘法节点给出 f 对 q 的导数是 z = -4，对 z 的导数是 q = 3；加法节点对两个输入的局部导数都是 1，于是 x 和 y 的梯度都是 -4 × 1 = -4。每个节点只需要知道自己的局部导数，再乘上后面传回来的梯度。整个网络无论多深，都是这一步的重复。\n\n前向时的中间值要留到反向时使用，所以训练比推理更占内存。梯度检查点就是少存一些中间值、需要时重算的折中办法。\n\n## 三个容易混淆的说法\n\n反向传播只负责求梯度，用梯度更新参数的是梯度下降一类的优化算法。《Deep Learning》一书专门提醒，把反向传播当成整个学习算法是常见误解。\n\n它和自动微分的关系是特例与一般：自动微分是由程序自动求导的一类技术，反向传播对应其中的反向模式。PyTorch 的 autograd 会在前向计算时记录运算图，调用 `.backward()` 后沿图回传。\n\n梯度消失则是反向传播在深层网络里会遇到的现象。许多小于 1 的局部导数连乘之后，传到前面几层的信号会变得极弱。\n\n1986 年，Rumelhart、Hinton 和 Williams 在《自然》上发表论文，展示了用这种方法训练的网络能让隐藏单元自己学出有用的特征。\n\n## 参考\n\n- [Rumelhart、Hinton、Williams：Learning representations by back-propagating errors（1986）](https://www.cs.toronto.edu/~hinton/absps/naturebp.pdf)\n- [CS231n 讲义：Backpropagation, Intuitions](https://cs231n.github.io/optimization-2/)\n- [Deep Learning 第 6 章：Deep Feedforward Networks](https://www.deeplearningbook.org/contents/mlp.html)\n- [PyTorch 教程：A Gentle Introduction to torch.autograd](https://docs.pytorch.org/tutorials/beginner/blitz/autograd_tutorial.html)",
   "importance": 5,
   "popular": 60,
-  "last_reviewed": "2026-08-30",
-  "origin": "curated",
+  "last_reviewed": "2026-12-28",
+  "origin": "ai_draft",
   "status": "active",
   "abstraction_level": "theoretical"
 }

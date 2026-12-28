@@ -50,9 +50,10 @@
     }
   ],
   "summary": "渐进式前端框架，响应式数据绑定与单文件组件。",
+  "description": "Vue 是用于构建网页界面的 JavaScript 框架，由尤雨溪在 2014 年作为个人项目创建，如今由来自各地的团队共同维护，不隶属于某一家公司。\n\n它自称“渐进式框架”，意思是用多少取决于需要。可以只在现有页面里引入一个脚本，给局部加上交互；也可以配上构建工具、路由和状态管理，做完整的单页应用。\n\n## 模板加响应式数据\n\n```vue\n<script setup>\nimport { ref } from 'vue'\nconst count = ref(0)\n</script>\n\n<template>\n  <button @click=\"count++\">点了 {{ count }} 次</button>\n</template>\n```\n\n这种把逻辑、模板和样式放在一起的 `.vue` 文件叫单文件组件。模板是带有少量扩展语法的 HTML，描述数据与界面的对应关系。\n\n数据变化后界面怎么知道要更新？Vue 会拦截对响应式数据的读写：对象用 JavaScript 的 `Proxy` 包装，`ref` 用取值和赋值函数。渲染时读到哪个数据，就把当前组件登记为它的订阅者；数据被改写时，再通知这些订阅者重新渲染。因此要改的是被包装过的对象，把其中的普通值解构到局部变量后，改动就追踪不到了。\n\n更新网页时 Vue 也用虚拟 DOM，但编译器会先分析模板，标出哪些部分永远不变、哪些元素只有类名会变，运行时便可以跳过大量比较。\n\n## 两套写法与周边名字\n\n组件逻辑有两种写法。选项式 API 把数据、方法和生命周期写进一个对象；组合式 API 用函数组织，便于按功能归类和复用。两者共用同一套底层机制，官方建议完整应用采用组合式 API 搭配单文件组件。\n\n与 React 相比，Vue 默认使用模板，并自动追踪依赖；React 用 JSX，状态变化后重新执行组件函数。Nuxt 是建立在 Vue 之上的全栈框架，提供服务端渲染和文件路由，角色类似 React 生态里的 Next.js。\n\n## 参考\n\n- [Vue 文档：Introduction](https://vuejs.org/guide/introduction.html)\n- [Vue 文档：Reactivity in Depth](https://vuejs.org/guide/extras/reactivity-in-depth.html)\n- [Vue 文档：Rendering Mechanism](https://vuejs.org/guide/extras/rendering-mechanism.html)\n- [Vue 官网：Frequently Asked Questions](https://vuejs.org/about/faq.html)",
   "status": "active",
   "origin": "ai_draft",
-  "last_reviewed": "2026-09-05",
+  "last_reviewed": "2026-12-28",
   "importance": 5,
   "official_site": "https://vuejs.org",
   "first_released": "2014-02-01",

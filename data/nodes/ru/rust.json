@@ -11,8 +11,8 @@
   ],
   "abstraction_level": "runtime_vm",
   "status": "active",
-  "origin": "curated",
-  "last_reviewed": "2026-10-26",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-28",
   "ecosystems": [
     "rust-ecosystem"
   ],
@@ -89,6 +89,7 @@
     }
   ],
   "summary": "以所有权保证内存安全的系统语言，无垃圾回收。",
+  "description": "Rust 是一门编译成本地机器码的系统编程语言。它想同时做到两件过去很难兼得的事：像 C、C++ 那样控制内存和性能，又在编译阶段排除悬垂指针、重复释放和数据竞争，而且不需要垃圾回收器。\n\n它起于 Graydon Hoare 2006 年开始的业余项目，2009 年 Mozilla 参与进来，2015 年 5 月 15 日发布 1.0 版并承诺稳定。如今由独立的非营利组织 Rust 基金会提供支持。\n\n## 所有权与借用\n\nRust 用三条规则管理内存：每个值有一个所有者；同一时间只有一个所有者；所有者离开作用域，值就被释放。\n\n```rust\nlet a = String::from(\"hi\");\nlet b = a;            // 所有权移给 b\n// println!(\"{a}\");   // 编译错误：a 已失效\nlet r = &b;           // 借用，不取得所有权\nprintln!(\"{r} {b}\");\n```\n\n借用也有约束：任一时刻，要么有若干个只读引用，要么只有一个可变引用，并且引用不能比它指向的数据活得更久。这些检查在编译时完成，运行时没有额外开销；确实需要推迟到运行时检查时，要显式使用 `RefCell` 之类的类型。多线程共享数据同样受这些规则管辖，所以不加同步的并发读写通常编译不过。\n\n初学者常说的“和借用检查器搏斗”，就是在适应这套规则。很多时候，编译器指出的确实是数据归属没有想清楚。\n\n## 安全的边界\n\n标准库底层、硬件访问和调用 C 函数时，有些操作编译器无法验证，要写在 `unsafe` 块里。`unsafe` 不会关闭借用检查，只是额外允许解引用裸指针等少数操作，由程序员保证其正确。另外，Rust 不防止逻辑错误、死锁或内存泄漏，“编译通过”不等于没有缺陷。\n\n## 从哪里来，和谁比较\n\nRust 的参考手册列出了它的来源：代数数据类型和模式匹配来自 SML 与 OCaml，引用、RAII 和移动语义来自 C++，类型类的思想来自 Haskell。\n\n与 Go 相比，Rust 没有垃圾回收，控制更细，学习曲线也更陡。与 C++ 相比，Rust 默认安全，需要显式退出；C++ 则主要依靠规范和工具来避免问题。\n\nRust 用“版次”引入不兼容的语法变化，例如把 `async` 变成关键字。每个包自行选择版次，不同版次的包可以一起编译。\n\n## 参考\n\n- [The Rust Programming Language：什么是所有权](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html)\n- [Rust 官网旧版 FAQ（存档）：项目由来](https://web.archive.org/web/2016/https://www.rust-lang.org/en-US/faq.html)\n- [The Rust Reference：Influences](https://doc.rust-lang.org/reference/influences.html)\n- [Rust 博客：Announcing Rust 1.0](https://blog.rust-lang.org/2015/05/15/Rust-1.0/)",
   "importance": 5,
   "popular": 81,
   "official_site": "https://www.rust-lang.org",

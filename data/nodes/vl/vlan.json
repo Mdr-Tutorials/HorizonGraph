@@ -27,9 +27,10 @@
     }
   ],
   "summary": "IEEE 802.1Q标准在单一物理以太网交换网络上逻辑划分多个独立广播域的二层隔离技术。",
+  "description": "VLAN 把一台或一组以太网交换机在逻辑上分成几个互不相通的局域网。财务、访客和摄像头可以插在同一台交换机上，却像接在三台独立的交换机上一样。设备换了座位，只要改端口配置，不必重新布线。\n\n## 它隔开的是什么\n\n以太网里有些帧会发给所有设备，例如用 ARP 查询地址时。能收到同一份广播的范围叫广播域。普通交换机的所有端口属于同一个广播域，规模一大，广播就会占用可观的带宽，设备之间也缺少隔离。VLAN 让每一组端口各自成为一个广播域，交换机不会把某个 VLAN 的帧送到另一个 VLAN 的端口。\n\n## 标签怎样工作\n\n一个 VLAN 常常要跨越多台交换机，交换机之间的那根线上会同时跑着好几个 VLAN 的数据。IEEE 802.1Q 的办法是在以太网帧里插入一个标签，用类型值 `0x8100` 表明这里有标签，并用 12 位的编号说明它属于哪个 VLAN。可用的编号为 1 到 4094。\n\n交换机端口因此常见两种工作方式。接入端口连接电脑、打印机这类终端，收发不带标签的帧，由交换机记住该端口属于哪个 VLAN。中继端口连接另一台交换机或路由器，帧带着标签通过，对端据此区分。中继链路上没有标签的帧会归入所谓的本征 VLAN，两端设置不一致时容易出现串网。\n\n## VLAN 之间怎样通信\n\n不同 VLAN 在二层不通，要互访就得经过路由器或具备路由功能的三层交换机，访问控制规则通常也加在这里。实践中一般让一个 VLAN 对应一个 IP 子网，但前者是二层的划分，后者是三层的划分。\n\n## 限度\n\nVLAN 提供隔离，不提供加密，它的效果依赖交换机配置正确。把中继端口开放给普通用户，就可能被人利用来进入其他 VLAN。另外，约四千个编号对大型多租户数据中心并不够用，VXLAN 因此改用 24 位编号，把二层帧装进 UDP 在三层网络上传送。\n\n## 参考\n\n- [IEEE 802.1Q-2022：网桥与桥接网络](https://standards.ieee.org/ieee/802.1Q/10323/)\n- [Junos 文档：Bridging and VLANs](https://networkingdocs.hpe.com/documentation/us/en/software/junos/multicast-l2/topics/topic-map/bridging-and-vlans.html)\n- [RFC 7348：VXLAN](https://www.rfc-editor.org/rfc/rfc7348.html)",
   "importance": 4,
   "status": "active",
-  "origin": "curated",
-  "last_reviewed": "2026-09-08",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-28",
   "popular": 67
 }

@@ -42,9 +42,10 @@
     }
   ],
   "summary": "以业务领域核心模型为驱动、通过限界上下文划分微服务边界的软件设计方法论。",
+  "description": "领域驱动设计（DDD）是一种应对复杂业务的软件设计方法，主张让代码中的模型直接反映业务专家对这个领域的理解。名称来自 Eric Evans 2003 年出版的著作，书中把相关做法整理成一套模式。\n\n它针对的麻烦很具体。业务人员说“保单”“续期”“退保”，代码里却是 `Order`、`status=3` 和散落各处的 if 语句；需求每变一次，双方都要重新翻译。DDD 的第一条要求是建立统一语言：开发者与业务专家使用同一套词汇，并把这些词原样写进类名、方法名和对话里。\n\n## 战略设计：先划边界\n\n大系统很难共用一个模型。同一个“客户”，在销售部门是潜在买家，在客服部门是提交工单的人。DDD 用限界上下文划定每个模型的适用范围，范围之内一个词只有一种含义，范围之间则明确说明如何对接。\n\n领域本身也会拆成子域，并区分轻重。能带来竞争优势的叫核心子域，值得投入最好的人力精心建模；其余属于支撑性或通用的部分，可以做得简单些，或直接采用现成方案。\n\n## 战术设计：再写模型\n\n在一个上下文内部，DDD 提供了一组构件。实体有持续的身份，例如一张订单；值对象只看内容，例如一笔金额；聚合把必须一起保持正确的对象包成一个整体，外部只能通过聚合根访问它。Martin Fowler 举的例子是订单与订单明细，并提醒事务不应跨越聚合的边界。仓储则负责以聚合为单位存取数据。\n\n很多团队只学了这一层，建出一堆名为 Entity、Repository 的类，却没有与业务方讨论模型。这样做保留了形式，丢掉了主要价值。\n\n## 与微服务的关系\n\nDDD 早于微服务，两者解决的问题不同：前者讲如何理解和划分业务，后者讲如何部署和运行。限界上下文常被用作确定服务边界的依据，但单体应用同样可以按上下文分模块，采用 DDD 并不要求拆成微服务。\n\n它也有适用范围。Fowler 认为 DDD 特别适合逻辑繁杂的领域；如果系统只是对几张表做增删改查，完整套用只会增加层次和工作量。\n\n## 参考\n\n- [Martin Fowler：Domain Driven Design](https://martinfowler.com/bliki/DomainDrivenDesign.html)\n- [Eric Evans：DDD Reference（模式与定义摘要）](https://www.domainlanguage.com/ddd/reference/)\n- [Martin Fowler：DDD Aggregate](https://martinfowler.com/bliki/DDD_Aggregate.html)\n- [Microsoft Learn：用领域分析为微服务建模](https://learn.microsoft.com/en-us/azure/architecture/microservices/model/domain-analysis)",
   "status": "active",
-  "origin": "curated",
-  "last_reviewed": "2026-09-07",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-28",
   "importance": 4,
   "abstraction_level": "theoretical",
   "popular": 74

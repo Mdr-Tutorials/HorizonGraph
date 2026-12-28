@@ -49,9 +49,10 @@
     }
   ],
   "summary": "Datadog 的云可观测性 SaaS 平台。",
+  "description": "Datadog 平台是一套以在线服务形式提供的可观测性产品，把服务器、容器、应用和日志的运行数据汇集到一处，供团队查看、关联和告警。用户不需要自己搭建存储和查询系统，数据保存在 Datadog 一侧。这里介绍产品，背后的公司见“Datadog”公司词条。\n\n## 数据怎样进来\n\n最常见的入口是 Datadog Agent，一个装在主机或 Kubernetes 集群里的开源程序。它定期收集 CPU、内存、磁盘等系统指标，经过配置还能采集日志和应用追踪，再发往平台。云服务和数据库等可以通过集成接入。平台也接受 OpenTelemetry 数据，已经用这套开放标准埋点的程序可以经由 Agent、OpenTelemetry Collector 或直接上报接入。\n\n## 靠标签把数据连起来\n\n平台上的指标、日志和追踪都可以带标签，推荐写成 `键:值` 的形式，便于按键分组查询。官方还建议统一使用 `env`、`service`、`version` 三个标签，分别表示环境、服务和版本。\n\n标签统一之后，排查就能顺着走。例如告警显示某服务变慢，可以先按 `version` 对比，看是不是新版本引起的，再打开其中一次慢请求的追踪，找到耗时最长的一步，最后跳到同一次请求的日志。如果三类数据分别存在三个系统里，这几步就需要人工对时间、对主机名。\n\n## 包含哪些模块\n\n平台由许多可以单独启用的模块组成，包括基础设施监控、应用性能监控（APM）、日志管理、网页与移动端的真实用户监控、模拟访问测试，以及安全和持续集成方面的功能。\n\n## 与自建方案的取舍\n\nPrometheus 加 Grafana 这类开源组合可以自己掌控数据，但升级、扩容和长期存储都要自己负责。Datadog 省去了这部分维护工作，相应地，费用与主机数、数据量等用量挂钩，数据也要传到外部。标签取值过多、日志不加筛选地全部上传，都会让用量快速上升，接入前应先想清楚哪些数据值得留。\n\n## 参考\n\n- [Datadog 文档：Getting Started](https://docs.datadoghq.com/getting_started/)\n- [Datadog 文档：Getting Started with the Agent](https://docs.datadoghq.com/getting_started/agent/)\n- [Datadog 文档：Getting Started with Tags](https://docs.datadoghq.com/getting_started/tagging/)\n- [Datadog 文档：OpenTelemetry in Datadog](https://docs.datadoghq.com/opentelemetry/)",
   "status": "active",
-  "origin": "curated",
-  "last_reviewed": "2026-08-29",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-28",
   "importance": 4,
   "official_site": "https://www.datadoghq.com",
   "popular": 68

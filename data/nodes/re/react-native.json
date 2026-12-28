@@ -42,9 +42,10 @@
     }
   ],
   "summary": "用 React 写原生移动应用，桥接原生组件渲染。",
+  "description": "React Native 是用 React 编写手机应用的框架。开发者写的是 JavaScript 和 React 组件，应用运行时创建的却是 Android 和 iOS 的原生视图。例如输入框在 Android 上是 `EditText`，在 iOS 上是 `UITextField`，滚动区域也由系统的滚动视图实现。\n\n这一点使它区别于把网页塞进 WebView 的混合应用：React Native 里没有 HTML 和浏览器 DOM。界面由 `<View>`、`<Text>`、`<Image>` 等核心组件搭成，框架把它们对应到各平台的视图。并非每个组件都有对应的系统控件，按钮通常就是用可按压的视图加文字拼出来的。\n\nFacebook 在 2015 年 3 月开源了它，最先支持 iOS。当时提出的口号是“学一次，到处写”，意思是同一批工程师可以用同一套方法为不同平台开发，并不承诺一份代码原封不动到处运行。\n\n## 平台差异怎样处理\n\n小差异可以用 `Platform.OS` 判断。差异较大时，可以分别写 `Button.ios.js` 和 `Button.android.js`，构建时自动选用对应文件。遇到框架没有覆盖的系统功能，可以用 Kotlin、Swift 等写原生模块，或者使用社区已有的库。\n\n## 从“桥”到新架构\n\n早期的 React Native 让 JavaScript 与原生代码通过一座异步的桥通信，数据要先序列化再传过去，频繁交互时容易成为瓶颈。新架构去掉了这座桥，换成 JSI（JavaScript 接口），JavaScript 可以持有 C++ 对象的引用并直接调用它的方法。从 0.76 版起，新架构在所有项目中默认启用。旧文章里讲“桥接”的性能分析，未必适用于现在的版本。\n\n## 该从哪里开始\n\n官方建议新项目使用建立在 React Native 之上的框架，例如 Expo。它提供文件路由、常用的原生模块和构建工具，省去自己配置两套原生工程的麻烦。\n\n与 Flutter 相比，React Native 使用平台自己的控件，Flutter 则用自带引擎绘制界面。已经熟悉 React 的团队学习前者更快，但排查问题时仍需要一些原生开发知识。\n\n2026 年 2 月起，React Native 与 React 一同归 React 基金会所有，不再由 Meta 持有。\n\n## 参考\n\n- [React Native 文档：Core Components and Native Components](https://reactnative.dev/docs/intro-react-native-components)\n- [React Native 文档：About the New Architecture](https://reactnative.dev/architecture/landing-page)\n- [Meta 工程博客：React Native 开源公告（2015-03-26）](https://engineering.fb.com/2015/03/26/android/react-native-bringing-modern-web-techniques-to-mobile/)\n- [React 博客：The React Foundation 成立（2026-02-24）](https://react.dev/blog/2026/02/24/the-react-foundation)",
   "status": "active",
   "origin": "ai_draft",
-  "last_reviewed": "2026-09-05",
+  "last_reviewed": "2026-12-28",
   "importance": 4,
   "official_site": "https://reactnative.dev",
   "first_released": "2015-03-26",

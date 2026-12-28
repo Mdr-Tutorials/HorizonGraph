@@ -66,9 +66,10 @@
     }
   ],
   "summary": "服务网格控制面，流量治理、mTLS 与可观测性。",
+  "description": "Istio 是一个开源的服务网格，用来统一管理微服务之间的通信。一个应用拆成几十个服务以后，每个服务都要处理加密、重试、超时、限流和监控，如果各自在代码里实现，语言不同、版本不一，很难保持一致。Istio 把这些工作从业务代码里移出来，交给网络中的代理完成，应用基本不用改。\n\n## 数据平面和控制平面\n\n真正经手流量的部分叫数据平面，由一组代理组成。负责下发规则的部分叫控制平面，在 Istio 中是 `istiod`，它发现集群里有哪些服务，把用户写的路由规则翻译成代理能懂的配置，并充当证书颁发机构，为每个工作负载签发身份证书。\n\n数据平面有两种部署方式：\n\n- sidecar 模式：每个应用实例旁边都放一个 Envoy 代理，进出流量都经过它。这是 2017 年首次发布以来的做法，功能完整，但每个实例都要多占一份资源。\n- ambient 模式：2022 年推出。每个节点放一个只处理第四层（连接层面）的代理，负责加密和身份；需要按 HTTP 内容路由时，再额外部署 Envoy。\n\n## 能做什么\n\n流量管理方面，可以把 5% 的请求导向新版本，设置重试和超时，或者把线上流量复制一份给新版本试跑。安全方面，服务之间自动使用双向 TLS，通信双方都要出示证书，再按身份决定谁能访问谁。迁移期间可以用宽容模式，同时接受加密和明文连接。可观测方面，代理会为经过的流量统一产生指标、日志和追踪数据。\n\n## 什么时候用\n\n服务网格会增加延迟、资源消耗和排障难度，多了一层代理，也就多了一处可能出错的地方。只有几个服务时，用 Kubernetes 自带的能力加上应用框架往往就够了。服务数量多、语言杂，又有统一加密或精细发布的要求时，收益才比较明显。\n\nIstio 最初由 Google 和 IBM 开发，建立在 Lyft 的 Envoy 项目之上，2023 年 7 月从云原生计算基金会毕业。同类项目还有 Linkerd。\n\n## 参考\n\n- [Istio 文档：Architecture](https://istio.io/latest/docs/ops/deployment/architecture/)\n- [Istio 文档：Sidecar or ambient?](https://istio.io/latest/docs/overview/dataplane-modes/)\n- [Istio 文档：Security](https://istio.io/latest/docs/concepts/security/)\n- [CNCF：Istio 毕业公告（2023-07-12）](https://www.cncf.io/announcements/2023/07/12/cloud-native-computing-foundation-reaffirms-istio-maturity-with-project-graduation/)",
   "status": "active",
   "origin": "ai_draft",
-  "last_reviewed": "2026-10-29",
+  "last_reviewed": "2026-12-28",
   "importance": 4,
   "official_site": "https://istio.io",
   "first_released": "2017-05-24",

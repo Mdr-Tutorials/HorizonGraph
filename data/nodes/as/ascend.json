@@ -42,9 +42,10 @@
     }
   ],
   "summary": "华为昇腾 NPU 产品线，国产 AI 算力主力。",
+  "description": "昇腾（Ascend）是华为的 AI 处理器系列，由旗下的海思设计，专门用来加速神经网络的训练和推理。这类芯片称为神经网络处理器（NPU），它放弃了 CPU 的通用性，把大部分电路留给矩阵乘法。\n\n华为在 2018 年 10 月的全联接大会上公布了昇腾 310 和 910。310 率先商用，最大功耗只有 8 瓦，面向边缘计算，用在车载计算平台和 Atlas 加速卡等产品里；910 在 2019 年 8 月 23 日正式发布，用于数据中心里的模型训练，之后又有 910B、910C 等后续型号。2025 年 9 月，华为公布了 950、960、970 三个系列的路线图，其中 950 又分成侧重推荐系统和推理预填充（处理输入内容）的 950PR，以及侧重解码（逐个生成词元）与训练的 950DT。\n\n## 达芬奇架构\n\n昇腾的计算核心叫 AI Core，采用华为自研的达芬奇架构，里面有三种单元分工合作。Cube 单元做矩阵乘法，承担神经网络里最重的计算；Vector 单元做逐元素的向量运算，例如激活函数和归一化；Scalar 单元处理标量计算和流程控制。\n\n在 910B 这一代，Cube 和 Vector 被拆成相互独立的核心，两者交换数据要经过缓存或显存。写高性能算子时，怎样安排两边的配合、少搬数据，对结果影响很大。\n\n## 从芯片到框架\n\n昇腾常和几个名字一起出现，它们处在不同的层次。昇腾是芯片；Atlas 是用昇腾做成的硬件产品，包括模块、加速卡、服务器和集群；CANN 是驱动芯片的软件层，提供算子库、编译器和运行接口，地位相当于 NVIDIA 的 CUDA；再往上是 MindSpore、PyTorch 等框架，后者通过适配插件使用昇腾。\n\n为 CUDA 写的程序不能直接在昇腾上运行。只用框架自带功能的模型，迁移工作量通常较小；包含自定义 CUDA 算子的项目，要用 CANN 的接口重写这一部分。\n\n## 比较时看什么\n\n拿昇腾和其他加速芯片对比，除了标称算力，还要核对数据精度、显存容量与带宽、多卡互联速度，以及所用模型的算子是否已有成熟实现。华为自己的路线也越来越强调用高速互联把大量芯片组成“超节点”，以整套系统的规模来提供算力。\n\n## 参考\n\n- [华为：徐直军在华为全联接大会 2025 的演讲（昇腾路线图与超节点）](https://www.huawei.com/en/news/2025/9/hc-xu-keynote-speech)\n- [Parallel Scan on Ascend AI Accelerators：910B 的硬件结构说明](https://arxiv.org/html/2505.15112v2)\n- [华为新闻稿转载：昇腾 910 发布与昇腾 310 的用途（2019-08-23）](https://www.edge-ai-vision.com/2019/08/huawei-launches-ascend-910-the-worlds-most-powerful-ai-processor-and-mindspore-an-all-scenario-ai-computing-framework/)\n- [昇腾社区官网：硬件与软件产品](https://www.hiascend.com/)\n- [维基百科：HiSilicon（海思与昇腾的关系）](https://en.wikipedia.org/wiki/HiSilicon)",
   "status": "active",
-  "origin": "curated",
-  "last_reviewed": "2026-08-29",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-28",
   "importance": 4,
   "official_site": "https://e.huawei.com",
   "popular": 70

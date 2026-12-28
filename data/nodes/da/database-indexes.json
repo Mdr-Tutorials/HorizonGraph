@@ -26,9 +26,10 @@
     }
   ],
   "summary": "用额外存储结构换查询速度，B+ 树与倒排是主流。",
+  "description": "数据库索引是数据库为某些列额外维护的一份查找结构，里面按便于检索的方式存着列值，以及指向原始行的线索。它的用处可以类比书末的词汇表：不翻全书，也能很快找到某个词出现在哪几页。\n\n假设有一张用户表，经常要执行 `SELECT * FROM users WHERE email = '…'`。没有索引时，数据库只能从头到尾逐行比对，表越大越慢。在 `email` 列上建索引后，数据库先在索引里定位到这个值，再取出对应的行。表里的数据不变，SQL 也不用改，是否使用索引由查询优化器决定。\n\n## 不同结构适合不同的条件\n\n最常见的是 B 树一族（许多系统实际采用 B+ 树变体）。它保持键值有序，所以既能查等值，也能查范围，还能顺带提供排序结果。PostgreSQL 默认创建的就是 B 树索引，此外还提供几种：\n\n- 哈希索引只存哈希值，因此只能处理等值比较。\n- GIN 是倒排索引，适合“一行里有多个元素”的数据，例如数组和全文检索的分词结果。\n- BRIN 只记录一段连续数据块的概要，体积很小，适合取值与物理存放顺序高度相关的列，比如按时间追加的日志。\n\n一个索引可以包含多列，这时列的顺序很重要。以 `(a, b)` 的 B 树索引为例，它先按 a 排序，a 相同再按 b 排序，因此对 a 有约束的查询最能受益；只给出 b 的条件时，效果通常差得多。\n\n还有一类聚簇索引，直接把整行数据按键的顺序存放，表本身就是索引的一部分，所以每张表最多一个。其他索引相对它称为二级索引或非聚簇索引。\n\n## 代价\n\n索引是冗余数据，要占存储空间；表每次增删改，相关索引也要跟着更新，写入因此变慢。索引很多但几乎没人用，只会白白付出这份成本，PostgreSQL 文档建议删掉这样的索引。\n\n有索引也不保证会被采用。如果条件命中了表里的大部分行，经索引逐条跳转反而不如顺序扫描，优化器往往会放弃索引。`LIKE '%关键词'` 这种以通配符开头的条件，普通 B 树索引也帮不上忙。判断索引有没有生效，应当查看执行计划，而不是凭感觉。\n\n## 参考\n\n- [PostgreSQL 文档：索引简介](https://www.postgresql.org/docs/current/indexes-intro.html)\n- [PostgreSQL 文档：索引类型](https://www.postgresql.org/docs/current/indexes-types.html)\n- [PostgreSQL 文档：多列索引](https://www.postgresql.org/docs/current/indexes-multicolumn.html)\n- [微软文档：聚集索引与非聚集索引](https://learn.microsoft.com/en-us/sql/relational-databases/indexes/clustered-and-nonclustered-indexes-described)",
   "status": "active",
   "origin": "ai_draft",
-  "last_reviewed": "2026-09-05",
+  "last_reviewed": "2026-12-28",
   "importance": 5,
   "abstraction_level": "framework_library",
   "popular": 51

@@ -41,11 +41,12 @@
     }
   ],
   "summary": "用声明式配置创建、变更云资源的基础设施即代码工具。",
+  "description": "Terraform 是 HashiCorp 开发的基础设施即代码工具。使用者用文本文件写明需要哪些云资源，例如一个网络、三台虚拟机、一个数据库，由 Terraform 调用云平台接口把它们建出来，之后的修改和销毁也通过这些文件进行。\n\n## 工作过程\n\n配置使用 HashiCorp 自己的 HCL 语言，写的是最终想要的结果，不写操作步骤：\n\n```hcl\nresource \"aws_instance\" \"web\" {\n  ami           = \"ami-0123456789abcdef0\"\n  instance_type = \"t3.micro\"\n}\n```\n\n接下来分两步执行。`terraform plan` 列出将要新建、修改和删除哪些资源，供人检查；`terraform apply` 在确认后执行。资源之间的先后关系由它根据引用自动推算，没有依赖的部分会并行处理。看计划时要特别留意“销毁后重建”，有些属性不能原地修改，对数据库来说这意味着丢数据。\n\n各家云平台的差异由 provider 插件处理。同一套流程可以管理不同的云，但配置本身不能通用，AWS 的虚拟机写法搬到 Azure 上需要重写。\n\n## 状态文件\n\nTerraform 把“配置里的哪一项对应云上的哪个真实资源”记在状态文件中，靠它判断需要改什么。由此有两点要注意。在本地使用时，状态文件以明文保存，里面可能包含密码，不应提交到 Git。多人协作时，状态要放在共享的远程位置，否则各人手里的记录对不上，就可能重复创建或误删。\n\n绕过 Terraform 在网页控制台上手动修改，会造成实际情况与配置不符，下次执行时可能被改回去。\n\n## 与相近工具的区别\n\nChef、Puppet 这类配置管理工具负责在已有的机器上安装和配置软件，Terraform 负责把机器和周边资源建出来，两者可以配合。CloudFormation 用途相似，由 AWS 提供，主要用来管理 AWS 资源，第三方资源要通过注册表里的扩展接入。\n\n2023 年 8 月，HashiCorp 把 Terraform 的许可证从 MPL 2.0 改为 Business Source License 1.1，官方仓库现在把它称为“源码可用”工具。社区随后从改动前的版本分出 OpenTofu，继续以开源许可证发展。\n\n## 参考\n\n- [HashiCorp：What is Terraform?](https://developer.hashicorp.com/terraform/intro)\n- [HashiCorp：Manage sensitive data in your configuration](https://developer.hashicorp.com/terraform/language/manage-sensitive-data)\n- [HashiCorp：Terraform vs. Chef, Puppet, etc.](https://developer.hashicorp.com/terraform/intro/vs/chef-puppet)\n- [OpenTofu：The OpenTofu Manifesto](https://opentofu.org/manifesto/)",
   "importance": 5,
   "popular": 66,
   "official_site": "https://www.terraform.io",
-  "last_reviewed": "2026-08-30",
-  "origin": "curated",
+  "last_reviewed": "2026-12-28",
+  "origin": "ai_draft",
   "status": "active",
   "first_released": "2014-07-28"
 }

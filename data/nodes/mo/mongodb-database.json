@@ -59,9 +59,10 @@
     }
   ],
   "summary": "MongoDB 的文档数据库本体。",
+  "description": "MongoDB 是一个文档数据库，一条记录就是一份类似 JSON 的文档，字段里可以再嵌套对象和数组。它在内部以 BSON 保存，这是一种二进制格式，比 JSON 多了日期、二进制等数据类型。\n\n以博客文章为例，关系数据库通常要拆成文章表、标签表和评论表，读取时再连接起来。在 MongoDB 里，可以把标签和少量评论直接放进文章文档：\n\n```json\n{\n  \"title\": \"索引入门\",\n  \"tags\": [\"数据库\", \"性能\"],\n  \"comments\": [{ \"user\": \"小林\", \"text\": \"讲得清楚\" }]\n}\n```\n\n打开页面时一次读取就够了，结构也和程序里的对象接近。同一个集合中的文档默认不必拥有相同字段，需要约束时可以启用模式校验。\n\n## 建模的取舍\n\n核心问题是嵌入还是引用。总是一起读取、数量有限的数据适合嵌入；会无限增长、或被很多文档共用的数据适合单独存放，再用标识引用。单个文档上限为 16 MiB，把所有评论塞进一篇文章迟早会出问题。使用引用时，MongoDB 目前不强制外键约束，数据是否对得上要靠应用自己保证。\n\n## 复制与分片\n\n副本集是一组保存相同数据的节点，只有主节点接受写入，其余节点异步跟随；主节点失联时，会选出新的主节点。从 5.0 版起，多数部署默认的写关注是 `majority`，即多数节点落实后才向客户端确认，带仲裁节点的部分部署例外。若把它调低，主节点故障后，已经确认的写入有可能被回滚。\n\n数据量超出一台机器时，可以按分片键把集合分散到多个分片。查询条件里带有分片键，就只访问相关分片，否则要向所有分片广播，因此分片键的选择对性能影响很大。\n\n## 关于事务\n\n“MongoDB 不支持事务”是过时的说法。对单个文档的操作一直是原子的，跨文档、跨分片的事务现在也支持。不过官方文档提醒，分布式事务的开销高于单文档写入，不应拿它代替合理的数据建模。\n\n如果数据之间关联复杂、要从很多角度灵活连接查询，或依赖外键保证完整性，关系数据库往往更省事。软件本身由同名公司开发，社区版采用 SSPL 许可证，相关背景见公司词条。\n\n## 参考\n\n- [MongoDB 手册：文档](https://www.mongodb.com/docs/manual/core/document/)\n- [MongoDB 手册：数据建模](https://www.mongodb.com/docs/manual/data-modeling/)\n- [MongoDB 手册：副本集](https://www.mongodb.com/docs/manual/replication/)\n- [MongoDB 手册：事务](https://www.mongodb.com/docs/manual/core/transactions/)",
   "status": "active",
-  "origin": "curated",
-  "last_reviewed": "2026-08-29",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-28",
   "importance": 5,
   "official_site": "https://www.mongodb.com",
   "first_released": "2009-02-11",

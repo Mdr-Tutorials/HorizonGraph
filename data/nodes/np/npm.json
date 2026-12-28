@@ -57,10 +57,11 @@
     }
   ],
   "summary": "Node.js 的包管理器与 npm registry。",
+  "description": "npm 是 Node.js 的标准包管理器，用来下载、安装和发布 JavaScript 代码包。这个名字其实指三样东西：存放包的公共注册表、在终端里使用的命令行工具，以及用来查找包和管理账号的网站。\n\n## 一次安装发生了什么\n\n项目根目录的 `package.json` 记录依赖及允许的版本范围。例如 `^1.2.3` 表示接受与 1.2.3 兼容的更新。这种写法依靠语义化版本：主版本号变化意味着可能不兼容。\n\n运行 `npm install` 时，npm 按这些范围选出具体版本，把包放进 `node_modules`，并把整棵依赖树的精确结果写入 `package-lock.json`。这个锁文件应当提交到代码仓库，同事和服务器才能装出一样的依赖。\n\n在持续集成或部署环境中，更适合用 `npm ci`。它严格按锁文件安装，先清空已有的 `node_modules`；如果锁文件与 `package.json` 对不上，会直接报错，不会悄悄改动锁文件。\n\n`package.json` 里的 `scripts` 还能保存常用命令，如 `npm run build`，让团队用统一的入口启动、测试和构建项目。\n\n## 平铺的目录与安全\n\nnpm 默认尽量把包提升到顶层 `node_modules`，避免同一个包重复安装，版本冲突的才嵌套存放。副作用是代码可能用到自己没有声明的包，这叫幽灵依赖；哪天上游不再带上它，程序就会出错。\n\n包可以附带安装脚本，在安装时于本机执行命令，这一直是供应链攻击的入口。npm 12 起默认拦截依赖的安装脚本，并在结束时列出被跳过的包；确认可信后，用 `npm approve-scripts` 逐个放行，结果记录在 `package.json` 里。旧版本没有这层默认拦截。`npm audit` 会对照已知漏洞检查依赖，但查不出尚未披露的问题。\n\n## npm、npx、pnpm 与 Yarn\n\nnpx 随 npm 一起提供，用来直接运行某个包里的命令，不必先全局安装。pnpm 和 Yarn 是另外两种客户端，默认都从同一个 npm 注册表取包，区别在于磁盘布局、锁文件格式和工作区功能。同一个项目应只用其中一种，否则会出现多份互相矛盾的锁文件。\n\n## 参考\n\n- [npm 文档：About npm](https://docs.npmjs.com/about-npm)\n- [npm 文档：package-lock.json](https://docs.npmjs.com/cli/v12/configuring-npm/package-lock-json)\n- [npm 文档：npm ci](https://docs.npmjs.com/cli/v12/commands/npm-ci)\n- [npm 文档：npm approve-scripts](https://docs.npmjs.com/cli/v12/commands/npm-approve-scripts)",
   "status": "active",
-  "origin": "curated",
+  "origin": "ai_draft",
   "first_released": "2010-01-12",
-  "last_reviewed": "2026-08-30",
+  "last_reviewed": "2026-12-28",
   "importance": 4,
   "popular": 78,
   "official_site": "https://www.npmjs.com"

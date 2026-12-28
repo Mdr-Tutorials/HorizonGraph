@@ -64,9 +64,10 @@
     }
   ],
   "summary": "谷歌出品的深度学习框架，生产部署生态完整。",
+  "description": "TensorFlow 是 Google 开发的开源机器学习框架，2015 年 11 月 9 日以 Apache 2.0 许可证公开。它既能训练神经网络，也配有把模型部署到服务器和移动设备的工具。\n\n它的前身是 Google 内部的 DistBelief 系统。DistBelief 能在数据中心里做大规模训练，但只面向神经网络，配置不便，又和内部基础设施绑得太紧，代码难以对外分享。TensorFlow 就是为解决这些问题重新设计的。\n\n## 用图来描述计算\n\n名字里的 Tensor 是张量，也就是多维数组；Flow 指数据在运算之间流动。TensorFlow 把计算表示成一张图，节点是运算，边是传递的数据。有了整张图，系统就能合并运算、安排并行，把不同部分分配到多台机器的 CPU、GPU 或 TPU 上，还能脱离 Python 单独运行。\n\n在 1.x 版本里，使用者要先搭好图，再放入数据执行，调试起来很别扭。TensorFlow 2 改为默认立即执行，每行代码当场给出结果；需要性能或导出模型时，再用 `@tf.function` 把函数转换成图。\n\n这个转换有些细节容易出错。函数第一次被调用时会“追踪”一遍来生成图，普通的 `print` 或修改 Python 列表的操作可能只在追踪时发生。官方建议先用立即执行模式调试，确认无误再加装饰器。阅读旧教程时如果看到 `Session` 和 `placeholder`，那就是 1.x 的写法，不宜照搬。\n\n## 周边工具与选择\n\nKeras 是最常用的高层接口，TensorBoard 用来查看训练曲线，TensorFlow Serving 用来提供在线预测。面向手机和嵌入式设备的 TensorFlow Lite 后来改名为 LiteRT。\n\nPyTorch 从一开始就采用边运行边建图的方式，在研究领域使用广泛，新模型的公开代码也多以它为主。TensorFlow 2 之后，两者在日常写法上已经接近。维护已有的 TensorFlow 系统，或者依赖它的部署工具时，继续使用很合理；新项目则应先看所需的模型和硬件支持哪一个框架。\n\n## 参考\n\n- [Google Research：TensorFlow 开源公告（2015-11-09）](https://research.google/blog/tensorflow-googles-latest-machine-learning-system-open-sourced-for-everyone/)\n- [Abadi 等：TensorFlow 系统论文（arXiv 1605.08695）](https://arxiv.org/abs/1605.08695)\n- [TensorFlow 指南：Introduction to graphs and tf.function](https://www.tensorflow.org/guide/intro_to_graphs)\n- [TensorFlow 指南：Better performance with tf.function](https://www.tensorflow.org/guide/function)",
   "status": "active",
   "origin": "ai_draft",
-  "last_reviewed": "2026-10-26",
+  "last_reviewed": "2026-12-28",
   "importance": 5,
   "official_site": "https://www.tensorflow.org",
   "first_released": "2015-11-09",

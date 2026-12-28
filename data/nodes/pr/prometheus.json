@@ -67,10 +67,11 @@
     }
   ],
   "summary": "拉模型的指标监控系统，云原生可观测性的默认选择。",
+  "description": "Prometheus 是一套开源的监控与告警工具，专门处理数值指标，比如每秒请求数、内存占用、错误次数。它 2012 年起源于音乐平台 SoundCloud，2016 年加入云原生计算基金会（CNCF），是继 Kubernetes 之后的第二个托管项目。\n\n## 数据怎么来、怎么存\n\n被监控的程序在一个 HTTP 地址上列出自己当前的各项指标，Prometheus 按固定间隔去抓取，这叫拉模型。数据库、操作系统等自己不提供这种接口的，由称为 exporter 的小程序代为转换。运行时间很短、来不及被抓取的批处理任务，可以先把结果推到 Pushgateway 中转。\n\n拉取的一个好处是容易判断目标是否还活着：抓不到就说明有问题。项目文档也坦言，拉只比推略好一点，不必当成选型的主要理由。\n\n每条数据由指标名、一组标签和带时间戳的数值组成。标签让同一个指标可以从不同角度切分，例如下面这条 PromQL 查询，计算最近五分钟内各接口每秒返回 500 错误的次数：\n\n```promql\nsum by (handler) (rate(http_requests_total{status=\"500\"}[5m]))\n```\n\n标签的每一种取值组合都会产生一条新的时间序列。把用户 ID、邮箱这类取值无穷的内容放进标签，会让序列数量急剧膨胀，官方文档特意提醒不要这样做。\n\n## 告警\n\nPrometheus 服务器按规则持续计算表达式，条件成立时把告警发给另一个组件 Alertmanager，由它负责合并、静默、抑制，再通过邮件或值班系统通知人。\n\n## 适合与不适合\n\n每台 Prometheus 服务器独立运行，数据存在本地，不依赖分布式存储，因此在其他系统出故障时仍能用来排查。相应地，它不追求绝对精确，官方明确说不适合按请求计费这类要求百分之百准确的场景。\n\n它也不收集日志，日志要交给 Loki 等系统。画图通常配合 Grafana：Prometheus 负责采集、存储和计算，Grafana 负责展示。\n\n## 参考\n\n- [Prometheus 文档：Overview](https://prometheus.io/docs/introduction/overview/)\n- [Prometheus 文档：Metric and label naming](https://prometheus.io/docs/practices/naming/)\n- [Prometheus 文档：FAQ](https://prometheus.io/docs/introduction/faq/)\n- [Prometheus 文档：Alerting overview](https://prometheus.io/docs/alerting/latest/overview/)",
   "importance": 5,
   "official_site": "https://prometheus.io",
-  "last_reviewed": "2026-10-29",
-  "origin": "curated",
+  "last_reviewed": "2026-12-28",
+  "origin": "ai_draft",
   "status": "active",
   "first_released": "2012-11-24",
   "popular": 70

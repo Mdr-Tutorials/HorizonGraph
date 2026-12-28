@@ -11,8 +11,8 @@
   ],
   "abstraction_level": "runtime_vm",
   "status": "active",
-  "origin": "curated",
-  "last_reviewed": "2026-08-30",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-28",
   "ecosystems": [
     "ai_data_science"
   ],
@@ -28,6 +28,7 @@
     }
   ],
   "summary": "为统计计算与图形设计的语言，学术数据分析的主力。",
+  "description": "R 既是一门编程语言，也是一套做统计分析和绘图的环境。它可以看作 S 语言的另一种实现；S 由 John Chambers 等人在贝尔实验室开发，很多 S 代码能原样在 R 里运行。\n\nR 最初由奥克兰大学统计系的 Ross Ihaka 和 Robert Gentleman 编写。据 Ihaka 回忆，他们从一个类似 Scheme 的小解释器起步，1993 年 8 月把程序放到 Statlib 上，1995 年 6 月按 GNU 通用公共许可证公开源码。1997 年起由 R 核心团队维护。\n\n## 以向量为单位思考\n\n在 R 里，单个数字也是长度为 1 的向量，运算默认作用于整个向量，不需要写循环：\n\n```r\nheight <- c(1.62, 1.75, 1.80)\nweight <- c(55, 70, 82)\nbmi <- weight / height^2\nmean(bmi)\n```\n\n两个向量长度不同时，较短的会被循环补齐，这叫回收规则。它写常数运算很方便，长度弄错时却可能悄悄算出错误结果。\n\n数据分析中最常用的结构是数据框：一张表，每列是一个变量，各列类型可以不同。缺失值用 `NA` 表示，它会在计算中传播，所以 `mean(x)` 遇到缺失会返回 `NA`，需要写明 `na.rm = TRUE`。\n\n模型用公式描述也很有特色。`lm(y ~ x1 + x2, data = d)` 就表示用 `x1`、`x2` 线性拟合 `y`，读起来接近统计书上的写法。\n\n## 语言、发行版与扩展包\n\n基础安装只带少量包，更多功能来自 CRAN 上的扩展包；生物信息领域另有 Bioconductor。RStudio 是编辑和运行 R 的软件，本身不是 R，安装时两者要分别装。\n\nR 与 S 的一处重要区别是 R 采用词法作用域，函数会记住自己定义时所处环境里的变量，这一点借鉴自 Scheme。\n\n与 Python 相比，R 的统计方法和出版级图形是长项，通用软件开发不是它的重点。R 通常把数据放在内存里处理，数据远大于内存时，要借助数据库或专门的包。\n\n## 参考\n\n- [R 项目：What is R?](https://www.r-project.org/about.html)\n- [CRAN：R FAQ](https://cran.r-project.org/doc/FAQ/R-FAQ.html)\n- [CRAN：An Introduction to R](https://cran.r-project.org/doc/manuals/r-release/R-intro.html)\n- [Ross Ihaka：R: Past and Future History（存档）](https://web.archive.org/web/2020/https://www.stat.auckland.ac.nz/~ihaka/downloads/Interface98.pdf)",
   "importance": 4,
   "popular": 66,
   "official_site": "https://www.r-project.org",

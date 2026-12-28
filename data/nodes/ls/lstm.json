@@ -32,9 +32,10 @@
     }
   ],
   "summary": "通过遗忘门、输入门与输出门解决循环网络长期依赖与梯度消失的变体。",
+  "description": "长短期记忆网络（LSTM）是循环神经网络的一种，由 Sepp Hochreiter 与 Jürgen Schmidhuber 于 1997 年发表在《Neural Computation》期刊上。它给网络加了一条专门存放长期信息的通道，再用几个“门”控制信息的写入、保留和读出，从而能记住隔了很多步的内容。\n\n普通循环网络每读一个词，就把整个隐藏状态重新计算一次。误差沿时间往回传时要反复相乘，往往越乘越小，这就是梯度消失。网络因此很难学会相隔很远的内容之间的联系。\n\n## 一条传送带和三个门\n\nLSTM 除了隐藏状态，还有一个细胞状态。可以把它想成贯穿整个序列的传送带，信息在上面主要以加法和按比例缩放的方式变动，不必每一步都推倒重来，梯度也因此更容易传到远处。\n\n门是取值在 0 到 1 之间的向量，0 表示完全拦住，1 表示全部放行。每一步做三件事：\n\n- 遗忘门决定旧的细胞状态保留多少。\n- 输入门决定新算出的候选内容写入多少。\n- 输出门决定把细胞状态的哪些部分交给隐藏状态，供当前输出和下一步使用。\n\n例如读到新的主语时，网络可以把旧主语的单复数信息忘掉，再写入新的，到出现谓语时读出来。这些开关的尺度由训练学到，没有人手工规定。\n\n## 几处常见的误会\n\n今天教科书里的三门结构并不是 1997 年的原样。最初的版本只有输入门和输出门，细胞状态会原样带到下一步。Gers 等人在 2000 年的论文里指出，处理没有明确分段的连续数据时，状态可能无限增长，于是加入了遗忘门，让网络学会在合适的时候清空状态。一项比较多种变体的研究发现，遗忘门和输出激活函数恰恰是最要紧的部件。\n\nLSTM 大幅缓解了梯度消失，但没有彻底根除，梯度爆炸仍要靠裁剪来处理。\n\n门控循环单元（GRU）是更精简的近亲，它把遗忘门和输入门合成一个更新门，并合并了细胞状态与隐藏状态。Transformer 则换了思路，用注意力直接连接任意两个位置，训练时可以并行；LSTM 必须按顺序逐步计算。不过 LSTM 每一步只需维护固定大小的状态，在流式语音、传感器数据等场景仍有用处。\n\n## 参考\n\n- [Hochreiter、Schmidhuber：Long Short-Term Memory 原论文（1997，作者所在研究所存档）](https://sferics.idsia.ch/pub/juergen/lstm.pdf)\n- [Gers 等：Learning to Forget，提出遗忘门（2000，作者所在研究所存档）](https://sferics.idsia.ch/pub/juergen/FgGates-NC.pdf)\n- [Olah：Understanding LSTM Networks](https://colah.github.io/posts/2015-08-Understanding-LSTMs/)\n- [Greff 等：LSTM: A Search Space Odyssey 全文](https://ar5iv.labs.arxiv.org/html/1503.04069)",
   "status": "active",
-  "origin": "curated",
-  "last_reviewed": "2026-09-07",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-28",
   "importance": 4,
   "abstraction_level": "theoretical",
   "popular": 74

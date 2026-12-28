@@ -32,9 +32,10 @@
     }
   ],
   "summary": "Kubernetes 的声明式 GitOps 持续交付工具。",
+  "description": "Argo CD 是运行在 Kubernetes 集群里的持续交付工具。它盯着一个 Git 仓库，仓库里写着应用应该是什么样子，一旦集群的实际情况与之不同，就提示出来或者自动改成一致。这种以 Git 作为唯一依据的做法叫 GitOps。\n\n## 与传统部署脚本的差别\n\n常见的流水线在构建完成后执行 `kubectl apply`，把配置推到集群。这样做，流水线必须持有集群的访问凭据，而且推完就不管了，之后有人在集群里手动改动，没有人会知道。\n\nArgo CD 反过来，从集群内部主动拉取。流水线只需向 Git 提交新配置，不必接触集群。Argo CD 则持续比较两种状态：Git 中描述的“目标状态”和集群里的“实际状态”。两者不一致时，应用被标为 `OutOfSync`，界面上能看到具体差在哪里；把实际状态调整到目标状态的操作叫同步。\n\n## 几个默认行为\n\n同步可以手动点，也可以设为自动。自动同步有两处默认设置，初次使用时容易误会：\n\n- 从 Git 中删掉某个资源，Argo CD 默认不会在集群里删除它，要开启 prune 选项才会。这是一种安全措施。\n- 有人直接改了集群，默认也不会触发自动同步，需要开启 self-heal 才会改回来。\n\n回滚可以回到 Git 历史中提交过的任意配置，但开启自动同步后不能直接执行回滚。这时应当在 Git 里撤销那次提交，由自动同步把集群带回原来的状态。\n\n## 与 Helm 等工具的关系\n\n配置可以写成普通 YAML，也可以用 Kustomize、Jsonnet 或 Helm chart。使用 Helm 时，Argo CD 只用它把模板渲染成清单，后续的部署和生命周期由 Argo CD 接管，所以用 `helm list` 看不到这些应用。\n\nArgo CD 只负责交付，不负责编译和测试，这部分仍由 CI 系统完成。Argo 项目还包括 Argo Workflows（工作流引擎）、Argo Rollouts（渐进式发布）等独立工具。Argo 于 2020 年加入云原生计算基金会，2022 年 12 月达到“毕业”级别。\n\n## 参考\n\n- [Argo CD 文档：Overview](https://argo-cd.readthedocs.io/en/stable/)\n- [Argo CD 文档：Automated Sync Policy](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/)\n- [Argo CD 文档：Helm](https://argo-cd.readthedocs.io/en/stable/user-guide/helm/)\n- [CNCF：Argo 项目页](https://www.cncf.io/projects/argo/)",
   "status": "active",
   "origin": "ai_draft",
-  "last_reviewed": "2026-10-29",
+  "last_reviewed": "2026-12-28",
   "importance": 4,
   "official_site": "https://argo-cd.readthedocs.io",
   "popular": 66

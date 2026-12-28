@@ -89,9 +89,10 @@
     }
   ],
   "summary": "系统级静态编译语言，兼顾性能抽象与底层控制。",
+  "description": "C++ 是一门静态类型的编译型语言，既能像 C 那样直接操作内存和硬件，又能用类、模板等手段组织大型程序。它始于 Bjarne Stroustrup 1979 年的工作，起初叫“带类的 C”，想把 Simula 的类和 C 的效率放到一起；1983 年改名 C++，1985 年发布首个商业版本，1998 年有了第一份 ISO 标准。\n\n## 抽象不应额外收费\n\nC++ 的一条设计原则叫零开销：没用到的功能不付代价，用到的功能不比手写的底层代码差。例如 `std::sort` 是模板，编译器会针对具体类型生成代码；普通成员函数在编译时就能确定调用目标，只有声明为 `virtual` 的函数才在运行时按对象的实际类型查找。\n\n浏览器、数据库、游戏引擎和机器学习框架的核心常用 C++ 编写，看重的就是这种控制力。\n\n## 用对象管理资源\n\nC++ 没有内置垃圾回收，核心办法是 RAII：把资源的寿命绑定到对象上，构造时取得，析构时释放。\n\n```cpp\nvoid save(const std::string& text) {\n    std::ofstream out(\"a.txt\");\n    std::lock_guard lock(mu);\n    out << text;\n}   // 自动解锁、关闭文件，中途抛异常也一样\n```\n\n内存、文件、锁都可以这样处理。现代代码用 `std::unique_ptr`、`std::vector` 等类型持有内存，很少手写 `new` 和 `delete`。\n\n不过语言不会阻止误用。越界访问、使用已销毁的对象、数据竞争都属于未定义行为，编译器可以按“它不会发生”来优化，后果难以预料。团队通常配合编码规范、静态分析和 AddressSanitizer 之类的检测工具；Rust 则在编译期用所有权和借用规则挡住悬垂引用和数据竞争（限于不用 `unsafe` 的代码），越界访问改由运行时检查。\n\n## 标准、编译器与版本\n\nC++ 由 ISO 委员会制定标准，近年每三年一版：C++11 引入移动语义、lambda 和内存模型，C++17 加入结构化绑定与文件系统库，C++20 加入概念、模块、协程和范围库。GCC、Clang、MSVC 是各自独立的实现，对新版本的支持进度不同，项目要写明使用哪一版标准。\n\nC++ 不是 C 的严格超集。例如 C 允许把 `void*` 隐式转换成其他指针，C++ 不允许。初学时不必先精通 C，可以直接从标准库容器和 RAII 学起。\n\n## 参考\n\n- [Bjarne Stroustrup：FAQ](https://www.stroustrup.com/bs_faq.html)\n- [Stroustrup：Thriving in a Crowded and Changing World: C++ 2006–2020（HOPL）](https://www.stroustrup.com/hopl20main-p5-p-bfc9cd4--final.pdf)\n- [cppreference：零开销原则](https://en.cppreference.com/w/cpp/language/Zero-overhead_principle.html)\n- [cppreference：RAII](https://en.cppreference.com/w/cpp/language/raii)",
   "status": "active",
-  "origin": "curated",
-  "last_reviewed": "2026-10-26",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-28",
   "importance": 5,
   "popular": 97,
   "official_site": "https://isocpp.org/",

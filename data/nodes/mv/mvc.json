@@ -30,9 +30,10 @@
     }
   ],
   "summary": "把数据、展示与输入控制分层的老牌 UI 架构。",
+  "description": "MVC 是组织带界面程序的一种架构，把代码分成模型（Model）、视图（View）和控制器（Controller）三部分。模型保存数据和业务规则，视图负责显示，控制器接收用户操作并决定接下来做什么。\n\n它最早是 Trygve Reenskaug 在 20 世纪 70 年代末为 Smalltalk 平台设计的框架，后来影响了大多数界面框架的设计。\n\n## 最要紧的一条线\n\n三个部分里，最有价值的划分是把模型与界面隔开。模型不应知道自己被显示成表格还是图表。以购物清单为例，商品和总价的计算属于模型，列表怎样排版属于视图，点击“添加”后该做什么由控制器安排。这样换界面不必改动计算规则，计算规则也可以脱离界面单独测试。\n\n模型不认识视图，界面又怎么知道数据变了？经典做法是观察者模式：视图向模型登记，模型改变时发出通知，视图再去读取新数据。于是同一份数据可以有多个视图，它们会一起更新。\n\n## 桌面 MVC 与 Web MVC 不一样\n\n在最初的 Smalltalk 环境里，屏幕上每个控件都有一对视图和控制器，控制器处理的是键盘和鼠标输入。\n\n服务端 Web 框架借用了这个名字，流程却不同：请求先按网址分派给控制器，控制器调用模型取数据，再选一个视图生成 HTML 返回。响应发出后，这次请求就处理完了，模型之后再有变化也不会主动通知浏览器。Ruby on Rails 和 ASP.NET Core MVC 都是这种形式。Django 的叫法还要再错开一位，它的“视图”更接近控制器，“模板”才是视图。\n\n因此 Martin Fowler 认为，MVC 与其当成一个固定的模式，不如看作一组原则：展示与业务分离，用事件同步界面状态。\n\n## 常见误用与近亲\n\n控制器容易越写越厚，把业务规则也装进去，结果难以复用和测试。规则应放回模型或专门的服务层。\n\nMVP 和 MVVM 是由它演变出的方案。MVP 让 Presenter 承担展示逻辑并操作视图；MVVM 用视图模型保存界面状态，再靠数据绑定自动同步。MVC 也不等于“三层架构”，后者按界面、业务、数据存取来划分整个系统，MVC 主要处理靠近界面的部分。\n\n## 参考\n\n- [Martin Fowler：GUI Architectures](https://martinfowler.com/eaaDev/uiArchs.html)\n- [Martin Fowler：Model View Controller（企业应用架构模式目录）](https://martinfowler.com/eaaCatalog/modelViewController.html)\n- [MDN：MVC](https://developer.mozilla.org/en-US/docs/Glossary/MVC)\n- [Microsoft Learn：Overview of ASP.NET Core MVC](https://learn.microsoft.com/en-us/aspnet/core/mvc/overview?view=aspnetcore-10.0)",
   "status": "active",
   "origin": "ai_draft",
-  "last_reviewed": "2026-09-05",
+  "last_reviewed": "2026-12-28",
   "importance": 4,
   "abstraction_level": "framework_library",
   "popular": 58

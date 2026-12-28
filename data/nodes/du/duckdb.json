@@ -42,9 +42,10 @@
     }
   ],
   "summary": "嵌入式列式分析数据库，本地 OLAP 里的 SQLite。",
+  "description": "DuckDB 是一个嵌入到程序里运行的分析型 SQL 数据库。它没有单独的服务器要安装，在 Python 里导入一个库，就能对本地数据执行聚合、连接、窗口函数等复杂查询。项目由荷兰数学与计算机科学研究中心（CWI）的 Mark Raasveldt 和 Hannes Mühleisen 发起。\n\n它借用了 SQLite 的使用方式：进程内运行、无外部依赖、数据库可以是单个文件。两者面向的工作却相反。SQLite 擅长频繁读写少量行，例如保存手机应用的设置；DuckDB 面向一次扫描很多行、只用其中几列的查询，例如统计几年的销售趋势。DuckDB 是独立开发的数据库，并非 SQLite 的改版。\n\n## 快在哪里\n\n数据按列存储，查询时只读需要的列。执行引擎采用向量化方式，一次处理一批值，摊薄了逐行解释执行的开销，同时利用多个 CPU 核心。数据超过内存时，它可以把中间结果写到磁盘继续计算，所以“DuckDB 是内存数据库”是一种误解。\n\n它还可以不经导入，直接查询文件：\n\n```sql\nSELECT region, sum(amount)\nFROM 'sales/*.parquet'\nGROUP BY region;\n```\n\n读取 Parquet 时，它只取用到的列，并借助文件里的统计信息跳过不符合条件的部分。文件放在 HTTP 地址或 S3 上也可以查。因此它常被用来替代笔记本里吃内存的数据框操作，或充当数据处理流程中的一步。\n\n## 并发与边界\n\n在默认的进程内模式下，同一个数据库文件要么由一个进程读写，要么由多个进程只读。单个进程内部可以多线程并发写，追加不会互相冲突，两个线程同时改同一行时，后来者会报错。\n\n需要多个进程同时写，过去只能另想办法。现在官方提供了 Quack 远程协议，可以把一个 DuckDB 实例变成服务器；也可以使用 DuckLake 格式，把元数据交给 PostgreSQL 等数据库管理。\n\n它始终是单机系统，靠更强的机器扩展，不会把一个查询分到多台机器上。海量数据的集群分析更适合 ClickHouse、Spark 或 Trino；大量用户同时下单、改库存之类的业务，则应交给 PostgreSQL 这样的事务型数据库。\n\n## 参考\n\n- [DuckDB：Why DuckDB](https://duckdb.org/why_duckdb)\n- [DuckDB：常见问题](https://duckdb.org/faq)\n- [DuckDB 2.0 文档：并发](https://duckdb.org/docs/2.0/connect/concurrency.html)\n- [DuckDB 2.0 文档：读写 Parquet 文件](https://duckdb.org/docs/2.0/data/parquet/overview.html)",
   "status": "active",
   "origin": "ai_draft",
-  "last_reviewed": "2026-09-05",
+  "last_reviewed": "2026-12-28",
   "importance": 5,
   "official_site": "https://duckdb.org",
   "first_released": "2019-06-01",

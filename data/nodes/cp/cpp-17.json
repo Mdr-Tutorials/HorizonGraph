@@ -14,8 +14,8 @@
     "programming-languages"
   ],
   "abstraction_level": "runtime_vm",
-  "origin": "curated",
-  "last_reviewed": "2026-08-29",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-28",
   "relations": [
     {
       "relation_type": "version_of",
@@ -27,6 +27,7 @@
     }
   ],
   "summary": "结构化绑定、if constexpr、optional 与 filesystem。",
+  "description": "C++17 是 C++ 标准的 2017 年版本，编号 ISO/IEC 14882:2017。它没有 C++11 那样的整体变革，Stroustrup 在回顾文章里甚至把这一节题为“迷失在海上”，因为几项期待已久的大特性没能赶上。但它带来了一批日常很实用的改进。\n\n## 语言：少写样板\n\n```cpp\nstd::map<std::string, int> m{{\"a\", 1}};\nif (auto [it, ok] = m.insert({\"b\", 2}); ok)\n    std::cout << it->first;\nstd::pair p{1, 2.5};   // 推断为 pair<int, double>\n```\n\n这里用到三项新特性。结构化绑定 `auto [it, ok]` 把一对返回值拆成两个名字；`if` 可以带初始化语句，变量只在这个判断内有效；类模板参数推断让 `std::pair` 不必写出类型。\n\n`if constexpr` 在编译期选择分支，模板中未选中的分支不会实例化，过去靠重载技巧完成的事可以写成普通判断。折叠表达式简化了变参模板；内联变量允许把全局变量直接定义在头文件里。\n\nC++17 还规定了某些情况下必须省略复制，例如 `T x = make();` 直接在 `x` 处构造，连不可复制也不可移动的类型都能这样返回。\n\n## 标准库：补齐常用工具\n\n- `std::optional` 表示“可能没有值”；\n- `std::variant` 是记得自己装着哪种类型的联合体；\n- `std::string_view` 引用一段已有字符串而不复制，但它不拥有数据，原字符串销毁后就不能再用；\n- `std::filesystem` 提供跨平台的路径与文件操作，源自 Boost 库；\n- 许多标准算法可以传入执行策略，如 `std::sort(std::execution::par, …)`，允许并行执行。\n\n并行策略只是给予许可，数据竞争仍要自己避免，数据量小时也未必更快。\n\n## 删掉了什么\n\nC++17 移除了早已不推荐的内容，包括 `std::auto_ptr`、`std::random_shuffle`、`register` 关键字、动态异常说明和三字符组。旧代码升级时会因此编译失败，`auto_ptr` 一般换成 `unique_ptr`。\n\n概念、模块、协程和范围库都没有进入 C++17，要到 C++20 才成为标准。另外，编译器支持了语言特性，不代表它的标准库也已补齐并行算法等组件。\n\n## 参考\n\n- [cppreference：C++17](https://en.cppreference.com/w/cpp/17)\n- [cppreference：结构化绑定](https://en.cppreference.com/w/cpp/language/structured_binding)\n- [cppreference：复制消除](https://en.cppreference.com/w/cpp/language/copy_elision)\n- [Stroustrup：Thriving in a Crowded and Changing World: C++ 2006–2020（HOPL）](https://www.stroustrup.com/hopl20main-p5-p-bfc9cd4--final.pdf)",
   "status": "active",
   "importance": 4,
   "official_site": "https://isocpp.org/std/status",

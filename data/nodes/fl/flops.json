@@ -16,9 +16,10 @@
     }
   ],
   "summary": "每秒浮点运算次数，算力的通用计量语言。",
+  "description": "FLOPS 是每秒浮点运算次数（floating-point operations per second），用来衡量计算机做带小数的加法、乘法有多快。前面常加数量级前缀：GFLOPS 是每秒十亿次，TFLOPS 是每秒一万亿次，PFLOPS 是每秒一千万亿次。\n\n## 峰值与实测\n\n厂商标出的多半是理论峰值，算法是把每个周期最多能完成的浮点运算数乘以时钟频率，再乘以核心或运算单元的数量。TOP500 网站举过一个例子：1.5 GHz 的安腾 2 处理器每周期可做 4 次浮点运算，峰值就是 6 GFLOPS。这是纸面上限，程序不可能超过它。\n\n实测值要靠跑程序得到。TOP500 超级计算机榜单用的是 LINPACK，也就是求解一个稠密线性方程组，榜单里的 Rmax 是实测最高值，Rpeak 是理论峰值。LINPACK 的计算很规整，容易接近峰值；主办方自己也说明，单一数字不能反映一套系统的整体性能。受内存带宽或通信拖累的程序，实际速度可能只有峰值的一小部分。\n\n## 先问精度\n\n同一块芯片在不同精度下的 FLOPS 差别极大。以 NVIDIA 官方列出的 H100 SXM 规格为例：\n\n| 精度 | 官方标称 |\n| --- | --- |\n| FP64 | 34 TFLOPS |\n| FP32 | 67 TFLOPS |\n| FP16（张量核心） | 1,979 TFLOPS，按启用稀疏计 |\n| FP8（张量核心） | 3,958 TFLOPS，按启用稀疏计 |\n\n首尾相差一百多倍。TOP500 的数字默认是 64 位浮点，AI 芯片宣传的往往是 16 位或 8 位，有的还计入了跳过零值的稀疏加速。不核对精度和计算口径，两个数字就没法直接比较。整数运算通常另用 TOPS（每秒万亿次操作）表示，也不能混为一谈。\n\n## 大小写之别\n\nFLOPS 的 S 是“每秒”，表示速度。FLOPs 的小写 s 是复数，表示总运算量，例如“这个模型推理一次需要多少 FLOPs”。为避免误会，不少文献把速度写成 FLOP/s。用运算量除以实际达到的速度，得到的才是时间；拿实际速度除以峰值，就是常说的算力利用率。\n\n## 参考\n\n- [TOP500 常见问题：Mflop/s 与理论峰值的定义](https://www.top500.org/resources/frequently-asked-questions/)\n- [TOP500：The Linpack Benchmark](https://www.top500.org/project/linpack/)\n- [NVIDIA：H100 产品规格表](https://www.nvidia.com/en-us/data-center/h100/)\n- [Netlib：HPL 基准程序说明](https://www.netlib.org/benchmark/hpl/)",
   "status": "active",
   "origin": "ai_draft",
-  "last_reviewed": "2026-09-05",
+  "last_reviewed": "2026-12-28",
   "importance": 5,
   "abstraction_level": "hardware",
   "popular": 50

@@ -39,9 +39,10 @@
     }
   ],
   "summary": "拆成独立子问题分别求解再合并，快排归并同源。",
+  "description": "分治是一种设计算法的套路：把大问题拆成几个同类的小问题，各自解决，再把小问题的答案合并成大问题的答案。小问题继续照样拆，直到小得可以直接写出结果。\n\n## 三个步骤\n\n以归并排序为例。要给一个数组排序，先从中间切成两半（分），对两半分别做同样的排序（治），最后把两段有序序列合成一段（合）。快速排序也是三步，只是力气花在前面：先按基准把元素分到两边，两边各自排好后直接就是有序的，几乎不用合并。\n\n拆分能省时间，原因在于合并比从头解决便宜。归并排序每一层合并的总工作量与 n 成正比，每次对半切，大约有 log n 层，因此总时间是 O(n log n)。两两比较的简单排序则需要 O(n²)。\n\n## 怎样估算代价\n\n设问题被拆成 r 个规模为 n/c 的子问题，拆分与合并花费 f(n)，那么总时间满足 T(n) = r·T(n/c) + f(n)。把它画成一棵递归树，逐层加起来，会出现三种典型结果：\n\n- 每层代价差不多，总量等于单层代价乘以层数，归并排序属于这种。\n- 越往下越小，根节点的 f(n) 说了算。\n- 越往下越大，由最底层小问题的个数决定。\n\n第三种情形里，少拆一个子问题就能降低增长的阶。Karatsuba 大数乘法把四次半长乘法减为三次，n 位数相乘的时间因此从 O(n²) 降到大约 O(n^1.585)。\n\n## 和动态规划的分界\n\n分治要求子问题互相独立。如果不同分支反复求解同一个子问题，例如直接按定义递归计算斐波那契数，工作量会爆炸式增长。这时应当把算过的结果存下来复用，这就是动态规划的做法。\n\n递归是写法，分治是思路。分治通常写成递归，但自底向上的归并排序只用循环，仍然是分治。独立的子问题还便于并行，多个处理器可以各算一块，最后再汇总。\n\n## 参考\n\n- [Jeff Erickson《Algorithms》第 1 章：Recursion](https://jeffe.cs.illinois.edu/teaching/algorithms/book/01-recursion.pdf)\n- [普林斯顿《Algorithms, 4th Edition》2.2 节：Mergesort](https://algs4.cs.princeton.edu/22mergesort/)\n- [普林斯顿《Algorithms, 4th Edition》2.3 节：Quicksort](https://algs4.cs.princeton.edu/23quicksort/)",
   "status": "active",
   "origin": "ai_draft",
-  "last_reviewed": "2026-09-05",
+  "last_reviewed": "2026-12-28",
   "importance": 5,
   "abstraction_level": "theoretical",
   "popular": 58

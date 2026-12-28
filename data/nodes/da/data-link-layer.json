@@ -25,10 +25,11 @@
     }
   ],
   "summary": "OSI参考模型的第二层，负责在相邻节点间建立逻辑连接、成帧传输与物理MAC寻址。",
+  "description": "数据链路层负责把数据从一台设备送到同一条链路上的另一台设备。它不关心最终目的地在哪里，只管眼前这一跳：把上层交来的数据包装成帧，标明这一跳的收发双方，再交给物理层变成电信号、光信号或无线电波。以太网、Wi-Fi 和 PPP 的主要工作都在这一层。\n\n## 它做哪些事\n\n物理层只负责传送比特，会受到干扰，也不知道一段数据从哪里开始。数据链路层在上面补了几件事：划定帧的边界，检测传输中出现的错误，在多台设备共用介质时决定谁先发，并用链路地址区分收发双方。OSI 标准对它的描述是“检测并可能纠正”物理层的错误，所以纠错不是每种链路都提供的。以太网发现帧损坏后一般直接丢弃，要不要重传由上层决定。\n\nIEEE 把这一层又分成两个子层。MAC 子层管介质访问、帧校验和地址识别，通常由网卡实现；LLC 子层管理逻辑链路，向上层提供统一接口。日常说的“MAC 地址”，就得名于前者。\n\n## MAC 地址和 IP 地址为什么都要有\n\nIP 地址指明数据包最终要去哪里，一路上基本不变。MAC 地址只在当前链路有效，每过一台路由器，旧的帧头就被去掉，换上通往下一跳的新帧头。\n\n主机知道对方的 IP 地址，却不知道该往哪个 MAC 地址发时，IPv4 网络用 ARP 来查询：在本地链路上广播一句“谁有这个 IP”，拥有它的设备回答自己的 MAC 地址。广播传不过路由器，所以 ARP 只解决本链路内的问题。\n\n## 和相邻层的分界\n\n交换机按 MAC 地址转发，工作在这一层；路由器看 IP 地址，工作在网络层。TCP/IP 模型没有把数据链路层和物理层分开定义，RFC 1122 统称为链路层，并说明这类协议多种多样，与具体的网络类型对应。\n\n## 参考\n\n- [ITU-T X.200：OSI 基本参考模型](https://www.itu.int/rec/T-REC-X.200-199407-I/en)\n- [Microsoft Learn：Windows 网络架构与 OSI 模型](https://learn.microsoft.com/en-us/windows-hardware/drivers/network/windows-network-architecture-and-the-osi-model)\n- [RFC 826：以太网地址解析协议 ARP](https://www.rfc-editor.org/rfc/rfc826.html)\n- [RFC 1122：互联网主机要求，通信层](https://www.rfc-editor.org/rfc/rfc1122.html)",
   "importance": 4,
   "status": "active",
-  "origin": "curated",
-  "last_reviewed": "2026-09-08",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-28",
   "abstraction_level": "kernel_os",
   "popular": 63
 }

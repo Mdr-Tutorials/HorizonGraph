@@ -46,9 +46,10 @@
     }
   ],
   "summary": "内嵌式关系数据库，零配置单文件，部署量最大的库。",
+  "description": "SQLite 是一个以程序库形式提供的关系数据库。应用直接调用它的函数来读写磁盘上的一个普通文件，中间没有服务器进程，不需要安装、配置账号或开放端口。\n\nMySQL、PostgreSQL 等客户端/服务器数据库要解决的是许多人共享一份数据，SQLite 官方认为自己的对手其实是 `fopen()`，也就是程序自己打开文件、自己定义格式的做法。改用 SQLite 之后，应用得到了 SQL 查询、索引和事务，断电时也不会留下写了一半的数据。\n\n因此它随处可见：手机应用、浏览器、桌面软件、电视和车载系统都用它存放本地数据。数据库文件的格式跨平台，把文件拷到另一种架构的机器上可以直接打开，所以也常被当作应用的文件格式或数据交换格式。\n\n## 并发的限制\n\n同一时刻只能有一个写入者。默认的回滚日志模式下，写入提交时还会短暂挡住读者。打开预写日志（WAL）模式后，读和写可以同时进行，但写者仍然只能排队。WAL 依赖共享内存，要求所有进程在同一台机器上，不能用于网络文件系统。\n\n官方给出的选择标准大致是：数据与应用分处两台机器、中间隔着网络，或者有大量并发写入，就应选择客户端/服务器数据库；其他情况 SQLite 往往够用，包括访问量不大的网站。\n\n## 类型系统的特别之处\n\n默认情况下，列的类型只是一种倾向。声明为 INTEGER 的列也能存进一段文字，这常让从其他数据库转来的人意外。需要严格检查时，可以在建表语句末尾加上 `STRICT`，该功能从 3.37.0 版（2021 年 11 月）开始提供。\n\n## 项目本身\n\nSQLite 由 D. Richard Hipp 发起，代码献给公有领域，任何人都可以随意使用，不必遵守通常的开源许可证条款。不过项目一般不接受外部提交的代码，贡献者必须先签署声明，把代码献给公有领域。它也以测试严格著称，测试代码的行数是本体的数百倍。\n\n## 参考\n\n- [SQLite 官网：适用与不适用的场景](https://www.sqlite.org/whentouse.html)\n- [SQLite 官网：Write-Ahead Logging](https://www.sqlite.org/wal.html)\n- [SQLite 官网：STRICT 表](https://www.sqlite.org/stricttables.html)\n- [SQLite 官网：版权说明](https://www.sqlite.org/copyright.html)\n- [SQLite 官网：测试方法](https://www.sqlite.org/testing.html)",
   "status": "active",
-  "origin": "curated",
-  "last_reviewed": "2026-10-26",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-28",
   "importance": 5,
   "official_site": "https://www.sqlite.org",
   "first_released": "2000-08-17",

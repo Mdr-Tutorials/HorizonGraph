@@ -36,9 +36,10 @@
     }
   ],
   "summary": "列式存储格式，大数据与湖仓的表标准。",
+  "description": "Apache Parquet 是一种面向分析的开源文件格式，把表里的数据按列存放。普通 CSV 一行接一行地写，要算“平均金额”也得读完所有字段；Parquet 把同一列的值放在一起，查询只需读取用到的那几列。它起初服务于 Hadoop 生态，2015 年 4 月成为 Apache 软件基金会的顶级项目，如今 Spark、Trino、DuckDB、pandas 等工具都能读写。\n\n## 文件里面的三层结构\n\n- 行组：先把整张表横切成若干大块，每块包含一部分行。\n- 列块：行组内每一列的数据连续存放，称为一个列块。\n- 页：列块再切成页，页是编码和压缩的最小单位。\n\n所有列块的位置、类型和统计信息写在文件末尾的元数据里，文件首尾都有 `PAR1` 标记。元数据放在最后，写入时就可以从头到尾一次写完；读取时则先看末尾，找到需要的列块再去取。\n\n## 为什么又小又快\n\n同一列的值类型相同、内容相近，很适合压缩。“城市”这类重复值多的列可以用字典编码，只存编号；连续重复的编号再用游程编码记成“某值出现若干次”。之后还可以叠加 Snappy、Zstandard 等通用压缩。\n\n文件还可以为列块和页记录最小值、最大值。查询条件是“金额大于 1000”时，最大值不足 1000 的部分可以整块跳过。数据事先按常用条件排序，跳过的效果更好；若数值随机散布，每块的范围都很宽，就难以跳过。\n\n嵌套的列表和结构体也能按列存储，方法来自 Google 的 Dremel 论文，用附加的层级信息还原原来的结构。\n\n## 不适合的场景与相近名称\n\nParquet 文件写完后通常不再修改，不适合频繁更新单行，也不适合每来一条记录就写一次。大量小文件会让元数据的开销变得突出，一般要定期合并。\n\n- Arrow 是内存中的列式布局，供计算直接使用；Parquet 是磁盘上的存储格式，读取后要解码。两者经常配合。\n- ORC 与 Parquet 定位相近，同为列式文件格式。\n- Iceberg、Hudi、Delta Lake 是表格式，在一批数据文件之上管理快照、事务和表结构变化，底层文件多为 Parquet。单独的 Parquet 文件没有这些能力。\n\n## 参考\n\n- [Apache 软件基金会：Parquet 成为顶级项目（2015-04-27）](https://news.apache.org/foundation/entry/the_apache_software_foundation_announces75)\n- [Apache Parquet：编码方式](https://parquet.apache.org/docs/file-format/data-pages/encodings/)\n- [Apache Parquet：parquet-format 仓库说明（文件结构、嵌套编码、统计信息）](https://github.com/apache/parquet-format)\n- [Apache Arrow：FAQ 中与 Parquet 的区别](https://arrow.apache.org/faq/)",
   "status": "active",
   "origin": "ai_draft",
-  "last_reviewed": "2026-09-06",
+  "last_reviewed": "2026-12-28",
   "importance": 5,
   "first_released": "2013-03-13",
   "popular": 55

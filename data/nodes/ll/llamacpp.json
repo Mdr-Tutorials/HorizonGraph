@@ -41,9 +41,10 @@
     }
   ],
   "summary": "纯 C/C++ 的本地 LLM 推理引擎，CPU 与边缘设备友好。",
+  "description": "llama.cpp 是用 C/C++ 编写的大语言模型推理程序，由 Georgi Gerganov 于 2023 年 3 月发起。它的目标是少装依赖、少做配置，让模型能在各种硬件上运行，包括没有独立显卡的普通电脑。\n\n名字里有 llama，是因为项目起初是为了运行 Meta 的 LLaMA 模型。现在它支持许多其他开放权重的模型，也能处理图片等多模态输入。\n\n## 怎样让大模型在小机器上跑起来\n\n关键之一是量化，也就是用更少的比特存储权重。它的量化工具可以把 32 位浮点权重转换成 4 位整数等格式，文件变小，需要的内存和读取量也随之减少，代价是损失一些精度。常见的 Q4、Q5、Q8 等名称，大致表示每个权重所用的比特数，数字越小越省空间，质量下降的风险也越大。\n\n另一个关键是硬件适配。底层的 GGML 张量库为 CPU、Apple 的 Metal、NVIDIA 的 CUDA 以及 Vulkan 等提供不同后端。显存不够时，可以只把一部分层放进 GPU，其余留给 CPU，速度会慢一些，但至少能运行。\n\n模型采用 GGUF 格式，把权重、分词器和各种参数装进一个文件，便于分发和快速加载。从 Hugging Face 下载的原始模型要先转换成 GGUF 才能使用，不过社区常有现成的转换版本。\n\n## 不只是命令行\n\n除了在终端里对话，它还能启动一个带网页界面的服务，提供与 OpenAI 兼容的接口。它也支持用 GBNF 语法约束输出，在生成过程中排除不合规则的词元（模型输出文字的最小单位），因而能让结果符合指定的 JSON 结构。格式正确不等于内容正确，结果仍要检查。\n\n## 和相关工具的关系\n\nOllama 和 LM Studio 都用它来运行 GGUF 模型（在苹果芯片的 Mac 上还可以改用 MLX），并提供更省事的模型管理与界面，适合不想处理参数的人；直接使用 llama.cpp，则能更早用到新功能，也能细调线程数、分层加载等设置。vLLM 主要面向 GPU 服务器上的高并发服务，两者侧重不同。\n\n## 参考\n\n- [llama.cpp：GitHub 仓库说明](https://github.com/ggml-org/llama.cpp)\n- [llama.cpp：构建文档（各硬件后端）](https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md)\n- [llama.cpp：量化工具说明](https://github.com/ggml-org/llama.cpp/blob/master/tools/quantize/README.md)\n- [llama.cpp：GBNF 语法指南](https://github.com/ggml-org/llama.cpp/blob/master/grammars/README.md)\n- [GGML 项目：GGUF 格式说明](https://github.com/ggml-org/ggml/blob/master/docs/gguf.md)",
   "status": "active",
-  "origin": "curated",
-  "last_reviewed": "2026-10-26",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-28",
   "importance": 4,
   "official_site": "https://github.com/ggml-org/llama.cpp",
   "first_released": "2023-03-10",

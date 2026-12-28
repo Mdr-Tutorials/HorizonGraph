@@ -27,9 +27,10 @@
     }
   ],
   "summary": "高级神经网络 API，以简洁著称的深度学习入口。",
+  "description": "Keras 是一套用 Python 搭建和训练神经网络的高层接口。它把常用的层、损失函数、优化器和训练循环做成现成的部件，让使用者少写底层代码，很快就能把想法变成可以运行的模型。\n\n用它训练一个模型大致是三步：把层拼成网络，用 `compile()` 选定优化器和损失函数，再用 `fit()` 送入数据开始训练。\n\n```python\nimport keras\n\nmodel = keras.Sequential([\n    keras.layers.Dense(64, activation=\"relu\"),\n    keras.layers.Dense(10, activation=\"softmax\"),\n])\nmodel.compile(optimizer=\"adam\", loss=\"sparse_categorical_crossentropy\")\nmodel.fit(x_train, y_train, epochs=5)\n```\n\n简单模型用顺序结构就够了；有多个输入或分支时，可以用函数式 API；需要特殊逻辑时，可以自己继承类来写层和模型，甚至接管整个训练循环。官方把这种由浅入深的设计称为“逐步展开复杂度”。\n\n## 它和 TensorFlow 是什么关系\n\nKeras 自己不负责底层的张量运算，要靠后端来执行。早期版本可以搭配 TensorFlow、Theano 等多种后端，后来有一段时间主要作为 TensorFlow 的高层接口存在，许多教程里的 `tf.keras` 就来自那个阶段，也因此常有人以为 Keras 只是 TensorFlow 的一部分。\n\n2023 年底发布的 Keras 3 是一次重写，恢复了多后端支持，可以选用 JAX、TensorFlow 或 PyTorch。后来又陆续增加了 OpenVINO 和 MLX 两个后端，前者只用于推理，后者主要面向苹果芯片的 Mac。后端要在导入 Keras 之前用环境变量 `KERAS_BACKEND` 或配置文件指定，导入后不能再切换。仍依赖旧行为的项目，可以安装名为 `tf_keras` 的包继续使用 Keras 2。\n\n想让同一份代码在各个后端都能运行，自定义部分要用 `keras.ops` 里的运算来写。直接调用某个框架的函数，就会和那个框架绑定。\n\n## 什么时候合适\n\n教学、快速试验，以及分类、回归这类结构常规的任务，用 Keras 往往代码最短。研究新的训练方法、需要精细控制每一步时，直接写 PyTorch 或 JAX 可能更顺手。很多新论文只提供 PyTorch 代码，选择工具时也要考虑这一点。\n\n## 参考\n\n- [Keras 官方：Introducing Keras 3](https://keras.io/keras_3/)\n- [Keras 官方：Getting started 与后端配置](https://keras.io/getting_started/)\n- [TensorFlow 指南：Keras 高层 API](https://www.tensorflow.org/guide/keras)\n- [Keras 2.3.0 发布说明（多后端时期与转向 tf.keras）](https://github.com/keras-team/keras/releases/tag/2.3.0)",
   "status": "active",
   "origin": "ai_draft",
-  "last_reviewed": "2026-09-05",
+  "last_reviewed": "2026-12-28",
   "importance": 4,
   "official_site": "https://keras.io",
   "first_released": "2015-03-27",

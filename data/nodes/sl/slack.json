@@ -23,9 +23,10 @@
     }
   ],
   "summary": "团队协作消息平台。",
+  "description": "Slack 是面向工作团队的消息与协作软件，现属 Salesforce。它把同事之间的讨论、文件和各种业务系统的通知集中到同一个可以搜索的地方，减少来回转发邮件。\n\n## 频道与线程\n\nSlack 的基本单位是频道，每个频道围绕一个项目、团队或话题。公开频道对工作区成员开放（受限的访客除外），成员可以自行加入并搜到历史消息，新人可以自己翻阅过去的讨论；私有频道只有受邀者可见。针对某条消息的回复可以收进线程，避免打断频道里的其他话题。这和一般群聊的差别在于，信息默认按主题沉淀，而不是散落在一个个人员组合不同的群里。\n\n需要与客户或供应商合作时，Slack Connect 允许不同公司的成员共用一个频道，各自仍使用自己公司的账号。\n\n## 作为集成平台\n\nSlack 对开发者的意义主要在于接口。最简单的是传入 Webhook：为某个频道生成一个网址，程序向它发送一段 JSON，消息就会出现在频道里，常用于监控报警和构建通知：\n\n```bash\ncurl -X POST -H 'Content-type: application/json' \\\n  --data '{\"text\":\"构建完成\"}' \"$SLACK_WEBHOOK_URL\"\n```\n\n这个网址等同于密码，泄露后任何人都能往频道里发消息，不应写进公开代码。功能更完整的应用使用 Web API 主动读写数据，用 Events API 接收“有人发言”“有人加入”等事件；事件既可以推送到公开的 HTTP 地址，也可以通过 Socket Mode 的长连接送达，后者适合没有公网入口的内部程序。应用通过 OAuth 2.0 安装，安装时列明所需的权限范围，由用户或管理员确认。\n\n## 来历\n\nSlack 源自游戏公司 Tiny Speck。团队开发网络游戏 Glitch 时，为异地协作写了一套内部聊天工具；游戏难以为继，团队转而把这套工具做成产品，2013 年 8 月开始小范围测试，2014 年 2 月正式对外开放。2021 年 7 月，Salesforce 完成对 Slack 的收购。\n\n## 参考\n\n- [Slack 帮助中心：What is a channel](https://slack.com/help/articles/360017938993-What-is-a-channel)\n- [Slack 开发者文档：Sending messages using incoming webhooks](https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks/)\n- [Slack 开发者文档：The Events API](https://docs.slack.dev/apis/events-api/)\n- [TechCrunch：The Slack origin story](https://techcrunch.com/2019/05/30/the-slack-origin-story)\n- [TechCrunch：Slack exits beta（2014-02-12）](https://techcrunch.com/2014/02/12/slack-exits-beta/)",
   "status": "active",
-  "origin": "curated",
-  "last_reviewed": "2026-08-29",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-28",
   "importance": 4,
   "official_site": "https://slack.com",
   "popular": 75

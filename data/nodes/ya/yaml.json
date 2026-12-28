@@ -26,9 +26,10 @@
     }
   ],
   "summary": "人类友好的配置序列化格式，K8s 与 CI 的事实标准。",
+  "description": "YAML 是一种便于人阅读和手写的数据格式，靠缩进表示层级，常用来写配置文件。它由 Clark Evans、Ingy döt Net 和 Oren Ben-Kiki 设计，2001 年出现第一个实现。同年的草案题为 Yet Another Markup Language，后来名称改释为 YAML Ain't Markup Language，强调它描述数据，不是标记文档的语言。\n\n```yaml\nservices:\n  web:\n    image: nginx:1.27\n    ports: [\"80:80\"]      # 行内写法与 JSON 相同\n    command: |\n      echo start\n      nginx -g 'daemon off;'\n```\n\n键值对、列表和单个值三种结构就能表达大多数配置。和 JSON 相比，它允许注释，字符串大多不用加引号，`|` 可以原样保留多行文本。`&` 和 `*` 还能给一段内容命名并在别处引用。\n\n## 与 JSON 的关系\n\nYAML 并非由 JSON 派生。规范的历史部分说，开发者大约在 2005 年发布 1.1 版前后才注意到 JSON，发现它恰好几乎是 YAML 的子集。2009 年的 1.2 版以成为 JSON 的严格超集为主要目标，所以 JSON 文件一般可以直接当作 YAML 读取。\n\n## 省引号的代价\n\nYAML 会猜测没有引号的值是什么类型。在 1.1 版的约定里，`yes`、`no`、`on`、`off` 都算布尔值，于是国家代码 `NO`（挪威）会变成“假”。1.2 版的推荐规则只认 `true`、`false` 及其大写形式，但不少库仍沿用 1.1 的行为。版本号 `1.10` 也会被读成数字 1.1。拿不准时给字符串加上引号最稳妥。\n\n缩进只能用空格，不能用制表符。缩进错了未必会报语法错误，有时只是数据挂到了错误的层级下，因此最好用工具按模式校验。\n\n## 读取不可信的内容\n\nYAML 的标签可以指定要构造的对象类型。有些库会据此创建任意对象，PyYAML 的文档就警告，对不可信来源使用 `yaml.load` 可能导致执行任意 Python 函数，应改用 `yaml.safe_load`。\n\nKubernetes、GitHub Actions、Ansible 等工具都用 YAML 写配置。YAML 只提供语法，哪些字段有效、怎样执行由各工具规定。机器之间传输大量数据时，规则更简单的 JSON 或二进制格式通常更合适。\n\n## 参考\n\n- [YAML 规范 1.2.2](https://yaml.org/spec/1.2.2/)\n- [YAML 1.1 类型库：布尔值](https://yaml.org/type/bool.html)\n- [PyYAML 文档](https://pyyaml.org/wiki/PyYAMLDocumentation)",
   "status": "active",
   "origin": "ai_draft",
-  "last_reviewed": "2026-09-05",
+  "last_reviewed": "2026-12-28",
   "importance": 5,
   "official_site": "https://yaml.org",
   "first_released": "2001-05-11",

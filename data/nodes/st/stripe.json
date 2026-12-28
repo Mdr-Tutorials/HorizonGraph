@@ -21,9 +21,10 @@
     }
   ],
   "summary": "互联网支付基础设施公司。",
+  "description": "Stripe 是为互联网企业提供收款服务的公司，卖给客户的主要是一套可以写进自己网站和应用的 API。它由爱尔兰兄弟帕特里克·科里森和约翰·科里森在 2009 年创办，同年参加了创业加速器 Y Combinator 的夏季批次，至今没有上市。\n\n## 它替商家省掉了什么\n\n在网上收银行卡，传统上要与银行签商户协议、对接支付网关，还要自己处理卡号的安全存储。Stripe 把这些环节收在一起，开发者注册后调用接口就能发起扣款，资金结算和卡组织对接由它完成。它处在商家与银行、卡组织之间，资金仍走原有的支付网络。\n\n基本收款之外，它把相关需求做成了单独的产品：Billing 处理订阅和账单，Connect 让平台型网站替入驻商家收款并分账，Radar 识别欺诈交易，Terminal 用于线下刷卡。\n\n## API 设计上的影响\n\n付款请求最怕重复执行。网络超时后，客户端不知道扣款成功没有，贸然重试就可能扣两次。Stripe 让客户端在请求头里带一个 `Idempotency-Key`，服务器见到相同的键就把它当成同一次请求处理。IETF 正在起草的同名 HTTP 头规范把 Stripe 列为已有实现，并说明思路参考了 PayPal 和 Stripe 的接口文档。\n\n付款结果往往稍后才确定，因此它用 webhook（服务器主动回调）把事件通知商家，并在通知里附上签名，让接收方验证消息确实来自 Stripe。公司还公开了 API 的 OpenAPI 描述文件和多种语言的官方客户端库。\n\n## 与 PayPal、支付宝的差别\n\nPayPal 和支付宝首先是面向消费者的钱包，付款人通常要有自己的账号。Stripe 主要面对开发者和商家，付款人通常只看到商家自己的结账页，不一定知道背后是谁在处理。\n\n## 参考\n\n- [Y Combinator：Stripe 公司页](https://www.ycombinator.com/companies/stripe)\n- [GitHub：stripe/stripe-node 官方客户端库说明](https://github.com/stripe/stripe-node)\n- [IETF 草案：The Idempotency-Key HTTP Header Field](https://datatracker.ietf.org/doc/html/draft-ietf-httpapi-idempotency-key-header)\n- [Wikipedia：Stripe 公司历史与产品](https://en.wikipedia.org/wiki/Stripe,_Inc.)",
   "status": "active",
-  "origin": "curated",
-  "last_reviewed": "2026-08-29",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-28",
   "importance": 4,
   "official_site": "https://stripe.com",
   "first_released": "2010-01-01",

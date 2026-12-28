@@ -37,10 +37,11 @@
     }
   ],
   "summary": "一组节点在故障与延迟下对同一日志达成一致。",
+  "description": "分布式共识研究的是：几台会宕机、消息会延迟或丢失的机器，怎样就同一个值达成一致，并且定下来就不再反悔。选谁当主节点、下一条写入是什么、某把锁归谁，都可以归结为这个问题。\n\n形式化地说，共识算法要满足三点。一致性：所有节点决定的值相同。有效性：决定的值必须是有人提出过的，不能凭空产生。终止性：没有故障的节点最终都会做出决定。\n\n## 从一个值到一份日志\n\n实际系统需要的是一连串决定。常见做法叫状态机复制：每台机器保存同一份日志，用共识确定日志每个位置上的命令，再按相同顺序执行，各台机器的状态自然相同。Raft 和 Multi-Paxos 都是这样工作的，etcd、Chubby 等协调服务以此为基础。\n\n它们靠多数派来推进。任意两个多数派至少有一个共同成员，所以已经确定的结果不会被后来的多数派忽略。在延迟没有固定上限的实际网络里，如果只考虑宕机，容忍 f 台故障至少需要 2f+1 台机器：3 台容忍 1 台，5 台容忍 2 台。4 台仍只能容忍 1 台，因此集群通常取奇数。如果节点还可能作恶或发出互相矛盾的消息，即拜占庭故障，则至少需要 3f+1 台。\n\n## 不可能性与现实\n\nFischer、Lynch 与 Paterson 在 1985 年证明：在完全异步的系统中，哪怕只有一个进程可能停止，也没有确定性算法能保证共识一定终止。原因是无法分辨对方是宕机了还是只是很慢。\n\n这并不意味着共识做不到。实用算法把两类要求分开：无论网络多糟，都不会得出互相矛盾的结果；至于什么时候能得出结果，则依赖网络在某段时间内表现正常。Raft 的随机选举超时就属于后一部分。\n\n## 容易混淆的概念\n\n两阶段提交要求所有参与者都同意才能提交：有参与者失联，事务就提交不了；如果协调者宕机，已经表态同意的参与者只能等它恢复。共识只需要多数派，少数节点失联不影响推进。最终一致性允许副本暂时不同，也不要求事先商定顺序。区块链的共识面对的是成员不固定、互不信任的环境，比特币用工作量证明选出下一个区块，已确认的区块被推翻的概率随后续区块增多而下降，与 Raft 那种一次定案的保证不同。\n\n## 参考\n\n- [Fischer、Lynch、Paterson：Impossibility of Distributed Consensus with One Faulty Process](https://groups.csail.mit.edu/tds/papers/Lynch/jacm85.pdf)\n- [Dwork、Lynch、Stockmeyer：Consensus in the Presence of Partial Synchrony](https://groups.csail.mit.edu/tds/papers/Lynch/jacm88.pdf)\n- [Raft 官网：What is consensus?](https://raft.github.io/)\n- [etcd 文档：FAQ（为什么用奇数个成员）](https://etcd.io/docs/v3.6/faq/)\n- [Gray 与 Lamport：Consensus on Transaction Commit](https://arxiv.org/abs/cs/0408036)",
   "importance": 5,
   "popular": 60,
-  "last_reviewed": "2026-08-30",
-  "origin": "curated",
+  "last_reviewed": "2026-12-28",
+  "origin": "ai_draft",
   "status": "active",
   "abstraction_level": "theoretical"
 }

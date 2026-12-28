@@ -26,9 +26,10 @@
     }
   ],
   "summary": "Java 生态事实标准的高性能异步事件驱动网络通信框架，Dubbo 与 gRPC 的底座。",
+  "description": "Netty 是 Java 的网络应用框架，用来编写高并发的服务器和客户端。它处理连接、读写和协议解析等底层工作，开发者只需写“收到这条消息后做什么”。许多 Java 中间件把它当作通信层，gRPC 的 Java 实现、Cassandra 和 Pulsar 都在其列。\n\n## 为什么不直接用 Java 自带的接口\n\n最简单的服务器给每个连接分配一个线程，连接一多，线程的内存和切换开销就很可观。Java 的 NIO 接口允许少量线程照看大量连接，但直接使用时要自己处理就绪事件、缓冲区和各种边界情况。Netty 在它上面提供了更好用的事件模型，也可以换用 Linux 的 epoll 或 macOS 的 kqueue 专用实现，业务代码几乎不用改。\n\n## 事件循环与处理链\n\n服务器通常有两组事件循环。第一组习惯上叫 boss，只负责接受新连接；第二组叫 worker，负责已建立连接上的读写。一个事件循环线程要服务很多连接，所以处理代码里不能执行慢查询之类的阻塞操作，否则同一线程上的其他连接都会被拖住，这类任务应交给单独的线程池。\n\n每个连接有一条处理链（`ChannelPipeline`），上面串着若干处理器。数据进来后依次经过解密、拆包、解码，最后到业务逻辑；响应则反方向走出去。增加一种能力，往往只是在链上多加一个处理器。\n\n其中拆包很容易被忽视。TCP 传送的是字节流，不保留消息边界，对方发了三条消息，这边可能一次读到两条半。Netty 提供现成的解码器，等数据凑成完整的一帧再往后传。\n\n## 内存要自己归还\n\nNetty 用 `ByteBuf` 存放数据，并靠引用计数来回收，以便复用内存。通常由最后使用它的处理器调用 `release()`。忘记释放会造成内存泄漏，Netty 默认会抽样检测，并在日志中给出提示。\n\n## 与相近工具的区别\n\nTomcat 是 Servlet 容器，面向 HTTP 应用；Netty 不限定协议，HTTP、WebSocket 和自定义二进制协议都能做，但也更底层。普通 Web 接口一般用 Spring Boot 就够，它的响应式方案默认就运行在基于 Netty 的 Reactor Netty 之上。\n\n## 参考\n\n- [Netty 官网：项目介绍](https://netty.io/)\n- [Netty 文档：User guide for 4.x](https://netty.io/wiki/user-guide-for-4.x.html)\n- [Netty 文档：Reference counted objects](https://netty.io/wiki/reference-counted-objects.html)\n- [Netty 文档：Related projects](https://netty.io/wiki/related-projects.html)",
   "status": "active",
-  "origin": "curated",
-  "last_reviewed": "2026-09-07",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-28",
   "importance": 4,
   "popular": 64
 }

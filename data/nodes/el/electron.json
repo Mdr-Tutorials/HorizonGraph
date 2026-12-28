@@ -44,9 +44,10 @@
     }
   ],
   "summary": "Chromium + Node.js 打包桌面应用，VS Code 的底座。",
+  "description": "Electron 是用 JavaScript、HTML 和 CSS 编写桌面应用的框架。它把 Chromium 浏览器内核和 Node.js 运行时一起打包进应用，因此同一套网页代码可以做成 Windows、macOS 和 Linux 上的桌面程序。\n\n它原名 Atom Shell，是为 Atom 代码编辑器开发的外壳，2015 年 4 月改名为 Electron。\n\n## 主进程与渲染进程\n\nElectron 沿用了 Chromium 的多进程结构。每个应用有一个主进程，它运行在 Node.js 环境里，负责创建窗口、管理应用的启动与退出，以及调用菜单、对话框等系统功能。每打开一个窗口，就有一个渲染进程负责显示其中的网页。\n\n网页代码默认不能直接读写文件或调用系统接口。两边需要沟通时，通常用预加载脚本做中间人：它在网页加载之前运行，权限比网页高，可以通过 `contextBridge` 只暴露几个明确的函数，再由进程间通信把请求交给主进程。\n\n这样分工是出于安全考虑。普通网页被攻击，影响大多局限在浏览器沙箱里；Electron 应用若把 Node.js 能力直接交给网页，一段恶意脚本就可能操作用户的电脑。官方安全指南要求不要给远程内容开启 Node.js 集成，并保持上下文隔离和沙箱处于开启状态。这些如今都是默认设置，旧教程里关闭它们的写法不应照抄。\n\n## 代价与替代方案\n\n每个 Electron 应用都带着自己的一份 Chromium，好处是各平台渲染结果基本一致，开发者也不用迁就系统里的旧浏览器。代价是安装包较大、内存占用较高，而且应用需要跟随 Electron 更新，才能拿到 Chromium 的安全修复。\n\nTauri 走的是另一条路：界面使用操作系统自带的 WebView，后端用 Rust 编写，不附带浏览器运行时，所以体积小得多，但要面对不同系统 WebView 之间的差异。\n\nElectron 与浏览器里“安装”的网页应用也不同，后者仍在浏览器的权限限制内运行，没有 Node.js 环境。\n\n## 参考\n\n- [Electron 文档：What is Electron?](https://www.electronjs.org/docs/latest/)\n- [Electron 文档：Process Model](https://www.electronjs.org/docs/latest/tutorial/process-model)\n- [Electron 文档：Security](https://www.electronjs.org/docs/latest/tutorial/security)\n- [Electron 博客：Atom Shell is now Electron](https://www.electronjs.org/blog/electron)",
   "status": "active",
   "origin": "ai_draft",
-  "last_reviewed": "2026-09-05",
+  "last_reviewed": "2026-12-28",
   "importance": 4,
   "official_site": "https://www.electronjs.org",
   "first_released": "2013-07-15",

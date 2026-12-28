@@ -27,9 +27,10 @@
     }
   ],
   "summary": "Kubernetes 包管理器，chart 模板化应用编排。",
+  "description": "Helm 是 Kubernetes 的包管理工具，作用类似操作系统里的 apt 或 Homebrew。在 Kubernetes 上部署一个应用，往往要写好几份 YAML，分别描述容器、网络入口、配置和存储。Helm 把这些文件打成一个包，一条命令就能安装、升级或卸载。\n\n## 三个核心概念\n\nchart 是安装包，里面有 `Chart.yaml`（名称、版本等信息）、`templates/` 目录（带占位符的 YAML 模板）和 `values.yaml`（默认参数），还可以声明依赖的其他 chart。\n\n仓库是存放和分享 chart 的地方。\n\nrelease 是 chart 装进集群后的一个运行实例。同一个 chart 可以装多次，每次起不同的名字，彼此独立，例如在一个集群里装两套数据库。\n\n安装时，Helm 把参数填进模板，生成标准的 Kubernetes 清单，再提交给集群。测试和生产环境的差别，只需体现在不同的参数文件里：\n\n```bash\nhelm install blog ./wordpress -f prod.yaml\nhelm upgrade blog ./wordpress -f prod.yaml\nhelm rollback blog 1\n```\n\n每次安装、升级和回滚都会让 release 的修订号（revision）加一，它与 chart 自身的版本号无关。`helm history` 可以查看记录，回滚就是指定退回哪一次修订。\n\n## 版本之间的变化\n\nHelm 2 需要在集群里运行一个叫 Tiller 的服务端组件，它往往拥有很大的权限，在多人共用的集群中难以管控。Helm 3 去掉了 Tiller，直接使用操作者自己的权限，并把 release 信息默认存进 Kubernetes 的 Secret。Helm 4 对新安装的 release 默认改用服务端应用（server-side apply），由 Kubernetes 服务端处理多个工具修改同一资源时的冲突。\n\n## 局限和替代方案\n\n模板是在文本层面拼接 YAML，条件和循环一多，就很难读，缩进也容易出错。Kustomize 走另一条路：不用模板，在一份基础配置上叠加差异，适合改动不大的内部应用。要把软件分发给外部用户、让对方按需调参数时，Helm 更合适。\n\nHelm 是由人或流水线触发的命令行工具，执行完就结束，不会持续检查集群有没有被改动。需要这种能力时，通常与 Argo CD 等工具配合。\n\n## 参考\n\n- [Helm 文档：Using Helm](https://helm.sh/docs/intro/using_helm/)\n- [Helm 文档：Charts](https://helm.sh/docs/topics/charts/)\n- [Helm 文档：Changes Since Helm 2](https://helm.sh/docs/faq/changes_since_helm2/)\n- [Helm 文档：Helm 4 Overview](https://helm.sh/docs/overview/)",
   "status": "active",
   "origin": "ai_draft",
-  "last_reviewed": "2026-10-29",
+  "last_reviewed": "2026-12-28",
   "importance": 4,
   "official_site": "https://helm.sh",
   "popular": 70

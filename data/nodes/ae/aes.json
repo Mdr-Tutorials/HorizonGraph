@@ -52,9 +52,10 @@
     }
   ],
   "summary": "对称分组加密的全球标准，128/192/256 位密钥。",
+  "description": "AES（高级加密标准）是目前广泛使用的对称加密算法，加密和解密用同一把密钥。硬盘加密、Wi-Fi、HTTPS 传输数据时，常常都是它在工作。\n\n它的前任是 DES。DES 的密钥写出来有 64 位，其中 8 位用于校验，真正参与运算的只有 56 位，到 20 世纪 90 年代末，用专用硬件把所有密钥试一遍已经可行。美国国家标准与技术研究院（NIST）1997 年启动公开征集，2000 年选定 Joan Daemen 与 Vincent Rijmen 设计的 Rijndael，2001 年 11 月作为 FIPS 197 标准发布。\n\n## 一次加密做了什么\n\nAES 是分组密码，每次处理固定的 128 位数据，即 16 个字节，可以排成 4×4 的方阵。密钥长度有 128、192、256 位三种，分别要重复 10、12、14 轮。开始前先做一次轮密钥加，之后每一轮大致有四步：\n\n1. 字节替换：按一张固定的表把每个字节换成另一个，打乱输入与输出之间的简单关系。\n2. 行移位：各行错开不同的位置。\n3. 列混合：每一列的四个字节相互混合，最后一轮省略这一步。\n4. 轮密钥加：与从主密钥派生出的轮密钥做异或。\n\n几轮下来，输入中一个比特的变化就会扩散到整个分组。解密是把这些步骤反过来做。许多处理器内置了 AES 指令，速度很快。\n\n## 工作模式同样关键\n\nAES 本身只规定怎样加密 16 个字节，更长的数据要靠“工作模式”组织。最直接的 ECB 模式逐块独立加密，同一密钥下，相同的明文块总会得到相同的密文块，数据中的重复规律会暴露出来，因此不适合一般数据。\n\n现在常用的是 GCM 模式，它在加密的同时生成校验标签，内容被改动就能发现。使用 GCM 有一条硬性要求：同一密钥下，每次加密用的初始向量不能重复。NIST 的文件称这一条几乎和密钥保密同样重要，因为只要重复，攻击者就可能推算出用于校验的内部密钥，进而伪造出能通过检查的密文，相应的明文也可能泄露。\n\n## 名称与选择\n\nRijndael 原设计支持更多分组长度，标准只收入了 128 位分组的三个版本，所以 AES-256 中的 256 指密钥长度，不是分组长度。\n\nAES 解决不了“怎样把密钥安全交给对方”，这一步通常由公钥算法完成。在没有 AES 硬件指令的设备上，ChaCha20-Poly1305 是常见的替代选择。\n\n## 参考\n\n- [NIST：FIPS 197 Advanced Encryption Standard（PDF，2023 年更新版）](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf)\n- [NIST：FIPS 46-3 Data Encryption Standard（PDF，已撤销）](https://csrc.nist.gov/files/pubs/fips/46-3/final/docs/fips46-3.pdf)\n- [NIST：SP 800-38A 分组密码工作模式（PDF）](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38a.pdf)\n- [NIST：SP 800-38D GCM 与 GMAC（PDF）](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38d.pdf)",
   "status": "active",
   "origin": "ai_draft",
-  "last_reviewed": "2026-09-05",
+  "last_reviewed": "2026-12-28",
   "importance": 5,
   "popular": 57
 }

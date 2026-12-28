@@ -41,9 +41,10 @@
     }
   ],
   "summary": "一条路走到底的图遍历，连通性与拓扑排序的基础。",
+  "description": "深度优先搜索（DFS）遍历图的方式是：沿一条边走到新顶点，再从那里继续往前，走不动了就退回上一个顶点，换一条还没走过的边。这和走迷宫时“一直往里走，碰壁就回头”是同一个办法。\n\n## 递归写法\n\n```python\ndef dfs(u):\n    visited.add(u)\n    for v in adj[u]:\n        if v not in visited:\n            dfs(v)\n    # 到这里，u 能到的顶点都处理完了\n```\n\n“退回上一个顶点”由函数调用栈完成，也可以自己维护一个栈，写成循环。图很深时递归可能耗尽调用栈，这时手写栈更稳妥。用邻接表存图，每个顶点进入一次，每条边查看常数次，时间为 O(V + E)；标记和递归栈在最坏情况下占 O(V) 空间。\n\n## 进入与离开的时刻\n\nDFS 的特别之处在于每个顶点有两个时刻：开始访问和处理完毕。许多图算法靠的就是这两个时刻。\n\n- **判断有向图有没有环**：如果遇到一条边指向“已经开始、尚未结束”的顶点，说明绕回了当前路径，图中有环。这种边叫回边。\n- **拓扑排序**：在有向无环图里，把顶点按处理完毕的先后倒过来排，所有边就都从前指向后。拓扑排序常用来安排有依赖关系的任务。\n- **强连通分量**：把有向图划分成若干组，组内任意两点可以互相到达。Tarjan 算法只用一次 DFS 就能求出，总时间仍是线性的。\n- **割点与桥**：找出去掉之后会让无向图断开的顶点或边，做法同样是在 DFS 中比较时刻的先后。\n\n## 与 BFS、回溯的区别\n\nDFS 能回答“能不能到”，找到的路径却不一定最短；要在无权图里求最少边数，用广度优先搜索。\n\n回溯算法也是一路深入再退回，但它搜索的是解的各种组合，退回时会撤销选择，同一个状态可能从不同分支多次经过，所以代价常常是指数级的。图上的 DFS 有访问标记，每个顶点只处理一次。\n\n## 参考\n\n- [Jeff Erickson《Algorithms》第 6 章：Depth-First Search](https://jeffe.cs.illinois.edu/teaching/algorithms/book/06-dfs.pdf)\n- [cp-algorithms：Depth First Search](https://cp-algorithms.com/graph/depth-first-search.html)\n- [普林斯顿《Algorithms, 4th Edition》4.2 节：Directed Graphs](https://algs4.cs.princeton.edu/42digraph/)",
   "status": "active",
   "origin": "ai_draft",
-  "last_reviewed": "2026-09-05",
+  "last_reviewed": "2026-12-28",
   "importance": 5,
   "ecosystems": [
     "languages_runtimes"

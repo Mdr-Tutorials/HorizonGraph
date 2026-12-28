@@ -43,9 +43,10 @@
     }
   ],
   "summary": "带 Wi-Fi 蓝牙的廉价 MCU，物联网原型的默认答案。",
+  "description": "ESP32 是乐鑫科技推出的一款微控制器芯片，把处理器、内存、Wi-Fi 和蓝牙做在同一颗芯片里。智能插座、温湿度计、灯带控制器这类需要联网的小设备常用它，业余爱好者也常拿它做原型。乐鑫在 2016 年 9 月 6 日于上海发布了这款芯片。\n\n在它之前，给单片机加上联网功能往往要外接一块无线模块，两边再用串口通信。ESP32 把无线电路和应用程序放在一起，省了一颗芯片，也省了一层通信。\n\n## 里面有什么\n\n按乐鑫的数据手册，ESP32 使用 Xtensa LX6 处理器，多数型号为双核，主频最高 240 MHz，片内有 520 KB 内存。无线部分支持 2.4 GHz 的 Wi-Fi，以及经典蓝牙和低功耗蓝牙。芯片有 34 个可编程引脚（其中 6 个只能作输入），并带有 SPI、I²C、I²S、UART 等常见接口，用来连接屏幕、传感器和音频芯片。\n\n它还有一个超低功耗协处理器。电池供电的设备可以让主处理器进入深度睡眠，只留协处理器偶尔查看传感器，有变化再唤醒主处理器。按数据手册，深度睡眠时若只保留定时器和少量内存，电流约 10 微安；让协处理器以 1% 的时间占比监测传感器，则约 100 微安。实际功耗还取决于整块板子上的其他元件。\n\n## 怎样开发\n\n官方开发框架叫 ESP-IDF，用 C 或 C++ 编写，底层是经过乐鑫修改、支持双核的 FreeRTOS。这是一种实时操作系统，把程序拆成多个任务并按优先级调度，Wi-Fi 协议栈就作为后台任务与你的代码并行运行。想省事可以使用乐鑫维护的 Arduino 支持包，沿用 Arduino 的函数写法。\n\n## 选型时的混淆\n\nESP32 既是这一颗芯片的名字，也是整个系列的前缀。ESP32-S3、ESP32-C3、ESP32-C6 等后来的型号在处理器架构、蓝牙类型和无线标准上各不相同，例如 C 系列改用 RISC-V 处理器。代码大多能通过 ESP-IDF 移植，但引脚和外设要重新核对。另外，市面上买到的多是“模组”或“开发板”：模组在芯片外加了闪存和天线，开发板再加上 USB 接口和稳压电路。\n\n与树莓派相比，ESP32 不运行 Linux，内存小几个数量级，换来的是低功耗和通电即用。\n\n## 参考\n\n- [乐鑫：ESP32 系列芯片数据手册](https://documentation.espressif.com/esp32_datasheet_en.html)\n- [乐鑫新闻：ESP32 发布会（2016 年 9 月）](https://www.espressif.com/en/media_overview/news/20160907-esp32briefing)\n- [ESP-IDF 编程指南：快速入门](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/get-started/index.html)\n- [ESP-IDF 编程指南：FreeRTOS 双核实现](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/system/freertos_idf.html)",
   "status": "active",
   "origin": "ai_draft",
-  "last_reviewed": "2026-09-05",
+  "last_reviewed": "2026-12-28",
   "importance": 4,
   "first_released": "2016-09-06",
   "popular": 74

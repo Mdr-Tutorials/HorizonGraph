@@ -33,10 +33,11 @@
     }
   ],
   "summary": "编译期跟踪值的唯一持有者，从而在无 GC 时保证内存安全。",
+  "description": "所有权是 Rust 管理内存的规则体系：每个值在任一时刻有且只有一个所有者，所有者离开作用域，值就被释放。规则由编译器检查，违反了就无法通过编译，运行时不需要垃圾回收器。\n\n## 它要避开的两难\n\nC 语言要求程序员自己申请和释放内存，忘记释放会泄漏，释放两次或释放后继续使用会造成崩溃和安全漏洞。带垃圾回收的语言替人代劳，代价是运行时要有额外的程序去找出不再使用的内存。所有权让编译器从代码结构上就能算出每块内存该在哪里释放，并自动插入释放动作。\n\n## 移动与借用\n\n```rust\nlet s1 = String::from(\"hello\");\nlet s2 = s1;            // 所有权移动给 s2\n// println!(\"{s1}\");    // 编译错误：s1 已失效\n```\n\n赋值时只复制了栈上的指针、长度和容量，堆里的文字没有复制。如果 s1 和 s2 都算有效，离开作用域时就会把同一块内存释放两次，所以 Rust 规定原来的 s1 作废，这叫移动。确实需要两份时，要显式调用 `clone()`。整数这类存放在栈上的简单值直接复制，不受影响。\n\n每次把值传给函数都要交出所有权会很不方便，因此可以只借用，也就是传引用。借用有两条约束：同一时间要么有一个可变引用，要么有任意多个只读引用；引用不能比它指向的值活得更久。前一条还顺带在编译期挡住了数据竞争，即多个线程在缺乏同步的情况下同时读写同一份数据。\n\n## 边界在哪里\n\n有些数据天然有多个持有者，例如图里被多条边指向的节点。这时可以用 `Rc<T>` 做引用计数，最后一个持有者离开时才释放；多线程下用 `Arc<T>`。\n\n所有权并不保证没有内存泄漏。两个 `Rc` 互相引用形成环，计数就永远不会归零，Rust 官方教程明确说防止泄漏不在它的保证之内。`unsafe` 块还允许解引用裸指针等操作，编译器无法确认它们是否安全，要由作者自己负责。\n\nC++ 的 RAII 也是在对象离开作用域时释放资源，思路相近；差别在于 Rust 编译器会强制检查移动之后不再使用、引用不悬空。\n\n## 参考\n\n- [Rust 程序设计语言：What Is Ownership?](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html)\n- [Rust 程序设计语言：References and Borrowing](https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html)\n- [Rust 程序设计语言：Rc 引用计数智能指针](https://doc.rust-lang.org/book/ch15-04-rc.html)\n- [Rust 程序设计语言：Reference Cycles Can Leak Memory](https://doc.rust-lang.org/book/ch15-06-reference-cycles.html)",
   "importance": 5,
   "popular": 45,
-  "last_reviewed": "2026-08-30",
-  "origin": "curated",
+  "last_reviewed": "2026-12-28",
+  "origin": "ai_draft",
   "status": "active",
   "abstraction_level": "runtime_vm"
 }

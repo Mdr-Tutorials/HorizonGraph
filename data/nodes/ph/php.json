@@ -9,8 +9,8 @@
   ],
   "abstraction_level": "runtime_vm",
   "status": "active",
-  "origin": "curated",
-  "last_reviewed": "2026-08-30",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-28",
   "ecosystems": [
     "web_frontend",
     "php-ecosystem"
@@ -31,6 +31,7 @@
     }
   ],
   "summary": "为服务端网页而生的语言，WordPress 等支撑巨大存量。",
+  "description": "PHP 是一门主要用来在服务器上生成网页的脚本语言，代码可以直接嵌在 HTML 里。浏览器请求一个 `.php` 页面时，服务器执行其中的代码，把结果拼成 HTML 发回去；访问者只看到输出，看不到源码。\n\n```php\n<ul>\n<?php foreach ($posts as $post): ?>\n  <li><?= htmlspecialchars($post['title']) ?></li>\n<?php endforeach; ?>\n</ul>\n```\n\n## 从个人主页工具开始\n\n1994 年，Rasmus Lerdorf 用 C 写了一组 CGI 程序，用来统计自己在线简历的访问量，取名 Personal Home Page Tools。1995 年 6 月，Lerdorf 公开了源码。后来 Andi Gutmans 和 Zeev Suraski 参与重写，PHP 才逐渐成为一门完整的语言，名称也改为递归缩写 PHP: Hypertext Preprocessor。两人名字合成的 Zend 引擎成为它的执行核心，2015 年的 PHP 7 换上新一代引擎，性能明显提升。\n\n## 每个请求从头开始\n\n常见的部署方式下，每个请求都有独立的执行环境，结束后变量随之释放。这样隔离得干净，一个页面出错不容易拖垮别的页面；代价是数据不能靠普通变量跨请求保留，要放进数据库、缓存或会话。长驻内存的运行方式也存在，那时就要自己当心状态残留。\n\n## 类型上的坑\n\nPHP 是动态类型语言，会自动转换类型。`==` 先转换再比较，`===` 要求类型也相同。例如 `strpos` 找到的位置可能是 0，用 `==` 就会和表示没找到的 `false` 混为一谈，这类判断应使用 `===`。现代 PHP 可以给参数、返回值和属性声明类型，默认会尝试转换标量，文件开头写 `declare(strict_types=1);` 才会严格检查。PHP 8.0 又加入了联合类型、命名参数、`match` 表达式和即时编译。\n\n直接把用户输入拼进 HTML 或 SQL 会造成跨站脚本和注入漏洞。这不是 PHP 独有的问题，但嵌入式写法让人很容易忘记转义，上例中的 `htmlspecialchars` 就是做这件事。\n\n## 谁在维护\n\n语言的改动由社区通过 RFC 流程讨论表决。2021 年成立的 PHP 基金会是非营利组织，主要工作是出资聘请开发者维护 PHP 核心，并不决定语言的走向。\n\n## 参考\n\n- [PHP 手册：PHP 的历史](https://www.php.net/manual/en/history.php.php)\n- [PHP 手册：简介](https://www.php.net/manual/en/introduction.php)\n- [PHP 手册：类型声明](https://www.php.net/manual/en/language.types.declarations.php)\n- [PHP Foundation：关于基金会](https://thephp.foundation/foundation/)",
   "importance": 4,
   "popular": 81,
   "official_site": "https://www.php.net",

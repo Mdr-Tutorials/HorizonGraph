@@ -44,9 +44,10 @@
     }
   ],
   "summary": "列式 OLAP 数据库，实时分析场景的性能怪兽。",
+  "description": "ClickHouse 是一个面向联机分析处理（OLAP）的列式数据库，擅长对几亿、几十亿行数据做筛选和聚合，并在很短时间内返回结果。项目始于 2009 年，最初是处理网页日志的过滤与聚合程序，2016 年开源。\n\n设想一张网站访问日志表，有一百多列。分析师想知道某地区上个月各手机型号的访问量，只用到三四列。按行存储的数据库要把每行的所有列都读出来；列式存储则把每一列单独存放，只读用到的几列。同一列的数据类型相同、取值相近，压缩效果也更好。\n\n## 为什么快\n\n表通常使用 MergeTree 引擎。每次插入会生成一个按主键排好序的数据片段，后台再不断把小片段合并成大片段，写入因此很轻。\n\n它的主键索引是稀疏的：默认每 8192 行才记一个标记，索引小到可以常驻内存。查询时先用它排除不可能命中的数据块，再扫描剩下的部分。执行阶段按批处理列数据（向量化），并把任务分给多个 CPU 核心。\n\n由此也能看出使用要点：建表时按常用筛选条件选择排序键，效果往往比事后调优明显；插入要成批进行，官方建议每批至少 1000 行，最好 1 万到 10 万行，频繁的单行插入会产生大量小片段，拖慢系统。\n\n## 与 MySQL 这类数据库的区别\n\nClickHouse 使用 SQL，但一些习惯不能照搬：\n\n- 主键不要求唯一，可以插入多行主键相同的数据，它的作用是排序和加速查找。\n- 逐行修改代价较高。传统的 `ALTER TABLE … UPDATE` 要在后台重写受影响片段里的整列数据；较新的轻量级 `UPDATE` 只写入补丁，适合小批量修改，但会拖慢查询，文档仍标为测试版。\n- 没有完整成熟的事务支持。单次插入在一定条件下是原子的，跨语句的事务仍属实验功能。\n- 稀疏索引不擅长按主键取单独一行。\n\n所以订单、账户这类业务数据通常仍放在 PostgreSQL 或 MySQL 中，再同步到 ClickHouse 做分析。\n\n同样是列式分析数据库，DuckDB 以库的形式嵌入单个程序，适合本地分析；ClickHouse 主要以服务器或集群方式运行，面向持续写入和多人并发查询。\n\n## 参考\n\n- [ClickHouse 文档：What is ClickHouse?](https://clickhouse.com/docs/get-started/about/intro)\n- [ClickHouse 文档：MergeTree 表引擎](https://clickhouse.com/docs/reference/engines/table-engines/mergetree-family/mergetree)\n- [ClickHouse 文档：特点与不足](https://clickhouse.com/docs/get-started/about/distinctive-features)\n- [Schulze 等：ClickHouse（VLDB 2024）](https://www.vldb.org/pvldb/vol17/p3731-schulze.pdf)",
   "status": "active",
   "origin": "ai_draft",
-  "last_reviewed": "2026-09-05",
+  "last_reviewed": "2026-12-28",
   "importance": 5,
   "official_site": "https://clickhouse.com",
   "first_released": "2016-06-15",

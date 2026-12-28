@@ -36,11 +36,12 @@
     }
   ],
   "summary": "浏览器与边缘侧的可移植字节码，让 C++/Rust 进入 Web。",
+  "description": "WebAssembly（简称 Wasm）是一种体积紧凑的二进制指令格式，供各种语言作为编译目标。C++、Rust 等语言写的程序编译成 Wasm 后，可以在浏览器里以接近原生的速度运行，也可以在服务器和边缘节点上运行。\n\n不借助插件时，浏览器过去只能执行 JavaScript。游戏、视频编辑、图像处理这类计算量大的程序，用 JavaScript 重写既费力又未必够快。Wasm 让已有的代码库可以直接搬到网页上。它在 2019 年 12 月成为 W3C 推荐标准。\n\n## 怎样运行\n\nWasm 按栈式机器设计，指令从栈顶取操作数，再把结果压回去。计算 10 加 3 的文本形式是：\n\n```wat\ni32.const 10\ni32.const 3\ni32.add\n```\n\n实际分发的是二进制模块。运行环境加载时先做验证，确认类型和控制流合法，之后通常编译成本机指令执行。程序使用的主要存储是一块线性内存，即连续的字节数组，访问越界会立即中止执行。\n\n模块默认接触不到外部世界。读文件、发请求、打印日志，都必须由宿主以“导入函数”的形式提供。所以它的权限完全取决于宿主给了什么，这也是人们用它运行插件和第三方代码的原因。不过沙箱保护的是宿主，C 程序自己的内存错误仍可能破坏它在线性内存里的数据。\n\n## 和 JavaScript 的分工\n\nWasm 与 JavaScript 配合使用，并不取代它。目前 Wasm 不能直接操作 DOM，要通过 JavaScript 转接，因此普通的表单和页面交互改用 Wasm 通常得不到好处，跨边界的频繁调用还会增加开销。较合适的做法是把编解码、加密、物理模拟等密集计算放进去，界面仍用 JavaScript。\n\n## 浏览器之外\n\n规范本身不假定运行在网页里。在服务器上，Wasmtime 等运行时可以直接执行 Wasm 模块，WASI（WebAssembly 系统接口）则为文件、时钟、网络等能力制定统一接口。\n\nWasm 也不是一种需要手写的编程语言，大多数开发者接触到的只是编译器的输出。它与 Java 字节码思路相近，但不绑定某种语言或对象模型。\n\n## 参考\n\n- [WebAssembly 官网：设计目标](https://webassembly.org/)\n- [WebAssembly 核心规范：Overview](https://webassembly.github.io/spec/core/intro/overview.html)\n- [MDN：WebAssembly concepts](https://developer.mozilla.org/en-US/docs/WebAssembly/Guides/Concepts)\n- [W3C：WebAssembly 成为推荐标准（2019-12-05）](https://www.w3.org/press-releases/2019/wasm/)",
   "importance": 5,
   "popular": 70,
   "official_site": "https://webassembly.org",
-  "last_reviewed": "2026-08-30",
-  "origin": "curated",
+  "last_reviewed": "2026-12-28",
+  "origin": "ai_draft",
   "status": "active",
   "first_released": "2017-03-01"
 }

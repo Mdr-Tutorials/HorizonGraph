@@ -39,10 +39,11 @@
     }
   ],
   "summary": "每次提交都自动构建与测试，把集成失败提前到分钟级。",
+  "description": "持续集成（CI）是一种团队协作开发的习惯：每个人至少每天把自己的改动合入共同的主干，每次合入都由机器自动构建并运行测试，确认整体仍然可用。\n\n它针对的是“集成地狱”。几个人各自埋头开发数周，最后一起合并时，改动互相冲突，错误混在一起，很难判断是谁的哪一处引起的，工期也没法估计。持续集成把一次大合并拆成许多次小合并。每次只多出几小时的改动，出错了基本就在这几小时里找。\n\n## 需要哪些条件\n\nMartin Fowler 总结过一组相互配合的实践，其中几条是基础：\n\n- 构建所需的一切都放进版本控制，一条命令就能完成构建。\n- 构建自带测试。编译通过只说明程序能跑起来，不说明它做对了。\n- 主干坏了立刻修，常见做法是先撤回引起问题的提交。\n- 构建要快。极限编程给出的参考是十分钟以内，再慢开发者就不愿意频繁提交了。\n\n测试太多跑不快时，可以分成两段：第一段用替身代替数据库等外部服务，几分钟内给出结果；第二段再连接真实数据库，跑更完整的检查。\n\n功能还没做完也要合入主干，这常让初学者疑惑。通常的办法是先不接上界面入口，或者用功能开关把它关着，代码已经集成，用户却看不到。\n\n## 和 CI 工具、持续交付的区别\n\nGitHub Actions、Jenkins 这类服务负责“提交后自动构建和测试”，但是否持续集成要看合并的频率。有的团队定期把主干拉进自己的分支并自动测试，却很久不把改动合回主干。Fowler 把这称为“半集成”：别人看不到这些改动，冲突也就一直没有暴露。\n\n持续集成也不涉及上线。把通过检查的代码继续推进到随时可发布的状态，是持续交付的内容。\n\n## 参考\n\n- [Martin Fowler：Continuous Integration（2024 年修订版）](https://martinfowler.com/articles/continuousIntegration.html)\n- [Martin Fowler：Continuous Delivery](https://martinfowler.com/bliki/ContinuousDelivery.html)",
   "importance": 5,
   "popular": 70,
-  "last_reviewed": "2026-08-30",
-  "origin": "curated",
+  "last_reviewed": "2026-12-28",
+  "origin": "ai_draft",
   "status": "active",
   "abstraction_level": "application_tool"
 }

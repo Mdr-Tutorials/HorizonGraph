@@ -29,9 +29,10 @@
     }
   ],
   "summary": "允许单个线程同时监控多个文件描述符就绪状态的高性能网络 I/O 架构模型。",
+  "description": "I/O 多路复用让一个线程同时等待许多个连接，哪个有数据可读或可以写入，就去处理哪个。它解决的是服务器等待的问题：大多数网络连接在大部分时间里都是空闲的，如果给每个连接配一个线程，线程会成千上万地睡在那里，占用内存，也增加调度开销。\n\n## 一次循环里发生了什么\n\n程序先把关心的文件描述符（操作系统给每个打开的文件或连接分配的编号）交给内核，然后调用一个会阻塞的等待函数。只要其中任意一个就绪，函数就返回，程序再对就绪的那些执行读写，处理完回到开头继续等。所谓“就绪”，指此刻对它做相应的读写不会阻塞。\n\n```c\nfor (;;) {\n    int n = epoll_wait(epfd, events, MAX, -1);\n    for (int i = 0; i < n; i++)\n        handle(events[i].data.fd);\n}\n```\n\n因为所有连接共用这个循环，任何一个处理函数都不能长时间卡住，耗时的计算要交给别的线程。\n\n## select、poll 与 epoll\n\n`select` 出现得早，可移植性好，但在 Linux 上只能监视编号小于 1024 的描述符，手册也建议现代程序改用后两者。`poll` 去掉了这个上限，不过每次调用仍要把完整的列表交给内核。\n\nLinux 的 `epoll` 把关注列表留在内核里，等待时只取回已经就绪的部分，连接很多而活跃的很少时优势明显。它支持两种通知方式：水平触发是只要还有数据没读完就继续提醒；边缘触发只在状态变化时提醒一次，程序应当把描述符设为非阻塞，一直读到返回 `EAGAIN`，否则可能漏掉剩余数据。FreeBSD 和 macOS 上对应的机制是 `kqueue`。\n\n## 与异步 I/O 的区别\n\n多路复用通知的是“现在可以读了”，数据仍要由程序自己读出来。异步 I/O 通知的是“已经读完了”，例如 Linux 的 `io_uring`：程序把请求放进提交队列，内核做完后把结果放进完成队列。\n\n## 参考\n\n- [Linux 手册：select(2)](https://man7.org/linux/man-pages/man2/select.2.html)\n- [Linux 手册：epoll(7)](https://man7.org/linux/man-pages/man7/epoll.7.html)\n- [Linux 手册：io_uring(7)](https://man7.org/linux/man-pages/man7/io_uring.7.html)\n- [Dan Kegel：The C10K problem](http://www.kegel.com/c10k.html)",
   "status": "active",
-  "origin": "curated",
-  "last_reviewed": "2026-09-07",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-28",
   "importance": 4,
   "abstraction_level": "kernel_os",
   "popular": 60

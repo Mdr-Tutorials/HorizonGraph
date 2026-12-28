@@ -42,9 +42,10 @@
     }
   ],
   "summary": "Python 官方包安装器。",
+  "description": "pip 是 Python 的包安装器。运行 `python -m pip install requests`，它会从 Python 包索引（PyPI）找到这个包和它需要的其他包，下载后装进当前的 Python 环境。它也能从版本控制仓库、本地目录或其他索引安装，从 python.org 下载的 Python 和新建的虚拟环境里通常已经带有它。\n\n## 安装时的两件事\n\n一是选版本。每个包都会声明自己需要哪些依赖、接受哪些版本，pip 要找到一组互不冲突的组合。它先假定一个版本，后面发现矛盾再退回去换一个，这叫回溯。有时会看到 pip 连续下载同一个包的多个版本，就是在回溯；条件无法同时满足时则报错。\n\n二是选文件。PyPI 上的包有两种格式：wheel 是构建好的，解压到位即可；sdist 是源码包，pip 要先把它构建成 wheel 再安装。需要编译 C 代码的包如果没有适合你系统的 wheel，本机又缺少编译器，安装往往就在这里失败。\n\n## 为什么要配合虚拟环境\n\npip 默认装进它所属的那个 Python。两个项目需要同一个库的不同版本时，共用环境就会冲突。通常先用 `python -m venv .venv` 给项目建一个独立环境，再在里面安装。一些 Linux 发行版还会禁止 pip 直接改动系统自带的 Python，以免破坏系统工具，提示“externally managed”就是这个原因。\n\n写成 `python -m pip` 比单独写 `pip` 稳妥，因为它明确使用了哪一个 Python。\n\n## 固定版本，以及更完整的工具\n\n`pip freeze` 可以把当前环境里所有包的准确版本写进 `requirements.txt`，别人用 `pip install -r requirements.txt` 就能装出相近的环境。还可以为每个包附上哈希值，防止下载内容被替换。较新的 pip 提供了 `pip lock` 命令来生成锁文件，但文档仍标注为实验功能，结果也只保证适用于当前的 Python 版本和平台。\n\npip 只管安装，不负责创建环境、管理 Python 版本或发布项目。Poetry 和 uv 把这些步骤合在一起；Conda 则是另一套体系，除 Python 包外还能管理其他语言的软件和系统库。\n\n## 参考\n\n- [pip 文档：User Guide](https://pip.pypa.io/en/stable/user_guide/)\n- [pip 文档：Dependency Resolution](https://pip.pypa.io/en/stable/topics/dependency-resolution/)\n- [pip 文档：Repeatable Installs](https://pip.pypa.io/en/stable/topics/repeatable-installs/)\n- [Python 打包指南：Package Formats](https://packaging.python.org/en/latest/discussions/package-formats/)",
   "status": "active",
-  "origin": "curated",
-  "last_reviewed": "2026-08-30",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-28",
   "importance": 4,
   "popular": 78,
   "official_site": "https://pip.pypa.io",

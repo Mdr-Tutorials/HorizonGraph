@@ -12,8 +12,8 @@
   ],
   "abstraction_level": "runtime_vm",
   "status": "active",
-  "origin": "curated",
-  "last_reviewed": "2026-08-30",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-28",
   "ecosystems": [
     "go-ecosystem"
   ],
@@ -65,6 +65,7 @@
     }
   ],
   "summary": "语法极简、自带并发的静态语言，云原生基础设施的首选之一。",
+  "description": "Go 是一门静态类型、带垃圾回收、把并发写进语法的编译型语言。Robert Griesemer、Rob Pike 和 Ken Thompson 于 2007 年 9 月在 Google 开始勾画它，2009 年 11 月 10 日作为开源项目公开。当时的生产软件多用 C++ 或 Java 编写，多核处理器正在普及，他们希望有一门编译快、写起来轻便、又能自然处理并发的语言。\n\n## goroutine 与 channel\n\n在函数调用前加一个 `go`，它就会作为 goroutine 与其他代码并发运行。\n\n```go\nch := make(chan int)\ngo func() { ch <- compute() }()\nresult := <-ch\n```\n\ngoroutine 不等于操作系统线程。它的栈起初只有几 KB，按需增长，由 Go 运行时把大量 goroutine 调度到较少的线程上；其中一个阻塞时，其余的可以换到别的线程继续跑。因此在同一进程里开出几十万个 goroutine 是可行的。\n\nchannel 是 goroutine 之间传递数据的管道，思想来自 Hoare 的通信顺序进程（CSP）。官方的口号是“不要通过共享内存来通信，要通过通信来共享内存”。不过这只是推荐的思路，Go 同样提供互斥锁。多个 goroutine 不加同步地读写同一变量，仍然会产生数据竞争。\n\n## 有意省略的东西\n\nGo 没有类继承。类型只要拥有接口要求的方法，就自动满足该接口，不必事先声明。它也没有 try-catch 式异常，普通错误作为返回值交给调用者处理，`panic` 和 `recover` 留给真正异常的情况。泛型起初因复杂度被搁置，到 Go 1.18 才加入。\n\n语法少，程序的写法就比较统一，代价是错误检查之类的代码会反复出现。\n\n## 语言与工具链\n\nGo 有独立的语言规范，日常使用的官方编译器叫 gc，另有基于 GCC 的 gccgo 和面向小型设备的 TinyGo。官方承诺 Go 1 的源码兼容，按规范写的旧程序应当能在后续 1.x 版本继续编译。垃圾回收器采用标记清除，大部分工作与程序同时进行，以缩短停顿。\n\n它与 Rust 常被放在一起比较：Go 用垃圾回收换取简单，Rust 用编译期的所有权检查省去回收器，学习成本也更高。\n\n## 参考\n\n- [Go：Frequently Asked Questions](https://go.dev/doc/faq)\n- [Go：Effective Go（并发部分）](https://go.dev/doc/effective_go)\n- [Go：Go 1 兼容性承诺](https://go.dev/doc/go1compat)\n- [Go：垃圾回收器指南](https://go.dev/doc/gc-guide)",
   "importance": 5,
   "popular": 82,
   "official_site": "https://go.dev",

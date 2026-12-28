@@ -47,10 +47,11 @@
     }
   ],
   "summary": "系统通过消除单点故障、冗余备份与自动恢复设计，在长时间内保持业务持续提供服务的能力。",
+  "description": "高可用是一种设计目标：个别部件坏掉时，服务仍能继续，或在很短时间内恢复。机器、磁盘、网络和软件迟早会出问题，高可用系统承认这一点，把重点放在“坏了一个之后还有谁能顶上”。\n\n## 用几个 9 来衡量\n\n可用性通常写成一段时间内能正常使用的比例。换算成停机时间更直观：\n\n| 可用性 | 每年允许的停机时间 |\n| --- | --- |\n| 99.9% | 约 8.76 小时 |\n| 99.99% | 约 52.6 分钟 |\n| 99.999% | 约 5.26 分钟 |\n\n对请求量大的服务，也可以改用成功请求占全部请求的比例，这样更接近用户的实际感受。\n\n## 冗余怎样起作用\n\n如果 A 必须依赖 B 和 C 才能工作，三者的可用性要相乘，依赖越多，整体越差。AWS 文档举的例子是：自身 99.99% 的系统硬依赖两个同为 99.99% 的系统，理论上只能达到 99.97%。\n\n反过来，几个相互独立、能彼此替代的部件并联时，只有全部同时失效服务才会中断。两个 99.9% 的部件理论上可以达到 99.9999%。这个算法的前提是“独立”，两台服务器若接在同一个电源或同一台交换机上，就会一起倒下。找出并消除这类共同的单点，是高可用设计的主要工作。\n\n光有备用部件还不够，还要能发现故障并切换过去。健康检查、自动故障切换和负载均衡负责这一步，切换流程本身也要定期演练，否则真正出事时才会发现备用机起不来。\n\n## 容易混淆的概念\n\n容错通常要求更高，指部件失效时系统仍能继续正确工作，服务不中断；高可用允许短暂的切换时间。灾难恢复处理的是整个机房或地区级别的事件，关心多久能恢复、会丢多少数据。备份保护的是数据，误删之后能找回来，但不会让服务自动继续运行。\n\n目标也不是越高越好。Google 的 SRE 书指出，可用性每往上提都要付出成本，还会挤占开发新功能的精力，应当按用户真正需要的程度来定。\n\n## 参考\n\n- [AWS 架构完善框架：可靠性支柱，可用性](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/availability.html)\n- [Google SRE 书：可用性与停机时间对照表](https://sre.google/sre-book/availability-table/)\n- [Google SRE 书：Embracing Risk](https://sre.google/sre-book/embracing-risk/)\n- [AWS 可靠性支柱：灾难恢复目标](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/disaster-recovery-dr-objectives.html)\n- [NIST 术语表：fault tolerant（容错）](https://csrc.nist.gov/glossary/term/fault_tolerant)",
   "importance": 5,
   "status": "active",
-  "origin": "curated",
-  "last_reviewed": "2026-09-08",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-28",
   "abstraction_level": "kernel_os",
   "popular": 60
 }

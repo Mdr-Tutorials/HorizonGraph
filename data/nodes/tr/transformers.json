@@ -40,9 +40,10 @@
     }
   ],
   "summary": "Hugging Face 的模型库，预训练权重的通用加载器。",
+  "description": "Transformers 是 Hugging Face 维护的开源 Python 库，收录了大量模型的实现代码，并提供统一的方法来下载和使用预训练权重。想试一个公开模型时，通常几行代码就够了：\n\n```python\nfrom transformers import pipeline\n\npipe = pipeline(task=\"text-generation\", model=\"模型名称\")\nprint(pipe(\"用一句话解释什么是缓存\"))\n```\n\n`pipeline` 把整个流程包了起来：先把文字转换成模型认识的编号，再运行模型，最后把结果还原成文字。需要更多控制时，可以分别加载分词器和模型，自己决定生成策略、精度和放在哪块显卡上。\n\n## 它统一了什么\n\n各家研究者发布模型时，代码风格和文件格式五花八门。这个库为每种架构写一份 PyTorch 实现，并约定好配置、权重和分词器的保存方式。于是换一个模型往往只需改名称，训练工具和推理引擎也可以围绕同一份定义来适配。官方现在把它定位为“模型定义框架”。\n\n它早期的名字是 `pytorch_pretrained_bert`，只提供 BERT 的 PyTorch 版本，后来扩展到更多文本模型，如今还涵盖图像、音频、视频和多模态模型。\n\n库里也有训练功能。`Trainer` 提供现成的训练循环，支持混合精度等常见设置；搭配 PEFT 库，可以只训练 LoRA 这样的小型适配器。\n\n## 容易混淆的几件事\n\nTransformer 是 2017 年提出的神经网络架构，Transformers 是软件库，后者也收录了一些不属于该架构的模型。\n\nHugging Face Hub 是存放模型和数据集的网站，库负责从那里下载并运行。模型各有自己的许可证，库本身开源，不代表其中加载的每个模型都能随意商用。\n\n它也能启动一个服务，但官方说明这主要用于评测、试验和中等负载。大规模上线时，建议改用 vLLM、SGLang 等专门的推理引擎，它们可以把 Transformers 的模型实现当作后端。\n\n有些模型需要设置 `trust_remote_code=True`，这会在你的电脑上执行模型作者提供的代码，使用前应当确认来源可信。\n\n## 参考\n\n- [Hugging Face 文档：Transformers 首页](https://huggingface.co/docs/transformers/index)\n- [Transformers：GitHub 仓库说明](https://github.com/huggingface/transformers)\n- [Wolf 等：Transformers 论文（arXiv 1910.03771）](https://arxiv.org/abs/1910.03771)\n- [首个版本 v0.1.2 的发布说明](https://github.com/huggingface/transformers/releases/tag/v0.1.2)",
   "status": "active",
-  "origin": "curated",
-  "last_reviewed": "2026-08-30",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-28",
   "importance": 4,
   "popular": 72,
   "official_site": "https://huggingface.co/docs/transformers",

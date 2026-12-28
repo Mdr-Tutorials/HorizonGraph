@@ -26,9 +26,10 @@
     }
   ],
   "summary": "带标签的标记数据格式，文档与 SOAP 时代的基石。",
+  "description": "XML 是一套用标签给数据和文档标注结构的规则。它本身不规定有哪些标签，使用者按自己的需要定义。W3C 在 1998 年 2 月 10 日发布 XML 1.0 推荐标准，把它设计成更早的 SGML 的一个子集，希望保留通用标记的能力，同时让处理程序容易编写、能直接在网络上使用。\n\n```xml\n<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<order id=\"A17\">\n  <item sku=\"b-02\" qty=\"2\">笔记本</item>\n  <note>请<b>周五</b>前送达</note>\n</order>\n```\n\n元素可以嵌套，也可以带属性。`note` 里文字与标签交错出现，这种混合内容用 JSON 表达很别扭，是 XML 适合文档的地方。\n\n## 格式良好与有效\n\nXML 有两级要求。标签正确配对、属性值加引号、只有一个根元素，叫格式良好，这是底线。遇到不合格的内容，解析器必须报告致命错误，不得照常处理，这与网页浏览器对 HTML 的宽容完全不同。\n\n有效则是更进一步：文档还要符合事先声明的结构，例如订单必须有编号。XML 1.0 用 DTD 描述这类约束，后来也常用 XML Schema，双方据此自动检查数据。\n\n不同来源的标签可能重名，命名空间用一个网址形式的标识加以区分。这个网址只当名字用，解析器一般不会去访问它。\n\n## 用在哪里\n\nSVG 图像、Office 的 `.docx` 与 `.xlsx`（压缩包内是多个 XML 文件）、Android 布局、Maven 构建配置、SOAP 接口，以及描述金融衍生品交易的 FpML 等行业标准，都基于 XML。新的网页接口多改用较轻便的 JSON，但在需要严格模式校验、混合文本或行业标准的场合，XML 仍很常见。\n\nXML 与 HTML 都写尖括号，用途却不同：HTML 有固定的标签集，描述网页；XML 是定义标签集的规则。常见的 HTML 也不是 XML 的一种，按 XML 语法书写的 HTML 过去另称 XHTML。\n\n## 安全提醒\n\nDTD 允许定义外部实体，让解析器读取本地文件或访问网络。若程序解析不可信的 XML 又没有关闭这项功能，攻击者可能借此窃取文件，称为 XXE 攻击。OWASP 的建议是尽可能完全禁用 DTD。\n\n## 参考\n\n- [W3C：Extensible Markup Language (XML) 1.0](https://www.w3.org/TR/xml/)\n- [W3C：XML 1.0 初版（1998-02-10）](https://www.w3.org/TR/1998/REC-xml-19980210)\n- [W3C：Namespaces in XML](https://www.w3.org/TR/xml-names/)\n- [OWASP：XXE 防护备忘单](https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html)",
   "status": "active",
   "origin": "ai_draft",
-  "last_reviewed": "2026-09-05",
+  "last_reviewed": "2026-12-28",
   "importance": 5,
   "first_released": "1998-02-10",
   "popular": 84

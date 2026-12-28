@@ -109,10 +109,11 @@
     }
   ],
   "summary": "内存数据结构服务器，缓存、锁与流的默认组件。",
+  "description": "Redis 是一个把数据放在内存里的键值存储服务器，它的值不限于字符串，还可以是列表、哈希表、集合、有序集合、流等数据结构。客户端发送一条命令，服务器直接在内存中操作这些结构，因此响应很快。\n\n它最常见的用途是缓存：把数据库里查得多、改得少的结果存一份，并设定过期时间。丰富的数据结构又让许多小功能变得简单，例如用有序集合做排行榜，用自增计数器做限流，用流或列表传递任务。\n\n## 执行方式\n\nRedis 主要用单个线程处理命令，借助 I/O 多路复用同时照看大量连接。好处是每条命令天然原子，不会有两条命令交错修改同一个键；坏处是一条慢命令会让所有客户端排队。在有几百万个键的生产环境执行 `KEYS *` 就是典型事故，应改用分批遍历的 `SCAN`。\n\n内存有上限，达到 `maxmemory` 之后，Redis 按配置的策略淘汰旧数据，或直接拒绝写入。它的 LRU 是抽样近似的，并不严格找出最久未用的那个键。\n\n## 数据会不会丢\n\n数据在内存里，不代表重启就清空。持久化有两种，可以同时开启：RDB 定期保存整份快照，文件紧凑，但会丢失上次快照之后的改动；AOF 记录每条写命令，默认每秒刷盘一次，发生故障时大约损失一秒的数据。\n\n主从复制默认是异步的，主节点确认写入后立刻宕机，这次写入就可能丢失，集群模式也一样。因此把它用作唯一的数据存储，或用来实现要求严格互斥的分布式锁之前，要先想清楚能否承受这种情况。\n\n## 许可证\n\nRedis 长期采用 BSD 许可证。2024 年 3 月，公司宣布从 7.4 版起改为 RSALv2 与 SSPLv1 双重授权，两者都不是 OSI 认可的开源许可证，Linux 基金会旗下的 Valkey 随后从旧代码分出并继续使用 BSD。2025 年 5 月发布的 Redis 8 增加了 AGPLv3，使用者可以在三种许可证中任选。7.2 及更早的版本仍适用 BSD，核对许可时要看具体版本号。\n\n与 Memcached 相比，Redis 的数据类型更丰富，并自带持久化和复制；只需要简单缓存字符串时，两者都能胜任。\n\n## 参考\n\n- [Redis 文档：数据类型](https://redis.io/docs/latest/develop/data-types/)\n- [Redis 文档：诊断延迟问题（含单线程设计）](https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/latency/)\n- [Redis 文档：持久化](https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/)\n- [Redis：许可证与各版本适用范围](https://redis.io/legal/licenses/)",
   "importance": 5,
   "official_site": "https://redis.io",
-  "last_reviewed": "2026-10-26",
-  "origin": "curated",
+  "last_reviewed": "2026-12-28",
+  "origin": "ai_draft",
   "status": "active",
   "first_released": "2009-05-10",
   "popular": 78

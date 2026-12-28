@@ -12,8 +12,8 @@
   ],
   "abstraction_level": "runtime_vm",
   "status": "active",
-  "origin": "curated",
-  "last_reviewed": "2026-08-30",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-28",
   "ecosystems": [
     "native-cpp-ecosystem"
   ],
@@ -73,6 +73,7 @@
     }
   ],
   "summary": "面向系统与底层的静态语言，Unix 与语言运行时的公约。",
+  "description": "C 是一门为写系统软件而设计的编程语言，由 Dennis Ritchie 在贝尔实验室随 Unix 一同发展出来。按 Ritchie 自己的回顾，它成形于 1969 至 1973 年间，其中 1972 年变化最多；1973 年夏天，PDP-11 上的 Unix 内核用 C 重写。\n\n它的前身 BCPL 和 B 没有类型，内存只是一串等长的“字”。C 给数据加上了类型，有了 `char`、`int`、带类型的指针和结构体，能按字节处理数据，又保留了贴近机器的风格：语言里的概念大多能直接对应到处理器已有的数据和操作，输入输出之类则交给库函数。\n\n## 程序员手里的内存\n\nC 的指针保存一个地址，并带有所指数据的类型，所以 `p + 1` 前进的是一个元素。数组名在多数表达式里会变成指向首元素的指针，`a[i]` 等价于 `*(a + i)`。堆内存用 `malloc` 申请、用 `free` 归还，语言不替你检查越界，也不负责回收。\n\n这种信任带来了效率，也带来了 C 最容易出事的地方：未定义行为。数组越界、使用已释放的内存、有符号整数溢出，标准对结果不作任何规定，编译器也不必报告。程序可能碰巧跑对，也可能在换了优化选项之后出错。许多内存安全漏洞由此而来。\n\n## 标准与编译器是两回事\n\n1978 年的《The C Programming Language》（常称 K&R）长期充当事实上的说明书。ANSI 委员会在 1989 年完成正式标准，随后被 ISO 接受为 ISO/IEC 9899:1990。之后的修订习惯用年份称呼，如 C99、C11、C17；2024 年采纳的版本叫 C23。\n\n标准只描述语言和标准库，GCC、Clang、MSVC 才是实现，各自支持的版本和扩展并不一样。函数参数放进哪个寄存器、结构体怎样对齐，由各平台的应用二进制接口（ABI）规定。许多语言都能按平台的 C 调用约定互相调用，所以 C 常被当作不同语言之间的公共接口。\n\nC++ 从 C 发展而来，但两者如今是分别标准化的语言，合法的 C 代码不一定是合法的 C++ 代码。\n\n## 参考\n\n- [Dennis M. Ritchie：The Development of the C Language](https://www.nokia.com/bell-labs/about/dennis-m-ritchie/chist.html)\n- [ISO/IEC JTC1/SC22/WG14：C 标准工作组主页](https://www.open-std.org/jtc1/sc22/wg14/)\n- [cppreference：C 的未定义行为](https://en.cppreference.com/w/c/language/behavior)\n- [GCC 手册：支持的语言标准](https://gcc.gnu.org/onlinedocs/gcc/Standards.html)",
   "importance": 5,
   "popular": 97,
   "official_site": "https://www.open-std.org/jtc1/sc22/wg14/",

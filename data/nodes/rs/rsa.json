@@ -64,9 +64,10 @@
     }
   ],
   "summary": "基于大整数分解的非对称加密与签名算法。",
+  "description": "RSA 是一种公钥密码算法，既能加密，也能做数字签名。名字取自三位作者 Rivest、Shamir 和 Adleman 的姓氏首字母。他们的论文给出了公钥密码的一个具体实现，在此之前，Diffie 和 Hellman 提出了这个概念，但没有给出可用的方案。\n\n## 用小数字走一遍\n\n生成密钥时，先选两个素数，例如 p = 61，q = 53，相乘得到 n = 3233。再选一个数 e = 17，并算出 d = 2753，使得 e × d 除以 (p−1)(q−1) = 3120 的余数是 1。公开的是 n 和 e，自己保管的是 d。\n\n- 加密：把消息 65 取 17 次方，除以 3233 求余数，得到 2790。\n- 解密：把 2790 取 2753 次方，除以 3233 求余数，又得到 65。\n\n任何人都能用公钥加密，但要从公钥推出 d，目前已知的有效途径是先把 n 分解成 p 和 q。3233 很容易分解，真实的 n 有两千多位二进制数，用现有的计算机做不到。\n\n签名把顺序倒过来：先用 d 对消息的哈希值做运算，别人用公开的 e 就能验证它确实出自私钥持有者。\n\n## 不能直接拿公式用\n\n上面这种“教科书式 RSA”并不安全，比如同样的消息总得到同样的密文，攻击者可以猜测内容再加密比对。实际使用必须配合带随机性的填充方案，RFC 8017 规定加密用 OAEP，新应用的签名用 PSS，旧的 PKCS#1 v1.5 方式只为兼容而保留。\n\nRSA 运算慢，能处理的数据长度也受 n 限制，所以一般只用来加密一把临时的对称密钥，或者签名，大量数据交给 AES 等算法。\n\n## 密钥长度与未来\n\n按 NIST 的估计，2048 位 RSA 的强度约相当于 112 位的对称密钥，3072 位约相当于 128 位。强度低于 112 位的密钥，例如 1024 位 RSA，NIST 已不再批准用于保护新数据。椭圆曲线算法用 256 位左右的密钥就能达到 128 位的强度，因此许多新系统改用它。\n\n足够强大的量子计算机可以高效分解大整数，届时 RSA 与椭圆曲线算法都会失效。NIST 已在 2024 年发布后量子标准，用来逐步替换它们。\n\n## 参考\n\n- [Rivest、Shamir、Adleman：A Method for Obtaining Digital Signatures and Public-Key Cryptosystems](https://people.csail.mit.edu/rivest/Rsapaper.pdf)\n- [RFC 8017：PKCS #1 v2.2 RSA Cryptography Specifications](https://www.rfc-editor.org/rfc/rfc8017)\n- [NIST：SP 800-57 Part 1 Rev. 5 密钥管理建议（PDF）](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r5.pdf)\n- [NIST：Post-Quantum Cryptography](https://csrc.nist.gov/projects/post-quantum-cryptography)",
   "status": "active",
   "origin": "ai_draft",
-  "last_reviewed": "2026-09-05",
+  "last_reviewed": "2026-12-28",
   "importance": 5,
   "popular": 53
 }

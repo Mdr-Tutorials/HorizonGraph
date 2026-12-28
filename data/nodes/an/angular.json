@@ -48,9 +48,10 @@
     }
   ],
   "summary": "谷歌的全功能前端框架，DI、路由与表单全家桶。",
+  "description": "Angular 是 Google 团队维护的 Web 前端框架，用 TypeScript 编写应用。它把组件、路由、表单、HTTP 客户端、依赖注入和命令行工具都放进官方方案，团队不必自己挑选并拼装这些部件。\n\n## 组件、信号与依赖注入\n\nAngular 应用由组件组成。一个组件包括三样东西：处理行为的 TypeScript 类、决定渲染内容的 HTML 模板，以及说明它在 HTML 里怎样使用的 CSS 选择器。\n\n```ts\n@Component({\n  selector: 'app-counter',\n  template: '<button (click)=\"add()\">{{ count() }}</button>',\n})\nexport class Counter {\n  count = signal(0);\n  add() { this.count.update(n => n + 1); }\n}\n```\n\n这里的 `signal` 是对一个值的轻量包装。模板读取了 `count()`，框架便知道这个值变化时要更新哪里。由其他信号推导出来的值可以用 `computed` 声明，它会随依赖自动变化。\n\n依赖注入解决的是“对象从哪里来”。组件需要日志或接口服务时，不在类里自己创建，用 `inject()` 向框架索取即可。这样多个组件容易共享同一份服务，测试时也方便换成替身。\n\n早先 Angular 靠 ZoneJS 判断何时检查界面：它拦截 DOM 事件和异步任务，一有动静就触发检查，但并不知道状态是否真的变了。从 v21 起，新应用默认不再使用 ZoneJS，改由信号等机制明确通知框架。\n\n## 容易混淆的几个名字\n\nAngularJS 是更早的 1.x 框架，写法和内部机制都与 Angular 不同，官方支持已在 2022 年 1 月结束。查资料时看到 `$scope`，说的就是它。\n\nReact 的官方定位是界面库，路由和数据获取要另外选择；Angular 把这些一并规定好。前者自由度高，后者上手时概念更多，但不同项目的结构比较接近。\n\nRxJS 是处理异步事件流的独立库，Angular 的部分接口会返回它的 `Observable`。信号适合表示“当前值”，事件流适合表示“随时间到来的一串值”，两者可以用官方提供的 `toSignal` 等函数互相转换。\n\n## 参考\n\n- [Angular 文档：What is Angular?](https://angular.dev/overview)\n- [Angular 文档：Reactivity with signals](https://angular.dev/essentials/signals)\n- [Angular 文档：Angular without ZoneJS (Zoneless)](https://angular.dev/guide/zoneless)\n- [AngularJS 官网：支持终止说明](https://angularjs.org/)",
   "status": "active",
   "origin": "ai_draft",
-  "last_reviewed": "2026-09-05",
+  "last_reviewed": "2026-12-28",
   "importance": 4,
   "official_site": "https://angular.dev",
   "first_released": "2016-09-14",

@@ -27,9 +27,10 @@
     }
   ],
   "summary": "环形哈希空间，节点增删只迁移相邻数据。",
+  "description": "一致性哈希是一种把数据分配到多台机器的方法，目标是机器增减时只搬动少量数据。\n\n最朴素的分配方式是取模：有 N 台机器，就把键放到第 `hash(key) % N` 台。它分得很均匀，但 N 一变，几乎所有键的余数都跟着变。从 10 台扩到 11 台，大约有十一分之十的键要换地方。对缓存来说，这意味着大面积失效；对存储来说，则是一次近乎全量的迁移。\n\n## 哈希环\n\n一致性哈希把哈希函数的输出范围首尾相接，看成一个环。机器和数据都映射到环上的位置，每个键归顺时针方向遇到的第一台机器负责。于是每台机器管理的是从前一台机器到自己之间的那段弧。\n\n新机器加入时，只从它后面的邻居手里接过一段弧；机器离开时，它的那段弧交给下一台。其余机器的数据原地不动。\n\n这个思路由 Karger 等人在一篇研究网页缓存的论文中提出，论文把“加入新桶时，数据只会从旧桶移到新桶，不会在旧桶之间互相移动”称为单调性。\n\n## 虚拟节点\n\n基本版本有两个毛病：机器在环上的位置是随机的，各段弧长短不一，负载不均；它也不区分机器性能的强弱。Dynamo 的做法是让每台物理机器在环上占多个位置，称为虚拟节点。机器故障时，它的负载分散给许多台，不会全压到一个邻居身上；配置高的机器可以多占几个位置。\n\n位置也不是越多越好。Cassandra 的文档指出，一台机器的令牌越多，与它互为副本的机器就越多，同时坏掉几台时，某段数据变得不可用的概率也越高。\n\n## 边界\n\n一致性哈希只决定数据放在哪里，副本之间怎样保持一致是另一回事，名字里的“一致性”与 CAP 中的一致性没有关系。它也解决不了热点键：同一个键总落在同一个位置，访问量再大也不会自动分摊。\n\n它同样不是唯一的方案。Redis 集群把键空间固定分成 16384 个槽，扩容时按槽迁移。跳跃一致性哈希（jump consistent hash）几乎不占内存，但要求桶按顺序编号，更适合存储分片，不太适合成员随时进出的缓存集群。\n\n## 参考\n\n- [Karger 等：Consistent Hashing and Random Trees](https://www.cs.princeton.edu/courses/archive/fall09/cos518/papers/chash.pdf)\n- [DeCandia 等：Dynamo（SOSP 2007），第 4.2 节](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf)\n- [Apache Cassandra 文档：Dynamo（令牌环与虚拟节点）](https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html)\n- [Lamping 与 Veach：A Fast, Minimal Memory, Consistent Hash Algorithm](https://arxiv.org/abs/1406.2294)",
   "status": "active",
   "origin": "ai_draft",
-  "last_reviewed": "2026-09-05",
+  "last_reviewed": "2026-12-28",
   "importance": 5,
   "abstraction_level": "theoretical",
   "popular": 48

@@ -100,11 +100,12 @@
     }
   ],
   "summary": "用组件与状态描述 UI 的前端库，差分更新页面。",
+  "description": "React 是用来构建用户界面的 JavaScript 库。开发者把界面拆成组件，写明“在某个状态下界面应该长什么样”，状态变化后由 React 去更新网页。\n\n没有这类工具时，程序要逐条下命令：找到按钮、改文字、隐藏提示框。交互一多，很容易漏改一处，界面和数据就对不上。React 的写法是声明式的，只描述结果，中间步骤交给库处理。\n\n## 组件、属性和状态\n\n组件是一个返回界面描述的函数，通常用 JSX 书写，这是一种在 JavaScript 里写类似 HTML 标记的语法。\n\n```jsx\nfunction Counter({ label }) {\n  const [n, setN] = useState(0);\n  return <button onClick={() => setN(n + 1)}>{label}：{n}</button>;\n}\n```\n\n`label` 是父组件传进来的属性，`n` 是组件自己记住的状态。数据沿组件树从上往下传，子组件要影响上层，就调用上层传下来的函数。\n\n## 一次更新经过什么\n\n更新分为三步：先由初次显示或状态变化触发，再调用组件函数算出新的界面描述，最后把差异提交到 DOM。React 只改动两次渲染之间确实不同的节点，所以重新渲染一个组件，不等于重建整块网页。\n\n这要求组件在渲染时像纯函数一样：输入相同，结果就相同，也不在过程中修改外部数据。发请求、写日志等副作用应放进事件处理函数或 Effect。\n\n组件状态与它在树中的位置绑定。同一位置上的同一种组件会保留状态，列表项则要用稳定的 `key` 标明身份，否则增删后状态可能串到别的项上。\n\n## 库、框架与归属\n\nReact 官方明确称自己为库，不规定路由和数据获取方式。Next.js 等框架在它之上补齐这些部分；React Native 则把同样的组件模型用于手机应用。\n\nReact 由 Facebook（今 Meta）开发并开源。2026 年 2 月起，React、React Native 和 JSX 归独立的 React 基金会所有，该基金会设在 Linux 基金会之下，Meta 是创始成员之一。\n\n## 参考\n\n- [React 文档：Render and Commit](https://react.dev/learn/render-and-commit)\n- [React 文档：Thinking in React](https://react.dev/learn/thinking-in-react)\n- [React 官网：库的定位与框架建议](https://react.dev/)\n- [React 博客：The React Foundation 成立（2026-02-24）](https://react.dev/blog/2026/02/24/the-react-foundation)",
   "importance": 5,
   "popular": 96,
   "official_site": "https://react.dev",
-  "last_reviewed": "2026-08-30",
-  "origin": "curated",
+  "last_reviewed": "2026-12-28",
+  "origin": "ai_draft",
   "status": "active",
   "first_released": "2013-05-29"
 }

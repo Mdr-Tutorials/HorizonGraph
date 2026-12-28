@@ -27,10 +27,11 @@
     }
   ],
   "summary": "Meta 开源的 Node 包管理器。",
+  "description": "Yarn 是 JavaScript 项目的包管理器，与 npm 做同一件事：读取 `package.json`，下载依赖，并保证每个人装到的版本一致。它默认仍从 npm 注册表取包，替换的只是客户端。\n\n2016 年 10 月，Facebook 与 Exponent、Google、Tilde 合作发布了 Yarn。当时 npm 客户端的安装结果会受安装顺序影响，同一个项目在两台机器上可能得到不同的 `node_modules`。Yarn 用锁文件 `yarn.lock` 和确定性的安装算法解决这个问题，同时并行执行操作、利用本地缓存来加快速度，并校验每个包的完整性。\n\n## 不再生成 node_modules\n\n现代版 Yarn 默认采用一种叫 Plug'n'Play（PnP）的安装方式。传统方式要把成千上万个文件铺进 `node_modules`，Node.js 再逐层目录查找。PnP 只生成一个加载器文件，里面记录每个包在缓存中的位置和它可以使用的依赖。\n\n这样安装时要写的文件少得多，还能拦住“幽灵依赖”，也就是代码用到了自己没有声明、只是碰巧被装进来的包。代价是一些默认存在 `node_modules` 目录的工具需要额外适配。遇到兼容问题，可以在配置里把 `nodeLinker` 改成 `node-modules` 或 `pnpm`，换回目录式布局。\n\nYarn 也很重视工作区：一个仓库里放多个相互引用的包，统一安装和执行脚本。\n\n## 先看清是哪一代 Yarn\n\n1.x 版现在称为 Yarn Classic，只做维护。通过 `npm install -g yarn` 装到的仍是 1.x，这是为了不破坏旧的自动化脚本；现代版本要按官网说明安装。两者的配置文件和默认行为都不同。用 Rust 重写的 Yarn 6 截至 2026 年 12 月还是预览版，稳定版是 Yarn 4，官网首页的文档讲的却是前者，查资料时要留意版本。\n\nYarn 虽然诞生于 Facebook，但官方说明它不由 Meta 运营，日常维护由独立的开源团队负责。\n\n## 参考\n\n- [Meta 工程博客：Yarn 发布公告（2016-10-11）](https://engineering.fb.com/2016/10/11/web/yarn-a-new-package-manager-for-javascript/)\n- [Yarn 文档：Yarn Plug'n'Play](https://v4.yarnpkg.com/features/pnp)\n- [Yarn 文档：Node.js linkers](https://v4.yarnpkg.com/features/linkers)\n- [Yarn 文档：Questions & Answers](https://yarnpkg.com/getting-started/qa)",
   "status": "active",
-  "origin": "curated",
+  "origin": "ai_draft",
   "first_released": "2016-10-11",
-  "last_reviewed": "2026-08-30",
+  "last_reviewed": "2026-12-28",
   "importance": 4,
   "popular": 72,
   "official_site": "https://yarnpkg.com"

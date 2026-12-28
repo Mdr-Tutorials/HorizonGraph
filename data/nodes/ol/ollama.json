@@ -22,9 +22,10 @@
     }
   ],
   "summary": "一行命令在本地跑开源大模型，模型管理开箱即用。",
+  "description": "Ollama 是一个在自己电脑上下载、管理和运行大语言模型的工具。安装后执行一条命令，它就会取回模型并打开对话：\n\n```bash\nollama run 模型名称\n```\n\n如果自己动手，需要先找到合适的模型文件，挑选量化版本，再配置推理程序和对话模板。Ollama 把这些步骤收进一套类似软件包管理的流程，用 `ollama pull` 下载，用 `ollama list` 查看，用 `ollama rm` 删除。\n\n## 命令背后\n\nOllama 在后台运行一个本地服务，默认监听 11434 端口。命令行、网页界面和你自己写的程序，都通过它的接口使用模型。它还兼容一部分 OpenAI 接口，许多现成的客户端改一下地址就能连上。\n\n真正执行计算的是推理后端：GGUF 格式的模型由 llama.cpp 运行，在苹果芯片的 Mac 上还有基于 MLX（苹果的机器学习框架）的引擎。所以模型能不能跑、跑多快，仍取决于内存、显存和量化程度，Ollama 并不会降低模型本身的硬件要求。\n\n想固定一套设置，可以写 Modelfile。它用 `FROM` 指定基础模型，用 `PARAMETER` 设置温度、上下文长度等参数，用 `SYSTEM` 写入系统提示，再通过 `ollama create` 生成一个新的本地模型。这只是在打包配置，并没有训练模型。\n\n## 使用时要留意\n\n上下文长度（以词元计，词元是模型读写文字的最小单位）有默认值。截至 2026 年 12 月，官方的上下文长度文档写明默认值随显存而定：不足 24 GiB 时约 4 千个词元，24 到 48 GiB 约 3.2 万，48 GiB 及以上约 25.6 万。显存不多的电脑处理长文档时，如果没有调大，前面的内容可能被截掉，看起来就像模型“忘了”。调大会占用更多内存。\n\n默认情况下，服务只供本机访问。修改 `OLLAMA_HOST` 让其他设备也能连接之前，应先考虑防火墙和身份验证，避免把接口直接暴露到公网。\n\n运行本地模型时，对话内容不会发送给 Ollama；它同时也提供云端模型，那时提示会交由其服务器处理。是否离线，要看选的是哪一种。\n\n它和 LM Studio 的用途相近，后者以图形界面见长。面向大量用户提供服务时，更适合考虑 vLLM 一类为高并发设计的引擎。各个模型的许可证也不相同，商用前需要逐一查看。\n\n## 参考\n\n- [Ollama：GitHub 仓库说明](https://github.com/ollama/ollama)\n- [Ollama 博客：llama.cpp 与 MLX 两种引擎（2026-06-05）](https://ollama.com/blog/improved-performance-and-model-support-with-gguf)\n- [Ollama 文档：Context length](https://docs.ollama.com/context-length)\n- [Ollama 文档：Modelfile Reference](https://docs.ollama.com/modelfile)\n- [Ollama 文档：Local FAQ](https://docs.ollama.com/faq)",
   "status": "active",
   "origin": "ai_draft",
-  "last_reviewed": "2026-09-05",
+  "last_reviewed": "2026-12-28",
   "importance": 4,
   "official_site": "https://ollama.com",
   "first_released": "2023-07-18",

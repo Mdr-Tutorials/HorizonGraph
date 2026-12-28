@@ -55,10 +55,11 @@
     }
   ],
   "summary": "Hopper 架构数据中心 GPU，面向大模型训练与推理。",
+  "description": "H100 是 NVIDIA 在 2022 年 3 月 22 日发布的数据中心 GPU，主要用于训练和运行大型神经网络，也用于科学计算。它是服务器用的加速卡，通常多块一组协同工作，与普通电脑里的游戏显卡定位不同。\n\n它是第一款采用 Hopper 架构的产品。Hopper 是架构的名字，取自计算机科学家格蕾丝·霍珀；H100 是具体的产品。同一架构后来还有 H200，两者计算单元相近，主要差别在更大更快的显存。\n\n## 主要规格\n\n下表来自 NVIDIA 产品页，两列是常见的两种形态：\n\n| 项目 | H100 SXM | H100 NVL |\n| --- | --- | --- |\n| 显存 | 80 GB | 94 GB |\n| 显存带宽 | 3.35 TB/s | 3.9 TB/s |\n| FP64 | 34 TFLOPS | 30 TFLOPS |\n| FP8（计入稀疏） | 3,958 TFLOPS | 3,341 TFLOPS |\n| NVLink | 900 GB/s | 600 GB/s |\n| 最大功耗 | 700 W | 350 至 400 W |\n\nSXM 版要插在专用底板上，互联更快、功耗更高；NVL 版是 PCIe 卡，可以装进普通服务器。查性能数据时要先分清是哪一种，并留意是否按稀疏计算，稀疏加速会让标称数字翻倍。\n\n## 为大模型做的设计\n\nH100 的芯片由台积电以定制的 4N 工艺制造，含 800 亿个晶体管。相比上一代 A100，有几处改动直接针对大模型：\n\n- 张量核心新增 FP8，用 8 位浮点数换取更高的吞吐量。Transformer 引擎会根据数值范围在 FP8 与 FP16 之间选择，以减少精度损失。\n- 改用 HBM3 显存。大模型推理常受显存带宽限制，这一项的影响往往不亚于算力。\n- 第四代 NVLink 让 GPU 之间直接交换数据，不必绕道较慢的 PCIe。\n\n另外，一块 H100 可以用 MIG 功能切成最多 7 个相互隔离的小实例，分给不同用户。\n\n## 使用上的边界\n\n软件上它以 CUDA 平台为主，常见的框架和函数库都通过 CUDA 调用它。显存只有 80 GB，参数很多的模型装不进一块卡，需要量化，或拆到多块卡上，这时服务器内外的互联速度就和单卡算力同样重要。\n\n它的后继架构是 2024 年 3 月发布的 Blackwell。\n\n## 参考\n\n- [NVIDIA：H100 产品页与规格表](https://www.nvidia.com/en-us/data-center/h100/)\n- [NVIDIA 技术博客：Hopper Architecture In-Depth](https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/)\n- [NVIDIA 新闻稿：发布 Hopper 架构（2022-03-22）](https://nvidianews.nvidia.com/news/nvidia-announces-hopper-architecture-the-next-generation-of-accelerated-computing)\n- [NVIDIA：H200 产品页](https://www.nvidia.com/en-us/data-center/h200/)",
   "status": "active",
-  "origin": "curated",
+  "origin": "ai_draft",
   "first_released": "2022-03-22",
-  "last_reviewed": "2026-08-29",
+  "last_reviewed": "2026-12-28",
   "importance": 5,
   "official_site": "https://www.nvidia.com/en-us/data-center/h100/",
   "popular": 85

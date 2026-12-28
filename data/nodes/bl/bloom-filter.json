@@ -31,9 +31,10 @@
     }
   ],
   "summary": "概率型存在性判断，可能误报但绝不漏报。",
+  "description": "布隆过滤器用很少的内存回答“这个元素在不在集合里”。它的答案只有两种：肯定不在，或者可能在。说“不在”时绝对可靠，说“可能在”时有小概率弄错。它由 Burton Bloom 在 1970 年提出。\n\n## 一排比特和几个哈希函数\n\n它的主体是一个长度为 m 的比特数组，初始全为 0，另配 k 个哈希函数。\n\n- **加入元素**：用 k 个函数算出 k 个位置，把这些位置设为 1。\n- **查询元素**：同样算出 k 个位置。只要有一个是 0，这个元素一定没加入过，因为加入时会把它们全部置 1。如果全是 1，就回答“可能在”。\n\n误报来自巧合：这 k 个位置可能是被别的元素陆续置 1 的。它不保存元素本身，所以省空间，也因此无法列出集合里有什么。\n\n## 该用多大\n\n放入 n 个元素后，误报率大约是 (1 − e^(−kn/m))^k。这个估计假设哈希函数足够均匀且相互独立。k 太小，判断依据不足；k 太大，数组很快被填满。最合适的 k 约为 0.69 × m/n，此时大约一半的比特是 1。\n\n换算下来，每个元素分配 10 个比特，误报率大约是 1%，而且与元素本身有多长无关。要注意 n 是设计时预计的数量，实际放入的元素远超预期，误报率会明显上升。\n\n## 用在哪里\n\n它适合放在一次昂贵的操作之前做筛选。Cassandra 把数据存在许多磁盘文件里，读取前先问每个文件的布隆过滤器，回答“肯定不在”的文件就不必打开。误报的后果只是白读一次，结果仍然正确。Cassandra 允许逐表调整误报率，调得越低，占用内存越多。\n\n如果误报会造成实际错误，例如直接据此拒绝用户，就需要在回答“可能在”之后再去查准确的数据。\n\n## 不能删除\n\n把某个元素的 k 个位置改回 0，可能会连带抹掉其他元素的标记，从而漏报，破坏了“说不在就一定不在”的保证。需要删除时，可以把每个比特换成一个小计数器，称为计数布隆过滤器，代价是空间增加。布谷鸟过滤器是另一种支持删除的替代方案。\n\n哈希集合能给出准确答案，也支持删除和遍历，但要存下元素本身。内存够用时，它通常是更简单的选择。\n\n## 参考\n\n- [Broder 与 Mitzenmacher：Network Applications of Bloom Filters: A Survey](https://www.eecs.harvard.edu/~michaelm/postscripts/im2005b.pdf)\n- [Apache Cassandra 文档：Bloom Filters](https://cassandra.apache.org/doc/latest/cassandra/managing/operating/bloom_filters.html)\n- [Redis 文档：Bloom filter](https://redis.io/docs/latest/develop/data-types/probabilistic/bloom-filter/)",
   "status": "active",
   "origin": "ai_draft",
-  "last_reviewed": "2026-09-05",
+  "last_reviewed": "2026-12-28",
   "importance": 5,
   "abstraction_level": "theoretical",
   "popular": 48

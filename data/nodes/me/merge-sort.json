@@ -23,9 +23,10 @@
     }
   ],
   "summary": "稳定的分治排序，外部排序与求逆序对的基础。",
+  "description": "归并排序的做法是：把数组从中间分成两半，各自排好，再把两段有序的数据合成一段。它依靠一个简单的事实：合并两段已经有序的数据很容易，只要不断比较两段的开头，取走较小的那个。数学家冯·诺伊曼（John von Neumann）在 1945 年提出了它，这也是最早为存储程序计算机设计的算法之一。\n\n例如合并 `[2, 5, 9]` 和 `[3, 4, 10]`：先取 2，再取 3、4、5、9，最后剩下 10。每个元素只被搬动一次，所以合并 n 个元素的时间与 n 成正比。拆分一直进行到每段只剩一个元素为止，一共约 log₂ n 层，每层合并总量都是 n，总时间就是 O(n log n)。\n\n## 特点\n\n**时间稳定可预期。** 标准写法的切分点总在正中，与数据内容无关，因此最好、平均、最坏情况都是 O(n log n)。普林斯顿教材给出的比较次数在 ½ n log₂ n 到 n log₂ n 之间。只靠两两比较的排序，最坏情况下无法比 n log n 这个量级更低，归并排序已经达到了这个界限。\n\n**次序稳定。** 遇到相等的元素时先取左边那段的，原来在前的仍然在前。先按时间排好的订单再按城市排一次，同一城市内仍保持时间顺序，靠的就是这个性质。\n\n**需要额外空间。** 对数组排序通常要一块与原数据等大的辅助数组。原地合并的方法存在，但相当复杂。\n\n## 和快速排序怎么选\n\n快速排序平均也是 O(n log n)，几乎不用额外空间，在内存中对数组排序往往更快，但最坏会退化到 O(n²)，而且不稳定。需要稳定性，或者不能接受最坏情况时，归并排序更合适。\n\n归并只按顺序读写数据，这让它适合数据放不进内存的场合：先分批在内存里排好，写成多个有序文件，再把它们合并，这叫外部排序。链表也适合归并，因为合并时只需改动指针。\n\n合并过程还能顺便计数。从右段取走一个元素时，左段剩下的元素都比它大，把这些个数累加起来，就是整个数组的逆序对数量。\n\n它也可以不用递归：先两两合并，再四四合并，逐步扩大。Python 内置排序采用的 Timsort 同样以归并为基础，会先找出数据中已经有序的片段加以利用。\n\n## 参考\n\n- [普林斯顿《Algorithms, 4th Edition》2.2 节：Mergesort](https://algs4.cs.princeton.edu/22mergesort/)\n- [普林斯顿《Algorithms, 4th Edition》2.5 节：稳定性与排序方法选择](https://algs4.cs.princeton.edu/25applications/)\n- [Jeff Erickson《Algorithms》第 1 章：Recursion](https://jeffe.cs.illinois.edu/teaching/algorithms/book/01-recursion.pdf)\n- [Python 文档：排序指南](https://docs.python.org/3/howto/sorting.html)",
   "status": "active",
   "origin": "ai_draft",
-  "last_reviewed": "2026-09-05",
+  "last_reviewed": "2026-12-28",
   "importance": 5,
   "ecosystems": [
     "languages_runtimes"

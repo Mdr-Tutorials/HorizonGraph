@@ -61,9 +61,10 @@
     }
   ],
   "summary": "高性能 Web 服务器与反向代理，兼做负载均衡。",
+  "description": "Nginx（读作 engine x）是一款开源的 Web 服务器，也常用作反向代理、负载均衡器和内容缓存。最初由 Igor Sysoev 编写，第一个公开版本 0.1.0 发布于 2004 年 10 月 4 日，采用两条款 BSD 许可证。\n\n## 为什么能同时应付很多连接\n\n早期常见的 Web 服务器为每个连接分配一个进程或线程。连接一多，内存和切换开销迅速上升，而这些连接大部分时间都在等待网络。Nginx 从设计之初就针对这个被称为 C10K（同时处理一万个连接）的问题。\n\n它运行一个主进程和少数几个工作进程。主进程读取配置、管理工作进程；工作进程真正处理请求，数量通常与 CPU 核数相当。每个工作进程用一个事件循环照看成千上万个连接，哪个连接有动静就处理哪个，在 Linux 上借助 `epoll`，在 FreeBSD 和 macOS 上借助 `kqueue`。\n\n这种结构也让更新配置不必停机。执行 `nginx -s reload` 后，主进程先检查新配置，没有问题就启动新的工作进程，旧进程处理完手上的请求再退出；配置有错则继续使用原来的。\n\n## 一个典型配置\n\n```nginx\nupstream app {\n    server 10.0.0.11:3031;\n    server 10.0.0.12:3031;\n}\nserver {\n    listen 80;\n    location /static/ { root /var/www; }\n    location / {\n        include uwsgi_params;\n        uwsgi_pass app;\n    }\n}\n```\n\n这段内容写在配置文件的 `http` 块里。静态文件由 Nginx 直接从磁盘返回，其余请求轮流转给两台应用服务器。Nginx 自己不执行 PHP 或 Python 代码，要通过 uwsgi、FastCGI 等协议交给后面的程序；后端本身提供 HTTP 服务时，改用 `proxy_pass` 指令。\n\n## 与相近软件的关系\n\nApache HTTP Server 同样是通用 Web 服务器，模块丰富，还支持在目录里放配置文件；HAProxy 专注于代理和负载均衡；Envoy 面向微服务，可以通过接口动态更新配置。Nginx 的配置以文件为主，适合作为网站入口。F5 公司在开源版本之外提供商业发行版和支持。\n\n## 参考\n\n- [nginx 官网](https://nginx.org/en/)\n- [nginx 文档：Beginner’s Guide](https://nginx.org/en/docs/beginners_guide.html)\n- [nginx 1.0 更新记录（含 0.1.0 的发布日期）](https://nginx.org/en/CHANGES-1.0)\n- [The Architecture of Open Source Applications：nginx](https://aosabook.org/en/v2/nginx.html)",
   "status": "active",
   "origin": "ai_draft",
-  "last_reviewed": "2026-09-05",
+  "last_reviewed": "2026-12-28",
   "importance": 5,
   "official_site": "https://nginx.org",
   "first_released": "2004-10-04",

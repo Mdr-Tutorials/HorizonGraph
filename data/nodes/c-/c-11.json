@@ -14,8 +14,8 @@
     "programming-languages"
   ],
   "abstraction_level": "runtime_vm",
-  "origin": "curated",
-  "last_reviewed": "2026-08-29",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-28",
   "relations": [
     {
       "relation_type": "version_of",
@@ -32,6 +32,7 @@
     }
   ],
   "summary": "引入 _Generic、原子操作与可选多线程 API。",
+  "description": "C11 是 C 语言标准的 2011 年修订版，编号 ISO/IEC 9899:2011，取代了 C99。它最重要的变化是第一次在标准里正面处理多线程，此外补上了对齐控制、泛型选择、静态断言等工具，并删除了无法安全使用的 `gets`。\n\n## 多线程终于有了定义\n\n在此之前，C 标准只描述单线程程序。多线程代码能用，靠的是 POSIX 线程等平台接口和编译器各自的约定。C11 加入了内存模型，规定多个线程访问同一数据时哪些结果有保证，不加同步的冲突访问属于未定义行为。\n\n配套工具有三样：`<stdatomic.h>` 提供原子类型和原子操作，`_Thread_local` 声明每个线程各有一份的变量，`<threads.h>` 提供创建线程、互斥锁和条件变量的接口。\n\n```c\n#include <stdatomic.h>\natomic_int hits;          // 多线程可安全累加\n\nvoid on_request(void) { atomic_fetch_add(&hits, 1); }\n```\n\n## 编译期的小工具\n\n- `_Generic` 按表达式的类型在编译时选出一个分支，常用来让一个宏根据参数是 `float` 还是 `double` 调用不同函数。它与 C++ 模板无关，不会生成新代码。\n- `_Static_assert(sizeof(int) == 4, \"...\")` 在编译时检查条件，不满足就报错。\n- `_Alignas` 和 `_Alignof` 控制与查询对齐，`_Noreturn` 标明函数不会返回。\n- 结构体可以包含匿名的结构体或联合成员，访问时少写一层名字。\n\n## “支持 C11”要看细节\n\nC11 把不少内容列为可选。实现可以不提供 `<threads.h>`、原子操作、复数甚至变长数组，后两项在 C99 中本是必需的。程序可以检查 `__STDC_NO_THREADS__`、`__STDC_NO_ATOMICS__`、`__STDC_NO_VLA__` 等宏来判断。边界检查接口（如 `strcpy_s`）同样是可选附件，不能指望处处都有。\n\n编译器支持语言特性，也不代表所用的 C 库提供了线程接口，两者要分别确认。\n\n2018 年出版的 C17 只是合并勘误，没有增加新功能，可以看作 C11 的修正版。\n\n## 参考\n\n- [WG14：N1570，C11 委员会草案](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf)\n- [cppreference：C11](https://en.cppreference.com/w/c/11)\n- [cppreference：C 并发支持库](https://en.cppreference.com/w/c/thread)\n- [GCC 手册：支持的语言标准](https://gcc.gnu.org/onlinedocs/gcc/Standards.html)",
   "status": "active",
   "importance": 4,
   "official_site": "https://www.open-std.org/jtc1/sc22/wg14/",

@@ -32,10 +32,11 @@
     }
   ],
   "summary": "以太坊的栈式虚拟机，智能合约的执行环境。",
+  "description": "以太坊虚拟机（EVM）是以太坊执行智能合约的环境。每个节点都用它运行同样的代码，从同样的初始状态出发，必须得到完全相同的结果，网络才能对账户余额和合约数据保持一致。\n\n开发者通常用 Solidity 等语言写合约，编译成 EVM 字节码后部署到链上。之后有人向合约地址发起交易，各节点便逐条执行其中的指令。同一份字节码可以在任何实现了 EVM 的客户端上运行，与操作系统和处理器无关。\n\n## 结构\n\nEVM 是栈式机器：指令从栈顶取操作数，再把结果压回去。栈最多 1024 项，每项 256 位，这个宽度方便处理哈希值和椭圆曲线运算。除了栈，合约还有几处存放数据的地方：\n\n- 内存：一次调用期间的临时空间，调用结束即清空。\n- 存储：每个合约自己的键值表，长期保存在链上，写入成本很高。\n- 瞬态存储：在同一笔交易内跨调用共享，交易结束后清除。\n\n## Gas 的作用\n\n合约可以写循环，节点却无法事先判断它会不会停下来。EVM 的办法是给每条指令标价，发起交易的人预先设定 Gas 上限，执行时逐步扣减。用完仍没有结束，执行就中止，已做的状态改动全部撤销，但消耗的费用不退。以太坊黄皮书因此称 EVM 为“准图灵完备”：指令集本身足够通用，总计算量却受 Gas 限制。\n\n## 与普通虚拟机的不同\n\n名字虽像，它与 VMware 这类模拟整台电脑的虚拟机不是一回事，更接近 Java 虚拟机：定义一套指令，让程序不依赖具体硬件。不同之处在于，EVM 不允许程序访问网络、文件系统或其他进程，否则各节点可能得到不同结果。合约需要外部信息时，只能由别人通过交易写进链上。\n\nBNB Chain、Polygon、Avalanche C 链等许多网络也采用 EVM，称为“EVM 兼容链”。以太坊的合约和工具大多能直接搬过去使用，但各链的共识机制、手续费和安全程度并不相同，兼容只说明执行环境一致。\n\n## 参考\n\n- [ethereum.org：以太坊虚拟机](https://ethereum.org/developers/docs/evm/)\n- [以太坊黄皮书（Gavin Wood）](https://ethereum.github.io/yellowpaper/paper.pdf)\n- [ethereum.org：Gas 与费用](https://ethereum.org/developers/docs/gas/)\n- [Solidity 文档：智能合约入门（EVM 概述）](https://docs.soliditylang.org/en/latest/introduction-to-smart-contracts.html)",
   "status": "active",
-  "origin": "curated",
+  "origin": "ai_draft",
   "first_released": "2015-07-30",
-  "last_reviewed": "2026-08-30",
+  "last_reviewed": "2026-12-28",
   "importance": 4,
   "popular": 50,
   "official_site": "https://ethereum.org/en/developers/docs/evm/"

@@ -11,8 +11,8 @@
   ],
   "abstraction_level": "runtime_vm",
   "status": "active",
-  "origin": "curated",
-  "last_reviewed": "2026-08-30",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-28",
   "ecosystems": [
     "database-ecosystem"
   ],
@@ -82,6 +82,7 @@
     }
   ],
   "summary": "关系数据库的声明式查询与模式语言，方言林立。",
+  "description": "SQL 是查询和管理关系数据库的语言。使用者说明想要哪些数据，数据库自己决定怎样取。它的理论基础是 Edgar F. Codd 在 1970 年提出的关系模型：数据放在表里，表与表之间靠值相互关联，程序不必知道数据在磁盘上怎么存放。1974 年，IBM 的 Donald Chamberlin 和 Raymond Boyce 发表了 SEQUEL，即 SQL 的前身，希望不熟悉数学符号的人也能查询数据库。\n\n```sql\nSELECT d.name, COUNT(*) AS n\nFROM employee e\nJOIN department d ON d.id = e.dept_id\nWHERE e.active\nGROUP BY d.name\nHAVING COUNT(*) > 5\nORDER BY n DESC;\n```\n\n## 按什么顺序理解一条查询\n\n书写顺序和逻辑顺序不同。上面的查询先由 `FROM` 和 `JOIN` 得到行，`WHERE` 过滤行，`GROUP BY` 分组，`HAVING` 过滤组，然后才计算 `SELECT` 列表，最后排序。明白这一点，就知道为什么 `WHERE` 里不能用 `COUNT(*)`。\n\n实际执行不一定照此进行。优化器会根据统计信息选择索引、连接方式和连接顺序，同一条语句在数据量变化后可能换一种执行计划。没有写 `ORDER BY` 时，结果的顺序没有保证。\n\n除查询外，SQL 还能修改数据、定义表结构、管理权限和事务。\n\n## 容易踩的地方\n\n`NULL` 表示未知，任何普通比较遇到它都得到未知，`x = NULL` 不会成立，应写 `x IS NULL`。\n\n另一处是把用户输入拼进语句。攻击者可以借此改变语句的含义，这就是 SQL 注入，正确做法是使用参数化查询。\n\n## 标准与方言\n\nSQL 由 ISO/IEC 9075 系列标准定义，近期版本是 SQL:2023。各数据库都只实现其中一部分，又各有扩展，分页、日期函数、自增列、字符串拼接的写法常有出入。PostgreSQL 的文档就说明，它以符合标准为目标，但会顾及传统功能，有些语法略有不同。\n\n所以 SQL 指语言，MySQL、PostgreSQL、SQLite 指数据库产品。“会 SQL”还不等于熟悉某个产品的锁、索引和运维。\n\n## 参考\n\n- [Chamberlin 与 Boyce：SEQUEL: A Structured English Query Language（1974）](https://s3.us.cloud-object-storage.appdomain.cloud/res-files/2705-sequel-1974.pdf)\n- [IBM：The relational database](https://www.ibm.com/history/relational-database)\n- [PostgreSQL 文档：SELECT](https://www.postgresql.org/docs/current/sql-select.html)\n- [PostgreSQL 文档：SQL 标准符合情况](https://www.postgresql.org/docs/current/features.html)",
   "importance": 5,
   "popular": 92,
   "official_site": "https://www.iso.org/standard/76583.html",

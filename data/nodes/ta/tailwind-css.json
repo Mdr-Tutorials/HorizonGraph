@@ -32,9 +32,10 @@
     }
   ],
   "summary": "原子化 CSS 工具集，类名组合直接表达样式。",
+  "description": "Tailwind CSS 是一套以“工具类”为核心的 CSS 框架。每个类名只做一件小事，例如 `flex` 设置弹性布局，`p-6` 设置内边距，`text-lg` 设置字号，把它们直接写在 HTML 上就能拼出界面。\n\n```html\n<button class=\"rounded-lg bg-sky-600 px-4 py-2 text-white hover:bg-sky-700 md:px-6\">\n  保存\n</button>\n```\n\n传统写法要先给按钮起个类名，再到另一个文件里写样式。Tailwind 省去了起名和来回切换，改动一个元素的类也只影响这个元素，不用担心牵连别的页面。\n\n## 它和行内样式的区别\n\n看上去这很像 `style=\"...\"`，但有三点不同。行内样式里的每个数值都可以随手写，工具类则从预先定义好的间距、颜色和字号中选取，界面更容易统一。行内样式写不了悬停和聚焦状态，Tailwind 加上 `hover:`、`focus:` 前缀即可。行内样式也用不了媒体查询，Tailwind 用 `md:` 这样的前缀指定从某个屏幕宽度起生效。\n\n颜色、断点等设计取值保存在主题变量中，可以用 `@theme` 增改。新增一个颜色后，对应的背景、文字等工具类会一并出现。\n\n## 为什么有的类不生效\n\nTailwind 在构建时扫描源文件，只为实际出现过的类名生成 CSS，所以最终文件较小。它把源码当纯文本读，不会执行其中的代码。像 `\"bg-\" + color + \"-600\"` 这样拼出来的类名扫描不到，样式也就不会生成。正确做法是写出完整的类名，再用条件选择其中一个。\n\n另外，Tailwind 默认会引入一组基础样式，清除浏览器给标题、列表和边距的默认外观。在旧项目中加入它时，原有页面可能因此变样。\n\n## 适用与代价\n\n类名会变得很长，重复的组合通常靠 React、Vue 等组件封装来消化，不必急着抽成新的 CSS 类。使用者仍需要理解 CSS 的布局和层叠规则，Tailwind 只是换了书写方式。它也不提供现成的按钮或对话框，这与 Bootstrap 之类的组件库不同；想要现成组件，可以搭配 shadcn/ui 等建立在它之上的方案。\n\n## 参考\n\n- [Tailwind CSS 文档：Styling with utility classes](https://tailwindcss.com/docs/styling-with-utility-classes)\n- [Tailwind CSS 文档：Detecting classes in source files](https://tailwindcss.com/docs/detecting-classes-in-source-files)\n- [Tailwind CSS 文档：Theme variables](https://tailwindcss.com/docs/theme)\n- [Tailwind CSS 文档：Preflight](https://tailwindcss.com/docs/preflight)",
   "status": "active",
   "origin": "ai_draft",
-  "last_reviewed": "2026-09-05",
+  "last_reviewed": "2026-12-28",
   "importance": 4,
   "official_site": "https://tailwindcss.com",
   "first_released": "2017-11-01",

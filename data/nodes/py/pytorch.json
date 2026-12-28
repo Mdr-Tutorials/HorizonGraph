@@ -139,11 +139,12 @@
     }
   ],
   "summary": "动态图优先的深度学习框架，研究与生产都在用。",
+  "description": "PyTorch 是一个用 Python 编写和训练神经网络的开源框架。它提供两样基础能力：能在 GPU 上高速运算的张量（多维数组，用法接近 NumPy），以及自动求导。在此之上，再配上网络层、优化器和数据加载等工具。\n\n## 边运行边记录\n\n训练网络需要梯度。PyTorch 的做法是在代码执行时，顺手把每一步运算记录成一张图；调用 `loss.backward()` 后，沿着这张图倒推，把梯度存到各个参数上。下一轮训练会重新记录一张新图。\n\n```python\npred = model(x)\nloss = loss_fn(pred, y)\noptimizer.zero_grad()\nloss.backward()\noptimizer.step()\n```\n\n因为图是随代码生成的，普通的 `if` 和 `for` 可以直接写进模型，出错时也能像调试一般 Python 程序那样逐行查看。这种方式常叫动态图。早期的 TensorFlow 则要先定义好整张图，再放入数据运行。初学者容易漏掉的是 `zero_grad()`：梯度默认会累加，不清零就会把上一轮的结果混进来。\n\n逐行执行灵活，但也让框架看不到全局，不便优化。PyTorch 2 加入的 `torch.compile` 可以把模型中能够处理的部分抓取成图来编译，处理不了的仍按原方式运行。这是可选功能，不改变平时的写法。\n\n## 来历与治理\n\nPyTorch 的名字来自更早的 Torch，后者使用 Lua 语言。开发始于 2016 年，参与者多来自 Torch 社区，其中很大一部分人力和资金来自 Meta（当时名为 Facebook），NVIDIA、Twitter 等公司也有人参与；当年已有测试版，2017 年 1 月正式对外公开。2022 年 9 月，项目转入 Linux 基金会旗下新成立的 PyTorch 基金会，由多家公司共同参与治理，技术决策仍由维护者负责。\n\n## 常见的混淆\n\nPyTorch 是框架，CUDA 是 NVIDIA GPU 的计算平台。安装时要选择与显卡驱动相配的版本，没有 NVIDIA 显卡也可以使用 CPU 版，或者针对其他硬件的版本。\n\nHugging Face Transformers 建立在 PyTorch 之上，提供现成的模型；vLLM 等推理引擎则专门负责高效地对外服务。PyTorch 处在更底层，负责计算和训练。\n\n## 参考\n\n- [Paszke 等：PyTorch 论文（arXiv 1912.01703）](https://arxiv.org/abs/1912.01703)\n- [PyTorch 文档：Autograd mechanics](https://docs.pytorch.org/docs/main/notes/autograd.html)\n- [PyTorch 博客：加入 Linux 基金会（2022-09-12）](https://pytorch.org/blog/PyTorchfoundation/)\n- [PyTorch 博客：PyTorch, a year in](https://pytorch.org/blog/a-year-in/)",
   "importance": 5,
   "popular": 92,
   "official_site": "https://pytorch.org",
-  "last_reviewed": "2026-08-30",
-  "origin": "curated",
+  "last_reviewed": "2026-12-28",
+  "origin": "ai_draft",
   "status": "active",
   "first_released": "2016-09-01"
 }

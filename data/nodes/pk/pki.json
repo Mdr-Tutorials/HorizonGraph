@@ -19,9 +19,10 @@
   ],
   "abstraction_level": "theoretical",
   "summary": "创建、管理、分发、使用、存储和吊销数字证书与管理公钥加密的综合架构体系。",
+  "description": "公钥基础设施（PKI）是一整套让人能放心使用他人公钥的机构、规则和技术。公钥密码允许任何人用公开的钥匙加密消息或验证签名，但留下一个问题：你拿到的这把公钥，真的属于对方吗？如果有人中途把它换成自己的，加密再强也没用。\n\nPKI 的回答是找一个双方都信任的机构作证。这个机构把“某个名字”和“某把公钥”写在同一份文件里并签上名，这份文件就是数字证书。\n\n## 有哪些角色\n\n- 证书颁发机构（CA）：核实申请者身份，签发证书，也负责公布哪些证书已经作废。\n- 注册机构（RA）：可选，代替 CA 做身份核验等管理工作。\n- 证书持有者：例如一个网站，自己保管私钥，对外出示证书。\n- 依赖方：例如浏览器，验证证书后决定是否信任。\n\n## 信任链\n\n浏览器和操作系统里预装了一批根证书，数量有限。根证书的私钥极其重要，通常离线保存，日常签发交给中间 CA。于是网站证书由中间 CA 签名，中间 CA 的证书由根 CA 签名。验证时沿着这条链逐级核对签名、有效期和名称，直到遇到一个本机已经信任的根。\n\n以 Let's Encrypt 为例，申请网站证书时，CA 会让申请者在域名下放置指定的 DNS 记录或网页文件，能做到就证明控制着这个域名。这类证书只说明“你连接的确实是这个域名”，不说明网站经营者是否可信，钓鱼网站同样可以有合法证书。\n\n## 证书提前作废怎么办\n\n私钥泄露或归属变化时，证书要在到期前吊销。常见方法有两种：CA 定期公布证书吊销列表（CRL），或者由客户端通过在线证书状态协议（OCSP）逐张查询。后者会让 CA 得知谁在访问哪个网站，Let's Encrypt 主要出于这一隐私考虑，在 2025 年 8 月停掉了 OCSP 服务，只发布 CRL。\n\n## 和 X.509、TLS 的关系\n\nX.509 规定证书的格式，PKI 是包含签发、分发、验证和吊销的整个体系，TLS 是使用证书建立加密连接的协议。除了网站，企业内部的设备认证、代码签名和邮件加密也会用到 PKI，企业可以自建 CA，只让自己的设备信任它。\n\n## 参考\n\n- [RFC 5280：Internet X.509 PKI Certificate and CRL Profile](https://www.rfc-editor.org/rfc/rfc5280)\n- [Let's Encrypt：How It Works](https://letsencrypt.org/how-it-works/)\n- [Let's Encrypt：Chains of Trust](https://letsencrypt.org/certificates/)\n- [Let's Encrypt：OCSP Service Has Reached End of Life](https://letsencrypt.org/2025/08/06/ocsp-service-has-reached-end-of-life)",
   "status": "active",
   "origin": "ai_draft",
-  "last_reviewed": "2026-10-29",
+  "last_reviewed": "2026-12-28",
   "importance": 5,
   "relations": [
     {

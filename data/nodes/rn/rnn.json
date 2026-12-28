@@ -36,9 +36,10 @@
     }
   ],
   "summary": "引入时间维度隐藏状态循环传递的神经网络，序列数据建模先驱。",
+  "description": "循环神经网络（RNN）是用来处理序列的神经网络，例如文字、语音和传感器读数。它按顺序逐个读取输入，同时维护一份“到目前为止读到了什么”的内部记录，这份记录叫隐藏状态。\n\n普通的前馈网络要求输入长度固定，也不知道先后关系。RNN 的办法是反复使用同一个计算单元：每一步把当前输入和上一步的隐藏状态合在一起，算出新的隐藏状态。最基本的形式可以写成：\n\n```text\nh_t = tanh(W · x_t + U · h_(t-1) + b)\n```\n\nW、U、b 在所有时间步共用，所以句子有 5 个词还是 50 个词，参数数量都一样。\n\n## 能做哪些形状的任务\n\n输入和输出的长度可以灵活搭配。读完整句话再给出一个情感标签，是多对一；看一张图写一句描述，是一对多；机器翻译先读完原文再逐词写译文，是多对多，通常由编码器和解码器两个 RNN 配合完成。如果整段输入事先已知，还可以正着读一遍、倒着读一遍，这叫双向 RNN。\n\n## 记不住远处的内容\n\n训练时要把网络沿时间展开，再让误差逐步往回传。经过许多步连乘，梯度多数情况下会趋近于零，偶尔也会急剧变大。前者让网络学不会相隔很远的联系，后者会让训练崩溃。梯度过大可以靠裁剪解决，也就是超过上限就按比例缩小；梯度消失则促成了 LSTM 和 GRU，它们用门控来决定保留和丢弃哪些信息。日常说的“用 RNN”，很多时候实际指的是这两种变体。\n\n另一个限制是速度。后一步必须等前一步算完，长序列难以充分利用 GPU 的并行能力。Transformer 用自注意力直接连接所有位置，训练时可以同时计算，因此在大规模语言建模中取代了 RNN。\n\nRNN 仍有自己的长处：每来一个新输入，只需更新一份固定大小的状态，内存占用不随历史变长，适合流式处理和资源有限的设备。\n\n名称上有一处要留意。递归神经网络（recursive neural network）按树形结构组合输入，和按时间循环的 RNN 是两类网络，中文资料有时会混用译名。\n\n## 参考\n\n- [Deep Learning 第 10 章：序列建模](https://www.deeplearningbook.org/contents/rnn.html)\n- [Karpathy：The Unreasonable Effectiveness of RNNs](https://karpathy.github.io/2015/05/21/rnn-effectiveness/)\n- [Pascanu 等：训练 RNN 的困难（arXiv 1211.5063）](https://arxiv.org/abs/1211.5063)\n- [PyTorch 文档：torch.nn.RNN](https://docs.pytorch.org/docs/2.8/generated/torch.nn.RNN.html)",
   "status": "active",
-  "origin": "curated",
-  "last_reviewed": "2026-09-07",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-28",
   "importance": 5,
   "abstraction_level": "theoretical",
   "popular": 74

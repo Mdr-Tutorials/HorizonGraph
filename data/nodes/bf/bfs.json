@@ -41,9 +41,10 @@
     }
   ],
   "summary": "逐层扩散的图遍历，无权图最短路的标准解。",
+  "description": "广度优先搜索（BFS）从一个起点出发，先访问所有一步能到的顶点，再访问两步能到的，一圈一圈向外推进，直到没有新的顶点可去。可以把它想成火势蔓延：每过一个时刻，着火的顶点会点燃自己的全部邻居。\n\n## 队列保证按层推进\n\n实现只需要一个先进先出的队列和一组“已访问”标记。起点先入队；每次从队首取出一个顶点，把它还没访问过的邻居标记后放到队尾。先发现的顶点先处理，所以距离为 k 的顶点一定排在距离为 k+1 的顶点前面。\n\n```python\nfrom collections import deque\n\ndef bfs(adj, s):\n    dist = {s: 0}\n    q = deque([s])\n    while q:\n        u = q.popleft()\n        for v in adj[u]:\n            if v not in dist:\n                dist[v] = dist[u] + 1\n                q.append(v)\n    return dist\n```\n\n标记要在入队时就做。如果等到出队才标记，同一个顶点可能被几个邻居重复放进队列。\n\n图用邻接表存储时，每个顶点至多入队一次，每条边至多被查看常数次，时间为 O(V + E)。改用邻接矩阵，找邻居要扫描整行，时间变成 O(V²)。\n\n## 能解决什么\n\n在无权图里，BFS 第一次到达某个顶点所走的路就是边数最少的路，迷宫最少步数、社交网络中的最短关系链都属于这类问题。从每个未访问的顶点各启动一次，还能找出无向图的所有连通分量。\n\n这个最短路结论要求每条边代价相同。边权不同时，边数最少的路未必总代价最小，应改用 Dijkstra 等算法。\n\n深度优先搜索把队列换成栈或递归，会沿一条路走到底再回头。它的时间同样是 O(V + E)，但找到的路径不保证最短。内存方面，BFS 要存下整层等待处理的顶点，图很“宽”时队列会很大；深度优先搜索的开销则随路径深度增长。\n\n## 参考\n\n- [cp-algorithms：Breadth-first search](https://cp-algorithms.com/graph/breadth-first-search.html)\n- [Jeff Erickson《Algorithms》第 5 章：Basic Graph Algorithms](https://jeffe.cs.illinois.edu/teaching/algorithms/book/05-graphs.pdf)\n- [普林斯顿《Algorithms, 4th Edition》4.1 节：Undirected Graphs](https://algs4.cs.princeton.edu/41graph/)",
   "status": "active",
   "origin": "ai_draft",
-  "last_reviewed": "2026-09-05",
+  "last_reviewed": "2026-12-28",
   "importance": 5,
   "ecosystems": [
     "languages_runtimes"

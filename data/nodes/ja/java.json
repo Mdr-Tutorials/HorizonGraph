@@ -11,8 +11,8 @@
   ],
   "abstraction_level": "runtime_vm",
   "status": "active",
-  "origin": "curated",
-  "last_reviewed": "2026-08-30",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-28",
   "ecosystems": [
     "jvm-ecosystem"
   ],
@@ -92,6 +92,7 @@
     }
   ],
   "summary": "运行于 JVM 的静态面向对象语言，企业后端的主力。",
+  "description": "Java 是一门强类型、静态类型的面向对象语言。它的源码通常先编译成与具体处理器无关的字节码，再由 Java 虚拟机（JVM）执行，所以同一份编译结果可以在装有 JVM 的不同系统上运行。\n\n这样设计有历史原因。Java 平台最初要解决的是给联网消费电子设备写软件的问题：设备的硬件各不相同，程序又要经网络安全地送达。字节码和虚拟机正好把程序与硬件隔开。\n\n## 去掉了哪些麻烦\n\nJava 的语法接近 C 和 C++，但拿掉了不少容易出错的部分。对象由垃圾回收器自动回收，没有 `free` 或 `delete`；数组访问会检查下标；没有指针运算；类只能单继承，但可以实现多个接口。许多错误在编译期就会报告，越界和空引用则在运行时抛出异常。\n\n泛型是一处需要理解实现才能用好的特性。`List<String>` 和 `List<Integer>` 在编译时是不同类型，编译后类型参数会被擦除，运行时看到的都是 `List`。所以通常不能写 `x instanceof T`，这也是老代码与泛型代码能够共存的原因。\n\n## 语言、虚拟机与 JDK\n\n这几个词经常混用，其实各有所指：\n\n- Java 语言由《Java 语言规范》定义。\n- JVM 由另一份规范定义，只认识 class 文件，并不知道 Java 语言的存在。Kotlin、Scala 编译成 class 文件，同样能在上面运行。\n- JDK 是包含编译器、虚拟机和标准库的开发工具包。OpenJDK 是开源实现，多家厂商基于它提供各自的发行版。\n\nOracle 从部分版本中选出长期支持版（LTS），Java 8、11、17、21、25 都在其中，许多项目升级时会从中挑选。\n\n## 近年的变化\n\n传统上，一个 Java 线程包装一个操作系统线程，线程一多就很吃资源。JDK 21 正式加入的虚拟线程由 JVM 调度，大量虚拟线程共用少量系统线程，服务端可以继续用“一个请求一个线程”的直白写法。它提高的是大量等待型任务的吞吐，不会让单段计算变快。\n\n另外，JavaScript 与 Java 只是名字相近，是两门无关的语言。\n\n## 参考\n\n- [Oracle：Java 语言规范第 1 章](https://docs.oracle.com/javase/specs/jls/se21/html/jls-1.html)\n- [Oracle：Java 虚拟机规范第 1 章](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-1.html)\n- [OpenJDK：JEP 444 虚拟线程](https://openjdk.org/jeps/444)\n- [Oracle：Java SE 支持路线图](https://www.oracle.com/java/technologies/java-se-support-roadmap.html)",
   "importance": 5,
   "popular": 95,
   "official_site": "https://openjdk.org",

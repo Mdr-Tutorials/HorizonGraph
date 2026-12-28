@@ -37,9 +37,10 @@
     }
   ],
   "summary": "将权限分配给预设角色、再将角色赋予用户的事实标准企业访问控制模型。",
+  "description": "基于角色的访问控制（RBAC）是一种管理权限的办法：先按工作职责定义角色，把权限授给角色，再让用户担任角色。用户能做什么，完全由担任的角色决定。\n\n它解决的是逐人授权的混乱。假设一家公司有几百名员工、几十个系统，如果每个人的权限单独设置，入职要逐项开通，调岗后旧权限常常忘记收回，时间一长没人说得清谁能看什么。改用角色后，调岗就是换一个角色；某类岗位需要新权限时，改一次角色，所有担任者同时生效。\n\n## 模型里有什么\n\nDavid Ferraiolo 和 Rick Kuhn 在 1992 年给出了正式的 RBAC 模型，后来发展为美国国家标准，2012 年修订为 INCITS 359-2012。除了用户、角色、权限三者的对应关系，还有几个常用的扩展：\n\n- 角色层级：高级角色继承低级角色的权限，例如“主管”自动拥有“员工”的权限。\n- 职责分离：互相制约的角色不能由同一人担任，例如提交付款申请的人不能审批付款。\n- 会话：用户登录后可以只激活部分角色，平时不带着管理员权限工作。\n\n角色与用户组看上去相似。组是一批用户的集合，权限仍可以绕过组直接给到个人；RBAC 要求所有权限都通过角色获得。\n\n## 一个实际例子\n\nKubernetes 的授权就用这个模型。`Role` 写明可以对哪些资源做哪些操作，`RoleBinding` 把它授予用户、组或服务账号；作用于整个集群的对应物是 `ClusterRole` 和 `ClusterRoleBinding`。它的权限只能累加，没有“拒绝”规则，因此检查一个账号的权限时，要把它绑定的全部角色合起来看。\n\n## 局限\n\n角色描述的是岗位，不擅长表达具体关系。“医生可以看病历”容易写，“医生只能看自己负责的病人的病历”就难以只用角色说清。如果为每种例外都新建角色，角色数量会迅速失控。\n\n这时可以结合其他模型：基于属性的访问控制（ABAC）按用户、资源和环境的属性判断，基于关系的访问控制（ReBAC）按“谁是这份文档的所有者”之类的关系判断。\n\n## 参考\n\n- [NIST CSRC：Role Based Access Control 项目页](https://csrc.nist.gov/projects/role-based-access-control)\n- [NIST CSRC：RBAC FAQ](https://csrc.nist.gov/projects/role-based-access-control/faqs)\n- [Kubernetes 文档：Using RBAC Authorization](https://kubernetes.io/docs/reference/access-authn-authz/rbac/)",
   "status": "active",
-  "origin": "curated",
-  "last_reviewed": "2026-09-07",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-28",
   "importance": 4,
   "abstraction_level": "theoretical",
   "popular": 67

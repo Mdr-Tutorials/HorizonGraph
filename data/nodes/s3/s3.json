@@ -32,10 +32,11 @@
     }
   ],
   "summary": "对象存储的事实标准，桶与键构成无限容量的持久层。",
+  "description": "Amazon S3（Simple Storage Service）是亚马逊云在 2006 年推出的对象存储服务。用户通过网络接口存取文件，不需要关心硬盘、分区或容量规划，存多少付多少。\n\n它的模型很简单：先建一个桶，再往里放对象。每个对象由键（也就是名字）、内容和一些元数据组成，凭“桶名加键”就能取回。图片、备份、日志、网站静态文件和数据分析用的原始文件，都适合放在这里。\n\n## 它不是文件系统\n\n键 `photos/2026/a.jpg` 看起来像路径，通用桶里却没有真正的目录，斜杠只是名字的一部分，控制台按前缀把它们显示成文件夹。由此带来两个后果：重命名一个“文件夹”，要把里面的每个对象复制一遍再删掉旧的；修改对象时，通常也是整个重新上传，而不是改动其中几个字节。需要频繁随机写入的场景，例如数据库的数据文件，应当用块存储。\n\n## 耐久、可用与一致\n\n标准存储把数据冗余保存在至少三个可用区，设计目标是一年内 99.999999999% 的耐久性和 99.99% 的可用性。前者说的是数据不丢，后者说的是随时能访问，两者差别很大。耐久性也防不住误删和误覆盖，这要靠开启版本控制或另做备份。\n\n2020 年 12 月之前，S3 的部分操作只提供最终一致性，刚写完的短时间内可能读到旧内容。现在对象的读、写、删除和列举操作都是强一致的（桶的配置变更仍是最终一致），网上许多提醒“S3 是最终一致”的文章已经过时。它还支持条件写入，可以要求“键不存在时才写”，避免多个程序互相覆盖。\n\n## 权限与费用\n\n新建的桶默认禁止公开访问。历史上不少数据泄露事件都源于把桶误设为公开，修改这项设置前应确认清楚。费用除了存储量，还包括请求次数和向外传输的流量。不常访问的数据可以转到更便宜的存储类别，但取回时可能另外收费，或需要等待。\n\nS3 的接口已被许多厂商和开源软件采用，所谓“兼容 S3”指的是接口相似，性能、一致性和支持的功能仍要逐一核对。Snowflake 等云上数据系统也把它用作底层存储。\n\n## 参考\n\n- [AWS 文档：什么是 Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html)\n- [AWS 文档：S3 的数据保护与耐久性](https://docs.aws.amazon.com/AmazonS3/latest/userguide/DataDurability.html)\n- [AWS 博客：S3 强一致性更新（2020-12-01）](https://aws.amazon.com/blogs/aws/amazon-s3-update-strong-read-after-write-consistency/)\n- [AWS 文档：用文件夹组织对象](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-folders.html)",
   "importance": 4,
   "official_site": "https://aws.amazon.com/s3/",
-  "last_reviewed": "2026-08-29",
-  "origin": "curated",
+  "last_reviewed": "2026-12-28",
+  "origin": "ai_draft",
   "status": "active",
   "popular": 80
 }

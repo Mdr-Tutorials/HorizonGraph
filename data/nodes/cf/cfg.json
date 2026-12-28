@@ -27,9 +27,10 @@
     }
   ],
   "summary": "以不可分割基本块为节点、控制跳转路径为有向边的程序流拓扑结构，编译优化的基底。",
+  "description": "控制流图把一个函数画成有向图，用来表示执行时可能走过的路线。编译器和代码分析工具拿到的源代码是一行行文字，其中的 `if`、循环和 `return` 会让执行顺序跳来跳去。画成图以后，“从这里接下来可能到哪里”就一目了然。\n\n## 节点和边\n\n图中的节点叫基本块，是一段只能从头进、从尾出的连续指令，中间没有跳转，也没有别处跳进来的入口。执行了第一条，正常情况下就会依次执行完整块。边表示控制可能从一个块转到另一个块。\n\n```c\nint f(int n) {\n    int s = 0;          // A\n    while (n > 0) {     // B\n        s += n;         // C\n        n--;            // C\n    }\n    return s;           // D\n}\n```\n\n这个函数有四个块：A 进入 B；B 判断条件，成立去 C，不成立去 D；C 执行完回到 B。从 C 指回 B 的边形成了环，循环在图上就是这样表现出来的。\n\n划分基本块的办法是找出每块的第一条指令：函数的第一条指令、跳转的目标，以及紧跟在跳转后面的指令。从一个开头到下一个开头之前，就是一块。\n\n## 编译器拿它做什么\n\n许多优化要先回答与路径有关的问题。从入口走不到的块是不可达代码，可以删掉。一个变量当前的值在此后任何路径上都不会再被读取，占用的寄存器就能让出来。如果到达 D 的每条路径都必须经过 B，就说 B 支配 D，识别循环、构造静态单赋值形式（SSA，每个变量在代码中只有一处赋值的中间表示）都要用到支配关系。\n\nLLVM 的中间表示直接采用这种结构：函数由一串基本块组成，每块以跳转或返回这类终结指令收尾。两条路径汇合时，用 phi 指令按照来自哪个前驱块来选值。GCC 也在自己的中间表示之上维护控制流图。软件测试中的分支覆盖率和圈复杂度，同样以这张图为基础。\n\n## 注意两点\n\n图上有的路径实际未必会发生。分析工具通常不知道条件的真假，只能把两边都算作可能，所以结论偏保守。\n\n缩写 CFG 在编译领域还可以指上下文无关文法，那是描述语法的规则，与这里无关。描述函数之间谁调用谁的，则是调用图。\n\n## 参考\n\n- [LLVM 语言参考：函数结构与 phi 指令](https://llvm.org/docs/LangRef.html)\n- [GCC Internals：Control Flow Graph](https://gcc.gnu.org/onlinedocs/gccint/Control-Flow.html)\n- [康奈尔 CS 6120：Global Analysis & SSA](https://www.cs.cornell.edu/courses/cs6120/2020fa/lesson/5/)\n- [NIST SP 500-235：Structured Testing（圈复杂度与分支覆盖）](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication500-235.pdf)",
   "status": "active",
-  "origin": "curated",
-  "last_reviewed": "2026-09-08",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-28",
   "importance": 4,
   "abstraction_level": "kernel_os",
   "popular": 67

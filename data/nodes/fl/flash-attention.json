@@ -38,9 +38,10 @@
     }
   ],
   "summary": "利用 SRAM 分块平铺消除 HBM 读写瓶颈的 IO 感知精确注意力算子实现。",
+  "description": "FlashAttention 是一种在 GPU 上计算注意力的算法，也是实现它的开源库。它得到的结果与标准注意力相同，但速度更快，占用的显存更少。最初的论文由 Tri Dao 等人在 2022 年发布。\n\n## 瓶颈在搬数据\n\n标准做法会先算出一张注意力分数表，记录每两个词元（模型处理文本的最小单位）之间的关系。文本有 N 个词元，表就有 N × N 格。这张表要写进显存，再读出来做归一化，然后与值向量相乘。\n\nGPU 里有两类存储：显存（HBM）容量大但相对慢，芯片内的 SRAM 很快却很小。处理长文本时，计算单元经常在等数据从显存搬来。论文认为，此前许多近似注意力方法减少了计算次数，却没有明显缩短实际用时，原因之一就是忽略了这种读写开销。\n\nFlashAttention 把大表切成小块，每次只把一块所需的数据搬进 SRAM，在里面一口气完成打分、归一化和汇总，再把累积结果写回。完整的 N × N 表从头到尾不必存进显存。反向传播需要中间值时，就按块重新算一遍，多做一点计算，换来少得多的读写。\n\n于是，额外显存从随长度平方增长变为线性增长。计算量本身仍是平方级的，长度翻倍，运算次数依旧大约变成四倍。\n\n## 后续版本与使用方式\n\nFlashAttention-2 改进了 GPU 内部的分工，论文报告速度约为第一版的两倍。FlashAttention-3 针对 NVIDIA 的 Hopper 架构（如 H100）优化，FlashAttention-4 则同时面向 Hopper 和更新的 Blackwell 架构（如 B200）。\n\n多数人不必直接安装这个库。PyTorch 的 `scaled_dot_product_attention` 函数内置了 FlashAttention-2 的实现，条件合适时可以自动选用。单独安装官方库则要满足硬件要求，主要面向较新的 NVIDIA GPU；在 AMD GPU 上可以通过 ROCm 使用，提供的是 FlashAttention-2 的实现。\n\n## 不要和这些混淆\n\n稀疏注意力、线性注意力会改变计算内容，结果是近似的；FlashAttention 只改变计算顺序，除了浮点舍入的细微差别，输出不变。KV 缓存省的是生成文字时的重复计算，PagedAttention 管的是缓存怎样存放。三者解决的问题不同，可以一起使用。偶尔能见到“闪存注意力”的译名，容易误导，它利用的是 HBM 和 SRAM，与闪存硬件无关。\n\n## 参考\n\n- [Dao 等：FlashAttention 论文（arXiv 2205.14135）](https://arxiv.org/abs/2205.14135)\n- [Dao：FlashAttention-2 论文（arXiv 2307.08691）](https://arxiv.org/abs/2307.08691)\n- [FlashAttention：GitHub 仓库说明](https://github.com/Dao-AILab/flash-attention)\n- [PyTorch 文档：scaled_dot_product_attention](https://docs.pytorch.org/docs/2.16/generated/torch.nn.functional.scaled_dot_product_attention.html)",
   "status": "active",
-  "origin": "curated",
-  "last_reviewed": "2026-09-07",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-28",
   "importance": 4,
   "popular": 68
 }

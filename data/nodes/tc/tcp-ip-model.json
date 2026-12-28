@@ -25,10 +25,11 @@
     }
   ],
   "summary": "定义网络接口层、网际层、传输层与应用层的四层互联网分层协议通信参考模型。",
+  "description": "TCP/IP 模型描述的是互联网实际采用的分层方式。1989 年的 RFC 1122 规定联网主机必须实现哪些协议，它把协议分成四层，今天常说的“四层模型”就与它一致。\n\n| 层 | 负责什么 | 例子 |\n| --- | --- | --- |\n| 应用层 | 应用之间的消息格式与含义 | HTTP、DNS、SMTP |\n| 传输层 | 为应用提供端到端通信 | TCP、UDP |\n| 网际层 | 把数据报从源主机送到目的主机 | IP、ICMP |\n| 链路层 | 在直接相连的网络上收发数据 | 以太网、Wi-Fi |\n\n中文教材常把最下面一层叫作网络接口层。也有教材把它拆成数据链路层和物理层，得到五层模型，这只是为了讲解方便。\n\n## 数据怎样一层层包起来\n\n浏览器发出一个 HTTP 请求时，TCP 把它切成报文段并加上端口号和序号，IP 再加上源地址和目的地址，链路层最后加上只在本段链路有效的帧头。沿途的路由器只拆到网际层，看完目的 IP 就重新封装送往下一跳；里面的 TCP 和 HTTP 内容到了目的主机才被处理。\n\n## 设计上的取舍\n\nIP 只提供尽力而为的数据报服务，可能丢失、重复或乱序。保证可靠传输所需的状态放在两端主机上，不放在网络中间。RFC 1122 解释了这样做的好处：中间设备坏掉时，只要还有别的路可走，连接就不会因此丢失状态。\n\n另一个特点是中间窄、两头宽：上面可以是任何应用，下面可以是任何介质，中间都经过 IP，只要能对接 IP 就能互通。新的链路技术出现时，应用不需要改写。\n\n## 与 OSI 模型的关系\n\nOSI 有七层，是一套先画好的参考框架；TCP/IP 的分层则来自已经在运行的协议。两者大致可以对应：TCP/IP 的应用层合并了 OSI 上面几层的功能，链路层覆盖下面两层。OSI 配套的协议没有普及，但它的编号留在了日常用语里，所以人们会用“三层”“七层”来谈论运行着 TCP/IP 的网络。\n\n## 参考\n\n- [RFC 1122：互联网主机要求，通信层](https://www.rfc-editor.org/rfc/rfc1122.html)\n- [RFC 791：网际协议](https://www.rfc-editor.org/rfc/rfc791.html)\n- [RFC 9293：传输控制协议](https://www.rfc-editor.org/rfc/rfc9293.html)\n- [IEEE Spectrum：OSI: The Internet That Wasn’t](https://spectrum.ieee.org/osi-the-internet-that-wasnt)",
   "importance": 5,
   "status": "active",
-  "origin": "curated",
-  "last_reviewed": "2026-09-08",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-28",
   "abstraction_level": "kernel_os",
   "popular": 84
 }

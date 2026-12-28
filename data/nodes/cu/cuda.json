@@ -73,11 +73,12 @@
     }
   ],
   "summary": "NVIDIA GPU 的并行计算平台与编程模型。",
+  "description": "CUDA 是 NVIDIA 为自家 GPU 提供的并行计算平台和编程模型，让开发者能用 C++ 等语言直接写在 GPU 上运行的通用程序。NVIDIA 在 2006 年推出它，工具包 1.0 版于 2007 年 6 月发布。\n\n在此之前，想借 GPU 做科学计算，得把问题伪装成画三角形和贴纹理，通过图形接口提交。CUDA 绕开了图形接口，把 GPU 当作一台擅长大批量重复计算的处理器来用。\n\n## 程序怎样跑起来\n\nCUDA 假定系统里既有 CPU 又有 GPU。程序总是从 CPU（称为主机）开始执行，由它把数据复制到 GPU（称为设备）的显存，再启动一个叫“内核”的函数。这里的内核和操作系统内核无关，指的是要在 GPU 上执行的那段代码。\n\n```cpp\n__global__ void add(const float* a, const float* b, float* c, int n) {\n  int i = blockIdx.x * blockDim.x + threadIdx.x;\n  if (i < n) c[i] = a[i] + b[i];\n}\n```\n\n启动一次内核会产生大量线程，常常数以百万计，每个线程根据自己的编号处理一小份数据。线程先组成线程块，线程块再组成网格；块内每 32 个线程为一组，称为 warp，执行同一条指令、各算各的数据，这种方式叫单指令多线程（SIMT）。如果同一组里的线程走进不同的分支，就要分头执行，效率会下降。\n\n## 平台由哪些部分组成\n\nCUDA 这个名字涵盖好几层东西：语言扩展和编译器 nvcc、运行时接口、线性代数和深度学习等现成的函数库、性能分析工具，以及显卡驱动。工具包和驱动是两个独立的软件，装环境时要核对两者的版本是否匹配。编译的中间产物叫 PTX，是一套虚拟指令集，驱动可以再把它翻译成具体型号的机器码，旧程序因此有机会在新 GPU 上运行。\n\n多数人并不直接写内核，而是通过 PyTorch 等框架间接使用这些库。\n\n## 和相近事物的区别\n\nCUDA 只面向 NVIDIA 的 GPU。OpenCL 是 Khronos 维护的跨厂商开放标准，AMD 的 ROCm 则是对应 AMD GPU 的软件栈，其中的 HIP 接口写法与 CUDA 相近，方便移植。另外，“CUDA 核心”是硬件规格里对运算单元的叫法，与软件平台不是一回事。\n\n## 参考\n\n- [NVIDIA：CUDA Programming Guide，Introduction](https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/introduction.html)\n- [NVIDIA：CUDA Programming Guide，Programming Model](https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/programming-model.html)\n- [NVIDIA：CUDA Programming Guide，The CUDA Platform](https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/cuda-platform.html)\n- [NVIDIA：CUDA Toolkit 历史版本与发布时间](https://developer.nvidia.com/cuda-toolkit-archive)",
   "importance": 5,
   "popular": 78,
   "official_site": "https://developer.nvidia.com/cuda-zone",
-  "last_reviewed": "2026-08-30",
-  "origin": "curated",
+  "last_reviewed": "2026-12-28",
+  "origin": "ai_draft",
   "status": "active",
   "first_released": "2007-06-23"
 }

@@ -36,9 +36,10 @@
     }
   ],
   "summary": "轻量数据交换格式，API 载荷与配置的事实标准。",
+  "description": "JSON 是一种用文本表示结构化数据的格式，程序之间常用它交换数据。它的写法取自 JavaScript 的对象和数组字面量，但与具体语言无关，几乎所有编程语言都有现成的读写工具。Douglas Crockford 推广了这种格式，并在 2006 年写成 RFC 4627；现行的互联网标准是 RFC 8259。\n\n```json\n{\n  \"id\": 42,\n  \"name\": \"小林\",\n  \"tags\": [\"admin\", \"ops\"],\n  \"manager\": null\n}\n```\n\n全部语法只有两种容器和四类简单值：对象是名称与值的集合，数组是有序的值；简单值是字符串、数字、布尔值和 `null`。规则少，解析器就容易写对，这是它流行的重要原因。\n\n## 看着像 JavaScript，规则更严\n\n名称必须用双引号，末尾不能多逗号，不能写注释，也没有日期、`undefined` 或函数。所以带注释的 `tsconfig.json` 严格说并不是标准 JSON，而是工具自己支持的扩展。\n\n解析时应使用 `JSON.parse` 之类的专用函数。早年有人用 `eval` 直接执行收到的文本，这等于允许对方运行任意代码，标准文件专门指出了这一风险。\n\n## 容易出错的细节\n\n- 数字：语法不限制大小和精度，但许多程序按双精度浮点数读取，超过 2^53 的整数可能失真。数据库里的长 ID 最好作为字符串传输。\n- 重名：同一对象里的名称应当唯一。出现重复时，不同解析器的处理可能不同，有的取最后一个，有的报错。\n- 编码：只要不是在封闭系统内部交换，就必须使用 UTF-8。\n- 顺序：不应依赖对象成员的先后，需要顺序就用数组。\n\nJSON 本身只规定语法，不说明“年龄必须是正整数”。这类约束要靠 JSON Schema 或业务代码检查。\n\n## 与其他格式怎么选\n\nXML 有标签和属性，适合夹杂标记的文档。YAML 允许注释，更便于人工编写配置。Protocol Buffers 先定义结构，再编码成紧凑的二进制，体积小、速度快，但不能直接阅读。需要通用、易调试的接口时，JSON 通常是省事的选择。\n\n## 参考\n\n- [IETF：RFC 8259，JSON 数据交换格式](https://www.rfc-editor.org/rfc/rfc8259)\n- [json.org：Introducing JSON](https://www.json.org/json-en.html)\n- [IETF：RFC 4627（已废止的首个 RFC）](https://www.rfc-editor.org/rfc/rfc4627)",
   "status": "active",
   "origin": "ai_draft",
-  "last_reviewed": "2026-10-26",
+  "last_reviewed": "2026-12-28",
   "importance": 5,
   "official_site": "https://www.json.org",
   "first_released": "2001-04-01",

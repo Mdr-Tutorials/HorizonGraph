@@ -26,9 +26,10 @@
     }
   ],
   "summary": "编译时框架，无虚拟 DOM，构建期消掉运行时开销。",
+  "description": "Svelte 是一个以编译器为核心的前端框架。开发者用接近普通 HTML、CSS 和 JavaScript 的语法写组件，Svelte 在构建时把它们翻译成直接操作网页节点的 JavaScript。\n\nReact 和 Vue 会在浏览器里维护一棵虚拟 DOM，更新时先生成新的界面描述，再与旧的比较，找出要改的地方。Svelte 的作者 Rich Harris 认为这份比较工作可以省掉：编译器读过组件源码，已经知道哪个变量影响哪个节点，直接生成对应的更新代码就行。\n\n## 组件长什么样\n\n```svelte\n<script>\n  let count = $state(0);\n</script>\n\n<button onclick={() => count++}>点了 {count} 次</button>\n\n<style>\n  button { font-size: 2em; }\n</style>\n```\n\n脚本、结构和样式写在同一个 `.svelte` 文件里，样式默认只作用于本组件。`$state` 这类以 `$` 开头的写法叫符文（rune），是给编译器看的关键字，用来标明哪些数据是响应式的。符文从 Svelte 5 开始出现，此前的版本靠编译器识别普通的 `let` 声明和 `$:` 标签，所以新旧教程的代码差别较大。\n\n## “没有运行时”要打个折扣\n\nSvelte 早期以“消失的框架”为卖点，意思是用户不必下载一大套框架代码。这个说法不能按字面理解：编译结果仍会引用一些共用的辅助函数。Svelte 5 还在底层使用信号来追踪依赖，让大列表中改动一项时不必让其他项失效，只是信号被编译器藏了起来，开发者不直接接触。\n\n实际项目里的体积和速度还取决于组件数量与写法，不宜只凭架构下结论。\n\n## Svelte 与 SvelteKit\n\nSvelte 只负责组件。需要路由、服务端渲染、预加载和构建优化时，使用官方的应用框架 SvelteKit。两者的关系相当于 React 与 Next.js、Vue 与 Nuxt。\n\n## 参考\n\n- [Svelte 文档：Overview](https://svelte.dev/docs/svelte/overview)\n- [Svelte 博客：Virtual DOM is pure overhead](https://svelte.dev/blog/virtual-dom-is-pure-overhead)\n- [Svelte 博客：Introducing runes](https://svelte.dev/blog/runes)\n- [SvelteKit 文档：Introduction](https://svelte.dev/docs/kit/introduction)",
   "status": "active",
   "origin": "ai_draft",
-  "last_reviewed": "2026-09-05",
+  "last_reviewed": "2026-12-28",
   "importance": 4,
   "official_site": "https://svelte.dev",
   "first_released": "2016-11-26",

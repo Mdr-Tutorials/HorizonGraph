@@ -17,9 +17,10 @@
     "systems-programming"
   ],
   "summary": "函数或算法直接或间接调用自身以将大问题分解为同结构小问题的计算求解范式。",
+  "description": "递归是让一个函数在自己的定义里调用自己，用来处理“大问题里套着同样的小问题”的情形。文件夹就是现成的例子：要统计一个文件夹的总大小，把里面的文件加起来，遇到子文件夹，就用同样的办法统计它。\n\n## 两个必要部分\n\n```python\ndef total_size(folder):\n    size = 0\n    for item in folder.items:\n        if item.is_folder:\n            size += total_size(item)   # 同样的问题，规模更小\n        else:\n            size += item.size          # 可以直接得出\n    return size\n```\n\n写递归要保证两点：有能直接给出答案的情形（基准情形），每次调用都朝它靠近。缺了任何一点，函数就会无休止地调用下去。\n\n理解递归时不必在脑中把每一层都展开。Jeff Erickson 在教材里建议，想象有人会替你解决那些更小的问题，自己只管两件事：怎样把问题变小，怎样用小问题的答案拼出大问题的答案。这和数学归纳法的道理是一样的。\n\n## 代价\n\n每次调用都要在调用栈上留一块空间，记住返回后从哪里继续。递归层数太深会耗尽栈空间，Python 解释器因此设有递归深度上限，超过就抛出异常。\n\n如果函数的最后一步就是调用自己，返回后没有别的事要做，这叫尾递归。有些语言会把它当作循环执行，不再占用新的栈空间，Scheme 的语言标准就要求这样做；最常用的 Python 解释器 CPython 目前没有这项优化。\n\n另一种代价是重复计算。按定义写斐波那契数 f(n) = f(n−1) + f(n−2)，同一个值会被算很多次，调用次数随 n 指数增长。把结果记下来再用，或改为自底向上计算，就成了动态规划。\n\n## 和相关概念的区别\n\n任何递归都能改写成循环加一个自己维护的栈。处理树、嵌套语法、目录这类层层相套的数据，递归往往更清楚；只是重复固定次数的事，用循环更直接。\n\n分治是一种算法思路，要求把问题拆成互相独立的几块再合并，通常用递归来写。递归的范围更广，每次只把问题缩小一点也算，例如逐个处理链表的节点。\n\n## 参考\n\n- [Jeff Erickson《Algorithms》第 1 章：Recursion](https://jeffe.cs.illinois.edu/teaching/algorithms/book/01-recursion.pdf)\n- [《计算机程序的构造和解释》第二版 1.2 节：过程与其产生的计算过程](https://web.mit.edu/6.001/6.037/sicp.pdf)\n- [Python 文档：sys.getrecursionlimit](https://docs.python.org/3/library/sys.html)\n- [Python 3.14 更新说明：CPython 未实现 Python 函数的尾调用优化](https://docs.python.org/3/whatsnew/3.14.html)",
   "status": "active",
   "origin": "ai_draft",
-  "last_reviewed": "2026-10-29",
+  "last_reviewed": "2026-12-28",
   "importance": 4,
   "relations": [
     {

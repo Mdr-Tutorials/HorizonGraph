@@ -15,8 +15,8 @@
     "programming-languages"
   ],
   "abstraction_level": "runtime_vm",
-  "origin": "curated",
-  "last_reviewed": "2026-08-29",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-28",
   "relations": [
     {
       "relation_type": "version_of",
@@ -43,6 +43,7 @@
     }
   ],
   "summary": "现代 C++ 起点：移动语义、lambda、auto 与线程库。",
+  "description": "C++11 是 C++ 标准的 2011 年版本，2011 年 8 月获 ISO 批准。开发时它叫 C++0x，因为原本预计在 2010 年前完成。它与上一版 C++03 相隔八年，改动之大让 Bjarne Stroustrup 说它“感觉像一门新语言”。今天说的“现代 C++”大多从这一版算起。\n\n## 资源可以转移，不必复制\n\n以往把装满数据的 `vector` 放进另一个容器，要整份复制。C++11 引入右值引用 `T&&` 和移动语义：来源是临时对象，或者程序员明确表示不再需要它时，直接接管它的内存即可。`std::unique_ptr` 借此表示独占的所有权，只能移动不能复制；`std::shared_ptr` 用引用计数表示共享。日常代码由此很少需要手写 `delete`。\n\n`std::move` 的名字容易误导：它只把对象标记为“可以搬走”，真正的转移发生在随后的移动构造或移动赋值中。\n\n## 写起来更短\n\n```cpp\nstd::vector<int> v{3, 1, 2};\nstd::sort(v.begin(), v.end(), [](int a, int b) { return a > b; });\nfor (auto x : v) std::cout << x << '\\n';\n```\n\n短短三行用到了花括号初始化、lambda（就地定义的函数对象）、范围 `for` 和 `auto` 类型推断。此外还有：\n\n- `nullptr`，取代含义模糊的 `0` 和 `NULL`；\n- `constexpr`，让函数可以在编译期求值；\n- `enum class`，枚举值不再隐式变成整数；\n- `override`、`= default`、`= delete`，把类的意图写清楚；\n- 变参模板，可接受任意多个模板参数。\n\n## 多线程进入标准\n\nC++11 规定了内存模型，说明线程之间怎样算同步、什么情况构成数据竞争。标准库随之加入 `std::thread`、`std::mutex`、`std::atomic`、`std::future`，还有 `thread_local` 变量。\n\n标准库另外增加了 `unordered_map`、`tuple`、正则表达式、随机数和时间工具，其中许多先在 TR1 技术报告或 Boost 库中试用过。\n\n## 版本与编译器\n\n标准只是文本，GCC、Clang、MSVC 才是实现。GCC 和 Clang 用 `-std=c++11` 之类的选项指定版本，MSVC 的选项写法不同。随后的 C++14 做了小幅补充，如泛型 lambda 和更宽松的 `constexpr`。\n\n## 参考\n\n- [Bjarne Stroustrup：C++11 FAQ](https://www.stroustrup.com/C++11FAQ.html)\n- [cppreference：C++11](https://en.cppreference.com/w/cpp/11)\n- [Stroustrup：Thriving in a Crowded and Changing World: C++ 2006–2020（HOPL）](https://www.stroustrup.com/hopl20main-p5-p-bfc9cd4--final.pdf)",
   "status": "active",
   "importance": 4,
   "official_site": "https://isocpp.org/std/status",

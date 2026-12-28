@@ -33,9 +33,10 @@
     }
   ],
   "summary": "非负权最短路的经典解，贪心加优先队列。",
+  "description": "Dijkstra 算法求解单源最短路：给定一张带权图和一个起点，算出起点到其余各顶点的最短距离，以及对应的走法。边权可以是路程、时间或费用，前提是没有负数。\n\n## 每轮确定一个顶点\n\n算法给每个顶点记一个“暂定距离”，起点为 0，其余为无穷大。之后反复做两件事：\n\n1. 在尚未确定的顶点里取暂定距离最小的 u，把这个值定为它的最终距离。\n2. 检查 u 的每条出边 u→v。如果先到 u 再走这条边比 v 现有的暂定距离短，就更新 v，并记下 v 的前驱是 u。这一步叫松弛。\n\n全部可达顶点确定后，沿前驱往回走就能还原路径。\n\n它之所以敢“取最小的就定下来”，靠的是边权非负：其他路线要到达 u，得先经过某个暂定距离不比它小的顶点，再往后走只会更长或持平。\n\n有负权边时这个理由就不成立了。设 S→A 为 2，S→B 为 3，B→A 为 −2。算法先把 A 定为 2，可是绕道 B 只要 1。允许顶点重新入队的写法，在没有负环时仍能得到正确结果，但最坏情况下要做指数级次数的松弛。所以图中有负权边时，通常改用 Bellman-Ford 算法。\n\n## 复杂度取决于怎样取最小值\n\n设顶点数为 V，边数为 E，边权非负，以下都是最坏情况：\n\n- 每轮线性扫描全部顶点：O(V² + E)，适合边很多的稠密图。\n- 用二叉堆作优先队列：O(E log V)，适合稀疏图，也是最常见的写法。\n- 用斐波那契堆：O(E + V log V)，理论上更好，但实现复杂，常数也大。\n\nEdsger W. Dijkstra 在 1959 年发表的论文只说从候选集合里挑出距离最小的顶点，用二叉堆加速是后来由 Donald Johnson 提出的。\n\n## 和相近算法的关系\n\n如果每条边的长度都相同，优先队列可以换成普通队列，算法就成了广度优先搜索。A* 算法在暂定距离之外，再加上“离终点大约还有多远”的估计，让搜索更偏向目标方向。\n\n## 参考\n\n- [Dijkstra 原始论文：A Note on Two Problems in Connexion with Graphs](https://ir.cwi.nl/pub/9256/9256D.pdf)\n- [Jeff Erickson《Algorithms》第 8 章：Shortest Paths](https://jeffe.cs.illinois.edu/teaching/algorithms/book/08-sssp.pdf)\n- [普林斯顿《Algorithms, 4th Edition》4.4 节：Shortest Paths](https://algs4.cs.princeton.edu/44sp/)\n- [cp-algorithms：稀疏图上的 Dijkstra](https://cp-algorithms.com/graph/dijkstra_sparse.html)",
   "status": "active",
   "origin": "ai_draft",
-  "last_reviewed": "2026-09-05",
+  "last_reviewed": "2026-12-28",
   "importance": 5,
   "abstraction_level": "theoretical",
   "popular": 78

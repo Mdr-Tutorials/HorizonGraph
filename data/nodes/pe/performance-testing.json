@@ -16,9 +16,10 @@
     "software-measurement"
   ],
   "summary": "度量和评估系统在特定工作负载下的响应时间、吞吐量和资源利用率。",
+  "description": "性能测试检验系统在给定条件下有多快、能处理多少请求、消耗多少资源。功能测试关心结果对不对，性能测试关心得到结果的代价，两者互为补充。\n\n## 看哪些指标\n\n- 延迟：一次请求从发出到收到响应的时间。\n- 吞吐量：单位时间内完成的请求数或事务数。\n- 错误率：失败请求所占比例。只看成功请求，会把很快返回的报错漏掉。\n- 资源利用率：CPU、内存、磁盘和网络的占用程度，用来寻找瓶颈。\n\n延迟不要只看平均值。Google 的 SRE 著作举过一个例子：平均延迟 100 毫秒的服务，可能有 1% 的请求要花 5 秒。所以通常用百分位数描述，例如 P95 为 200 毫秒，表示 95% 的请求在 200 毫秒以内完成。\n\n## 它包含哪些测试\n\n性能测试是总称，按施加负载的方式可以分为几种：\n\n| 类型 | 做法 | 想知道什么 |\n| --- | --- | --- |\n| 负载测试 | 预期的访问量 | 日常和高峰是否达标 |\n| 压力测试 | 超出预期的访问量 | 极限附近如何表现 |\n| 尖峰测试 | 短时间内骤增 | 突发流量下能否存活和恢复 |\n| 浸泡测试 | 长时间持续 | 有没有内存泄漏等缓慢恶化 |\n| 断点测试 | 不断增加直到出问题 | 容量上限在哪里 |\n\n也有不涉及并发的性能测试，例如测量网页的加载时间，或者单独测一个函数的耗时。\n\n## 怎样让结果可信\n\n先定下通过标准，例如“P95 不超过 200 毫秒”，否则测完只有一堆数字，无法判断好坏。\n\n测试环境要尽量接近生产环境，尤其是数据量。只有一千行数据的数据库，看不出缺少索引的后果。每次只改动一个因素，并重复多次，避免把偶然波动当成改进。\n\n保留一份基线，也就是正常情况下的测量结果，此后每次改动都与它比较。把较短的性能检查放进持续集成，可以在某次提交让系统变慢时及早发现；完整的大规模测试则在重要发布前进行。\n\n## 参考\n\n- [Microsoft Azure 架构良好的框架：Performance testing](https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/performance-test)\n- [Grafana k6 文档：Load test types](https://grafana.com/docs/k6/latest/testing-guides/test-types/)\n- [Google SRE Book：Monitoring Distributed Systems](https://sre.google/sre-book/monitoring-distributed-systems/)",
   "status": "active",
   "origin": "ai_draft",
-  "last_reviewed": "2026-10-29",
+  "last_reviewed": "2026-12-28",
   "importance": 4,
   "relations": [
     {

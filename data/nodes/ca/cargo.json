@@ -60,9 +60,10 @@
     }
   ],
   "summary": "Rust 官方构建与包管理器。",
+  "description": "Cargo 是 Rust 官方的包管理器和构建工具。它下载依赖、调用编译器、运行测试，也能把写好的库发布到公共仓库 crates.io。日常开发 Rust 时，很少需要直接运行编译器 `rustc`。\n\n单个文件可以用 `rustc hello.rs` 编译，但项目有了多个文件、外部库和编译选项后，手写命令会越来越长，依赖的版本也难以管理。Cargo 用统一的目录约定和两个描述文件解决了这个问题，所以 `cargo build`、`cargo test`、`cargo run` 在几乎所有 Rust 项目里用法相同。\n\n## Cargo.toml 与 Cargo.lock\n\n`Cargo.toml` 由开发者编写，说明项目名称、所用的 Rust 版次和依赖范围：\n\n```toml\n[dependencies]\nregex = \"1.2.3\"\n```\n\n这里的 `\"1.2.3\"` 不是锁死版本，它表示接受 1.2.3 以上、2.0.0 以下的兼容更新。真正选中的版本记录在 `Cargo.lock` 里，由 Cargo 维护，不应手工修改。有了它，换一台机器也能得到同样的依赖。拿不准时，官方建议把锁文件提交到版本控制。\n\n## 依赖怎样合并\n\nCargo 假定各个包遵守语义化版本。几处依赖要求的版本兼容时，会合并成同一个版本；不兼容时，例如一处要 0.7、另一处要 0.8，则允许两份并存。并存的两个版本在编译器看来是不同类型，不能混用，这是某些“类型明明同名却不匹配”的报错来源。\n\n包可以用特性（feature）开关可选功能。同一个依赖在多处启用了不同特性时，Cargo 会取并集，因此特性应当设计成只增加功能。\n\n多个相关的包可以组成工作区，共用一个 `Cargo.lock` 和一个输出目录。需要编译 C 库等额外步骤时，可以在包里放 `build.rs`，Cargo 会在编译这个包之前先运行它。\n\n## 容易混淆的名字\n\n`rustc` 是编译器，Cargo 负责安排怎样调用它。`rustup` 用来安装和切换 Rust 工具链版本，Cargo 随工具链一起装好。crate 是 Rust 的编译单位，包（package）则由一份 `Cargo.toml` 描述，其中可以包含一个或多个 crate。\n\n## 参考\n\n- [Cargo 手册：Why Cargo Exists](https://doc.rust-lang.org/cargo/guide/why-cargo-exists.html)\n- [Cargo 手册：Cargo.toml vs Cargo.lock](https://doc.rust-lang.org/cargo/guide/cargo-toml-vs-cargo-lock.html)\n- [Cargo 手册：Dependency Resolution](https://doc.rust-lang.org/cargo/reference/resolver.html)\n- [Cargo 手册：Build Scripts](https://doc.rust-lang.org/cargo/reference/build-scripts.html)",
   "status": "active",
-  "origin": "curated",
-  "last_reviewed": "2026-08-30",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-28",
   "importance": 4,
   "popular": 66,
   "official_site": "https://doc.rust-lang.org/cargo/",

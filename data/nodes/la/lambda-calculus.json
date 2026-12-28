@@ -37,9 +37,10 @@
     }
   ],
   "summary": "邱奇创立的极简函数定义与替换形式模型，图灵完备，现代函数式语言基石。",
+  "description": "拉姆达演算（λ 演算）是一套极小的符号系统，只用“定义函数”和“把参数代入函数”两件事来描述一切计算。它由逻辑学家 Alonzo Church 在 20 世纪 30 年代提出，当时还没有电子计算机。\n\n## 三种写法，一条规则\n\n合法的式子只有三种：\n\n- 变量，如 `x`；\n- 抽象，`λx. M` 表示一个以 x 为参数、以 M 为结果的函数；\n- 应用，`M N` 表示把函数 M 用在 N 上。\n\n核心的计算规则叫 β 归约：`(λx. M) N` 可以改写成把 M 里由这个 λ 引入的 x 全部换成 N 的结果。比如 `(λx. x x) y` 变成 `y y`。如果 N 里的变量恰好和 M 内部的参数重名，要先给参数改名，免得混在一起。反复改写直到没有可改的地方，剩下的式子叫范式，相当于算出来的结果。\n\n函数每次只收一个参数。需要两个参数时，就让函数返回另一个函数：`λx. λy. M`，这种做法叫柯里化。\n\n## 为什么这样就够用\n\n系统里没有数字、布尔值和循环，但都可以用函数表示。例如规定“数字 2”就是“把某个函数连用两次”，写作 `λf. λx. f (f x)`，加法和乘法便能写成对函数的操作。递归也能办到：不动点组合子（如 Y 组合子）可以让一个没有名字的函数调用自己。\n\n凡是图灵机能算的函数，拉姆达演算也能表示，反过来也一样。两者的差别在视角：图灵机描述一台机器怎样一步步读写纸带，拉姆达演算描述式子怎样被改写。表达能力强的代价是计算可能不停下来，例如 `(λx. x x)(λx. x x)` 改写一步后还是它自己。判断任意两个式子是否相等，也没有通用的算法。\n\nChurch 等人早期想拿它作整个数学的逻辑基础，那些系统后来被发现自相矛盾；专门用来描述计算的部分保留了下来。\n\n## 在编程语言里\n\n各种语言中的匿名函数常叫 lambda 表达式，名字就来自这里。Haskell 这样的纯函数式语言，可以看作加上了类型和便利语法的拉姆达演算。给式子加上类型的版本里，最基本的简单类型演算会禁止 `x x` 这类自我应用，表达能力随之减弱，换来的保证是任何计算都一定会停下。类型系统的研究常以它为基础。\n\n## 参考\n\n- [斯坦福哲学百科：The Lambda Calculus](https://plato.stanford.edu/entries/lambda-calculus/)\n- [斯坦福哲学百科：The Church-Turing Thesis](https://plato.stanford.edu/entries/church-turing/)\n- [Philip Wadler：Monads for functional programming](https://homepages.inf.ed.ac.uk/wadler/papers/marktoberdorf/baastad.pdf)",
   "status": "active",
-  "origin": "curated",
-  "last_reviewed": "2026-09-08",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-28",
   "importance": 5,
   "abstraction_level": "theoretical",
   "popular": 65

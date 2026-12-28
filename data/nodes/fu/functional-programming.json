@@ -62,9 +62,10 @@
     }
   ],
   "summary": "纯函数与不可变数据，用组合代替可变状态。",
+  "description": "函数式编程把程序看成一组函数的组合：数据流进一个函数，产生新的数据，再交给下一个函数。它尽量不去修改已有的变量和对象，也尽量让函数除了返回结果之外不做别的事。\n\n## 纯函数带来的好处\n\n核心概念是纯函数，也就是输出只由输入决定，并且没有副作用的函数。副作用指修改全局变量、写文件、打印到屏幕这类返回值之外的影响。\n\n纯函数好测试，给定输入检查输出即可，不必先布置一套环境。它也好推理：同样的调用总是同样的结果，可以放心缓存、调换次序或分到多个线程执行，不用担心别处偷偷改了数据。\n\n为了少改状态，函数式代码往往返回一份新数据，旧的那份保持不变。循环常被 `map`（逐个变换）、`filter`（筛选）、`reduce`（累积成一个值）代替，它们都接收另一个函数作参数，这类函数叫高阶函数。\n\n```python\norders = [(\"书\", 50), (\"笔\", 5), (\"灯\", 120)]\n\ntotal = 0  # 逐步修改状态\nfor name, price in orders:\n    if price >= 50:\n        total += price\n\ntotal = sum(price for _, price in orders if price >= 50)  # 组合函数\n```\n\n## 副作用放在哪里\n\n程序总要读写外部世界，完全没有副作用就没有用处，区别在于怎样安置它们。Haskell 把带副作用的操作用类型标记出来，和纯计算分开。Python、JavaScript 等语言允许混用，常见做法是让核心逻辑保持纯净，把输入输出留在外围。\n\n代价也存在：频繁生成新数据可能更费内存，有些天然依赖原地修改的算法写起来别扭。\n\n## 和面向对象相比\n\nPython 文档说，函数式可以看作面向对象的对立面：对象把内部状态和修改状态的方法装在一起，函数式则希望状态变化越少越好。实际项目中两者常常并存，例如用对象划分模块，在模块内部用纯函数处理数据。\n\n它的理论源头是拉姆达演算，一套只用函数定义和代入来描述计算的形式系统。\n\n## 参考\n\n- [Python 文档：函数式编程指引](https://docs.python.org/3/howto/functional.html)\n- [Philip Wadler：Monads for functional programming](https://homepages.inf.ed.ac.uk/wadler/papers/marktoberdorf/baastad.pdf)\n- [斯坦福哲学百科：The Lambda Calculus](https://plato.stanford.edu/entries/lambda-calculus/)",
   "status": "active",
   "origin": "ai_draft",
-  "last_reviewed": "2026-09-05",
+  "last_reviewed": "2026-12-28",
   "importance": 5,
   "abstraction_level": "runtime_vm",
   "popular": 78

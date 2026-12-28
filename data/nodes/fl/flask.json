@@ -32,9 +32,10 @@
     }
   ],
   "summary": "微内核 Python Web 框架，按需拼装扩展。",
+  "description": "Flask 是一个很小的 Python Web 框架，负责把网址对应到 Python 函数，并把函数的返回值变成 HTTP 响应。数据库、表单、登录这些功能不在核心里，需要时再选扩展。\n\n最小的应用只有几行：\n\n```python\nfrom flask import Flask\napp = Flask(__name__)\n\n@app.route(\"/\")\ndef hello():\n    return \"Hello\"\n```\n\n`@app.route` 把网址 `/` 和下面的函数绑在一起，用户访问首页时函数就会执行。用 `flask run` 可以在本机启动开发服务器，但它和调试器都不能用于生产环境，正式部署要换成专门的 WSGI 服务器。\n\n## “微”是什么意思\n\n官方文档解释过，“微框架”不表示功能残缺，也不要求整个应用写在一个文件里。它的意思是核心保持简单、可以扩展，不替开发者决定用哪种数据库。\n\nFlask 本身建立在几个独立的库之上：Werkzeug 处理请求、响应和路由，Jinja 渲染 HTML 模板，Click 提供命令行。Jinja 模板会自动转义用户输入，减少脚本注入的风险；如果在函数里自己拼 HTML，就要记得手动转义。\n\n自由也意味着责任。小工具、教学项目和简单接口用 Flask 写起来很快；项目变大后，目录结构、数据库迁移、权限等约定都要团队自己定下来。\n\n## 与 Django、FastAPI 的取舍\n\nDjango 自带 ORM、管理后台和认证，适合想要一整套方案的数据库网站。FastAPI 建立在 ASGI 异步接口之上，借助类型标注校验参数并生成接口文档，更适合写 API。\n\nFlask 是 WSGI 应用，一个工作进程或线程同一时间处理一个请求。它从 2.0 版起允许视图写成 `async def`，但每个请求仍会占住一个工作单元，好处主要在于视图内部可以并发地等待多个外部调用。如果代码以异步为主，官方建议考虑 Quart，它是按 ASGI 标准重新实现的 Flask。\n\n## 参考\n\n- [Flask 文档：Quickstart](https://flask.palletsprojects.com/en/stable/quickstart/)\n- [Flask 文档：Design Decisions in Flask](https://flask.palletsprojects.com/en/stable/design/)\n- [Flask 文档：Using async and await](https://flask.palletsprojects.com/en/stable/async-await/)",
   "status": "active",
   "origin": "ai_draft",
-  "last_reviewed": "2026-09-05",
+  "last_reviewed": "2026-12-28",
   "importance": 4,
   "official_site": "https://flask.palletsprojects.com",
   "first_released": "2010-04-01",

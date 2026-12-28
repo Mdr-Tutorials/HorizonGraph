@@ -72,9 +72,10 @@
     }
   ],
   "summary": "专为大规模数据处理而设计的通用分布式内存批处理与分析计算引擎。",
+  "description": "Apache Spark 是一个在集群上处理大规模数据的计算引擎，用同一套 API 覆盖批处理、SQL 查询、流处理和机器学习。它 2009 年起源于加州大学伯克利分校的 AMPLab，2010 年开源，2013 年进入 Apache 软件基金会。\n\n它最初要解决的是 MapReduce 类系统的短板：每一步都把结果写回磁盘，下一步再读出来。机器学习训练和交互式分析要反复使用同一批数据，时间大半花在读写上。Spark 允许把中间结果留在内存里重复使用，论文测得迭代类任务最多比 Hadoop 快 20 倍。这是特定负载下的结果，不能当作通用结论。\n\n## 怎样执行\n\n用户程序运行在驱动进程里，由它向集群管理器（Spark 自带的独立模式、YARN 或 Kubernetes）申请执行器，再把任务分发过去。数据切成许多分区，每个任务处理一个分区。\n\n`map`、`filter` 这类转换不会立刻计算，只记录要做什么；遇到 `count`、`collect` 这类动作才真正执行。这样 Spark 能看到完整的步骤，把可以连着做的合并在一起。按键分组、连接等操作需要把数据在机器之间重新分配，称为 shuffle，涉及网络和磁盘，常常是作业变慢的原因。\n\n底层抽象是弹性分布式数据集（RDD）：某个分区丢失时，按记录下来的计算步骤重算即可，不必事先复制多份。如今更推荐使用 DataFrame 和 SQL，因为引擎知道数据的列和类型，能够自动优化。\n\n## 常见误解\n\n“内存计算”不表示数据必须全部装进内存。默认情况下，每次执行动作都会重新计算，只有显式调用 `persist` 或 `cache` 才会保留结果，而且可以选择存到磁盘。\n\nSpark 也不负责长期存储，它从 HDFS、S3、数据库等处读取数据，算完再写回去，因此说它“取代 Hadoop”并不准确。它替代的主要是其中的 MapReduce，仍然可以运行在 YARN 上，读写 HDFS。\n\n流处理方面，Structured Streaming 默认把数据流切成一个个小批次处理，端到端延迟可低至约 100 毫秒；如果数据源可以重放、写出端是幂等的，还能做到端到端的精确一次。4.1 版新增的实时模式不必等一个批次结束，延迟可降到毫秒级，但目前只支持一部分有状态运算。Flink 则以逐条处理为基础，对延迟极敏感的场景应当分别评估。数据量单机就能处理时，用 Spark 往往得不偿失，调度和 shuffle 的开销可能超过并行带来的收益。\n\n## 参考\n\n- [Apache Spark：项目历史](https://spark.apache.org/history.html)\n- [Zaharia 等：Resilient Distributed Datasets（NSDI 2012）](https://www.usenix.org/system/files/conference/nsdi12/nsdi12-final138.pdf)\n- [Apache Spark 文档：集群模式概览](https://spark.apache.org/docs/latest/cluster-overview.html)\n- [Apache Spark 文档：Structured Streaming 实时模式（含各执行模式对比）](https://spark.apache.org/docs/latest/streaming/real-time-mode.html)",
   "status": "active",
-  "origin": "curated",
-  "last_reviewed": "2026-09-07",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-28",
   "importance": 5,
   "first_released": "2014-05-30",
   "popular": 80
