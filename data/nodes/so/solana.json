@@ -30,7 +30,8 @@
     },
     {
       "relation_type": "implements",
-      "target_id": "proof-of-history"
+      "target_id": "proof-of-history",
+      "context": "2020 年主网上线至 2026 年 10 月，Solana 以 PoH 为交易排序计时；同月的 Alpenglow 升级以 Votor 共识取代了 PoH 计时。"
     },
     {
       "relation_type": "embeds",
@@ -53,7 +54,7 @@
       "target_id": "blockchain"
     }
   ],
-  "summary": "高吞吐 L1 区块链，用可验证时钟与并行运行时压低确认延迟。",
+  "summary": "高吞吐 L1 区块链，靠并行运行时与快速共识压低确认延迟。",
   "description": "Solana 是一条支持智能合约的公有区块链，主网于 2020 年 3 月上线，最初由 Anatoly Yakovenko 等人创立的 Solana Labs 开发。它的目标是在单条链上直接处理大量交易，用高频出块和并行执行换取低延迟、低费用，而不像以太坊那样把多数交易分流到二层网络。\n\n## 并行执行\n\n以太坊的交易传统上一笔接一笔地执行。Solana 则要求每笔交易事先列出要读写哪些账户，运行时据此判断哪些交易互不相干：只读同一账户的可以同时进行，写同一账户的必须排队。\n\n与此配套的是代码和数据分离。链上程序本身不保存状态，数据放在另外的账户里，执行时传入。所以很多用户争抢同一个账户，例如热门交易池时，并行就发挥不了作用。程序多用 Rust 编写。\n\n## 共识的更替\n\n很多资料把“历史证明”（PoH）称作 Solana 的共识算法，这不准确。PoH 是一条连续计算的哈希链，用来证明时间流逝和事件先后，相当于全网共用的时钟；真正决定哪个区块有效的，是由质押者投票的 Tower BFT。\n\n这套组合如今已被替换。2026 年 10 月 21 日，主网切换到新的共识协议 Alpenglow，其中的 Votor 取代了 Tower BFT 和 PoH 计时。验证者直接互发投票，不再把投票当作交易写进区块：一个区块首轮获得 80% 质押支持即可敲定，否则经过两轮、每轮 60% 也能敲定。设计目标是约 150 毫秒最终确定；节点运营商 stakefish 在 2026 年 12 月实测的中位数约为 0.21 秒，切换前约为 6.9 秒。常见的 12.8 秒，是按早期 400 毫秒一个时隙计算的。区块传播仍使用原来的 Turbine，计划中的替代者 Rotor 尚未启用。阅读 2026 年之前的教程时，要留意这部分内容已经过时。\n\n## 需要知道的取舍\n\n高吞吐量对验证者的硬件和带宽要求较高，运行节点的门槛随之上升。网络在早期也多次中断，例如 2021 年 9 月 14 日，机器人发送的大量交易耗尽了验证者的内存，全网停摆约 17 小时。\n\n宣传中的每秒交易数常取自理论值或测试环境，旧数据还可能把验证者的投票也算作交易，与其他链比较时要先看清统计口径。\n\n## 参考\n\n- [Agave 文档：Solana 运行时](https://docs.anza.xyz/validator/runtime)\n- [Agave 文档：同步与历史证明](https://docs.anza.xyz/consensus/synchronization)\n- [Helius：Alpenglow 共识详解（2026 年 10 月更新）](https://www.helius.dev/blog/alpenglow)\n- [stakefish：Solana after Alpenglow（2026-12-14，链上实测）](https://blog.stake.fish/solana-after-alpenglow-data/)\n- [Helius：Solana 历次中断记录](https://www.helius.dev/blog/solana-outages-complete-history)",
   "status": "active",
   "origin": "ai_draft",

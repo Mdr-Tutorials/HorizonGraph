@@ -17,7 +17,7 @@
   "relations": [
     {
       "relation_type": "is_instance_of",
-      "target_id": "llm"
+      "target_id": "model-family"
     },
     {
       "relation_type": "developed_by",
@@ -57,7 +57,7 @@
       "context": "Stable Diffusion 3 的论文以整流流目标训练文生图模型，早期版本则使用扩散目标。"
     }
   ],
-  "summary": "开源文生图扩散模型族。",
+  "summary": "开放权重的文生图扩散模型族。",
   "description": "Stable Diffusion 是一系列根据文字生成图片的模型，2022 年 8 月由 Stability AI 公开发布。最初的研发由 Runway 的 Patrick Esser 和慕尼黑大学的 Robin Rombach 牵头，沿用了两人此前参与的潜在扩散模型研究。它的模型权重可以下载，在个人显卡上就能运行，因此很快出现了大量微调模型、插件和图形界面。\n\n## 从噪声到图片\n\n扩散模型的训练方法是给图片逐步加噪声，让网络学会猜出加了什么噪声。生成时倒过来，从一团随机噪声开始，一步步去噪，最后得到清晰的图。\n\n直接在像素上反复计算很费资源。Stable Diffusion 依据的潜在扩散论文提出，先把图片压缩到小得多的“潜在空间”再做扩散。早期版本由三部分配合：\n\n- 自编码器：把 512 × 512 的图片压缩成 64 × 64 的潜在表示，最后再还原成图片。\n- 去噪网络：早期采用 U-Net，在潜在空间里反复去噪。\n- 文本编码器：用 CLIP 把提示词转换成向量，通过交叉注意力引导每一步去噪。\n\n所以同一句提示词会因随机起点不同而得到不同的图。固定随机种子和其他设置，才便于复现和微调画面。\n\n## 版本之间差别不小\n\nSDXL 扩大了 U-Net，并增加了第二个文本编码器。Stable Diffusion 3 改用基于 Transformer 的结构，训练方式也换成整流流（一种流匹配方法，让噪声和图片之间的路径尽量走直线），改善了图中文字的拼写和对提示词的理解。为某一代制作的 LoRA 和插件，通常不能直接用于另一代。\n\n## 许可和已知限制\n\n常有人称它为开源模型，更准确的说法是开放权重。早期版本采用 CreativeML OpenRAIL-M 许可证，允许商用，同时列有使用限制。后来的一些模型改用 Stability AI 社区许可证，截至 2026 年 12 月，其官网说明年收入超过 100 万美元的商业使用者需要另购企业许可。使用前应查看具体版本的条款。\n\n早期模型的说明书也写明了短板：训练数据取自 LAION 数据集的英文子集，对其他语言和文化的表现较弱，而且可能带有社会偏见；对训练集中重复出现的图片，存在一定程度的记忆。\n\n它和 Midjourney 的区别主要在交付方式，后者以在线服务为主。它也不是大语言模型，不负责对话和推理。\n\n## 参考\n\n- [Stability AI：Stable Diffusion Public Release](https://stability.ai/news/stable-diffusion-public-release)\n- [Stability AI：Stable Diffusion 发布预告（研发分工）](https://stability.ai/news/stable-diffusion-announcement)\n- [Rombach 等：潜在扩散模型论文（arXiv 2112.10752）](https://arxiv.org/abs/2112.10752)\n- [Hugging Face：Stable Diffusion v1-4 模型说明](https://huggingface.co/CompVis/stable-diffusion-v1-4)\n- [Stability AI：许可证说明](https://stability.ai/license)",
   "status": "active",
   "origin": "ai_draft",

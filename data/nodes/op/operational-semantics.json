@@ -19,7 +19,7 @@
       "target_id": "theoretical-computer-science-concept"
     }
   ],
-  "summary": "通过在抽象机上定义状态迁移转换规则，精确刻画程序每一步执行推演的语义学体系。",
+  "summary": "用一组推导规则规定程序怎样执行，以此定义程序含义的形式语义方法，常见写法有小步和大步两种。",
   "description": "操作语义用“程序怎样一步步执行”来定义程序的含义。它为语言的每种结构写出精确的规则，任何一段程序该如何运行，都能由规则推出来，不必依赖某个编译器的实际表现，也不必揣摩文字说明。\n\n## 规则长什么样\n\n以加法表达式为例，约定从左到右计算，三条规则就够了：\n\n1. 如果 e₁ 能走一步变成 e₁′，那么 e₁ + e₂ 能走一步变成 e₁′ + e₂。\n2. 如果左边已经是数，e₂ 能走一步变成 e₂′，那么整个式子跟着走一步。\n3. 如果两边都是数，就换成它们的和。\n\n于是 (1 + 2) + (3 + 4) → 3 + (3 + 4) → 3 + 7 → 10。有变量和赋值时，在式子旁边再带一份“变量当前取值”的记录，每一步可以同时改变式子和记录。\n\n规则按语法结构逐条给出，因此证明语言的性质时，可以沿着同样的结构做归纳。\n\n## 小步与大步\n\n上面这种每次只走一步的写法叫小步语义。大步语义直接规定“这个式子最终算出什么”，中间过程不出现，写起来更短，也更接近解释器的写法，又叫自然语义。\n\n大步的不足在于，程序没有最终结果时它说不清原因：是陷入无限循环，还是执行到“数字加列表”这样没有规则可用的地方卡住了？小步语义能区分两者，前者永远有下一步，后者停在半途。并发程序也更适合小步，因为几个线程的步骤会交错，中间状态会被别的线程看到。\n\n证明类型系统可靠，通常就建立在小步语义上：通过类型检查的程序，要么已经得到结果，要么还能再走一步，不会卡住。\n\n## 来历与其他语义\n\n更早的做法是定义一台抽象机器来解释程序，例如 Landin 的 SECD 机。Gordon Plotkin 认为这种方式有些绕，1981 年在丹麦奥胡斯讲课时系统地提出了直接写在语法上的规则体系，称为结构化操作语义。\n\n另外两种常见路线是：指称语义把程序对应到一个数学对象，比如从输入到输出的函数；公理语义用执行前后成立的条件来描述程序，便于验证。三者关注点不同，可以对同一门语言并用。\n\n## 参考\n\n- [Plotkin：A Structural Approach to Operational Semantics](https://homepages.inf.ed.ac.uk/gdp/publications/sos_jlap.pdf)\n- [Plotkin：The Origins of Structural Operational Semantics](https://homepages.inf.ed.ac.uk/gdp/publications/Origins_SOS.pdf)\n- [Software Foundations：Small-step Operational Semantics](https://softwarefoundations.cis.upenn.edu/plf-current/Smallstep.html)",
   "status": "active",
   "origin": "ai_draft",

@@ -40,7 +40,7 @@
       "context": "RenderDoc 支持 OpenGL 核心配置文件程序的抓帧与回放，但不提供着色器单步调试。"
     }
   ],
-  "summary": "跨平台图形 API 的老前辈，Vulkan 的前身与基座。",
+  "summary": "Khronos 维护的跨平台图形 API 规范，早于 Vulkan，由驱动代管内存与同步等细节。",
   "description": "OpenGL 是一套跨平台的图形编程接口规范，规定了程序怎样告诉显卡画出二维和三维图像。它由硅谷图形公司（SGI）在自家工作站接口 IRIS GL 的基础上制定，1992 年发布，2006 年起由 Khronos 组织维护。\n\n它只是一份规范，不是某个可以下载的程序。真正干活的代码在显卡驱动里，由各家厂商或 Mesa 这样的开源项目实现。所以同一段 OpenGL 程序在不同显卡上，性能和小毛病可能不一样。\n\n## 画一个三角形要经过什么\n\n程序先把顶点坐标、颜色、纹理图片等数据送进显存，再发出绘制命令。之后数据流过一条渲染管线：顶点着色器算出每个顶点在屏幕上的位置，光栅化把三角形拆成一个个像素大小的片段，片段着色器决定每个片段的颜色，最后经过深度测试等步骤写入帧缓冲。\n\n着色器是运行在 GPU 上的小程序，用 GLSL 语言编写。早期的 OpenGL 没有它，光照和纹理只能在几种固定的功能里选择和配置；引入着色器后，这些环节改由开发者编程决定。\n\n规范把 OpenGL 描述成一台状态机：绑定某个纹理、打开混合之后，这些设定一直有效，直到再次修改。好处是调用简短，坏处是某处忘了恢复状态，毛病可能出现在别处，很难查。\n\n## 版本与分支\n\n3.0 版起，规范把一批老式用法标为过时，之后分成核心模式和兼容模式。网上许多老教程使用 `glBegin` 和 `glEnd` 逐点绘制，在核心模式下已不可用。规范的最新版本是 2017 年的 4.6。\n\nOpenGL ES 是面向手机和嵌入式设备的精简版，网页上的 WebGL 又以它为基础。苹果从 macOS 10.14 起将 OpenGL 列为弃用，改推自家的 Metal。\n\n## 和 Vulkan 的关系\n\nVulkan 同样出自 Khronos，但它是重新设计的接口，并非建立在 OpenGL 之上。OpenGL 由驱动代为管理内存、同步和状态检查；Vulkan 把这些工作交给程序，代码长得多，换来更可控的性能，也更适合用多个线程准备绘制命令。官方文档明确说它不是 OpenGL 的直接替代品。学习图形原理、做小工具或科学可视化，OpenGL 上手更快。\n\n## 参考\n\n- [Khronos：OpenGL 4.6 核心模式规范（PDF）](https://registry.khronos.org/OpenGL/specs/gl/glspec46.core.pdf)\n- [Khronos 新闻稿：ARB 移交 OpenGL 规范（2006 年）](https://www.khronos.org/news/press/opengl_arb_to_pass_control_of_opengl_specification_to_khronos_group)\n- [Vulkan 指南：What is Vulkan?](https://docs.vulkan.org/guide/latest/what_is_vulkan.html)\n- [维基百科：OpenGL 的历史与版本](https://en.wikipedia.org/wiki/OpenGL)",
   "status": "active",
   "origin": "ai_draft",

@@ -28,7 +28,7 @@
       "context": "每个单子都是函子，并在映射之外增加了把嵌套计算串接起来的能力。"
     }
   ],
-  "summary": "范畴论在计算中的投影，将纯函数计算与副作用安全封装、串联组合的经典代数抽象。",
+  "summary": "把带附加效果的计算（可能失败、多个结果、状态、输入输出）按统一接口串联的抽象，源自范畴论。",
   "description": "单子（Monad）是函数式编程里的一种通用接口，用来把“带有附加情况的计算”一步接一步地连起来。附加情况可以是可能失败、可能有多个结果、要读写状态，或要与外界交互。\n\n## 它解决的麻烦\n\n假设查用户、查地址、查邮编三步都可能查不到。每一步之后都要判断“上一步有没有结果”，代码很快被判断语句淹没。Haskell 用 `Maybe` 类型表示“有值或没有”，单子把这层判断收进连接步骤的运算符里：\n\n```haskell\nzipOf name = do\n  user <- findUser name\n  addr <- findAddress user\n  findZip addr\n```\n\n任何一步得到 `Nothing`，后面的步骤就不再执行，整体结果也是 `Nothing`。写代码的人只描述正常流程。\n\n## 两个操作和三条规则\n\n一个类型要成为单子，需要提供两个操作：\n\n- `return`（也叫 unit）：把普通值放进这个类型，不附加任何效果。\n- `>>=`（读作 bind）：接收一个带附加情况的值，和一个“拿到里面的值之后做什么”的函数，把两者接起来。\n\n它们还要遵守三条规则。前两条说 `return` 放在开头或结尾都不改变结果，第三条说连续几步怎样加括号都一样。有了这些规则，才能放心地拆分和重组步骤。\n\n不同单子的区别在于 `>>=` 里做了什么：`Maybe` 负责遇空则停，列表负责把每种可能都试一遍，`IO` 负责让输入输出按次序发生。\n\n## 几点澄清\n\n单子本身不等于副作用，列表和 `Maybe` 都没有副作用。它也不会让副作用消失，只是把效果写进类型里，使纯计算和带效果的计算能分得清。\n\n它比函子要求更多。函子只能对里面的值做变换；单子还允许下一步做什么取决于上一步的结果，并能把套了两层的结果压成一层。\n\n这个概念来自范畴论，Moggi 用它描述程序语言的语义，Wadler 随后把它用于组织函数式程序。常被拿来开玩笑的“自函子范畴上的幺半群”其实是范畴论里的严格说法，意思是压平操作满足结合律、`return` 充当单位元。日常使用不需要先学范畴论。\n\n## 参考\n\n- [Philip Wadler：Monads for functional programming](https://homepages.inf.ed.ac.uk/wadler/papers/marktoberdorf/baastad.pdf)\n- [Haskell base 库文档：Control.Monad](https://hackage.haskell.org/package/base/docs/Control-Monad.html)\n- [Haskell Wiki：Typeclassopedia](https://wiki.haskell.org/Typeclassopedia)",
   "status": "active",
   "origin": "ai_draft",

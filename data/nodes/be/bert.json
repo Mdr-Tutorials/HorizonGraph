@@ -55,7 +55,7 @@
       "target_id": "colbert-retrieval-model"
     }
   ],
-  "summary": "基于 Transformer Encoder 的预训练语言模型，开创 NLP 预训练范式。",
+  "summary": "基于 Transformer 编码器的双向预训练语言模型，让预训练加微调成为 NLP 常用做法。",
   "description": "BERT 是 Google 研究人员在 2018 年发布的语言模型，名字是“来自 Transformer 的双向编码器表示”的英文缩写。它主要用来理解文字，例如判断情感、匹配问题与答案、找出人名地名，不擅长像聊天机器人那样连续写作。\n\n## 双向是什么意思\n\n以英文单词 bank 为例，它可以是银行，也可以是河岸，要看上下文才知道。较早的词向量给每个词一个固定表示，分不出这种差别；从左往右预测的语言模型只能看到前文。BERT 使用 Transformer 的编码器部分，每个词都能同时参考左右两侧。\n\n这带来一个训练上的难题：如果模型能看到整句话，让它预测其中的词就等于直接给了答案。BERT 的办法是做完形填空。它随机选出 15% 的位置，其中大部分换成特殊标记 `[MASK]`，再让模型猜原来的词。这叫掩码语言建模，只需要普通文本，不必人工标注。原版还有第二项练习，判断两句话在原文中是否前后相连。\n\n## 先预训练，再微调\n\n预训练完成后，针对具体任务通常只需加一个输出层，再用较少的标注数据微调整个模型。论文在 11 项自然语言处理任务上刷新了当时的最好成绩，这种“一个底座、多种任务”的做法随后流行开来。Google 公开了代码和预训练权重，后来还把 BERT 用于搜索，帮助理解查询中介词等细微的含义。\n\n先预训练语言表示、再用于下游任务的思路并非由 BERT 首创：ELMo 把预训练得到的表示当作额外特征接入各任务自己的模型，ULMFiT 和第一代 GPT 则已经采用预训练加整体微调。BERT 的特别之处在于把深层双向编码和掩码任务结合起来。\n\n## 和 GPT 的分工\n\n两者都建立在 Transformer 之上。GPT 使用单向的解码器，天然适合逐词生成；BERT 使用双向编码器，适合给整段文字分类或提取信息。直接取 BERT 的输出当句子向量，效果往往不理想，做语义检索一般要用专门训练过的句向量模型。\n\n大语言模型兴起后，BERT 及其改进版本仍用于分类、检索和重排，主要是因为它们体积小、速度快。\n\n## 参考\n\n- [Devlin 等：BERT 论文（arXiv 1810.04805）](https://arxiv.org/abs/1810.04805)\n- [Reimers、Gurevych：Sentence-BERT 论文（arXiv 1908.10084）](https://arxiv.org/abs/1908.10084)\n- [Google Research：Open Sourcing BERT（2018）](https://research.google/blog/open-sourcing-bert-state-of-the-art-pre-training-for-natural-language-processing/)\n- [Google：Understanding searches better than ever before](https://blog.google/products/search/search-language-understanding-bert/)",
   "status": "active",
   "origin": "ai_draft",

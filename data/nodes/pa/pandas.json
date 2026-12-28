@@ -56,7 +56,7 @@
   "description": "pandas 是 Python 的数据分析库，用来读取、清洗、筛选、汇总和合并表格数据。它的核心是 DataFrame，可以理解成程序里的一张电子表格：每列有名字，不同列可以是不同类型，每行有一个标签。单独的一列叫 Series。\n\n项目始于 2008 年，最初在投资管理公司 AQR 内部开发，2009 年底前开源，2015 年起成为 NumFOCUS 资助的项目。\n\n## 按标签工作\n\npandas 建立在 NumPy 之上。NumPy 数组靠位置取数，pandas 则给行和列都加上标签，并在计算时自动按标签对齐。两个 Series 相加时，即使行的顺序不同，也会让相同标签的值相加；只在一边出现的标签，结果记为缺失值。这避免了很多错行的问题，但也意味着结果里突然出现空值时，应先检查两边的标签是否一致。\n\n常见的分析可以写得很短：\n\n```python\nimport pandas as pd\ndf = pd.read_csv(\"orders.csv\")\npaid = df[df[\"status\"] == \"paid\"]\nprint(paid.groupby(\"city\")[\"amount\"].sum())\n```\n\n`groupby` 的思路叫“拆分、应用、合并”：按城市把行分组，每组分别求和，再拼成一张结果表。\n\n## 写得对，也写得快\n\n对整列直接运算，底层会用编译好的代码批量处理。用 `apply` 逐行调用 Python 函数，或者写 `for` 循环遍历行，速度会慢很多，应当先找有没有现成的整列操作。\n\n3.0 版有两处变化会影响旧代码。一是采用写时复制，取出的子表总是表现得像独立副本，改它不会影响原表，所以要改原表须用 `df.loc[条件, 列名] = 值` 一步完成。二是文本列默认使用专门的字符串类型，不再是笼统的 `object`。\n\n## 边界在哪里\n\npandas 把数据放在内存里，中间步骤还可能产生副本，数据接近内存大小时就会吃力。可以只读需要的列、改用更省空间的类型，或者分块处理。再大一些，可以换用能并行或分布式执行的工具，例如 Dask、Polars 和 PySpark。\n\n它和 SQL 的能力有不少重叠。数据已在数据库中时，通常先用 SQL 筛选汇总，再把较小的结果交给 pandas 做进一步分析和绘图。\n\n## 参考\n\n- [pandas 文档：Package overview](https://pandas.pydata.org/docs/getting_started/overview.html)\n- [pandas 文档：What's new in 3.0.0](https://pandas.pydata.org/docs/whatsnew/v3.0.0.html)\n- [pandas 文档：Scaling to large datasets](https://pandas.pydata.org/docs/user_guide/scale.html)\n- [pandas 官网：History of development](https://pandas.pydata.org/about/index.html)",
   "status": "active",
   "origin": "ai_draft",
-  "first_released": "2008-01-01",
+  "first_released": "2009-12-25",
   "last_reviewed": "2026-12-28",
   "importance": 4,
   "popular": 83,

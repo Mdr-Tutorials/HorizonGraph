@@ -32,7 +32,7 @@
       "context": "调动大量被控设备同时向目标发送流量，使单一来源封禁难以奏效。"
     }
   ],
-  "summary": "利用多个受控主机协同向目标发送海量伪造请求以耗尽网络带宽或系统资源的攻击。",
+  "summary": "从大量分散的来源同时消耗目标的带宽、连接状态或计算资源，使正常用户无法使用服务的攻击。",
   "description": "分布式拒绝服务攻击（DDoS）指从大量不同来源同时消耗一个目标的资源，使正常用户无法使用。它不以窃取数据为目的，破坏的是可用性。\n\n流量来源往往是僵尸网络，也就是被恶意程序控制的电脑、路由器和摄像头等设备，设备主人通常并不知情。与单一来源的拒绝服务攻击（DoS）相比，“分布式”带来两个麻烦：总量更大；来源分散，难以和真实访客区分，封掉几个地址起不了作用。\n\n## 消耗的是哪种资源\n\n美国网络安全机构 CISA 的指南把它分成三类：\n\n- 流量型：用海量数据占满网络带宽。\n- 协议型：利用网络协议的处理方式消耗服务器或防火墙的状态资源。TCP SYN 洪泛是典型例子，它让服务器为大量不会完成的连接保留记录。\n- 应用层型：请求看上去很正常，但专挑搜索、登录等处理成本高的功能，请求量不大也可能拖垮后端。\n\n有些流量型攻击伪造来源地址，借助第三方服务器把小请求变成大响应，称为放大攻击。\n\n## 防护思路\n\n带宽一旦在上游被占满，机房里的设备再强也无能为力，所以防护要分层，并且事先准备：\n\n- 弄清服务中哪些环节最容易耗尽，各由自己还是供应商负责。\n- 与网络运营商或专门的清洗服务商约定好，让恶意流量在到达之前就被过滤。内容分发网络（CDN）能把访问分散到许多节点。\n- 在自己的系统里做限流、缓存和扩容，并准备降级方案，关掉耗资源的次要功能，保住核心功能。\n- 针对 SYN 洪泛，操作系统可以启用 SYN cookie，在握手完成前不保存连接状态。\n- 网络运营商按 BCP 38（RFC 2827）过滤伪造来源地址的数据包，从源头减少可被利用的流量。\n\n流量突增未必是攻击，促销或热点新闻也会造成同样现象，平时留有正常流量的基线才好判断。\n\n## 参考\n\n- [CISA：Understanding and Responding to DDoS Attacks（PDF）](https://www.cisa.gov/sites/default/files/2024-03/understanding-and-responding-to-distributed-denial-of-service-attacks_508c.pdf)\n- [英国 NCSC：Denial of Service guidance](https://www.ncsc.gov.uk/collection/denial-service-dos-guidance-collection)\n- [RFC 4987：TCP SYN Flooding Attacks and Common Mitigations](https://www.rfc-editor.org/rfc/rfc4987)\n- [RFC 2827：Network Ingress Filtering](https://www.rfc-editor.org/rfc/rfc2827)",
   "status": "active",
   "origin": "ai_draft",

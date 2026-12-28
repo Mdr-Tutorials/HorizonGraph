@@ -39,7 +39,7 @@
       "context": "由参加过 Multics 开发的贝尔实验室成员写成，多个命令和用户态 shell 的思路直接来自 Multics。"
     }
   ],
-  "summary": "一切现代操作系统的精神源头，『一切皆文件』。",
+  "summary": "1969 年始于贝尔实验室的多用户操作系统，Linux、BSD、macOS 沿用了它的许多设计。",
   "description": "Unix 是贝尔实验室在 1969 年前后开始开发的多用户操作系统，主要作者是肯·汤普逊和丹尼斯·里奇。Linux、macOS、各种 BSD 以及安卓的底层，都沿用了它的许多设计。\n\n它起于一次退出。贝尔实验室撤出庞大的 Multics 项目后，几位参与者想保留那种多人共用、随时交互的工作环境，便在一台闲置的 PDP-7 小型机上从文件系统写起，做出一套小得多的系统，随后移植到 PDP-11。第一版《Unix 程序员手册》的日期是 1971 年 11 月 3 日，这一天常被当作它的发布日。1973 年内核改用 C 语言重写，此前操作系统多用汇编写成，这一步让它日后较容易搬到别的机器上。\n\n## 几个留存至今的设计\n\n**设备也当文件。** 磁带、终端、磁盘在 `/dev` 目录下各有一个文件名，用读写普通文件的同一套调用操作。程序不必关心输出去了屏幕还是磁盘，权限检查也只需一套。常说的“一切皆文件”就是由此概括出来的，实际并不绝对，例如进程的创建和信号就不走文件接口。\n\n**小程序用管道连接。** 管道在 1972 年加入，由 McIlroy 极力主张。它把一个程序的输出直接接到下一个程序的输入：\n\n```sh\nsort words.txt | uniq -c | sort -rn | head\n```\n\n这行命令统计每个词出现的次数，并列出最多的几个，参与的程序都不知道彼此的存在。\n\n**用 fork 创建进程。** 新进程由现有进程复制自身得到，再装入要运行的程序，命令行外壳也只是一个普通的用户程序。\n\n## 今天的 UNIX 指什么\n\nUnix 这个词现在有两种用法。一种泛指这一脉的系统和设计习惯，没有直接使用原始代码的 Linux 通常称为“类 Unix”。另一种是注册商标 UNIX，归 The Open Group 所有，只有通过单一 UNIX 规范测试并取得许可的产品才能使用，苹果的 macOS 就在登记名单里。应用开发者更常接触的是 POSIX 标准，它规定了一组通用接口，让同一份源代码能在不同系统上编译运行。\n\n## 参考\n\n- [丹尼斯·里奇：The Evolution of the Unix Time-sharing System](https://www.nokia.com/bell-labs/about/dennis-m-ritchie/hist.html)\n- [里奇与汤普逊：The UNIX Time-Sharing System](https://www.nokia.com/bell-labs/about/dennis-m-ritchie/cacm.html)\n- [贝尔实验室：Unix 程序员手册第一版（1971-11-03）](https://www.bell-labs.com/usr/dmr/www/1stEdman.html)\n- [The Open Group：UNIX 标准与认证](https://www.opengroup.org/membership/forums/platform/unix)",
   "status": "active",
   "origin": "ai_draft",

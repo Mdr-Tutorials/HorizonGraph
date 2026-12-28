@@ -57,7 +57,7 @@
       "context": "Brewer 在 2000 年 PODC 主旨演讲中以猜想形式提出，后由 Gilbert 与 Lynch 证明。"
     }
   ],
-  "summary": "分布式系统在一致性、可用性与分区容忍间最多取其二。",
+  "summary": "网络发生分区时，分布式系统无法同时保证线性一致性与可用性。",
   "description": "CAP 定理说的是：在消息可能丢失的网络里，没有办法实现一份共享数据，使它既保证线性一致，又保证每个请求都得到响应。Eric Brewer 在 2000 年的一次主题演讲中让这一论断广为人知，2002 年 Seth Gilbert 与 Nancy Lynch 给出了形式化的表述和证明。\n\n想象两个机房各有一份副本，中间的网络断了。用户在甲机房把余额改成 50 并得到确认，另一位用户随即到乙机房查询。乙机房只有两种选择：照旧数据回答，那就不一致；拒绝回答或一直等待，那就不可用。这就是整个定理的核心。\n\n## 三个字母的准确含义\n\n- C（一致性）指线性一致性：操作看起来像在唯一一份数据上依次执行，写成功之后的读必须看到新值。它与 ACID 中的 C 不是同一个概念。\n- A（可用性）指发给任何未故障节点的每个请求，最终都要得到非错误的响应。这比日常所说的“高可用”严格，同时又不限制响应要多快。\n- P（分区容忍）指网络可以任意丢失或延迟节点间的消息，系统仍须满足它承诺的性质。\n\n## “三选二”为什么会误导\n\n常见说法是三者最多取其二，仿佛可以自由搭配。Brewer 本人在 2012 年的文章里说，这种表述一直有误导性。网络会不会分区，设计者无法决定，所以真正的选择发生在分区出现时：放弃 C，还是放弃 A。分区很少见，平时没有理由牺牲其中任何一个。而且这种取舍可以很细，同一个系统的不同操作、不同数据，都可以做不同选择。\n\n给数据库整体贴上 CP 或 AP 的标签也常常不准确。Martin Kleppmann 指出，按定理的严格定义，许多系统两者都算不上。例如异步复制的主从数据库，从从库读可能读到旧值，不满足 C；与主库失联的客户端无法写入，又不满足 A。\n\n## 它没有说什么\n\nCAP 没有讨论延迟，而平时为了副本一致所付出的等待往往更影响体验，PACELC 补上了这一半。它也没有说分布式系统做不到强一致：etcd 这类基于共识的系统默认提供线性一致的读写，代价是分区时少数派一侧无法继续提供这种服务。\n\n## 参考\n\n- [Gilbert 与 Lynch：Perspectives on the CAP Theorem](https://groups.csail.mit.edu/tds/papers/Gilbert/Brewer2.pdf)\n- [Eric Brewer：CAP Twelve Years Later](https://www.infoq.com/articles/cap-twelve-years-later-how-the-rules-have-changed/)\n- [Martin Kleppmann：Please stop calling databases CP or AP](https://martin.kleppmann.com/2015/05/11/please-stop-calling-databases-cp-or-ap.html)\n- [etcd 文档：API 保证](https://etcd.io/docs/v3.6/learning/api_guarantees/)",
   "status": "active",
   "origin": "ai_draft",

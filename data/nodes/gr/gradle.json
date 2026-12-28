@@ -52,7 +52,7 @@
   "description": "Gradle 是主要用于 Java、Kotlin 和 Android 项目的构建工具，负责下载依赖、编译代码、运行测试和打包发布。开发者用构建脚本描述项目，再执行 `./gradlew build` 这样的命令完成整套流程。\n\n## 用任务图组织工作\n\nGradle 的基本单位是任务，例如“编译 Java 源码”或“运行测试”。任务之间有先后依赖，整体构成一张没有环的有向图。常用任务由插件提供，应用 Java 插件后，编译、测试、打包这些任务就都有了。\n\n一次构建分三个阶段：初始化阶段找出有哪些子项目；配置阶段执行构建脚本，算出任务图；执行阶段只运行所需的任务。初学者常把耗时代码直接写在脚本顶层，结果不管要不要用到都会执行，原因就是它落在了配置阶段。开启配置缓存后，构建脚本等没有变化时可以跳过这个阶段。\n\n构建脚本用 Groovy 或 Kotlin 编写，文件名分别是 `build.gradle` 和 `build.gradle.kts`：\n\n```kotlin\nplugins { id(\"java-library\") }\n\ndependencies {\n    implementation(\"com.google.guava:guava:32.1.2-jre\")\n}\n```\n\n它看起来像配置文件，实际是可以运行的代码，因此灵活，也容易写得过于复杂。\n\n## 避免重复劳动\n\n每个任务可以声明输入和输出。输入没变、输出还在，Gradle 就跳过它并标上 `UP-TO-DATE`，这叫增量构建。构建缓存更进一步，但默认关闭，需要自己开启：可缓存任务的结果会保存在本机或共享服务器上，换个目录或换台机器，输入相同就能取回，不必重新生成。\n\n项目里的 `gradlew` 脚本叫 Wrapper，会下载并使用项目指定的 Gradle 版本。官方推荐始终通过它构建，省去各人自行安装，也避免版本不一致。\n\n## 与 Maven 的区别\n\nMaven 用 XML 描述项目，按固定的生命周期阶段依次执行，规矩明确，不同项目长得很像。Gradle 以任务图为核心，可以自由增加和连接任务，适合多模块和需要定制的构建。两者可以使用同样的 Maven 仓库，因此换工具不需要换依赖来源。Android 官方工具链通过专门的插件使用 Gradle。\n\n## 参考\n\n- [Gradle 文档：Core Concepts](https://docs.gradle.org/current/userguide/gradle_basics.html)\n- [Gradle 文档：Build Lifecycle](https://docs.gradle.org/current/userguide/build_lifecycle.html)\n- [Gradle 文档：Build Cache](https://docs.gradle.org/current/userguide/build_cache.html)\n- [Maven 文档：Introduction to the Build Lifecycle](https://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html)",
   "status": "active",
   "origin": "ai_draft",
-  "first_released": "2008-01-01",
+  "first_released": "2008-04-21",
   "last_reviewed": "2026-12-28",
   "importance": 4,
   "popular": 68,

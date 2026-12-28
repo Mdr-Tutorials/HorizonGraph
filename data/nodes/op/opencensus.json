@@ -1,0 +1,45 @@
+{
+  "id": "opencensus",
+  "name": "OpenCensus",
+  "aliases": [],
+  "type": "library",
+  "ecosystems": [
+    "cloud_native"
+  ],
+  "domains": [
+    "devops",
+    "distributed-systems"
+  ],
+  "relations": [
+    {
+      "relation_type": "is_instance_of",
+      "target_id": "testing-and-validation-library"
+    },
+    {
+      "relation_type": "developed_by",
+      "target_id": "google",
+      "context": "Google 以内部使用的 Census 埋点库为基础开发，2018 年 1 月开源发布。"
+    },
+    {
+      "relation_type": "implements",
+      "target_id": "distributed-tracing",
+      "context": "提供记录跨度、对请求采样并把追踪数据导出到 Zipkin 等后端的各语言库。"
+    },
+    {
+      "relation_type": "deprecated_by",
+      "target_id": "opentelemetry",
+      "context": "2023 年 7 月 31 日起不再维护，除 Python 版外的仓库全部归档；官方建议用户迁移到 OpenTelemetry，并提供兼容桥接。"
+    }
+  ],
+  "summary": "Google 开源的指标与追踪库，2019 年宣布并入 OpenTelemetry，现已停止维护。",
+  "description": "OpenCensus 是一组为多种编程语言提供的开源库，用来在程序里采集应用指标和分布式追踪数据，再发往使用者选定的后端分析。Google 在 2018 年 1 月 17 日发布了它，当时支持的后端包括 Prometheus、SignalFx、Stackdriver 和 Zipkin。2019 年它与 OpenTracing 宣布合并为 OpenTelemetry，2023 年 7 月 31 日起不再维护。\n\n## 来自 Google 内部的 Census\n\nGoogle 内部有一套名为 Census 的埋点库，覆盖大多数服务，统一记录追踪中的跨度（span）、应用层指标以及与日志的关联信息。凡是使用 gRPC 的服务都会自动采集并导出基本的追踪和指标。Google 用这些数据排查故障、分析性能，还能根据请求附带的 Census 标签把流量导向更合适的分片，或者做降载和限流。\n\nOpenCensus 是 Census 的开源版本，按 Google 的说法吸收了多年的优化经验，目标是开销小到可以在整个机群部署。发布时 Google 强调它不绑定任何厂商：开发者埋一次点，就能把数据送到任一受支持的后端；性能监控厂商则不必自己开发埋点，就能为客户提供现成的数据采集。\n\n## 指标怎样采集\n\nOpenCensus 的指标由测量项（measure）和视图（view）配合产生。程序针对测量项记录一个个数据点，例如每次请求的延迟；视图规定对哪个测量项做哪种聚合，可选计数、求和、直方图分布，或只保留最新值。导出器（exporter）从视图取得聚合结果，再发往后端，所以没有注册视图的测量项不会被导出。\n\n视图还可以指定按哪些标签拆分结果。标签（tag）是附在测量值上的键值对，例如文档示例把请求方法作为标签，同一个延迟测量项就能按方法分别统计分布。不同视图也可以共用同一个测量项，一个求分布，另一个只计数。\n\n## 并入 OpenTelemetry\n\nOpenTelemetry 项目从一开始就把自己视为 OpenTracing 和 OpenCensus 共同的下一个主版本。2023 年，OpenTelemetry 宣布已在 C++、.NET、Go、Java、JavaScript、PHP 和 Python 中达到与 OpenCensus 相当的功能，并于 7 月 31 日归档了除 Python 版以外的全部 OpenCensus 仓库。此后项目不再增加功能，发现的安全漏洞也不再修补；已发布的版本仍可从 npm、PyPI 等仓库下载。官方建议所有用户迁移，并为 Go、Java、JavaScript 和 Python 提供兼容桥接，让新旧两套埋点可以共存、逐步替换。\n\n## 参考\n\n- [Google 开源博客：OpenCensus: A Stats Collection and Distributed Tracing Framework（2018-01-17）](https://opensource.googleblog.com/2018/01/opencensus.html)\n- [Google 开源博客：How Google uses Census internally（2018-03-07）](https://opensource.googleblog.com/2018/03/how-google-uses-opencensus-internally.html)\n- [OpenCensus 文档：Views 与聚合方式](https://opencensus.io/stats/view/)\n- [OpenTelemetry 博客：Sunsetting OpenCensus（2023）](https://opentelemetry.io/blog/2023/sunsetting-opencensus/)",
+  "status": "deprecated",
+  "deprecated_at": "2023-07-31",
+  "origin": "ai_draft",
+  "last_reviewed": "2026-12-28",
+  "importance": 2,
+  "first_released": "2018-01-17",
+  "official_site": "https://opencensus.io/",
+  "abstraction_level": "framework_library",
+  "popular": 28
+}

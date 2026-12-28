@@ -22,7 +22,7 @@
       "target_id": "binary-search-tree"
     }
   ],
-  "summary": "自平衡二叉搜索树，C++ map 与 Java TreeMap 的内核。",
+  "summary": "用节点颜色规则保持大致平衡的二叉搜索树，Java TreeMap 与常见 C++ map 实现用它。",
   "description": "红黑树是一种会自己保持大致平衡的二叉搜索树。普通二叉搜索树如果按从小到大的顺序插入，会长成一条链，查找退化为逐个比较。红黑树给每个节点加一个颜色标记，用几条着色规则限制树的形状，避免出现这种情况。\n\n## 规则怎样限制高度\n\n除了“左小右大”这一条，红黑树还要求：\n\n1. 每个节点是红色或黑色，根是黑色，空的叶子位置算黑色。\n2. 红色节点的孩子必须是黑色，也就是不会有两个红色节点上下相连。\n3. 从任一节点出发，到它下面各个空叶子的每条路径，经过的黑色节点数相同。\n\n由后两条可知，最短的路径可能全是黑色，最长的路径也只能红黑相间，所以最长不超过最短的两倍。于是 n 个节点的树，高度不超过约 2 log₂ n，查找、插入、删除在最坏情况下都是 O(log n)。\n\n## 插入与删除后的修复\n\n新节点先按普通二叉搜索树的办法放好，并染成红色。如果它的父节点也是红色，就违反了第 2 条，需要修复：能通过改颜色解决的就改颜色，把问题往上推；不行就做旋转，也就是调整两三个节点的上下关系，左右次序保持不变。\n\nLinux 内核文档指出，恢复平衡时插入最多旋转两次，删除最多三次。改颜色的次数则可能与树高成正比。\n\n还有一种理解方式：把每个红色节点和它的黑色父节点看成一个“大节点”，红黑树就对应一棵每个节点能放多个键的多叉平衡树。普林斯顿教材就从 2-3 树推出了规则更严的左倾红黑树。\n\n## 与其他结构比较\n\nAVL 树对平衡要求更严，查找略快，但增删时调整可能更多。哈希表平均更快，却不保存次序；需要按序遍历、找前一个或后一个键、查区间时，红黑树更合适。数据放在磁盘上时通常改用 B+ 树，因为它一个节点放很多键，能减少读盘次数。\n\nJava 的 `TreeMap` 由红黑树实现。C++ 标准只规定了 `std::map` 的次序和复杂度，没有指定数据结构，不过各家实现通常用红黑树。Linux 内核也用它管理高精度定时器和 epoll 监听的文件描述符。\n\n## 参考\n\n- [Linux 内核文档：Red-black Trees (rbtree)](https://docs.kernel.org/core-api/rbtree.html)\n- [普林斯顿《Algorithms, 4th Edition》3.3 节：Balanced Search Trees](https://algs4.cs.princeton.edu/33balanced/)\n- [Java 21 API：TreeMap](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/TreeMap.html)\n- [cppreference：std::map](https://en.cppreference.com/w/cpp/container/map)",
   "status": "active",
   "origin": "ai_draft",

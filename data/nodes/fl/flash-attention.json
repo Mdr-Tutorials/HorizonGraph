@@ -4,7 +4,6 @@
   "display_primary": "FlashAttention",
   "display_secondary": "快速显存高效的精确注意力机制内核",
   "aliases": [
-    "闪存注意力",
     "FlashAttention 内核"
   ],
   "type": "library",
@@ -23,10 +22,6 @@
       "target_id": "ai-and-data-library"
     },
     {
-      "relation_type": "depends_on",
-      "target_id": "cuda"
-    },
-    {
       "relation_type": "uses",
       "target_id": "memory-hierarchy",
       "context": "针对 GPU SRAM 与 HBM 存储层级差异分块融合计算以突破访存瓶颈。"
@@ -35,6 +30,16 @@
       "relation_type": "implements",
       "target_id": "attention-mechanism",
       "context": "以分块计算与 SRAM 内重算实现数值精确的注意力算子，减少 GPU 显存读写。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "cuda",
+      "context": "在 NVIDIA GPU 上以 CUDA 编写和运行注意力内核。"
+    },
+    {
+      "relation_type": "uses",
+      "target_id": "amd-rocm",
+      "context": "在 AMD GPU 上通过 ROCm 运行，ROCm 版本提供的是 FlashAttention-2 的实现。"
     }
   ],
   "summary": "利用 SRAM 分块平铺消除 HBM 读写瓶颈的 IO 感知精确注意力算子实现。",

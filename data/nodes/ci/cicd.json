@@ -20,7 +20,7 @@
       "target_id": "devops-concept"
     }
   ],
-  "summary": "从提交到生产全自动：持续集成、交付与部署的合称。",
+  "summary": "持续集成、持续交付与持续部署的合称，把构建、测试与发布的步骤自动化。",
   "description": "CI/CD 是一套把代码改动送到用户手中的自动化做法。CI 指持续集成（Continuous Integration）；CD 有两种展开方式，持续交付（Continuous Delivery）和持续部署（Continuous Deployment）。很多讨论说不到一起，就是因为没讲清是哪个 CD。\n\n## 三个概念的分界\n\n- 持续集成：团队成员至少每天把改动合入主干，每次合入都自动构建并跑测试，尽早发现冲突和错误。\n- 持续交付：在集成的基础上，把打包、部署到测试环境、验收检查等步骤也自动化，让软件始终处在“想发布就能发布”的状态。是否发布由人决定。\n- 持续部署：只要通过流水线里的全部自动检查，改动就直接上线，中间没有人工批准。\n\nMartin Fowler 的说法是，要做持续部署，必须先做到持续交付；反过来，做到持续交付的团队完全可以按业务节奏选择少发布几次。\n\n## 流水线怎样运转\n\n承载这些步骤的是部署流水线。一次提交触发后，它大致依次经过编译、单元测试、打包、部署到类生产环境、较慢的端到端测试，最后发布到生产环境。快的检查放在前面，慢的放在后面，出错时能早一点停下来。通常只构建一次，后面各阶段使用同一个产物，这样测过的东西和上线的东西才是同一份。\n\n它带来的主要好处是每次发布的改动很小。改动小，出问题时要排查的范围就小，回退也容易。持续交付的倡导者把目标描述为：让部署变成随时可做、风险很低的平常事。蓝绿部署（准备两套环境，切换流量）这类手法常用来进一步降低风险。\n\n## 容易误解的地方\n\n装了 Jenkins 或 GitHub Actions，不代表就有了 CI/CD。如果代码在分支上放了几周才合并，或者测试少到通过了也说明不了什么，流水线只是把原来的风险更快地送到线上。自动化的价值取决于合入频率和测试的可信程度。\n\n## 参考\n\n- [Martin Fowler：Continuous Delivery](https://martinfowler.com/bliki/ContinuousDelivery.html)\n- [Martin Fowler：Continuous Integration](https://martinfowler.com/articles/continuousIntegration.html)\n- [Martin Fowler：Deployment Pipeline](https://martinfowler.com/bliki/DeploymentPipeline.html)\n- [continuousdelivery.com：What is Continuous Delivery?](https://continuousdelivery.com/)",
   "status": "active",
   "origin": "ai_draft",
